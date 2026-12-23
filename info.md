@@ -2,7 +2,7 @@
 
 > 用途：为「按年份 + 大洲巡礼」的开源芯片生态深度文章提供可直接引用的素材。
 > 采集方式：X 全库搜索（search_posts_all）+ 关键账号时间线（get_users_posts），辅以官方网站、新闻稿、项目文档等 Web 来源，以及公开 LinkedIn 帖子/文章（标注 [LinkedIn]）。
-> 采集时间：2026-12-23（新加坡时间，含 PULP Platform / DTU / JKU 专项补充，以及模拟/数模工具、IEEE SSCS PICO/Chipathon、Agent+IC 早期论文、埃及、拉美、大洋洲与北欧等方向的查漏补缺；含 @splinedrive（显示名 “asic destroyer”）专项调研、LinkedIn 交叉补充，以及 Greyhound/FABulous eFPGA、TinyQV、比利时/法国/印度本土工作与 2026-12 Agent+IC 新进展补充；第五轮补充 OpenRAM、qflow、OpenSTA、DREAMPlace、Chipyard/Hammer、OpenTitan、MOSbius、Spade/Silice、IHP Free MPW（FMD-QNC）等基础工具与项目，以及西班牙、芬兰、荷兰、匈牙利、韩国、印度尼西亚、巴西、哥伦比亚、阿根廷/乌拉圭、危地马拉、玻利维亚、葡萄牙等国家/地区素材）。
+> 采集时间：2026-12-23（新加坡时间，含 PULP Platform / DTU / JKU 专项补充，以及模拟/数模工具、IEEE SSCS PICO/Chipathon、Agent+IC 早期论文、埃及、拉美、大洋洲与北欧等方向的查漏补缺；含 @splinedrive（显示名 “asic destroyer”）专项调研、LinkedIn 交叉补充，以及 Greyhound/FABulous eFPGA、TinyQV、比利时/法国/印度本土工作与 2026-12 Agent+IC 新进展补充；第五轮补充 OpenRAM、qflow、OpenSTA、DREAMPlace、Chipyard/Hammer、OpenTitan、MOSbius、Spade/Silice、IHP Free MPW（FMD-QNC）等基础工具与项目，以及西班牙、芬兰、荷兰、匈牙利、韩国、印度尼西亚、巴西、哥伦比亚、阿根廷/乌拉圭、危地马拉、玻利维亚、葡萄牙等国家/地区素材）；第六轮补充波兰 Antmicro、捷克 Tropic Square、cocotb/GHDL/Ciel/gLayout 等工具、斯坦福与伯克利流片课程、高中生案例及 AnalogCoder 等 Agent+IC 工作；第七轮补充 wafer.space Run 1/2/3 与 Tiny Tapeout GF180 合作、ChipFoundry 2025 回顾、Chipalooza 模拟 IP 挑战、CMU/Cornell/多伦多大学/慕尼黑等高校课程与团队、Hazard3、AION 等 Agent+IC 工作，以及斯里兰卡 UNIC-CASS 团队）。
 > 日期口径：X 帖子日期已由 UTC 换算为**新加坡时间（UTC+8）**的日期；Web 来源日期以页面标注为准。
 > 可信度说明：本文所有 X 链接、账号、日期均来自实际检索返回结果；所有数字均出自所列来源原文。未能核实的内容不会写入。凡属主观判断的「热度」均标注为**定性评估**。
 > 账号核实备注：任务中列举的部分 handle 在 X 上不存在或并非所指对象，已按实际检索结果更正——FOSSi Foundation 为 **@FossiFoundation**；VLSI System Design 为 **@VLSISystemDes**；@mshalan 的资料显示为 "Marissa Shalan"，与 Mohamed Shalan 无关，故未作为来源使用；@chipfoundry 仅 3 条帖子、1 个关注者，另有 @_chipfoundry（无帖子），均无法确认为官方账号；未找到 librelane、IHP_Microelec、RTimothyEdwards、wafer_space 的账号。
@@ -18,6 +18,7 @@
 | 1994 / 1998 | **Verilator** 由 DEC 的 Paul Wasson 于 1994 年创建，1998 年 Digital 同意公开源码；2001 年 Wilson Snyder 发布首个打包的公开版本 Verilator2 | 美洲·美国 | [Verilator Contributors](https://verilator.org/guide/latest/contributors.html) |
 | 2013 | **Yosys** 开源综合框架的设计与实现是 Clifford Wolf 在维也纳工业大学的本科论文（Bachelor Thesis）课题 | 欧洲·奥地利 | [Yosys 文献 [Wol13]](https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html) |
 | 2013-04 | Tim Edwards（Open Circuit Design）发布 **qflow** v1.0：基于 Yosys/Odin-II + ABC、graywolf、qrouter 等全开源软件与开源标准单元库的端到端数字综合与布局布线流程，是 OpenLane 之前个人与教学场景常用的开源 RTL-to-GDS 流程 | 美洲·美国 | [qflow GitHub](https://github.com/RTimothyEdwards/qflow) |
+| 2013-06-12 | 基于 Python 的开源 RTL 验证框架 **cocotb** 完成首次公开提交，此后成为 Tiny Tapeout 等开源芯片流程中常用的验证工具 | 国际开源项目 | [cocotb 十周年](https://www.cocotb.org/2023/06/12/10-years-of-cocotb.html) |
 | 2016（ICCAD） | UC Santa Cruz 的 Matthew Guthaus 团队（与 James Stine 等）发表 **OpenRAM**：开源 SRAM 编译器，可生成 SRAM 版图、网表与时序/功耗模型；此后成为 SKY130 等开源 PDK 上生成 SRAM 宏的主要开源工具 | 美洲·美国 | [OpenRAM](https://openram.org/) |
 | 2018-07 | DARPA 在 ERI Summit 公布 IDEA 计划；UC San Diego（Andrew Kahng 任 PI）牵头 **OpenROAD**，目标是 24 小时内、无人干预地完成 RTL-to-GDSII | 美洲·美国 | [OpenROAD Timeline](https://openroad.org/about/timeline.html) |
 | 2018-09-28 | Parallax Software（James Cherry）发布 **OpenSTA** Release 2.0.0，开源门级静态时序分析器，后被 OpenROAD 集成为时序分析核心 | 美洲·美国 | [OpenSTA ChangeLog](https://github.com/parallaxsw/OpenSTA/blob/master/doc/ChangeLog.md) |
@@ -51,6 +52,8 @@
 | 2024-02-13 | lowRISC 与 OpenTitan 联盟宣布 **OpenTitan 达到商业可用**，称为首个拿到已验证芯片、达到商业可用的开源芯片项目（此前 2023-06 Earl Grey RTL 冻结、2023-11 Earl Grey 流片） | 欧洲·英国 | [lowRISC 新闻](https://lowrisc.org/news/opentitan-commercial-availability/) ／ https://x.com/lowRISC/status/1760451591264506041 |
 | 2024-05-10 | 德国 IHP 在公共项目 **FMD-QNC** 资助下的 **IHP Free MPW**（面向高校教学科研等非商业设计的免费 IHP SG13G2 流片）首次 Tape-in | 欧洲·德国 | [IHP-Open-DesignLib](https://ihp-open-ip.readthedocs.io/) |
 | 2024-06-21 | **PULP Platform（ETH Zürich & University of Bologna）发布 Basilisk**：首个端到端全开源（开源 RTL + Yosys/OpenROAD 开源 EDA + IHP 130nm 开源 PDK）、可运行 Linux 的 64 位 RISC-V SoC，随后获 DAC 2024 SSH-SoC 最佳研究报告 | 欧洲·瑞士 / 意大利 | [arXiv:2406.15107](https://arxiv.org/abs/2406.15107) ／ https://x.com/pulp_platform/status/1805186297641701534 |
+| 2024-08-10 | **Tiny Tapeout 首次在 IHP SG13G2 上完成实验性流片**：测试芯片含 24 个 Tiny Tapeout 用户设计（多个 RISC-V 核、USB CDC、VGA 等），整颗芯片以 Apache 2.0 开源；首个公开 IHP 班车定于 2025 年年中 | 欧洲（TT 团队） | [TT news](https://tinytapeout.com/news/ihp-pdk-partnership/) |
+| 2024-09-09~11 | 密歇根大学团队在 MLCAD 2024 发表 **GLayout**：把模拟版图转为与工艺无关的紧凑文本表示，用 LLM 从人类语言生成模拟版图；后被 SSCS Chipathon 2025 等采用 | 美洲·美国 | [IEEE 10740211](https://ieeexplore.ieee.org/document/10740211) |
 | 2024-11 | **TT09** 截止，369 个设计来自 21 个国家，利用率 95%；**TT10** 后因 Efabless 关停被取消 | 全球 | [Zero to ASIC: TT09](https://zerotoasiccourse.com/post/tinytapeout09/) ／ [TT chips](https://tinytapeout.com/chips/) |
 | 2025-02 | **PULP Platform 发布 Croc 教学 RISC-V SoC**，ETH Zürich 动手 IC 设计课程（VLSI2）自 2025 年春季起转向全开源流程（开源 EDA + Croc IP + IHP 130nm 开源 PDK） | 欧洲·瑞士 / 意大利 | [arXiv:2502.05090](https://arxiv.org/abs/2502.05090) ／ https://x.com/pulp_platform/status/1892951137407438861 |
 | 2025-03 初 | **Efabless 关停**（"funding challenges"），TT08/TT09 陷入 limbo，TT10 暂停 | 美洲·美国 | [Tom's Hardware 2025-03-02](https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear) |
@@ -62,8 +65,10 @@
 | 2025-07-17（公告） | FOSSi Foundation 发布 **LibreLane**（OpenLane 2 更名后的继任者），作者 Mohamed Gaber | 欧洲 / 非洲·埃及 | [FOSSi blog](https://fossi.foundation/blog/2025-08-17-librelane) |
 | 2025-09-03 | **ChipFoundry**（Umbralogic Technologies LLC）收购 Efabless 的 IP 与技术资产（15 项授权专利 + 3 项申请中） | 美洲·美国 | [GlobeNewswire](https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html) |
 | 2025-09 | ECOS 团队开放首批 ICS55 流片申请 | 亚洲·中国 | https://x.com/openecos/status/2059598128500920524 |
+| 2025-10-02 | **wafer.space GF180MCU Run 1** 在 Crowd Supply 上线：$7k 获得 1,000 颗 die，GDS 提交截止 12 月 3 日 | 大洋洲·澳大利亚创始人 / 新加坡注册地址 | [wafer.space news](https://wafer.space/news/gf180mcu-run1-live) |
 | 2025-10 | **ICS55（ICsprout 55nm）** 开源 PDK 首次发布（浙江创芯 + 浙大 IC 研发，ECOS 团队维护） | 亚洲·中国 | [ICS55 文档](https://icsproutpdk.openecos.com/zh-cn/latest/) |
 | 2025-10 | OpenSUSI 与东海理化宣布开放 TR-1µm PDK | 亚洲·日本 | [PR TIMES](https://prtimes.jp/main/html/rd/p/000000014.000182004.html) |
+| 2025-10-06 | 捷克 Tropic Square 宣布可审计安全芯片 **TROPIC01** 全面量产并全球供货；其 RISC-V 设计的硬件 RTL、固件源码与安全架构开放供审查 | 欧洲·捷克 | [Tropic Square 新闻稿](https://tropicsquare.com/news-and-events/tropic01-the-future-proof-secure-element-now-in-full-production-and-available-worldwide) ／ [GitHub](https://github.com/tropicsquare/tropic01) |
 | 2025-11 | Tiny Tapeout 社区芯片搭载进入近地轨道（SpASICs） | 欧洲 | https://x.com/tinytapeout/status/1990430628920074358 |
 | 2025 | **IEEE SSCS Chipathon 2025（Blocks & Bots）** 以 “An Open Chip Playground augmented with LLMs” 为主题，将 IIC-OSIC-TOOLS、MOSbius 与 gLayout 模拟自动化同 LLM 结合；2026 年主题延续为 “Build It. Test It. Publish It.”（目标工艺 GF180MCUD） | 全球（IEEE SSCS） | [GitHub](https://github.com/sscs-ose/sscs-chipathon-2025) ／ [IEEE SSCS](https://sscs.ieee.org/about/tc-ose/sscs-pico-design-contest) |
 | 2025（Efabless 倒闭后） | Tim 'mithro' Ansell 创立 **wafer.space**（GF180MCU 拼片服务） | 大洋洲·澳大利亚创始人 / 新加坡注册地址 | [wafer.space about](https://wafer.space/about) |
@@ -72,6 +77,7 @@
 | 2026-05-01~03 | **Latch-Up 2026** 在加拿大 University of Waterloo 举办（首次在加拿大） | 美洲·加拿大 | [UWaterloo](https://uwaterloo.ca/electrical-computer-engineering/events/latch-2026-conference-free-and-open-source-silicon) |
 | 2026-05 | **DTU（丹麦科技大学）完成首次本科生全开源芯片流片**（`dtu-soc-2026`，也是 DTU Compute 自 2001/2002 年以来的首颗芯片）：大三学生在 13 周内于个人笔记本用 LibreLane + SKY130 完成 RTL-to-GDSII 并通过 ChipFoundry 流片 | 欧洲·丹麦 | [DTU FSiC 2026 演讲](https://wiki.f-si.org/images/6/65/Student-tapeout-fsic2026.pdf) |
 | 2026-05-26 | ECOS 宣布首颗全开源 55nm RISC-V 处理器芯片完成流片并上电 | 亚洲·中国 | https://x.com/openecos/status/2059202904884744282 |
+| 2026-05-27 | **wafer.space Run 1 晶圆回片**：经 GlobalFoundries 12 周制造后返回，开始切割、分拣并向客户发货裸片与 chip-on-board 部件 | 大洋洲·澳大利亚创始人 / 新加坡注册地址 | [wafer.space news](https://wafer.space/news/run1-wafers-arrived) |
 | 2026-06 | 日本 **OpenSUSI-MPW** 开始第一轮募集（TR-1µm） | 亚洲·日本 | [PR TIMES](https://prtimes.jp/main/html/rd/p/000000014.000182004.html) |
 | 2026-07-06~08 | **FSiC 2026** 在斯洛文尼亚 University of Ljubljana 举办 | 欧洲·斯洛文尼亚 | [UL FE](https://fe.uni-lj.si/en/news-en/faculty-of-electrical-engineering-hosts-the-international-free-silicon-conference-2026/) |
 | 2026-08-01 | **wafer.space Run 3** 开放，1/4 slot 低至 $2,000 / 1,000 dies | 亚洲·新加坡（公司地址） | [wafer.space Run 3](https://wafer.space/news/run3-announcement) |
@@ -83,6 +89,7 @@
 | 2026-11-11 | 深圳首届 Open Source Silicon Meetup（Outerfab 主办，60+ 人报名） | 亚洲·中国 | https://x.com/openecos/status/2130562526501028017 |
 | 2026-11~12 | Tiny Tapeout 在新加坡 ArtScience Museum 举办 9 场 "Make Your Own Chip" 工作坊，约 400 名参与者 | 亚洲·新加坡 | https://x.com/tinytapeout/status/2135314405780771105 |
 | 2026-12-10 | **TTIHP27a** 开放投稿（截止 2027-03-08） | 欧洲 | [TT chips](https://tinytapeout.com/chips/) |
+| 2026-12-15 | **Chipalooza Challenge #3**（GF180MCU，经 Wafer.Space）流片，harness 芯片上有 16 个开源模拟 IP 项目；此前 Challenge #2（IHP SG13CMOS5L）于 2026-11-09 流片，含 18 个模拟 IP | 美洲·美国（Open Circuit Design） | [Chipalooza](https://opencircuitdesign.com/chipalooza/) |
 | 2026-12-21 | 南京大学等提交 **arXiv:2612.35488**（*LLM Agents Can Beat Commercial EDA Tool from Scratch*）：LLM agent（GPT-6.3-Astra）仅凭 PPA 与验证反馈从零编写 C++ 布局布线工具，在 45nm/7nm 的 7 个 RISC-V 设计上 0 DRC/DRV、12/14 满足 setup 时序，5 项 PPA 指标超越 OpenROAD 与主流商业流程 | 亚洲·中国 | [arXiv 2612.35488](https://arxiv.org/abs/2612.35488) |
 | 2026-12-22 | 新加坡用户发布面向 Tiny Tapeout 的芯片设计 agent **TapeLoop** | 亚洲·新加坡 | https://x.com/nikhilrdev/status/2135371316794724615 |
 
@@ -121,6 +128,17 @@
 | 2025 | IEEE SSCS PICO Chipathon 2025（印尼参与） | 约 300 名参与者中约 50 名为印尼人；最终 26 名印尼人、8 支队伍获得流片资格（LinkedIn 个人回顾） | [LinkedIn](https://www.linkedin.com/posts/abdillahaziz_ieee-sscs-pico-chipathon-2025-personal-activity-7410239597269454848-mx_w) |
 | 2026-10-30 | 西班牙 BSC/UPC Tiny Tapeout 工作坊 | 64 名参与者 | [TT news](https://tinytapeout.com/news/bsc-workshop/) |
 | 2026-11-10~11 | 危地马拉 IEEE CONCAPAN XLIV Tiny Tapeout 工作坊 | 40 名学生，39 个 tapeout | [TT news](https://tinytapeout.com/news/ieee-guatemala/) |
+| 2026-01 | 德国 RPTU 与 Tiny Tapeout 的 LLM 辅助芯片设计教学案例 | 18 名高中生在 90 分钟内开发出 8 个可工作的 130nm VGA 芯片设计 | [arXiv 2601.13815](https://arxiv.org/abs/2601.13815) |
+| 2026-12-20 | wafer.space Run 3 高中生流片 | 约 30 名高中生把芯片设计送往晶圆厂（DeepAI 赞助流片名额） | https://x.com/KevinBaragona/status/2134473112716738866 |
+| 2023 春 | CMU 18-224 “Intro to Open Source Chip Design” | 27 名学生，期末提交芯片送 SkyWater 制造 | [CMU ECE](https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html) |
+| 2024-11 | 美国 Tiny Tapeout 工作坊（Hackaday Supercon、UCSD、Stanford） | 约 250 人参加 | [TT news](https://tinytapeout.com/news/usa-events/) |
+| 2025 | ChipFoundry 年度回顾 | 下半年两个班车共 57 次流片；553 个 TinyTapeout 设计 | [LinkedIn](https://www.linkedin.com/posts/chipfoundry_semiconductors-chipdesign-asic-activity-7407107844509982720-e5vz) |
+| 2023–2025 | 印度 RV College of Engineering COE-ICAS | 通过 Tiny Tapeout 完成 17 次流片 | [LinkedIn](https://www.linkedin.com/posts/dr-shylashree-n-1a9504148_tinytapeout-semiconductors-vlsi-activity-7375564492128071680-gBsZ) |
+| 2026-02 | 慕尼黑应用科技大学 Design Your Chip 2026 | 76 名学生、15 个小组，14 组完成可制造 GDS，5 组用 IHP SG13G2 提交流片 | [AEMY](https://aemy.cs.hm.edu/2026/04/20/design-your-chip-2026.html) |
+| 2026-05 | 英国谢菲尔德大学 Tiny Tapeout 工作坊 | 来自 10 所英国大学的 120+ 名学生 | [Sheffield](https://sheffield.ac.uk/eee/news/largest-uk-tiny-tapeout-workshop-university-sheffield-brings-hands-chip-design-120-students) |
+| 2026-10 | 拉脱维亚里加工业大学 Chipathon 2026 Tiny Tapeout 工作坊 | 90 名参与者提交 75 个 tapeout | [TT news](https://tinytapeout.com/news/chipathon-rtu/) |
+| 2026-11 | 美国 Hackaday Supercon 2026 Tiny Tapeout 工作坊 | 29 名参与者 | [TT news](https://www.tinytapeout.com/news/hackaday-supercon-2026/) |
+| 2026-11 / 2026-12 | Chipalooza Challenge #2 / #3 | #2（IHP SG13CMOS5L）18 个模拟 IP；#3（GF180MCU，Wafer.Space）16 个项目 | [Chipalooza](https://opencircuitdesign.com/chipalooza/) |
 
 #### Tiny Tapeout 各批次设计数（来源：[tinytapeout.com/chips](https://tinytapeout.com/chips/)，2026-12-23 读取）
 
@@ -166,20 +184,20 @@
 
 | 年份 | 亚洲 | 欧洲 | 美洲 | 大洋洲 | 非洲 |
 | --- | --- | --- | --- | --- | --- |
-| 2020 前 | 初兴：中国一生一芯启动（2019）；印度 VSD/VSDOpen、韩国 POSTECH 与 OpenROAD 互动 | 初兴：奥地利 Yosys（2013）；FOSSi 社区形成 | 高：美国 Berkeley Magic、Verilator、DARPA/UCSD OpenROAD；巴西 UFRGS 获 OpenROAD 社区贡献奖；美国 qflow（2013）、OpenRAM（2016）、OpenSTA（2018）、OpenTitan 宣布（2019） | 未见明确证据 | 未见明确证据 |
+| 2020 前 | 初兴：中国一生一芯启动（2019）；印度 VSD/VSDOpen、韩国 POSTECH 与 OpenROAD 互动 | 初兴：奥地利 Yosys（2013）；法国 GHDL（2002 起）；FOSSi 社区形成 | 高：美国 Berkeley Magic、Verilator、DARPA/UCSD OpenROAD；巴西 UFRGS 获 OpenROAD 社区贡献奖；cocotb（2013）、美国 qflow（2013）、OpenRAM（2016）、OpenSTA（2018）、OpenTitan 宣布（2019） | 未见明确证据 | 未见明确证据 |
 | 2020 | 初兴：香港媒体报道 SKY130；日本出现质疑声音 | 中：FOSSi Dial-Up 成为发布与讨论平台 | 高：SKY130、OpenLane、Open MPW、ASAP7 | 中：Tim Ansell（悉尼）主导 SKY130 发布 | 背景：埃及 AUC 的 Mohamed Shalan 团队参与 OpenLANE（ICCAD 2020 论文）及 Fault、DFFRAM 等开源 EDA（本次未取得其本人帖子） |
-| 2021 | 初兴：巴基斯坦 Ghazi-SoC 流片；日本个人上手 OpenLane | 中：FOSSi 持续报道首批班车；瑞典 Olof Kindgren 将 FuseSoC 接到 SiliconCompiler；Matt Venn（Tiny Tapeout）在 MPW3/MPW4 集成 OpenRAM 宏 | 高：多轮 MPW、OpenFASoC 数模混合流片；SSCS PICO 首届开源 Chipathon（9 国 18 队） | 未见明确证据 | 未见明确证据 |
-| 2022 | 初兴：北京、印度、巴基斯坦用户参与 TT01/TT2 | 高：Tiny Tapeout 在欧洲发起（TT01 152 个项目）；奥地利 JKU 发布 IIC-OSIC-TOOLS 容器；法国巴黎举办 FSiC 2022；瑞典 FuseSoC+OpenLANE | 高：GF180MCU 发布；课程引入 OpenROAD；SSCS PICO Chipathon 第二届；SiliconCompiler 0.9 | 初兴：Tim Ansell 分享 TT2 | 初兴：埃及 El-Minia 与 Ain Shams 组队参加 Chipathon 2022 |
-| 2023 | 初兴–中：中国团队获 AI 设计竞赛第二名；iEDA 论文与 110nm/28nm 流片；香港 ChatEDA、RTLLM；日本与韩国组队参加 SSCS Chipathon 2023；新加坡、印度关注 TT | 高：IHP 开源 PDK 发布；JKU IIC-OSIC-TOOLS 集成 IHP；丹麦 DTU 探索 Chisel + TT；巴黎 FSiC 2023；TT 持续迭代 | 高：Chip-Chat；Google MPW 累计 19 国；首届 Code-a-Chip（UMich / OpenFASoC）；智利 UTFSM/AC3E 获 Code-a-Chip；巴西、哥伦比亚组队参加 Chipathon 2023 | 初兴：UNSW Sydney 的 Hammond Pearce 任 Efabless AI 设计竞赛评委 | 背景：Efabless 预告 Mohamed Shalan 的 tinyML 讲座；埃及入选 Chipathon 2023 参赛国名单 |
-| 2024 | 中：印度 IITG OpenROAD 工作坊；以色列 Uri Shaked 的 TT5 项目 | 高：PULP 发布 Basilisk 与 Croc（MLEM）；JKU 在 TT5 验证自动化模拟版图；TT 支持数模混合；ORConf 哥德堡；瑞典 FuseSoC 2.4；欧洲开源 EDA 路线图；比利时 Sylvain Munaut 组合两批 TT 开源芯片搭出 SDR；德国 IHP Free MPW（FMD-QNC）首次 Tape-in；英国 lowRISC 宣布 OpenTitan 商业可用；法国 Silice 与瑞典 Spade 新型 HDL 上 Tiny Tapeout | 高：OpenLane 2；TT09 369 个设计；Efabless Chipalooza 推广 xschem/ngspice/CACE 模拟流程；智利 UTFSM 完成该国首颗 RISC-V 开源流片；墨西哥 Uriel Jaramillo（CINVESTAV Guadalajara）称收到该国首批用 SKY130 开源 PDK 设计的芯片（LinkedIn）；巴西 UFJF 用 Sky130 做 3T 像素研究（LinkedIn） | 初兴：UNSW Hammond Pearce 主讲 Efabless LLM 硬件设计 webinar | 未见明确证据 |
-| 2025 | 中：中国 ICS55 发布、ECOS/retroSoC；日本社区讨论 Efabless 关停；印尼约 50 人参加 Chipathon 2025 | 高：Basilisk 启动 Linux；ETH VLSI 课全面转向 Croc+IHP 开源流；丹麦 DTU 80+ 人 TT 工作坊；JKU 跨 SKY130/GF180 流片；TTIHP25a 547 个项目；FSiC 2025；LibreLane；奥地利 TU Graz Greyhound（IHP130 开源 RISC-V+FABulous eFPGA）流片回片、JKU 2025.07 镜像切换至 LibreLane 与 VACASK；英国 Michael Bell TinyQV 经 LibreLane 登 wafer.space GF180MCU；TT 全年 12 芯片/500 人工作坊；匈牙利 HUNITY 卫星搭载 Tiny Tapeout 芯片 | 中：Efabless 关停、ChipFoundry 接盘；tiny tpot 赞助；危地马拉 LADIB 拉丁美洲数字 IC 设计训练营 | 中：Tim Ansell 创立 wafer.space | 背景：LibreLane 源自埃及开发者参与的 OpenLane 2 |
-| 2026 | 高：中国 55nm 首轮班车回片；日本 OpenSUSI-MPW 49 slot 与 Code-a-Chip 获奖；印度 eChipHub–SCL；新加坡 400 人工作坊与 TapeLoop agent；中国台湾个人跑通 SKY130A 全定制模拟流程；南京大学等 arXiv:2612.35488（LLM Agent 从零写 C++ 布局布线工具）；中文社区 KlayoutClaw MCP 与 ic-eda-flow；新加坡个人开源 EEG 放大器芯片与三周 TT 工作坊；韩国 VLSI Korea 分析开源 EDA signoff 差距 | 高：丹麦 DTU 本科生用 LibreLane+ChipFoundry 首片；JKU 44GHz 开源 EDA 论文与 IHP 流片；PULP MonteBianco/TMRX/EFCL 意大利暑校；LibreLane 3.0；Agent 模拟芯片；TT 多工艺班车；拉脱维亚里加 Chipathon 2026；希腊个人 TT 设计；西班牙 BSC/UPC 64 人工作坊；葡萄牙里斯本与波尔图工作坊；芬兰坦佩雷等参与 Edu4Chip；荷兰 MOSbius 赛道 | 中：拉美 LACSS 41 人；Latch-Up 2026 加拿大；高中生 wafer.space 流片；美国 Texas A&M 举办 IEEE Open Silicon 数字 IC 流片训练营（LinkedIn）；IEEE SSCS Chipathon 2026（GF180MCUD）；危地马拉 40 人工作坊 39 个 tapeout；玻利维亚 UMSA Tiny Tapeout 训练营（秘鲁、哥伦比亚线上参加） | 中：悉尼首届 Down Underflow（2026-02-28~03-01）及澳大利亚首场开放 Tiny Tapeout 工作坊 | 初兴：尼日利亚、南非用户表达兴趣 |
+| 2021 | 初兴：巴基斯坦 Ghazi-SoC 流片；日本个人上手 OpenLane | 中：FOSSi 持续报道首批班车；瑞典 Olof Kindgren 将 FuseSoC 接到 SiliconCompiler；波兰 Antmicro 参与 SKY130 与开源 SystemVerilog 工具；Matt Venn（Tiny Tapeout）在 MPW3/MPW4 集成 OpenRAM 宏；Hazard3 开源 RISC-V 核仓库创建 | 高：多轮 MPW、OpenFASoC 数模混合流片；SSCS PICO 首届开源 Chipathon（9 国 18 队）；斯坦福 EE272B 用 SKY130 开设流片课 | 未见明确证据 | 未见明确证据 |
+| 2022 | 初兴：北京、印度、巴基斯坦用户参与 TT01/TT2 | 高：Tiny Tapeout 在欧洲发起（TT01 152 个项目）；奥地利 JKU 发布 IIC-OSIC-TOOLS 容器；法国巴黎举办 FSiC 2022；瑞典 FuseSoC+OpenLANE；波兰 Antmicro 用 OpenLane 在 SKY130 上集成 CAN 核 | 高：GF180MCU 发布；课程引入 OpenROAD；SSCS PICO Chipathon 第二届；SiliconCompiler 0.9 | 初兴：Tim Ansell 分享 TT2 | 初兴：埃及 El-Minia 与 Ain Shams 组队参加 Chipathon 2022 |
+| 2023 | 初兴–中：中国团队获 AI 设计竞赛第二名；iEDA 论文与 110nm/28nm 流片；香港 ChatEDA、RTLLM；日本与韩国组队参加 SSCS Chipathon 2023；新加坡、印度关注 TT | 高：IHP 开源 PDK 发布；JKU IIC-OSIC-TOOLS 集成 IHP；丹麦 DTU 探索 Chisel + TT；巴黎 FSiC 2023；TT 持续迭代；波兰 Antmicro 适配 OpenTitan 与 Yosys/UHDM 流程 | 高：Chip-Chat；Google MPW 累计 19 国；首届 Code-a-Chip（UMich / OpenFASoC）；智利 UTFSM/AC3E 获 Code-a-Chip；巴西、哥伦比亚组队参加 Chipathon 2023；加拿大 OpenHW Group 发布 CORE-V MCU DevKit；CMU 开设 18-224 开源芯片设计流片课 | 初兴：UNSW Sydney 的 Hammond Pearce 任 Efabless AI 设计竞赛评委 | 背景：Efabless 预告 Mohamed Shalan 的 tinyML 讲座；埃及入选 Chipathon 2023 参赛国名单 |
+| 2024 | 中：印度 IITG OpenROAD 工作坊；以色列 Uri Shaked 的 TT5 项目 | 高：PULP 发布 Basilisk 与 Croc（MLEM）；JKU 在 TT5 验证自动化模拟版图；TT 支持数模混合；ORConf 哥德堡；瑞典 FuseSoC 2.4；欧洲开源 EDA 路线图；比利时 Sylvain Munaut 组合两批 TT 开源芯片搭出 SDR；德国 IHP Free MPW（FMD-QNC）首次 Tape-in；英国 lowRISC 宣布 OpenTitan 商业可用；法国 Silice 与瑞典 Spade 新型 HDL 上 Tiny Tapeout；英国 Luke Wren 的开源 Hazard3 核用于 RP2350；Tiny Tapeout 首颗 IHP SG13G2 实验芯片 |  高：OpenLane 2；TT09 369 个设计；Efabless Chipalooza 推广 xschem/ngspice/CACE 模拟流程；智利 UTFSM 完成该国首颗 RISC-V 开源流片；墨西哥 Uriel Jaramillo（CINVESTAV Guadalajara）称收到该国首批用 SKY130 开源 PDK 设计的芯片（LinkedIn）；巴西 UFJF 用 Sky130 做 3T 像素研究（LinkedIn）；美国 GLayout 模拟版图自动化（MLCAD 2024）；Cornell C2S2 本科生开源芯片团队；美国 Tiny Tapeout 工作坊约 250 人 | 初兴：UNSW Hammond Pearce 主讲 Efabless LLM 硬件设计 webinar | 未见明确证据 |
+| 2025 | 中：中国 ICS55 发布、ECOS/retroSoC；日本社区讨论 Efabless 关停；印尼约 50 人参加 Chipathon 2025；韩国汉阳大学 Tiny Tapeout 硕士论文；印度 RVCE COE-ICAS 的 Tiny Tapeout 流片 | 高：Basilisk 启动 Linux；ETH VLSI 课全面转向 Croc+IHP 开源流；丹麦 DTU 80+ 人 TT 工作坊；JKU 跨 SKY130/GF180 流片；TTIHP25a 547 个项目；FSiC 2025；LibreLane；奥地利 TU Graz Greyhound（IHP130 开源 RISC-V+FABulous eFPGA）流片回片、JKU 2025.07 镜像切换至 LibreLane 与 VACASK；英国 Michael Bell TinyQV 经 LibreLane 登 wafer.space GF180MCU；TT 全年 12 芯片/500 人工作坊；匈牙利 HUNITY 卫星搭载 Tiny Tapeout 芯片；捷克 Tropic Square 可审计安全芯片 TROPIC01 量产 | 中：Efabless 关停、ChipFoundry 接盘；tiny tpot 赞助；危地马拉 LADIB 拉丁美洲数字 IC 设计训练营；wafer.space Run 1 上线、ChipFoundry 年度 57 次流片 | 中：Tim Ansell 创立 wafer.space | 背景：LibreLane 源自埃及开发者参与的 OpenLane 2 |
+| 2026 | 高：中国 55nm 首轮班车回片；日本 OpenSUSI-MPW 49 slot 与 Code-a-Chip 获奖；印度 eChipHub–SCL；新加坡 400 人工作坊与 TapeLoop agent；中国台湾个人跑通 SKY130A 全定制模拟流程；南京大学等 arXiv:2612.35488（LLM Agent 从零写 C++ 布局布线工具）；中文社区 KlayoutClaw MCP 与 ic-eda-flow；新加坡个人开源 EEG 放大器芯片与三周 TT 工作坊；韩国 VLSI Korea 分析开源 EDA signoff 差距；巴基斯坦个人 OpenLane 2 流程；斯里兰卡 UNIC-CASS PLL 团队 | 高：丹麦 DTU 本科生用 LibreLane+ChipFoundry 首片；JKU 44GHz 开源 EDA 论文与 IHP 流片；PULP MonteBianco/TMRX/EFCL 意大利暑校；LibreLane 3.0；Agent 模拟芯片；TT 多工艺班车；拉脱维亚里加 Chipathon 2026；希腊个人 TT 设计；西班牙 BSC/UPC 64 人工作坊；葡萄牙里斯本与波尔图工作坊；芬兰坦佩雷等参与 Edu4Chip；荷兰 MOSbius 赛道；波兰 Antmicro Topwrap 与 Verilator 改进；捷克 Tropic Square 公开 TROPIC01 开放 RTL；德国 18 名高中生 LLM 辅助 Tiny Tapeout 设计案例；英国谢菲尔德 120+ 人 TT 工作坊、慕尼黑 Design Your Chip、KIT TT 工作坊、EPFL AION | 中：拉美 LACSS 41 人；Latch-Up 2026 加拿大；高中生 wafer.space 流片；美国 Texas A&M 举办 IEEE Open Silicon 数字 IC 流片训练营（LinkedIn）；IEEE SSCS Chipathon 2026（GF180MCUD）；危地马拉 40 人工作坊 39 个 tapeout；玻利维亚 UMSA Tiny Tapeout 训练营（秘鲁、哥伦比亚线上参加）；伯克利 EECS151 Tapeout 学生课程计划用 SKY130 流片；多伦多大学 UofT ASIC、Chipalooza #2/#3 模拟 IP 流片、Brown/Michigan ReLay | 中：悉尼首届 Down Underflow（2026-02-28~03-01）及澳大利亚首场开放 Tiny Tapeout 工作坊 | 初兴：尼日利亚、南非用户表达兴趣 |
 
 ### 2.3 地图制作建议
 - 气泡定位建议用国家质心；跨国组织（FOSSi、Tiny Tapeout）可放在其活动/总部所在地，并在图例注明。
 - 2025–2026 年亚洲气泡应明显增大，依据：ICS55/ECOS、OpenSUSI、eChipHub–SCL、新加坡工作坊。
 - 非洲与大洋洲多数年份缺乏可核实数据，建议用空心或最浅色表示“数据不足”，而不是“无活动”。
-- 2026 年大洋洲可标为“中”：悉尼 Down Underflow 与澳大利亚首场开放 Tiny Tapeout 工作坊。2022–2026 年阿根廷/乌拉圭、哥伦比亚、巴西（2023 起）、危地马拉、玻利维亚、秘鲁，以及 2023–2024 年智利、2026 年拉脱维亚、希腊、葡萄牙、芬兰、荷兰、匈牙利为新增或补充的国家点，气泡宜小，并在图注标明证据类型（竞赛获奖、会议/工作坊、个人设计）。
+- 2026 年大洋洲可标为“中”：悉尼 Down Underflow 与澳大利亚首场开放 Tiny Tapeout 工作坊。2022–2026 年阿根廷/乌拉圭、哥伦比亚、巴西（2023 起）、危地马拉、玻利维亚、秘鲁，以及 2023–2024 年智利、2026 年拉脱维亚、希腊、葡萄牙、芬兰、荷兰、匈牙利，以及 2021–2026 年波兰（Antmicro）与 2025–2026 年捷克（Tropic Square），以及 2026 年斯里兰卡（UNIC-CASS PLL 团队）和巴基斯坦（个人 OpenLane 2 流程）为新增或补充的国家点，气泡宜小，并在图注标明证据类型（竞赛获奖、会议/工作坊、个人设计）。
 
 ---
 
@@ -236,6 +254,9 @@
 - **日期**：早年起源（持续维护） ｜ **分类**：[EDA] ｜ **作者/机构**：Sorbonne Université / LIP6（法国巴黎）
   - **来源**：[Web] https://github.com/lip6/coriolis
   - **要点**：法国索邦大学 LIP6 实验室维护的 **Coriolis Open EDA Tool**：自由 VLSI 数据库与布局布线工具，与老牌符号版图工具链 Alliance（lip6/alliance）一脉相承，是欧洲历史最悠久的开源物理设计工具之一。
+- **日期**：2002 起（Awesome HDL 记载） ｜ **分类**：[EDA] ｜ **作者/机构**：Tristan Gingold（GHDL 维护者）
+  - **来源**：[Web] https://hdl.github.io/awesome/items/ghdl/
+  - **要点**：Awesome HDL 条目：GHDL 是开源 VHDL 分析、编译、仿真与（实验性）综合工具，由 Tristan Gingold 维护，GPL-2.0-or-later，“Since 2002”；支持 VHDL 1987/1993/2002 与部分 2008，并列出 ghdl-yosys-plugin（基于 GHDL 的 VHDL 综合插件）。Antmicro 2022 年的 SKY130 ASIC 项目即用 GHDL yosys 插件把 VHDL CAN 核转换为 Verilog（见 2022 年波兰小节）。
 
 #### 美洲
 
@@ -279,6 +300,12 @@
 - **日期**：2019-11（项目宣布） ｜ **分类**：[个人/社区] [流片平台] ｜ **作者/机构**：Google / lowRISC 与合作伙伴
   - **来源**：[Web] https://opentitan.org/history/
   - **要点**：OpenTitan 官方历史页：Google 于 2018 年与 lowRISC 及合作伙伴启动 OpenTitan 项目，目标是完全透明、可信的安全硅平台；时间线列出 2019 年 11 月 “Start of OpenTitan — OpenTitan, the First Transparent Silicon Root of Trust, announced”。
+- **日期**：2013-06-12（首次公开提交） ｜ **分类**：[EDA] ｜ **作者/机构**：cocotb 项目（Philipp Wagner 等维护）
+  - **来源**：[Web] https://www.cocotb.org/2023/06/12/10-years-of-cocotb.html
+  - **要点**：cocotb 十周年回顾：基于 Python 协程的协同仿真测试平台框架，用 Python 编写 VHDL 与 SystemVerilog RTL 的验证代码；“cocotb had its first public commit on June 12, 2013”。此后成为 Tiny Tapeout 等开源芯片流程中常用的开源验证工具。
+- **日期**：2013-06-12（GitHub 仓库创建） ｜ **分类**：[EDA] ｜ **作者/机构**：cocotb/cocotb
+  - **来源**：[Web] https://github.com/cocotb/cocotb
+  - **要点**：cocotb 仓库： “cocotb: Python-based chip (RTL) verification”，BSD-3-Clause，GitHub 创建时间 2013-06-12。
 
 ##### 巴西
 - **日期**：2019-09-06 ｜ **分类**：[EDA] [教育/学术] ｜ **作者/机构**：OpenROAD 项目 / UFRGS
@@ -433,6 +460,19 @@
   - **来源**：https://x.com/OlofKindgren/status/1472545553208811523
   - **要点**：预览把 FuseSoC 作为 SiliconCompiler 前端的方案：FuseSoC 继续管理 IP 库，同时可以面向更多 ASIC 流程。瑞典的 FuseSoC 包管理器由此接入开源 ASIC 编译流程。
 
+##### 波兰
+- **日期**：2021-09-16 ｜ **分类**：[EDA] ｜ **作者/机构**：Antmicro（波兰）/ Google Open Source Blog
+  - **来源**：[Web] https://opensource.googleblog.com/2021/09/open-source-systemverilog-tools-in-asic-design.html
+  - **要点**：Antmicro 撰文介绍 CHIPS Alliance 中的开源 SystemVerilog 生态：由 Google 与 Antmicro 牵头开发 Verible、Surelog、UHDM 与 sv-tests，并与 Yosys、Verilator 集成（在 SymbiFlow 项目下），这些项目正移交 CHIPS Alliance。
+- **日期**：2021-12-13 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：Antmicro（波兰）
+  - **来源**：[Web] https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle
+  - **要点**：“Software-driven ASIC prototyping using the open source SkyWater Shuttle”：回顾 SKY130 发布时 Antmicro 负责开发 PDK 自动整理与文档工具；介绍 Google 资助、Efabless 运营的 Open MPW 班车，以及与 Google、Efabless、SkyWater 合作让班车设计使用 LiteX、Renode 等软件驱动的硬件开发工具。
+
+##### 英国
+- **日期**：2021-05-22（GitHub 仓库创建） ｜ **分类**：[个人/社区] [开源 IP] ｜ **作者/机构**：Luke Wren（Wren6991，Cambridge, England）
+  - **来源**：[Web] https://github.com/Wren6991/Hazard3
+  - **要点**：开源三级流水线 RISC-V 处理器 **Hazard3** 仓库（“3-stage RV32IMACZb* processor with debug”，Apache-2.0，GitHub 创建于 2021-05-22）；README 建议 ASIC 流片使用 stable 分支。该核后来用于 Raspberry Pi RP2350（见 2024 年英国小节）。
+
 #### 美洲
 
 ##### 美国
@@ -460,6 +500,9 @@
 - **日期**：2021-12-30 ｜ **分类**：[EDA] ｜ **作者/机构**：OpenROAD / University of Waterloo（Andrew Kennings）
   - **来源**：https://x.com/openroad_eda/status/1476353771277938688
   - **要点**：感谢加拿大 University of Waterloo 的 Andrew Kennings 教授为 OpenROAD 贡献新的 Detailed Placement Optimizer（DPO）。（贡献者来自加拿大）
+- **日期**：2021 年春季学期 ｜ **分类**：[教育/学术] [PDK] ｜ **作者/机构**：Stanford University EE272B（Priyanka Raina）
+  - **来源**：[Web] https://priyanka-raina.github.io/ee272b-spring2021/
+  - **要点**：斯坦福 EE272B “Design Projects in VLSI Systems II”（2020-2021 春季，Priyanka Raina 授课）：学生两人一组设计并流片自己的数字/模拟/数模混合芯片，“tape it out in the open-source SkyWater 130 nm technology”；通过 Efabless chipIgnite MPW 班车流片（caravel 载具，100 颗封装芯片与 5 块板）；模拟流程使用 xschem、ngspice、magic、netgen，数字流程使用 OpenLane 或基于 mflowgen 的（以商业工具为主的）流程。
 
 #### 大洋洲
 - 本年度未检索到可核实的大洋洲条目。
@@ -553,6 +596,11 @@
   - **来源**：[LinkedIn] https://www.linkedin.com/pulse/waveform-display-xschem-stefan-schippers
   - **要点**：LinkedIn 文章 “Waveform display with Xschem”：作者称开发 Xschem（开源 VLSI/ASIC 原理图编辑器）以来一直难以找到合适的波形查看器，因此把波形显示直接做进 Xschem，SPICE 仿真数据可直接在原理图中查看，图形配置随原理图保存，模拟与数字数据（含总线）均可显示。
 
+##### 波兰
+- **日期**：2022-12-01 ｜ **分类**：[EDA] [PDK] ｜ **作者/机构**：Antmicro（波兰）
+  - **来源**：[Web] https://antmicro.com/blog/2022/12/open-source-can-core-for-a-custom-asic/
+  - **要点**：“Adapting an open source CAN core for a custom ASIC”：在一个面向 SkyWater 130nm 的商业项目中，Antmicro 用 OpenLane 流程与 Caravel 集成基于捷克技术大学（CTU）CAN FD 控制器的 MIT 许可 VHDL IP；用 GHDL yosys 插件把 VHDL 转为 Verilog，并用 Migen 开发 Wishbone 封装，再用 Renode 与 Verilator 搭建测试环境。
+
 #### 美洲
 
 ##### 美国
@@ -586,6 +634,9 @@
 - **日期**：2022-12-03 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：Efabless
   - **来源**：https://x.com/efabless/status/1598749774140047360
   - **要点**：“Submit your Tiny Tapeout design on GF180!” 并提供 GF180 开源 Slack 频道，说明 TT 计划向 GF180MCU 扩展。
+- **日期**：2022 年春季学期 ｜ **分类**：[教育/学术] [PDK] ｜ **作者/机构**：Stanford University EE372（Priyanka Raina）
+  - **来源**：[Web] https://priyanka-raina.github.io/ee372-spring2022/
+  - **要点**：斯坦福 EE372（原 EE272B）“Design Projects in VLSI Systems II”：学生两人一组提出芯片方案，生成版图并进行物理验证，“finally tape it out in the open-source SkyWater 130 nm technology”，通过 Efabless chipIgnite MPW 班车；存储器可选 OpenRAM SRAM 宏或 DFFRAM 编译器。
 
 ##### 阿根廷 / 乌拉圭（与智利联合组队）
 - **日期**：2022-11-15（IEEE SSCM 刊出） ｜ **分类**：[教育/学术] [模拟/数模混合] ｜ **作者/机构**：IEEE Solid-State Circuits Magazine（SSCS PICO Chronicles）
@@ -727,6 +778,11 @@
   - **来源**：https://x.com/fossifoundation/status/1690995250100088832
   - **要点**：ORConf 2023 亮点预告：Davide Rossi（@duav_red）回顾 PULP Platform 十年历程，与 Andrew Kahng（OpenROAD）同场。
 
+##### 波兰
+- **日期**：2023-03-24 ｜ **分类**：[EDA] [个人/社区] ｜ **作者/机构**：Antmicro（波兰）
+  - **来源**：[Web] https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development
+  - **要点**：“Adapting OpenTitan for open source FPGA prototyping and tooling development”：Antmicro 与 Google 在 CHIPS Alliance 内合作，用 Surelog 与 UHDM SystemVerilog 前端扩展 Yosys；为 OpenTitan 增加可生成适配普通 FPGA 开发板的 custom-tiny 配置，并推动该配置在全开源 Yosys/UHDM 流程中可用。
+
 #### 美洲
 
 ##### 美国
@@ -772,11 +828,17 @@
 - **日期**：2023-11-08（arXiv 提交；DAC 2024） ｜ **分类**：[Agent+IC] ｜ **作者/机构**：New York University、UNSW、University of Calgary（Shailja Thakur、Jason Blocklove、Hammond Pearce、Benjamin Tan、Siddharth Garg、Ramesh Karri）
   - **来源**：[Web] https://arxiv.org/abs/2311.04887
   - **要点**：论文 “AutoChip: Automating HDL Generation Using LLM Feedback”：自称首个反馈驱动、全自动利用 LLM 生成 HDL 的方法，将对话式 LLM 与 Verilog 编译器和仿真输出结合迭代生成模块；在 HDLBits 的设计提示与测试平台上评估，加入最新编译/仿真反馈后通过 89.19% 的测试用例，比 zero-shot 高 24.2%；评估脚本与数据集开源。
+- **日期**：2023-08-09 ｜ **分类**：[教育/学术] ｜ **作者/机构**：Carnegie Mellon University ECE（Anish Singhani，指导教师 Prof. Bill Nace）
+  - **来源**：[Web] https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html ／ [Web] https://github.com/asinghani/open-eda-course
+  - **要点**：CMU ECE 新闻介绍新课程 “Introduction to Open-Source FPGA and ASIC Chip Design”：2023 年春季首次开设，27 名学生（从大一到博士），用 Yosys、cocotb、Verilator 与 OpenLane 设计验证，期末每位学生提交芯片送 SkyWater 制造。课程仓库说明：课程编号 18-224 “Intro to Open Source Chip Design”，学生设计经多路复用合并到同一颗芯片，通过 ChipIgnite 班车送 SkyWater 制造；2022 年秋季曾开设实验性工作坊版本。
 
 ##### 加拿大
 - **日期**：2023-01-26 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Winston Tang（@winsontang，Vancouver）
   - **来源**：https://x.com/winsontang/status/1618360444695244800
   - **要点**：分享“Designing My Own ASIC with Tiny Tapeout”。
+- **日期**：2023-08-16 ｜ **分类**：[个人/社区] [流片平台] ｜ **作者/机构**：OpenHW Group（加拿大渥太华）
+  - **来源**：[Web] https://riscv.org/blog/openhw-group-announces-tape-out-of-risc-v-based-core-v-mcu-development-kit-for-iot-built-with-open-source-hardware-software/ ／ [Web] https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html
+  - **要点**：OpenHW Group 宣布 CORE-V MCU 开发套件（DevKit）开放订购：包含集成 CORE-V MCU 的开源 PCB、带 Eclipse IDE 的 SDK 与 AWS IoT ExpressLink 连接。DevKit 文档说明 CORE-V MCU 是 OpenHW 社区开发的 ASIC，“fabricated in Global Foundry’s 22FDX process”，基于 CV32E40P 嵌入式 RISC-V 核。（注：22FDX 为商业工艺，文档未说明是否使用开源 EDA。）
 
 ##### 哥伦比亚
 - **日期**：2023-11-17（IEEE SSCM 刊出） ｜ **分类**：[教育/学术] ｜ **作者/机构**：IEEE Solid-State Circuits Magazine（SSCS PICO Chronicles）
@@ -835,6 +897,11 @@
   - **来源**：https://x.com/goufpeera2/status/1821032677962809776
   - **要点**：转发“Build Your First Chip with Tiny Tapeout”网络研讨会视频。
 
+##### 中国香港
+- **日期**：2024-05-24（arXiv v1，UTC 2024-05-23 提交；作者含香港大学、UT Austin） ｜ **分类**：[Agent+IC] [模拟/数模混合] ｜ **作者/机构**：Yao Lai、Ping Luo（香港大学）与 David Z. Pan（UT Austin）等
+  - **来源**：[Web] https://arxiv.org/abs/2405.14918
+  - **要点**：论文 *AnalogCoder: Analog Circuit Design via Training-Free Code Generation*：自称首个通过 Python 代码生成设计模拟电路的免训练 LLM agent，带反馈增强流程与领域提示，并建立电路工具库保存成功设计作为可复用子电路；在基准上成功设计 20 个电路，比标准 GPT-4o 多 5 个。
+
 #### 欧洲
 
 ##### 西班牙
@@ -875,6 +942,9 @@
 - **日期**：2024-02-13 ｜ **分类**：[个人/社区] [流片平台] ｜ **作者/机构**：lowRISC C.I.C.（Cambridge, England）
   - **来源**：[Web] https://lowrisc.org/news/opentitan-commercial-availability/
   - **要点**：lowRISC 与 OpenTitan 联盟宣布 OpenTitan 成为首个达到商业可用、拿到已验证芯片的开源芯片项目；联盟成员包括 Google、Winbond、Nuvoton、zeroRISC、Rivos、Western Digital、Seagate、ETH Zurich 与 Giesecke+Devrient。新闻稿并提到 2023 年 6 月完成首次离散硅片流片。
+- **日期**：2024-09-25 ｜ **分类**：[个人/社区] [开源 IP] ｜ **作者/机构**：Luke Wren（Raspberry Pi）
+  - **来源**：[Web] https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/
+  - **要点**：“RISC-V on Raspberry Pi Pico 2”：RP2350 上的 Hazard3 RISC-V 核由 Raspberry Pi 的 Luke Wren 在业余时间设计并开源，任何人都可以下载设计文件；Hazard3 是其为 RISCBoy 游戏机设计的五级流水线 Hazard5 的分支，面向微控制器场景做了产品化，全部用 Yosys、nextpnr、GTKWave 等开源工具构建。
 
 ##### 瑞士
 - **日期**：2024-05-06 ｜ **分类**：[PDK] ｜ **作者/机构**：@wladek60（Commugny）
@@ -955,6 +1025,11 @@
   - **来源**：[Web] https://hackster.io/news/sylvain-munaut-combines-two-tiny-tapeout-projects-to-create-an-open-silicon-software-defined-radio-0bc2981b3ff3
   - **要点**：将两批 Tiny Tapeout（SKY130）上的社区开源芯片——Carsten Wulff 在 TT06 流片的 8-bit SAR ADC 与 Kolos Koblász 在 TT07 流片的 RF 混频器——与 Glasgow USB 接口及 GNU Radio 软件组合，搭出一套可用的全开源硅片软件定义无线电（SDR）演示系统。
 
+##### 欧洲（Tiny Tapeout 官方）
+- **日期**：2024-08-10 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：Tiny Tapeout
+  - **来源**：[Web] https://tinytapeout.com/news/ihp-pdk-partnership/
+  - **要点**：“First experimental tapeout on IHP SG13G2 process”：Tiny Tapeout 开始支持 IHP 130nm BiCMOS PDK，计划两颗测试芯片，首个公开班车定于 2025 年年中；首颗 IHP SG13G2 实验芯片含 24 个 Tiny Tapeout 用户设计（多个 RISC-V 核、USB CDC、VGA 项目、AY-3-8913 PSG 复刻与小型 FPGA 设计），整颗芯片以 Apache 2.0 开源；感谢 SwissChips 与 ETH Zürich 支持。
+
 #### 美洲
 
 ##### 美国
@@ -982,6 +1057,21 @@
 - **日期**：2024-11-15 ｜ **分类**：[流片平台] ｜ **作者/机构**：Zero to ASIC Course
   - **来源**：[Web] https://zerotoasiccourse.com/post/tinytapeout09/
   - **要点**：TT09 以 95% 利用率截止，369 个设计来自 21 个国家；数字项目包括 Atari 2600、多种 CPU 与 SDR，模拟项目包括 PLL、运放、ADC、DAC、TDC；美国工作坊吸引 250+ 人参加。
+- **日期**：2024-08-20（arXiv v1） ｜ **分类**：[Agent+IC] ｜ **作者/机构**：NVIDIA（Nathaniel Pinckney、Mingjie Liu 等）与 Cornell University（Christopher Batten）
+  - **来源**：[Web] https://arxiv.org/abs/2408.11053
+  - **要点**：论文 *Revisiting VerilogEval: A Year of Improvements in Large-Language Models for Hardware Code Generation*：在改进后的 VerilogEval 基准上评估 VerilogEval 发布以来的新模型；GPT-4o 在规格到 RTL 任务上通过率 63%，开源 Llama3.1 405B 为 58%，领域专用的 RTL-Coder 6.7B 为 34%。
+- **日期**：2024-09-09~11（MLCAD 2024） ｜ **分类**：[模拟/数模混合] [Agent+IC] [EDA] ｜ **作者/机构**：University of Michigan（Ali Hammoud、Chetanya Goyal 等）
+  - **来源**：[Web] https://ieeexplore.ieee.org/document/10740211
+  - **要点**：MLCAD 2024 论文 *Human Language to Analog Layout Using GLayout Layout Automation Framework*：GLayout 把模拟版图转成富有表达力、与工艺无关的紧凑文本表示，通过微调与 RAG 上下文学习让 LLM 理解模拟版图；用不到 50 个不同电路的数据集训练 3.8B、7B、22B 参数的量化 LLM，22B 模型完成评估集 70% 的任务，44% 的评估通过 DRC 与 LVS，已验证正确的模块最多 4 个晶体管。
+- **日期**：2024-05-06 ｜ **分类**：[教育/学术] ｜ **作者/机构**：Cornell Custom Silicon Systems（C2S2；指导教师 Christopher Batten、Hunter Adams）
+  - **来源**：[Web] https://news.cornell.edu/stories/2024/05/students-revive-classic-microchip-fabrication-open-source-tools
+  - **要点**：Cornell Chronicle：过去两年，本科生项目团队 C2S2 用新兴开源硬件设计、测试并制造自己的芯片，与 Cornell 鸟类学实验室合作开发为雌性鸦科鸟类记录叫声的轻量低功耗芯片；通过 Efabless 在大型本土代工厂的小批量中分得部分面积；团队负责人 Aidan McNay 称“we have almost taped out four chips”；团队现有 25 名成员。
+- **日期**：2024-11-06 ｜ **分类**：[模拟/数模混合] [流片平台] ｜ **作者/机构**：Tiny Tapeout（Matt Venn）
+  - **来源**：[Web] https://tinytapeout.com/news/analog-infrastructure/
+  - **要点**：“TT06 analog infrastructure confirmed working”：Matt Venn 的首个数模混合设计产生锯齿波，证明 TT06 的模拟基础设施可以工作，TT06、TT07、TT08 上的模拟设计者可以在 Tiny Tapeout 硅片上构建和测试模拟电路。
+- **日期**：2024-11-10 ｜ **分类**：[教育/学术] [个人/社区] ｜ **作者/机构**：Tiny Tapeout
+  - **来源**：[Web] https://tinytapeout.com/news/usa-events/
+  - **要点**：“USA Workshops - 250 People Tape Out”：Tiny Tapeout 在美国与 Hackaday Supercon、UCSD、Stanford 合作举办工作坊，共约 250 人参加，多数成功完成 tapeout；Pasadena 的 Hackaday Supercon 工作坊 40 人满员，参与者提交 60 多个 tapeout，平均评分 4.7/5；感谢 UCSD、Efabless、Precision Innovation 与 IEEE 赞助。
 
 ##### 加拿大
 - **日期**：2024-09-23 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Winston Tang（Vancouver）
@@ -1049,6 +1139,12 @@
 - **日期**：2025-03-02 ｜ **分类**：[流片平台] ｜ **作者/机构**：cnx-software（@cnxsoft）
   - **来源**：https://x.com/cnxsoft/status/1896129932813861154
   - **要点**：“eFabless has closed. No more custom chips for small projects.”
+- **日期**：2025-03-19（arXiv；会议为 ICCAD 2024） ｜ **分类**：[Agent+IC] ｜ **作者/机构**：香港科技大学（Shang Liu、Zhiyao Xie 等）
+  - **来源**：[Web] https://arxiv.org/abs/2503.15112
+  - **要点**：论文 *OpenLLM-RTL: Open Dataset and Benchmark for LLM-Aided Design RTL Generation*：介绍 RTLLM 2.0（扩展到 50 个手工编写的设计，每个提供设计描述、测试用例与正确 RTL）、评估 LLM 生成 RTL 断言能力的 AssertEval（18 个设计），以及含 8 万条指令-代码样本的 RTLCoder-Data，并发布经功能验证的 7 千条高质量样本。
+- **日期**：2025-08-04（arXiv v1） ｜ **分类**：[Agent+IC] [模拟/数模混合] ｜ **作者/机构**：香港大学、UT Austin、香港中文大学（Yao Lai、David Z. Pan、Bei Yu、Ping Luo 等）
+  - **来源**：[Web] https://arxiv.org/abs/2508.02518
+  - **要点**：论文 *AnalogCoder-Pro: Unifying Analog Circuit Generation and Optimization via Multi-modal LLMs*：多模态 LLM 框架，用仿真错误信息与波形图像进行诊断-修复反馈，从目标规格生成电路拓扑并提取参数，再用贝叶斯优化完成器件尺寸设计；在覆盖 13 类电路的基准上成功设计 28 个电路。
 
 ##### 日本
 - **日期**：2025-03-02 ｜ **分类**：[流片平台] ｜ **作者/机构**：@arutema47
@@ -1074,6 +1170,16 @@
   - **来源**：[LinkedIn] https://www.linkedin.com/posts/abdillahaziz_ieee-sscs-pico-chipathon-2025-personal-activity-7410239597269454848-mx_w
   - **要点**：“IEEE SSCS PICO Chipathon 2025: Personal Retrospective”：竞赛 2025 年 6 月开始；约 300 名参与者中约 50 名是印尼人（主要来自 ITB 与 ITS），提案阶段约 40 名印尼人分属 14 支队伍，最终 26 名印尼人、8 支队伍获得流片资格；其 GenYZ 团队用 gLayout 设计面向 EEG 信号的斩波开关阵列仪表放大器（目标 4 通道）。（日期由 LinkedIn activity ID 换算）
 
+##### 印度
+- **日期**：2025-09-22（LinkedIn，按 activity ID 换算） ｜ **分类**：[教育/学术] ｜ **作者/机构**：Dr. Shylashree N（RV College of Engineering, Bengaluru，COE-ICAS 协调人）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/dr-shylashree-n-1a9504148_tinytapeout-semiconductors-vlsi-activity-7375564492128071680-gBsZ
+  - **要点**：班加罗尔 RV College of Engineering 电子与通信工程系集成电路与系统卓越中心（COE-ICAS）宣布通过 Tiny Tapeout 完成 17 次流片：Tiny Tapeout SKY 25a（2025）11 个设计（如 Trivium 流密码、SRAM BIST、DMA 控制器、自定义 ALU）；Tiny Tapeout 10（2025）2 个（16 位对数近似浮点乘法器、4 位 SAR ADC）；Tiny Tapeout 8（2024）2 个；Tiny Tapeout 7（2023，2024 年收到开发板）2 个。
+
+##### 韩国
+- **日期**：2025-08（硕士论文） ｜ **分类**：[教育/学术] ｜ **作者/机构**：이동준（Lee Dong-jun），한양대학교 공학대학원，指导教师 한재덕
+  - **来源**：[Web] https://www.riss.kr/search/detail/DetailView.do?p_mat_type=be54d9b8bc7cdb09&control_no=e185086e47fc12c2ffe0bdc3ef48d419&keyword=
+  - **要点**：韩国汉阳大学工学大学院硕士论文《Tiny Tapeout을 활용한 디지털 회로 설계 및 적합성 검증》（Design and Suitability Evaluation of Digital Circuits Using the Tiny Tapeout，2025.8）：用 Tiny Tapeout 设计基于 FSM 的数字电路，完成到流片前一步的全部流程，并用自建自动验证系统与基于 Verilog 的 EDA 验证工具评估；结论是仅用开源工具、不依赖昂贵商业 EDA 也能完成电路设计。
+
 #### 欧洲
 
 ##### 西班牙
@@ -1097,6 +1203,15 @@
 - **日期**：2025-11-17 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Tiny Tapeout
   - **来源**：https://x.com/tinytapeout/status/1990430628920074358
   - **要点**：“Our 6th community built #TinyTapeout chip is heading into Low Earth Orbit”，即 SpASICs 太空任务。
+- **日期**：2025-06-26 ｜ **分类**：[流片平台] ｜ **作者/机构**：Tiny Tapeout / ChipFoundry
+  - **来源**：[Web] https://tinytapeout.com/news/sky130-confirmed/
+  - **要点**：“ChipFoundry Sky130 Shuttle Confirmed”：ChipFoundry 9 月的 Sky130 班车（ChipCreate MPW CC2509）确认开跑；Tiny Tapeout 首次允许 4 个 tile 高的设计，并首次同时开放两个班车。
+- **日期**：2025-08-01 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：Tiny Tapeout / Tillitis AB
+  - **来源**：[Web] https://tinytapeout.com/news/tillitis-globalfoundries/
+  - **要点**：“Tillitis AB sponsors GlobalFoundries 180MCU development for Tiny Tapeout”：FSiC 2025 上宣布 Tillitis AB 赞助把 GF180MCU 引入 Tiny Tapeout 生态，分 4 个工作包，前两个已启动（最小可行芯片走通提交流程；数字专用最小可行 Tiny Tapeout 芯片，预计 2025 年 10–11 月经 wafer.space）；wafer.space、IEEE EDS 与 Synopsys 提供支持信。
+- **日期**：2025-09-26 ｜ **分类**：[流片平台] ｜ **作者/机构**：Tiny Tapeout
+  - **来源**：[Web] https://tinytapeout.com/news/wafer-space-partnership/
+  - **要点**：“Wafer.space - new silicon fabrication partner”：Tim Ansell 创立新加坡注册的 wafer.space，填补 Efabless 2025 年初关停后的空缺；$7,000 可获得 1,000 颗成品芯片（裸片或 CoB）；Tiny Tapeout 在 Tillitis 与 Wit 支持下移植 GF180MCU，预计 2026 年年中可订购 GF180 芯片，GF180 上密度约为 SKY130 的一半。
 
 ##### 瑞士
 - **日期**：2025-02-07 ｜ **分类**：[教育/学术] [PDK] ｜ **作者/机构**：PULP Platform（ETH Zürich & University of Bologna）
@@ -1168,6 +1283,12 @@
 - **日期**：2025-08-18 ｜ **分类**：[EDA] ｜ **作者/机构**：Mohamed Gaber（LinkedIn 账号 nnod）
   - **来源**：[LinkedIn] https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2
   - **要点**：“Announcing the Release of LibreLane”：称 LibreLane 是 “the community-driven successor to the world's most popular open-source silicon flow”，提到前雇主关停后 6 个月的不确定期；感谢 FOSSi Foundation 同事尤其是 Leo Moser 在 Efabless 关停后协助维护流程，感谢 Efabless 时期的 Mohamed Shalan 与 Kareem Farid，以及 Silimate 的 Ann Wu 与 Akash Levy。所附 FOSSi Foundation 帖称 LibreLane 是 2019 年风靡的 OpenLane ASIC 实现流程的继任者。（日期由 LinkedIn activity ID 换算）
+- **日期**：2025-04-06（GitHub 仓库创建） ｜ **分类**：[PDK] [EDA] ｜ **作者/机构**：Mohamed Gaber（donn）/ FOSSi Foundation
+  - **来源**：[Web] https://github.com/fossi-foundation/ciel ／ [Web] https://pypi.org/project/ciel/
+  - **要点**：Ciel：开源 PDK 版本管理器（“Open-source PDK version manager”），PyPI 描述为面向 open_pdks 格式 PDK 的构建与版本管理工具，作者 Mohamed Gaber，Apache-2.0；其前身为 Efabless 的 Volare（sky130 与 gf180mcu 开源 PDK 的版本管理与构建工具），JKU 的 IIC-OSIC-TOOLS 2025.07 已从 Volare 切换到 Ciel。
+- **日期**：2025-05-22 ｜ **分类**：[模拟/数模混合] [Agent+IC] ｜ **作者/机构**：Wladek Grabinski（LinkedIn）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/wladekgrabinski_36704743685971-activity-7331286248688402432-D_vw
+  - **要点**：介绍 GLayout 在模拟版图自动化上的创新：紧凑的文本表示 “strict syntax”；基于 GDSFactory、与 PDK 无关的 Python API；用三步流程把人类语言翻译成版图的 LLM 方法；开源框架与评估基准。转述的研究说明：22B 参数模型完成 70% 的评估任务，44% 的评估通过 DRC 与 LVS。（日期由 LinkedIn activity ID 换算；作者国家未注明，沿用前文将其 LinkedIn 帖归入 FOSSi 小节的做法）
 
 ##### 奥地利
 - **日期**：2025-01-21 ｜ **分类**：[模拟/数模混合] [教育/学术] ｜ **作者/机构**：@wladek60 / JKU（Jakob Ratschenberger & Harald Pretl）
@@ -1202,6 +1323,17 @@
   - **来源**：[Web] https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop
   - **要点**：2025 年 2 月 15 日，DTU Compute 在丹麦 Lyngby 首次联合 Tiny Tapeout 举办 4 小时动手芯片设计工作坊，吸引 80+ 名学生、IT 从业者与教授参加；Martin Schoeberl 称 Tiny Tapeout 是芯片设计教育的“game changer”。
 
+##### 捷克
+- **日期**：2025-06-19 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Pavol Rusnak（SatoshiLabs / Trezor）
+  - **来源**：https://x.com/PavolRusnak/status/1935668056493023548
+  - **要点**：“Yes, it’s a TROPIC01 chip wafer! Come and talk to the @tropicsquare team at the @satoshilabs booth. @BTCPrague #btcprague”：在 BTC Prague 2025 展示捷克 Tropic Square 的 TROPIC01 安全芯片晶圆。
+- **日期**：2025-10-06 ｜ **分类**：[个人/社区] [流片平台] ｜ **作者/机构**：Tropic Square（捷克布拉格）
+  - **来源**：[Web] https://tropicsquare.com/news-and-events/tropic01-the-future-proof-secure-element-now-in-full-production-and-available-worldwide
+  - **要点**：新闻稿：TROPIC01 进入全面量产并全球供货；称其为本年度早些时候发布、被称为业界首款“open, auditable, and continuously tested secure chip”的安全芯片，团队在六个月内从工程样品推进到量产发货；不同于受 NDA 限制的传统安全芯片，TROPIC01 文档公开。
+- **日期**：2025-10-17（GitHub 仓库创建） ｜ **分类**：[个人/社区] ｜ **作者/机构**：tropicsquare/tropic01
+  - **来源**：[Web] https://github.com/tropicsquare/tropic01
+  - **要点**：TROPIC01 主仓库 README：TROPIC01 是围绕 RISC-V 核与名为 SPECT 的定制密码协处理器构建的可审计安全芯片；“The hardware RTL, firmware source, and security architecture are open for review and audit”；公开内容包括 SystemVerilog RTL（tropic01-rtl）、应用固件、内部 SDK、SPECT 编译器与固件；引导加载程序因与硅 IP 供应商的法律问题暂不能公开。
+
 #### 美洲
 
 ##### 美国
@@ -1235,6 +1367,9 @@
 - **日期**：2025-12-31 ｜ **分类**：[EDA] [教育/学术] ｜ **作者/机构**：nanoHUB（Purdue University）
   - **来源**：https://x.com/nanoHUBnews/status/2006092928993595881
   - **要点**：将 LibreLane 引入 nanoHUB 的 Chipshub 平台，称其为模块化开源 ASIC 设计基础设施，提供云端可访问的 RTL-to-GDS 流程。
+- **日期**：2025-12-18（LinkedIn，按 activity ID 换算） ｜ **分类**：[流片平台] ｜ **作者/机构**：ChipFoundry（LinkedIn 公司页）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/chipfoundry_semiconductors-chipdesign-asic-activity-7407107844509982720-e5vz
+  - **要点**：“ChipFoundry 2025 Year in Review”：自 5 月开始运营以来，下半年两个班车共完成 57 次成功流片（tapeouts），支持 553 个 TinyTapeout 设计；推出 chipIgnite SoC Builder（借助 NativeChips.ai 自动集成外设）、基于 FPGA 测试的 ChipDiscover，以及开源硬件流程中的 ReRAM 与商业级 SRAM 支持。
 
 ##### 加拿大
 - **日期**：2025-03-03 ｜ **分类**：[PDK] ｜ **作者/机构**：@k1thR95（Vancouver）
@@ -1262,6 +1397,15 @@
 - **日期**：2025（Efabless 倒闭后） ｜ **分类**：[流片平台] ｜ **作者/机构**：wafer.space（Tim 'mithro' Ansell）
   - **来源**：[Web] https://wafer.space/about
   - **要点**：wafer.space 由 Tim 'mithro' Ansell 创立；页面称在 Efabless 2025 年倒闭后，他看到重建信任、扩大机会的迫切需要，于是建立透明、面向社区的硅拼片服务。公司页面地址为新加坡 143 Cecil Street。
+- **日期**：2025-10-02 ｜ **分类**：[流片平台] ｜ **作者/机构**：wafer.space（Tim Ansell）
+  - **来源**：[Web] https://wafer.space/news/gf180mcu-run1-live
+  - **要点**：“GF180MCU Run 1 is Live!”：wafer.space 首个 GF180MCU Run 1 在 Crowd Supply 上线；$7k 获得 1,000 颗 die（约 $7/颗），约 20mm²；11 月 28 日为购买 slot 最后一天，12 月 3 日 GDS 提交截止，目标 2026 年 3 月 15 日向客户发货。
+- **日期**：2025-11-14 ｜ **分类**：[个人/社区] ｜ **作者/机构**：wafer.space / Tholin（Avalon Semiconductors）
+  - **来源**：[Web] https://wafer.space/news/tholin-feature
+  - **要点**：wafer.space 介绍首轮班车项目：Tholin 用开源工具重新实现并扩展历史上的 Signetics 2650 微处理器（AS2650 与 AS2650-2），这些芯片已设计、仿真、流片，并通过自制测试板和固件重新运行；AS2650-2 使用面向 GF180MCU 的自定义标准单元库。
+- **日期**：2025-11-25（LinkedIn，按 activity ID 换算） ｜ **分类**：[流片平台] ｜ **作者/机构**：wafer.space（LinkedIn 公司页）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/waferspacesg_tiny-tapeout-and-waferspace-better-together-activity-7398967558357319681-Slno
+  - **要点**：“Tiny Tapeout and wafer.space - better together!”：wafer.space 与 Tiny Tapeout 合作，把 Tiny Tapeout 基础设施移植到 GF180MCU；谢菲尔德大学 SHaRC 在评论中表示已向该班车提交自己的设计。
 
 #### 非洲
 - 本年度未检索到可核实的非洲条目。LibreLane/OpenLane 2 的核心开发者 Mohamed Shalan 来自埃及，见 FOSSi LibreLane 公告。
@@ -1331,11 +1475,17 @@
 - **日期**：2026-12-23 ｜ **分类**：[Agent+IC] [EDA] ｜ **作者/机构**：@omeganyanya（location: Master's Lap，国家未确认）
   - **来源**：[X] https://x.com/omeganyanya/status/2135411859364737140
   - **要点**：对 arXiv:2612.35488 做详尽技术复核：指出 setup slack 改进与“自建小代码库秒级重跑”胜过“在庞大 OpenROAD 上改 Tcl”的启示，但也指出多处面积/功耗胜幅极小、仅测典型角（typical corner）与学术 PDK、仍依赖商业 signoff 工具充当裁判等局限。
+- **日期**：2026-12-17 ｜ **分类**：[EDA] [个人/社区] ｜ **作者/机构**：@shinonome_tk
+  - **来源**：https://x.com/shinonome_tk/status/2133438839343468791
+  - **要点**：中文回复：“现在小孩基本都是LibreLane + Verilator + cocotb做仿真之后使用FPGA，零花钱多的才会跟人拼车去流片。”反映 LibreLane、Verilator 与 cocotb 已成为中文社区青少年硬件爱好者的常用组合。
 
 ##### 中国台湾
 - **日期**：2026-12-18 ｜ **分类**：[模拟/数模混合] [EDA] [个人/社区] ｜ **作者/机构**：Chang Wei 昌维（@changwei1006，Taipei）
   - **来源**：https://x.com/changwei1006/status/2133949371423293508
   - **要点**：用完全开源的 EDA 与 PDK 跑通 full custom 流程：在 SkyWater SKY130A 上设计反相器；xschem 画原理图并导出网表做 LVS，ngspice 仿真，Magic 画版图并导出 GDSII。（♥272）
+- **日期**：2026-12-24 ｜ **分类**：[模拟/数模混合] [个人/社区] ｜ **作者/机构**：@mosfetism（Huda et al.，Taiwan Tech 硕士生，时域 ADC 研究）
+  - **来源**：https://x.com/mosfetism/status/2135770649318854829
+  - **要点**：回复帖（印尼语）：“vibe 5Msps 12 bit SAR ADC sudah tapeout di waferspace run 3 seminggu yang lalu”，即用 AI 辅助（vibe）设计的 5 Msps 12 位 SAR ADC 一周前已在 wafer.space Run 3 流片；附工具仓库 github.com/mthudaa/mg。
 
 ##### 日本
 - **日期**：2026-10-16 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：一般社団法人 OpenSUSI
@@ -1380,6 +1530,12 @@
 - **日期**：2026-11-02 ｜ **分类**：[EDA] [PDK] ｜ **作者/机构**：@regymm0（Tokyo）
   - **来源**：https://x.com/regymm0/status/2117154301617537267
   - **要点**：“another GDS! Targeting ICSprout 55 nm. This is with Cadence tool stack.”：指出版图右上角两个硬核是 32-bit×8 的 OpenRAM 与全数字 PLL，显示 OpenRAM 也被用于 ICS55 目标设计（后端为商业工具）。
+- **日期**：2026-12-09 ｜ **分类**：[流片平台] [个人/社区] ｜ **作者/机构**：ISHI会（@Ishi_Kai_ASIC）
+  - **来源**：https://x.com/Ishi_Kai_ASIC/status/2130554698176581998
+  - **要点**：“#waferspace RUN2のチップが届きました！”：wafer.space Run 2 芯片到货，自制 breakout 板同时到手，计划作为 Advent Calendar 内容发布动作确认速报；链接指向 ISHI会 GF180 班车页面。
+- **日期**：2026-12-15 ｜ **分类**：[教育/学术] [流片平台] ｜ **作者/机构**：ISHI会（@Ishi_Kai_ASIC）
+  - **来源**：https://x.com/Ishi_Kai_ASIC/status/2132768037313114486
+  - **要点**：“#waferspace RUN3へのRISC-V Day Tokyo 2026 Autumn の CMOSインバータ設計と半導体チップ製作ワークショップのチップの投稿が完了しました！”：RISC-V Day Tokyo 2026 秋季 CMOS 反相器设计与芯片制作工作坊的芯片已提交至 wafer.space Run 3。
 
 ##### 印度
 - **日期**：2026 ｜ **分类**：[流片平台] [PDK] [模拟/数模混合] ｜ **作者/机构**：eChipHub–SCL
@@ -1391,6 +1547,12 @@
 - **日期**：2026-12-06 ｜ **分类**：[流片平台] ｜ **作者/机构**：ISHI会（日本）
   - **来源**：https://x.com/Ishi_Kai_ASIC/status/2129573768880402722
   - **要点**：介绍印度开源半导体班车“eChipHub–SCL MPW Shuttle”，1.2µm 与 0.8µm CMOS，支持数字与模拟；并称主要国家的班车已基本齐备，“現在の参戦国：米国・ドイツ・日本・中国・インド”。
+- **日期**：2026（芯片画廊标注） ｜ **分类**：[教育/学术] [模拟/数模混合] ｜ **作者/机构**：IIT Delhi INTRINSIC Lab（Santhosh Sivasubramani）
+  - **来源**：[Web] https://web.iitd.ac.in/~ssivasub/chip-design.html
+  - **要点**：IIT Delhi INTRINSIC Lab 的开源神经形态硅画廊：首套数模混合模块（PVT 检测、随机 LIF 推理、片上 STDP 学习、交叉开关编程）通过 Tiny Tapeout 在 SkyWater SKY130 开源工艺上流片，全部采用全开源设计流程；后续计划 GF26A（6 tiles）与 GF26B（12 tiles）GlobalFoundries 班车。
+- **日期**：2026-10-31 ｜ **分类**：[教育/学术] [流片平台] ｜ **作者/机构**：IRIS, NITK Surathkal（学生硬件团队）
+  - **来源**：https://x.com/irisnitk/status/2116201463429115976
+  - **要点**：“NetStream placed 3rd in the Silicon to Systems Contest & won a fully sponsored tapeout by Chipfoundry!”：NITK Surathkal 的 Labs Hardware Team 以 NetStream 获 Silicon to Systems 竞赛第三名，并赢得 ChipFoundry 全额赞助的流片；链接仓库 adulu-bang/NetStream-Caravel。
 
 ##### 新加坡
 - **日期**：2026-08-01 ｜ **分类**：[流片平台] ｜ **作者/机构**：wafer.space（Tim 'mithro' Ansell）
@@ -1419,6 +1581,16 @@
 - **日期**：2026-11-17 ｜ **分类**：[EDA] ｜ **作者/机构**：VLSI Korea（编辑 Chase Na）
   - **来源**：[Web] https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/
   - **要点**：韩国半导体媒体 VLSI Korea 分析文章 “Can Open-Source EDA Reach Tapeout? Why Sign-Off Still Runs on Commercial Tools”：结论是开源 EDA 已经能走到流片，但仍止步于 signoff；文中梳理 SKY130（2020）、GF180MCU（2022）等开源 PDK，以及 OpenROAD 报告的 600 多次流片。
+
+##### 巴基斯坦
+- **日期**：2026-12-23 ｜ **分类**：[个人/社区] [EDA] ｜ **作者/机构**：@Amaar_Ali12（Pakistan）
+  - **来源**：https://x.com/Amaar_Ali12/status/2135659217025466406
+  - **要点**：回复帖列出全开源流程：“RTL: SystemVerilog in VS Code (WSL/Ubuntu). Sim: Icarus Verilog + GTKWave. … P&R: Yosys → SKY130 stdcells → OpenLane 2 (OpenROAD, Magic, netgen, KLayout, OpenSTA) → GDSII. All open-source — no commercial EDA.”
+
+##### 斯里兰卡
+- **日期**：2026-07-10（arXiv，UTC+8）/ 2026-09-27（LinkedIn） ｜ **分类**：[模拟/数模混合] [教育/学术] ｜ **作者/机构**：Manimohan Thiriloganathan 等（UNIC-CASS 项目团队；PI Kithmin Wickremasinghe）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/tmanimohan_icdesign-rfic-cmos-activity-7509967111998439424-ImY4 ／ [Web] https://arxiv.org/abs/2607.08852
+  - **要点**：LinkedIn：团队向 IEEE CASS 的 UNIC-CASS Program 2025 提交流片，设计为 2.4 GHz Type-II ΔΣ 分数分频 PLL，配 Type-IV 交叉耦合 LC-VCO，在 IHP SG13G2 130nm BiCMOS 上用全开源 EDA 流程实现，含自设计 4 nH 螺旋电感（Q ≈ 16.8），完成 DRC、LVS、PEX 与前后仿真；论文发表于 SMACD 2026（德国 Dresden）。arXiv 摘要：LC-VCO 灵敏度约 120 MHz/V，PLL 在 1 MHz 偏移处相位噪声 -100.8 dBc/Hz。项目仓库位于 SkillSurf 组织（斯里兰卡科伦坡）；PI Kithmin Wickremasinghe 曾任斯里兰卡 University of Moratuwa 初级讲师，现居温哥华。
 
 #### 欧洲
 
@@ -1467,6 +1639,9 @@
 - **日期**：2026-12-22 ｜ **分类**：[Agent+IC] [模拟/数模混合] ｜ **作者/机构**：@Zhishuai_Zhang（Zurich）
   - **来源**：https://x.com/Zhishuai_Zhang/status/2135395538493141295
   - **要点**：BeyondDRC：雇 2 名专业模拟版图工程师、耗时 248 小时手工绘制 30 个 SKY130 版图，并对 9 个 LLM agent 做基准测试；前沿模型 DRC/LVS/PEX SPICE 通过率 87–100%，但 94.5% 在物理应力条件下仍落后于人类。
+- **日期**：2026-12-04（arXiv v1） ｜ **分类**：[Agent+IC] [EDA] ｜ **作者/机构**：EPFL Embedded Systems Laboratory（Filippo Quadri、Davide Schiavone、David Mallasén、David Atienza）
+  - **来源**：[Web] https://arxiv.org/abs/2612.07261 ／ [Web] https://tinytapeout.com/chips/ttihp26b/tt_um_aion
+  - **要点**：论文 *The Model Draws, the Tools Decide*：提出全开源 RTL-to-GDS 流程 **AION**，由 LLM agent 为 IHP SG13G2 130nm 开源 PDK 的标准单元库扩展面向目标设计的新单元；agent 只负责编写基于正确性构造原语的 Python 版图生成程序，是否采纳由 DRC、LVS 与可布线性检查决定。在 2026 年 9 月流片于 Tiny Tapeout tile 的双精度 posit ALU 上，扩展库相对仅用 PDK 单元的基线使标准单元面积减少 8.37%、布线长度减少 11.50%。Tiny Tapeout 项目页：自定义单元由 AI agent 绘制并用开源工具验证，tile 用 LibreLane 完成；AION 单元版本标准单元面积 111,546 µm²（PDK 版本 121,741 µm²），典型角估算总功耗降低 23.1%。
 
 ##### 德国
 - **日期**：2026-05-25 ｜ **分类**：[流片平台] [个人/社区] ｜ **作者/机构**：Hirosh Dabui（X 显示名 “asic destroyer”，@splinedrive，Berlin）
@@ -1505,6 +1680,24 @@
 - **日期**：2026-12-19 ｜ **分类**：[流片平台] [个人/社区] ｜ **作者/机构**：Hirosh Dabui（X 显示名 “asic destroyer”，@splinedrive，Berlin）
   - **来源**：[X] https://x.com/splinedrive/status/2134079418049978871
   - **要点**：“Run 2 is on my desk now, with the 3.3 V standard cells swapped in. Linux boots, I compile C on it, run vi and BASIC, and ping … over IPv6. All on our own silicon. Run 3 will be a beast.”
+- **日期**：2026-01-20（arXiv） ｜ **分类**：[教育/学术] [Agent+IC] ｜ **作者/机构**：RPTU Kaiserslautern-Landau（Lukas Krupp、Norbert Wehn）与 Tiny Tapeout（Matthew Venn）
+  - **来源**：[Web] https://arxiv.org/abs/2601.13815
+  - **要点**：论文 *From RTL to Prompt Coding: Empowering the Next Generation of Chip Designers through LLMs*：在 Tiny Tapeout 生态之上构建浏览器端工作流，集成 LLM 聊天助手，从设计想法引导到可流片的芯片；案例研究中 18 名高中生在 90 分钟内开发出 8 个可工作的 130nm VGA 芯片设计，所有小组都完成了可流片项目。
+- **日期**：2026-02-07（活动）/ 2026-02-23（页面更新） ｜ **分类**：[教育/学术] ｜ **作者/机构**：KIT Chipdesign House（Karlsruher Institut für Technologie）
+  - **来源**：[Web] https://www.itiv.kit.edu/11302.php
+  - **要点**：“Tiny Tapeout Workshop am KIT”：2026 年 2 月 7 日 KIT 举办 Tiny Tapeout 工作坊，由 KIT Chipdesign House 组织，Matt Venn 现场主持；工作坊中完成的设计将送去制造，芯片到货后计划安排学生测试自己电路的活动。
+- **日期**：2026-04-20 ｜ **分类**：[教育/学术] ｜ **作者/机构**：Hochschule München AEMY 研究组（Daniel Arevalos）
+  - **来源**：[Web] https://aemy.cs.hm.edu/2026/04/20/design-your-chip-2026.html
+  - **要点**：“Design Your Chip 2026”：2026 年 2 月 9–20 日在慕尼黑应用科技大学（Hochschule München）开设为期两周的全日制学分课程，76 名本科与硕士生分成 15 个小组，用全开源工具链走完 RTL-to-GDS，其中 14 组完成可制造 GDS，5 组在 3 月底前用 IHP SG13G2 提交流片；该团队此前组织了 2025 年底智利的 ChipUSM Summer Camp 与 2026 年葡萄牙的 POEMS Spring School。
+
+##### 英国
+- **日期**：2026-05-05 ｜ **分类**：[教育/学术] ｜ **作者/机构**：University of Sheffield EEE / SHaRC（Dr Mohammad Eissa）
+  - **来源**：[Web] https://sheffield.ac.uk/eee/news/largest-uk-tiny-tapeout-workshop-university-sheffield-brings-hands-chip-design-120-students
+  - **要点**：“Largest UK Tiny Tapeout workshop at University of Sheffield brings hands-on chip design to 120+ students”：来自 10 所英国大学的 120 多名学生在一个下午内用 Tiny Tapeout 从概念走到设计并提交流片，由 EnSilica 及多家产业赞助方支持；报道称这被认为是迄今全球规模最大的 Tiny Tapeout 工作坊与集中流片群体。
+- **日期**：2026-08 ｜ **分类**：[教育/学术] ｜ **作者/机构**：Tiny Tapeout（Stuart、Kris）
+  - **来源**：[Web] https://tinytapeout.com/news/oshcamp-2026/
+  - **要点**：“Tiny Tapeout at OSHCamp 2026”：约 80 人参加英国 Hebden Bridge 的 OSHCamp；Tiny Tapeout 团队的 Stuart 讲解用 chip-on-board（COB）打线把裸片连接到 PCB，Kris 以自己的两个设计为例讲解如何设计并制造自定义芯片。
+
 
 ##### 欧洲（Tiny Tapeout 官方）
 - **日期**：2026-01-08 ｜ **分类**：[流片平台] [教育/学术] ｜ **作者/机构**：Tiny Tapeout Team
@@ -1537,6 +1730,15 @@
 - **日期**：2026-06-01 ｜ **分类**：[模拟/数模混合] [教育/学术] ｜ **作者/机构**：Matt Venn（Tiny Tapeout）
   - **来源**：[Web] https://tinytapeout.com/news/mini-mosbius/
   - **要点**：“Mini MOSBius: A playground for analog microelectronics on TTSKY25a and all future Sky shuttles”；文中用 Sylvain Munaut 的配置器连线，演示可调反相器与 SR 锁存器。
+- **日期**：2026-02-27 ｜ **分类**：[教育/学术] [流片平台] ｜ **作者/机构**：Tiny Tapeout / SwissChips
+  - **来源**：[Web] https://tinytapeout.com/news/free-silicon/
+  - **要点**：“SwissChips — free silicon for Switzerland”：在 SwissChips 支持下，居住在瑞士的参与者可获得 TTIHP26a 免费投稿券与免费的 PCB 开发套件芯片；3 月 10 日举办免费线上讲座。
+- **日期**：2026-04-30 ｜ **分类**：[流片平台] [PDK] ｜ **作者/机构**：Tiny Tapeout / wafer.space
+  - **来源**：[Web] https://tinytapeout.com/news/wafer-space-gf180/
+  - **要点**：“wafer.space GF180 — first functional tapeout confirmed”：Tiny Tapeout 首颗 wafer.space 流片芯片（VGA screensaver）确认功能正常，验证了与 wafer.space 的合作及 GF180 工艺。
+- **日期**：2026-11-15 ｜ **分类**：[教育/学术] [流片平台] ｜ **作者/机构**：Tiny Tapeout（Pat Deegan）
+  - **来源**：[Web] https://www.tinytapeout.com/news/hackaday-supercon-2026/
+  - **要点**：“Tiny Tapeout at Hackaday Supercon 2026”：第十届 Supercon（11 月 6–8 日，Pasadena ArtCenter）上 Pat Deegan 主持 Tiny Tapeout 工作坊，29 名参与者用在线数字设计工具生成基于开源 Sky130 PDK 的 GDS，可选择提交到下一个班车 TTSky26d；工作坊由 ChipFoundry.io 赞助。
 
 ##### 荷兰
 - **日期**：2026-01-27 ｜ **分类**：[模拟/数模混合] [教育/学术] ｜ **作者/机构**：@emmanuelinnocUD（Delft, Nederland）
@@ -1568,6 +1770,9 @@
 - **日期**：2026-11-26 ｜ **分类**：[PDK] [个人/社区] ｜ **作者/机构**：@skyvense
   - **来源**：https://x.com/skyvense/status/2125910384246682084
   - **要点**：中文介绍 Vitalik Buterin 的《开源芯片设计浅谈》：从 Verilog 讲到 GDS，认为真正可检验的开源硬件必须公开到 GDS；列举 GF180、SkyWater SKY130 与 IHP；引用“不是你的硅片，就不是你的密钥。”
+- **日期**：2026-12-22（arXiv） ｜ **分类**：[Agent+IC] [EDA] ｜ **作者/机构**：Shaohua Dong（国家/机构未注明）
+  - **来源**：[Web] https://arxiv.org/abs/2612.36377
+  - **要点**：论文 *Chip Design by Conversation: A 125 mm² NPU Array from RTL to Layout*：一位没有芯片设计背景的作者仅通过与 LLM（Anthropic Claude Opus 5.5）对话、只用开源工具完成芯片实现；模型编写并验证 transformer NPU 的 RTL，并用 Yosys 与 OpenROAD 把 GEMM 阵列从 RTL 做到 GDSII。阵列在 125 mm² 的 ASAP7 die 上有 262,144 个 MAC，由同一 tile 的 128 个副本构成；最终版图在慢角与典型角满足 700 MHz setup、在快角满足 hold。论文说明结果是标称角下的收敛而非流片就绪：在统一的片上偏差 derate 下，顶层 hold 约有 0.4% 失败。（作者所在国家未注明，故归入跨国讨论）
 
 ##### 意大利
 - **日期**：2026-11-04 ｜ **分类**：[教育/学术] ｜ **作者/机构**：PULP Platform / EFCL
@@ -1618,6 +1823,25 @@
   - **来源**：[LinkedIn] https://www.linkedin.com/posts/leo-moser_opensource-asic-waferspace-activity-7420360393044344832-8l0n
   - **要点**：“The first wafer.space shuttle is now officially in production!”：wafer.space 提供 GF180MCU 工艺的 MPW 班车，可用开源 gf180mcu PDK 设计；列举该班车上的设计：可运行 Linux 的 RISC-V SoC、基于 SERV 的 23 核 RISC-V SoC、RISC-V 游戏机、Z80 复刻、带 DFT 扫描链的 SoC、八核国际象棋走法生成器，以及他自己基于 FABulous 框架的小型 FPGA；Tiny Tapeout 与 MOSbius 也在班车上；幕后工作包括基于 LibreLane 的项目模板、改进 PDK、precheck 与 reticle 拼接。（日期由 LinkedIn activity ID 换算；作者国家未在帖中说明）
 
+##### 波兰
+- **日期**：2026-12-10 ｜ **分类**：[EDA] ｜ **作者/机构**：Antmicro（@antmicro，波兰）
+  - **来源**：https://x.com/antmicro/status/2131021472256643520
+  - **要点**：“Antmicro’s tool for ASIC and FPGA design entry, Topwrap, received new features: library support and an initial plugin system.”团队之间可本地或远程共享组件，并可通过插件扩展 Topwrap 以更好地集成工具链。
+- **日期**：2026-12-16（CHIPS Alliance 博客帖） ｜ **分类**：[EDA] ｜ **作者/机构**：CHIPS Alliance / Antmicro
+  - **来源**：https://x.com/CHIPSAlliance/status/2132942998191083840
+  - **要点**：“In our latest blog, @antmicro explores improving constrained randomization in Verilator with near-uniform result distribution.”
+- **日期**：2026-12-19 ｜ **分类**：[Agent+IC] [个人/社区] ｜ **作者/机构**：pryzmatpl（Wrocław）/ @notquantyet（Jaisiu）
+  - **来源**：https://x.com/pryzmat_tech/status/2134225103495868669 ／ https://x.com/notquantyet/status/2134225197192384833
+  - **要点**：“One INT8 inference engine, two lanes”：FPGA 通道在真实硅上逐位一致，ASIC 通道是同一引擎在 IHP SG13G2 上完成布局布线的 die；仓库 github.com/pryzmatpl/chipotle（GPL-3.0，fpga/ 子目录 Apache-2.0）。@notquantyet 的资料写明从事 agentic harness 工作。
+
+##### 捷克
+- **日期**：2026-11-27 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Tropic Square（@tropicsquare，Prague）
+  - **来源**：https://x.com/tropicsquare/status/2126301805495624164
+  - **要点**：“Secure elements are the most closed part of the stack, and they hold your keys. … We’ve spent 6 years opening one up: TROPIC01, a RISC-V secure element with open RTL and firmware.”
+- **日期**：2026-12-10 ｜ **分类**：[个人/社区] ｜ **作者/机构**：tech.eu
+  - **来源**：https://x.com/tech_eu/status/2130976107750957176
+  - **要点**：“From secrecy to open source transparency: Tropic Square challenges the semiconductor security playbook”：报道捷克 Tropic Square 以开源透明方式挑战半导体安全芯片的传统做法。
+
 #### 美洲
 
 ##### 美国
@@ -1648,6 +1872,21 @@
 - **日期**：2026-12-22 ｜ **分类**：[EDA] [Agent+IC] ｜ **作者/机构**：Evan Stenger（@TheMalcore，Massachusetts, USA）
   - **来源**：https://x.com/TheMalcore/status/2135214471589359663
   - **要点**：“OpenRAM is really great, but the area efficiency of small SRAMs is quite poor. Using Claude I created OpenLATCH to generate latch arrays for 130SKY PDK.”：用 AI 辅助编写面向 SKY130 的锁存器阵列存储编译器。
+- **日期**：2026 年春季学期 ｜ **分类**：[教育/学术] [PDK] ｜ **作者/机构**：UC Berkeley EECS151 Tapeout（学生自主课程 Decal）
+  - **来源**：[Web] https://151tapeout.berkie.ee/course-info/
+  - **要点**：伯克利 EECS151 Tapeout 是学生自主开设的课程，带学生完成从 SoC 设计到流片的全过程：用 Chisel 与 Chipyard 把学生的 EECS151 ASIC 核或自定义 IP 集成进完整 SoC，用 Berkeley 的 Hammer 工具做物理设计；“One (or more …) class SoCs are planned to be taped out in the open-source Skywater 130nm process”；页面显示 2026 年春季报名已结束。
+- **日期**：2026-10-28（arXiv） ｜ **分类**：[模拟/数模混合] [Agent+IC] ｜ **作者/机构**：Brown University 与 University of Michigan（Minxing Chu、Mehdi Saligane 等）
+  - **来源**：[Web] https://arxiv.org/abs/2610.38426
+  - **要点**：论文 *The Code Behind the Layout: AI Agents for Analog Layout Generators*：在 SKY130 上对 gLayout 做对照实验，发现让模型直接绘制版图的主要障碍是时间与 token 成本，而基于生成器框架的优势在于可复用性；模型从所属版图家族的生成器源码出发、在最可能失败的家族成员上测试每次修改，一次经验证的修改即可改进该生成器产生的所有版图。
+- **日期**：2026-08-17（LinkedIn，按 activity ID 换算） ｜ **分类**：[模拟/数模混合] [流片平台] ｜ **作者/机构**：Tim Edwards（Open Circuit Design）
+  - **来源**：[LinkedIn] https://www.linkedin.com/posts/tim-edwards-4376a18_announcing-the-start-of-chipalooza-3-gf180mcu-activity-7495092030562349057-ua25
+  - **要点**：“Announcing the start of Chipalooza #3: GF180MCU through Wafer.Space”：提案 8 月 31 日截止；指出 GF180MCU 上此前模拟设计不多，本轮工作对开源 PDK 很关键，厚氧化层使从两种 130nm 开源 PDK 移植更困难；将用 3.3V 逻辑库与 3.3V core/5.0V 外围 I/O 库制作测试芯片；挑战由慈善组织 Vensa 资助。
+- **日期**：2026-11-19（arXiv v1） ｜ **分类**：[Agent+IC] [模拟/数模混合] ｜ **作者/机构**：Brown University 与 University of Michigan（Minxing Chu 等，Mehdi Saligane）
+  - **来源**：[Web] https://arxiv.org/abs/2611.25328
+  - **要点**：论文 *ReLay: Bidirectional Layout-Code Translation and Library Evolution for Reusable and Process-Portable Analog Design*：从已有模拟版图中恢复生成器程序，支持跨 PDK 移植与参数化重设尺寸；提出首个版图代码基准，含三种开源 PDK 上 27 个电路系列的 1,050 个手绘版图；前沿 LLM agent 使用 ReLay 生成新版图时，每个完成任务的 API 成本比直接生成几何低 64–77%。
+- **日期**：2026-12 ｜ **分类**：[模拟/数模混合] [流片平台] ｜ **作者/机构**：Open Circuit Design（Chipalooza Challenge，Vensa 资助）
+  - **来源**：[Web] https://opencircuitdesign.com/chipalooza/ ／ [Web] https://opencircuitdesign.com/chipalooza/schedule-3.html
+  - **要点**：Chipalooza Challenge 页面：目标是为三大开源 PDK 提供高质量开源模拟 IP 库；Challenge #1 由 Efabless 于 2024 年在 Sky130 上举办，两颗测试芯片；Challenge #2（IHP SG13CMOS5L，经 IHP）于 2026-11-09 流片，harness 芯片上有 18 个模拟 IP；Challenge #3（GF180MCU，经 Wafer.Space）于 2026-12-15 流片，16 个项目，预计 2027-05-31 回片；Challenge #4（Sky130，经 Chip Foundry）已接受 44 份提案，计划 2027-05-19 流片。
 
 ##### 巴拿马 / 拉丁美洲
 - **日期**：2026-10-02 ｜ **分类**：[教育/学术] ｜ **作者/机构**：Pat Deegan（@PsychogenicTech）
@@ -1677,6 +1916,9 @@
 - **日期**：2026-05-01~03 ｜ **分类**：[个人/社区] ｜ **作者/机构**：University of Waterloo
   - **来源**：[Web] https://uwaterloo.ca/electrical-computer-engineering/events/latch-2026-conference-free-and-open-source-silicon
   - **要点**：Latch-Up 2026: Conference on Free and Open Source Silicon。
+- **日期**：2026-12-04（团队博客） ｜ **分类**：[教育/学术] [个人/社区] ｜ **作者/机构**：UofT ASIC（多伦多大学本科生团队）
+  - **来源**：[Web] https://uoftasic.com/
+  - **要点**：UofT ASIC 自称“Undergraduates at the University of Toronto who design, verify and tape out integrated circuits, working entirely in the open-source flow”：三颗学生芯片已流片；2025-11-10 向 TTSKY25b 提交 8 位处理器 SimProc（四 tile），2026-05 两颗单 tile 设计 tinyCGRA 与 PCS Lite 在 TTSKY26b 上流片，2026-12-04 SimProc 从晶圆厂返回并开始硅后 bring-up；另有 8 位 400 kS/s SAR ADC CrossWalk 等项目进行中。
 
 ##### 北美（国家未确认）
 - **日期**：2026-01-10 ｜ **分类**：[个人/社区] ｜ **作者/机构**：Pat Deegan
@@ -1695,6 +1937,11 @@
 - **日期**：2026-03-01 ｜ **分类**：[教育/学术] [流片平台] ｜ **作者/机构**：ASTC / IQonIC Works
   - **来源**：[Web] https://iqonicworks.com/from-ideas-to-chips-iqonic-works-backs-tiny-tapeout-workshop-debut-in-australia/
   - **要点**：在 FOSSi Down Underflow 2026 期间，ASTC/IQonIC Works 主办澳大利亚首场开放的 Tiny Tapeout 工作坊（3 月 1 日），由 IQonIC 的 Anton Maurovic 带领；31 名参与者完成 21 个不同设计，其中许多在 IQonIC 赞助下流片。
+
+##### 澳大利亚 / 新加坡（wafer.space）
+- **日期**：2026-05-27 ｜ **分类**：[流片平台] ｜ **作者/机构**：wafer.space（Tim Ansell）
+  - **来源**：[Web] https://wafer.space/news/run1-wafers-arrived
+  - **要点**：“Run 1 Wafers Have Arrived”：经过 GlobalFoundries 12 周制造，Run 1 晶圆返回；晶圆切割后由机器人分拣 die，裸片与 chip-on-board 部件已开始发货；Run 2 在 Crowd Supply 开放，slot 可购买至 2026-06-30，全尺寸 slot $7,500、半尺寸 $4,500，每个 slot 含 1,000 颗 die。
 
 #### 非洲
 
@@ -1741,6 +1988,14 @@
 | VLSI Korea | 韩国 | 2026 年开源 EDA signoff 差距分析文章 | Web 来源 |
 | Abdillah Aziz（ITB） | 印度尼西亚 | IEEE SSCS PICO Chipathon 2025 印尼参与情况回顾 | [LinkedIn] 帖子 |
 | @regymm0 | 日本·东京 | ICS55 目标设计中使用 OpenRAM 硬核 | 帖子内容 |
+| 香港大学 / UT Austin（Yao Lai、Ping Luo、David Z. Pan 等） | 中国香港 / 美国 | AnalogCoder（2024）与 AnalogCoder-Pro（2025）模拟电路设计 LLM agent | Web 来源 |
+| 香港科技大学（Zhiyao Xie 等） | 中国香港 | RTLLM 2.0 / OpenLLM-RTL（ICCAD 2024） | Web 来源 |
+| @shinonome_tk | 中国（语言为中文，所在地未标注） | 提及 LibreLane + Verilator + cocotb 组合 | 帖子内容 |
+| 斯里兰卡 UNIC-CASS PLL 团队（Manimohan Thiriloganathan 等） | 斯里兰卡 | IHP SG13G2 全开源流程 2.4 GHz 分数分频 PLL（UNIC-CASS 2025、SMACD 2026） | [LinkedIn] 帖子与 arXiv |
+| IIT Delhi INTRINSIC Lab（Santhosh Sivasubramani） | 印度·德里 | SKY130 Tiny Tapeout 开源神经形态模块 | Web 来源 |
+| RV College of Engineering COE-ICAS | 印度·班加罗尔 | 通过 Tiny Tapeout 完成 17 次流片 | [LinkedIn] 帖子 |
+| @mosfetism | 中国台湾·Taiwan Tech | wafer.space Run 3 的 12 位 SAR ADC | 帖子内容 |
+| @Amaar_Ali12 | 巴基斯坦 | OpenLane 2 + SKY130 全开源流程 | 帖子内容 |
 
 ### 欧洲
 | 账号/机构 | 地区 | 角色 | 核实状态 |
@@ -1779,6 +2034,14 @@
 | Barcelona Supercomputing Center（BSC）/ UPC | 西班牙·巴塞罗那 | 2026-10 64 人 Tiny Tapeout 工作坊 | Web 来源 |
 | Tampere University SoC Hub 等（Edu4Chip） | 芬兰等 | 欧洲 Edu4Chip 高校流片教学合作项目 | Web 来源 |
 | @emmanuelinnocUD | 荷兰·代尔夫特 | MOSbius 赛道 ROIC-CIM 提案 | 帖子内容 |
+| Antmicro（@antmicro） | 波兰·波兹南 | 开源 EDA 与 ASIC 工程：SKY130 PDK 整理工具、CHIPS Alliance SystemVerilog 工具（Surelog/UHDM）、OpenTitan 适配、Topwrap | Web 与 X 帖子 |
+| Tropic Square（@tropicsquare） | 捷克·布拉格 | 可审计安全芯片 TROPIC01（开放 RTL 与固件） | ✅（资料地点 Prague）与 Web 来源 |
+| Tristan Gingold（GHDL） | 法国 | GHDL 开源 VHDL 仿真与综合（ghdl-yosys-plugin） | Web 来源 |
+| RPTU Kaiserslautern-Landau（Lukas Krupp、Norbert Wehn） | 德国 | 面向高中生的 LLM 辅助 Tiny Tapeout 教学平台（arXiv 2601.13815） | Web 来源 |
+| Mohamed Gaber（Ciel / Volare） | 欧洲（FOSSi Foundation） | Ciel 开源 PDK 版本管理器（Volare 的继任） | Web 来源 |
+| @wren6991（Luke Wren） | 英国·Cambridge | 开源 Hazard3 RISC-V 核（RP2350） | ✅（帖子中出现） |
+| University of Sheffield SHaRC / KIT / Hochschule München AEMY | 英国 / 德国 | Tiny Tapeout 工作坊与 Design Your Chip 课程 | Web 来源 |
+| EPFL ESL（AION） | 瑞士·洛桑 | LLM agent 扩展 IHP SG13G2 标准单元库，Tiny Tapeout 流片 | Web 来源 |
 
 ### 美洲
 | 账号/机构 | 地区 | 角色 | 核实状态 |
@@ -1809,6 +2072,15 @@
 | Universidad Galileo（LADIB）/ IEEE Guatemala | 危地马拉 | 2025 拉丁美洲数字 IC 设计训练营；2026 Tiny Tapeout 工作坊 | Web 来源 |
 | IEEE CASS UMSA Student Branch / K-Lab Bolivia | 玻利维亚 | 2026 Tiny Tapeout 训练营（秘鲁、哥伦比亚线上参加） | Web 来源 |
 | Universidad Nacional del Sur；Universidad Católica del Uruguay | 阿根廷；乌拉圭 | 与智利联合组队参加 Chipathon 2022 | Web 来源（IEEE SSCM） |
+| Stanford EE272B / EE372（Priyanka Raina） | 美国 | 基于 SKY130 与 Efabless chipIgnite 的学生流片课程（2021、2022） | Web 来源 |
+| UC Berkeley EECS151 Tapeout | 美国 | 学生自主课程：Chipyard + Hammer，计划在 SKY130 流片 | Web 来源 |
+| cocotb 项目（Philipp Wagner 等） | 国际开源项目 | Python RTL 验证框架（2013 年首次公开提交） | Web 来源 |
+| University of Michigan（GLayout；Chetanya Goyal、Mehdi Saligane 等） | 美国 | GLayout 模拟版图自动化框架（MLCAD 2024），与 LLM 结合 | Web 与 LinkedIn |
+| NVIDIA 与 Cornell University（VerilogEval） | 美国 | Revisiting VerilogEval（2024） | Web 来源 |
+| OpenHW Group | 加拿大·渥太华 | CORE-V MCU（CV32E40P）及 DevKit（GF 22FDX） | Web 来源 |
+| CMU 18-224 / Cornell C2S2 | 美国 | 开源芯片设计流片课程与本科生团队 | Web 来源 |
+| UofT ASIC | 加拿大·多伦多 | 本科生开源流程流片团队（SimProc 等） | Web 来源 |
+| Open Circuit Design（Chipalooza Challenge） | 美国 | 三大开源 PDK 的模拟 IP 流片挑战 | Web 来源 |
 
 ### 大洋洲
 | 账号/机构 | 地区 | 角色 | 核实状态 |
@@ -1816,6 +2088,7 @@
 | @mithro（Tim Ansell） | 澳大利亚·悉尼 | SKY130 / Open MPW 推动者、wafer.space 创始人 | ✅ |
 | FOSSi Foundation Down Underflow | 澳大利亚·悉尼 | 2026 年首届南半球开源硅会议 | Web 来源 |
 | UNSW Sydney（Hammond Pearce） | 澳大利亚 | Efabless AI 设计竞赛评委、LLM 硬件设计 webinar | 通过 @efabless 帖子核实 |
+| wafer.space（新闻页） | 新加坡注册 / 澳大利亚创始人 | GF180MCU Run 1/2/3 进展 | Web 来源 |
 
 ### 非洲
 | 人物/机构 | 地区 | 角色 | 说明 |
@@ -1849,3 +2122,7 @@
 12. **@splinedrive 的历史帖**：其时间线与搜索主要返回 2025–2026 年内容，2022–2024 年仅保留原有两条；FPGA 演示类帖子（如 DDR 控制器、Genesys 2 上的 StealthV）不属于流片素材，未收录。
 13. **第五轮补充说明**：DREAMPlace 的 DAC 2019 论文作者单位为美国 UT Austin 与 NVIDIA，因第一作者 Yibo Lin 现任教北京大学而归入中国小节，条目中已注明。Kolos Koblasz 的 TT07 Gilbert Mixer 页面未标注作者国籍，匈牙利归属待核实。玻利维亚 UMSA Tiny Tapeout 训练营页面未写明年份，仅在地点处标注 “2026”。
 14. **仍偏薄**：开源硅光子学（gdsfactory / SiEPIC，UBC）本轮只检索到零散的产品或转发帖，未找到与开源 PDK/流片生态直接相关的可核实一手素材，未单独成条；Europractice 亦未找到可核实的开源芯片班车条目。波兰、捷克、芬兰 Aalto TheSyDeKick、西班牙 IMSE-CNM/UC3M、南非高校（Stellenbosch/UCT）、突尼斯、摩洛哥、肯尼亚、新西兰高校仍无可直接核实的本地流片帖。MOSbius 以 Matt Venn、Tiny Tapeout 与参赛者帖子体现，Columbia 官方新闻页本轮抓取超时。
+15. **第六轮补充说明**：AnalogCoder 作者来自香港大学与 UT Austin 等，按第一作者所在的香港大学归入中国香港。OpenHW Group CORE-V MCU 采用 GlobalFoundries 22FDX 商业工艺，文档未说明是否使用开源 EDA，作为开源 RISC-V 硬件生态的参照收录。UC Berkeley EE194/290 课程页面显示为 TSMC 16nm 并需签署 NDA，不属于开源 PDK 流片，故改收 EECS151 Tapeout（SKY130）。Antmicro 的联系页面（antmicro.com/about/contact）列出位于波兰波兹南、弗罗茨瓦夫、格但斯克的办公室，因此归入波兰。
+16. **第六轮仍偏薄**：NYU Abu Dhabi 与 KAUST 未找到可核实的开源 PDK 流片素材；KU Leuven（MICAS）公开仓库以加速器设计空间探索为主，未见开源 PDK 流片记录；Slang 只检索到用户讨论帖，未取得可核实的发布日期或官方帖；高中生方向未找到 TJHSST 的可核实流片记录，已收录德国 18 名高中生案例与既有的 wafer.space 高中生条目。
+17. **第七轮补充说明**：斯里兰卡条目依据 UNIC-CASS 团队项目仓库所在的 SkillSurf 组织（科伦坡）及 PI Kithmin Wickremasinghe 曾任 University of Moratuwa 初级讲师；PI 现居温哥华，归属以团队来源为准。Shaohua Dong 的 *Chip Design by Conversation* 未注明作者国家，归入 2026 年“跨国讨论”；其使用的 ASAP7 为预测性开源 PDK，论文自称标称角收敛而非流片就绪。wafer.space 相关条目按其新加坡注册地址与澳大利亚创始人归入“澳大利亚 / 新加坡（wafer.space）”。
+18. **第七轮仍偏薄**：MIT、Harvey Mudd、Georgia Tech（其模拟课程流片于 TI 商业工艺）、RWTH Aachen、Politecnico di Torino/Milano、Cambridge/Bristol 未找到可核实的开源 PDK 流片课程或团队页面；巴西、阿根廷、哥伦比亚、埃及及其他非洲国家本轮未新增可核实条目；ChipFoundry 官方 X 账号仍无法确认。

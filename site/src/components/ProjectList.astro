@@ -1,7 +1,7 @@
 ---
 import type { Language, Project } from '../../../schemas/archive';
 import { href } from '../lib/i18n';
-import { events } from '../lib/catalog';
+import { forEntity } from '../lib/catalog';
 import Badge from './Badge.astro';
 import Icon from './Icon';
 interface Props { items: Project[]; lang: Language; }
@@ -9,7 +9,7 @@ const {items, lang} = Astro.props;
 ---
 <ul class="projects">
   {items.map(item => {
-    const count = events.filter(e => e.entity === item.id).length;
+    const count = forEntity(item.id).length;
     return <li>
       <a href={href(lang, 'wiki/' + item.id)}>
         <Badge id={item.id}/>

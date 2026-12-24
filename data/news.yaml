@@ -21,3 +21,59 @@
   summary:
     zh: 开发者 Yuchi Miao 在 X 上分享了收到 TT07 开发板的消息，并计划向 TT10 提交一份更小的 retroSoC 设计。
     en: Developer Yuchi Miao shared news of a TT07 board arriving and outlined plans to submit a smaller version of retroSoC to TT10.
+
+- id: early-cores
+  source: fossi-retrospective
+  events: [leon-model, opencores-start]
+  title: { zh: 回到 1999 年，硬件设计者如何共享处理器, en: How hardware designers began sharing cores in 1999 }
+  summary:
+    zh: AB Open 追溯了 LEON 硬件描述公开与 OpenCores 社区形成的两段历史。一边是具体的处理器实现，另一边是分享硬件模块的协作空间。
+    en: AB Open retraces two early developments, the release of a processor description and the emergence of a community where designers could share reusable cores.
+
+- id: riscv-anniversary
+  source: riscv-birthday
+  events: [riscv-start]
+  title: { zh: RISC-V 十四周年回顾，从伯克利的一次设计决定说起, en: 'Fourteen years of RISC-V, starting with a decision at Berkeley' }
+  summary:
+    zh: RISC-V International 回顾架构起源，解释了为什么团队把决定设计新指令集的那一天视作 RISC-V 的生日。
+    en: RISC-V International looks back at the project’s origins and explains why a design decision predating its name marks its birthday.
+
+- id: sky130-news
+  source: sky130-talk
+  events: [sky130-launch]
+  title: { zh: 开放 SKY130，为社区设计接通制造路径, en: An open SKY130 kit brings fabrication within reach }
+  summary:
+    zh: 工艺规则和制造费用曾是设计者面前的两道门槛。FOSSi 报道了公开工艺资料与赞助制造费用两项进展。
+    en: Access to process rules and the cost of fabrication were separate obstacles. FOSSi reported progress on both in the same announcement.
+
+- id: mpw-news
+  source: skywater-shuttle
+  events: [mpw-first]
+  title: { zh: Google 赞助的首轮开放流片满额, en: The first Google-sponsored shuttle fills every slot }
+  summary:
+    zh: 首轮征集持续了 30 天。设计者共用 Caravel 载具，将各自的设计放进同一轮制造计划。
+    en: The first call for submissions lasted 30 days. A shared Caravel harness let designers submit their own circuits for the same fabrication run.
+
+- id: ysyx-news
+  source: ucas-linux
+  events: [ysyx-start, ysyx-linux]
+  title: { zh: 五名本科生让自己设计的芯片跑起 Linux, en: Five undergraduates boot Linux on their own chip }
+  summary:
+    zh: 包云岗回顾一生一芯首期实践，讲述学生如何从学习处理器原理走到实物芯片验证。学校在报道刊出前三天公布了成果。
+    en: Yungang Bao describes how the first cohort moved from studying processors to testing silicon. The university presented the results three days before this article appeared.
+
+- id: ecos-news
+  source: ecos-results
+  events: [ecos-first-results]
+  title: { zh: 从回片到板级测试，ECOS 披露首轮 55 nm 实测进展, en: From silicon to board tests on the first ECOS 55 nm run }
+  summary:
+    zh: 首轮社区流片涵盖处理器、存储器、接口和加速器。ECOS 公开了多颗测试芯片的上电情况与验证结果。
+    en: The community run included processors, memory, interfaces and accelerators. ECOS reported what worked when the chips were powered up and tested.
+
+- id: ihp-news
+  source: ihp-pilot-report
+  events: [tt-ihp-pilot]
+  title: { zh: Tiny Tapeout 把社区设计带到 IHP 的 BiCMOS 工艺, en: Tiny Tapeout takes community designs to IHP’s BiCMOS process }
+  summary:
+    zh: 团队公布了首批基于 SG13G2 的试验芯片。该工艺结合 CMOS 与双极器件，可以支持混合信号设计。
+    en: The team described its first test chip on SG13G2. The process combines CMOS and bipolar devices for mixed-signal designs.

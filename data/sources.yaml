@@ -13,7 +13,7 @@
   url: https://tinytapeout.com/chips/
   grade: S
   verification: checked
-  lines: ['143', '147', '156']
+  lines: ['91', '143', '147', '156', '179']
 
 - id: xiangshan-docs
   name: { zh: 香山官方文档 · 第一代流片记录, en: XiangShan documentation · First-generation silicon }
@@ -32,3 +32,74 @@
   verification: checked
   authorUrl: https://github.com/maksyuki
   lines: ['1122-1124']
+
+- id: fossi-retrospective
+  name: { zh: 开源硅史话 · LEON 与 OpenCores, en: Digital FOSSils · LEON and OpenCores }
+  author: AB Open
+  url: https://abopen.com/news/digital-fossils-a-history-of-free-and-open-source-silicon/
+  published: '2019-06-25'
+  consulted: '2026-12-24'
+  grade: B
+  verification: checked
+
+- id: riscv-birthday
+  name: { zh: RISC-V 十四周年回顾, en: Fourteen years of RISC-V }
+  author: RISC-V International
+  url: https://riscv.org/blog/14-years-of-risc-v-a-journey-of-innovation-and-firsts/
+  published: '2024-05-14'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: sky130-talk
+  name: { zh: FOSSi Dial-Up 的开放工艺公告, en: SkyWater PDK announcement at FOSSi Dial-Up }
+  author: Philipp Wagner · FOSSi Foundation
+  url: https://fossi-foundation.org/blog/2020-06-30-skywater-pdk
+  published: '2020-06-30'
+  grade: S
+  verification: checked
+  lines: ['31','371-373']
+
+- id: skywater-shuttle
+  name: { zh: SkyWater 首轮 Google 赞助班车公告, en: SkyWater’s first Google-sponsored shuttle }
+  author: SkyWater Technology
+  url: https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/
+  published: '2021-04-06'
+  grade: S
+  verification: checked
+  lines: ['35','109','482-484']
+
+- id: ysyx-intro
+  name: { zh: 一生一芯项目概述, en: The origins of the YSYX program }
+  author: 一生一芯 · YSYX
+  url: https://ysyx.oscc.cc/project/intro.html
+  grade: S
+  verification: checked
+  lines: ['25','218-220']
+
+- id: ucas-linux
+  name: { zh: 包云岗回顾一生一芯首期实践, en: Yungang Bao on the first YSYX cohort }
+  author: UCAS
+  url: https://news.ucas.ac.cn/kyrw/aecc101ef2054a1d849a1d10f479e5e0.htm
+  published: '2020-07-28'
+  grade: S
+  verification: checked
+  lines: ['30','32','221-223']
+
+- id: ecos-results
+  name: { zh: ECOS 首轮 55 nm 流片测试结果, en: ECOS reports results from its first 55 nm run }
+  author: ECOS Open Silicon
+  url: https://openecos.com/en/news/20260922_1st_55nm_tapeout_results
+  published: '2026-09-22'
+  grade: S
+  verification: checked
+  lines: ['1448-1450']
+
+- id: ihp-pilot-report
+  name: { zh: Tiny Tapeout 首次试用 IHP SG13G2 工艺, en: Tiny Tapeout’s first IHP SG13G2 pilot }
+  author: Tiny Tapeout
+  url: https://tinytapeout.com/news/ihp-pdk-partnership/
+  published: '2024-08-10'
+  grade: S
+  verification: checked
+  lines: ['55','1029-1031']

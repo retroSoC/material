@@ -1,6 +1,6 @@
 # 数据规范 · Data model
 
-[原始版本](https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md)是本批次的出处。`sources.lines` 按该版本的一整行或连续行段定位，网页同时显示外部原文和仓库出处。顶层 YAML 供三组双语样例使用。另见[全量编辑素材库的格式与核查](migration.md)。
+[原始版本](https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md)是本批次的出处。`sources.lines` 按该版本的一整行或连续行段定位，网页同时显示外部原文和仓库出处。顶层 YAML 供八组双语案例使用。新补录的外部来源以 `consulted` 记录查阅日期，不伪造原文行号。另见[全量编辑素材库的格式与核查](migration.md)。
 
 ## Records
 
@@ -14,9 +14,17 @@ Each top-level YAML file in `data/` contains a YAML array. The file stem is its 
 | news.yaml | Coverage | References an original source and one or more events. The source supplies the publication date when known. |
 | tapeouts.yaml | Shuttle | The parent is an ID. An outer host and an inner submission are distinct. Cycles are invalid. |
 | metrics.yaml | Measurement | One submitted-project count per submitted run. Parent and cancelled runs have no submission count in this preview. |
-| geography.yaml | Place and its role | Venue, institution, author or foundry. Empty until evidence establishes a place for the relevant role. |
+| geography.yaml | Place and its role | Venue, institution, author or foundry. A region key can group place records without mixing their evidence. |
 
 The [Zod model](../schemas/archive.ts) defines shape and date syntax. [Cross-record checks](../tools/archive.ts) validate IDs, references, interval ordering, distinct measurements and paired articles. A JSON Schema validator on its own cannot enforce all of these rules. The preview fingerprint covers all sample records and wiki text. Independent batch reviews bind the shared facts, both languages, terminology, interface copy and prior publication version.
+
+## 浏览和筛选
+
+新闻使用 `source.published`，未知发布日期始终排在已知日期之后。事件按 `on` 排列，百科由 `entity` 和 `related` 关联事件和报道。组合筛选时必须有同一事件满足相关条件。地区按该条地理记录的角色显示，未标注地区的事件可独立筛选。
+
+`disclosure` 将版本、ISA、RTL、验证环境、工具链、PDK、GDS 和硅验证阶段分开。明确结论必须引用本实体的来源。缺失的层只显示资料未说明，不从 ISA 或上游工具推导开放程度。
+
+开放流片批次的 `call` 记录开放日、截止日、核对日和来源。预览仅列出已查阅来源支持的窗口。浏览器按 UTC 日期切换提示，截止日提醒读者核对具体时间，过期后从首页隐藏。历史事件继续保留。核对日反映最后一次查阅，不能保证当前名额。
 
 ## 时间与证据
 

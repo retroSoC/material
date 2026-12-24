@@ -1,0 +1,45 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, source } from '../lib/catalog';
+import { formatDate, href } from '../lib/i18n';
+import Icon from './Icon';
+const { lang }=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.call.source).verification==='checked')
+  .sort((a,b)=>a.call!.deadline.localeCompare(b.call!.deadline));
+---
+<div class="calls">
+  {calls.map(run=>{
+    const call=run.call!;
+    const ref=source(call.source);
+    const event=archive.events.find(e=>e.shuttle===run.id);
+    return <article class="run-call" data-open={call.opens} data-deadline={call.deadline}>
+      <div class="call-status"><span class="led"></span><span data-window>{zh?'官方日程':'Listed window'}</span><span>{archive.tapeouts.find(t=>t.id===run.parent)?.name ?? run.process}</span></div>
+      <h3>{event?<a href={href(lang,'events/'+event.id)}>{run.name}</a>:run.name}</h3>
+      <p><Icon name="calendar" size={16}/>{zh?'投稿截止':'Deadline'} <time datetime={call.deadline}>{formatDate(call.deadline,lang)}</time></p>
+      <div class="call-bottom">
+        <small>{zh?'核对于':'Checked'} {call.asOf}</small>
+        <a href={ref.url} target="_blank" rel="noopener noreferrer">{zh?'官方批次表':'Official schedule'}<Icon name="external" size={14}/></a>
+      </div>
+    </article>
+  })}
+  <p class="quiet" hidden={!!calls.length}>{zh?'暂无已核实的开放批次。':'No verified submission windows are open.'}</p>
+</div>
+<script>
+  import {windowState} from '../lib/browse';
+  const zh=document.documentElement.lang==='zh';
+  function showCalls(){
+    for(const panel of document.querySelectorAll('.calls')){
+      const today=new Date().toISOString().slice(0,10);
+      for(const row of panel.querySelectorAll<HTMLElement>('.run-call')){
+        const state=windowState(row.dataset.open!,row.dataset.deadline!,today);
+        row.hidden=state==='closed';
+        row.querySelector('[data-window]')!.textContent=state==='open'?(zh?'投稿期内':'Submission window'):state==='upcoming'?(zh?'即将开放':'Upcoming'):(zh?'截止日 · 请核对时间':'Deadline day · Check time');
+      }
+      panel.querySelector<HTMLElement>('.quiet')!.hidden=!!panel.querySelector('.run-call:not([hidden])');
+    }
+  }
+  showCalls();
+  window.addEventListener('pageshow',showCalls);
+  document.addEventListener('visibilitychange',showCalls);
+</script>

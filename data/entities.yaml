@@ -2,6 +2,10 @@
   kind: project
   name: { zh: Tiny Tapeout 01, en: Tiny Tapeout 01 }
   aliases: [TT01, Tiny Tapeout]
+  disclosure:
+    version: TT01 / MPW7
+    layers: [{ layer: pdk, access: open, source: tt01-report }]
+    silicon: { stage: submitted, source: tt01-report }
   intro:
     zh: 首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。
     en: The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle.
@@ -11,6 +15,10 @@
   kind: project
   name: { zh: 香山 · 雁栖湖, en: XiangShan Yanqihu }
   aliases: [香山, XiangShan, YQH, 雁栖湖, Yanqihu]
+  disclosure:
+    version: YQH / Gen 1
+    layers: []
+    silicon: { stage: validated, source: xiangshan-docs }
   silicon: { processNm: 28, frequencyGHz: 1.3, source: xiangshan-docs }
   intro:
     zh: 雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。
@@ -21,7 +29,122 @@
   kind: project
   name: { zh: retroSoC, en: retroSoC }
   aliases: [retroSoC, TT10]
+  disclosure:
+    version: TT10
+    layers: []
+    silicon: { stage: proposed, source: tt10-post }
   intro:
     zh: 开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。
     en: A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled.
   sources: [tt10-post, shuttle-list]
+
+- id: opencores
+  kind: organization
+  name: { zh: OpenCores, en: OpenCores }
+  aliases: [OpenCores community, 开源 IP 社区]
+  intro:
+    zh: OpenCores 为硬件设计者提供了一个分享和复用 IP 核的社区。它的起点可以追溯到 1999 年。
+    en: OpenCores grew out of an effort in 1999 to help hardware designers share and reuse IP cores.
+  sources: [fossi-retrospective]
+
+- id: leon
+  kind: project
+  name: { zh: LEON 处理器, en: LEON }
+  aliases: [SPARC V8, VHDL, Jiri Gaisler, ESA]
+  intro:
+    zh: LEON 是面向空间应用的 32 位 SPARC V8 处理器。公开的 VHDL 模型使其他设计者可以阅读和复用它的逻辑。
+    en: LEON is a 32-bit SPARC V8 processor designed for space applications. Its public VHDL model let other engineers study and reuse the logic.
+  disclosure:
+    version: LEON / 1999
+    layers: [{ layer: rtl, access: open, source: fossi-retrospective }]
+  sources: [fossi-retrospective]
+
+- id: risc-v
+  kind: technology
+  name: { zh: RISC-V 指令集, en: RISC-V }
+  aliases: [RISC V, RISCV, ISA, 指令集架构, Berkeley]
+  intro:
+    zh: RISC-V 是开放的指令集架构。实现同一套指令的处理器可以采用不同的微架构和许可方式。
+    en: RISC-V is an open instruction set architecture. Processors that implement it can differ in microarchitecture and licensing.
+  disclosure:
+    version: RISC-V / ISA
+    layers: [{ layer: isa, access: open, source: riscv-birthday }]
+  sources: [riscv-birthday]
+
+- id: open-mpw
+  kind: project
+  name: { zh: Google Open MPW, en: Google Open MPW }
+  aliases: [MPW, 多项目晶圆, Google, Efabless, SkyWater]
+  intro:
+    zh: 这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。
+    en: The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled.
+  disclosure:
+    version: MPW / 2021
+    layers: [{ layer: pdk, access: open, source: skywater-shuttle }]
+    silicon: { stage: submitted, source: skywater-shuttle }
+  sources: [skywater-shuttle, sky130-talk]
+
+- id: sky130
+  kind: technology
+  name: { zh: SKY130 开放 PDK, en: SKY130 open PDK }
+  aliases: [SkyWater, 130 nm, Process Design Kit, 工艺设计套件]
+  intro:
+    zh: SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。
+    en: SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication.
+  disclosure:
+    version: SKY130 / 2020
+    layers: [{ layer: pdk, access: open, source: sky130-talk }]
+  sources: [sky130-talk, skywater-shuttle]
+
+- id: fossi
+  kind: organization
+  name: { zh: FOSSi 基金会, en: FOSSi Foundation }
+  aliases: [Free and Open Source Silicon, FOSSi Dial-Up, FOSSi Foundation]
+  intro:
+    zh: FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。首场 Dial-Up 介绍了开放工艺和共享流片的进展。
+    en: The FOSSi Foundation documents open silicon through talks and reporting. Its first Dial-Up brought news of an open process and shared fabrication.
+  sources: [sky130-talk]
+
+- id: tim-ansell
+  kind: person
+  name: { zh: Tim Ansell, en: Tim Ansell }
+  aliases: [mithro, Google]
+  intro:
+    zh: Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。
+    en: In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit.
+  sources: [sky130-talk]
+
+- id: ysyx
+  kind: project
+  name: { zh: 一生一芯, en: One Student One Chip }
+  aliases: [一生一芯, YSYX, OSOC, UCAS, 国科大]
+  intro:
+    zh: 一生一芯把处理器设计、验证和流片带进计算机系统教学。学生既写程序，也动手设计运行这些程序的芯片。
+    en: One Student One Chip brings processor design, verification and fabrication into computer systems education. Students build both software and the hardware that runs it.
+  disclosure:
+    version: YSYX / 2020
+    layers: [{ layer: isa, access: open, source: ucas-linux }]
+    silicon: { stage: validated, source: ucas-linux }
+  sources: [ysyx-intro, ucas-linux]
+
+- id: ecos
+  kind: organization
+  name: { zh: ECOS 开源芯片社区, en: ECOS Open Silicon }
+  aliases: [ECOS, ECOS Open Silicon, ICsprout, ICS55]
+  intro:
+    zh: ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。
+    en: ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests.
+  sources: [ecos-results]
+
+- id: tiny-platform
+  kind: project
+  name: { zh: Tiny Tapeout, en: Tiny Tapeout }
+  aliases: [TT, Multi-project chip, 共享流片, IHP]
+  intro:
+    zh: Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。
+    en: Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status.
+  disclosure:
+    version: IHP SG13G2 / 2024
+    layers: []
+    silicon: { stage: submitted, source: ihp-pilot-report }
+  sources: [ihp-pilot-report, shuttle-list]

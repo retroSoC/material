@@ -1,2 +1,15 @@
-# No event venue or manufacturing location is established by these examples.
-[]
+- id: berkeley-us
+  region: us
+  name: { zh: 美国, en: United States }
+  role: institution
+  sources: [riscv-birthday]
+- id: skywater-us
+  region: us
+  name: { zh: 美国, en: United States }
+  role: institution
+  sources: [skywater-shuttle]
+- id: ucas-cn
+  region: cn
+  name: { zh: 中国, en: China }
+  role: institution
+  sources: [ysyx-intro, ucas-linux]

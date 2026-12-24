@@ -55,7 +55,7 @@ export function summarizePreview(files: Map<string, Buffer>, base: string) {
     if (path.endsWith('.html')) {
       const html = bytes.toString('utf8');
       if (!html.includes('<meta name="robots" content="noindex,nofollow"')) throw bad();
-      if (path === 'index.html') {
+      if (path === 'index.html' || path === '404.html') {
         if (!html.includes('href="' + base + 'zh/"') || !html.includes('href="' + base + 'en/"')) throw bad();
       } else {
         const route = /^(zh|en)\/((?:[\w-]+\/)*)index\.html$/.exec(path);
@@ -66,6 +66,14 @@ export function summarizePreview(files: Map<string, Buffer>, base: string) {
             !html.includes('href="' + base + peer + '"')) throw bad();
         pages[lang]++;
       }
+    } else if (/^(zh|en)\/search\.json$/.test(path)) {
+      const prefix = base + path.slice(0, 3);
+      const rows = z.array(z.strictObject({
+        name: z.string(), kind: z.string(), info: z.string(), url: z.string(),
+        terms: z.string(), aliases: z.array(z.string()),
+      })).safeParse(JSON.parse(bytes.toString('utf8')));
+      if (!rows.success || rows.data.some(item => !item.url.startsWith(prefix) ||
+        !files.has(item.url.slice(base.length) + 'index.html'))) throw bad();
     } else if (!/^(mark\.svg|illustrations\/[\w-]+\.svg|licenses\/[\w-]+\.txt|_astro\/[\w.-]+\.(js|css|woff2?))$/.test(path)) {
       throw new ReplayError('Unexpected file in preview output.');
     }

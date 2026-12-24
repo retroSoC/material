@@ -1,0 +1,17 @@
+---
+import type { Project,Language } from '../../../schemas/archive';
+import {entityKinds,href} from '../lib/i18n';
+import Badge from './Badge.astro';
+import Icon from './Icon';
+interface Props { items:Project[]; lang:Language; }
+const {items,lang}=Astro.props;
+---
+<ul class="wiki-picks">
+  {items.map(p=><li>
+    <a href={href(lang,'wiki/'+p.id)}>
+      <span class="record-icon"><Badge id={p.id}/><span>{entityKinds[p.kind][lang]}</span><Icon name="external" size={16}/></span>
+      <strong>{p.name[lang]}</strong>
+      <p>{p.intro[lang]}</p>
+    </a>
+  </li>)}
+</ul>

@@ -5,9 +5,9 @@ export const href = (lang: Language, path = '') => base + '/' + lang + '/' + (pa
 
 export const nav = {
   home: { zh: '首页', en: 'Overview' },
-  timeline: { zh: '时间线', en: 'Timeline' },
   news: { zh: '新闻', en: 'News' },
-  wiki: { zh: '项目百科', en: 'Wiki' },
+  timeline: { zh: '时间线', en: 'Timeline' },
+  wiki: { zh: '百科', en: 'Wiki' },
   sources: { zh: '来源', en: 'Sources' },
 };
 
@@ -17,6 +17,9 @@ export const kinds = {
   deadline: { zh: '截止投稿', en: 'Closed' },
   tapeout: { zh: '流片', en: 'Tapeout' },
   return: { zh: '回片', en: 'Silicon' },
+  launch: { zh: '启动', en: 'Launch' },
+  release: { zh: '发布', en: 'Release' },
+  results: { zh: '成果', en: 'Results' },
 } satisfies Record<Milestone['kind'], Record<Language, string>>;
 
 export const grades = {
@@ -29,8 +32,65 @@ export const grades = {
 export function formatDate(date: string | undefined, lang: Language): string {
   if (!date) return lang === 'zh' ? '未标明发布日期' : 'Publication date unknown';
   const [year, month, day] = date.split('-');
-  if (lang === 'zh') return year + ' 年' + (month ? ' ' + Number(month) + ' 月' : '') + (day ? ' ' + Number(day) + ' 日' : '');
+  if (lang === 'zh')
+    return year + ' 年' + (month ? ' ' + Number(month) + ' 月' : '') + (day ? ' ' + Number(day) + ' 日' : '');
   if (!month) return year;
-  const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const names = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
   return (day ? Number(day) + ' ' : '') + names[Number(month) - 1] + ' ' + year;
 }
+
+export const entityKinds = {
+  project: { zh: '项目', en: 'Projects' },
+  organization: { zh: '组织', en: 'Organizations' },
+  person: { zh: '人物', en: 'People' },
+  technology: { zh: '技术', en: 'Technologies' },
+};
+export const topicNames = {
+  architecture: { zh: '指令集与架构', en: 'Architecture' },
+  processor: { zh: '处理器与 SoC', en: 'Processors & SoCs' },
+  eda: { zh: '设计工具', en: 'Design tools' },
+  pdk: { zh: '工艺与 PDK', en: 'Process & PDK' },
+  fabrication: { zh: '流片与制造', en: 'Fabrication' },
+  education: { zh: '教育', en: 'Education' },
+  community: { zh: '社区', en: 'Community' },
+};
+export const regionRoles = {
+  institution: { zh: '机构所在地', en: 'Institution' },
+  venue: { zh: '活动地点', en: 'Venue' },
+  foundry: { zh: '制造地', en: 'Fabrication site' },
+  author: { zh: '作者所在地', en: 'Author location' },
+};
+export const layerNames = {
+  isa: { zh: '指令集 ISA', en: 'Instruction set' },
+  rtl: { zh: '设计源码 RTL', en: 'RTL source' },
+  verification: { zh: '验证环境', en: 'Verification' },
+  tools: { zh: '设计工具链', en: 'Toolchain' },
+  pdk: { zh: '工艺套件 PDK', en: 'Process kit' },
+  gds: { zh: '版图 GDS', en: 'GDS layout' },
+};
+export const accessNames = {
+  open: { zh: '开放', en: 'Open' },
+  partial: { zh: '部分开放', en: 'Partially open' },
+  restricted: { zh: '受限', en: 'Restricted' },
+  closed: { zh: '未开放', en: 'Closed' },
+};
+export const stageNames = {
+  proposed: { zh: '投稿意向', en: 'Proposed' },
+  submitted: { zh: '已提交设计', en: 'Design submitted' },
+  fabricated: { zh: '已制造', en: 'Fabricated' },
+  returned: { zh: '已回片', en: 'Silicon received' },
+  validated: { zh: '已实测', en: 'Silicon tested' },
+};

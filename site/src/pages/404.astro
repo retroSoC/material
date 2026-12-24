@@ -1,0 +1,37 @@
+---
+import {base,href} from '../lib/i18n';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="robots" content="noindex,nofollow"/>
+    <title>404 · Open Silicon</title>
+    <link rel="icon" href={base+'/mark.svg'}/>
+    <script is:inline>
+      const english=location.pathname.split('/').includes('en');
+      document.documentElement.lang=english?'en':'zh';
+      document.title=english?'Page not found · Open Silicon':'页面未找到 · Open Silicon';
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <img src={base+'/mark.svg'} width="46" height="46" alt="Open Silicon"/>
+      <strong>404</strong>
+      <h1><span lang="zh">找不到这个页面</span><span lang="en">Page not found</span></h1>
+      <p lang="zh">链接可能已变更，或相关内容暂时无法访问。</p>
+      <p lang="en">The link may have changed, or the entry may be unavailable.</p>
+      <div><a class="primary" href={href('zh')}>返回中文首页</a><a class="primary" href={href('en')}>English home</a></div>
+    </main>
+  </body>
+</html>
+<style>
+  main{max-width:740px;padding-top:16vh}
+  strong{display:block;font:500 15px var(--mono);color:var(--green);margin:32px 0 12px}
+  h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.03em}
+  p{color:var(--text);margin:14px 0}
+  a{margin-right:12px}
+  :global(html[lang="en"]) [lang="zh"],:global(html[lang="zh"]) [lang="en"]{display:none}
+</style>

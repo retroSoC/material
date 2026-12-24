@@ -69,10 +69,21 @@ function read(program: 'git' | 'gh', ...args: string[]) {
   }).trim();
 }
 
+// A clean porcelain result is insufficient when Git is allowed to hide
+// tracked edits. Do not change the owner's index flags during inspection.
+export function ownerWorktreeClean(cwd: string) {
+  const git = (...args: string[]) => read('git', '-C', cwd, ...args);
+  if (git('rev-parse', '--is-inside-work-tree') !== 'true' || git('rev-parse', '--show-prefix')) return false;
+  if (git('status', '--porcelain=v1', '--untracked-files=normal', '--ignore-submodules=none')) return false;
+  const entries = git('ls-files', '-v', '-z').split('\0').filter(Boolean);
+  // H is a regular cached entry. Lowercase means assume-unchanged and S
+  // means skip-worktree (including sparse checkouts).
+  return entries.length > 0 && entries.every(entry => entry.startsWith('H '));
+}
+
 const reader: Reader = {
   local() {
     const git = (...args: string[]) => read('git', ...args);
-    if (git('rev-parse', '--show-prefix')) throw new Error('Run from repository root.');
     const head = git('rev-parse', '--verify', 'HEAD');
     const base = git('rev-parse', '--verify', 'refs/remotes/origin/main');
     return {
@@ -82,7 +93,7 @@ const reader: Reader = {
       upstream: git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}'),
       published: git('rev-parse', '--verify', '@{upstream}'),
       current: git('merge-base', head, base) === base,
-      clean: !git('status', '--porcelain=v1', '--untracked-files=normal'),
+      clean: ownerWorktreeClean(process.cwd()),
     };
   },
   owner: () => Number(read('gh', 'api', '--hostname', 'github.com', 'user', '--jq', '.id')),

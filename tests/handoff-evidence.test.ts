@@ -1,5 +1,9 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { observeHandoff, requireLocalContext } from '../tools/workflow/handoff-evidence';
+import { observeHandoff, ownerWorktreeClean, requireLocalContext } from '../tools/workflow/handoff-evidence';
 
 const command = { task: 'refresh-schema', pr: 14, scope: 'schema', attempts: 1 };
 const url = 'git@github.com:retroSoC/material.git';
@@ -18,6 +22,36 @@ const pull = {
 const reader = { local: () => local, owner: () => 42, pull: () => pull };
 
 describe('local observation of a published branch', () => {
+  it('refuses hidden edits even when Git reports a clean worktree', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'material-index-'));
+    const env = { ...process.env };
+    for (const key of Object.keys(env)) if (key.startsWith('GIT_')) delete env[key];
+    const git = (...args: string[]) => execFileSync('git', ['-C', dir, ...args], {
+      encoding: 'utf8', stdio: 'pipe', env: { ...env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(dir, 'empty') },
+    }).trim();
+    try {
+      git('init', '--quiet');
+      const file = join(dir, 'tracked.txt');
+      writeFileSync(file, 'initial\n');
+      git('add', '--', 'tracked.txt');
+      git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'base');
+      expect(ownerWorktreeClean(dir)).toBe(true);
+      for (const flag of ['assume-unchanged', 'skip-worktree']) {
+        git('update-index', '--' + flag, '--', 'tracked.txt');
+        writeFileSync(file, 'local edit hidden by an index flag\n');
+        expect(git('status', '--porcelain')).toBe('');
+        const before = git('ls-files', '-v');
+        expect(ownerWorktreeClean(dir)).toBe(false);
+        expect(git('ls-files', '-v')).toBe(before);
+        writeFileSync(file, 'initial\n');
+        git('update-index', '--no-' + flag, '--', 'tracked.txt');
+      }
+      expect(ownerWorktreeClean(dir)).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+    }
+  }, 15000);
+
   it('rejects CI and inherited Git worktree or index overrides', () => {
     expect(() => requireLocalContext({})).not.toThrow();
     for (const key of ['CI', 'GITHUB_ACTIONS', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR',

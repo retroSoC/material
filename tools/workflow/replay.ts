@@ -1,3 +1,4 @@
+import { lockFingerprint } from './lock-fingerprint';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
@@ -131,7 +132,7 @@ function rebuild() {
   if (cleanCommit() !== commit) throw new ReplayError('Revision changed during build.');
   return manifest.parse({
     format: 1, commit, clean: true, node, pnpm, siteBase, browser, dist,
-    lockSha256: hash(readFileSync('pnpm-lock.yaml')),
+    lockSha256: lockFingerprint(readFileSync('pnpm-lock.yaml')),
     skillsTree: git('rev-parse', 'HEAD:.agents/skills'),
   });
 }

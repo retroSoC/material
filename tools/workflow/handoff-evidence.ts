@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { z } from 'zod';
 import { handoffScope } from './handoff';
 import { identifier } from './metrics';
+import { parseRelease } from './branch-writer';
 
 const repository = 'retroSoC/material';
 const origin = /^(git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)retroSoC\/material(?:\.git)?$/i;
@@ -103,17 +104,32 @@ const reader: Reader = {
     'target:.base.ref,base:.base.sha,head:.head.sha,branch:.head.ref}')),
 };
 
+export function prepareRelease(observed: ReturnType<typeof observeHandoff>, expected: string, now = Date.now()) {
+  if (observed.head !== expected || observed.branch !== 'dev/agent-' + observed.task ||
+      !Number.isFinite(Date.parse(observed.observedAt)) ||
+      Date.parse(observed.observedAt) > now || now - Date.parse(observed.observedAt) > 60_000) {
+    throw new Error('Only a fresh observation of the named task and commit can be released.');
+  }
+  return parseRelease(JSON.stringify({ task: observed.task, pr: observed.pr, head: observed.head,
+    base: observed.base, scope: observed.scope, attempts: observed.requestedAttempts,
+    expiresAt: now + 10 * 60_000 }), observed.base, now);
+}
+
 if (import.meta.main) {
-  const [task, pr, scope, attempts, ...extra] = process.argv.slice(2);
+  const [task, pr, scope, attempts, flag, expected, ...extra] = process.argv.slice(2);
   if (task === '--help') {
-    console.log('pnpm exec tsx tools/workflow/handoff-evidence.ts <task> <pr> <schema|migration|both> <1|2>');
-    console.log('Inspect a clean published dev branch as its PR author. Never releases the owner or grants write access.');
+    console.log('pnpm exec tsx tools/workflow/handoff-evidence.ts <task> <pr> <schema|migration|both> <1|2> [--release <full-head>]');
+    console.log('Read-only by default. Only --release dispatches a ten-minute reservation on dev/agent-<task>. Stop local writing before release and check the workflow result before resuming.');
   } else {
     try {
-      if (extra.length) throw new Error();
+      if (extra.length || (flag !== undefined && (flag !== '--release' || !expected))) throw new Error();
       requireLocalContext(process.env);
       const evidence = observeHandoff({ task, pr: Number(pr), scope, attempts: Number(attempts) }, reader);
-      console.log(JSON.stringify(evidence));
+      if (flag === '--release') {
+        const release = prepareRelease(evidence, expected);
+        console.log(read('gh', 'workflow', 'run', 'material-writer.yml', '--repo', 'github.com/' + repository,
+          '--ref', 'main', '-f', 'operation=handoff', '-f', 'release=' + JSON.stringify(release)));
+      } else console.log(JSON.stringify(evidence));
     } catch {
       console.error('Handoff unavailable. Check local changes, branch tracking, PR ownership, main and requested scope.');
       process.exitCode = 1;

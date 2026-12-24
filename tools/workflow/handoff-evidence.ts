@@ -1,0 +1,111 @@
+// Read-only preflight run by the local owner. A matching observation is
+// necessary for a release, but does not establish consent or confer access.
+import { execFileSync } from 'node:child_process';
+import { z } from 'zod';
+import { handoffScope } from './handoff';
+import { identifier } from './metrics';
+
+const repository = 'retroSoC/material';
+const origin = /^(git@github\.com:|https:\/\/github\.com\/|ssh:\/\/git@github\.com\/)retroSoC\/material(?:\.git)?$/i;
+const request = z.strictObject({
+  task: identifier,
+  pr: z.int().positive(),
+  scope: z.enum(['schema', 'migration', 'both']),
+  attempts: z.union([z.literal(1), z.literal(2)]),
+});
+const remote = z.strictObject({
+  number: z.int().positive(), state: z.literal('open'), owner: z.int().positive(),
+  headRepo: z.literal(repository), baseRepo: z.literal(repository), target: z.literal('main'),
+  base: handoffScope.shape.base, head: handoffScope.shape.head, branch: handoffScope.shape.branch,
+});
+type Local = {
+  fetch: string; push: string; branch: string; head: string; upstream: string;
+  published: string; base: string; clean: boolean; current: boolean;
+};
+type Reader = {
+  local: () => Local;
+  owner: () => number;
+  pull: (number: number) => unknown;
+};
+
+export function requireLocalContext(env: NodeJS.ProcessEnv) {
+  const overrides = ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR',
+    'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE'];
+  if (env.CI || env.GITHUB_ACTIONS || overrides.some(key => env[key] !== undefined)) {
+    throw new Error('Use a local checkout without Git workspace overrides.');
+  }
+}
+
+function assertLocal(state: Local) {
+  if (!origin.test(state.fetch) || !origin.test(state.push)) throw new Error('Unexpected repository.');
+  if (!state.clean || !state.current || state.upstream !== 'origin/' + state.branch ||
+      state.published !== state.head || state.head === state.base) throw new Error('Local work is not ready.');
+  handoffScope.shape.branch.parse(state.branch);
+}
+
+export function observeHandoff(input: unknown, reader: Reader) {
+  const target = request.parse(input);
+  const before = reader.local();
+  assertLocal(before);
+  const actor = reader.owner();
+  const pr = remote.parse(reader.pull(target.pr));
+  const after = reader.local();
+  assertLocal(after);
+  if (pr.number !== target.pr || actor !== pr.owner || [before, after].some(state =>
+    state.branch !== pr.branch || state.head !== pr.head || state.base !== pr.base)) {
+    throw new Error('Ownership or commit mismatch.');
+  }
+  return {
+    ...handoffScope.parse({ repository, task: target.task, branch: pr.branch, head: pr.head, base: pr.base }),
+    pr: pr.number, owner: actor, scope: target.scope, requestedAttempts: target.attempts,
+    observedAt: new Date().toISOString(), ownerReleased: false, canWrite: false,
+  } as const;
+}
+
+function read(program: 'git' | 'gh', ...args: string[]) {
+  return execFileSync(program, args, {
+    encoding: 'utf8', timeout: 20_000, stdio: 'pipe',
+    env: { ...process.env, GH_PROMPT_DISABLED: '1', GIT_OPTIONAL_LOCKS: '0' },
+  }).trim();
+}
+
+const reader: Reader = {
+  local() {
+    const git = (...args: string[]) => read('git', ...args);
+    if (git('rev-parse', '--show-prefix')) throw new Error('Run from repository root.');
+    const head = git('rev-parse', '--verify', 'HEAD');
+    const base = git('rev-parse', '--verify', 'refs/remotes/origin/main');
+    return {
+      fetch: git('remote', 'get-url', '--all', 'origin'),
+      push: git('remote', 'get-url', '--push', '--all', 'origin'),
+      branch: git('symbolic-ref', '--short', 'HEAD'), head, base,
+      upstream: git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}'),
+      published: git('rev-parse', '--verify', '@{upstream}'),
+      current: git('merge-base', head, base) === base,
+      clean: !git('status', '--porcelain=v1', '--untracked-files=normal'),
+    };
+  },
+  owner: () => Number(read('gh', 'api', '--hostname', 'github.com', 'user', '--jq', '.id')),
+  pull: number => JSON.parse(read('gh', 'api', '--hostname', 'github.com',
+    'repos/' + repository + '/pulls/' + number, '--jq',
+    '{number,state,owner:.user.id,headRepo:.head.repo.full_name,baseRepo:.base.repo.full_name,' +
+    'target:.base.ref,base:.base.sha,head:.head.sha,branch:.head.ref}')),
+};
+
+if (import.meta.main) {
+  const [task, pr, scope, attempts, ...extra] = process.argv.slice(2);
+  if (task === '--help') {
+    console.log('pnpm exec tsx tools/workflow/handoff-evidence.ts <task> <pr> <schema|migration|both> <1|2>');
+    console.log('Inspect a clean published dev branch as its PR author. Never releases the owner or grants write access.');
+  } else {
+    try {
+      if (extra.length) throw new Error();
+      requireLocalContext(process.env);
+      const evidence = observeHandoff({ task, pr: Number(pr), scope, attempts: Number(attempts) }, reader);
+      console.log(JSON.stringify(evidence));
+    } catch {
+      console.error('Handoff unavailable. Check local changes, branch tracking, PR ownership, main and requested scope.');
+      process.exitCode = 1;
+    }
+  }
+}

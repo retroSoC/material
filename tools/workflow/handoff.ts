@@ -7,18 +7,18 @@ import { z } from 'zod';
 import { identifier } from './metrics';
 
 const revision = z.string().regex(/^[a-f0-9]{40}$/);
-const scope = z.strictObject({
+export const handoffScope = z.strictObject({
   repository: z.literal('retroSoC/material'),
   task: identifier,
   branch: z.string().regex(/^dev\/[a-z0-9][a-z0-9-]{0,62}$/),
   base: revision,
   head: revision,
 });
-const ticket = scope.extend({
+const ticket = handoffScope.extend({
   assignee: identifier,
   expiresAt: z.int().positive(),
 });
-const observation = scope.extend({
+const observation = handoffScope.extend({
   ownerReleased: z.boolean(),
   clean: z.boolean(),
   publishedHead: revision,

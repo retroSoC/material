@@ -9,6 +9,7 @@ export default defineConfig({
   workers: 2,
   use: {
     baseURL: origin + root,
+    channel: process.env.PLAYWRIGHT_CHANNEL,
     contextOptions: { reducedMotion: 'reduce' },
     screenshot: 'only-on-failure',
   },

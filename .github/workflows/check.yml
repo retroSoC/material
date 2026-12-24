@@ -16,6 +16,7 @@ jobs:
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
       SITE_BASE: /material/
+      PLAYWRIGHT_CHANNEL: chrome
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -29,5 +30,5 @@ jobs:
           package_manager=$(node -p "require('./package.json').packageManager")
           npm install --global "$package_manager"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --only-shell chromium
+      - run: google-chrome --version
       - run: pnpm check

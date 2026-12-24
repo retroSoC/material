@@ -173,6 +173,9 @@ export function replay(entries: Entry[]) {
   const bases = new Map<string, number>();
   const withdrawals = new Map<string, number>();
   let last: Entry | undefined;
+  // An interface review belongs to the release, independently of the lifetime
+  // of the content that accompanied it. A withdrawal never changes this value.
+  let approvedUI: string | undefined;
   for (const input of entries) {
     const current = entry.parse(input);
     const { id, ...body } = current;
@@ -186,8 +189,10 @@ export function replay(entries: Entry[]) {
     const change = current.action;
     if (change.kind === 'publish') {
       const names = new Set<string>();
+      approvedUI = change.batches[0].snapshot.ui;
       for (const { snapshot, review } of change.batches) {
         const name = snapshot.name;
+        if (snapshot.ui !== approvedUI) throw new Error('Inconsistent interface revisions in release');
         if (names.has(name)) throw new Error('Duplicate release batch ' + name);
         names.add(name);
         checkSnapshot(snapshot);
@@ -216,7 +221,7 @@ export function replay(entries: Entry[]) {
     }
     last = current;
   }
-  return { last, active, bases, withdrawals, ...combine(active) };
+  return { last, active, bases, withdrawals, approvedUI, ...combine(active) };
 }
 export type Edition = ReturnType<typeof replay>;
 

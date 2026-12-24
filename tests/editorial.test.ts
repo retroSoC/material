@@ -115,6 +115,7 @@ describe('independent versioned releases', () => {
     ['content/wiki/tiny-tapeout/en.md', 'tiles', 'areas', 'en'],
     ['editorial/glossary.yaml', 'planned submission', 'proposed entry', 'glossary'],
     ['site/src/lib/i18n.ts', 'Overview', 'Home', 'ui'],
+    ['site/src/lib/illustration.ts', 'SKY130', 'changed label', 'ui'],
   ])('invalidates the relevant review version after editing %s', (file, old, value, key) => {
     f.decide('tt01');
     f.change(file, old, value);

@@ -54,7 +54,7 @@ export function interfaceRevision(root: string) {
   const dir = join(root, 'site/src');
   const paths = readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .map((path) => path.replaceAll('\\', '/'))
-    .filter((path) => /\.(astro|tsx)$/.test(path) || path === 'lib/i18n.ts')
+    .filter((path) => /\.(astro|tsx|ts)$/.test(path))
     .sort();
   return digest(paths.map((path) => [path, read(join(dir, path))]));
 }

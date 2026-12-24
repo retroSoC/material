@@ -84,7 +84,7 @@ ${items.join('\n')}
 // draft Markdown, YAML, migration input or editorial forms during this build.
 function render(root: string, stage: string, edition: Edition) {
   if (!edition.active.size) return [];
-  if (![...edition.active.values()].some((b) => b.snapshot.ui === interfaceRevision(root))) {
+  if (edition.approvedUI !== interfaceRevision(root)) {
     throw new Error('Interface copy has changed since review. Review the interface with a current batch.');
   }
   for (const part of ['site/src', 'site/public/licenses']) {

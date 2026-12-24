@@ -94,6 +94,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     unlinkSync(f.path('content/wiki/tiny-tapeout/en.md'));
     f.change('data/metrics.yaml', 'value: 152', 'value: 9876');
     expect(() => candidates(f.root, f.state(), ['tt01'], 'stale')).toThrow('en.md');
+    // This is the only batch reviewed against the updated interface. Its
+    // withdrawal must still rebuild the remaining older content on that UI.
+    f.change('site/src/lib/illustration.ts', "'TT10'", "'TT10 proposal'");
     f.decide('retrosoc');
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
     expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old);

@@ -1,0 +1,42 @@
+# Open Silicon · 开源芯片档案
+
+[English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
+
+这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，本轮整理了三组待审双语样例，尚未公开发布。
+
+| 案例 | 本地路径 | 核对重点 |
+| --- | --- | --- |
+| Tiny Tapeout 01 | [中文](http://127.0.0.1:4321/zh/wiki/tiny-tapeout/) · [English](http://127.0.0.1:4321/en/wiki/tiny-tapeout/) | 开放、截止和报道日期各自独立，父子批次共享同一份统计。 |
+| 香山雁栖湖 | [中文](http://127.0.0.1:4321/zh/wiki/xiangshan/) · [English](http://127.0.0.1:4321/en/wiki/xiangshan/) | 同一来源记录流片、回片两个事件，精度保留到月。 |
+| retroSoC | [中文](http://127.0.0.1:4321/zh/wiki/retrosoc/) · [English](http://127.0.0.1:4321/en/wiki/retrosoc/) | 开发者的投稿计划和 TT10 取消状态分别标明证据。 |
+
+## 在本地运行
+
+使用 [.node-version](.node-version) 和 [package.json](package.json) 指定的 Node.js 26.14.0、pnpm 12.25.1。在仓库根目录执行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开[中文首页](http://127.0.0.1:4321/zh/)或[英文首页](http://127.0.0.1:4321/en/)。首页可切换三个项目，在新闻、时间线、项目和原始来源之间跳转。根目录默认进入中文。开发服务仅监听本机。
+
+## 检查与构建
+
+```sh
+pnpm exec playwright install chromium
+pnpm check
+pnpm preview
+```
+
+`pnpm check` 执行类型检查、单元测试、数据与 Schema 检查、静态构建和端到端测试。Playwright 在本地 4382 端口启动独立的测试预览，测试结束后关闭。只生成静态预览可运行 `pnpm build`。
+
+默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。CI 检查该路径，不部署网站。预览包含待编辑审核的内容，禁止将 `dist/` 当作正式发布包。
+
+## English
+
+This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. Three case studies connect project profiles, news, events and source evidence. Open Silicon is a working title. The preview includes editorial drafts.
+
+Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
+
+Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). The validation workflow has no deployment step.

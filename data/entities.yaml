@@ -1,0 +1,27 @@
+- id: tiny-tapeout
+  kind: project
+  name: { zh: Tiny Tapeout 01, en: Tiny Tapeout 01 }
+  aliases: [TT01, Tiny Tapeout]
+  intro:
+    zh: 首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。
+    en: The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle.
+  sources: [tt01-report, shuttle-list]
+
+- id: xiangshan
+  kind: project
+  name: { zh: 香山 · 雁栖湖, en: XiangShan Yanqihu }
+  aliases: [香山, XiangShan, YQH, 雁栖湖, Yanqihu]
+  silicon: { processNm: 28, frequencyGHz: 1.3, source: xiangshan-docs }
+  intro:
+    zh: 雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。
+    en: Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon.
+  sources: [xiangshan-docs]
+
+- id: retrosoc
+  kind: project
+  name: { zh: retroSoC, en: retroSoC }
+  aliases: [retroSoC, TT10]
+  intro:
+    zh: 开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。
+    en: A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled.
+  sources: [tt10-post, shuttle-list]

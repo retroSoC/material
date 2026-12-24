@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test';
+
+test('bilingual preview and keyboard-accessible project switcher', async ({page}) => {
+  await page.goto('./');
+  await expect(page.locator('h1')).toHaveText('Tiny Tapeout 01');
+  const button = page.getByRole('button', { name:'下一个项目' });
+  await button.focus();
+  await button.press('Enter');
+  await expect(page.locator('h1')).toHaveText('香山 · 雁栖湖');
+  await button.click();
+  await expect(page.locator('h1')).toHaveText('retroSoC');
+  await button.click();
+  await page.locator('.primary').click();
+  await expect(page.locator('.story .prose')).toContainText('版图');
+  await expect(page.locator('[data-submissions]')).toHaveText('152');
+  await page.locator('.language').click();
+  await expect(page).toHaveURL(/\/en\/wiki\/tiny-tapeout\/$/);
+  await expect(page.locator('.prose')).toContainText('tiles');
+  await expect(page.locator('.facts').getByText('Google MPW7', { exact: true })).toBeVisible();
+});
+
+test('a news report leads to an event, project and original evidence', async ({page}) => {
+  await page.goto('en/news/');
+  await page.getByText('Tiny Tapeout sends its first designs to MPW7').click();
+  await expect(page.locator('.eyebrow')).toContainText('4 September 2022');
+  await page.getByText('Tiny Tapeout 01 closes for submissions').click();
+  await expect(page.locator('time')).toHaveAttribute('datetime','2022-09-01');
+  await page.locator('.projects a').click();
+  await expect(page.locator('.source-link').first()).toHaveAttribute('href','https://tinytapeout.com/news/tt01-launch/');
+  await expect(page.locator('[data-submissions]')).toHaveCount(1);
+});
+
+test('month precision and cancellation are preserved in both languages', async ({page}) => {
+  for (const lang of ['zh','en']) {
+    await page.goto(lang + '/wiki/xiangshan/');
+    await expect(page.locator('.facts dd')).toHaveText(['28 nm','1.3 GHz']);
+    await expect(page.locator('time')).toHaveCount(2);
+    await expect(page.locator('time').first()).toHaveAttribute('datetime','2022-01');
+    await expect(page.locator('time').last()).toHaveAttribute('datetime','2021-07');
+    await page.goto(lang + '/events/retrosoc-plan/');
+    await expect(page.locator('.notice')).toHaveCount(0);
+    await expect(page.locator('.sources .checked')).toHaveCount(2);
+    await expect(page.locator('.cancelled')).toHaveText(lang === 'en' ? 'Cancelled':'已取消');
+    await expect(page.locator('.grade')).toHaveText(['A','S']);
+    await expect(page.locator('[data-submissions]')).toHaveCount(0);
+    await expect(page.locator('.source-link').first()).toHaveAttribute('href', 'https://x.com/maksyuki/status/1889856202001273007');
+  }
+});
+
+test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
+  test.setTimeout(90000);
+  const visited = new Set<string>();
+  const queue = new Set([new URL('zh/', baseURL).href]);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
+  for (const url of queue) {
+    expect(queue.size).toBeLessThan(100);
+    const response = await page.goto(url);
+    expect(response?.ok(), url).toBe(true);
+    visited.add(url);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('lang', url.includes('/zh/') ? 'zh' : 'en');
+    const peer = await page.locator('.language').getAttribute('href');
+    expect(new URL(peer!,url).href).toBe(url.includes('/zh/') ? url.replace('/zh/', '/en/') : url.replace('/en/', '/zh/'));
+    const overflow = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth - window.innerWidth;
+    });
+    expect(overflow, url).toBeLessThanOrEqual(1);
+    const links = await page.evaluate(() => Array.from(document.links, link => link.href));
+    for (const link of links) {
+      if (link.startsWith(baseURL!)) queue.add(link.split('#')[0]);
+    }
+  }
+  expect(visited.size).toBe(32);
+  expect(errors).toEqual([]);
+});

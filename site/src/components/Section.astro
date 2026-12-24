@@ -1,0 +1,12 @@
+---
+import Icon from './Icon';
+interface Props { title: string; icon: 'clock' | 'book' | 'feed' | 'source' | 'layers'; more?: string; href?: string; }
+const {title,icon,more,href} = Astro.props;
+---
+<section class="section">
+  <div class="section-heading">
+    <h2><Icon name={icon} size={21}/>{title}</h2>
+    {href && <a class="more" href={href}>{more} <Icon name="arrow" size={15}/></a>}
+  </div>
+  <slot />
+</section>

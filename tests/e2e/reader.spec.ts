@@ -65,7 +65,7 @@ test('global keyboard search resolves bilingual aliases, restores focus and hand
 test('timeline grouping, ascending dates, milestone selection and filter reset', async ({ page }) => {
   await page.goto('en/timeline/');
   await page.locator('[name=order]').selectOption('oldest');
-  await expect(page.locator('.record time').first()).toHaveAttribute('datetime', '1999');
+  await expect(page.locator('.record time').first()).toHaveAttribute('datetime', '1983-02');
   await filters(page);
   await page.locator('[name=milestone]').check();
   await page.locator('[name=project]').selectOption('tiny-tapeout');
@@ -76,7 +76,7 @@ test('timeline grouping, ascending dates, milestone selection and filter reset',
   await page.locator('[name=q]').fill('xyz987');
   await expect(page.locator('.no-results')).toBeVisible();
   await page.locator('[data-clear]').click();
-  await expect(page.locator('[data-entry]:visible')).toHaveCount(15);
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(19);
   await expect(page).toHaveURL(/zh\/timeline\/$/);
 });
 

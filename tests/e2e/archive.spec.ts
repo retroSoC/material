@@ -55,7 +55,7 @@ test('all linked preview pages are reachable, fit the viewport and have language
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   for (const url of queue) {
-    expect(queue.size).toBeLessThan(100);
+    expect(queue.size).toBeLessThanOrEqual(112);
     const response = await page.goto(url);
     expect(response?.ok(), url).toBe(true);
     visited.add(url);
@@ -73,6 +73,6 @@ test('all linked preview pages are reachable, fit the viewport and have language
       if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }
-  expect(visited.size).toBe(88);
+  expect(visited.size).toBe(112);
   expect(errors).toEqual([]);
 });

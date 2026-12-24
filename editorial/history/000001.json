@@ -1,0 +1,2184 @@
+{
+  "sequence": 1,
+  "previous": null,
+  "createdAt": "2026-12-24T12:38:28.432Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tt01",
+          "data": {
+            "sources": [
+              {
+                "id": "tt01-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首批投稿报告",
+                  "en": "Tiny Tapeout’s first submission report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt01-launch/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-09-04",
+                "lines": [
+                  "39",
+                  "113",
+                  "556-558"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-tapeout",
+                "name": {
+                  "zh": "Tiny Tapeout 01",
+                  "en": "Tiny Tapeout 01"
+                },
+                "intro": {
+                  "zh": "首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。",
+                  "en": "The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle."
+                },
+                "aliases": [
+                  "TT01",
+                  "Tiny Tapeout"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT01 / MPW7",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "tt01-report"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "tt01-report"
+                  }
+                },
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt01-opens",
+                "title": {
+                  "zh": "Tiny Tapeout 首次开放项目提交",
+                  "en": "Tiny Tapeout opens its first call for designs"
+                },
+                "summary": {
+                  "zh": "参与者可以通过云端工具完成数字设计，无需先在本地安装整套芯片设计软件。",
+                  "en": "Participants could design digital circuits in the cloud without first installing a local chip design toolchain."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2022-08-17",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt01-closes",
+                "title": {
+                  "zh": "Tiny Tapeout 01 截止投稿",
+                  "en": "Tiny Tapeout 01 closes for submissions"
+                },
+                "summary": {
+                  "zh": "首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。",
+                  "en": "The submission window closed. The team assembled the designs for the Google MPW7 shuttle through Efabless."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2022-09-01",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt01-on-mpw7",
+                "title": {
+                  "zh": "Tiny Tapeout 首批设计提交至 MPW7",
+                  "en": "Tiny Tapeout sends its first designs to MPW7"
+                },
+                "summary": {
+                  "zh": "团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。",
+                  "en": "The team shared the results of its first call. Designers used tools including Wokwi, Verilog and Chisel to build circuits that occupied separate tiles on a shared chip."
+                },
+                "source": "tt01-report",
+                "events": [
+                  "tt01-opens",
+                  "tt01-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "mpw7",
+                "name": "Google MPW7",
+                "status": "host",
+                "sources": [
+                  "tt01-report"
+                ]
+              },
+              {
+                "id": "tt01",
+                "name": "TT01",
+                "parent": "mpw7",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt01-projects",
+                "shuttle": "tt01",
+                "measure": "submitted-projects",
+                "value": 152,
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "geography": []
+          },
+          "wiki": {
+            "tiny-tapeout": {
+              "zh": "Tiny Tapeout 把一颗芯片划分为许多小块，每块容纳一项设计。第一次征集时，参与者既可以在浏览器中画出逻辑电路，也可以编写硬件描述语言。\n\n团队将各自独立的设计拼到同一块版图中，通过 Efabless 参加 Google 的多项目晶圆计划。一块共享芯片容纳了来自不同设计者的电路。",
+              "en": "Tiny Tapeout divides a chip into small tiles, each holding a design. In the first run, participants could draw logic circuits in a browser or write a hardware description language.\n\nThe team combined the designs into one layout and joined Google’s multi-project wafer program through Efabless. Circuits by many designers shared a single chip."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "tt01",
+          "base": 0,
+          "versions": {
+            "facts": "8a6fdeacc9952d68a2f6bd42f12753d2543fbdec76d43cafa3510972cb43bf0a",
+            "zh": "922e44724c3e7d325f29cbb49c28261253a52e64b42cb515e56ffec8c0878578",
+            "en": "6dd1080862223c8fc8893c08f34a14e55a21bd7f194d15f89b8fd550aa018fa9",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt01-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "yanqihu",
+          "data": {
+            "sources": [
+              {
+                "id": "xiangshan-docs",
+                "name": {
+                  "zh": "香山官方文档 · 第一代流片记录",
+                  "en": "XiangShan documentation · First-generation silicon"
+                },
+                "author": "XiangShan",
+                "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "409-411"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "xiangshan",
+                "name": {
+                  "zh": "香山 · 雁栖湖",
+                  "en": "XiangShan Yanqihu"
+                },
+                "intro": {
+                  "zh": "雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。",
+                  "en": "Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon."
+                },
+                "aliases": [
+                  "香山",
+                  "XiangShan",
+                  "YQH",
+                  "雁栖湖",
+                  "Yanqihu"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "YQH / Gen 1",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "xiangshan-docs"
+                  }
+                },
+                "silicon": {
+                  "processNm": 28,
+                  "frequencyGHz": 1.3,
+                  "source": "xiangshan-docs"
+                },
+                "sources": [
+                  "xiangshan-docs"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "yanqihu-tapeout",
+                "title": {
+                  "zh": "第一代香山处理器雁栖湖交付流片",
+                  "en": "XiangShan tapes out Yanqihu"
+                },
+                "summary": {
+                  "zh": "香山团队与微核芯、鹏城实验室合作，将第一代处理器设计交付制造。",
+                  "en": "The XiangShan team worked with VCORE and Peng Cheng Laboratory to send the first-generation design for fabrication."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "architecture",
+                  "processor"
+                ],
+                "milestone": true,
+                "on": "2021-07",
+                "entity": "xiangshan",
+                "sources": [
+                  "xiangshan-docs"
+                ]
+              },
+              {
+                "id": "yanqihu-return",
+                "title": {
+                  "zh": "香山雁栖湖首批芯片回片",
+                  "en": "First Yanqihu chips return"
+                },
+                "summary": {
+                  "zh": "团队收到首代处理器芯片。项目文档还记录了芯片运行 Debian 的验证结果。",
+                  "en": "The team received its first-generation chips. The project documentation also reports a successful Debian boot."
+                },
+                "kind": "return",
+                "topics": [
+                  "architecture",
+                  "processor"
+                ],
+                "milestone": true,
+                "on": "2022-01",
+                "entity": "xiangshan",
+                "sources": [
+                  "xiangshan-docs"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "yanqihu-silicon",
+                "title": {
+                  "zh": "香山团队记录雁栖湖的流片与回片",
+                  "en": "XiangShan documents Yanqihu’s path to silicon"
+                },
+                "summary": {
+                  "zh": "团队在第一代香山芯片上成功运行了 Debian。项目文档记录了工艺和实测频率，未说明后端工具链是否开源。",
+                  "en": "The team ran Debian on the first XiangShan chip. Its documentation reports the process and clock speed, leaving the physical design toolchain unspecified."
+                },
+                "source": "xiangshan-docs",
+                "events": [
+                  "yanqihu-tapeout",
+                  "yanqihu-return"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "xiangshan": {
+              "zh": "雁栖湖是香山开源 RISC-V 处理器的第一代实现，代号 YQH。香山团队与微核芯、鹏城实验室合作完成设计和流片。\n\n交付流片标志着设计进入制造环节。拿到晶圆厂返回的芯片后，团队才能在实物上验证处理器。项目文档分别记录了这两个节点，日期精确到月。",
+              "en": "Yanqihu, or YQH, is the first implementation of the open XiangShan RISC-V processor. The team collaborated with VCORE and Peng Cheng Laboratory on the design and tapeout.\n\nTapeout sends the design to manufacturing. Receiving the chips allows the team to test physical hardware. The project records both milestones with month-level precision."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "yanqihu",
+          "base": 0,
+          "versions": {
+            "facts": "6af93dc2fa961657e0302db83af336e4f2e12f32fc980220edd934ea9152fe1c",
+            "zh": "bf5e154fa87470c6f136f601fd2401ddda2bbf3d482b2d80640954ad88b080fd",
+            "en": "13338eadc16dfed7fa975cc3b0458f15d20e059793aeb0d6f27add3aa6bb0441",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "xiangshan-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "retrosoc",
+          "data": {
+            "sources": [
+              {
+                "id": "tt10-post",
+                "name": {
+                  "zh": "retroSoC 精简版投稿计划",
+                  "en": "A proposed compact retroSoC design"
+                },
+                "author": "Yuchi Miao (@maksyuki)",
+                "authorUrl": "https://github.com/maksyuki",
+                "url": "https://x.com/maksyuki/status/1889856202001273007",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-13",
+                "lines": [
+                  "1122-1124"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "retrosoc",
+                "name": {
+                  "zh": "retroSoC",
+                  "en": "retroSoC"
+                },
+                "intro": {
+                  "zh": "开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。",
+                  "en": "A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled."
+                },
+                "aliases": [
+                  "retroSoC",
+                  "TT10"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT10",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "proposed",
+                    "source": "tt10-post"
+                  }
+                },
+                "sources": [
+                  "tt10-post",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "retrosoc-plan",
+                "title": {
+                  "zh": "retroSoC 计划向 TT10 提交精简版设计",
+                  "en": "A compact retroSoC design proposed for TT10"
+                },
+                "summary": {
+                  "zh": "Yuchi Miao 在收到 TT07 开发板后提到了这个计划。原帖说明了设计意向，未确认已提交设计或完成流片。",
+                  "en": "Yuchi Miao described the plan after receiving a TT07 board. The post establishes intent, without confirming a submission or tapeout."
+                },
+                "kind": "plan",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2025-02-13",
+                "entity": "retrosoc",
+                "shuttle": "tt10",
+                "sources": [
+                  "tt10-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "retrosoc-tt10",
+                "title": {
+                  "zh": "开发者谈 retroSoC 的 TT10 投稿计划",
+                  "en": "Developer outlines a possible TT10 entry for retroSoC"
+                },
+                "summary": {
+                  "zh": "开发者 Yuchi Miao 在 X 上分享了收到 TT07 开发板的消息，并计划向 TT10 提交一份更小的 retroSoC 设计。",
+                  "en": "Developer Yuchi Miao shared news of a TT07 board arriving and outlined plans to submit a smaller version of retroSoC to TT10."
+                },
+                "source": "tt10-post",
+                "events": [
+                  "retrosoc-plan"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "tt10",
+                "name": "TT10",
+                "status": "cancelled",
+                "sources": [
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "retrosoc": {
+              "zh": "Yuchi Miao 在 X 上介绍了 retroSoC 的开发进度。当时设计已接近就绪，他考虑为 Tiny Tapeout 准备一个更小的版本。\n\nTiny Tapeout 的官方批次表随后将目标批次标为取消。这条记录保留了早期设计意向，未计入已完成流片。",
+              "en": "In a project update on X, Yuchi Miao described retroSoC as nearly ready and proposed making a smaller version for Tiny Tapeout.\n\nThe official Tiny Tapeout register lists the intended run as cancelled. This entry preserves the proposal without counting it as a completed tapeout."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "retrosoc",
+          "base": 0,
+          "versions": {
+            "facts": "046b9f18d8de9d67ea94c4d69bc658835b4f548d3f46dbf1a09a06b1dc61bd6d",
+            "zh": "85e603ea4131b8c1e621ea44e4ab54766f1cd24973e065e32f4570cfbb1dcd47",
+            "en": "fccb901fc3cd3d940eb2246ded2fe9eface4027fe40179f80e427e67ad95f12a",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt10-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/maksyuki"
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。已核实原帖及作者身份，TT10 保留为投稿计划。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "early-silicon",
+          "data": {
+            "sources": [
+              {
+                "id": "fossi-retrospective",
+                "name": {
+                  "zh": "开源硅史话 · LEON 与 OpenCores",
+                  "en": "Digital FOSSils · LEON and OpenCores"
+                },
+                "author": "AB Open",
+                "url": "https://abopen.com/news/digital-fossils-a-history-of-free-and-open-source-silicon/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2019-06-25",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "magic-berkeley",
+                "name": {
+                  "zh": "加州大学伯克利分校 Magic 技术报告集",
+                  "en": "A Collection of Papers on Magic"
+                },
+                "author": "John K. Ousterhout et al.",
+                "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1983/5295.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "1983",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "magic-retrospective",
+                "name": {
+                  "zh": "使用开源软件验证版图",
+                  "en": "Layout Verification Using Open-Source Software"
+                },
+                "author": "Andreas Krinke, Robert Fischbach & Jens Lienig",
+                "url": "https://www.ifte.de/mitarbeiter/lienig/ISPD24_Krinke_pp137_142.pdf",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2024",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "leon",
+                "name": {
+                  "zh": "LEON 处理器",
+                  "en": "LEON"
+                },
+                "intro": {
+                  "zh": "LEON 是面向空间应用的 32 位 SPARC V8 处理器。公开的 VHDL 模型使其他设计者可以阅读和复用它的逻辑。",
+                  "en": "LEON is a 32-bit SPARC V8 processor designed for space applications. Its public VHDL model let other engineers study and reuse the logic."
+                },
+                "aliases": [
+                  "SPARC V8",
+                  "VHDL",
+                  "Jiri Gaisler",
+                  "ESA"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LEON / 1999",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "fossi-retrospective"
+                    }
+                  ]
+                },
+                "sources": [
+                  "fossi-retrospective"
+                ]
+              },
+              {
+                "id": "opencores",
+                "name": {
+                  "zh": "OpenCores",
+                  "en": "OpenCores"
+                },
+                "intro": {
+                  "zh": "OpenCores 为硬件设计者提供了一个分享和复用 IP 核的社区。它的起点可以追溯到 1999 年。",
+                  "en": "OpenCores grew out of an effort in 1999 to help hardware designers share and reuse IP cores."
+                },
+                "aliases": [
+                  "OpenCores community",
+                  "开源 IP 社区"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "fossi-retrospective"
+                ]
+              },
+              {
+                "id": "magic",
+                "name": {
+                  "zh": "Magic 版图编辑器",
+                  "en": "Magic layout editor"
+                },
+                "intro": {
+                  "zh": "Magic 把设计规则检查放到版图编辑过程中。设计者移动一块几何图形，就能在编辑器里看到新的规则冲突。",
+                  "en": "Magic checks design rules while a designer edits a chip layout. Moving a shape can reveal new violations directly in the editor."
+                },
+                "aliases": [
+                  "Magic",
+                  "Magic VLSI"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Magic / ISPD 2024",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "magic-retrospective"
+                    }
+                  ]
+                },
+                "sources": [
+                  "magic-berkeley",
+                  "magic-retrospective"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "leon-model",
+                "title": {
+                  "zh": "LEON 处理器的 VHDL 模型公开",
+                  "en": "LEON’s VHDL model becomes public"
+                },
+                "summary": {
+                  "zh": "欧洲空间局的 Jiri Gaisler 公开了 LEON 的硬件描述，供设计者研究这颗面向空间应用的处理器。",
+                  "en": "Jiri Gaisler of the European Space Agency made the hardware description available for others to study."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "architecture"
+                ],
+                "on": "1999-10",
+                "entity": "leon",
+                "sources": [
+                  "fossi-retrospective"
+                ]
+              },
+              {
+                "id": "opencores-start",
+                "title": {
+                  "zh": "OpenCores 社区萌芽",
+                  "en": "The beginnings of OpenCores"
+                },
+                "summary": {
+                  "zh": "Damjan Lampret 开始探索如何让设计者共享硬件模块，减少重复开发。现有回顾只将这段历史定位到年份。",
+                  "en": "Damjan Lampret began exploring ways for hardware designers to share modules and avoid duplicating work. The retrospective dates these beginnings to the year."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "architecture"
+                ],
+                "milestone": true,
+                "on": "1999",
+                "entity": "opencores",
+                "sources": [
+                  "fossi-retrospective"
+                ]
+              },
+              {
+                "id": "magic-start",
+                "title": {
+                  "zh": "伯克利团队开始开发 Magic",
+                  "en": "Work begins on Magic at Berkeley"
+                },
+                "summary": {
+                  "zh": "据 Krinke 等人回顾，John Ousterhout 和研究生在加州大学伯克利分校开始开发集成电路版图编辑工具。",
+                  "en": "Krinke and colleagues trace development of the layout editor to John Ousterhout and his graduate students at UC Berkeley."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "1983-02",
+                "entity": "magic",
+                "sources": [
+                  "magic-retrospective",
+                  "magic-berkeley"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "early-cores",
+                "title": {
+                  "zh": "回到 1999 年，硬件设计者如何共享处理器",
+                  "en": "How hardware designers began sharing cores in 1999"
+                },
+                "summary": {
+                  "zh": "AB Open 追溯了 LEON 硬件描述公开与 OpenCores 社区形成的两段历史。一边是具体的处理器实现，另一边是分享硬件模块的协作空间。",
+                  "en": "AB Open retraces two early developments, the release of a processor description and the emergence of a community where designers could share reusable cores."
+                },
+                "source": "fossi-retrospective",
+                "events": [
+                  "leon-model",
+                  "opencores-start"
+                ]
+              },
+              {
+                "id": "magic-news",
+                "title": {
+                  "zh": "伯克利技术报告介绍 Magic 的后台规则检查",
+                  "en": "Berkeley report describes background checks in Magic"
+                },
+                "summary": {
+                  "zh": "研究团队介绍了如何在编辑版图时持续检查设计规则。报告还讨论了交互式调整几何图形和绕开已有连接的布线方法。",
+                  "en": "The team described checking design rules as layouts change. The report also covered interactive geometry edits and routing around existing connections."
+                },
+                "source": "magic-berkeley",
+                "events": [
+                  "magic-start"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "leon": {
+              "zh": "LEON 采用 SPARC V8 架构，以 VHDL 描述硬件逻辑。欧洲空间研究与技术中心的开发工作早于模型公开。时间线记录的是公众取得模型的时间。",
+              "en": "LEON implements SPARC V8 in VHDL. Development at the European Space Research and Technology Centre began before the model became available. The timeline dates the public release."
+            },
+            "opencores": {
+              "zh": "设计者将处理器核、总线控制器等模块公开后，其他团队就能从现成的模块开始工作。OpenCores 为寻找和分享这些设计提供了共同入口。",
+              "en": "When designers share a processor core or a bus controller, the next team can start with an existing module. OpenCores brought the search for reusable hardware and the work of sharing it into one community."
+            },
+            "magic": {
+              "zh": "版图绘制时，每层图形都要满足工艺规定的间距等约束。伯克利团队在 1983 年的技术报告中介绍了 Magic 的后台检查器。设计者修改图形时，检查器会更新违规位置。\n\nKrinke 等人后来将项目开端追溯到 1983 年 2 月，并记载同年 4 月已有早期版本投入使用。时间线按开发启动月排列。",
+              "en": "Shapes on each layout layer must obey process rules such as spacing constraints. A 1983 Berkeley report describes Magic’s background checker. As designers edit shapes, it updates the locations of violations.\n\nKrinke and colleagues trace the project to February 1983 and describe an early version in use by April. The timeline uses the month development began."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "early-silicon",
+          "base": 0,
+          "versions": {
+            "facts": "998150cf9ebb690fac99c6c62b2924ed8d70f10793363990ab84597bad9e07d1",
+            "zh": "5c7433da7494a049f97b8b4f02dc159bbfadf730a5db252079d9061463f9a6f5",
+            "en": "109902a9cd426b30e1e40dad4b080d61bed433bd39377ad64594163c48effa03",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "fossi-retrospective",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "magic-berkeley",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "magic-retrospective",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "isa",
+          "data": {
+            "sources": [
+              {
+                "id": "riscv-birthday",
+                "name": {
+                  "zh": "RISC-V 十四周年回顾",
+                  "en": "Fourteen years of RISC-V"
+                },
+                "author": "RISC-V International",
+                "url": "https://riscv.org/blog/14-years-of-risc-v-a-journey-of-innovation-and-firsts/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-14",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "risc-v",
+                "name": {
+                  "zh": "RISC-V 指令集",
+                  "en": "RISC-V"
+                },
+                "intro": {
+                  "zh": "RISC-V 是开放的指令集架构。实现同一套指令的处理器可以采用不同的微架构和许可方式。",
+                  "en": "RISC-V is an open instruction set architecture. Processors that implement it can differ in microarchitecture and licensing."
+                },
+                "aliases": [
+                  "RISC V",
+                  "RISCV",
+                  "ISA",
+                  "指令集架构",
+                  "Berkeley"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "RISC-V / ISA",
+                  "layers": [
+                    {
+                      "layer": "isa",
+                      "access": "open",
+                      "source": "riscv-birthday"
+                    }
+                  ]
+                },
+                "sources": [
+                  "riscv-birthday"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "riscv-start",
+                "title": {
+                  "zh": "伯克利团队启动新指令集设计",
+                  "en": "Berkeley begins work on a new instruction set"
+                },
+                "summary": {
+                  "zh": "研究人员决定从头设计一套指令集，服务于研究和教学。这项工作后来有了 RISC-V 这个名字。",
+                  "en": "The researchers chose to design a fresh instruction set for research and teaching. The name RISC-V came later."
+                },
+                "kind": "launch",
+                "topics": [
+                  "architecture"
+                ],
+                "milestone": true,
+                "on": "2010-05-18",
+                "entity": "risc-v",
+                "sources": [
+                  "riscv-birthday"
+                ],
+                "location": "berkeley-us"
+              }
+            ],
+            "news": [
+              {
+                "id": "riscv-anniversary",
+                "title": {
+                  "zh": "RISC-V 十四周年回顾，从伯克利的一次设计决定说起",
+                  "en": "Fourteen years of RISC-V, starting with a decision at Berkeley"
+                },
+                "summary": {
+                  "zh": "RISC-V International 回顾架构起源，解释了为什么团队把决定设计新指令集的那一天视作 RISC-V 的生日。",
+                  "en": "RISC-V International looks back at the project’s origins and explains why a design decision predating its name marks its birthday."
+                },
+                "source": "riscv-birthday",
+                "events": [
+                  "riscv-start"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "berkeley-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "riscv-birthday"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "risc-v": {
+              "zh": "指令集定义软件和处理器之间的接口。两颗芯片可以理解相同的指令，同时采用不同的流水线、缓存和制造工艺。\n\n判断一款 RISC-V 处理器的开放范围时，需要分别检查硬件描述、验证环境和制造资料。",
+              "en": "An instruction set defines the interface between software and a processor. Two chips can understand the same instructions while using different pipelines, caches and fabrication processes.\n\nFor a RISC-V implementation, the hardware description, verification environment and manufacturing files each need their own evidence of availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "isa",
+          "base": 0,
+          "versions": {
+            "facts": "f4db04195327088f0a551a2d26688e832a0865f7f5d0de939e66d4287f30e4d4",
+            "zh": "48a12b256f9c3a5b7e659f6a90ae772795a82cee59cb3bd1fc4babdb28d57f56",
+            "en": "2dffee8fc6df14bcac7c15cdc153507293237ffbcdd48ed7933b82809bf7f22e",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "riscv-birthday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "skywater",
+          "data": {
+            "sources": [
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "open-mpw",
+                "name": {
+                  "zh": "Google Open MPW",
+                  "en": "Google Open MPW"
+                },
+                "intro": {
+                  "zh": "这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。",
+                  "en": "The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled."
+                },
+                "aliases": [
+                  "MPW",
+                  "多项目晶圆",
+                  "Google",
+                  "Efabless",
+                  "SkyWater"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "MPW / 2021",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "skywater-shuttle"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "skywater-shuttle"
+                  }
+                },
+                "sources": [
+                  "skywater-shuttle",
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "sky130",
+                "name": {
+                  "zh": "SKY130 开放 PDK",
+                  "en": "SKY130 open PDK"
+                },
+                "intro": {
+                  "zh": "SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。",
+                  "en": "SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication."
+                },
+                "aliases": [
+                  "SkyWater",
+                  "130 nm",
+                  "Process Design Kit",
+                  "工艺设计套件"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SKY130 / 2020",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "sky130-talk"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sky130-talk",
+                  "skywater-shuttle"
+                ]
+              },
+              {
+                "id": "fossi",
+                "name": {
+                  "zh": "FOSSi 基金会",
+                  "en": "FOSSi Foundation"
+                },
+                "intro": {
+                  "zh": "FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。",
+                  "en": "The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication."
+                },
+                "aliases": [
+                  "Free and Open Source Silicon",
+                  "FOSSi Dial-Up",
+                  "FOSSi Foundation"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "tim-ansell",
+                "name": {
+                  "zh": "Tim Ansell",
+                  "en": "Tim Ansell"
+                },
+                "intro": {
+                  "zh": "Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。",
+                  "en": "In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit."
+                },
+                "aliases": [
+                  "mithro",
+                  "Google"
+                ],
+                "kind": "person",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs."
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "sky130-launch",
+                "title": {
+                  "zh": "SkyWater 130 nm 工艺设计套件公开",
+                  "en": "The SkyWater 130 nm PDK opens to designers"
+                },
+                "summary": {
+                  "zh": "Tim Ansell 在 FOSSi Dial-Up 介绍了开放的 SKY130 工艺资料和由 Google 支持的共享流片计划。",
+                  "en": "Tim Ansell presented the open SKY130 process data and plans for shared fabrication backed by Google at FOSSi Dial-Up."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "sky130",
+                  "fossi",
+                  "tim-ansell"
+                ],
+                "on": "2020-06-30",
+                "entity": "open-mpw",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "mpw-first",
+                "title": {
+                  "zh": "SkyWater 公布首轮开放班车流片结果",
+                  "en": "SkyWater announces the first sponsored tapeout"
+                },
+                "summary": {
+                  "zh": "SkyWater 和 Efabless 公布了首轮流片进展。全部设计使用 SkyWater 的 130 nm 开放工艺套件。",
+                  "en": "SkyWater and Efabless announced the first tapeout. The submitted designs used the open 130 nm process kit."
+                },
+                "kind": "results",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "related": [
+                  "sky130"
+                ],
+                "on": "2021-04-06",
+                "entity": "open-mpw",
+                "sources": [
+                  "skywater-shuttle"
+                ],
+                "location": "skywater-us"
+              },
+              {
+                "id": "open-mpw-start",
+                "title": {
+                  "zh": "Open MPW 开放投稿，OpenLane 支持 SKY130",
+                  "en": "Open MPW opens with OpenLane support for SKY130"
+                },
+                "summary": {
+                  "zh": "SkyWater 和 Efabless 宣布开始接收设计。公告确认 Efabless 已按 Apache 2.0 许可提供 OpenLane 流程。",
+                  "en": "SkyWater and Efabless announced that submissions were open. Their notice confirmed that Efabless had made OpenLane available under Apache 2.0."
+                },
+                "kind": "opening",
+                "topics": [
+                  "eda",
+                  "pdk",
+                  "fabrication"
+                ],
+                "related": [
+                  "openlane",
+                  "sky130"
+                ],
+                "on": "2020-11-12",
+                "entity": "open-mpw",
+                "sources": [
+                  "mpw-call"
+                ],
+                "location": "skywater-us"
+              }
+            ],
+            "news": [
+              {
+                "id": "sky130-news",
+                "title": {
+                  "zh": "开放 SKY130，为社区设计接通制造路径",
+                  "en": "An open SKY130 kit brings fabrication within reach"
+                },
+                "summary": {
+                  "zh": "工艺规则和制造费用曾是设计者面前的两道门槛。FOSSi 报道了公开工艺资料与赞助制造费用两项进展。",
+                  "en": "Access to process rules and the cost of fabrication were separate obstacles. FOSSi reported progress on both in the same announcement."
+                },
+                "source": "sky130-talk",
+                "events": [
+                  "sky130-launch"
+                ]
+              },
+              {
+                "id": "mpw-news",
+                "title": {
+                  "zh": "Google 赞助的首轮开放流片满额",
+                  "en": "The first Google-sponsored shuttle fills every slot"
+                },
+                "summary": {
+                  "zh": "首轮征集持续了 30 天。设计者共用 Caravel 载具，将各自的设计放进同一轮制造计划。",
+                  "en": "The first call for submissions lasted 30 days. A shared Caravel harness let designers submit their own circuits for the same fabrication run."
+                },
+                "source": "skywater-shuttle",
+                "events": [
+                  "mpw-first"
+                ]
+              },
+              {
+                "id": "openlane-news",
+                "title": {
+                  "zh": "OpenLane 让设计者用开放工具准备流片版图",
+                  "en": "OpenLane gives shuttle entrants an open path to layout"
+                },
+                "summary": {
+                  "zh": "Google 赞助的多项目晶圆计划开放投稿。SkyWater 在公告中介绍了 Efabless 提供的设计工具和标准测试框架。",
+                  "en": "The Google-sponsored shuttle began accepting designs. SkyWater described the design flow and standard test harness that Efabless supplied to participants."
+                },
+                "source": "mpw-call",
+                "events": [
+                  "open-mpw-start"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "skywater-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "skywater-shuttle"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "open-mpw": {
+              "zh": "MPW 是多项目晶圆的缩写。通过一次制造安排容纳多个独立设计，参与者可以分摊制造成本。\n\n在 Google 赞助的计划中，SkyWater 提供制造工艺，Efabless 参与组织设计提交。每一轮班车都有独立的征集窗口。",
+              "en": "MPW stands for multi-project wafer. Combining independent designs in a single run allows participants to share fabrication costs.\n\nSkyWater supplied the process for the Google-sponsored program, and Efabless helped organize submissions. Each shuttle had its own submission window."
+            },
+            "sky130": {
+              "zh": "设计套件把制造工艺的约束带入设计环境。工程师利用工艺资料设计电路，并检查版图是否符合制造要求。\n\n开放套件解决了获取设计资料的问题。实际加工还需要制造名额和经费，共享班车为这一步提供了途径。",
+              "en": "A design kit makes fabrication constraints available to circuit designers. Engineers use process information to create circuits and check layouts against manufacturing rules.\n\nAccess to the kit is one part of the process. Building a chip also takes a fabrication slot and funding, which a shared shuttle can provide."
+            },
+            "fossi": {
+              "zh": "FOSSi 是 Free and Open Source Silicon 的缩写。基金会的 Dial-Up 系列让设计者直接介绍技术进展。其官网报道也为后续读者保留了当时的背景和链接。",
+              "en": "FOSSi stands for Free and Open Source Silicon. The foundation’s Dial-Up series gives designers a place to present their work. Its reporting preserves context and links for later readers."
+            },
+            "tim-ansell": {
+              "zh": "在介绍 SkyWater 工艺资料时，Tim Ansell 也讨论了设计者如何获得制造机会。基金会的演讲记录把这两项进展联系起来。",
+              "en": "When presenting SkyWater’s process data, Tim Ansell also discussed how designers could get access to fabrication. The foundation’s account of the talk connects these two developments."
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "skywater",
+          "base": 0,
+          "versions": {
+            "facts": "3ec462009a9d4bac523a93ff339538124701dd69655347b9bb58ba82e4ae84be",
+            "zh": "4469af2f7b43cffd86e9ed5c6383cc17771d2228b0d00df591401bae0182835b",
+            "en": "2e2fca360627f2034df25174a6bcea82c46e5c8f918d29f5091589dc6eb527d1",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "education",
+          "data": {
+            "sources": [
+              {
+                "id": "ysyx-intro",
+                "name": {
+                  "zh": "一生一芯项目概述",
+                  "en": "The origins of the YSYX program"
+                },
+                "author": "一生一芯 · YSYX",
+                "url": "https://ysyx.oscc.cc/project/intro.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "25",
+                  "218-220"
+                ]
+              },
+              {
+                "id": "ucas-linux",
+                "name": {
+                  "zh": "包云岗回顾一生一芯首期实践",
+                  "en": "Yungang Bao on the first YSYX cohort"
+                },
+                "author": "UCAS",
+                "url": "https://news.ucas.ac.cn/kyrw/aecc101ef2054a1d849a1d10f479e5e0.htm",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-07-28",
+                "lines": [
+                  "30",
+                  "32",
+                  "221-223"
+                ]
+              },
+              {
+                "id": "ecos-results",
+                "name": {
+                  "zh": "ECOS 首轮 55 nm 流片测试结果",
+                  "en": "ECOS reports results from its first 55 nm run"
+                },
+                "author": "ECOS Open Silicon",
+                "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1448-1450"
+                ]
+              },
+              {
+                "id": "ics55-docs",
+                "name": {
+                  "zh": "浙江创芯 55 nm 开源 PDK 文档",
+                  "en": "ICsprout 55 nm open PDK documentation"
+                },
+                "author": "ECOS",
+                "url": "https://icsproutpdk.openecos.com/zh-cn/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "69",
+                  "1134-1136"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ysyx",
+                "name": {
+                  "zh": "一生一芯",
+                  "en": "One Student One Chip"
+                },
+                "intro": {
+                  "zh": "一生一芯把处理器设计、验证和流片带进计算机系统教学。学生既写程序，也动手设计运行这些程序的芯片。",
+                  "en": "One Student One Chip brings processor design, verification and fabrication into computer systems education. Students build both software and the hardware that runs it."
+                },
+                "aliases": [
+                  "一生一芯",
+                  "YSYX",
+                  "OSOC",
+                  "UCAS",
+                  "国科大"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "YSYX / 2020",
+                  "layers": [
+                    {
+                      "layer": "isa",
+                      "access": "open",
+                      "source": "ucas-linux"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "ucas-linux"
+                  }
+                },
+                "sources": [
+                  "ysyx-intro",
+                  "ucas-linux"
+                ]
+              },
+              {
+                "id": "ecos",
+                "name": {
+                  "zh": "ECOS 开源芯片社区",
+                  "en": "ECOS Open Silicon"
+                },
+                "intro": {
+                  "zh": "ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。",
+                  "en": "ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests."
+                },
+                "aliases": [
+                  "ECOS",
+                  "ECOS Open Silicon"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "ics55",
+                "name": {
+                  "zh": "浙江创芯 55 nm 工艺设计套件",
+                  "en": "ICsprout 55 nm process design kit"
+                },
+                "intro": {
+                  "zh": "浙江创芯和浙江大学集成电路学院共同研发 ICS55，ECOS 团队负责维护与发布。该套件提供设计规则、器件模型和标准单元库。",
+                  "en": "ICsprout and Zhejiang University’s School of Integrated Circuits developed ICS55. ECOS maintains and releases the kit, which provides design rules, device models and standard cells."
+                },
+                "aliases": [
+                  "ICS55",
+                  "ICsprout",
+                  "浙江创芯"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "ICS55 / 2025-10",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ics55-docs"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ics55-docs"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ysyx-start",
+                "title": {
+                  "zh": "一生一芯教学计划启动",
+                  "en": "One Student One Chip begins"
+                },
+                "summary": {
+                  "zh": "中国科学院大学与中科院计算所联合启动教学流片实践，把课堂教学和芯片设计项目联系起来。",
+                  "en": "The University of Chinese Academy of Sciences and the Institute of Computing Technology began a teaching program linking coursework to chip design."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "processor"
+                ],
+                "milestone": true,
+                "on": "2019-08",
+                "entity": "ysyx",
+                "sources": [
+                  "ysyx-intro"
+                ],
+                "location": "ucas-cn"
+              },
+              {
+                "id": "ysyx-linux",
+                "title": {
+                  "zh": "国科大公布一生一芯首期成果",
+                  "en": "UCAS presents the first cohort’s working chip"
+                },
+                "summary": {
+                  "zh": "五位本科生主导设计的 64 位 RISC-V SoC 成功运行 Linux 和教学操作系统 UCAS-Core。",
+                  "en": "The 64-bit RISC-V SoC designed by a team of five undergraduates ran both Linux and UCAS-Core, a teaching operating system."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "education"
+                ],
+                "on": "2020-07-25",
+                "entity": "ysyx",
+                "sources": [
+                  "ucas-linux"
+                ],
+                "location": "ucas-cn"
+              },
+              {
+                "id": "ecos-first-results",
+                "title": {
+                  "zh": "ECOS 公布首轮 55 nm 芯片测试结果",
+                  "en": "ECOS shares results from its first 55 nm run"
+                },
+                "summary": {
+                  "zh": "ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。",
+                  "en": "ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "ecos",
+                  "ics55"
+                ],
+                "on": "2026-09-22",
+                "entity": "ysyx",
+                "sources": [
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "ics55-release",
+                "title": {
+                  "zh": "ECOS 发布 ICS55 开源工艺设计套件",
+                  "en": "ECOS releases the open ICS55 process design kit"
+                },
+                "summary": {
+                  "zh": "ECOS 文档将套件的首次发布记为 2025 年 10 月。文档限定其用于教学和科研等小批量测试场景。",
+                  "en": "ECOS dates the kit’s initial release to October 2025. Its documentation limits use to small test runs for purposes such as education and research."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk"
+                ],
+                "milestone": true,
+                "related": [
+                  "ecos"
+                ],
+                "on": "2025-10",
+                "entity": "ics55",
+                "sources": [
+                  "ics55-docs"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "ysyx-news",
+                "title": {
+                  "zh": "五名本科生让自己设计的芯片跑起 Linux",
+                  "en": "Five undergraduates boot Linux on their own chip"
+                },
+                "summary": {
+                  "zh": "包云岗回顾一生一芯首期实践，讲述学生如何从学习处理器原理走到实物芯片验证。学校在报道刊出前三天公布了成果。",
+                  "en": "Yungang Bao describes how the first cohort moved from studying processors to testing silicon. The university presented the results three days before this article appeared."
+                },
+                "source": "ucas-linux",
+                "events": [
+                  "ysyx-start",
+                  "ysyx-linux"
+                ]
+              },
+              {
+                "id": "ecos-news",
+                "title": {
+                  "zh": "从回片到板级测试，ECOS 披露首轮 55 nm 实测进展",
+                  "en": "From silicon to board tests on the first ECOS 55 nm run"
+                },
+                "summary": {
+                  "zh": "首轮社区流片涵盖处理器、存储器、接口和加速器。ECOS 公开了多颗测试芯片的上电情况与验证结果。",
+                  "en": "The community run included processors, memory, interfaces and accelerators. ECOS reported what worked when the chips were powered up and tested."
+                },
+                "source": "ecos-results",
+                "events": [
+                  "ecos-first-results"
+                ]
+              },
+              {
+                "id": "ics55-news",
+                "title": {
+                  "zh": "ICS55 文档列出设计资源和使用限制",
+                  "en": "ICS55 documentation details design resources and limits"
+                },
+                "summary": {
+                  "zh": "技术文档介绍了工艺数据和标准单元库，并明确说明该套件尚未通过完整的可靠性认证，禁止用于商业量产。",
+                  "en": "The documentation describes process data and standard cells. It states that reliability qualification remains incomplete and prohibits commercial mass production."
+                },
+                "source": "ics55-docs",
+                "events": [
+                  "ics55-release"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "ucas-cn",
+                "name": {
+                  "zh": "中国",
+                  "en": "China"
+                },
+                "region": "cn",
+                "role": "institution",
+                "sources": [
+                  "ysyx-intro",
+                  "ucas-linux"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "ysyx": {
+              "zh": "一生一芯由中国科学院大学和中科院计算所联合发起。学生可以从实现处理器开始，在自己设计的硬件上运行软件，沿着这一过程学习计算机系统。\n\n第一期成果包括一颗能运行 Linux 的 64 位处理器 SoC。后续的 YSYX-8 系列还出现在 ECOS 的社区流片测试中。",
+              "en": "The University of Chinese Academy of Sciences and the Institute of Computing Technology launched the program together. Students learn how computer systems work by implementing processors and running software on their own hardware.\n\nThe first cohort produced a 64-bit SoC that ran Linux. The later YSYX-8 series appears in the ECOS community shuttle test report."
+            },
+            "ecos": {
+              "zh": "在首轮社区流片中，ECOS 除了组织芯片设计和制造，还进行了封装后的测试与交付。报告对处理器、存储器和不同接口分别给出了实测情况。\n\n板级测试可以发现仿真阶段未暴露的问题。报告中披露的 UART 和 I²C 异常也保留在事件记录中。",
+              "en": "ECOS coordinated chip design and fabrication, then tested and distributed devices after packaging. Its first report describes separate results for processors, memory and interfaces.\n\nBoard testing can reveal issues that simulation misses. The event record preserves the UART and I²C issues noted in the report."
+            },
+            "ics55": {
+              "zh": "ICS55 的器件模型描述电路元件的行为，标准单元库为数字设计提供可复用的逻辑单元。设计规则文件用于检查版图是否符合工艺约束。\n\nECOS 文档把套件首次发布记到月份，并提醒读者区分测试流片与量产资格。这里的日期指套件公开，具体芯片的投片、回片和板级测试需要分别查证。",
+              "en": "Device models in ICS55 describe how circuit components behave. The standard cell library supplies reusable logic cells for digital designs. Design rule files help check a layout against process constraints.\n\nECOS dates the first kit release to the month and distinguishes test fabrication from production qualification. The date here covers availability of the kit. Tapeout, silicon return and board testing each need their own evidence."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "education",
+          "base": 0,
+          "versions": {
+            "facts": "479be7d3262d5b93ae739341f494c6f6053ba3e37aef38328d30c5f41644b6be",
+            "zh": "51e2a514e07ada8d303655def4ec0384448fd95e8c477586b12017c233e622da",
+            "en": "583afdf806fdf6f0d01c9c0d08ae19a604228d310015119d05573c35e3f94330",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ysyx-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ucas-linux",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-results",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ics55-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "shuttles",
+          "data": {
+            "sources": [
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt-ihp-pilot",
+                "title": {
+                  "zh": "Tiny Tapeout 公布首批 IHP 实验流片",
+                  "en": "Tiny Tapeout reports its first IHP pilot"
+                },
+                "summary": {
+                  "zh": "试验芯片集成了 24 项社区设计，涵盖 RISC-V 内核、视频输出和小型 FPGA。",
+                  "en": "The pilot brought 24 community designs together, including RISC-V cores, video outputs and a small FPGA."
+                },
+                "kind": "results",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2024-08-10",
+                "entity": "tiny-platform",
+                "sources": [
+                  "ihp-pilot-report"
+                ]
+              },
+              {
+                "id": "ttihp-call",
+                "title": {
+                  "zh": "TTIHP27a 开放设计提交",
+                  "en": "TTIHP27a opens for submissions"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 为 IHP-2703 班车开启了设计提交窗口。实际提交要求以官方批次表为准。",
+                  "en": "Tiny Tapeout opened a submission window for the IHP-2703 shuttle. The official register lists the current terms."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2026-12-10",
+                "entity": "tiny-platform",
+                "shuttle": "ttihp27a",
+                "sources": [
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "ihp-news",
+                "title": {
+                  "zh": "Tiny Tapeout 把社区设计带到 IHP 的 BiCMOS 工艺",
+                  "en": "Tiny Tapeout takes community designs to IHP’s BiCMOS process"
+                },
+                "summary": {
+                  "zh": "团队公布了首批基于 SG13G2 的试验芯片。该工艺结合 CMOS 与双极器件，可以支持混合信号设计。",
+                  "en": "The team described its first test chip on SG13G2. The process combines CMOS and bipolar devices for mixed-signal designs."
+                },
+                "source": "ihp-pilot-report",
+                "events": [
+                  "tt-ihp-pilot"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ttihp27a",
+                "name": "TTIHP27a",
+                "parent": "ihp-2703",
+                "status": "open",
+                "call": {
+                  "opens": "2026-12-10",
+                  "deadline": "2027-03-08",
+                  "asOf": "2026-12-24",
+                  "source": "shuttle-list"
+                },
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "ihp-2703",
+                "name": "IHP-2703",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "shuttles",
+          "base": 0,
+          "versions": {
+            "facts": "677c3426ae628cab016e95662e80da631981d0d4e2b589a99c4d11cc33745f1d",
+            "zh": "9faa0f1d54c396f84339e7b8eb6905be71bdb7028525b6d7e1db5187ce644baf",
+            "en": "3563e42426a2760497557ce3a421badada51b84ac5877ca8a0770aae601ccd44",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "physical-design",
+          "data": {
+            "sources": [
+              {
+                "id": "ieda-preprint",
+                "name": {
+                  "zh": "iEDA 开源物理实现工具及程序库",
+                  "en": "iEDA physical implementation toolkit and library"
+                },
+                "author": "Xingquan Li et al.",
+                "url": "https://arxiv.org/abs/2308.01857",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-03",
+                "lines": [
+                  "45",
+                  "671-673"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ieda",
+                "name": {
+                  "zh": "iEDA 物理设计工具",
+                  "en": "iEDA physical design tools"
+                },
+                "intro": {
+                  "zh": "iEDA 提供从芯片布局到布线的开源工具和程序库，供研究者实现和评估物理设计方法。",
+                  "en": "iEDA provides open tools and libraries for placement and routing so researchers can implement and evaluate physical design methods."
+                },
+                "aliases": [
+                  "iEDA"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "iEDA / arXiv v1",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "ieda-preprint"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ieda-preprint"
+                  }
+                },
+                "sources": [
+                  "ieda-preprint"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ieda-paper",
+                "title": {
+                  "zh": "iEDA 团队提交物理设计工具论文",
+                  "en": "The iEDA team submits its physical design paper"
+                },
+                "summary": {
+                  "zh": "作者在预印本中报告，团队已用 iEDA 在 110 nm 和 28 nm 两种工艺上完成共三颗芯片的设计和流片提交。这里记录论文提交日。",
+                  "en": "The authors reported designing and taping out three chips in total across the 110 nm and 28 nm nodes. The date marks submission of the preprint."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2023-08-03",
+                "entity": "ieda",
+                "sources": [
+                  "ieda-preprint"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "ieda-news",
+                "title": {
+                  "zh": "iEDA 论文披露跨两种工艺的三颗芯片设计",
+                  "en": "iEDA paper reports three chip designs across two process nodes"
+                },
+                "summary": {
+                  "zh": "研究团队介绍了如何用开源工具完成芯片物理设计。论文所述芯片的规模从 70 万门到 150 万门。",
+                  "en": "The researchers described how they used open tools for physical implementation. Their designs ranged from 700,000 to 1.5 million gates."
+                },
+                "source": "ieda-preprint",
+                "events": [
+                  "ieda-paper"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ieda": {
+              "zh": "物理设计要决定单元放在哪里、时钟怎样分配、信号线如何连接。iEDA 团队将这些步骤做成工具和程序库，便于研究者替换算法，并在同一流程中比较结果。\n\n论文作者报告了三颗芯片的流片经历。公开摘要只给出两种工艺节点和总体规模范围。这里保留总数，不把三颗芯片分别计入每个节点。",
+              "en": "Physical design determines where cells go, how clocks reach them and how signals travel between them. The iEDA team packaged these steps into tools and libraries so researchers can change algorithms and compare results within a shared flow.\n\nThe authors reported three tapeouts. Their abstract lists two process nodes and an overall range of design sizes. The archive counts three chips across the study and leaves the per-node split unspecified."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "physical-design",
+          "base": 0,
+          "versions": {
+            "facts": "c78daf55c21e1c28ec1a44d8a088aca79fd3bf518c247fd13264dbfc7c7f5d44",
+            "zh": "ed382cf4157df5cfc8c9ba8321ca59c43157542e3be55018d666a5e8c7d7b76c",
+            "en": "4eecfcc9950160684a825b46c4067b32a711ccc1a425a1ad52fb8c4d4924c91d",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T12:37:48Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ieda-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+        }
+      }
+    ],
+    "reason": "首发校样 452cb3e6 的九个批次经编辑逐项复核通过，发布中英文配对版本。"
+  },
+  "id": "074a2a0e8f9afb3d8157391c2df19e6f49ae8b2418cc663e7a777ca01895f9f3"
+}

@@ -130,7 +130,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(manifest().pages.length).toBe(20);
     expect(manifest().revision).toBe(3);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
-    expect(read(file('sitemap.xml'))).not.toMatch(/tiny-tapeout|retrosoc/i);
+    expect(read(file('sitemap.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tiny-tapeout|retrosoc/i);
     for (const filename of ['entities.csv', 'events.jsonl', 'projects.json', 'news.json']) {
       expect(read(file('api/v1/' + filename))).not.toMatch(/tt01|retrosoc|9876/i);
     }
@@ -143,9 +143,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       expect(await browserSearch(page, lang, sentinel)).toEqual([]);
       expect(existsSync(file(lang + '/wiki/tiny-tapeout/index.html'))).toBe(false);
       expect(existsSync(file(lang + '/news/retrosoc-tt10/index.html'))).toBe(false);
-      expect(read(file(lang + '/feed.xml'))).not.toMatch(/tt01|retrosoc/i);
-      expect(read(file(lang + '/atom.xml'))).not.toMatch(/tt01|retrosoc/i);
-      expect(read(file(lang + '/feed.json'))).not.toMatch(/tt01|retrosoc/i);
+      expect(read(file(lang + '/feed.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tt01|retrosoc/i);
+      expect(read(file(lang + '/atom.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tt01|retrosoc/i);
+      expect(read(file(lang + '/feed.json')).replaceAll(siteAddress().origin, '')).not.toMatch(/tt01|retrosoc/i);
       expect(existsSync(file(lang + '/feeds/project/tiny-tapeout/'))).toBe(false);
       expect(await browserSearch(page, lang, 'TT01')).toEqual([]);
       expect(await browserSearch(page, lang, 'retroSoC')).toEqual([]);

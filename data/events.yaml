@@ -162,7 +162,7 @@
   on: '2026-09-22'
   kind: results
   entity: ysyx
-  related: [ecos]
+  related: [ecos, ics55]
   topics: [processor, fabrication]
   milestone: true
   title: { zh: ECOS 公布首轮 55 nm 芯片测试结果, en: ECOS shares results from its first 55 nm run }
@@ -182,3 +182,52 @@
     zh: Tiny Tapeout 为 IHP-2703 班车开启了设计提交窗口。实际提交要求以官方批次表为准。
     en: Tiny Tapeout opened a submission window for the IHP-2703 shuttle. The official register lists the current terms.
   sources: [shuttle-list]
+
+- id: magic-start
+  on: '1983-02'
+  kind: launch
+  entity: magic
+  milestone: true
+  topics: [eda]
+  title: { zh: 伯克利团队开始开发 Magic, en: Work begins on Magic at Berkeley }
+  summary:
+    zh: 据 Krinke 等人回顾，John Ousterhout 和研究生在加州大学伯克利分校开始开发集成电路版图编辑工具。
+    en: Krinke and colleagues trace development of the layout editor to John Ousterhout and his graduate students at UC Berkeley.
+  sources: [magic-retrospective, magic-berkeley]
+
+- id: open-mpw-start
+  on: '2020-11-12'
+  kind: opening
+  entity: open-mpw
+  related: [openlane, sky130]
+  topics: [eda, pdk, fabrication]
+  location: skywater-us
+  title: { zh: Open MPW 开放投稿，OpenLane 支持 SKY130, en: Open MPW opens with OpenLane support for SKY130 }
+  summary:
+    zh: SkyWater 和 Efabless 宣布开始接收设计。公告确认 Efabless 已按 Apache 2.0 许可提供 OpenLane 流程。
+    en: SkyWater and Efabless announced that submissions were open. Their notice confirmed that Efabless had made OpenLane available under Apache 2.0.
+  sources: [mpw-call]
+
+- id: ieda-paper
+  on: '2023-08-03'
+  kind: release
+  entity: ieda
+  topics: [eda, fabrication]
+  title: { zh: iEDA 团队提交物理设计工具论文, en: The iEDA team submits its physical design paper }
+  summary:
+    zh: 作者在预印本中报告，团队已用 iEDA 在 110 nm 和 28 nm 两种工艺上完成共三颗芯片的设计和流片提交。这里记录论文提交日。
+    en: The authors reported designing and taping out three chips in total across the 110 nm and 28 nm nodes. The date marks submission of the preprint.
+  sources: [ieda-preprint]
+
+- id: ics55-release
+  on: '2025-10'
+  kind: release
+  entity: ics55
+  related: [ecos]
+  topics: [pdk]
+  milestone: true
+  title: { zh: ECOS 发布 ICS55 开源工艺设计套件, en: ECOS releases the open ICS55 process design kit }
+  summary:
+    zh: ECOS 文档将套件的首次发布记为 2025 年 10 月。文档限定其用于教学和科研等小批量测试场景。
+    en: ECOS dates the kit’s initial release to October 2025. Its documentation limits use to small test runs for purposes such as education and research.
+  sources: [ics55-docs]

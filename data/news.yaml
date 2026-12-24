@@ -77,3 +77,35 @@
   summary:
     zh: 团队公布了首批基于 SG13G2 的试验芯片。该工艺结合 CMOS 与双极器件，可以支持混合信号设计。
     en: The team described its first test chip on SG13G2. The process combines CMOS and bipolar devices for mixed-signal designs.
+
+- id: magic-news
+  source: magic-berkeley
+  events: [magic-start]
+  title: { zh: 伯克利技术报告介绍 Magic 的后台规则检查, en: Berkeley report describes background checks in Magic }
+  summary:
+    zh: 研究团队介绍了如何在编辑版图时持续检查设计规则。报告还讨论了交互式调整几何图形和绕开已有连接的布线方法。
+    en: The team described checking design rules as layouts change. The report also covered interactive geometry edits and routing around existing connections.
+
+- id: openlane-news
+  source: mpw-call
+  events: [open-mpw-start]
+  title: { zh: OpenLane 让设计者用开放工具准备流片版图, en: OpenLane gives shuttle entrants an open path to layout }
+  summary:
+    zh: Google 赞助的多项目晶圆计划开放投稿。SkyWater 在公告中介绍了 Efabless 提供的设计工具和标准测试框架。
+    en: The Google-sponsored shuttle began accepting designs. SkyWater described the design flow and standard test harness that Efabless supplied to participants.
+
+- id: ieda-news
+  source: ieda-preprint
+  events: [ieda-paper]
+  title: { zh: iEDA 论文披露跨两种工艺的三颗芯片设计, en: iEDA paper reports three chip designs across two process nodes }
+  summary:
+    zh: 研究团队介绍了如何用开源工具完成芯片物理设计。论文所述芯片的规模从 70 万门到 150 万门。
+    en: The researchers described how they used open tools for physical implementation. Their designs ranged from 700,000 to 1.5 million gates.
+
+- id: ics55-news
+  source: ics55-docs
+  events: [ics55-release]
+  title: { zh: ICS55 文档列出设计资源和使用限制, en: ICS55 documentation details design resources and limits }
+  summary:
+    zh: 技术文档介绍了工艺数据和标准单元库，并明确说明该套件尚未通过完整的可靠性认证，禁止用于商业量产。
+    en: The documentation describes process data and standard cells. It states that reliability qualification remains incomplete and prohibits commercial mass production.

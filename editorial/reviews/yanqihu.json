@@ -1,0 +1,33 @@
+{
+  "batch": "yanqihu",
+  "base": 0,
+  "versions": {
+    "facts": "6af93dc2fa961657e0302db83af336e4f2e12f32fc980220edd934ea9152fe1c",
+    "zh": "bf5e154fa87470c6f136f601fd2401ddda2bbf3d482b2d80640954ad88b080fd",
+    "en": "13338eadc16dfed7fa975cc3b0458f15d20e059793aeb0d6f27add3aa6bb0441",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "xiangshan-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+}

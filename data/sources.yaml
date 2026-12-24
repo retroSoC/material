@@ -103,3 +103,50 @@
   grade: S
   verification: checked
   lines: ['55','1029-1031']
+
+- id: magic-berkeley
+  name: { zh: 加州大学伯克利分校 Magic 技术报告集, en: A Collection of Papers on Magic }
+  author: John K. Ousterhout et al.
+  url: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1983/5295.html
+  published: '1983'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: magic-retrospective
+  name: { zh: 使用开源软件验证版图, en: Layout Verification Using Open-Source Software }
+  author: Andreas Krinke, Robert Fischbach & Jens Lienig
+  url: https://www.ifte.de/mitarbeiter/lienig/ISPD24_Krinke_pp137_142.pdf
+  published: '2024'
+  consulted: '2026-12-24'
+  grade: B
+  verification: checked
+
+- id: mpw-call
+  name: { zh: SkyWater 宣布开放多项目晶圆投稿, en: SkyWater opens submissions for multi-project wafers }
+  author: SkyWater Technology
+  url: https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/
+  published: '2020-11-12'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['33', '377-379']
+
+- id: ieda-preprint
+  name: { zh: iEDA 开源物理实现工具及程序库, en: iEDA physical implementation toolkit and library }
+  author: Xingquan Li et al.
+  url: https://arxiv.org/abs/2308.01857
+  published: '2023-08-03'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['45', '671-673']
+
+- id: ics55-docs
+  name: { zh: 浙江创芯 55 nm 开源 PDK 文档, en: ICsprout 55 nm open PDK documentation }
+  author: ECOS
+  url: https://icsproutpdk.openecos.com/zh-cn/latest/
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['69', '1134-1136']

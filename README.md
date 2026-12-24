@@ -2,7 +2,7 @@
 
 [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，715 条原始记录已迁入编辑素材库。网站预览包含 8 个待审双语批次。13 个百科条目、15 个历史事件和 10 篇报道可以交叉浏览，尚未公开发布。
+Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首发候选版](docs/release-candidate.md)包含 9 个审核通过的批次，共 17 个百科条目、19 个事件和 14 篇报道。
 
 ## 浏览档案
 
@@ -21,7 +21,7 @@
 
 [订阅与数据下载](docs/data-services.md) · [编辑操作指南](docs/editorial.md) · [审核批次](editorial/batches.yaml) · [术语和别名](editorial/glossary.yaml)
 
-用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成双语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。初次运行没有生效版本，清单为空。普通 `pnpm build` 仍构建草稿预览。
+用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成双语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。`pnpm release:verify` 在项目子路径下复核生效版本，输出验收记录至 `.cache/release/`。普通 `pnpm build` 仍构建草稿预览。
 
 ## 迁移与核查
 
@@ -48,7 +48,7 @@ pnpm check
 pnpm preview
 ```
 
-`pnpm check` 执行类型检查、单元测试、数据与 Schema 检查、静态构建和端到端测试。Playwright 在本地 4382 端口启动独立的测试预览，测试结束后关闭。只生成静态预览可运行 `pnpm build`。
+`pnpm check` 执行类型检查、单元测试、数据与 Schema 检查、静态构建、端到端测试和发布包验收。Playwright 在本地 4382 端口启动独立的测试预览，测试结束后关闭。只生成静态预览可运行 `pnpm build`。
 
 默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。CI 检查该路径，不部署网站。预览包含待编辑审核的内容，禁止将 `dist/` 当作正式发布包。
 
@@ -56,7 +56,7 @@ pnpm preview
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
-This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The eight draft batches connect projects, organizations, people and technologies to their news, events and evidence. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. Open Silicon is a working title. The preview includes editorial drafts.
+This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The [first release candidate](docs/release-candidate.md) contains nine approved batches with 17 wiki entries, 19 events and 14 news reports. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 

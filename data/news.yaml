@@ -1,0 +1,23 @@
+- id: tt01-on-mpw7
+  source: tt01-report
+  events: [tt01-opens, tt01-closes]
+  title: { zh: Tiny Tapeout 首批设计提交至 MPW7, en: Tiny Tapeout sends its first designs to MPW7 }
+  summary:
+    zh: 团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。
+    en: The team shared the results of its first call. Designers used tools including Wokwi, Verilog and Chisel to build circuits that occupied separate tiles on a shared chip.
+
+- id: yanqihu-silicon
+  source: xiangshan-docs
+  events: [yanqihu-tapeout, yanqihu-return]
+  title: { zh: 香山团队记录雁栖湖的流片与回片, en: XiangShan documents Yanqihu’s path to silicon }
+  summary:
+    zh: 团队在第一代香山芯片上成功运行了 Debian。项目文档记录了工艺和实测频率，未说明后端工具链是否开源。
+    en: The team ran Debian on the first XiangShan chip. Its documentation reports the process and clock speed, leaving the physical design toolchain unspecified.
+
+- id: retrosoc-tt10
+  source: tt10-post
+  events: [retrosoc-plan]
+  title: { zh: 开发者谈 retroSoC 的 TT10 投稿计划, en: Developer outlines a possible TT10 entry for retroSoC }
+  summary:
+    zh: 开发者 Yuchi Miao 在 X 上分享了收到 TT07 开发板的消息，并计划向 TT10 提交一份更小的 retroSoC 设计。
+    en: Developer Yuchi Miao shared news of a TT07 board arriving and outlined plans to submit a smaller version of retroSoC to TT10.

@@ -1,0 +1,21 @@
+---
+import type { Report, Language } from '../../../schemas/archive';
+import { source } from '../lib/catalog';
+import { href, formatDate } from '../lib/i18n';
+import Icon from './Icon';
+interface Props { items: Report[]; lang: Language; }
+const { items, lang } = Astro.props;
+---
+<ul class="report-list">
+  {items.map(item => {
+    const ref = source(item.source);
+    return <li><a href={href(lang,'news/' + item.id)}>
+      <div class="kicker">{ref.author}<span> · </span>{formatDate(ref.published,lang)}
+        {ref.verification === 'pending' && <small class="pending">{lang === 'zh' ? '待复核' : 'Pending'}</small>}
+      </div>
+      <strong>{item.title[lang]}</strong>
+      <p>{item.summary[lang]}</p>
+      <Icon name="arrow" size={19}/>
+    </a></li>;
+  })}
+</ul>

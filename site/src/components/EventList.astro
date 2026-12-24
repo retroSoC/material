@@ -1,0 +1,23 @@
+---
+import type { Milestone, Language } from '../../../schemas/archive';
+import { href, kinds, formatDate } from '../lib/i18n';
+import { source } from '../lib/catalog';
+import Icon from './Icon';
+interface Props { items: Milestone[]; lang: Language; }
+const { items, lang } = Astro.props;
+---
+<ol class="event-list">
+  {items.map(item =>
+    <li>
+      <a class="event-row" href={href(lang,'events/' + item.id)} data-project={item.entity}>
+        <span class="pin"></span>
+        <time datetime={item.on} aria-label={formatDate(item.on,lang)}>{item.on.replaceAll('-', '.')}</time>
+        <span class="tag">{kinds[item.kind][lang]}</span>
+        <span class="event-title">{item.title[lang]}
+          {item.sources.some(id => source(id).verification === 'pending') && <small class="pending">{lang === 'zh' ? '待复核' : 'Pending'}</small>}
+        </span>
+        <Icon name="external" size={15}/>
+      </a>
+    </li>
+  )}
+</ol>

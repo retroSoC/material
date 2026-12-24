@@ -1,0 +1,31 @@
+---
+import type { Source, Language } from '../../../schemas/archive';
+import { grades, formatDate } from '../lib/i18n';
+import { baseline } from '../../../tools/archive';
+import Icon from './Icon';
+interface Props { items: Source[]; lang: Language }
+const {items, lang} = Astro.props;
+const zh = lang === 'zh';
+---
+<ul class="sources">
+  {items.map(item => (
+    <li id={item.id}>
+      <div class="proof">
+        <span class="grade">{item.grade}</span>
+        {grades[item.grade][lang]}
+        {item.verification === 'pending'
+          ? <span class="pending">{zh ? '原帖待复核' : 'Original post pending review'}</span>
+          : <span class="checked"><Icon name="check" size={14}/>{zh ? '已查阅' : 'Source checked'}</span>}
+      </div>
+      <a class="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
+        {item.name[lang]} <Icon name="external" size={14}/>
+      </a>
+      <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.author} ↗</a> : item.author}{item.published && ' · ' + formatDate(item.published,lang)}</div>
+      <div class="origin">
+        {zh ? '素材库' : 'Archive'}
+        {item.lines.map(line => <a target="_blank" rel="noopener noreferrer"
+          href={'https://github.com/retroSoC/material/blob/' + baseline + '/info.md#L' + line.replace('-', '-L')}>L{line}</a>)}
+      </div>
+    </li>
+  ))}
+</ul>

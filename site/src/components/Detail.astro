@@ -1,0 +1,85 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Language } from '../../../schemas/archive';
+import { href, nav, kinds, formatDate } from '../lib/i18n';
+import { archive, events, reports, source, relatedReports, relatedEvents, runDetails } from '../lib/catalog';
+import Section from './Section.astro';
+import Icon from './Icon';
+import ProjectList from './ProjectList.astro';
+import ReportList from './ReportList.astro';
+import EventList from './EventList.astro';
+import SourceList from './SourceList.astro';
+
+interface Props { lang: Language; id: string; title: string; }
+const { lang, id, title } = Astro.props;
+const zh = lang === 'zh';
+const entity = archive.entities.find(row => row.id === id);
+const event = events.find(row => row.id === id);
+const report = reports.find(row => row.id === id);
+const selected = event ? [event] : report ? relatedEvents(report) : events.filter(e => e.entity === id);
+const projects = archive.entities.filter(p => selected.some(e => e.entity === p.id));
+const runs = runDetails(selected);
+const silicon = entity?.silicon ?? (report && projects.length === 1 ? projects[0].silicon : undefined);
+const references = new Set([
+  ...(entity?.sources ?? []), ...(report ? [report.source] : []),
+  ...selected.flatMap(e => e.sources), ...runs.flatMap(r => r.sources),
+  ...(silicon ? [silicon.source] : []),
+]);
+const citations = Array.from(references,source);
+const section = event ? 'timeline' : report ? 'news' : 'wiki';
+const story = entity && await getEntry('wiki', id + '/' + lang);
+if (entity && !story) throw new Error('Missing wiki page: ' + id + '/' + lang);
+const Content = story && (await render(story)).Content;
+---
+<article class="detail">
+  <a class="crumb" href={href(lang,section)}><Icon name="back" size={17}/>{nav[section][lang]}</a>
+  <div class="detail-grid">
+    <div class="story">
+      <div class="eyebrow">
+        {event && <>{kinds[event.kind][lang]}<span class="rule"/><time datetime={event.on}>{formatDate(event.on,lang)}</time></>}
+        {report && <>{zh ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
+        {entity && <><Icon name="layers" />{zh ? '项目档案' : 'Project profile'}</>}
+      </div>
+      <h1>{title}</h1>
+      {citations.some(s => s.verification === 'pending') && <div class="notice">
+        {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
+      </div>}
+      <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
+      {silicon && <dl class="facts">
+        <div><dt>{zh ? '制造工艺' : 'Process node'}</dt><dd>{silicon.processNm} nm</dd></div>
+        <div><dt>{zh ? '主频' : 'Clock speed'}</dt><dd>{silicon.frequencyGHz} GHz</dd></div>
+      </dl>}
+      {runs.map(run =>
+        <dl class="facts">
+          <div>
+            <dt>{zh ? '流片批次' : 'Shuttle'}</dt>
+            <dd>{run.name}</dd>
+          </div>
+          <div>
+            <dt>{zh ? '批次状态' : 'Run status'}</dt>
+            <dd class:list={{cancelled: run.status === 'cancelled'}}>{run.status === 'cancelled' ?
+              (zh ? '已取消' : 'Cancelled') : run.status === 'submitted' ? (zh ? '已提交' : 'Submitted') : (zh ? '母批次' : 'Host')}</dd>
+          </div>
+          {run.host && <div><dt>{zh ? '母批次' : 'Host shuttle'}</dt><dd>{run.host.name}</dd></div>}
+          {run.process && <div><dt>{zh ? '工艺' : 'Process'}</dt><dd>{run.process}</dd></div>}
+          {run.count !== undefined && <div><dt>{zh ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={run.id}>{run.count}</dd></div>}
+        </dl>
+      )}
+      {Content && <div class="prose"><Content /></div>}
+      {!event && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
+        <EventList items={selected} lang={lang} />
+      </Section>}
+      {!report && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
+        <ReportList items={relatedReports(selected)} lang={lang}/>
+      </Section>}
+    </div>
+    <aside>
+      {!entity && <Section icon="book" title={nav.wiki[lang]}>
+        <ProjectList items={projects} lang={lang}/>
+      </Section>}
+      <Section icon="source" title={zh ? '原始来源' : 'Original sources'} more={zh ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
+        <SourceList items={citations} lang={lang}/>
+      </Section>
+    </aside>
+  </div>
+</article>

@@ -1,0 +1,65 @@
+---
+import { languages, type Language } from '../../../../schemas/archive';
+import { archive, events, reports } from '../../lib/catalog';
+import { href, nav, grades } from '../../lib/i18n';
+import Frame from '../../components/Frame.astro';
+import Section from '../../components/Section.astro';
+import Feature from '../../components/Feature';
+import Detail from '../../components/Detail.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import EventList from '../../components/EventList.astro';
+import ReportList from '../../components/ReportList.astro';
+import SourceList from '../../components/SourceList.astro';
+
+interface Props {
+  lang: Language;
+  path: string;
+  title: string;
+  id?: string;
+}
+export function getStaticPaths() {
+  return languages.flatMap(lang => {
+    function page(path: string, title: string, id?: string) {
+      return { params: { lang, path: path || undefined }, props: { lang, path, title, id } };
+    }
+    return [
+      ...Object.entries(nav).map(([key,label]) => page(key === 'home' ? '' : key,label[lang])),
+      ...archive.entities.map(p => page('wiki/' + p.id,p.name[lang],p.id)),
+      ...events.map(e => page('events/' + e.id,e.title[lang],e.id)),
+      ...reports.map(n => page('news/' + n.id,n.title[lang],n.id)),
+    ];
+  });
+}
+const { lang, path, title, id } = Astro.props;
+const zh = lang === 'zh';
+const more = zh ? '查看全部' : 'View all';
+---
+<Frame {lang} {path} {title}>
+  {!path ? <>
+    <Feature client:load projects={archive.entities} lang={lang} />
+    <div class="overview">
+      <Section title={zh ? '事件时间线' : 'Timeline'} icon="clock" more={more} href={href(lang, 'timeline')}>
+        <EventList lang={lang} items={events.slice(0,4)}/>
+      </Section>
+      <Section title={nav.wiki[lang]} icon="book" more={more} href={href(lang, 'wiki')}>
+        <ProjectList items={archive.entities} lang={lang}/>
+      </Section>
+    </div>
+    <Section title={zh ? '新闻与报道' : 'News & coverage'} icon="feed" more={more} href={href(lang,'news')}>
+      <ReportList lang={lang} items={reports}/>
+    </Section>
+  </> : id ? <Detail {id} {lang} {title} /> : (
+    <div class="index-page">
+      <h1>{title}</h1>
+      {path === 'timeline' && <EventList lang={lang} items={events}/>}
+      {path === 'news' && <ReportList lang={lang} items={reports}/>}
+      {path === 'wiki' && <ProjectList lang={lang} items={archive.entities}/>}
+      {path === 'sources' && <>
+        <p class="lead">{zh ? '证据等级说明信息的出处。核验状态单独标注，待复核的原帖仅供本地预览。'
+          : 'Grades describe the type of evidence. Verification is shown separately. Pending posts appear here for local review only.'}</p>
+        <div class="legend">{Object.entries(grades).map(([key,label]) => <span><b class="grade">{key}</b>{label[lang]}</span>)}</div>
+        <SourceList lang={lang} items={archive.sources}/>
+      </>}
+    </div>
+  )}
+</Frame>

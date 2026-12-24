@@ -1,0 +1,171 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { z } from 'zod';
+
+const usage = `pnpm exec tsx tools/workflow/replay.ts [--verify <trusted.json> | --compare-output <trusted.json>]
+
+Run from a clean checkout after pnpm install --frozen-lockfile.
+Rebuild the local preview and write its manifest to stdout. Save it outside Git.
+--verify requires the same commit, environment and output.
+--compare-output checks only the site base and output, e.g. after a revert.
+Use - to read the trusted manifest from stdin. Neither mode runs browser tests.`;
+
+const sha = z.string().regex(/^[0-9a-f]{40}$/);
+const digest = z.string().regex(/^[0-9a-f]{64}$/);
+const version = z.string().regex(/^\d+\.\d+\.\d+$/);
+const count = z.int().positive();
+const manifest = z.strictObject({
+  format: z.literal(1),
+  commit: sha,
+  clean: z.literal(true),
+  node: version,
+  pnpm: version,
+  lockSha256: digest,
+  skillsTree: sha,
+  siteBase: z.string().regex(/^\/(?:[a-zA-Z0-9_-]+\/)*$/),
+  browser: z.strictObject({
+    playwright: version,
+    channel: z.string().regex(/^(chromium|chrome|msedge)(-beta|-dev|-canary)?$/),
+    tests: z.literal('not-run'),
+  }),
+  dist: z.strictObject({
+    files: count, zh: count, en: count, pathsSha256: digest, sha256: digest,
+  }),
+});
+
+class ReplayError extends Error {}
+const hash = (input: string | Buffer) => createHash('sha256').update(input).digest('hex');
+
+// Hash relative paths together with their exact bytes, independent of the
+// checkout path, filesystem ordering, timestamps and local path separators.
+export function summarizePreview(files: Map<string, Buffer>, base: string) {
+  const names = [...files.keys()].sort();
+  const pages = { zh: 0, en: 0 };
+  const bad = () => new ReplayError('Missing or invalid bilingual preview for SITE_BASE.');
+  for (const path of ['index.html', 'zh/index.html', 'en/index.html']) {
+    if (!files.has(path)) throw bad();
+  }
+  const entries = names.map(path => {
+    const bytes = files.get(path)!;
+    if (!bytes.length) throw bad();
+    if (path.endsWith('.html')) {
+      const html = bytes.toString('utf8');
+      if (!html.includes('<meta name="robots" content="noindex,nofollow"')) throw bad();
+      if (path === 'index.html') {
+        if (!html.includes('href="' + base + 'zh/"') || !html.includes('href="' + base + 'en/"')) throw bad();
+      } else {
+        const route = /^(zh|en)\/((?:[\w-]+\/)*)index\.html$/.exec(path);
+        if (!route) throw bad();
+        const lang = route[1] === 'zh' ? 'zh' : 'en';
+        const peer = (lang === 'zh' ? 'en/' : 'zh/') + route[2];
+        if (!html.includes('<html lang="' + lang + '"') || !files.has(peer + 'index.html') ||
+            !html.includes('href="' + base + peer + '"')) throw bad();
+        pages[lang]++;
+      }
+    } else if (!/^(mark\.svg|illustrations\/[\w-]+\.svg|licenses\/[\w-]+\.txt|_astro\/[\w.-]+\.(js|css|woff2?))$/.test(path)) {
+      throw new ReplayError('Unexpected file in preview output.');
+    }
+    return [path, hash(bytes)];
+  });
+  return { files: names.length, ...pages, pathsSha256: hash(JSON.stringify(names)), sha256: hash(JSON.stringify(entries)) };
+}
+
+function readPreview() {
+  const files = new Map<string, Buffer>();
+  function visit(directory: string) {
+    for (const entry of readdirSync(join('dist', directory), { withFileTypes: true })) {
+      const path = directory + entry.name;
+      if (entry.isDirectory()) visit(path + '/');
+      else if (entry.isFile()) files.set(path, readFileSync(join('dist', path)));
+      else throw new ReplayError('Unexpected link or special file in preview output.');
+    }
+  }
+  visit('');
+  return files;
+}
+
+function git(...args: string[]) {
+  return execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe' }).trim();
+}
+
+function cleanCommit() {
+  if (git('rev-parse', '--show-prefix') || git('status', '--porcelain', '--untracked-files=normal')) {
+    throw new ReplayError('Run at the repository root with a clean index and worktree.');
+  }
+  return git('rev-parse', '--verify', 'HEAD');
+}
+
+function rebuild() {
+  const commit = cleanCommit();
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const node = process.versions.node;
+  const pnpm = /^pnpm\/(\S+) /.exec(process.env.npm_config_user_agent ?? '')?.[1];
+  const runner = process.env.npm_execpath;
+  if (!runner || !pnpm || pkg.packageManager !== 'pnpm@' + pnpm ||
+      node !== readFileSync('.node-version', 'utf8').trim() || node !== pkg.engines.node) {
+    throw new ReplayError('Use the pinned Node and pnpm versions via pnpm exec.');
+  }
+  const siteBase = (process.env.SITE_BASE || '/').replace(/\/$/, '') + '/';
+  const browser = {
+    playwright: JSON.parse(readFileSync('node_modules/@playwright/test/package.json', 'utf8')).version,
+    channel: process.env.PLAYWRIGHT_CHANNEL || 'chromium',
+    tests: 'not-run',
+  };
+  manifest.shape.siteBase.parse(siteBase);
+  manifest.shape.browser.parse(browser);
+  if (lstatSync('dist', { throwIfNoEntry: false })?.isSymbolicLink()) {
+    throw new ReplayError('Refusing to build into a linked dist directory.');
+  }
+  // Use the calling pnpm binary or JS entry point. Never run a shell or
+  // forward raw build logs, which can include checkout paths and intake data.
+  const script = /\.[cm]?js$/i.test(runner);
+  try {
+    execFileSync(script ? process.execPath : runner, [...(script ? [runner] : []), 'build'], { stdio: 'ignore' });
+  } catch {
+    throw new ReplayError('Preview build failed. Run pnpm build locally for diagnostics.');
+  }
+  const dist = summarizePreview(readPreview(), siteBase);
+  if (cleanCommit() !== commit) throw new ReplayError('Revision changed during build.');
+  return manifest.parse({
+    format: 1, commit, clean: true, node, pnpm, siteBase, browser, dist,
+    lockSha256: hash(readFileSync('pnpm-lock.yaml')),
+    skillsTree: git('rev-parse', 'HEAD:.agents/skills'),
+  });
+}
+
+export function verifyPreview(actual: unknown, trusted: unknown, mode: '--verify' | '--compare-output') {
+  const current = manifest.parse(actual);
+  const previous = manifest.parse(trusted);
+  if (current.siteBase !== previous.siteBase || !isDeepStrictEqual(current.dist, previous.dist)) {
+    throw new ReplayError('Preview output or site base differs from the trusted manifest.');
+  }
+  if (mode === '--verify' && !isDeepStrictEqual(current, previous)) {
+    throw new ReplayError('Revision or environment differs from the trusted manifest.');
+  }
+}
+
+function run(args: string[]) {
+  const [mode, path] = args;
+  if (mode === '--help' && args.length === 1) return usage;
+  if (!args.length) return JSON.stringify(rebuild(), null, 2);
+  if (args.length !== 2 || (mode !== '--verify' && mode !== '--compare-output')) throw new ReplayError(usage);
+  const trusted = manifest.parse(JSON.parse(readFileSync(path === '-' ? 0 : path, 'utf8')));
+  const current = rebuild();
+  verifyPreview(current, trusted, mode);
+  return mode === '--verify'
+    ? 'Same revision, environment and preview output. Browser tests were not run.'
+    : 'Matching preview output only. Revision and environment may differ. Browser tests were not run.';
+}
+
+if (import.meta.main) {
+  try {
+    console.log(run(process.argv.slice(2)));
+  } catch (error) {
+    console.error(error instanceof ReplayError ? error.message :
+      'Cannot replay preview. Check the trusted manifest, environment and frozen installation.');
+    process.exitCode = 1;
+  }
+}

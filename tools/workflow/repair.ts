@@ -32,6 +32,7 @@ export class Stop extends Error {}
 
 type Job = {
   scope: Scope;
+  maxRepairs?: 1 | 2;
   retryTransient: boolean;
   guard: () => void;
   run: (step: Step) => Attempt['outcome'] | Promise<Attempt['outcome']>;
@@ -61,7 +62,7 @@ export async function repair(job: Job) {
     if (issue === 'passed') break;
     if (issue !== 'schema' && issue !== 'migration') throw new Stop('validation failed');
     if (job.scope !== 'both' && job.scope !== issue) throw new Stop('outside requested scope');
-    if (attempted.size >= 2) throw new Stop('repair budget exhausted');
+    if (attempted.size >= Math.min(job.maxRepairs ?? 2, 2)) throw new Stop('repair budget exhausted');
     if (attempted.has(issue)) throw new Stop('same failure after repair');
     attempted.add(issue);
     if (await execute(issue) !== 'passed') throw new Stop('generator failed');

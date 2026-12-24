@@ -6,7 +6,7 @@ on:
       operation:
         type: choice
         required: true
-        options: [probe, handoff]
+        options: [probe, handoff, repair]
       release:
         description: Owner handoff from the local preflight. Leave empty for a probe.
         type: string
@@ -21,7 +21,8 @@ jobs:
       github.ref == 'refs/heads/main' && github.ref_protected &&
       github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
       github.actor_id == '13957314' &&
-      (vars.MATERIAL_WRITER_MODE == 'handoff' ||
+      ((vars.MATERIAL_WRITER_MODE == 'repair' && inputs.operation == 'repair') ||
+       (vars.MATERIAL_WRITER_MODE == 'handoff' && inputs.operation == 'handoff') ||
        (vars.MATERIAL_WRITER_MODE == 'probe' && inputs.operation == 'probe'))
     runs-on: ubuntu-24.04
     environment:
@@ -47,6 +48,9 @@ jobs:
             /package.json
             /tools/workflow/authority.ts
             /tools/workflow/branch-writer.ts
+            /tools/workflow/repair.ts
+            /tools/workflow/generated.ts
+            /tools/workflow/remote-repair.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
@@ -56,7 +60,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OPERATION: ${{ inputs.operation }}
           RELEASE: ${{ inputs.release }}
-        run: node tools/workflow/branch-writer.ts preflight
+        run: |
+          node tools/workflow/branch-writer.ts preflight
+          if [ "$OPERATION" = repair ]; then
+            node tools/workflow/remote-repair.ts eligible
+          fi
       - name: Mint a repository-only installation token
         id: writer
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -72,3 +80,86 @@ jobs:
           OPERATION: ${{ inputs.operation }}
           RELEASE: ${{ inputs.release }}
         run: node tools/workflow/branch-writer.ts reserve
+
+  rebuild:
+    needs: writer
+    if: inputs.operation == 'repair' && vars.MATERIAL_WRITER_MODE == 'repair'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install the main toolchain
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Reproduce drift and check the reconstructed tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+        run: node tools/workflow/remote-repair.ts rebuild
+
+  publish:
+    needs: rebuild
+    if: >-
+      needs.rebuild.result == 'success' && inputs.operation == 'repair' &&
+      vars.MATERIAL_WRITER_MODE == 'repair' && github.ref == 'refs/heads/main' &&
+      github.ref_protected && github.actor_id == '13957314' && github.run_attempt == 1
+    environment:
+      name: material-writer
+      deployment: false
+    concurrency:
+      group: material-branch-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /package.json
+            /tools/workflow/authority.ts
+            /tools/workflow/branch-writer.ts
+            /tools/workflow/repair.ts
+            /tools/workflow/generated.ts
+            /tools/workflow/remote-repair.ts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Recheck the reservation and failed run before minting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ inputs.release }}
+        run: node tools/workflow/remote-repair.ts preflight
+      - name: Mint an independent single-repository writer token
+        id: writer
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23likZyuP8I12PhoFb
+          owner: retroSoC
+          repositories: material
+          permission-contents: write
+      - name: Commit only trusted output bytes against the exact released head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.writer.outputs.token }}
+          RELEASE: ${{ inputs.release }}
+        run: node tools/workflow/remote-repair.ts publish

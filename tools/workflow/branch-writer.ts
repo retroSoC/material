@@ -38,7 +38,7 @@ function execute(mode: string) {
   const { OPERATION, RELEASE, GITHUB_SHA, GITHUB_RUN_ID } = process.env;
   verifyOperator('material-writer.yml');
   const probe = OPERATION === 'probe' && !RELEASE;
-  requireState(fullSha(GITHUB_SHA) && (probe || (OPERATION === 'handoff' && RELEASE)), 'Invalid request');
+  requireState(fullSha(GITHUB_SHA) && (probe || ((OPERATION === 'handoff' || OPERATION === 'repair') && RELEASE)), 'Invalid request');
   const release = probe ? null : parseRelease(RELEASE!, GITHUB_SHA);
   const name = release ? matchRelease(release, read('pulls/' + release.pr)) : 'dev/agent-probe-' + GITHUB_RUN_ID;
   requireTaskRules(name);
@@ -56,7 +56,7 @@ function execute(mode: string) {
   requireState(read('branches/main').commit.sha === GITHUB_SHA, 'Branch moved during preflight');
   if (release) matchRelease(release, read('pulls/' + release.pr));
   createTaskRef(name, release?.head ?? GITHUB_SHA);
-  const result = probe ? 'Out-of-scope creation refused. In-scope creation verified.' :
+  const result = probe ? 'Probe collected. Verify both rules locally with node tools/workflow/verify-probe.ts ' + GITHUB_RUN_ID :
     'Reserved one revision. No change to the source branch was made.';
   appendFileSync(process.env.GITHUB_STEP_SUMMARY!, '### Material writer\n\n' + result + '\n');
   console.log(result);
@@ -67,7 +67,7 @@ if (import.meta.main) {
     execute(process.argv[2]);
   } catch (error) {
     // Do not relay GitHub response bodies, ticket data or environment values.
-    const reasons = ['Expected an explicit ruleset refusal on a non-task ref',
+    const reasons = ['Unexpected non-task probe result',
       'Reservation refused or already claimed', 'Reservation mismatch', 'Cannot verify repository state',
       'Branch moved during preflight', 'Task identity, scope or revision changed', 'Invalid release'];
     if (error instanceof Error && reasons.includes(error.message)) console.error(error.message);

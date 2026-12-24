@@ -12,13 +12,6 @@ export function requireState(ok: unknown, reason: string): asserts ok {
   if (!ok) throw new Error(reason);
 }
 
-// The create-ref REST endpoint may report the rule detail without the
-// GH013 prefix used by git push. An arbitrary 403/422 is not proof.
-export function refusedCreation(status: number | null, response: string) {
-  return status !== null && status !== 0 &&
-    /\bGH013\b|repository rule violations?\b|cannot create ref due to creations being restricted\b/i.test(response);
-}
-
 // Avoid inheriting OIDC credentials in gh. Never print a CLI error, payload
 // or token. Return only parsed responses to the caller.
 function request(path: string, token: string | undefined, body?: object) {
@@ -31,14 +24,31 @@ function request(path: string, token: string | undefined, body?: object) {
       GH_NO_UPDATE_NOTIFIER: '1' },
     input: body ? JSON.stringify(body) : undefined,
   });
-  const denied = !result.error && refusedCreation(result.status, result.stderr + result.stdout);
-  return { ok: result.status === 0 && !result.error, denied, output: result.stdout };
+  return { ok: result.status === 0 && !result.error, failed: !result.error && result.status === 1, output: result.stdout };
 }
 
 export function read(path: string) {
   const result = request('repos/' + repo + '/' + path, process.env.GH_TOKEN);
   requireState(result.ok, 'Cannot verify repository state');
   return JSON.parse(result.output);
+}
+
+export function commitRepair(task: string, head: string, additions: { path: string; contents: string }[]) {
+  requireState(/^[a-z][a-z0-9-]{0,47}$/.test(task) && !/^(probe|claim)-/.test(task) && fullSha(head) &&
+    additions.length > 0, 'Invalid repair request');
+  const response = request('graphql', process.env.APP_TOKEN, {
+    query: 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }',
+    variables: { input: {
+      branch: { repositoryNameWithOwner: repo, branchName: 'dev/agent-' + task },
+      expectedHeadOid: head, fileChanges: { additions },
+      message: { headline: 'chore: restore verified generated outputs' },
+    } },
+  });
+  requireState(response.ok, 'Conditional commit refused');
+  const result = JSON.parse(response.output);
+  const sha = result.data?.createCommitOnBranch?.commit?.oid;
+  requireState(!result.errors && fullSha(sha) && sha !== head, 'Unconfirmed commit');
+  return sha;
 }
 
 export function onlyMaterial() {
@@ -117,6 +127,6 @@ export function verifyDeniedProbe() {
   checkContext(env, 'material-writer.yml');
   const ref = 'refs/heads/' + requireDeniedProbeRules();
   const response = request('repos/' + repo + '/git/refs', env.APP_TOKEN, { ref, sha: env.GITHUB_SHA });
-  requireState(response.denied, 'Expected an explicit ruleset refusal on a non-task ref');
-  console.log('GitHub refused the non-task branch under the creation rule.');
+  requireState(response.failed && read('git/matching-refs/heads/' + requireDeniedProbeRules()).length === 0,
+    'Unexpected non-task probe result');
 }

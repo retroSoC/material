@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { checkContext, operator, refusedCreation, repo, verifyMain } from '../tools/workflow/authority';
+import { checkContext, operator, repo, verifyMain } from '../tools/workflow/authority';
+import { verifySuite } from '../tools/workflow/verify-probe';
 import { matchRelease, parseRelease } from '../tools/workflow/branch-writer';
 import { prepareRelease } from '../tools/workflow/handoff-evidence';
 
@@ -23,14 +24,19 @@ const context = {
 };
 
 describe('protected dispatch', () => {
-  it('distinguishes a GitHub creation restriction from an unrelated API failure', () => {
-    const restricted = 'Cannot create ref due to creations being restricted.';
-    for (const message of [restricted, 'GH013: Repository rule violations found', 'Repository rule violation']) {
-      expect(refusedCreation(1, message)).toBe(true);
+  it('requires both real rules with the expected actor, ID, revision and decision', () => {
+    for (const denied of [true, false]) {
+      const suite = { id: 1, actor_name: 'retrosoc-material-writer[bot]', repository_id: 1509356844,
+        ref: 'refs/heads/dev/' + (denied ? 'denied-writer' : 'agent') + '-probe-12',
+        before_sha: '0'.repeat(40), after_sha: base, result: denied ? 'fail' : 'bypass',
+        rule_evaluations: [{ rule_source: { id: denied ? 30408129 : 30408132 }, rule_type: 'creation', result: 'fail' }] };
+      verifySuite(suite, 12, base, denied);
+      for (const change of [{ actor_name: 'user' }, { result: 'pass' }, { after_sha: head },
+        { before_sha: head }, { rule_evaluations: [] }, { ref: 'refs/heads/main' }]) {
+        expect(() => verifySuite({ ...suite, ...change }, 12, base, denied)).toThrow();
+      }
+      expect(() => verifySuite(suite, 13, base, denied)).toThrow();
     }
-    for (const message of ['HTTP 422: Reference already exists', 'HTTP 403: Resource not accessible',
-      'HTTP 401: Bad credentials', 'timeout', 'GH0130']) expect(refusedCreation(1, message)).toBe(false);
-    for (const status of [0, null]) expect(refusedCreation(status, restricted)).toBe(false);
   });
 
   it('rejects alternate callers, retries, different workflows and unprotected refs', () => {

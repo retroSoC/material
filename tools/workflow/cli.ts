@@ -10,6 +10,7 @@ pnpm workflow record <batch> <goal> <pr|merge> <full-sha> <pr-number> <actions-r
 pnpm workflow report <batch>
 
 Use opaque lower-case IDs. One owner records each goal locally under .cache.
+Use one category and target per batch. Mixed batches have no combined rate.
 Record pr after PR checks and merge after main checks. Reported results
 are self-recorded observations, not proof of permission or CI success.`;
 

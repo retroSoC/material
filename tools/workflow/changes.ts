@@ -44,14 +44,18 @@ export function changes(base = 'origin/main', head?: string) {
 }
 
 function group(path: string) {
+  if (/^(info\.md|LICENSE)$|^(dist|\.cache|playwright-report|test-results|coverage)\/|(^|\/)\.env($|\.)/.test(path)) {
+    return 'protected or local';
+  }
   if (path === 'schemas/archive.schema.json') return 'schema output';
   if (path.startsWith('data/library/') || path === 'docs/migration-report.md') return 'migration output';
-  if (/^(info\.md|LICENSE)$|^dist\/|(^|\/)\.env($|\.)/.test(path)) return 'protected or local';
   if (/^(schemas\/|tools\/schema\.ts$)/.test(path)) return 'schema source';
   if (/^tools\/(migrate\.ts$|migration\/)/.test(path)) return 'migration source';
   if (/^(data\/|content\/wiki\/)/.test(path)) return 'paired intake';
   if (/^(site\/|astro\.config\.)/.test(path)) return 'preview';
-  if (/^(\.github\/|\.agents\/|AGENTS\.md$|package\.json$|pnpm-)/.test(path)) return 'automation and dependencies';
+  if (/^(\.github\/|\.agents\/|AGENTS\.md$|\.node-version$|tools\/workflow\/|package\.json$|pnpm-)/.test(path)) {
+    return 'automation and dependencies';
+  }
   return 'other source and tests';
 }
 

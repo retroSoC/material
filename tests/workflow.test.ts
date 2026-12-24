@@ -88,9 +88,10 @@ describe('review scope', () => {
     const { steps } = plan('site/src/styles/global.css', '.github/workflows/check.yml', '.env.local');
     expect(steps[0]).toContain('Stop');
     expect(steps.join(' ')).toMatch(/trusted base.*zh and en.*desktop and mobile.*pnpm check/);
-    for (const path of ['info.md', 'LICENSE', 'dist/index.html']) {
+    for (const path of ['info.md', 'LICENSE', 'dist/index.html', '.cache/workflow/a.json', 'data/library/.env']) {
       expect(plan(path).totals.has('protected or local')).toBe(true);
     }
+    expect(plan('.node-version', 'tools/workflow/cli.ts').totals.get('automation and dependencies')?.files).toBe(2);
   });
 });
 
@@ -116,6 +117,7 @@ describe('local pilot observations', () => {
     });
     expect(() => summarize([...items, items[0]])).toThrow(/Duplicate/);
     expect(summarize([]).unattendedRate).toBeNull();
+    expect(summarize([items[0], { ...items[1], target: 'pr' }]).unattendedRate).toBeNull();
   });
 
   it('rejects missing or stale evidence and reverses credit on rollback', () => {
@@ -138,5 +140,23 @@ describe('local pilot observations', () => {
     record(item, 'reverted');
     expect(summarize([item]).unattended).toBe(0);
     expect(() => identifier.parse('../outside')).toThrow();
+  });
+
+  it('cannot rebind a run to another commit, phase or superseded result', () => {
+    const item = start('binding');
+    const next = 'b'.repeat(40);
+    record(item, 'pr', sha, '2', '10');
+    record(item, 'merge', next, '2', '11');
+    record(item, 'pr', sha, '2', '10');
+    expect(summarize([item]).verified).toBe(1);
+    expect(() => record(item, 'pr', next, '2', '10')).toThrow();
+    expect(() => record(item, 'pr', next, '2', '11')).toThrow();
+    expect(() => record(item, 'merge', sha, '2', '11')).toThrow();
+    expect(() => goal.parse({ ...item, pr: undefined })).toThrow();
+    expect(() => goal.parse({ ...item, merge: { ...item.merge, pr: '3' } })).toThrow();
+    expect(() => goal.parse({ ...item, merge: { ...item.merge, run: '10' } })).toThrow();
+    record(item, 'blocked');
+    expect(() => record(item, 'pr', sha, '2', '10')).toThrow();
+    expect(summarize([item]).verified).toBe(0);
   });
 });

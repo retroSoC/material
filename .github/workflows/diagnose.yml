@@ -1,4 +1,5 @@
 name: Review preview evidence
+run-name: Review preview ${{ github.event.workflow_run.id || inputs.run_id }} attempt ${{ github.event.workflow_run.run_attempt || 1 }}
 
 on:
   workflow_run:
@@ -14,6 +15,7 @@ on:
 permissions:
   actions: read
   contents: read
+  pull-requests: read
 
 jobs:
   diagnose:
@@ -39,6 +41,8 @@ jobs:
             package.json
             tools/workflow/diagnose.ts
             tools/workflow/associations.ts
+            tools/workflow/authority.ts
+            tools/workflow/engineering-review.ts
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -49,3 +53,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
         run: node tools/workflow/diagnose.ts "$RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+      - name: Inspect new engineering tools and paired tests from trusted main
+        if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: node tools/workflow/engineering-review.ts >> "$GITHUB_STEP_SUMMARY"

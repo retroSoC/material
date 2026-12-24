@@ -41,7 +41,9 @@ export function commitRepair(task: string, head: string, additions: { path: stri
     variables: { input: {
       branch: { repositoryNameWithOwner: repo, branchName: 'dev/agent-' + task },
       expectedHeadOid: head, fileChanges: { additions },
-      message: { headline: 'chore: restore verified generated outputs' },
+      message: { headline: process.env.OPERATION === 'maintain'
+        ? 'chore: refresh pinned Actions inventory (run ' + process.env.GITHUB_RUN_ID + ')'
+        : 'chore: restore verified generated outputs' },
     } },
   });
   requireState(response.ok, 'Conditional commit refused');

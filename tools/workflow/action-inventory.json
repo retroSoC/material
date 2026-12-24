@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "actions": [
+    {
+      "ref": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "workflows": {
+        "check.yml": 1,
+        "diagnose.yml": 1,
+        "inspect.yml": 2,
+        "material-merge.yml": 1,
+        "material-writer.yml": 3
+      }
+    },
+    {
+      "ref": "actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e",
+      "workflows": {
+        "material-merge.yml": 1,
+        "material-writer.yml": 2
+      }
+    },
+    {
+      "ref": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "workflows": {
+        "check.yml": 1,
+        "diagnose.yml": 1,
+        "inspect.yml": 2,
+        "material-merge.yml": 1,
+        "material-writer.yml": 3
+      }
+    }
+  ]
+}

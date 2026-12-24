@@ -2,7 +2,7 @@
 import type { Language } from '../../../schemas/archive';
 import { archive,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import { nav,topicNames,entityKinds,regionRoles,formatDate } from '../lib/i18n';
-import { listing,location } from '../lib/records';
+import { listing,location,hasPendingEvidence } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Badge from './Badge.astro';
@@ -103,9 +103,9 @@ const descriptions={
                 <div class="record-meta">
                   {wiki ? <><Icon name="clock" size={14}/>{linked.length} {zh?'个事件':linked.length===1?'event':'events'}</>:
                     <><span class="grade">{ref.grade}</span>
-                    {ref.verification==='pending'&&<span class="pending">{zh?'待核实':'Pending'}</span>}
                     {news&&<span>{project(linked[0].entity).name[lang]}</span>}
                     {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}</>}
+                  {hasPendingEvidence(item)&&<span class="pending">{zh?'待核实':'Pending'}</span>}
                   {[...new Set(linked.flatMap(e=>e.topics??[]))].slice(0,2).map(topic=><span>{topicNames[topic][lang]}</span>)}
                 </div>
               </div>

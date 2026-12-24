@@ -3,6 +3,11 @@ import { entityKinds, formatDate, href, kinds, nav, topicNames } from './i18n';
 import type { Language, Milestone, Project, Report } from '../../../schemas/archive';
 import type { Facet, FilterRow, Section } from './browse';
 
+export function hasPendingEvidence(item: Milestone | Project | Report, resolve = source) {
+  const ids = 'source' in item ? [item.source] : item.sources;
+  return ids.some((id) => resolve(id).verification === 'pending');
+}
+
 export function location(event: Milestone) {
   return archive.geography.find((place) => place.id === event.location);
 }

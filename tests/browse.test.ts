@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fold, matches, windowState, listParams } from '../site/src/lib/browse';
-import { listing } from '../site/src/lib/records';
+import { hasPendingEvidence, listing } from '../site/src/lib/records';
 import { archive, reports, source } from '../site/src/lib/catalog';
 import { loadArchive, validateArchive } from '../tools/archive';
 
@@ -9,6 +9,18 @@ describe('bilingual browsing', () => {
     listing(section, 'en')
       .filter((row) => matches(row.meta, new URLSearchParams(query)))
       .map((row) => row.id);
+  it('flags an unchecked second source on event and wiki cards regardless of order', () => {
+    const copy = loadArchive();
+    const lookup = (id: string) => copy.sources.find((s) => s.id === id)!;
+    const event = copy.events.find((e) => e.id === 'tt01-opens')!;
+    const entity = copy.entities.find((e) => e.id === 'tiny-tapeout')!;
+    expect(hasPendingEvidence(entity, lookup)).toBe(false);
+    lookup('shuttle-list').verification = 'pending';
+    expect(hasPendingEvidence(event, lookup)).toBe(true);
+    expect(hasPendingEvidence(entity, lookup)).toBe(true);
+    expect(hasPendingEvidence({ ...event, sources: [...event.sources].reverse() }, lookup)).toBe(true);
+    expect(hasPendingEvidence(copy.news.find((n) => n.id === 'tt01-on-mpw7')!, lookup)).toBe(false);
+  });
   it('uses a publication date for news and an occurrence date for timeline entries', () => {
     expect(find('news', 'year=2024')).toContain('riscv-anniversary');
     expect(find('timeline', 'year=2010')).toEqual(['riscv-start']);

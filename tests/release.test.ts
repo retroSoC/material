@@ -46,7 +46,10 @@ test('the launch gate rejects an absent anchor, unreviewed revisions and unexami
   expect(() => assertLaunch(candidate)).not.toThrow();
   expect(() =>
     assertLaunch({ ...candidate, live: candidate.live.filter((b) => b.name !== 'physical-design') }),
-  ).toThrow('ieda');
+  ).toThrow('batch set');
+  expect(() =>
+    assertLaunch({ ...candidate, live: candidate.live.filter((b) => b.name !== 'shuttles') }),
+  ).toThrow('batch set');
   expect(() => assertLaunch({ ...candidate, outdated: ['tt01'] })).toThrow();
   expect(() => assertLaunch({ ...candidate, states: [] })).toThrow('sign-off');
   expect(() => assertLaunch({ ...candidate, source: { ...report.source, marked: [] } })).toThrow();

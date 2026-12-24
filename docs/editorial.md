@@ -1,6 +1,6 @@
 # 双语翻译、审核与发布
 
-工作区中的译稿、编辑批准的版本和站点发布包分开保存。[首版](release-candidate.md)已记录 9 份版本化编辑决定。没有编辑签核时，发布构建产生空清单，不产生内容页或搜索索引。所有命令在仓库根目录执行，均不部署网站。
+工作区中的译稿、编辑批准的版本和站点发布包分开保存。[首版](release-candidate.md)已记录 9 份版本化编辑决定。[增量审核计划](review-plan.md)按原文行段安排后续批次，运行 `pnpm review:plan` 可复核各批关联进度。没有编辑签核时，发布构建产生空清单，不产生内容页或搜索索引。所有命令在仓库根目录执行，均不部署网站。
 
 | 工作对象 | 路径 | 谁来维护 |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ pnpm editorial history
 | approved | 已获得当前版本的批准，可显式选入发布 |
 | published | 当前版本与生效快照一致 |
 
-`tt01`、`yanqihu`、`retrosoc`、`early-silicon`、`isa`、`skywater`、`education`、`shuttles` 和 `physical-design` 均可独立审核。新增批次要列出完整引用，包括实体、来源、父批次与所需指标。未列入的关联对象不会自动获批。重复引用同一 ID 只生成一份记录，同一 ID 的两个版本发生分歧时须一起更正、复核并发布。
+`tt01`、`yanqihu`、`retrosoc`、`early-silicon`、`isa`、`skywater`、`education`、`shuttles`、`physical-design` 和 `eda-history` 均可独立审核。新增批次要列出完整引用，包括实体、来源、父批次与所需指标。未列入的关联对象不会自动获批。重复引用同一 ID 只生成一份记录，同一 ID 的两个版本发生分歧时须一起更正、复核并发布。
 
 ## 2　准备译稿
 

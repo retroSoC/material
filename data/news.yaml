@@ -109,3 +109,35 @@
   summary:
     zh: 技术文档介绍了工艺数据和标准单元库，并明确说明该套件尚未通过完整的可靠性认证，禁止用于商业量产。
     en: The documentation describes process data and standard cells. It states that reliability qualification remains incomplete and prohibits commercial mass production.
+
+- id: cocotb-anniversary
+  source: cocotb-ten
+  events: [cocotb-commit]
+  title: { zh: cocotb 十周年回看用 Python 做芯片验证的起点, en: "Ten years of cocotb, from early tests to modern Python" }
+  summary:
+    zh: Philipp Wagner 回顾了测试框架的演变。团队逐步采用 Python 3 的异步语法，同时保留了早期协程等待触发器的工作方式。
+    en: Philipp Wagner describes how the framework adopted Python 3 async syntax while retaining its early model of coroutines waiting on triggers.
+
+- id: openram-news
+  source: openram-paper
+  events: [openram-iccad]
+  title: { zh: OpenRAM 论文介绍可配置的存储器设计, en: OpenRAM paper presents configurable memory designs }
+  summary:
+    zh: 研究团队指出，部分工艺设计套件缺少存储器编译器。OpenRAM 把设计生成、特性分析和验证结合起来，方便研究者比较不同配置。
+    en: The authors note that some process design kits lack memory compilers. OpenRAM combines generation, characterization and verification so researchers can compare configurations.
+
+- id: openroad-news
+  source: openroad-grant
+  events: [openroad-darpa]
+  title: { zh: 加州大学圣迭戈分校公布 OpenROAD 的 24 小时版图目标, en: UC San Diego outlines a 24-hour layout goal for OpenROAD }
+  summary:
+    zh: 校方宣布获得 DARPA 为期四年、总额 1,130 万美元的资助。项目团队计划让工具在 24 小时内自动生成版图，全程无需人工干预。
+    en: The university announced a four-year award of $11.3 million from DARPA. The team aimed to generate a layout within 24 hours without manual intervention.
+
+- id: opensta-news
+  source: opensta-changes
+  events: [opensta-v2]
+  title: { zh: OpenSTA 2.0.0 说明如何检查输出延迟约束, en: OpenSTA 2.0.0 notes describe checks for missing output delays }
+  summary:
+    zh: 版本说明介绍了检查输出端口时序约束的选项。用户还可以查询整个设计或单个实例的功耗。
+    en: The release notes describe an option for checking delay constraints on output ports. Users can also request a power report for a whole design or a single instance.

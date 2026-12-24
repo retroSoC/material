@@ -12,6 +12,7 @@
     "migrate": "tsx tools/migrate.ts",
     "migrate:check": "tsx tools/migrate.ts --check",
     "editorial": "tsx tools/editorial/cli.ts",
+    "review:plan": "tsx tools/editorial/backlog.ts",
     "build:public": "tsx tools/editorial/cli.ts build",
     "release:verify": "tsx tools/release/verify.ts",
     "release:rehearse": "tsx tools/release/rehearse.ts",

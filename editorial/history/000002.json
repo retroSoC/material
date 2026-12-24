@@ -1,0 +1,852 @@
+{
+  "sequence": 2,
+  "previous": "074a2a0e8f9afb3d8157391c2df19e6f49ae8b2418cc663e7a777ca01895f9f3",
+  "createdAt": "2026-12-24T14:16:50.419Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "eda-history",
+          "data": {
+            "sources": [
+              {
+                "id": "verilator-origins",
+                "name": {
+                  "zh": "Verilator 贡献者与项目起源",
+                  "en": "Verilator contributors and origins"
+                },
+                "author": "Verilator",
+                "url": "https://verilator.org/guide/latest/contributors.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "18",
+                  "270-272"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "verilator-guide",
+                "name": {
+                  "zh": "Verilator 仿真模型与许可",
+                  "en": "Verilator simulation models and licensing"
+                },
+                "author": "Veripool",
+                "url": "https://www.veripool.org/verilator/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-bibliography",
+                "name": {
+                  "zh": "Yosys 参考文献中的本科论文条目",
+                  "en": "The Yosys thesis in the project bibliography"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "19",
+                  "244-246"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-guide",
+                "name": {
+                  "zh": "Yosys 综合框架文档",
+                  "en": "Yosys synthesis framework documentation"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "qflow-versions",
+                "name": {
+                  "zh": "qflow 版本表和工具配置",
+                  "en": "qflow release history and tool configuration"
+                },
+                "author": "Tim Edwards · Open Circuit Design",
+                "url": "https://github.com/RTimothyEdwards/qflow",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "20",
+                  "291-293"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "cocotb-ten",
+                "name": {
+                  "zh": "cocotb 十周年回顾",
+                  "en": "Ten years of cocotb"
+                },
+                "author": "Philipp Wagner · cocotb",
+                "url": "https://www.cocotb.org/2023/06/12/10-years-of-cocotb.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-06-12",
+                "lines": [
+                  "21",
+                  "303-305"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "cocotb-code",
+                "name": {
+                  "zh": "cocotb 代码仓库与许可",
+                  "en": "cocotb source repository and license"
+                },
+                "author": "cocotb",
+                "url": "https://github.com/cocotb/cocotb",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "306-308"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openram-project",
+                "name": {
+                  "zh": "OpenRAM 生成的设计文件与项目论文",
+                  "en": "OpenRAM design views and publications"
+                },
+                "author": "OpenRAM",
+                "url": "https://openram.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "22",
+                  "294-296"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openram-paper",
+                "name": {
+                  "zh": "ICCAD 论文介绍开源存储器编译器 OpenRAM",
+                  "en": "OpenRAM memory compiler paper at ICCAD"
+                },
+                "author": "Matthew R. Guthaus et al.",
+                "url": "https://escholarship.org/content/qt8x19c778/qt8x19c778_noSplash_b2b3fbbb57f1269f86d0de77865b0691.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2016",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "opensta-changes",
+                "name": {
+                  "zh": "OpenSTA 2.0.0 版本说明",
+                  "en": "OpenSTA 2.0.0 release notes"
+                },
+                "author": "Parallax Software",
+                "url": "https://github.com/parallaxsw/OpenSTA/blob/master/doc/ChangeLog.md",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-09-28",
+                "lines": [
+                  "24",
+                  "297-299"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "opensta-guide",
+                "name": {
+                  "zh": "OpenSTA 输入格式、时序报告与许可",
+                  "en": "OpenSTA inputs, timing reports and licensing"
+                },
+                "author": "Parallax Software",
+                "url": "https://github.com/parallaxsw/OpenSTA",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-example",
+                "name": {
+                  "zh": "Yosys 综合实例与网表转换",
+                  "en": "Synthesis and netlist conversion in Yosys"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "verilator",
+                "name": {
+                  "zh": "Verilator",
+                  "en": "Verilator"
+                },
+                "intro": {
+                  "zh": "Verilator 将 Verilog 或 SystemVerilog 设计转换为 C++ 或 SystemC 模型。设计者编译模型后，就能在软件中运行仿真。",
+                  "en": "Verilator translates Verilog or SystemVerilog designs into C++ or SystemC models. Designers compile the models to run simulations in software."
+                },
+                "aliases": [
+                  "Verilator2",
+                  "Verilog 仿真器"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Verilator",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "verilator-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "verilator-guide",
+                  "verilator-origins"
+                ]
+              },
+              {
+                "id": "yosys",
+                "name": {
+                  "zh": "Yosys 逻辑综合框架",
+                  "en": "Yosys synthesis framework"
+                },
+                "intro": {
+                  "zh": "Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。",
+                  "en": "Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms."
+                },
+                "aliases": [
+                  "Yosys",
+                  "Yosys Open Synthesis Suite"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Yosys",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "yosys-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "yosys-guide",
+                  "yosys-bibliography",
+                  "yosys-example"
+                ]
+              },
+              {
+                "id": "qflow",
+                "name": {
+                  "zh": "qflow 数字设计流程",
+                  "en": "qflow digital design flow"
+                },
+                "intro": {
+                  "zh": "qflow 把数字芯片设计中的综合、布局和布线工具串联起来。设计者可以为不同的目标工艺选择相应的技术文件。",
+                  "en": "qflow connects synthesis, placement and routing tools for digital chip design. Designers can select a set of technology files for each target process."
+                },
+                "aliases": [
+                  "qflow",
+                  "Qflow"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "qflow 1.4",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "qflow-versions"
+                    }
+                  ]
+                },
+                "sources": [
+                  "qflow-versions"
+                ]
+              },
+              {
+                "id": "cocotb",
+                "name": {
+                  "zh": "cocotb 验证框架",
+                  "en": "cocotb verification framework"
+                },
+                "intro": {
+                  "zh": "cocotb 让工程师用 Python 编写测试平台，驱动仿真器中的 VHDL 或 Verilog 设计，并检查输出信号。",
+                  "en": "cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs."
+                },
+                "aliases": [
+                  "cocotb",
+                  "Python RTL 验证"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "cocotb",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "cocotb-code"
+                    }
+                  ]
+                },
+                "sources": [
+                  "cocotb-code",
+                  "cocotb-ten"
+                ]
+              },
+              {
+                "id": "openram",
+                "name": {
+                  "zh": "OpenRAM 存储器编译器",
+                  "en": "OpenRAM memory compiler"
+                },
+                "intro": {
+                  "zh": "OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。",
+                  "en": "OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models."
+                },
+                "aliases": [
+                  "OpenRAM",
+                  "SRAM 编译器",
+                  "SRAM compiler"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenRAM",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openram-project"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openram-project",
+                  "openram-paper"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "opensta",
+                "name": {
+                  "zh": "OpenSTA 静态时序分析器",
+                  "en": "OpenSTA static timing analyzer"
+                },
+                "intro": {
+                  "zh": "OpenSTA 在门级网表上检查信号传输时间。它读取单元库、时序约束和延迟数据，报告哪些路径未满足设计要求。",
+                  "en": "OpenSTA checks signal timing on gate-level netlists. It reads cell libraries, timing constraints and delay data to report paths that miss design requirements."
+                },
+                "aliases": [
+                  "OpenSTA",
+                  "Parallax Static Timing Analyzer"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenSTA",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "opensta-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "opensta-guide",
+                  "opensta-changes"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "verilator-start",
+                "title": {
+                  "zh": "Paul Wasson 在 DEC 构思 Verilator",
+                  "en": "Paul Wasson conceives Verilator at DEC"
+                },
+                "summary": {
+                  "zh": "早期工具把 Verilog 转换为 C 代码，团队将它和 Alpha 处理器的 C 模型放在同一环境中仿真。",
+                  "en": "The early tool converted Verilog into C code. The team simulated that code alongside a C model of the Alpha processor."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda"
+                ],
+                "on": "1994",
+                "entity": "verilator",
+                "sources": [
+                  "verilator-origins"
+                ]
+              },
+              {
+                "id": "verilator-open",
+                "title": {
+                  "zh": "Digital 同意公开 Verilator 源码",
+                  "en": "Digital agrees to release the Verilator source"
+                },
+                "summary": {
+                  "zh": "据项目团队回顾，Duane Galbi 等人促成了这项决定。公开源码的许可在打包发布之前已经取得。",
+                  "en": "The project credits Duane Galbi and colleagues with securing permission to share the code. This decision preceded the packaged release."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "1998",
+                "entity": "verilator",
+                "sources": [
+                  "verilator-origins"
+                ]
+              },
+              {
+                "id": "verilator-package",
+                "title": {
+                  "zh": "Verilator2 加入 SystemC 模式并打包发布",
+                  "en": "Verilator2 ships with a SystemC mode"
+                },
+                "summary": {
+                  "zh": "Wilson Snyder 在原有工具中加入 SystemC 支持。项目文档将 Verilator2 记为首个面向公众的打包版本。",
+                  "en": "Wilson Snyder added SystemC support to the existing kit. The project identifies Verilator2 as its first packaged public release."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2001",
+                "entity": "verilator",
+                "sources": [
+                  "verilator-origins"
+                ]
+              },
+              {
+                "id": "yosys-thesis",
+                "title": {
+                  "zh": "Yosys 的设计与实现写入本科论文",
+                  "en": "A bachelor’s thesis documents the design of Yosys"
+                },
+                "summary": {
+                  "zh": "Yosys 的参考文献将 C. Wolf 介绍这套开源综合工具的论文列在维也纳工业大学名下，日期只精确到年。",
+                  "en": "The Yosys bibliography lists C. Wolf’s thesis on the open synthesis suite at Vienna University of Technology. It gives the year without a month or day."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2013",
+                "entity": "yosys",
+                "sources": [
+                  "yosys-bibliography"
+                ]
+              },
+              {
+                "id": "qflow-v1",
+                "title": {
+                  "zh": "qflow 1.0 发布",
+                  "en": "qflow 1.0 is released"
+                },
+                "summary": {
+                  "zh": "Tim Edwards 在项目版本表中将 1.0 版的发布记在 2013 年 4 月。",
+                  "en": "Tim Edwards dates version 1.0 of the digital design flow to April 2013 in the project’s version history."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2013-04",
+                "entity": "qflow",
+                "sources": [
+                  "qflow-versions"
+                ]
+              },
+              {
+                "id": "cocotb-commit",
+                "title": {
+                  "zh": "cocotb 留下首次公开代码提交",
+                  "en": "cocotb records its first public commit"
+                },
+                "summary": {
+                  "zh": "Philipp Wagner 在项目十周年回顾中确认了这次提交的日期。当时的测试代码已经使用协程和触发器。",
+                  "en": "Philipp Wagner dates the first public commit in the project’s tenth-anniversary retrospective. Early tests already used coroutines and triggers."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2013-06-12",
+                "entity": "cocotb",
+                "sources": [
+                  "cocotb-ten"
+                ]
+              },
+              {
+                "id": "openram-iccad",
+                "title": {
+                  "zh": "OpenRAM 论文亮相 ICCAD 2016",
+                  "en": "OpenRAM paper appears at ICCAD 2016"
+                },
+                "summary": {
+                  "zh": "Matthew R. Guthaus 等人在邀请论文中介绍了如何生成不同容量和配置的存储器，并验证设计、评估性能。",
+                  "en": "In an invited paper, Matthew R. Guthaus and colleagues described generating, characterizing and verifying memory designs of different sizes and configurations."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2016-11",
+                "entity": "openram",
+                "sources": [
+                  "openram-paper",
+                  "openram-project"
+                ]
+              },
+              {
+                "id": "openroad-darpa",
+                "title": {
+                  "zh": "DARPA 在 ERI 峰会公布 OpenROAD 所属计划",
+                  "en": "DARPA announces the programs behind OpenROAD at the ERI Summit"
+                },
+                "summary": {
+                  "zh": "项目时间线将启动记在 6 月，公开宣布记在 7 月。加州大学圣迭戈分校牵头，Andrew Kahng 担任项目负责人。",
+                  "en": "The project timeline places the launch in June and the public announcement in July. UC San Diego led the consortium with Andrew Kahng as principal investigator."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2018-07",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "opensta-v2",
+                "title": {
+                  "zh": "OpenSTA 发布 2.0.0 版",
+                  "en": "OpenSTA releases version 2.0.0"
+                },
+                "summary": {
+                  "zh": "版本说明列出了命令行选项的调整，并要求开发者使用 CMake 构建程序。",
+                  "en": "The release notes list changes to command-line options and direct developers to build the tool with CMake."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2018-09-28",
+                "entity": "opensta",
+                "sources": [
+                  "opensta-changes"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "cocotb-anniversary",
+                "title": {
+                  "zh": "cocotb 十周年回看用 Python 做芯片验证的起点",
+                  "en": "Ten years of cocotb, from early tests to modern Python"
+                },
+                "summary": {
+                  "zh": "Philipp Wagner 回顾了测试框架的演变。团队逐步采用 Python 3 的异步语法，同时保留了早期协程等待触发器的工作方式。",
+                  "en": "Philipp Wagner describes how the framework adopted Python 3 async syntax while retaining its early model of coroutines waiting on triggers."
+                },
+                "source": "cocotb-ten",
+                "events": [
+                  "cocotb-commit"
+                ]
+              },
+              {
+                "id": "openram-news",
+                "title": {
+                  "zh": "OpenRAM 论文介绍可配置的存储器设计",
+                  "en": "OpenRAM paper presents configurable memory designs"
+                },
+                "summary": {
+                  "zh": "研究团队指出，部分工艺设计套件缺少存储器编译器。OpenRAM 把设计生成、特性分析和验证结合起来，方便研究者比较不同配置。",
+                  "en": "The authors note that some process design kits lack memory compilers. OpenRAM combines generation, characterization and verification so researchers can compare configurations."
+                },
+                "source": "openram-paper",
+                "events": [
+                  "openram-iccad"
+                ]
+              },
+              {
+                "id": "openroad-news",
+                "title": {
+                  "zh": "加州大学圣迭戈分校公布 OpenROAD 的 24 小时版图目标",
+                  "en": "UC San Diego outlines a 24-hour layout goal for OpenROAD"
+                },
+                "summary": {
+                  "zh": "校方宣布获得 DARPA 为期四年、总额 1,130 万美元的资助。项目团队计划让工具在 24 小时内自动生成版图，全程无需人工干预。",
+                  "en": "The university announced a four-year award of $11.3 million from DARPA. The team aimed to generate a layout within 24 hours without manual intervention."
+                },
+                "source": "openroad-grant",
+                "events": [
+                  "openroad-darpa"
+                ]
+              },
+              {
+                "id": "opensta-news",
+                "title": {
+                  "zh": "OpenSTA 2.0.0 说明如何检查输出延迟约束",
+                  "en": "OpenSTA 2.0.0 notes describe checks for missing output delays"
+                },
+                "summary": {
+                  "zh": "版本说明介绍了检查输出端口时序约束的选项。用户还可以查询整个设计或单个实例的功耗。",
+                  "en": "The release notes describe an option for checking delay constraints on output ports. Users can also request a power report for a whole design or a single instance."
+                },
+                "source": "opensta-changes",
+                "events": [
+                  "opensta-v2"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "verilator": {
+              "zh": "在 Digital Equipment Corporation，Paul Wasson 最初要解决的问题是让 Verilog 电路和用 C 编写的 Alpha 处理器模型一起运行。他在 1994 年构思了把电路描述转换成 C 代码的办法。\n\n项目文档区分了两个公开节点。1998 年，Digital 同意公开源码。到 2001 年，Wilson Snyder 加入 SystemC 模式，并以 Verilator2 的名称发布了可供公众使用的软件包。",
+              "en": "At Digital Equipment Corporation, Paul Wasson needed to run a Verilog circuit alongside an Alpha processor model written in C. In 1994 he conceived a way to translate the circuit description into C code.\n\nThe project records two milestones for public access. In 1998 Digital agreed to release the source. In 2001 Wilson Snyder added a SystemC mode and distributed the package as Verilator2."
+            },
+            "yosys": {
+              "zh": "硬件描述可以写成一段说明电路行为的代码。Yosys 教程展示了综合中的一步，运行 `proc` 命令，把过程中的逻辑转换成由多路选择器和寄存器等单元组成的网表。\n\n项目参考文献将 Yosys 的设计与实现追溯到 C. Wolf 在维也纳工业大学的本科论文。文献只给出 2013 年，未标明软件首次发布的日期。",
+              "en": "A hardware description can describe how a circuit behaves. The Yosys tutorial shows one step in synthesis. Running `proc` converts process logic into a netlist with elements such as multiplexers and registers.\n\nThe project bibliography traces the design and implementation of Yosys to a bachelor’s thesis by C. Wolf at Vienna University of Technology. It lists 2013 for the thesis and gives no date for the first software release."
+            },
+            "qflow": {
+              "zh": "一套流程要适配多种工艺，哪些文件可以共用？qflow 将通用脚本和程序集中在一起，把依赖具体工艺的文件单独放进技术目录。切换工艺时，设计者可以在命令行选择相应配置。\n\nTim Edwards 在版本表中将 1.0 版记在 2013 年 4 月。仓库里 1.4 版的安装说明列出了 Yosys、GrayWolf、Qrouter、Magic 和 Netgen。不同版本的工具组合可能有差别。",
+              "en": "Which files can different processes share? qflow keeps reusable scripts and programs together and puts process-specific files in a separate technology directory. Designers can select the technology from the command line.\n\nTim Edwards dates version 1.0 to April 2013. The installation notes for version 1.4 list Yosys, GrayWolf, Qrouter, Magic and Netgen. Earlier versions may have used a different tool mix."
+            },
+            "cocotb": {
+              "zh": "用 cocotb 写测试时，协程可以等到仿真器发出指定信号再继续执行。测试代码由 Python 编写，被测电路仍然用硬件描述语言表达。\n\n项目维护者在 2023 年的回顾文章中把首次公开提交追溯到 2013 年 6 月 12 日。代码仓库列出的许可为 BSD-3-Clause。",
+              "en": "In a cocotb test, a coroutine can pause until a specified trigger fires in the simulator. The test runs in Python while the circuit stays in its hardware description language.\n\nA 2023 retrospective by the project dates the first public commit to June 12, 2013. The code repository lists the BSD-3-Clause license."
+            },
+            "openram": {
+              "zh": "把一块 SRAM 放进芯片，布局工具需要知道它占多少空间，时序分析工具则要知道读写操作会用多长时间。OpenRAM 为同一块存储器生成这些不同用途的文件。\n\n2016 年 ICCAD 邀请论文介绍了编译器如何支持不同的容量、配置和工艺。项目文档还列出了可供布局布线使用的模型，以及供功耗分析使用的数据。",
+              "en": "To place an SRAM block on a chip, a layout tool needs its dimensions. A timing tool needs to know how long reads and writes take. OpenRAM generates these different views of the same memory.\n\nThe invited paper at ICCAD 2016 describes support for different sizes, configurations and technologies. The project also lists models for placement and routing and data for power analysis."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "opensta": {
+              "zh": "网表描述单元之间的连接，Liberty 库提供单元的时序信息，SDC 文件给出设计需要满足的约束。OpenSTA 读取这些输入，通过 Tcl 命令生成时序报告。\n\n2.0.0 版说明中，`check_timing` 命令的 `-no_output_delay` 选项可以检查哪些输出端口缺少延迟约束。这样，设计者能在解读时序结果前先核对约束是否齐全。",
+              "en": "A netlist describes connections between cells. Liberty libraries supply cell timing data, and SDC files define timing constraints. OpenSTA reads these inputs and produces timing reports through Tcl commands.\n\nThe 2.0.0 notes describe the `-no_output_delay` option of `check_timing`. It checks for missing delay constraints on output ports so designers can review the constraints before interpreting timing results."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "eda-history",
+          "base": 0,
+          "versions": {
+            "facts": "3f40f7f02b4deaf670bfcf5fa30856394d61ed88a5a62baf8af23a329b13da73",
+            "zh": "0954523cabafd1bd6ae156bb8e5209c32d28745a0c35190aeeb04ae01e8f45d8",
+            "en": "bb914b3414cb11c4fc9bc7c7f6243516dc37646c90726443e6cae11acd8cb1d4",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T14:16:24Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "verilator-origins",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilator-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-bibliography",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "qflow-versions",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cocotb-ten",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cocotb-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensta-changes",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensta-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-example",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "已核对校样 916e314f 中的双语内容、原始出处、日期、单位、归因与界面，同意发布本批 EDA 史料。"
+        }
+      }
+    ],
+    "reason": "增量批次 A01 通过双语审核。发布 7 个项目、9 个历史事件和 4 篇报道。"
+  },
+  "id": "f832304611e86feb0e63b356b812eef4b5fd84fc3c41f896918302c5749dce99"
+}

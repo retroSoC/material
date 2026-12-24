@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { loadArchive } from '../../tools/archive';
 
 async function filters(page: Page) {
   const toggle = page.locator('.filter-toggle');
@@ -76,7 +77,7 @@ test('timeline grouping, ascending dates, milestone selection and filter reset',
   await page.locator('[name=q]').fill('xyz987');
   await expect(page.locator('.no-results')).toBeVisible();
   await page.locator('[data-clear]').click();
-  await expect(page.locator('[data-entry]:visible')).toHaveCount(19);
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(loadArchive().events.length);
   await expect(page).toHaveURL(/zh\/timeline\/$/);
 });
 

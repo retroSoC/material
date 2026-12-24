@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { loadArchive } from '../../tools/archive';
 
 test('bilingual preview and keyboard-accessible project switcher', async ({page}) => {
   await page.goto('./');
@@ -49,13 +50,15 @@ test('month precision and cancellation are preserved in both languages', async (
 
 test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
   test.setTimeout(120000);
+  const { entities, events, news } = loadArchive();
+  const expected = 2 * (6 + entities.length + events.length + news.length);
   const visited = new Set<string>();
   const queue = new Set([new URL('zh/', baseURL).href]);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
   for (const url of queue) {
-    expect(queue.size).toBeLessThanOrEqual(112);
+    expect(queue.size).toBeLessThanOrEqual(expected);
     const response = await page.goto(url);
     expect(response?.ok(), url).toBe(true);
     visited.add(url);
@@ -73,6 +76,11 @@ test('all linked preview pages are reachable, fit the viewport and have language
       if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }
-  expect(visited.size).toBe(112);
+  expect(visited.size).toBe(expected);
+  for (const lang of ['zh','en']) {
+    for (const [section, rows] of [['wiki', entities], ['events', events], ['news', news]] as const) {
+      for (const row of rows) expect(visited.has(new URL(lang+'/'+section+'/'+row.id+'/',baseURL).href), row.id).toBe(true);
+    }
+  }
   expect(errors).toEqual([]);
 });

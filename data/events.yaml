@@ -231,3 +231,106 @@
     zh: ECOS 文档将套件的首次发布记为 2025 年 10 月。文档限定其用于教学和科研等小批量测试场景。
     en: ECOS dates the kit’s initial release to October 2025. Its documentation limits use to small test runs for purposes such as education and research.
   sources: [ics55-docs]
+
+- id: verilator-start
+  on: '1994'
+  kind: launch
+  entity: verilator
+  topics: [eda]
+  title: { zh: "Paul Wasson 在 DEC 构思 Verilator", en: "Paul Wasson conceives Verilator at DEC" }
+  summary:
+    zh: 早期工具把 Verilog 转换为 C 代码，团队将它和 Alpha 处理器的 C 模型放在同一环境中仿真。
+    en: The early tool converted Verilog into C code. The team simulated that code alongside a C model of the Alpha processor.
+  sources: [verilator-origins]
+
+- id: verilator-open
+  on: '1998'
+  kind: release
+  entity: verilator
+  topics: [eda]
+  milestone: true
+  title: { zh: "Digital 同意公开 Verilator 源码", en: "Digital agrees to release the Verilator source" }
+  summary:
+    zh: 据项目团队回顾，Duane Galbi 等人促成了这项决定。公开源码的许可在打包发布之前已经取得。
+    en: The project credits Duane Galbi and colleagues with securing permission to share the code. This decision preceded the packaged release.
+  sources: [verilator-origins]
+
+- id: verilator-package
+  on: '2001'
+  kind: release
+  entity: verilator
+  topics: [eda]
+  title: { zh: "Verilator2 加入 SystemC 模式并打包发布", en: "Verilator2 ships with a SystemC mode" }
+  summary:
+    zh: Wilson Snyder 在原有工具中加入 SystemC 支持。项目文档将 Verilator2 记为首个面向公众的打包版本。
+    en: Wilson Snyder added SystemC support to the existing kit. The project identifies Verilator2 as its first packaged public release.
+  sources: [verilator-origins]
+
+- id: yosys-thesis
+  on: '2013'
+  kind: release
+  entity: yosys
+  topics: [eda]
+  milestone: true
+  title: { zh: "Yosys 的设计与实现写入本科论文", en: "A bachelor’s thesis documents the design of Yosys" }
+  summary:
+    zh: Yosys 的参考文献将 C. Wolf 介绍这套开源综合工具的论文列在维也纳工业大学名下，日期只精确到年。
+    en: The Yosys bibliography lists C. Wolf’s thesis on the open synthesis suite at Vienna University of Technology. It gives the year without a month or day.
+  sources: [yosys-bibliography]
+
+- id: qflow-v1
+  on: '2013-04'
+  kind: release
+  entity: qflow
+  topics: [eda]
+  title: { zh: "qflow 1.0 发布", en: "qflow 1.0 is released" }
+  summary:
+    zh: Tim Edwards 在项目版本表中将 1.0 版的发布记在 2013 年 4 月。
+    en: Tim Edwards dates version 1.0 of the digital design flow to April 2013 in the project’s version history.
+  sources: [qflow-versions]
+
+- id: cocotb-commit
+  on: '2013-06-12'
+  kind: launch
+  entity: cocotb
+  topics: [eda]
+  title: { zh: "cocotb 留下首次公开代码提交", en: "cocotb records its first public commit" }
+  summary:
+    zh: Philipp Wagner 在项目十周年回顾中确认了这次提交的日期。当时的测试代码已经使用协程和触发器。
+    en: Philipp Wagner dates the first public commit in the project’s tenth-anniversary retrospective. Early tests already used coroutines and triggers.
+  sources: [cocotb-ten]
+
+- id: openram-iccad
+  on: '2016-11'
+  kind: release
+  entity: openram
+  topics: [eda]
+  milestone: true
+  title: { zh: "OpenRAM 论文亮相 ICCAD 2016", en: "OpenRAM paper appears at ICCAD 2016" }
+  summary:
+    zh: Matthew R. Guthaus 等人在邀请论文中介绍了如何生成不同容量和配置的存储器，并验证设计、评估性能。
+    en: In an invited paper, Matthew R. Guthaus and colleagues described generating, characterizing and verifying memory designs of different sizes and configurations.
+  sources: [openram-paper, openram-project]
+
+- id: openroad-darpa
+  on: '2018-07'
+  kind: launch
+  entity: openroad
+  topics: [eda]
+  milestone: true
+  title: { zh: "DARPA 在 ERI 峰会公布 OpenROAD 所属计划", en: "DARPA announces the programs behind OpenROAD at the ERI Summit" }
+  summary:
+    zh: 项目时间线将启动记在 6 月，公开宣布记在 7 月。加州大学圣迭戈分校牵头，Andrew Kahng 担任项目负责人。
+    en: The project timeline places the launch in June and the public announcement in July. UC San Diego led the consortium with Andrew Kahng as principal investigator.
+  sources: [openroad-history, openroad-grant]
+
+- id: opensta-v2
+  on: '2018-09-28'
+  kind: release
+  entity: opensta
+  topics: [eda]
+  title: { zh: "OpenSTA 发布 2.0.0 版", en: "OpenSTA releases version 2.0.0" }
+  summary:
+    zh: 版本说明列出了命令行选项的调整，并要求开发者使用 CMake 构建程序。
+    en: The release notes list changes to command-line options and direct developers to build the tool with CMake.
+  sources: [opensta-changes]

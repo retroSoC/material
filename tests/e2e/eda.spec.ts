@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test';
+
+test('EDA project histories and later reporting retain their own dates in both languages', async ({ page }) => {
+  for (const lang of ['zh', 'en']) {
+    await page.goto(lang + '/wiki/verilator/');
+    const dates = await page
+      .locator('time')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('datetime')));
+    expect(dates.sort()).toEqual(['1994', '1998', '2001']);
+    await page.goto(lang + '/news/cocotb-anniversary/');
+    await expect(page.locator('.eyebrow')).toContainText('2023');
+    await page.locator('main a[href$="/events/cocotb-commit/"]').first().click();
+    await expect(page.locator('time')).toHaveAttribute('datetime', '2013-06-12');
+    await page.locator('.projects a[href$="/wiki/cocotb/"]').click();
+    await expect(page.locator('.prose')).toContainText('BSD-3-Clause');
+    await expect(page.locator('.source-link[href="https://github.com/cocotb/cocotb"]')).toHaveCount(1);
+    await page.goto(lang + '/news/openroad-news/');
+    await expect(page.locator('.lead')).toContainText(lang === 'zh' ? '1,130 万美元' : '$11.3 million');
+    await page.locator('main a[href$="/events/openroad-darpa/"]').first().click();
+    await expect(page.locator('time')).toHaveAttribute('datetime', '2018-07');
+  }
+});

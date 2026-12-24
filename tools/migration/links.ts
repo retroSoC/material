@@ -163,6 +163,17 @@ export const identities: Link[] = [
 
 export const previewLinks: Record<string, string[]> = {
   'magic-start': ['magic-start', 'magic', 'magic-news'],
+  'verilator-start': ['verilator-start', 'verilator'],
+  'verilator-open': ['verilator-open', 'verilator'],
+  'verilator-package': ['verilator-package', 'verilator'],
+  'yosys-thesis': ['yosys-thesis', 'yosys'],
+  'qflow-v1': ['qflow-v1', 'qflow'],
+  'cocotb-commit': ['cocotb-commit', 'cocotb', 'cocotb-anniversary'],
+  // The repository entry documents the project and license, not another first commit.
+  'item-0a0f43f406248c16': ['cocotb', 'cocotb-code'],
+  'openram-iccad': ['openram-iccad', 'openram', 'openram-news'],
+  'openroad-darpa': ['openroad-darpa', 'openroad', 'openroad-news'],
+  'opensta-v2': ['opensta-v2', 'opensta', 'opensta-news'],
   'open-mpw-start': ['open-mpw-start', 'open-mpw', 'openlane', 'openlane-news'],
   'ieda-paper': ['ieda-paper', 'ieda', 'ieda-news'],
   'ics55-release': ['ics55-release', 'ics55', 'ics55-news'],

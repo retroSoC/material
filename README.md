@@ -2,7 +2,7 @@
 
 [访问中文站](https://retrosoc.github.io/material/zh/) · [English site](https://retrosoc.github.io/material/en/) · [发布与恢复](docs/pages.md) · [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版验收记录](docs/release-candidate.md)所列内容包含 9 个审核通过的批次，共 17 个百科条目、19 个事件和 14 篇报道。
+Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后新增了 7 个 EDA 项目。内容版本 2 共有 24 个百科条目、28 个事件和 18 篇报道。
 
 ## 浏览档案
 
@@ -16,6 +16,10 @@ Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英�
 | Tiny Tapeout 01 | [中文](http://127.0.0.1:4321/zh/wiki/tiny-tapeout/) · [English](http://127.0.0.1:4321/en/wiki/tiny-tapeout/) | 开放、截止和报道日期各自独立，父子批次共享同一份统计。 |
 | 香山雁栖湖 | [中文](http://127.0.0.1:4321/zh/wiki/xiangshan/) · [English](http://127.0.0.1:4321/en/wiki/xiangshan/) | 同一来源记录流片、回片两个事件，精度保留到月。 |
 | retroSoC | [中文](http://127.0.0.1:4321/zh/wiki/retrosoc/) · [English](http://127.0.0.1:4321/en/wiki/retrosoc/) | 开发者的投稿计划和 TT10 取消状态分别标明证据。 |
+
+## 分批处理剩余素材
+
+[45 批审核计划](docs/review-plan.md)覆盖首版未关联的 679 条原始记录。A01 已完成 15 条，余 664 条。运行 `pnpm review:plan` 查看实时关联进度，运行 `pnpm review:plan A02` 查看下一批的 13 条原文位置与审核线索。
 
 ## 双语审核与发布
 
@@ -56,7 +60,7 @@ pnpm preview
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
-This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The [first edition](docs/release-candidate.md) contains nine approved batches with 17 wiki entries, 19 events and 14 news reports. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
+This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). [Edition 1](docs/release-candidate.md) covered nine approved batches. Edition 2 adds seven EDA projects and brings the archive to 24 wiki entries, 28 events and 18 news reports. See the [review plan](docs/review-plan.md) or run `pnpm review:plan A02` to inspect the next group. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 

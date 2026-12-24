@@ -1,12 +1,15 @@
 name: Material branch writer
+run-name: Material writer - ${{ github.event_name == 'schedule' && 'maintain' || inputs.operation }}
 
 on:
+  schedule:
+    - cron: '19 2 * * 2'
   workflow_dispatch:
     inputs:
       operation:
         type: choice
         required: true
-        options: [probe, handoff, repair]
+        options: [probe, handoff, repair, maintain]
       release:
         description: Owner handoff from the local preflight. Leave empty for a probe.
         type: string
@@ -163,3 +166,81 @@ jobs:
           APP_TOKEN: ${{ steps.writer.outputs.token }}
           RELEASE: ${{ inputs.release }}
         run: node tools/workflow/remote-repair.ts publish
+
+  maintenance:
+    if: >-
+      github.repository_id == '1509356844' && github.repository == 'retroSoC/material' &&
+      github.ref == 'refs/heads/main' && github.ref_protected && github.run_attempt == 1 &&
+      github.actor_id == '13957314' && vars.MATERIAL_MAINTENANCE == 'enabled' &&
+      vars.MATERIAL_MERGE_MODE == 'category' &&
+      (github.event_name == 'schedule' || (inputs.operation == 'maintain' && !inputs.release))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    concurrency:
+      group: material-branch-writer
+      cancel-in-progress: false
+    environment:
+      name: material-writer
+      deployment: false
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      id-token: write
+    env:
+      OPERATION: maintain
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /package.json
+            /tools/workflow/authority.ts
+            /tools/workflow/maintenance.ts
+            /tools/workflow/automation-policy.ts
+            /tools/workflow/lock-fingerprint.ts
+            /tools/workflow/shadow-review.ts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Prioritize protected evidence and check the weekly budget
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/workflow/maintenance.ts plan
+      - name: Mint only branch access
+        if: steps.plan.outputs.refresh == 'true'
+        id: branch
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23likZyuP8I12PhoFb
+          owner: retroSoC
+          repositories: material
+          permission-contents: write
+      - name: Reserve a unique branch and publish verified inventory
+        if: steps.plan.outputs.refresh == 'true'
+        id: write
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.branch.outputs.token }}
+        run: node tools/workflow/maintenance.ts write
+      - name: Mint only proposal access
+        if: steps.write.outputs.head != ''
+        id: proposal
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: Iv23likZyuP8I12PhoFb
+          owner: retroSoC
+          repositories: material
+          permission-pull-requests: write
+      - name: Open one draft and await separate checks
+        if: steps.write.outputs.head != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.proposal.outputs.token }}
+          CANDIDATE: ${{ steps.write.outputs.head }}
+        run: node tools/workflow/maintenance.ts propose

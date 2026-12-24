@@ -68,7 +68,9 @@ describe('protected dispatch', () => {
   it('does not give the normal preview or inspector a signing identity', () => {
     const read = (name: string) => parse(readFileSync('.github/workflows/' + name, 'utf8'));
     const config = read(workflow);
-    expect(Object.keys(config.on)).toEqual(['workflow_dispatch']);
+    expect(Object.keys(config.on).sort()).toEqual(['schedule', 'workflow_dispatch']);
+    checkContext({ ...context, OPERATION: 'maintain', GITHUB_EVENT_NAME: 'schedule' }, workflow);
+    expect(() => checkContext({ ...context, OPERATION: 'repair', GITHUB_EVENT_NAME: 'schedule' }, workflow)).toThrow();
     expect(config.permissions).toEqual({});
     const writer = config.jobs.writer;
     expect(writer.if).toContain('github.run_attempt == 1');

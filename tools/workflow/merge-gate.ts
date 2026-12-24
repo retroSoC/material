@@ -3,6 +3,8 @@
 import { fullSha, onlyMaterial, operator, positive, read, repo, requireState,
   squash, verifyLive, verifyOperator } from './authority.ts';
 import { pair, reviewPair } from './engineering-review.ts';
+import { appendFileSync } from 'node:fs';
+import { currentRequest } from './maintenance.ts';
 import { authorizeCategory, inventoryOnly, replayOnly, reviewInventory, reviewReplay } from './automation-policy.ts';
 
 export type Ticket = {
@@ -38,9 +40,9 @@ type Check = {
   name: string; conclusion: string; status: string;
 };
 
-export function bindPull(t: Ticket, p: Pull, now = Date.now()) {
+export function bindPull(t: Ticket, p: Pull, now = Date.now(), autonomous = false) {
   requireState(t.expiresAt > now && p.number === t.pr && p.state === 'open' && p.draft === false &&
-    p.user.id === operator && p.base.repo.full_name === repo && p.head.repo.full_name === repo &&
+    p.user.id === (autonomous ? 373065434 : operator) && p.base.repo.full_name === repo && p.head.repo.full_name === repo &&
     p.base.ref === 'main' && p.base.sha === t.base && p.head.sha === t.head &&
     /^dev\/[a-z][a-z0-9-]{0,63}$/.test(p.head.ref) && p.mergeable === true &&
     fullSha(p.merge_commit_sha), 'PR identity, state or revision changed');
@@ -93,10 +95,10 @@ function jobs(id: number): Job[] {
   return page.jobs;
 }
 
-function inspect(t: Ticket, operation: string) {
+function inspect(t: Ticket, operation: string, autonomous: boolean) {
   const path = 'pulls/' + t.pr;
   const p: Pull = read(path);
-  bindPull(t, p);
+  bindPull(t, p, Date.now(), autonomous);
   const files: File[] = read(path + '/files?per_page=100');
   if (operation === 'exact') reviewPair(engineeringFiles(p.changed_files, files), t.head);
   else requireState(((operation === 'inventory' && inventoryOnly(files, p.changed_files)) ||
@@ -136,16 +138,36 @@ function execute(mode: string) {
   requireState(mode === 'preflight' || mode === 'merge', 'Unknown operation');
   const workflow = 'material-merge.yml';
   verifyOperator(workflow);
-  const t = parseTicket(process.env.TICKET!, process.env.GITHUB_SHA!);
+  const base = process.env.GITHUB_SHA!;
+  const autonomous = process.env.OPERATION === 'maintain';
+  let raw = process.env.TICKET;
+  if (autonomous) {
+    const current = currentRequest(base);
+    if (!current && mode === 'preflight') {
+      console.log('No verified maintenance request.');
+      return;
+    }
+    requireState(current, 'Lost maintenance task');
+    if (mode === 'preflight') raw = JSON.stringify(current);
+    else {
+      const original = parseTicket(raw!, base);
+      requireState(current.head === original.head && current.pr === original.pr &&
+        current.preview === original.preview && current.review === original.review, 'Task changed');
+    }
+  }
+  const t = parseTicket(raw!, base);
   console.log('Checking PR ' + t.pr + ' at ' + t.head + ' against ' + t.base);
-  const { tree, merge } = inspect(t, process.env.OPERATION ?? '');
+  const { tree, merge } = inspect(t, autonomous ? 'inventory' : process.env.OPERATION ?? '', autonomous);
   requireState(fullSha(tree), 'Missing test tree');
-  if (mode === 'preflight') return;
+  if (mode === 'preflight') {
+    appendFileSync(process.env.GITHUB_OUTPUT!, 'ticket=' + JSON.stringify(t) + '\nadmit=true\n');
+    return;
+  }
   onlyMaterial();
   verifyOperator(workflow);
   const current = read('pulls/' + t.pr);
   verifyLive(workflow);
-  bindPull(t, current);
+  bindPull(t, current, Date.now(), autonomous);
   requireState(current.merge_commit_sha === merge, 'Stale merge tree');
   const merged = squash(t.pr, t.head);
   console.log('Merged ' + merged + '. Verify its separate main push run before recording delivery.');

@@ -334,3 +334,131 @@
     zh: 版本说明列出了命令行选项的调整，并要求开发者使用 CMake 构建程序。
     en: The release notes list changes to command-line options and direct developers to build the tool with CMake.
   sources: [opensta-changes]
+
+- id: ngspice-rework-4
+  on: "1999-12-22"
+  kind: "release"
+  entity: "ngspice"
+  topics: ["eda"]
+  title: {"zh":"ng-spice-rework-4 发布","en":"ng-spice-rework-4 is released"}
+  summary:
+    zh: "该版本试验了动态加载部分器件代码。项目另有更早的软件包，首次发布的年份尚未确认。"
+    en: "This version experimented with loading some device code dynamically. The project lists earlier packages without establishing a first release year."
+  sources: ["ngspice-log", "ngspice-pre"]
+
+- id: ghdl-start
+  on: "2002"
+  kind: "launch"
+  entity: "ghdl"
+  topics: ["eda"]
+  title: {"zh":"Awesome HDL 将 GHDL 的起点记在 2002 年","en":"Awesome HDL traces GHDL to 2002"}
+  summary:
+    zh: "这份硬件描述语言工具目录将 GHDL 列为 VHDL 分析、编译和仿真工具，未给出首次发布的月日。"
+    en: "The directory lists GHDL as a VHDL analysis, compilation and simulation tool. It gives no month or day for a first release."
+  sources: ["ghdl-index"]
+
+- id: dreamplace-dac
+  on: "2019-06"
+  kind: "release"
+  entity: "dreamplace"
+  topics: ["eda"]
+  title: {"zh":"DREAMPlace 团队在 DAC 介绍 GPU 布局方法","en":"DREAMPlace team presents GPU placement at DAC"}
+  summary:
+    zh: "研究团队把线长和单元密度的计算移到 GPU 上，比较了 DREAMPlace 和多线程布局器 RePlAce。"
+    en: "The team moved wire length and density calculations to a GPU and compared DREAMPlace with the multithreaded RePlAce placer."
+  sources: ["dreamplace-pdf", "dreamplace-page"]
+  milestone: true
+
+- id: chipyard-micro
+  on: "2020-07"
+  kind: "release"
+  entity: "chipyard"
+  topics: ["eda", "processor"]
+  title: {"zh":"IEEE Micro 七八月合刊收录 Chipyard 论文","en":"Chipyard appears in the July and August issue of IEEE Micro"}
+  summary:
+    zh: "这篇论文介绍了定制系统芯片的设计、仿真和实现。时间线采用合刊起始月，报道使用论文的在线发表日期。"
+    en: "The paper covers design, simulation and implementation of custom SoCs. The timeline uses the issue’s opening month and the report uses the online publication date."
+  sources: ["chipyard-paper"]
+  end: "2020-08"
+
+- id: auc-openlane-iccad
+  on: "2020"
+  kind: "release"
+  entity: "auc-oshw"
+  topics: ["eda", "pdk"]
+  related: ["openlane", "openroad"]
+  title: {"zh":"ICCAD 收录 OpenLane 流程论文","en":"ICCAD includes a paper on the OpenLane flow"}
+  summary:
+    zh: "开罗美国大学实验室列出的论文介绍了 Mohamed Shalan 和 Tim Edwards 基于 OpenROAD 构建的 130 nm 设计流程。"
+    en: "The lab’s bibliography lists a paper by Mohamed Shalan and Tim Edwards describing a 130 nm design flow built on OpenROAD."
+  sources: ["auc-lab"]
+
+- id: sv-chips-transfer
+  on: "2021-09-16"
+  kind: "release"
+  entity: "surelog"
+  topics: ["eda", "community"]
+  related: ["yosys"]
+  title: {"zh":"Google 介绍开源 SystemVerilog 工具的移交进展","en":"Google outlines the transfer of SystemVerilog tools"}
+  summary:
+    zh: "Google 的开源博客介绍了 Surelog 和 UHDM 移交 CHIPS Alliance 的进展，以及这些工具与 Yosys 等项目的集成。"
+    en: "The Google Open Source Blog reported on contributions of Surelog and UHDM to CHIPS Alliance and on integration with tools including Yosys."
+  sources: ["sv-ecosystem"]
+
+- id: can-vhdl-integration
+  on: "2022-12-01"
+  kind: "results"
+  entity: "ghdl"
+  topics: ["eda"]
+  related: ["openlane", "yosys"]
+  title: {"zh":"Antmicro 介绍 CAN 控制器的 VHDL 转换","en":"Antmicro describes VHDL conversion for a CAN controller"}
+  summary:
+    zh: "团队使用 GHDL 的 Yosys 插件把控制器转换成 Verilog，方便接入 OpenLane。日期取自技术文章。"
+    en: "The team used the GHDL plugin for Yosys to convert the controller to Verilog for use with OpenLane. The date is that of the technical article."
+  sources: ["antmicro-can"]
+
+- id: osic-tools-2022
+  on: "2022-12"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "pdk"]
+  title: {"zh":"IIC-OSIC-TOOLS 提供 2022.12 版设计环境","en":"IIC-OSIC-TOOLS provides the 2022.12 environment"}
+  summary:
+    zh: "该版本将面向 SKY130 的模拟和数字工具装入同一容器。版本标签可核对到月，确切发布日未定。"
+    en: "This version packaged analog and digital tools for SKY130 in one container. The tag identifies the month but leaves the release day unconfirmed."
+  sources: ["iic-tools-tag"]
+
+- id: openroad-nonprofit
+  on: "2023-02"
+  kind: "launch"
+  entity: "openroad-initiative"
+  topics: ["eda", "community"]
+  related: ["openroad"]
+  title: {"zh":"OpenROAD Initiative 成立","en":"OpenROAD Initiative is formed"}
+  summary:
+    zh: "据项目时间线，OpenROAD Initiative 在当月成立为 501(c)(3) 非营利组织，负责支持项目的长期发展。"
+    en: "The project timeline records the formation of the OpenROAD Initiative as a 501(c)(3) nonprofit to support the project over the long term."
+  sources: ["openroad-history"]
+
+- id: opentitan-fpga-tiny
+  on: "2023-03-24"
+  kind: "results"
+  entity: "surelog"
+  topics: ["eda"]
+  related: ["yosys"]
+  title: {"zh":"Antmicro 介绍面向 FPGA 的精简 OpenTitan 配置","en":"Antmicro presents a smaller OpenTitan configuration for FPGAs"}
+  summary:
+    zh: "团队介绍了 custom-tiny 配置，并说明正在推进其在开源 Yosys 和 UHDM 流程中的支持工作。"
+    en: "The team described the custom-tiny configuration and ongoing work to support it in the open Yosys and UHDM flow."
+  sources: ["antmicro-tiny"]
+
+- id: ngspice-v47
+  on: "2026-08-11"
+  kind: "release"
+  entity: "ngspice"
+  topics: ["eda"]
+  title: {"zh":"ngspice 47 发布","en":"ngspice 47 is released"}
+  summary:
+    zh: "维护者公布第 47 版的功能改进与错误修复。"
+    en: "The maintainers announced enhancements and bug fixes in version 47."
+  sources: ["ngspice-47-notes"]

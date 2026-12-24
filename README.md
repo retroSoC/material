@@ -2,7 +2,7 @@
 
 [访问中文站](https://retrosoc.github.io/material/zh/) · [English site](https://retrosoc.github.io/material/en/) · [发布与恢复](docs/pages.md) · [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后新增了 7 个 EDA 项目。内容版本 2 共有 24 个百科条目、28 个事件和 18 篇报道。
+Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后的增量内容见[逐批审核记录](docs/batch-log.md)。[当前发布清单](https://retrosoc.github.io/material/manifest.json)列出有效版本、记录 ID 和页面数。
 
 ## 浏览档案
 
@@ -19,7 +19,7 @@ Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英�
 
 ## 分批处理剩余素材
 
-[45 批审核计划](docs/review-plan.md)覆盖首版未关联的 679 条原始记录。A01 已完成 15 条，余 664 条。运行 `pnpm review:plan` 查看实时关联进度，运行 `pnpm review:plan A02` 查看下一批的 13 条原文位置与审核线索。
+[45 批审核计划](docs/review-plan.md)覆盖首版未关联的 679 条原始记录。运行 `pnpm review:plan` 查看实时关联进度，附加批次编号可查看该批的原文行号、去重目标、疑点和本版公开记录。
 
 ## 双语审核与发布
 
@@ -60,7 +60,7 @@ pnpm preview
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
-This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). [Edition 1](docs/release-candidate.md) covered nine approved batches. Edition 2 adds seven EDA projects and brings the archive to 24 wiki entries, 28 events and 18 news reports. See the [review plan](docs/review-plan.md) or run `pnpm review:plan A02` to inspect the next group. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
+This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). See the [launch audit](docs/release-candidate.md), [subsequent reviews](docs/batch-log.md) and [current manifest](https://retrosoc.github.io/material/manifest.json). Run `pnpm review:plan` to inspect the [review plan](docs/review-plan.md) and its progress. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 

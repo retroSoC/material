@@ -281,3 +281,81 @@
     version: OpenSTA
     layers: [{ layer: tools, access: open, source: opensta-guide }]
   sources: [opensta-guide, opensta-changes]
+
+- id: ngspice
+  kind: "project"
+  name: {"zh":"ngspice 电路仿真器","en":"ngspice circuit simulator"}
+  aliases: ["ngspice", "NGSPICE"]
+  intro:
+    zh: "ngspice 用网表描述电路，可以在同一次仿真中处理模拟器件和数字信号。"
+    en: "ngspice reads circuit netlists and can simulate analog components and digital signals together."
+  disclosure: {"version":"ngspice circuit simulator","layers":[{"layer":"tools","access":"open","source":"ngspice-site"}]}
+  sources: ["ngspice-site", "ngspice-pre", "ngspice-log", "ngspice-47-notes"]
+
+- id: ghdl
+  kind: "project"
+  name: {"zh":"GHDL 仿真器","en":"GHDL simulator"}
+  aliases: ["GHDL", "VHDL simulator"]
+  intro:
+    zh: "GHDL 可以分析、编译和仿真 VHDL 设计。项目还提供实验性的综合功能。"
+    en: "GHDL analyzes, compiles and simulates VHDL designs. The project also offers experimental synthesis support."
+  disclosure: {"version":"GHDL simulator","layers":[{"layer":"tools","access":"open","source":"ghdl-repo"}]}
+  sources: ["ghdl-repo", "ghdl-index", "antmicro-can"]
+
+- id: dreamplace
+  kind: "project"
+  name: {"zh":"DREAMPlace 布局器","en":"DREAMPlace placer"}
+  aliases: ["DREAMPlace", "GPU placement"]
+  intro:
+    zh: "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。"
+    en: "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
+  disclosure: {"version":"DREAMPlace placer","layers":[{"layer":"tools","access":"open","source":"dreamplace-repo"}]}
+  sources: ["dreamplace-pdf", "dreamplace-page", "dreamplace-repo"]
+
+- id: chipyard
+  kind: "project"
+  name: {"zh":"Chipyard 系统芯片框架","en":"Chipyard SoC framework"}
+  aliases: ["Chipyard", "Rocket Chip"]
+  intro:
+    zh: "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。"
+    en: "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
+  disclosure: {"version":"Chipyard SoC framework","layers":[{"layer":"tools","access":"open","source":"chipyard-repo"}]}
+  sources: ["chipyard-paper", "chipyard-repo"]
+
+- id: auc-oshw
+  kind: "organization"
+  name: {"zh":"开罗美国大学开源硬件实验室","en":"AUC Open Source Hardware Lab"}
+  aliases: ["AUC", "American University in Cairo"]
+  intro:
+    zh: "实验室的项目涵盖存储器生成、可测试性设计和云端数字电路设计。"
+    en: "The lab’s projects span memory generation, design for test and cloud-based digital design."
+  sources: ["auc-lab"]
+
+- id: surelog
+  kind: "project"
+  name: {"zh":"Surelog 前端","en":"Surelog frontend"}
+  aliases: ["Surelog", "UHDM"]
+  intro:
+    zh: "Surelog 解析 SystemVerilog 设计，向其他工具提供可读取的中间表示。"
+    en: "Surelog processes SystemVerilog designs and provides an intermediate representation for other tools."
+  disclosure: {"version":"Surelog frontend","layers":[{"layer":"tools","access":"open","source":"sv-ecosystem"}]}
+  sources: ["sv-ecosystem", "antmicro-tiny"]
+
+- id: iic-osic-tools
+  kind: "project"
+  name: {"zh":"IIC-OSIC-TOOLS 设计环境","en":"IIC-OSIC-TOOLS design environment"}
+  aliases: ["IIC-OSIC-TOOLS", "JKU"]
+  intro:
+    zh: "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。"
+    en: "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+  disclosure: {"version":"IIC-OSIC-TOOLS design environment","layers":[{"layer":"tools","access":"open","source":"iic-tools-repo"}]}
+  sources: ["iic-tools-tag", "iic-tools-repo"]
+
+- id: openroad-initiative
+  kind: "organization"
+  name: {"zh":"OpenROAD Initiative","en":"OpenROAD Initiative"}
+  aliases: ["OpenROAD 非营利组织"]
+  intro:
+    zh: "OpenROAD Initiative 为 OpenROAD 及相关开源工具的持续发展提供治理和技术方向。"
+    en: "The OpenROAD Initiative supports the long-term development of OpenROAD and related open tools through governance and technical direction."
+  sources: ["openroad-history"]

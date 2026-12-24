@@ -141,3 +141,51 @@
   summary:
     zh: 版本说明介绍了检查输出端口时序约束的选项。用户还可以查询整个设计或单个实例的功耗。
     en: The release notes describe an option for checking delay constraints on output ports. Users can also request a power report for a whole design or a single instance.
+
+- id: dreamplace-report
+  source: "dreamplace-page"
+  events: ["dreamplace-dac"]
+  title: {"zh":"DREAMPlace 两份摘要如何描述布局加速","en":"How two DREAMPlace abstracts describe the speedup"}
+  summary:
+    zh: "与多线程 RePlAce 比较时，DAC 论文摘要报告的全局布局加速超过 30 倍，NVIDIA 研究页面的摘要写作约 40 倍。两处表述均指作者的测试。"
+    en: "For global placement against multithreaded RePlAce, the DAC paper reports a speedup of over 30×. The NVIDIA Research abstract says about 40×. Both refer to the authors’ tests."
+
+- id: chipyard-news
+  source: "chipyard-paper"
+  events: ["chipyard-micro"]
+  title: {"zh":"Chipyard 论文介绍定制系统芯片的开发流程","en":"Chipyard paper describes a flow for custom SoCs"}
+  summary:
+    zh: "Alon Amid 等人介绍了如何把硬件生成、仿真和物理实现放到一套框架中。论文首页将在线发表日列为 2020 年 5 月 22 日。"
+    en: "Alon Amid and colleagues describe bringing hardware generation, simulation and physical implementation together. The paper lists May 22, 2020 as its publication date."
+
+- id: sv-tools-news
+  source: "sv-ecosystem"
+  events: ["sv-chips-transfer"]
+  title: {"zh":"Surelog 如何把设计交给其他工具","en":"How Surelog passes designs to other tools"}
+  summary:
+    zh: "Google 开源博客介绍了 Surelog 与 UHDM 的分工。前端解析 SystemVerilog，后续工具通过统一的数据模型读取设计。"
+    en: "The Google Open Source Blog explains how Surelog processes SystemVerilog and how downstream tools read the resulting design through UHDM."
+
+- id: can-core-news
+  source: "antmicro-can"
+  events: ["can-vhdl-integration"]
+  title: {"zh":"Antmicro 将开源 CAN 控制器接入定制 ASIC 流程","en":"Antmicro adapts an open CAN controller for an ASIC flow"}
+  summary:
+    zh: "团队选用了捷克理工大学 CAN FD 控制器的一个版本，并用 Migen 编写 Wishbone 接口封装，在仿真中检查集成结果。"
+    en: "The team selected a variant of the Czech Technical University CAN FD controller and built a Wishbone wrapper with Migen to test the integration in simulation."
+
+- id: opentitan-fpga-news
+  source: "antmicro-tiny"
+  events: ["opentitan-fpga-tiny"]
+  title: {"zh":"裁剪 OpenTitan，方便在常用 FPGA 开发板上做原型","en":"Scaling down OpenTitan for common FPGA boards"}
+  summary:
+    zh: "Antmicro 介绍了如何用较小的设计测试 SystemVerilog 工具。团队将 custom-tiny 作为改进 Yosys 插件的一个测试案例。"
+    en: "Antmicro explains how a smaller design helps test SystemVerilog tools. The team used custom-tiny as a test case while improving its Yosys plugin."
+
+- id: ngspice-47-news
+  source: "ngspice-47-notes"
+  events: ["ngspice-v47"]
+  title: {"zh":"ngspice 团队公布第 47 版更新","en":"ngspice team publishes version 47 update"}
+  summary:
+    zh: "维护者发布了更新摘要，并引导用户查阅源码包中的 NEWS 文件以了解更多变更。"
+    en: "The maintainers summarized the release and pointed readers to the NEWS file in the source package for additional changes."

@@ -1,4 +1,5 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -177,7 +178,8 @@ describe('cloud inspection workflow', () => {
     expect(collect.if).toContain("github.ref == 'refs/heads/main'");
     expect(collect.if).toContain('github.event.workflow_run.head_repository.full_name == github.repository');
     expect(collect.permissions).toEqual({ contents: 'read', actions: 'read', 'pull-requests': 'read' });
-    for (const job of [inspect, report]) expect(job.permissions).toEqual({ contents: 'read' });
+    expect(inspect.permissions).toEqual({});
+    expect(report.permissions).toEqual({ contents: 'read' });
     for (const job of [collect, inspect, report]) {
       for (const step of job.steps) {
         if (step.uses) expect(step.uses).toMatch(/@[a-f0-9]{40}$/);
@@ -190,7 +192,7 @@ describe('cloud inspection workflow', () => {
     }
   });
 
-  it('isolates the API key to one pinned action with no repository checkout or paid reruns', () => {
+  it('isolates the API key to a single job without a checkout, GitHub permissions or paid reruns', () => {
     expect(inspect.environment).toEqual({ name: 'codex-dev', deployment: false });
     expect(collect.environment).toBeUndefined();
     expect(report.environment).toBeUndefined();
@@ -198,14 +200,61 @@ describe('cloud inspection workflow', () => {
     expect(inspect.if).toContain('github.run_attempt == 1');
     expect(inspect.if).toContain('MATERIAL_AI_DISABLED');
     expect(inspect['timeout-minutes']).toBeLessThanOrEqual(10);
-    expect(inspect.steps).toHaveLength(2);
-    expect(inspect.steps[0].run).toBe('git init --quiet');
-    const action = inspect.steps[1];
-    expect(action.uses).toMatch(/^openai\/codex-action@/);
-    expect(action.with['openai-api-key']).toBe('${{ secrets.OPENAI_API_KEY }}');
-    expect(action.with['safety-strategy']).toBe('drop-sudo');
-    expect(action.with['permission-profile']).toBe(':read-only');
-    expect(action.with['codex-version']).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(JSON.parse(action.with['output-schema']).additionalProperties).toBe(false);
+    expect(inspect.steps).toHaveLength(1);
+    const step = inspect.steps[0];
+    expect(step.uses).toBeUndefined();
+    expect(step.env.OPENAI_API_KEY).toBe('${{ secrets.OPENAI_API_KEY }}');
+    expect(step.env.SNAPSHOT).toBe('${{ needs.collect.outputs.snapshot }}');
+    expect(JSON.parse(step.env.SCHEMA).additionalProperties).toBe(false);
+  });
+
+  // Exercise the exact request code with a synthetic key and transport.
+  // The test process gets no caller credentials and never contacts the API.
+  function simulate(status: number, key = 'test-only', snapshot = '{"scope":"weekly"}') {
+    const directory = mkdtempSync(join(tmpdir(), 'inspection-api-'));
+    const output = join(directory, 'output');
+    const step = inspect.steps[0];
+    const script = step.run.trim().split('\n').slice(1, -1).join('\n');
+    const fixture = `
+      let calls = 0;
+      globalThis.fetch = async (url, options) => {
+        const body = JSON.parse(options.body);
+        if (++calls > 1 || url !== 'https://api.openai.com/v1/responses' || options.redirect !== 'error' ||
+            options.headers.Authorization !== 'Bearer test-only' || body.store !== false ||
+            body.tools.length !== 0 || body.input !== process.env.SNAPSHOT ||
+            body.max_output_tokens !== 1400 || !body.text.format.strict) process.exit(71);
+        console.log('fixture call');
+        const text = JSON.stringify({ summary: 'sample', findings: [] }, null, 2);
+        return { ok: ${status} === 200, status: ${status}, json: async () => ({
+          status: 'completed', output: [{ type: 'reasoning' }, {
+            type: 'message', role: 'assistant', content: [{ type: 'output_text', text }]
+          }],
+        }) };
+      };
+    `;
+    try {
+      const result = spawnSync(process.execPath, ['--input-type=module'], {
+        cwd: directory, input: fixture + script, encoding: 'utf8', timeout: 5000,
+        env: { SystemRoot: process.env.SystemRoot, GITHUB_OUTPUT: output, OPENAI_API_KEY: key,
+          SNAPSHOT: snapshot, SCHEMA: step.env.SCHEMA, INSTRUCTIONS: step.env.INSTRUCTIONS },
+      });
+      expect(result.stdout + result.stderr).not.toContain('test-only');
+      return { code: result.status, calls: result.stdout.match(/fixture call/g)?.length ?? 0,
+        output: existsSync(output) ? readFileSync(output, 'utf8') : '' };
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  }
+
+  it('makes one tool-free request and forwards only one structured result', () => {
+    expect(simulate(200)).toEqual({ code: 0, calls: 1, output: 'report={"summary":"sample","findings":[]}\n' });
+  });
+
+  it('stops before calling with missing credentials or oversized input, and never retries HTTP failures', () => {
+    expect(simulate(200, '')).toEqual({ code: 1, calls: 0, output: '' });
+    expect(simulate(200, 'test-only', 'x'.repeat(4097))).toEqual({ code: 1, calls: 0, output: '' });
+    for (const status of [401, 429, 503]) {
+      expect(simulate(status)).toEqual({ code: 1, calls: 1, output: '' });
+    }
   });
 });

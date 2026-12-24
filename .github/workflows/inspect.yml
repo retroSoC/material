@@ -73,30 +73,21 @@ jobs:
     needs: collect
     if: github.run_attempt == 1 && needs.collect.outputs.snapshot != '' && vars.MATERIAL_AI_DISABLED != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
+    timeout-minutes: 3
+    permissions: {}
     environment:
       name: codex-dev
       deployment: false
     outputs:
-      report: ${{ steps.codex.outputs.final-message }}
+      report: ${{ steps.analyze.outputs.report }}
     steps:
-      # No repository checkout, PR code, artifacts, logs or dependency scripts here.
-      - name: Initialize an empty workspace
-        run: git init --quiet
+      # No checkout, GitHub permissions, model tools or third-party code in this job.
       - name: Prioritize the supplied evidence
-        id: codex
-        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
-        with:
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
-          codex-version: '0.180.0'
-          model: gpt-5.4-mini
-          effort: low
-          permission-profile: ':read-only'
-          safety-strategy: drop-sudo
-          codex-args: '["--ephemeral"]'
-          prompt: |
+        id: analyze
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SNAPSHOT: ${{ needs.collect.outputs.snapshot }}
+          INSTRUCTIONS: |
             Inspect Material's engineering health using only the JSON below.
             Do not call tools, read files, access the network or run commands.
             Write a short Simplified Chinese summary and up to three prioritized
@@ -108,8 +99,7 @@ jobs:
             is not evidence of a vulnerability. PR statistics are not a code review.
             Do not claim to have fixed, approved, tested or released anything.
             No findings are needed for a healthy snapshot.
-            ${{ needs.collect.outputs.snapshot }}
-          output-schema: |
+          SCHEMA: |
             {
               "type":"object","additionalProperties":false,"required":["summary","findings"],
               "properties":{
@@ -125,6 +115,45 @@ jobs:
                 }}
               }
             }
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const { OPENAI_API_KEY, SNAPSHOT, INSTRUCTIONS, SCHEMA, GITHUB_OUTPUT } = process.env;
+          if (!OPENAI_API_KEY?.trim() || !SNAPSHOT || Buffer.byteLength(SNAPSHOT) > 4096) {
+            console.error('Missing credentials or invalid inspection snapshot.');
+            process.exit(1);
+          }
+          try {
+            const response = await fetch('https://api.openai.com/v1/responses', {
+              method: 'POST', redirect: 'error', signal: AbortSignal.timeout(90000),
+              headers: { Authorization: 'Bearer ' + OPENAI_API_KEY.trim(), 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                model: 'gpt-5.4-mini', instructions: INSTRUCTIONS, input: SNAPSHOT,
+                store: false, tools: [], max_output_tokens: 1400, reasoning: { effort: 'low' },
+                text: { format: { type: 'json_schema', name: 'inspection', strict: true, schema: JSON.parse(SCHEMA) } },
+              }),
+            });
+            if (!response.ok) {
+              console.error('Inspection request failed with HTTP ' + response.status + '. No retry.');
+              process.exit(1);
+            }
+            const data = await response.json();
+            const messages = data.output.filter(item => item.type === 'message' && item.role === 'assistant');
+            const content = messages[0]?.content;
+            if (data.status !== 'completed' || messages.length !== 1 || content?.length !== 1 ||
+                content[0].type !== 'output_text') throw new Error();
+            const report = JSON.stringify(JSON.parse(content[0].text));
+            if (Buffer.byteLength(report) > 8192) throw new Error();
+            appendFileSync(GITHUB_OUTPUT, 'report=' + report + '\n');
+            if (Number.isSafeInteger(data.usage?.total_tokens)) {
+              console.log('Inspection request completed. Total tokens: ' + data.usage.total_tokens);
+            }
+          } catch {
+            console.error('Incomplete inspection response, timeout or transport failure. No retry.');
+            process.exitCode = 1;
+          }
+          NODE
 
   report:
     needs: [collect, inspect]

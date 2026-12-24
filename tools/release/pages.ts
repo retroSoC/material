@@ -16,7 +16,15 @@ type Trigger = {
   head_repository: { full_name: string };
 };
 
-export function verifySource(run: Trigger, repo: string, id: string, sha: string, auto: boolean, tip: string) {
+export function verifySource(
+  run: Trigger,
+  repo: string,
+  id: string,
+  sha: string,
+  auto: boolean,
+  tip: string,
+  triggerAttempt?: string,
+) {
   assert.equal(repo, 'retroSoC/material');
   assert.equal(run.repository.full_name, repo);
   assert.equal(run.head_repository.full_name, repo);
@@ -27,7 +35,10 @@ export function verifySource(run: Trigger, repo: string, id: string, sha: string
   assert.equal(String(run.id), id);
   assert(/^[a-f0-9]{40}$/.test(sha) && run.head_sha === sha, 'Unexpected source revision');
   assert(Number.isSafeInteger(run.run_attempt) && run.run_attempt > 0);
-  if (auto) assert.equal(tip, sha, 'Superseded main push');
+  if (auto) {
+    assert.equal(tip, sha, 'Superseded main push');
+    assert.equal(triggerAttempt, String(run.run_attempt), 'Superseded check attempt');
+  }
   return String(run.run_attempt);
 }
 
@@ -58,6 +69,7 @@ function run() {
       sha,
       env.GITHUB_EVENT_NAME === 'workflow_run',
       get('commits/main').sha,
+      env.TRIGGER_ATTEMPT,
     );
     const workflow = get('actions/workflows/check.yml');
     assert.equal(source.workflow_id, workflow.id);

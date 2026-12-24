@@ -39,6 +39,7 @@ jobs:
       samples: ${{ steps.integrity.outputs.samples }}
     env:
       SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.check_run }}
+      TRIGGER_ATTEMPT: ${{ github.event.workflow_run.run_attempt || '' }}
       SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.commit }}
     steps:
       # Only use the current default branch verifier, even for a restore.

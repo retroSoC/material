@@ -20,7 +20,9 @@ const run = {
 };
 
 test('bind auto deployment and manual recovery to successful main push checks', () => {
-  expect(verifySource(run, repo, '456', sha, true, sha)).toBe('2');
+  expect(verifySource(run, repo, '456', sha, true, sha, '2')).toBe('2');
+  expect(() => verifySource(run, repo, '456', sha, true, sha, '1')).toThrow('Superseded check attempt');
+  expect(() => verifySource(run, repo, '456', sha, true, sha)).toThrow('Superseded check attempt');
   expect(verifySource(run, repo, '456', sha, false, 'a'.repeat(40))).toBe('2');
   expect(() => verifySource(run, repo, '456', sha, true, 'a'.repeat(40))).toThrow('Superseded');
   for (const patch of [
@@ -36,7 +38,7 @@ test('bind auto deployment and manual recovery to successful main push checks', 
     { head_repository: { full_name: 'other/repo' } },
   ]) {
     for (const auto of [false, true])
-      expect(() => verifySource({ ...run, ...patch }, repo, '456', sha, auto, sha)).toThrow();
+      expect(() => verifySource({ ...run, ...patch }, repo, '456', sha, auto, sha, '2')).toThrow();
   }
 });
 

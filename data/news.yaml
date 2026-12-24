@@ -253,3 +253,51 @@
   summary:
     zh: "VLSI Korea 认为，流片案例能证明工具可以生成可制造的版图，而量产签核还涉及工厂的认证和责任划分。"
     en: "VLSI Korea argues that tapeouts demonstrate manufacturable layouts, while production sign-off also involves foundry qualification and responsibility for failures."
+
+- id: gf180-open-news
+  source: "gf180-announcement"
+  events: ["gf180-open", "mpw-2022-report"]
+  title: {"zh":"格芯加入 Google 开源芯片计划","en":"GlobalFoundries joins Google’s open silicon program"}
+  summary:
+    zh: "Google 公布了新的 180 nm 设计资源，也回顾了与 SkyWater 合作两年间的不同设计提交数和制造数。"
+    en: "Google announced new 180 nm design resources and reviewed distinct designs submitted and manufactured during two years of work with SkyWater."
+
+- id: ihp-discussion-news
+  source: "ihp-discussion"
+  events: ["ihp-open"]
+  title: {"zh":"Hacker News 读者讨论 IHP 130 nm 开放工艺","en":"Hacker News readers discuss IHP’s open 130 nm process"}
+  summary:
+    zh: "社区帖链接到 IHP 的公开仓库。这里采用帖子的讨论日期，工艺适用范围以项目说明为准。"
+    en: "The community post linked to the IHP repository. The report dates the discussion and relies on project documentation for the kit’s scope."
+
+- id: mpw-transition-news
+  source: "mpw-report-2023"
+  events: ["mpw-2023-report"]
+  title: {"zh":"Google 披露开放 PDK 的治理计划","en":"Google outlines plans for open PDK governance"}
+  summary:
+    zh: "Google 表示，计划在 GF180 MPW-1 结束后把两套工艺设计套件交由 CHIPS Alliance 下的新工作组推进。公告还公布了 12 月 11 日的投稿截止日。"
+    en: "Google proposed moving development of both kits to a new CHIPS Alliance working group after GF180 MPW-1. The announcement also listed a December 11 submission deadline."
+
+- id: glayout-news
+  source: "glayout-paper"
+  events: ["glayout-mlcad"]
+  title: {"zh":"GLayout 论文区分任务完成与版图验证","en":"GLayout paper distinguishes task completion from layout verification"}
+  summary:
+    zh: "作者报告，在评测中，220 亿参数模型完成了 70% 的任务，有 44% 的评测同时通过 DRC 和 LVS。"
+    en: "The authors report that the 22-billion-parameter model completed 70% of tasks and passed both DRC and LVS in 44% of evaluations."
+
+- id: tt06-analog-news
+  source: "tt06-analog-note"
+  events: ["tt06-analog-result"]
+  title: {"zh":"Tiny Tapeout 公布模拟接口测试波形","en":"Tiny Tapeout publishes an analog test waveform"}
+  summary:
+    zh: "报道介绍了如何通过锯齿波输出观察一个混合信号设计的运行情况。测试针对 TT06 上的具体设计。"
+    en: "The team described observing a mixed-signal design through its sawtooth output. The test covered a specific TT06 design."
+
+- id: tt-sdr-news
+  source: "sdr-hackaday"
+  events: ["tt-sdr-demo"]
+  title: {"zh":"Hackaday 介绍跨批次芯片的无线电演示","en":"Hackaday covers a radio made from two shuttle runs"}
+  summary:
+    zh: "Jenny List 介绍了两个独立设计如何在同一接收机中完成混频和模数转换。"
+    en: "Jenny List described how two separate designs handled mixing and analog-to-digital conversion in one receiver."

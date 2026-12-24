@@ -417,3 +417,41 @@
     zh: "设计签核用于判断芯片设计是否满足投产前的验证要求。VLSI Korea 的分析讨论了工厂认可的检查流程和硅片实测之间的关系。"
     en: "Design sign-off assesses whether a chip meets verification requirements before production. VLSI Korea examines the connection between foundry-qualified checks and measurements on silicon."
   sources: ["vlsi-signoff"]
+
+- id: gf180mcu
+  kind: "technology"
+  name: {"zh":"GF180MCU 开放工艺套件","en":"GF180MCU open process kit"}
+  aliases: ["GF180MCU", "GF180", "GlobalFoundries"]
+  intro:
+    zh: "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。"
+    en: "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+  disclosure: {"version":"GF180MCU / 2022","layers":[{"layer":"pdk","access":"open","source":"gf180-announcement"}]}
+  sources: ["gf180-announcement", "gf180-code", "mpw-report-2023"]
+
+- id: sg13g2
+  kind: "technology"
+  name: {"zh":"IHP SG13G2 开放工艺套件","en":"IHP SG13G2 open process kit"}
+  aliases: ["IHP SG13G2", "SG13G2", "IHP-Open-PDK"]
+  intro:
+    zh: "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。"
+    en: "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
+  disclosure: {"version":"SG13G2 / Early access","layers":[{"layer":"pdk","access":"open","source":"ihp-repo"}]}
+  sources: ["ihp-repo", "ihp-discussion"]
+
+- id: glayout
+  kind: "project"
+  name: {"zh":"GLayout 模拟版图框架","en":"GLayout analog layout framework"}
+  aliases: ["GLayout", "OpenFASOC"]
+  intro:
+    zh: "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。"
+    en: "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
+  sources: ["glayout-paper", "glayout-proceedings", "glayout-repo"]
+
+- id: tt-sdr
+  kind: "project"
+  name: {"zh":"Tiny Tapeout 软件定义无线电","en":"Tiny Tapeout software-defined radio"}
+  aliases: ["SDR", "GNU Radio", "TT06 ADC", "TT07 mixer"]
+  intro:
+    zh: "Sylvain Munaut 把两个批次的模拟芯片设计组合成一台软件定义无线电接收机。"
+    en: "Sylvain Munaut combined analog designs from two Tiny Tapeout runs to build a software-defined radio receiver."
+  sources: ["sdr-demonstration", "sdr-hackaday", "tt06-sar-adc", "tt07-gilbert"]

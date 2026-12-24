@@ -7,6 +7,7 @@
 | [A01](../editorial/reviews/eda-history.json) | [2](../editorial/history/000002.json) | 15 | 7 | 9 | 4 | 15 | 664 |
 | [A02](../editorial/reviews/eda-origins.json) | [3](../editorial/history/000003.json) | 13 | 8 | 11 | 6 | 17 | 651 |
 | [A03](../editorial/reviews/flows-silicon.json) | [5](../editorial/history/000005.json) | 15 | 6 | 9 | 8 | 15 | 636 |
+| [A04](../editorial/reviews/open-processes.json) | [6](../editorial/history/000006.json) | 13 | 4 | 7 | 6 | 13 | 623 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -39,3 +40,13 @@
 - 第 54、953、956 行。[Basilisk 论文](https://arxiv.org/abs/2406.15107)使用提交日期。“首款”保留论文作者的范围限定。后续 Linux 启动和实测另批处理。
 - 第 62、1263、1297、1309 行。[会议资料](https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2)记载 Greyhound 的 4 月流片与 FABulous 阵列。[回片帖](https://www.linkedin.com/posts/leo-moser_opensource-chip-asic-activity-7404459107300249600-kBQ7)的发表日可精确到天，送达保留到月。
 - 第 999 行按[设计者原帖](https://mastodon.social/@thezoq2/112688381333657936)记录演示。第 1581 行保留[媒体分析](https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/)的归因。第 1801 行采用[仓库快照](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/50f397eb4819278ac4127fbc5d689ad659401dbd/README.md)，将研究用预测工艺与可制造工艺分列。
+
+## A04　工艺、模拟设计与芯片实测 · 2022–2024（1/2）
+
+校样 0c82bc06 核对了 17 个出处。
+
+- 第 38、112、619 行。[Google 2022 年公告](https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html)将 GF180MCU 发布与前六轮 SkyWater 统计分开。超过 350 个不同设计、约 240 个制造，均保留限定词。
+- 第 43、731、734 行。[IHP 仓库](https://github.com/IHP-GmbH/IHP-Open-PDK)与 [Hacker News 当日讨论](https://news.ycombinator.com/item?id=35107810)支持 2023 年 3 月时已有公开资料。仓库创建、社区讨论和首次开放是三件事，不用转发时间代替首次开放日。
+- 第 48、114、825 行。[2023 年公告](https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html)涵盖八次 SKY130 和一次 GF180MCU 试运行。600 多份投稿与 360 个已制造设计分别列出，不与上年累计数相加。两套 PDK 的移交当时仍属计划。
+- 第 56、1063 行。[GLayout 论文](https://doi.org/10.1145/3670474.3685971)把 70% 的任务完成率和 44% 的 DRC、LVS 同时通过率区分开来，会议保留起止日。
+- 第 1024 行。原报道页面无法直接核对，原始行使用相对年份推算。改用 [Sylvain Munaut 的演示](https://www.youtube.com/watch?v=ynHy9gpcBgc)与 [Hackaday 报道](https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/)的明确日期。第 1069 行的 [TT06 锯齿波测试](https://tinytapeout.com/news/analog-infrastructure/)单独成项。

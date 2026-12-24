@@ -568,3 +568,87 @@
     zh: "12 月的仓库快照列出 SKY130、GF180MCU、两种 IHP 工艺、数字设计用的 ICS55 和 TR-1um。用于教学研究的预测性 ASAP7 单独列示。"
     en: "The December snapshot lists SKY130, GF180MCU, two IHP processes, digital-only ICS55 and TR-1um. The predictive ASAP7 kit for education and research is listed separately."
   sources: ["iic-december"]
+
+- id: gf180-open
+  on: "2022-08-03"
+  kind: "release"
+  entity: "gf180mcu"
+  topics: ["pdk", "fabrication"]
+  related: ["open-mpw"]
+  title: {"zh":"Google 与格芯开放 GF180MCU 设计套件","en":"Google and GlobalFoundries release the GF180MCU kit"}
+  summary:
+    zh: "双方宣布以 Apache 2.0 许可公开 180 nm 工艺设计套件，并与 Efabless 合作提供免费制造机会。"
+    en: "The partners announced an Apache 2.0 release of the 180 nm kit and a program with Efabless offering fabrication at no cost."
+  sources: ["gf180-announcement"]
+  milestone: true
+
+- id: mpw-2022-report
+  on: "2022-08-03"
+  kind: "results"
+  entity: "open-mpw"
+  topics: ["fabrication"]
+  related: ["sky130"]
+  title: {"zh":"Google 回顾六轮 SkyWater 班车","en":"Google reviews six SkyWater shuttles"}
+  summary:
+    zh: "前两年，社区提交了超过 350 个不同的设计，约 240 个获得免费制造。数字按 Google 当时的统计口径列出。"
+    en: "In the first two years the community submitted more than 350 distinct designs. Google reported that about 240 were manufactured free of charge."
+  sources: ["gf180-announcement"]
+
+- id: ihp-open
+  on: "2023-03"
+  kind: "release"
+  entity: "sg13g2"
+  topics: ["pdk"]
+  title: {"zh":"IHP 开放套件已覆盖 SG13G2 工艺","en":"IHP’s open kit covers SG13G2"}
+  summary:
+    zh: "IHP 的项目说明将支持时间记到月。同期的公开讨论可以确认当时已有可查阅的资料，尚不足以确定首次发布日。"
+    en: "IHP documents process support to the month. Public discussion confirms that material was already available, while the first release day remains unconfirmed."
+  sources: ["ihp-repo", "ihp-discussion"]
+  milestone: true
+
+- id: mpw-2023-report
+  on: "2023-11-08"
+  kind: "results"
+  entity: "open-mpw"
+  topics: ["pdk", "fabrication"]
+  related: ["sky130", "gf180mcu"]
+  title: {"zh":"Google 披露九轮开放流片的累计成果","en":"Google reports results from nine open wafer runs"}
+  summary:
+    zh: "Google 报告八轮 SKY130 班车和一次 GF180MCU 试运行，共收到来自 19 个国家的 600 多份投稿，制造了 360 个设计。"
+    en: "Google reported eight SKY130 runs and one GF180MCU trial. More than 600 submissions came from 19 countries, and 360 designs were manufactured."
+  sources: ["mpw-report-2023"]
+
+- id: glayout-mlcad
+  on: "2024-09-09"
+  kind: "release"
+  entity: "glayout"
+  topics: ["eda"]
+  title: {"zh":"MLCAD 会议收录 GLayout 模拟版图研究","en":"MLCAD features research on GLayout for analog circuits"}
+  summary:
+    zh: "团队研究了如何把自然语言转换成紧凑的版图描述，再检查生成结果。日期范围对应会议日程。"
+    en: "The team studied how to turn natural language into compact layout descriptions and check the results. The range follows the conference dates."
+  sources: ["glayout-paper", "glayout-proceedings"]
+  end: "2024-09-11"
+
+- id: tt06-analog-result
+  on: "2024-11-06"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TT06 混合信号设计产生锯齿波","en":"TT06 mixed-signal design produces a sawtooth wave"}
+  summary:
+    zh: "Tiny Tapeout 公布 Matt Venn 设计的示波器波形，用这项测试确认 TT06 模拟接口可以工作。"
+    en: "Tiny Tapeout published an oscilloscope trace from Matt Venn’s design as evidence that the TT06 analog infrastructure worked."
+  sources: ["tt06-analog-note"]
+
+- id: tt-sdr-demo
+  on: "2025-02-09"
+  kind: "results"
+  entity: "tt-sdr"
+  topics: ["fabrication", "community"]
+  related: ["tiny-platform"]
+  title: {"zh":"两批 Tiny Tapeout 设计组成无线电接收机","en":"Two Tiny Tapeout designs power a radio receiver"}
+  summary:
+    zh: "Sylvain Munaut 公开演示了 TT06 转换器与 TT07 混频器的组合。该日期来自作者发布的演示记录。"
+    en: "Sylvain Munaut showed the TT06 converter working with a TT07 mixer. The date comes from the publication of his demonstration."
+  sources: ["sdr-demonstration", "tt06-sar-adc", "tt07-gilbert"]

@@ -589,3 +589,125 @@
   grade: "S"
   verification: "checked"
   lines: ["1801-1803"]
+
+- id: gf180-announcement
+  name: {"zh":"Google 与格芯公布开放工艺套件","en":"Google and GlobalFoundries introduce the open process kit"}
+  author: "Google Open Source Blog"
+  url: "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html"
+  published: "2022-08-03"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["38", "112", "619-621"]
+
+- id: gf180-code
+  name: {"zh":"GF180MCU 开放工艺文件","en":"GF180MCU process design files"}
+  author: "Google · GlobalFoundries"
+  url: "https://github.com/google/gf180mcu-pdk"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: mpw-report-2023
+  name: {"zh":"Google 汇报开放多项目晶圆计划与治理安排","en":"Open shuttle results and governance plans"}
+  author: "Google Open Source Blog"
+  url: "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html"
+  published: "2023-11-08"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["48", "114", "825-827"]
+
+- id: ihp-repo
+  name: {"zh":"IHP 开放工艺与使用状态","en":"IHP open process kits and release status"}
+  author: "IHP"
+  url: "https://github.com/IHP-GmbH/IHP-Open-PDK"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["43", "731-733"]
+
+- id: ihp-discussion
+  name: {"zh":"Hacker News 上的 IHP 工艺讨论","en":"IHP process discussion on Hacker News"}
+  author: "henrikf · Hacker News"
+  url: "https://news.ycombinator.com/item?id=35107810"
+  published: "2023-03-11"
+  consulted: "2026-12-24"
+  grade: "C"
+  verification: "checked"
+  lines: ["734-736"]
+
+- id: glayout-paper
+  name: {"zh":"GLayout 自然语言生成模拟版图论文","en":"Human language to analog layout with GLayout"}
+  author: "Ali Hammoud et al."
+  url: "https://openreview.net/pdf?id=4ZzkZkequO"
+  published: "2024-09-09"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["56", "1063-1065"]
+
+- id: glayout-proceedings
+  name: {"zh":"MLCAD 2024 的 GLayout 论文出版记录","en":"GLayout publication record from MLCAD 2024"}
+  author: "ACM · IEEE"
+  url: "https://doi.org/10.1145/3670474.3685971"
+  published: "2024-09-09"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: glayout-repo
+  name: {"zh":"OpenFASOC 中的 GLayout 设计工具","en":"GLayout tools in OpenFASOC"}
+  author: "OpenFASOC"
+  url: "https://github.com/idea-fasoc/OpenFASOC/tree/main/openfasoc/generators/glayout"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: tt06-analog-note
+  name: {"zh":"Tiny Tapeout 的 TT06 模拟接口测试","en":"Tiny Tapeout tests the TT06 analog infrastructure"}
+  author: "Tiny Tapeout"
+  url: "https://tinytapeout.com/news/analog-infrastructure/"
+  published: "2024-11-06"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1069-1071"]
+
+- id: tt06-sar-adc
+  name: {"zh":"TT06 项目 231 的八位逐次逼近转换器","en":"TT06 project 231 and its eight-bit SAR converter"}
+  author: "Carsten Wulff · Tiny Tapeout"
+  url: "https://tinytapeout.com/chips/tt06/tt_um_TT06_SAR_wulffern"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1024-1026"]
+
+- id: tt07-gilbert
+  name: {"zh":"TT07 项目 233 的吉尔伯特混频器","en":"Gilbert mixer in TT07 project 233"}
+  author: "Kolos Koblasz · Tiny Tapeout"
+  url: "https://tinytapeout.com/chips/tt07/tt_um_KolosKoblasz_mixer"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1024-1026"]
+
+- id: sdr-demonstration
+  name: {"zh":"Sylvain Munaut 的跨批次无线电演示","en":"Sylvain Munaut demonstrates a radio using two shuttles"}
+  author: "Sylvain Munaut"
+  url: "https://www.youtube.com/watch?v=ynHy9gpcBgc"
+  published: "2025-02-09"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  lines: ["1024-1026"]
+
+- id: sdr-hackaday
+  name: {"zh":"Hackaday 报道两颗 Tiny Tapeout 芯片组成的接收机","en":"Hackaday covers a receiver built from two Tiny Tapeout chips"}
+  author: "Jenny List · Hackaday"
+  url: "https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/"
+  published: "2025-02-11"
+  consulted: "2026-12-24"
+  grade: "B"
+  verification: "checked"
+  lines: ["1024-1026"]

@@ -1,0 +1,114 @@
+// Only trusted main may run an OIDC job. Never install dependencies, import PR
+// modules, interpret issue text or pass credentials to a candidate process.
+import { spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
+
+export const repo = 'retroSoC/material';
+export const operator = 13957314;
+export const fullSha = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{40}$/.test(v);
+export const positive = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v > 0;
+
+export function requireState(ok: unknown, reason: string): asserts ok {
+  if (!ok) throw new Error(reason);
+}
+
+// Avoid inheriting OIDC credentials in gh. Never print a CLI error, payload
+// or token. Return only parsed responses to the caller.
+function request(path: string, token: string | undefined, body?: object) {
+  requireState(token, 'Missing credential');
+  const args = ['api', '--hostname', 'github.com', path];
+  if (body) args.push('--method', 'POST', '--input', '-');
+  const result = spawnSync('gh', args, {
+    encoding: 'utf8', timeout: 15_000, maxBuffer: 8 * 1024 * 1024,
+    env: { PATH: process.env.PATH, HOME: homedir(), GH_TOKEN: token, GH_PROMPT_DISABLED: '1',
+      GH_NO_UPDATE_NOTIFIER: '1' },
+    input: body ? JSON.stringify(body) : undefined,
+  });
+  const denied = !result.error && result.status !== 0 && /GH013|[Rr]epository rule violations/.test(result.stderr + result.stdout);
+  return { ok: result.status === 0 && !result.error, denied, output: result.stdout };
+}
+
+export function read(path: string) {
+  const result = request('repos/' + repo + '/' + path, process.env.GH_TOKEN);
+  requireState(result.ok, 'Cannot verify repository state');
+  return JSON.parse(result.output);
+}
+
+export function onlyMaterial() {
+  const response = request('installation/repositories?per_page=2', process.env.APP_TOKEN);
+  requireState(response.ok, 'Cannot verify token scope');
+  const page = JSON.parse(response.output);
+  requireState(page.total_count === 1 && page.repositories.length === 1 &&
+    page.repositories[0].id === 1509356844 && page.repositories[0].full_name === repo, 'Token exceeds approved repository');
+}
+
+export function checkContext(env: NodeJS.ProcessEnv, workflow: string) {
+  requireState(env.GITHUB_ACTIONS === 'true' && env.GITHUB_REPOSITORY === repo &&
+    env.GITHUB_REPOSITORY_ID === '1509356844' && env.GITHUB_REF === 'refs/heads/main' &&
+    env.GITHUB_REF_PROTECTED === 'true' && env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
+    env.GITHUB_WORKFLOW_REF === repo + '/.github/workflows/' + workflow + '@refs/heads/main' &&
+    env.GITHUB_ACTOR_ID === String(operator) && env.GITHUB_ACTOR === env.GITHUB_TRIGGERING_ACTOR &&
+    env.GITHUB_RUN_ATTEMPT === '1' && fullSha(env.GITHUB_SHA) &&
+    /^[1-9]\d*$/.test(env.GITHUB_RUN_ID ?? ''), 'Invalid dispatch context');
+}
+
+type Rule = { type: string; ruleset_id: number; parameters?: {
+  strict_required_status_checks_policy?: boolean;
+  required_status_checks?: { context: string; integration_id: number }[];
+} };
+
+export function verifyMain(rules: Rule[]) {
+  const protectedRules = rules.filter(r => r.ruleset_id === 30390106);
+  requireState(['deletion', 'non_fast_forward', 'pull_request'].every(type => protectedRules.some(r => r.type === type)) &&
+    protectedRules.some(r => r.type === 'required_status_checks' && r.parameters?.strict_required_status_checks_policy &&
+      r.parameters.required_status_checks?.some(c => c.context === 'preview' && c.integration_id === 15368)) &&
+    rules.some(r => r.type === 'update' && r.ruleset_id === 30408126), 'Main protection changed');
+}
+
+export function requireTaskRules(branch: string) {
+  const rules: Rule[] = read('rules/branches/' + encodeURIComponent(branch));
+  requireState(['creation', 'update'].every(type => rules.some(r => r.type === type && r.ruleset_id === 30408132)) &&
+    ['deletion', 'non_fast_forward'].every(type => rules.some(r => r.type === type && r.ruleset_id === 30408137)),
+    'Missing task branch controls');
+}
+
+export function requireDeniedProbeRules() {
+  const name = 'dev/denied-writer-probe-' + process.env.GITHUB_RUN_ID;
+  const rules: Rule[] = read('rules/branches/' + encodeURIComponent(name));
+  requireState(rules.some(r => r.type === 'creation' && r.ruleset_id === 30408129), 'Missing probe restriction');
+  return name;
+}
+
+export function verifyOperator(workflow: string) {
+  const env = process.env;
+  checkContext(env, workflow);
+  const person = read('collaborators/' + encodeURIComponent(env.GITHUB_ACTOR!) + '/permission');
+  requireState(person.user?.id === operator && person.permission === 'admin', 'Operator permission changed');
+  const run = read('actions/runs/' + env.GITHUB_RUN_ID);
+  const age = Date.now() - Date.parse(run.created_at);
+  requireState(run.event === 'workflow_dispatch' && run.run_attempt === 1 && run.status === 'in_progress' &&
+    run.actor?.id === operator && run.head_branch === 'main' && run.head_sha === env.GITHUB_SHA &&
+    run.path === '.github/workflows/' + workflow && age >= 0 && age < 15 * 60_000, 'Stale workflow run');
+  requireState(read('actions/workflows/' + workflow).state === 'active', 'Workflow disabled');
+  verifyMain(read('rules/branches/main'));
+  requireState(read('branches/main').commit.sha === env.GITHUB_SHA, 'Base changed');
+}
+
+export function createTaskRef(branch: string, sha: string) {
+  requireState(/^dev\/agent-[a-z0-9-]{1,96}$/.test(branch) && fullSha(sha), 'Out-of-scope branch');
+  const ref = 'refs/heads/' + branch;
+  const result = request('repos/' + repo + '/git/refs', process.env.APP_TOKEN, { ref, sha });
+  requireState(result.ok, 'Reservation refused or already claimed');
+  const created = JSON.parse(result.output);
+  requireState(created.ref === ref && created.object?.sha === sha, 'Reservation mismatch');
+}
+
+// The sole negative probe uses a fresh, disposable name and the unchanged
+// main commit. A failure to authenticate is not evidence of rule enforcement.
+export function verifyDeniedProbe() {
+  const env = process.env;
+  checkContext(env, 'material-writer.yml');
+  const ref = 'refs/heads/' + requireDeniedProbeRules();
+  const response = request('repos/' + repo + '/git/refs', env.APP_TOKEN, { ref, sha: env.GITHUB_SHA });
+  requireState(response.denied, 'Expected an explicit ruleset refusal on a non-task ref');
+}

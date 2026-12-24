@@ -1,6 +1,6 @@
 # 数据规范 · Data model
 
-[原始版本](https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md)是本批次的出处。`sources.lines` 按该版本的一整行或连续行段定位，网页同时显示外部原文和仓库出处。顶层 YAML 供三组双语样例使用。
+[原始版本](https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md)是本批次的出处。`sources.lines` 按该版本的一整行或连续行段定位，网页同时显示外部原文和仓库出处。顶层 YAML 供三组双语样例使用。另见[全量编辑素材库的格式与核查](migration.md)。
 
 ## Records
 

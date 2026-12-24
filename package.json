@@ -9,7 +9,9 @@
   "scripts": {
     "dev": "astro dev",
     "schema": "tsx tools/schema.ts",
-    "validate": "tsx tools/validate.ts",
+    "migrate": "tsx tools/migrate.ts",
+    "migrate:check": "tsx tools/migrate.ts --check",
+    "validate": "tsx tools/validate.ts && pnpm migrate:check",
     "typecheck": "astro check",
     "test:unit": "vitest run",
     "build": "pnpm validate && astro build",

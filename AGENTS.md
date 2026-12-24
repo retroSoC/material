@@ -1,7 +1,7 @@
 # Material repository
 
 - Work from the repository root with the versions in .node-version and package.json. Use pnpm and keep the lockfile synchronized.
-- This is a local bilingual preview. Keep info.md and LICENSE intact while working on the samples. Reserve migration and publication changes for their own tasks.
+- This is a local bilingual preview. Keep info.md and LICENSE intact while working on the samples. The full intake lives in data/library. Change the migration rules and rerun `pnpm migrate` instead of editing generated JSONL, the ledger or the migration report directly. Keep editorial intake separate from public output.
 - Store facts in data/*.yaml and paired text in content/wiki/<id>/{zh,en}.md. Keep IDs stable. Review dates, units, attribution, uncertainty and every corresponding translation together.
 - Distinguish a proposed submission from a completed tapeout. Preserve source date precision. Record the evidence for each specific assertion.
 - A checked source means someone consulted that source. It does not represent editorial approval. Keep unconfirmed material clearly labelled. Never add private review notes or third-party source archives.

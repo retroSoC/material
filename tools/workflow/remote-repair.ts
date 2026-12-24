@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { commitRepair, fullSha, onlyMaterial, positive, read, requireState,
-  requireTaskRules, verifyOperator } from './authority.ts';
+  requireTaskRules, verifyLive, verifyOperator } from './authority.ts';
 import { matchRelease, parseRelease, type Release } from './branch-writer.ts';
 import { allowedOutput } from './generated.ts';
 import { failure, repair, type Step } from './repair.ts';
@@ -61,10 +61,11 @@ export function requireFailure(ticket: Release, runs: Preview[]) {
 }
 
 function guard(ticket: Release) {
+  verifyLive('material-writer.yml');
   const claim = matchRelease(ticket, read('pulls/' + ticket.pr));
   requireState(read('git/ref/heads/' + claim).object.sha === ticket.head &&
     read('branches/main').commit.sha === ticket.base &&
-    read('actions/workflows/material-writer.yml').state === 'active' && Date.now() < ticket.expiresAt,
+    Date.now() < ticket.expiresAt,
     'Expired or revoked handoff');
 }
 

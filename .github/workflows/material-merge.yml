@@ -6,6 +6,11 @@ on:
         description: Exact PR, head, protected base, preview, independent review and expiry
         type: string
         required: true
+      operation:
+        type: choice
+        default: exact
+        required: true
+        options: [exact, inventory]
 
 permissions: {}
 
@@ -15,7 +20,11 @@ jobs:
       github.repository_id == '1509356844' && github.repository == 'retroSoC/material' &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
       github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
-      github.actor_id == '13957314' && vars.MATERIAL_MERGE_MODE == 'exact'
+      github.actor_id == '13957314' &&
+      ((inputs.operation == 'exact' && vars.MATERIAL_MERGE_MODE == 'exact') ||
+       (inputs.operation == 'inventory' && vars.MATERIAL_MERGE_MODE == 'category'))
+    env:
+      OPERATION: ${{ inputs.operation }}
     runs-on: ubuntu-24.04
     environment:
       name: material-merge
@@ -42,6 +51,8 @@ jobs:
             /package.json
             /tools/workflow/authority.ts
             /tools/workflow/engineering-review.ts
+            /tools/workflow/automation-policy.ts
+            /tools/workflow/shadow-review.ts
             /tools/workflow/merge-gate.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:

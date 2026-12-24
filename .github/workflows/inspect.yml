@@ -11,7 +11,7 @@ on:
         description: Inspection scope
         default: daily
         required: true
-        options: [daily, weekly]
+        options: [daily, weekly, retrospective]
   workflow_run:
     workflows: [Check bilingual preview]
     types: [completed]
@@ -27,7 +27,8 @@ jobs:
   collect:
     if: >-
       github.repository == 'retroSoC/material' && github.ref == 'refs/heads/main' &&
-      vars.MATERIAL_AI_DISABLED != 'true' && github.run_attempt == 1 &&
+      (vars.MATERIAL_AI_DISABLED != 'true' || inputs.scope == 'retrospective' ||
+       github.event_name == 'schedule') && github.run_attempt == 1 &&
       (github.event_name != 'workflow_run' ||
        (github.event.workflow_run.run_attempt == 1 &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -57,12 +58,20 @@ jobs:
             /.agents/skills/*/SKILL.md
             /.github/workflows/*.yml
             /tools/workflow/inspection.ts
+            /tools/workflow/retrospective.ts
+            /tools/workflow/authority.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
+      - name: Compare two seven-day windows without model access
+        if: github.event_name == 'schedule' || inputs.scope == 'retrospective' || inputs.scope == 'weekly'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/workflow/retrospective.ts >> "$GITHUB_STEP_SUMMARY"
       - name: Collect bounded engineering signals from trusted main
         id: collect
+        if: inputs.scope != 'retrospective' && vars.MATERIAL_AI_DISABLED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SCOPE: ${{ inputs.scope }}

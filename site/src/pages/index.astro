@@ -1,12 +1,13 @@
 ---
 import { href } from '../lib/i18n';
+import { published } from '../lib/edition';
 ---
 <!doctype html>
 <html lang="zh">
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="robots" content="noindex,nofollow"/>
+    {!published && <meta name="robots" content="noindex,nofollow"/>}
     <meta http-equiv="refresh" content={'0; url=' + href('zh')}/>
     <title>Open Silicon</title>
   </head>

@@ -10,6 +10,12 @@
 | 香山雁栖湖 | [中文](http://127.0.0.1:4321/zh/wiki/xiangshan/) · [English](http://127.0.0.1:4321/en/wiki/xiangshan/) | 同一来源记录流片、回片两个事件，精度保留到月。 |
 | retroSoC | [中文](http://127.0.0.1:4321/zh/wiki/retrosoc/) · [English](http://127.0.0.1:4321/en/wiki/retrosoc/) | 开发者的投稿计划和 TT10 取消状态分别标明证据。 |
 
+## 双语审核与发布
+
+[编辑操作指南](docs/editorial.md) · [审核批次](editorial/batches.yaml) · [术语和别名](editorial/glossary.yaml)
+
+用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成双语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。初次运行没有生效版本，清单为空。普通 `pnpm build` 仍构建草稿预览。
+
 ## 迁移与核查
 
 [核对报告](docs/migration-report.md) · [逐行对照表](data/library/mapping.tsv) · [迁移说明](docs/migration.md) · [结构化素材库](data/library/)
@@ -44,5 +50,7 @@ pnpm preview
 This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). Three case studies connect project profiles, news, events and source evidence. Open Silicon is a working title. The preview includes editorial drafts.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
+
+The [editorial workflow](docs/editorial.md#english-quick-reference) separates translations, human approvals and versioned local releases. Use `pnpm editorial status` to inspect the queue.
 
 Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). The validation workflow has no deployment step.

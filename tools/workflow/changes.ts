@@ -51,7 +51,7 @@ function group(path: string) {
   if (path.startsWith('data/library/') || path === 'docs/migration-report.md') return 'migration output';
   if (/^(schemas\/|tools\/schema\.ts$)/.test(path)) return 'schema source';
   if (/^tools\/(migrate\.ts$|migration\/)/.test(path)) return 'migration source';
-  if (/^(data\/|content\/wiki\/)/.test(path)) return 'paired intake';
+  if (/^(data\/|content\/wiki\/|editorial\/|tools\/editorial\/)/.test(path)) return 'paired intake';
   if (/^(site\/|astro\.config\.)/.test(path)) return 'preview';
   if (/^(\.github\/|\.agents\/|AGENTS\.md$|\.node-version$|tools\/workflow\/|package\.json$|pnpm-)/.test(path)) {
     return 'automation and dependencies';

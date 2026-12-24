@@ -16,14 +16,14 @@ Each top-level YAML file in `data/` contains a YAML array. The file stem is its 
 | metrics.yaml | Measurement | One submitted-project count per submitted run. Parent and cancelled runs have no submission count in this preview. |
 | geography.yaml | Place and its role | Venue, institution, author or foundry. Empty until evidence establishes a place for the relevant role. |
 
-The [Zod model](../schemas/archive.ts) defines shape and date syntax. [Cross-record checks](../tools/archive.ts) validate IDs, references, interval ordering, distinct measurements and paired articles. A JSON Schema validator on its own cannot enforce all of these rules. The local review key is a fingerprint of parsed data and normalized article text for the entire sample batch.
+The [Zod model](../schemas/archive.ts) defines shape and date syntax. [Cross-record checks](../tools/archive.ts) validate IDs, references, interval ordering, distinct measurements and paired articles. A JSON Schema validator on its own cannot enforce all of these rules. The preview fingerprint covers all sample records and wiki text. Independent batch reviews bind the shared facts, both languages, terminology, interface copy and prior publication version.
 
 ## 时间与证据
 
 - 引用日期保留为字符串，支持年、年月和真实日历日期。X 原帖以原始素材库的新加坡时间日期为准。没有发布日期时不借用事件日期。
 - S 为正式公告、项目文档或原始论文，A 为维护者说明，B 为媒体或机构报道，C 为社区讨论或转发。证据等级和是否已查阅原文是独立字段。
 - 一条经核实的维护者自述可以用于三个栏目。只归纳原帖能支持的主张。计划、暂停和取消按各自证据记录。
-- 样例尚无正式发布开关。每个预览页面都带有禁止索引的标记，任何双语修订均需编辑重新审核。
+- 每个草稿预览页面都带有禁止索引的标记，任何双语修订均需编辑重新审核。[发布构建](editorial.md)只读取已审核的历史快照，独立生成页面、搜索、订阅和导出。
 
 ## Example relationships
 

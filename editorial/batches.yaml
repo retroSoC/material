@@ -1,0 +1,18 @@
+# Select every reference explicitly. An ID may be shared by complete batches.
+- name: tt01
+  records:
+    - tt01-report
+    - shuttle-list
+    - tiny-tapeout
+    - tt01-opens
+    - tt01-closes
+    - tt01-on-mpw7
+    - mpw7
+    - tt01
+    - tt01-projects
+
+- name: yanqihu
+  records: [xiangshan-docs, xiangshan, yanqihu-tapeout, yanqihu-return, yanqihu-silicon]
+
+- name: retrosoc
+  records: [tt10-post, shuttle-list, retrosoc, retrosoc-plan, retrosoc-tt10, tt10]

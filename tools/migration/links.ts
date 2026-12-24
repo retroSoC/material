@@ -213,4 +213,12 @@ export const previewLinks: Record<string, string[]> = {
   'item-e13ed90101190e1f': ['fabulous'],
   'item-191227d31ba247dc': ['design-signoff', 'signoff-analysis', 'vlsi-signoff-news'],
   'item-e91f6522230d3e1f': ['iic-process-list', 'iic-december'],
+  // A04 · open-processes
+  'gf180-open': ['gf180mcu', 'gf180-open', 'gf180-open-news'],
+  'mpw-2022-report': ['mpw-2022-report', 'gf180-open-news'],
+  'ihp-open': ['sg13g2', 'ihp-open', 'ihp-discussion-news'],
+  'mpw-2023-report': ['mpw-2023-report', 'mpw-transition-news'],
+  'glayout-mlcad': ['glayout', 'glayout-mlcad', 'glayout-news'],
+  'item-5370900013029b14': ['tt-sdr', 'tt-sdr-demo', 'tt-sdr-news'],
+  'item-b797b651d540e857': ['tt06-analog-result', 'tt06-analog-news'],
 };

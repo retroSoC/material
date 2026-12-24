@@ -1,0 +1,919 @@
+{
+  "sequence": 6,
+  "previous": "df6ebcbb35cc6f49a5538cd0b1a3df94d079aa361b8a938eda22bd6b509126fc",
+  "createdAt": "2026-12-24T15:15:53.201Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "open-processes",
+          "data": {
+            "sources": [
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-repo",
+                "name": {
+                  "zh": "IHP 开放工艺与使用状态",
+                  "en": "IHP open process kits and release status"
+                },
+                "author": "IHP",
+                "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "43",
+                  "731-733"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-discussion",
+                "name": {
+                  "zh": "Hacker News 上的 IHP 工艺讨论",
+                  "en": "IHP process discussion on Hacker News"
+                },
+                "author": "henrikf · Hacker News",
+                "url": "https://news.ycombinator.com/item?id=35107810",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-11",
+                "lines": [
+                  "734-736"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-paper",
+                "name": {
+                  "zh": "GLayout 自然语言生成模拟版图论文",
+                  "en": "Human language to analog layout with GLayout"
+                },
+                "author": "Ali Hammoud et al.",
+                "url": "https://openreview.net/pdf?id=4ZzkZkequO",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "lines": [
+                  "56",
+                  "1063-1065"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-proceedings",
+                "name": {
+                  "zh": "MLCAD 2024 的 GLayout 论文出版记录",
+                  "en": "GLayout publication record from MLCAD 2024"
+                },
+                "author": "ACM · IEEE",
+                "url": "https://doi.org/10.1145/3670474.3685971",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-repo",
+                "name": {
+                  "zh": "OpenFASOC 中的 GLayout 设计工具",
+                  "en": "GLayout tools in OpenFASOC"
+                },
+                "author": "OpenFASOC",
+                "url": "https://github.com/idea-fasoc/OpenFASOC/tree/main/openfasoc/generators/glayout",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tt06-analog-note",
+                "name": {
+                  "zh": "Tiny Tapeout 的 TT06 模拟接口测试",
+                  "en": "Tiny Tapeout tests the TT06 analog infrastructure"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/analog-infrastructure/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-11-06",
+                "lines": [
+                  "1069-1071"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tt06-sar-adc",
+                "name": {
+                  "zh": "TT06 项目 231 的八位逐次逼近转换器",
+                  "en": "TT06 project 231 and its eight-bit SAR converter"
+                },
+                "author": "Carsten Wulff · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_TT06_SAR_wulffern",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tt07-gilbert",
+                "name": {
+                  "zh": "TT07 项目 233 的吉尔伯特混频器",
+                  "en": "Gilbert mixer in TT07 project 233"
+                },
+                "author": "Kolos Koblasz · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt07/tt_um_KolosKoblasz_mixer",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sdr-demonstration",
+                "name": {
+                  "zh": "Sylvain Munaut 的跨批次无线电演示",
+                  "en": "Sylvain Munaut demonstrates a radio using two shuttles"
+                },
+                "author": "Sylvain Munaut",
+                "url": "https://www.youtube.com/watch?v=ynHy9gpcBgc",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-09",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sdr-hackaday",
+                "name": {
+                  "zh": "Hackaday 报道两颗 Tiny Tapeout 芯片组成的接收机",
+                  "en": "Hackaday covers a receiver built from two Tiny Tapeout chips"
+                },
+                "author": "Jenny List · Hackaday",
+                "url": "https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-02-11",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "sg13g2",
+                "name": {
+                  "zh": "IHP SG13G2 开放工艺套件",
+                  "en": "IHP SG13G2 open process kit"
+                },
+                "intro": {
+                  "zh": "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。",
+                  "en": "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
+                },
+                "aliases": [
+                  "IHP SG13G2",
+                  "SG13G2",
+                  "IHP-Open-PDK"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SG13G2 / Early access",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ihp-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              },
+              {
+                "id": "glayout",
+                "name": {
+                  "zh": "GLayout 模拟版图框架",
+                  "en": "GLayout analog layout framework"
+                },
+                "intro": {
+                  "zh": "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。",
+                  "en": "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
+                },
+                "aliases": [
+                  "GLayout",
+                  "OpenFASOC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "glayout-paper",
+                  "glayout-proceedings",
+                  "glayout-repo"
+                ]
+              },
+              {
+                "id": "tt-sdr",
+                "name": {
+                  "zh": "Tiny Tapeout 软件定义无线电",
+                  "en": "Tiny Tapeout software-defined radio"
+                },
+                "intro": {
+                  "zh": "Sylvain Munaut 把两个批次的模拟芯片设计组合成一台软件定义无线电接收机。",
+                  "en": "Sylvain Munaut combined analog designs from two Tiny Tapeout runs to build a software-defined radio receiver."
+                },
+                "aliases": [
+                  "SDR",
+                  "GNU Radio",
+                  "TT06 ADC",
+                  "TT07 mixer"
+                ],
+                "kind": "project",
+                "sources": [
+                  "sdr-demonstration",
+                  "sdr-hackaday",
+                  "tt06-sar-adc",
+                  "tt07-gilbert"
+                ]
+              },
+              {
+                "id": "open-mpw",
+                "name": {
+                  "zh": "Google Open MPW",
+                  "en": "Google Open MPW"
+                },
+                "intro": {
+                  "zh": "这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。",
+                  "en": "The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled."
+                },
+                "aliases": [
+                  "MPW",
+                  "多项目晶圆",
+                  "Google",
+                  "Efabless",
+                  "SkyWater"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "MPW / 2021",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "skywater-shuttle"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "skywater-shuttle"
+                  }
+                },
+                "sources": [
+                  "skywater-shuttle",
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "sky130",
+                "name": {
+                  "zh": "SKY130 开放 PDK",
+                  "en": "SKY130 open PDK"
+                },
+                "intro": {
+                  "zh": "SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。",
+                  "en": "SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication."
+                },
+                "aliases": [
+                  "SkyWater",
+                  "130 nm",
+                  "Process Design Kit",
+                  "工艺设计套件"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SKY130 / 2020",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "sky130-talk"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sky130-talk",
+                  "skywater-shuttle"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "gf180-open",
+                "title": {
+                  "zh": "Google 与格芯开放 GF180MCU 设计套件",
+                  "en": "Google and GlobalFoundries release the GF180MCU kit"
+                },
+                "summary": {
+                  "zh": "双方宣布以 Apache 2.0 许可公开 180 nm 工艺设计套件，并与 Efabless 合作提供免费制造机会。",
+                  "en": "The partners announced an Apache 2.0 release of the 180 nm kit and a program with Efabless offering fabrication at no cost."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "open-mpw"
+                ],
+                "on": "2022-08-03",
+                "entity": "gf180mcu",
+                "sources": [
+                  "gf180-announcement"
+                ]
+              },
+              {
+                "id": "mpw-2022-report",
+                "title": {
+                  "zh": "Google 回顾六轮 SkyWater 班车",
+                  "en": "Google reviews six SkyWater shuttles"
+                },
+                "summary": {
+                  "zh": "前两年，社区提交了超过 350 个不同的设计，约 240 个获得免费制造。数字按 Google 当时的统计口径列出。",
+                  "en": "In the first two years the community submitted more than 350 distinct designs. Google reported that about 240 were manufactured free of charge."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "sky130"
+                ],
+                "on": "2022-08-03",
+                "entity": "open-mpw",
+                "sources": [
+                  "gf180-announcement"
+                ]
+              },
+              {
+                "id": "ihp-open",
+                "title": {
+                  "zh": "IHP 开放套件已覆盖 SG13G2 工艺",
+                  "en": "IHP’s open kit covers SG13G2"
+                },
+                "summary": {
+                  "zh": "IHP 的项目说明将支持时间记到月。同期的公开讨论可以确认当时已有可查阅的资料，尚不足以确定首次发布日。",
+                  "en": "IHP documents process support to the month. Public discussion confirms that material was already available, while the first release day remains unconfirmed."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2023-03",
+                "entity": "sg13g2",
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              },
+              {
+                "id": "mpw-2023-report",
+                "title": {
+                  "zh": "Google 披露九轮开放流片的累计成果",
+                  "en": "Google reports results from nine open wafer runs"
+                },
+                "summary": {
+                  "zh": "Google 报告八轮 SKY130 班车和一次 GF180MCU 试运行，共收到来自 19 个国家的 600 多份投稿，制造了 360 个设计。",
+                  "en": "Google reported eight SKY130 runs and one GF180MCU trial. More than 600 submissions came from 19 countries, and 360 designs were manufactured."
+                },
+                "kind": "results",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "related": [
+                  "sky130",
+                  "gf180mcu"
+                ],
+                "on": "2023-11-08",
+                "entity": "open-mpw",
+                "sources": [
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "glayout-mlcad",
+                "title": {
+                  "zh": "MLCAD 会议收录 GLayout 模拟版图研究",
+                  "en": "MLCAD features research on GLayout for analog circuits"
+                },
+                "summary": {
+                  "zh": "团队研究了如何把自然语言转换成紧凑的版图描述，再检查生成结果。日期范围对应会议日程。",
+                  "en": "The team studied how to turn natural language into compact layout descriptions and check the results. The range follows the conference dates."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-09-09",
+                "end": "2024-09-11",
+                "entity": "glayout",
+                "sources": [
+                  "glayout-paper",
+                  "glayout-proceedings"
+                ]
+              },
+              {
+                "id": "tt06-analog-result",
+                "title": {
+                  "zh": "TT06 混合信号设计产生锯齿波",
+                  "en": "TT06 mixed-signal design produces a sawtooth wave"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 公布 Matt Venn 设计的示波器波形，用这项测试确认 TT06 模拟接口可以工作。",
+                  "en": "Tiny Tapeout published an oscilloscope trace from Matt Venn’s design as evidence that the TT06 analog infrastructure worked."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2024-11-06",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt06-analog-note"
+                ]
+              },
+              {
+                "id": "tt-sdr-demo",
+                "title": {
+                  "zh": "两批 Tiny Tapeout 设计组成无线电接收机",
+                  "en": "Two Tiny Tapeout designs power a radio receiver"
+                },
+                "summary": {
+                  "zh": "Sylvain Munaut 公开演示了 TT06 转换器与 TT07 混频器的组合。该日期来自作者发布的演示记录。",
+                  "en": "Sylvain Munaut showed the TT06 converter working with a TT07 mixer. The date comes from the publication of his demonstration."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "related": [
+                  "tiny-platform"
+                ],
+                "on": "2025-02-09",
+                "entity": "tt-sdr",
+                "sources": [
+                  "sdr-demonstration",
+                  "tt06-sar-adc",
+                  "tt07-gilbert"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "gf180-open-news",
+                "title": {
+                  "zh": "格芯加入 Google 开源芯片计划",
+                  "en": "GlobalFoundries joins Google’s open silicon program"
+                },
+                "summary": {
+                  "zh": "Google 公布了新的 180 nm 设计资源，也回顾了与 SkyWater 合作两年间的不同设计提交数和制造数。",
+                  "en": "Google announced new 180 nm design resources and reviewed distinct designs submitted and manufactured during two years of work with SkyWater."
+                },
+                "source": "gf180-announcement",
+                "events": [
+                  "gf180-open",
+                  "mpw-2022-report"
+                ]
+              },
+              {
+                "id": "ihp-discussion-news",
+                "title": {
+                  "zh": "Hacker News 读者讨论 IHP 130 nm 开放工艺",
+                  "en": "Hacker News readers discuss IHP’s open 130 nm process"
+                },
+                "summary": {
+                  "zh": "社区帖链接到 IHP 的公开仓库。这里采用帖子的讨论日期，工艺适用范围以项目说明为准。",
+                  "en": "The community post linked to the IHP repository. The report dates the discussion and relies on project documentation for the kit’s scope."
+                },
+                "source": "ihp-discussion",
+                "events": [
+                  "ihp-open"
+                ]
+              },
+              {
+                "id": "mpw-transition-news",
+                "title": {
+                  "zh": "Google 披露开放 PDK 的治理计划",
+                  "en": "Google outlines plans for open PDK governance"
+                },
+                "summary": {
+                  "zh": "Google 表示，计划在 GF180 MPW-1 结束后把两套工艺设计套件交由 CHIPS Alliance 下的新工作组推进。公告还公布了 12 月 11 日的投稿截止日。",
+                  "en": "Google proposed moving development of both kits to a new CHIPS Alliance working group after GF180 MPW-1. The announcement also listed a December 11 submission deadline."
+                },
+                "source": "mpw-report-2023",
+                "events": [
+                  "mpw-2023-report"
+                ]
+              },
+              {
+                "id": "glayout-news",
+                "title": {
+                  "zh": "GLayout 论文区分任务完成与版图验证",
+                  "en": "GLayout paper distinguishes task completion from layout verification"
+                },
+                "summary": {
+                  "zh": "作者报告，在评测中，220 亿参数模型完成了 70% 的任务，有 44% 的评测同时通过 DRC 和 LVS。",
+                  "en": "The authors report that the 22-billion-parameter model completed 70% of tasks and passed both DRC and LVS in 44% of evaluations."
+                },
+                "source": "glayout-paper",
+                "events": [
+                  "glayout-mlcad"
+                ]
+              },
+              {
+                "id": "tt06-analog-news",
+                "title": {
+                  "zh": "Tiny Tapeout 公布模拟接口测试波形",
+                  "en": "Tiny Tapeout publishes an analog test waveform"
+                },
+                "summary": {
+                  "zh": "报道介绍了如何通过锯齿波输出观察一个混合信号设计的运行情况。测试针对 TT06 上的具体设计。",
+                  "en": "The team described observing a mixed-signal design through its sawtooth output. The test covered a specific TT06 design."
+                },
+                "source": "tt06-analog-note",
+                "events": [
+                  "tt06-analog-result"
+                ]
+              },
+              {
+                "id": "tt-sdr-news",
+                "title": {
+                  "zh": "Hackaday 介绍跨批次芯片的无线电演示",
+                  "en": "Hackaday covers a radio made from two shuttle runs"
+                },
+                "summary": {
+                  "zh": "Jenny List 介绍了两个独立设计如何在同一接收机中完成混频和模数转换。",
+                  "en": "Jenny List described how two separate designs handled mixing and analog-to-digital conversion in one receiver."
+                },
+                "source": "sdr-hackaday",
+                "events": [
+                  "tt-sdr-demo"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles."
+            },
+            "sg13g2": {
+              "zh": "IHP 的仓库说明将 SG13G2 列为 2023 年 3 月时已支持的工艺。同期的社区讨论也留下了公众查阅这些资料的记录。\n\nIHP 将开放版套件标为早期访问。底层工艺已有制造经验，开放版设计文件是否适合量产仍须按发布方说明判断。",
+              "en": "IHP documents support for SG13G2 as of March 2023. A community discussion that month also records public access to the design files.\n\nIHP classifies the open kit as early access. The underlying process has a manufacturing history, but the release notes caution against using the open kit for production."
+            },
+            "glayout": {
+              "zh": "研究者把版图表示与具体工艺分离，再用电路样例训练模型。生成结果还要经过设计规则检查（DRC）和版图与原理图一致性检查（LVS）。\n\n论文分别统计了任务完成率和通过两项检查的比例。团队验证正确的模块最多含四个晶体管，不能据此推断更大电路的通过率。",
+              "en": "The researchers separated the layout representation from process details and trained models with example circuits. Generated layouts still needed design rule checking (DRC) and layout versus schematic (LVS) checks.\n\nThe paper reports task completion and passing both checks separately. Verified blocks contained at most four transistors, limiting what can be inferred about larger circuits."
+            },
+            "tt-sdr": {
+              "zh": "TT07 的吉尔伯特混频器处理射频信号，信号随后进入 TT06 的八位逐次逼近模数转换器。设计者分别是 Kolos Koblasz 和 Carsten Wulff。\n\nMunaut 用 Glasgow USB 接口将硬件接到计算机上，再用 GNU Radio 处理数字信号。这里记录演示的公开日期，两项设计的制造批次仍分别保留。",
+              "en": "The Gilbert mixer from TT07 handles the radio-frequency signal, which then feeds an eight-bit successive approximation converter from TT06. Kolos Koblasz designed the mixer and Carsten Wulff the converter.\n\nMunaut connected the hardware to a computer with a Glasgow USB interface and used GNU Radio for digital processing. The demonstration has its own publication date and each chip retains its original shuttle."
+            },
+            "open-mpw": {
+              "zh": "MPW 是多项目晶圆的缩写。通过一次制造安排容纳多个独立设计，参与者可以分摊制造成本。\n\n在 Google 赞助的计划中，SkyWater 提供制造工艺，Efabless 参与组织设计提交。每一轮班车都有独立的征集窗口。",
+              "en": "MPW stands for multi-project wafer. Combining independent designs in a single run allows participants to share fabrication costs.\n\nSkyWater supplied the process for the Google-sponsored program, and Efabless helped organize submissions. Each shuttle had its own submission window."
+            },
+            "sky130": {
+              "zh": "设计套件把制造工艺的约束带入设计环境。工程师利用工艺资料设计电路，并检查版图是否符合制造要求。\n\n开放套件解决了获取设计资料的问题。实际加工还需要制造名额和经费，共享班车为这一步提供了途径。",
+              "en": "A design kit makes fabrication constraints available to circuit designers. Engineers use process information to create circuits and check layouts against manufacturing rules.\n\nAccess to the kit is one part of the process. Building a chip also takes a fabrication slot and funding, which a shared shuttle can provide."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "open-processes",
+          "base": 0,
+          "versions": {
+            "facts": "fff74c1a9bfb8247826961e92b01556f992e4bc613b85e5e55fd15a128b195ee",
+            "zh": "da715707b24b65dbedfb8a7b5587f7267b72c0dd92c3fce39e507c87e797330e",
+            "en": "ecc450617b8a08e0e810d4352fe2634c9b39a0bb58d4affb2a14bb96b7d25a73",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T15:15:27Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-discussion",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-proceedings",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-analog-note",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-sar-adc",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt07-gilbert",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sdr-demonstration",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sdr-hackaday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A04 校样 0c82bc06 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。"
+        }
+      }
+    ],
+    "reason": "A04 校样 0c82bc06 经编辑批准，发布配对的中英文内容。"
+  },
+  "id": "b369985ed1d9cbcd75c5a8e3543576c220205596edc75be6cf766c69abb42e05"
+}

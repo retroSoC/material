@@ -189,3 +189,67 @@
   summary:
     zh: "维护者发布了更新摘要，并引导用户查阅源码包中的 NEWS 文件以了解更多变更。"
     en: "The maintainers summarized the release and pointed readers to the NEWS file in the source package for additional changes."
+
+- id: openlane2-news
+  source: "openlane-april"
+  events: ["openlane2-preview", "openlane2-announcement"]
+  title: {"zh":"OpenLane 2 允许用户定制设计流程","en":"OpenLane 2 lets users customize design flows"}
+  summary:
+    zh: "Efabless 在公开公告中重点介绍了定制流程。团队此前已在 2 月开始试用。"
+    en: "Efabless highlighted customizable flows in its public announcement. Limited use had begun in February."
+
+- id: basilisk-paper-news
+  source: "basilisk-preprint"
+  events: ["basilisk-release"]
+  title: {"zh":"Basilisk 团队报告综合和布局布线优化","en":"Basilisk team reports synthesis and layout improvements"}
+  summary:
+    zh: "论文作者介绍了如何调整 Yosys 和 OpenROAD，改善设计时序和面积。这些数据来自设计流程。"
+    en: "The authors describe how they tuned Yosys and OpenROAD to improve timing and area. The reported figures come from the design flow."
+
+- id: basilisk-platform-news
+  source: "basilisk-post"
+  events: ["basilisk-release"]
+  title: {"zh":"PULP 团队介绍 Basilisk 外设","en":"PULP introduces Basilisk peripherals"}
+  summary:
+    zh: "PULP 团队介绍了 64 位内核、数字 HyperRAM 控制器、USB 1.1 和 VGA 接口，并分享了项目论文。"
+    en: "The team highlighted the 64-bit core, digital HyperRAM controller, USB 1.1 and VGA interfaces and shared the project paper."
+
+- id: spade-tt04-news
+  source: "spade-counter"
+  events: ["spade-tt04-demo"]
+  title: {"zh":"一个与非门怎样驱动计数器","en":"How a single NAND gate drives a counter"}
+  summary:
+    zh: "设计者介绍了 128 个寄存器如何配合一个与非门分时执行逻辑，并分享了七段显示译码的实现方法。"
+    en: "The designer explained how 128 registers work with a time-shared NAND gate and described implementing the seven-segment decoder."
+
+- id: librelane-news
+  source: "librelane-history"
+  events: ["openlane2-preview", "librelane-announcement"]
+  title: {"zh":"从重写 OpenLane 到推出 LibreLane","en":"From rewriting OpenLane to launching LibreLane"}
+  summary:
+    zh: "Gaber 回顾了团队如何在保留原有配置习惯的同时，支持更灵活的流程组合。"
+    en: "Gaber describes how the team retained familiar configuration conventions while allowing more flexible combinations of flow steps."
+
+- id: librelane-post-news
+  source: "librelane-followup"
+  events: ["librelane-announcement"]
+  title: {"zh":"Gaber 回顾 LibreLane 社区的维护工作","en":"Gaber reflects on community maintenance of LibreLane"}
+  summary:
+    zh: "Gaber 在后续帖子中回顾了前雇主关停后的不确定时期，并向帮助维护项目的同事致谢。"
+    en: "In a later post, Gaber recalled the uncertainty after his former employer closed and thanked colleagues who helped maintain the project."
+
+- id: greyhound-arrival
+  source: "greyhound-post"
+  events: ["greyhound-return"]
+  title: {"zh":"Greyhound 回片，设计者分享芯片照片","en":"Greyhound designer shares photos after silicon return"}
+  summary:
+    zh: "Leo Moser 介绍了芯片中的 CV32E40X 处理器和可编程阵列，并回顾了使用 LibreLane 实现设计的过程。"
+    en: "Leo Moser described the CV32E40X processor and programmable fabric and discussed implementing the design with LibreLane."
+
+- id: vlsi-signoff-news
+  source: "vlsi-signoff"
+  events: ["signoff-analysis"]
+  title: {"zh":"量产签核还要哪些证据","en":"What evidence does production sign-off require?"}
+  summary:
+    zh: "VLSI Korea 认为，流片案例能证明工具可以生成可制造的版图，而量产签核还涉及工厂的认证和责任划分。"
+    en: "VLSI Korea argues that tapeouts demonstrate manufacturable layouts, while production sign-off also involves foundry qualification and responsibility for failures."

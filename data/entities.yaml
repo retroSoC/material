@@ -358,4 +358,62 @@
   intro:
     zh: "OpenROAD Initiative 为 OpenROAD 及相关开源工具的持续发展提供治理和技术方向。"
     en: "The OpenROAD Initiative supports the long-term development of OpenROAD and related open tools through governance and technical direction."
-  sources: ["openroad-history"]
+  sources: ["openroad-governance", "openroad-history"]
+
+- id: librelane
+  kind: "project"
+  name: {"zh":"LibreLane","en":"LibreLane"}
+  aliases: ["OpenLane 2", "OpenLane2"]
+  intro:
+    zh: "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。"
+    en: "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows."
+  disclosure: {"version":"LibreLane","layers":[{"layer":"tools","access":"open","source":"librelane-repo"}]}
+  sources: ["librelane-history", "librelane-repo", "librelane-followup", "openlane-april"]
+
+- id: basilisk
+  kind: "project"
+  name: {"zh":"Basilisk 系统芯片","en":"Basilisk SoC"}
+  aliases: ["Basilisk", "Iguana"]
+  intro:
+    zh: "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。"
+    en: "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
+  disclosure: {"version":"Basilisk / 2024","layers":[{"layer":"rtl","access":"open","source":"basilisk-repo"},{"layer":"tools","access":"open","source":"basilisk-preprint"},{"layer":"pdk","access":"open","source":"basilisk-repo"}],"silicon":{"stage":"submitted","source":"basilisk-preprint"}}
+  sources: ["basilisk-preprint", "basilisk-post", "basilisk-repo"]
+
+- id: greyhound
+  kind: "project"
+  name: {"zh":"Greyhound 系统芯片","en":"Greyhound SoC"}
+  aliases: ["Greyhound", "CV32E40X"]
+  intro:
+    zh: "Greyhound 将 RISC-V 处理器与可重配置逻辑集成在同一块芯片上，采用 IHP SG13G2 工艺。"
+    en: "Greyhound combines a RISC-V processor and reconfigurable logic on one chip using the IHP SG13G2 process."
+  disclosure: {"version":"Greyhound / 2025","layers":[{"layer":"pdk","access":"open","source":"greyhound-fsic"},{"layer":"tools","access":"open","source":"greyhound-fsic"}],"silicon":{"stage":"returned","source":"greyhound-post"}}
+  sources: ["greyhound-fsic", "greyhound-post"]
+
+- id: fabulous
+  kind: "project"
+  name: {"zh":"FABulous 嵌入式 FPGA 框架","en":"FABulous embedded FPGA framework"}
+  aliases: ["FABulous", "eFPGA"]
+  intro:
+    zh: "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。"
+    en: "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it."
+  disclosure: {"version":"FABulous embedded FPGA framework","layers":[{"layer":"tools","access":"open","source":"fabulous-project"}]}
+  sources: ["fabulous-docs", "fabulous-project", "greyhound-fsic"]
+
+- id: spade
+  kind: "project"
+  name: {"zh":"Spade 硬件描述语言","en":"Spade hardware description language"}
+  aliases: ["Spade", "Spade HDL"]
+  intro:
+    zh: "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。"
+    en: "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions."
+  sources: ["spade-language", "spade-counter"]
+
+- id: design-signoff
+  kind: "technology"
+  name: {"zh":"芯片设计签核","en":"Chip design sign-off"}
+  aliases: ["signoff", "sign-off", "量产签核"]
+  intro:
+    zh: "设计签核用于判断芯片设计是否满足投产前的验证要求。VLSI Korea 的分析讨论了工厂认可的检查流程和硅片实测之间的关系。"
+    en: "Design sign-off assesses whether a chip meets verification requirements before production. VLSI Korea examines the connection between foundry-qualified checks and measurements on silicon."
+  sources: ["vlsi-signoff"]

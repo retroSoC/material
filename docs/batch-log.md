@@ -6,6 +6,7 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [A01](../editorial/reviews/eda-history.json) | [2](../editorial/history/000002.json) | 15 | 7 | 9 | 4 | 15 | 664 |
 | [A02](../editorial/reviews/eda-origins.json) | [3](../editorial/history/000003.json) | 13 | 8 | 11 | 6 | 17 | 651 |
+| [A03](../editorial/reviews/flows-silicon.json) | [5](../editorial/history/000005.json) | 15 | 6 | 9 | 8 | 15 | 636 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -23,3 +24,18 @@
 - 第 386 行。[论文首页](https://people.eecs.berkeley.edu/~ysshao/assets/papers/chipyard2020-ieeemicro.pdf)列出 2020 年 5 月 22 日发表。时间线对应 IEEE Micro 七八月合刊。
 - 第 400 行。按[开罗美国大学的项目与论文目录](https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html)记录 OpenLane 论文年份。实验室成立日期未由此推断。
 - 第 464、782 行。按 [Google 开源博客](https://opensource.googleblog.com/2021/09/open-source-systemverilog-tools-in-asic-design.html)和 [Antmicro 技术报告](https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development)区分工具移交与原型支持进度。
+
+### A02 的出处补正
+
+[版本 4](../editorial/history/000004.json) 的校样 `9d39f8c0` 经单独签核，在 OpenROAD Initiative 百科和成立事件中补入[项目治理说明](https://openroad.org/about/history)以及原文第 42、789–791 行。此前版本 3 的事实、双语文案和历史快照均保留。此次只增加一个出处，不重复计算原始记录。
+
+此外，后续通过 X 公开嵌入接口取得了[第 590 行的公告](https://x.com/efabless/status/1600995430724423680)，可确认版本号为 2022.12。该帖介绍的是当时的更新，仍未确认正式发布日。
+
+## A03　综合、实现和仿真工具 · 2024–2026（2/2）
+
+校样 fcbaba03 核对了 18 个出处。
+
+- 第 51、65、1051、1280、1283 行。Efabless 的帖子按 UTC 为 4 月 18 日，按原库的新加坡时间为 4 月 19 日。LibreLane 的[基金会公告](https://fossi.foundation/blog/2025-08-17-librelane)按署名旁的 7 月 17 日入库，8 月 18 日是作者另发的[回顾帖](https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2)。
+- 第 54、953、956 行。[Basilisk 论文](https://arxiv.org/abs/2406.15107)使用提交日期。“首款”保留论文作者的范围限定。后续 Linux 启动和实测另批处理。
+- 第 62、1263、1297、1309 行。[会议资料](https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2)记载 Greyhound 的 4 月流片与 FABulous 阵列。[回片帖](https://www.linkedin.com/posts/leo-moser_opensource-chip-asic-activity-7404459107300249600-kBQ7)的发表日可精确到天，送达保留到月。
+- 第 999 行按[设计者原帖](https://mastodon.social/@thezoq2/112688381333657936)记录演示。第 1581 行保留[媒体分析](https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/)的归因。第 1801 行采用[仓库快照](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/50f397eb4819278ac4127fbc5d689ad659401dbd/README.md)，将研究用预测工艺与可制造工艺分列。

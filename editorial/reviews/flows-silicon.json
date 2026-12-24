@@ -1,0 +1,135 @@
+{
+  "batch": "flows-silicon",
+  "base": 0,
+  "versions": {
+    "facts": "8214a57ac4bbe797c0a01e7340e67779a93011583fb6a8b66fa813fe32723821",
+    "zh": "3527fcb3217d053c89b28ac7cb1698f708e26f95114361e3c66dc6c4c7c9af95",
+    "en": "a47a584a51699a1d8b69262fef4a0876b96b61bbccd3e898f25af5dc0bb402bc",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T14:59:52Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "openlane-april",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "librelane-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-followup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+    },
+    {
+      "id": "librelane-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "basilisk-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-fsic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+    },
+    {
+      "id": "spade-counter",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://gitlab.com/thezoq2"
+    },
+    {
+      "id": "spade-language",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fabulous-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fabulous-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "vlsi-signoff",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-december",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-tag",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A03 校样 fcbaba03 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。已复核本批原帖及作者身份。"
+}

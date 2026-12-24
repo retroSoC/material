@@ -20,3 +20,15 @@ test('EDA project histories and later reporting retain their own dates in both l
     await expect(page.locator('time')).toHaveAttribute('datetime', '2018-07');
   }
 });
+
+test('OpenROAD Initiative points back to its nonprofit announcement in both languages', async ({ page }) => {
+  for (const lang of ['en', 'zh']) {
+    for (const path of ['wiki/openroad-initiative', 'events/openroad-nonprofit']) {
+      await page.goto(lang + '/' + path + '/');
+      const links = page.locator('#openroad-governance .origin a');
+      await expect(links).toHaveCount(2);
+      await expect(links.first()).toHaveAttribute('href', /\/info\.md#L42$/);
+      await expect(links.last()).toHaveAttribute('href', /\/info\.md#L789-L791$/);
+    }
+  }
+});

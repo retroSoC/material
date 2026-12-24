@@ -48,3 +48,32 @@ test('A02 keeps package dates distinct from project origins and online dates dis
   expect(events.find((e) => e.id === 'openroad-nonprofit')?.related).toContain('openroad');
   expect(version.data.entities.filter((e) => e.id === 'openroad')).toHaveLength(1);
 });
+
+test('approved archive correction leaves the A02 narrative and the original timeline source intact', () => {
+  const before = replay(log.slice(0, 3)),
+    after = replay(log.slice(0, 4));
+  expect(after.wiki).toEqual(before.wiki);
+  expect(after.data.sources).toHaveLength(before.data.sources.length + 1);
+  expect(after.data.sources.find((s) => s.id === 'openroad-governance')?.lines).toEqual(['42', '789-791']);
+  for (const item of [...after.data.entities, ...after.data.events].filter((row) =>
+    ['openroad-nonprofit', 'openroad-initiative'].includes(row.id),
+  )) {
+    expect(item.sources).toEqual(['openroad-governance', 'openroad-history']);
+  }
+});
+
+test('A03 separates social announcements and observed hardware milestones', () => {
+  const edition = replay(log.slice(0, 5));
+  const { data } = edition.active.get('flows-silicon')!.snapshot;
+  const rows = backlog(loadPlan('.'), inventory('.', edition));
+  expect(rows.batches.find((b) => b.id === 'A03')).toMatchObject({ linked: 15, revision: 5 });
+  expect(rows.remaining).toBe(636);
+  expect(data.events.filter((e) => e.entity === 'greyhound').map((e) => [e.kind, e.on])).toEqual([
+    ['tapeout', '2025-04'],
+    ['return', '2025-12'],
+  ]);
+  expect(data.sources.find((s) => s.id === 'greyhound-post')?.published).toBe('2025-12-10');
+  expect(data.events.find((e) => e.id === 'openlane2-announcement')?.on).toBe('2024-04-19');
+  expect(data.sources.find((s) => s.id === 'librelane-history')?.published).toBe('2025-07-17');
+  expect(data.sources.find((s) => s.id === 'librelane-followup')?.published).toBe('2025-08-18');
+});

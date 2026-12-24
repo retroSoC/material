@@ -283,6 +283,15 @@
   grade: S
   verification: checked
 
+- id: openroad-governance
+  name: { zh: OpenROAD Initiative 与项目治理, en: The OpenROAD Initiative and project governance }
+  author: OpenROAD
+  url: https://openroad.org/about/history
+  grade: S
+  verification: checked
+  consulted: '2026-12-24'
+  lines: ['42', '789-791']
+
 - id: ngspice-pre
   name: {"zh":"ngspice 项目早期版本档案","en":"Early ngspice packages"}
   author: "ngspice"
@@ -436,3 +445,147 @@
   grade: "S"
   verification: "checked"
   lines: ["782-784"]
+
+- id: openlane-april
+  name: {"zh":"Efabless 公布 OpenLane 2","en":"Efabless announces OpenLane 2"}
+  author: "Efabless"
+  url: "https://x.com/efabless/status/1781000542212493374"
+  published: "2024-04-19"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/efabless"
+  lines: ["51", "1051-1053"]
+
+- id: librelane-history
+  name: {"zh":"LibreLane 发布与项目沿革","en":"LibreLane release and project history"}
+  author: "Mohamed Gaber · FOSSi Foundation"
+  url: "https://fossi.foundation/blog/2025-08-17-librelane"
+  published: "2025-07-17"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["51", "65", "1280-1282"]
+
+- id: librelane-followup
+  name: {"zh":"Mohamed Gaber 回顾 LibreLane 的发布","en":"Mohamed Gaber on releasing LibreLane"}
+  author: "Mohamed Gaber"
+  url: "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2"
+  published: "2025-08-18"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://fossi.foundation/blog/2025-08-17-librelane"
+  lines: ["1283-1285"]
+
+- id: librelane-repo
+  name: {"zh":"LibreLane 实现流程库","en":"LibreLane implementation infrastructure"}
+  author: "LibreLane"
+  url: "https://github.com/librelane/librelane"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: basilisk-preprint
+  name: {"zh":"Basilisk 的全开源实现论文","en":"The open implementation of Basilisk"}
+  author: "Paul Scheffler et al."
+  url: "https://arxiv.org/abs/2406.15107"
+  published: "2024-06-21"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["54", "953-955"]
+
+- id: basilisk-post
+  name: {"zh":"PULP 团队介绍 Basilisk","en":"PULP presents Basilisk"}
+  author: "PULP Platform"
+  url: "https://x.com/pulp_platform/status/1805186297641701534"
+  published: "2024-06-24"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+  lines: ["54", "956-958"]
+
+- id: basilisk-repo
+  name: {"zh":"Basilisk 项目与 Iguana 名称沿革","en":"Basilisk project and the Iguana name"}
+  author: "PULP Platform"
+  url: "https://github.com/pulp-platform/cheshire-ihp130-o"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: greyhound-fsic
+  name: {"zh":"Leo Moser 在 FSiC 介绍 Greyhound","en":"Leo Moser presents Greyhound at FSiC"}
+  author: "Leo Moser · FSiC"
+  url: "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["62", "1297-1299"]
+
+- id: greyhound-post
+  name: {"zh":"Greyhound 设计者报告收到芯片","en":"Greyhound designer reports receiving chips"}
+  author: "Leo Moser"
+  url: "https://www.linkedin.com/posts/leo-moser_opensource-chip-asic-activity-7404459107300249600-kBQ7"
+  published: "2025-12-10"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+  lines: ["62", "1309-1311"]
+
+- id: spade-counter
+  name: {"zh":"设计者展示 Tiny Tapeout 4 计数器","en":"Designer demonstrates a Tiny Tapeout 4 counter"}
+  author: "TheZoq2"
+  url: "https://mastodon.social/@thezoq2/112688381333657936"
+  published: "2024-06-27"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://gitlab.com/thezoq2"
+  lines: ["999-1001"]
+
+- id: spade-language
+  name: {"zh":"Spade 硬件描述语言文档","en":"Spade hardware description language"}
+  author: "Spade"
+  url: "https://spade-lang.org/"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: fabulous-docs
+  name: {"zh":"FABulous 框架文档","en":"FABulous framework documentation"}
+  author: "FABulous"
+  url: "https://fabulous.readthedocs.io/en/latest/"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1263-1265"]
+
+- id: fabulous-project
+  name: {"zh":"FABulous 阵列生成与用户设计流程","en":"FABulous fabric generation and user design flow"}
+  author: "FABulous"
+  url: "https://github.com/FPGA-Research/FABulous"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: vlsi-signoff
+  name: {"zh":"VLSI Korea 分析流片与量产签核","en":"VLSI Korea examines tapeout and production sign-off"}
+  author: "VLSI Korea Research"
+  url: "https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/"
+  published: "2026-11-17"
+  consulted: "2026-12-24"
+  grade: "B"
+  verification: "checked"
+  lines: ["1581-1583"]
+
+- id: iic-december
+  name: {"zh":"IIC 工具镜像的工艺清单","en":"Process kits in the IIC image"}
+  author: "IIC · Johannes Kepler University Linz"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/50f397eb4819278ac4127fbc5d689ad659401dbd/README.md"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1801-1803"]

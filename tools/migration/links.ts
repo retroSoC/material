@@ -202,4 +202,15 @@ export const previewLinks: Record<string, string[]> = {
   'item-a6f726f5f1c654aa': ['surelog', 'sv-chips-transfer', 'sv-tools-news'],
   'item-1d0395d57bde3382': ['can-vhdl-integration', 'can-core-news'],
   'item-28d66c2c257f4113': ['opentitan-fpga-tiny', 'opentitan-fpga-news'],
+  // A03 · flows-silicon
+  'openlane2-preview': ['openlane2-preview', 'librelane', 'librelane-news'],
+  'openlane2-announcement': ['openlane2-announcement', 'openlane2-news'],
+  'basilisk-release': ['basilisk-release', 'basilisk', 'basilisk-paper-news', 'basilisk-platform-news'],
+  'greyhound-tapeout': ['greyhound-tapeout', 'greyhound'],
+  'greyhound-return': ['greyhound-return', 'greyhound-arrival'],
+  'librelane-announcement': ['librelane-announcement', 'librelane', 'librelane-news', 'librelane-post-news'],
+  'item-359915873812ca03': ['spade', 'spade-tt04-demo', 'spade-tt04-news'],
+  'item-e13ed90101190e1f': ['fabulous'],
+  'item-191227d31ba247dc': ['design-signoff', 'signoff-analysis', 'vlsi-signoff-news'],
+  'item-e91f6522230d3e1f': ['iic-process-list', 'iic-december'],
 };

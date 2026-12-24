@@ -282,3 +282,157 @@
   consulted: '2026-12-24'
   grade: S
   verification: checked
+
+- id: ngspice-pre
+  name: {"zh":"ngspice 项目早期版本档案","en":"Early ngspice packages"}
+  author: "ngspice"
+  url: "https://ngspice.sourceforge.io/prereleases.html"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["17", "267-269"]
+
+- id: ngspice-log
+  name: {"zh":"ngspice 历史版本说明","en":"ngspice release history"}
+  author: "ngspice"
+  url: "https://ngspice.sourceforge.io/relinfo.html"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: ngspice-site
+  name: {"zh":"ngspice 混合信号仿真器","en":"ngspice mixed-signal simulator"}
+  author: "ngspice"
+  url: "https://ngspice.sourceforge.io/"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: ngspice-47-notes
+  name: {"zh":"ngspice 47 发布公告","en":"ngspice 47 release announcement"}
+  author: "ngspice"
+  url: "https://ngspice.sourceforge.io/news.html"
+  published: "2026-08-11"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["267-269"]
+
+- id: ghdl-index
+  name: {"zh":"Awesome HDL 的 GHDL 条目","en":"GHDL in Awesome HDL"}
+  author: "Awesome HDL"
+  url: "https://hdl.github.io/awesome/items/ghdl/"
+  consulted: "2026-12-24"
+  grade: "B"
+  verification: "checked"
+  lines: ["257-259"]
+
+- id: ghdl-repo
+  name: {"zh":"GHDL 项目说明","en":"GHDL project documentation"}
+  author: "GHDL"
+  url: "https://github.com/ghdl/ghdl"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: dreamplace-pdf
+  name: {"zh":"DREAMPlace 的 DAC 2019 论文","en":"DREAMPlace paper at DAC 2019"}
+  author: "Yibo Lin et al."
+  url: "https://research.nvidia.com/sites/default/files/pubs/2019-06_DREAMPlace%3A-Deep-Learning/54_1_Lin_DREAMPLACE.pdf"
+  published: "2019-06"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["215-217"]
+
+- id: dreamplace-page
+  name: {"zh":"NVIDIA 研究页面的 DREAMPlace 摘要","en":"DREAMPlace abstract on NVIDIA Research"}
+  author: "NVIDIA Research"
+  url: "https://research.nvidia.com/publication/2019-06_dreamplace-deep-learning-toolkit-enabled-gpu-acceleration-modern-vlsi-placement"
+  published: "2019-06-03"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: dreamplace-repo
+  name: {"zh":"DREAMPlace 源码与许可","en":"DREAMPlace source and license"}
+  author: "DREAMPlace"
+  url: "https://github.com/limbo018/DREAMPlace"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: chipyard-paper
+  name: {"zh":"IEEE Micro 的 Chipyard 论文","en":"Chipyard in IEEE Micro"}
+  author: "Alon Amid et al."
+  url: "https://people.eecs.berkeley.edu/~ysshao/assets/papers/chipyard2020-ieeemicro.pdf"
+  published: "2020-05-22"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["386-388"]
+
+- id: chipyard-repo
+  name: {"zh":"Chipyard 的生成器与设计工具","en":"Chipyard generators and design tools"}
+  author: "UC Berkeley"
+  url: "https://github.com/ucb-bar/chipyard"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+
+- id: auc-lab
+  name: {"zh":"开罗美国大学开源硬件实验室项目与论文","en":"Projects and papers at the AUC Open Source Hardware Lab"}
+  author: "Mohamed Shalan · AUC"
+  url: "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["400-402"]
+
+- id: sv-ecosystem
+  name: {"zh":"ASIC 设计中的开源 SystemVerilog 工具","en":"Open SystemVerilog tools in ASIC design"}
+  author: "Google Open Source Blog"
+  url: "https://opensource.googleblog.com/2021/09/open-source-systemverilog-tools-in-asic-design.html"
+  published: "2021-09-16"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["464-466"]
+
+- id: iic-tools-tag
+  name: {"zh":"IIC-OSIC-TOOLS 的 2022.12 标签及说明","en":"The 2022.12 tag and README for IIC-OSIC-TOOLS"}
+  author: "IIC · Johannes Kepler University Linz"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["41", "590-592"]
+
+- id: iic-tools-repo
+  name: {"zh":"IIC-OSIC-TOOLS 项目与许可","en":"IIC-OSIC-TOOLS project and license"}
+  author: "IIC · Johannes Kepler University Linz"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["41"]
+
+- id: antmicro-can
+  name: {"zh":"Antmicro 在定制 ASIC 中集成 CAN 控制器","en":"Adapting a CAN core for a custom ASIC"}
+  author: "Antmicro"
+  url: "https://antmicro.com/blog/2022/12/open-source-can-core-for-a-custom-asic/"
+  published: "2022-12-01"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["600-602"]
+
+- id: antmicro-tiny
+  name: {"zh":"为 FPGA 原型裁剪 OpenTitan","en":"Scaling down OpenTitan for FPGA prototyping"}
+  author: "Antmicro"
+  url: "https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development"
+  published: "2023-03-24"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["782-784"]

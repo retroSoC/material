@@ -1,0 +1,1 @@
+Placement involves both wire length and cell density. The team wrote custom operators for these calculations. The 2019 paper lists the University of Texas at Austin and NVIDIA, with first author Yibo Lin affiliated with UT Austin.

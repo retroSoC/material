@@ -191,4 +191,15 @@ export const previewLinks: Record<string, string[]> = {
   'ecos-first-results': ['ecos-first-results', 'ecos', 'ecos-news'],
   'tt-ihp-pilot': ['tt-ihp-pilot', 'tiny-platform', 'ihp-news'],
   ttihp27a: ['ttihp27a', 'ttihp-call'],
+  // A02 · eda-origins
+  'ngspice-release': ['ngspice', 'ngspice-rework-4', 'ngspice-v47', 'ngspice-47-news'],
+  'osic-tools-2022': ['iic-osic-tools', 'osic-tools-2022'],
+  'openroad-nonprofit': ['openroad-initiative', 'openroad-nonprofit'],
+  'item-ab066e0e08c771e5': ['dreamplace', 'dreamplace-dac', 'dreamplace-report'],
+  'item-51fd36b94d4c4075': ['ghdl', 'ghdl-start'],
+  'item-9f3f3e0ef157faeb': ['chipyard', 'chipyard-micro', 'chipyard-news'],
+  'item-d98d5fdef0a50754': ['auc-oshw', 'auc-openlane-iccad'],
+  'item-a6f726f5f1c654aa': ['surelog', 'sv-chips-transfer', 'sv-tools-news'],
+  'item-1d0395d57bde3382': ['can-vhdl-integration', 'can-core-news'],
+  'item-28d66c2c257f4113': ['opentitan-fpga-tiny', 'opentitan-fpga-news'],
 };

@@ -1,5 +1,5 @@
 {"id":"magic-start","type":"topic","label":"Magic 开始开发","records":["milestone-241a16a91a951c09","detail-cac27e2f7698f583"],"sources":["src-f1c87516b2018f03"],"preview":["magic-start","magic","magic-news"],"measures":[],"holds":[]}
-{"id":"ngspice-release","type":"topic","label":"ngspice 首次发布","records":["milestone-f8766753e19b7990","detail-0a4cfc6ca69f61af"],"sources":["src-8eeb16c874f57fe3"],"preview":[],"measures":[],"holds":[]}
+{"id":"ngspice-release","type":"topic","label":"ngspice 首次发布","records":["milestone-f8766753e19b7990","detail-0a4cfc6ca69f61af"],"sources":["src-8eeb16c874f57fe3"],"preview":["ngspice","ngspice-rework-4","ngspice-v47","ngspice-47-news"],"measures":[],"holds":[]}
 {"id":"verilator-start","type":"topic","label":"Verilator 创建","date":"1994","records":["milestone-61f9993caa2df71d","detail-c1d48d0bbbb05160"],"sources":["src-b27db52d4ce46f14"],"preview":["verilator-start","verilator"],"measures":[],"holds":[]}
 {"id":"verilator-open","type":"topic","label":"Verilator 获准公开源码","date":"1998","records":["milestone-61f9993caa2df71d","detail-c1d48d0bbbb05160"],"sources":["src-b27db52d4ce46f14"],"preview":["verilator-open","verilator"],"measures":[],"holds":[]}
 {"id":"verilator-package","type":"topic","label":"Verilator 首个打包版本","date":"2001","records":["milestone-61f9993caa2df71d","detail-c1d48d0bbbb05160"],"sources":["src-b27db52d4ce46f14"],"preview":["verilator-package","verilator"],"measures":[],"holds":[]}
@@ -28,8 +28,8 @@
 {"id":"tt01-opens","type":"topic","label":"TT01 开放投稿","date":"2022-08-17","records":["milestone-200e3fd4624028ed","detail-5f5dbad26fe57e67"],"sources":["src-99fc09fae735eae6"],"preview":["tt01-opens"],"measures":[],"holds":[]}
 {"id":"tt01-closes","type":"topic","label":"TT01 截止投稿","date":"2022-09-01","records":["tapeout-6618362f1526b7e2","detail-5f5dbad26fe57e67"],"sources":["src-9f8b65abe984046e","src-99fc09fae735eae6"],"preview":["tt01-closes"],"measures":[],"holds":[]}
 {"id":"tt02-opens","type":"topic","label":"第二批 Tiny Tapeout 开放投稿","records":["milestone-1cdbc101b6cb3a83","detail-2725c5d9cf8f5ed5"],"sources":["src-9f8b65abe984046e","src-752b6932013f7dda"],"preview":[],"measures":[],"holds":[]}
-{"id":"osic-tools-2022","type":"topic","label":"IIC-OSIC-TOOLS 首次发布","records":["milestone-41d63be3f172086c","detail-3cce75f667a208b2"],"sources":["src-1864e7b53c5c8cbb","src-92da576785765298"],"preview":[],"measures":[],"holds":[]}
-{"id":"openroad-nonprofit","type":"topic","label":"OpenROAD Initiative 成立","records":["milestone-1bb760bbdff19ac6","detail-b7159c9e05251832"],"sources":["src-9abd7cc006b7a6d2"],"preview":[],"measures":[],"holds":[]}
+{"id":"osic-tools-2022","type":"topic","label":"IIC-OSIC-TOOLS 首次发布","records":["milestone-41d63be3f172086c","detail-3cce75f667a208b2"],"sources":["src-1864e7b53c5c8cbb","src-92da576785765298"],"preview":["iic-osic-tools","osic-tools-2022"],"measures":[],"holds":[]}
+{"id":"openroad-nonprofit","type":"topic","label":"OpenROAD Initiative 成立","records":["milestone-1bb760bbdff19ac6","detail-b7159c9e05251832"],"sources":["src-9abd7cc006b7a6d2"],"preview":["openroad-initiative","openroad-nonprofit"],"measures":[],"holds":[]}
 {"id":"ihp-open","type":"topic","label":"IHP SG13G2 开放","records":["milestone-4cf7337141eb9ed6","detail-87748f9bd894d822","detail-b0337bb8a327b76a"],"sources":["src-91de25789dba2fa0","src-bef73192011659aa"],"preview":[],"measures":[],"holds":[]}
 {"id":"chip-chat-paper","type":"topic","label":"Chip-Chat 论文","date":"2023-05","records":["milestone-fcc87fd2c20a1860","detail-e2ecc5de59a232cc"],"sources":["src-a93e506cfcaadf87","src-9f69a5e596ded3ea"],"preview":[],"measures":[],"holds":[]}
 {"id":"chip-chat-prize","type":"topic","label":"Chip-Chat 获奖","date":"2023-06","records":["milestone-fcc87fd2c20a1860","detail-76dbb665d2098fea"],"sources":["src-a93e506cfcaadf87","src-9f69a5e596ded3ea"],"preview":[],"measures":[],"holds":[]}
@@ -162,14 +162,14 @@
 {"id":"ttboat26","type":"run","label":"TTBOAT26","records":["tapeout-b27c26b8fb5f2647","detail-d7827e03770ee625"],"sources":["src-9f8b65abe984046e","src-d4ac7e6618e74f36"],"preview":[],"measures":["ttboat26-designs"],"holds":[]}
 {"id":"ttgf26g","type":"run","label":"TTGF26g","records":["tapeout-c68118473ff0a882"],"sources":["src-9f8b65abe984046e"],"preview":[],"measures":["ttgf26g-designs"],"holds":[]}
 {"id":"ttihp27a","type":"run","label":"TTIHP27a","records":["tapeout-feb6484352c58e6e","milestone-e9d7518358c813e9"],"sources":["src-9f8b65abe984046e"],"preview":["ttihp27a","ttihp-call"],"measures":[],"holds":[]}
-{"id":"item-ab066e0e08c771e5","type":"material","label":"Yibo Lin 等（论文发表时作者单位为 UT Austin 与 NVIDIA；Lin 现任教于北京大学集成电路学院）","records":["detail-1b6136e71aa14113"],"sources":["src-01ba03425cd36294"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-ab066e0e08c771e5","type":"material","label":"Yibo Lin 等（论文发表时作者单位为 UT Austin 与 NVIDIA；Lin 现任教于北京大学集成电路学院）","records":["detail-1b6136e71aa14113"],"sources":["src-01ba03425cd36294"],"preview":["dreamplace","dreamplace-dac","dreamplace-report"],"measures":[],"holds":[]}
 {"id":"item-ae42adbb6a398589","type":"material","label":"IIT Madras（SHAKTI Processors）","records":["detail-aea238dd703a5e8d"],"sources":["src-9b671cd1cd581c0a"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-e3fe48e922ac9dde","type":"material","label":"OpenROAD 项目","records":["detail-c2a5345a4608253d"],"sources":["src-2dc746e41000d19c"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f1e407194e113566","type":"material","label":"OpenROAD 项目","records":["detail-b362311ef105c8c4"],"sources":["src-d430e4fb93377fd8"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f8551f11180be611","type":"material","label":"OpenROAD 项目","records":["detail-98d70e8af34a109b"],"sources":["src-589f23f26f10f465"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-c1d62e0c23b3d56e","type":"material","label":"stefan S.（LinkedIn 署名 “stefan S.”，即 Xschem 作者 Stefan Schippers）","records":["detail-7bc1a7514b435a0b"],"sources":["src-d19522006e148d10"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-bbe60a467692f78c","type":"material","label":"Sorbonne Université / LIP6（法国巴黎）","records":["detail-1f530a7324a4972e"],"sources":["src-ad2e9e0c62250229"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-51fd36b94d4c4075","type":"material","label":"Tristan Gingold（GHDL 维护者）","records":["detail-9d3297c754d44711"],"sources":["src-dc9da4f226d8555c"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-51fd36b94d4c4075","type":"material","label":"Tristan Gingold（GHDL 维护者）","records":["detail-9d3297c754d44711"],"sources":["src-dc9da4f226d8555c"],"preview":["ghdl","ghdl-start"],"measures":[],"holds":[]}
 {"id":"item-e9af71011cf6524e","type":"material","label":"OpenROAD 项目","records":["detail-07ca1c542c28a1f5"],"sources":["src-d947502aae828b7a"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-96da09455eb3ff36","type":"material","label":"OpenROAD 项目","records":["detail-185da418c37ec10a"],"sources":["src-0aed76ce4711df86"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-0a0f43f406248c16","type":"material","label":"cocotb/cocotb","records":["detail-b8033e6be452471b"],"sources":["src-ae16be5c8b2ad3f4"],"preview":["cocotb","cocotb-code"],"measures":[],"holds":[]}
@@ -184,9 +184,9 @@
 {"id":"item-808de11aa38a8c65","type":"material","label":"Hackaday","records":["detail-f43df1f3c0db3de5"],"sources":["src-e34cbec9b4418bd9"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-5b7fd83ff7c9ea46","type":"material","label":"OpenROAD 项目","records":["detail-0d196b4fe47f155f"],"sources":["src-5445f3ec164a0ba1"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-b3108a0c27649223","type":"material","label":"OpenROAD 项目","records":["detail-0a40c2429c0e6120"],"sources":["src-5866078f8e33bf46"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-9f3f3e0ef157faeb","type":"material","label":"UC Berkeley（ADEPT Lab / BAR）","records":["detail-5e03a714ebd180a8"],"sources":["src-f77a21f053d6d80b"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-9f3f3e0ef157faeb","type":"material","label":"UC Berkeley（ADEPT Lab / BAR）","records":["detail-5e03a714ebd180a8"],"sources":["src-f77a21f053d6d80b"],"preview":["chipyard","chipyard-micro","chipyard-news"],"measures":[],"holds":[]}
 {"id":"item-41030738dc525fac","type":"material","label":"开罗美国大学（AUC）","records":["detail-e209035d7d3107d7"],"sources":["src-7ee486f47d710881"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-d98d5fdef0a50754","type":"material","label":"开罗美国大学 AUC 开源硬件实验室（Mohamed Shalan、Mohamed Gaber 等）","records":["detail-7cc08e474ecb3f6e"],"sources":["src-7afae681ad5fcacf"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-d98d5fdef0a50754","type":"material","label":"开罗美国大学 AUC 开源硬件实验室（Mohamed Shalan、Mohamed Gaber 等）","records":["detail-7cc08e474ecb3f6e"],"sources":["src-7afae681ad5fcacf"],"preview":["auc-oshw","auc-openlane-iccad"],"measures":[],"holds":[]}
 {"id":"item-28c0eb1a325d6c1b","type":"material","label":"MERL @ UIT University（Karachi）","records":["detail-17bb82adc6360c18"],"sources":["src-224068589d0e925e"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-0ea473f29d2bd0df","type":"material","label":"UIT University","records":["detail-be39952df8904059"],"sources":["src-74deb91ddb8dfebd"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f2db77dbb2897d72","type":"material","label":"@keropiyo_（Fukuoka）","records":["detail-de2584e9f722da04"],"sources":["src-11f498652cdb17b2"],"preview":[],"measures":[],"holds":[]}
@@ -199,7 +199,7 @@
 {"id":"item-4f99067f0dd62ae8","type":"material","label":"FOSSi Foundation","records":["detail-1c73fa03a5d38eb1"],"sources":["src-eb0563edd3a61710"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-70b34d71589d97b0","type":"material","label":"@erikvanzijst（location: EU）","records":["detail-e2fee2d89fbb4287"],"sources":["src-46bc0e1750a3049b"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-70cf5691b1da9861","type":"material","label":"Olof Kindgren（FuseSoC / SERV）","records":["detail-bc73f893bba3f086"],"sources":["src-ff5bfcca41e1e170"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-a6f726f5f1c654aa","type":"material","label":"Antmicro（波兰）/ Google Open Source Blog","records":["detail-e69c8874ffa24ac3"],"sources":["src-18119ed91b18cf5d"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-a6f726f5f1c654aa","type":"material","label":"Antmicro（波兰）/ Google Open Source Blog","records":["detail-e69c8874ffa24ac3"],"sources":["src-18119ed91b18cf5d"],"preview":["surelog","sv-chips-transfer","sv-tools-news"],"measures":[],"holds":[]}
 {"id":"item-9ffef59417f5be3e","type":"material","label":"Antmicro（波兰）","records":["detail-32921c20024ec443"],"sources":["src-d66951f88be49526"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-c0bfacfdd9cdf254","type":"material","label":"Luke Wren（Wren6991，Cambridge, England）","records":["detail-07a40a1747e9bc6a"],"sources":["src-9a0f83f746c6bf07"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f4cab447471d60c8","type":"material","label":"OpenROAD / UMich FASoC","records":["detail-15af70c948e63d6d"],"sources":["src-ee9eedeb96db1596"],"preview":[],"measures":[],"holds":[]}
@@ -219,7 +219,7 @@
 {"id":"item-ff62a5aa2e06b461","type":"material","label":"Olof Kindgren（FuseSoC / SERV）","records":["detail-1b7d3f096e3797ae"],"sources":["src-0f385c7a66c5735c"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f7badd1955129075","type":"material","label":"FOSSi Foundation","records":["detail-98c605d3928cac98"],"sources":["src-5c3d18c43900d903"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-06af1bf59447a437","type":"material","label":"stefan S.（Xschem 作者 Stefan Schippers）","records":["detail-41d39804e1ac2da3"],"sources":["src-38bbe0e2736c41fe"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-1d0395d57bde3382","type":"material","label":"Antmicro（波兰）","records":["detail-197c6410e12bc758"],"sources":["src-ca260ecf2a3a5190"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-1d0395d57bde3382","type":"material","label":"Antmicro（波兰）","records":["detail-197c6410e12bc758"],"sources":["src-ca260ecf2a3a5190"],"preview":["can-vhdl-integration","can-core-news"],"measures":[],"holds":[]}
 {"id":"item-3d9d05116a69bb9a","type":"material","label":"OpenROAD 项目","records":["detail-cc0808fd87abac7a"],"sources":["src-c2c763d4eeaedb76"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-ceb430251d4cfd52","type":"material","label":"SiliconCompiler（Zero ASIC，Cambridge, MA）","records":["detail-218b35e653cdd4b6"],"sources":["src-db46fbd792d640eb"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-095e7083e3da22b3","type":"material","label":"SiliconCompiler","records":["detail-d45c7400dc1cb240"],"sources":["src-da4a05a37d8bfcb8"],"preview":[],"measures":[],"holds":[]}
@@ -249,7 +249,7 @@
 {"id":"item-5a1eba07074eef8a","type":"material","label":"Martin Schoeberl（DTU）","records":["detail-665bdd0d554ebc57"],"sources":["src-2786ce03ddb90eb5"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-7b730dcb4e053d0e","type":"material","label":"FOSSi Foundation / University of Bologna（Davide Rossi）","records":["detail-f97b341fa2b859dd"],"sources":["src-77e4557166ad222d"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-df6413446beccfcd","type":"material","label":"FOSSi Foundation / PULP Platform","records":["detail-a11dd518dc352d17"],"sources":["src-48597b4aabe924b6"],"preview":[],"measures":[],"holds":[]}
-{"id":"item-28d66c2c257f4113","type":"material","label":"Antmicro（波兰）","records":["detail-b3d9a6badbadd299"],"sources":["src-a84661ba70cf52b0"],"preview":[],"measures":[],"holds":[]}
+{"id":"item-28d66c2c257f4113","type":"material","label":"Antmicro（波兰）","records":["detail-b3d9a6badbadd299"],"sources":["src-a84661ba70cf52b0"],"preview":["opentitan-fpga-tiny","opentitan-fpga-news"],"measures":[],"holds":[]}
 {"id":"item-5c593cfc18d3a00b","type":"material","label":"University of Michigan ECE","records":["detail-43e8d19d7f09ec58"],"sources":["src-191da4cd88d00a34"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-f41cd2cb9bcbc33d","type":"material","label":"Efabless / Matt Venn、Luca Horn","records":["detail-91be26f9782e69ef"],"sources":["src-1cdaa85b1162f264"],"preview":[],"measures":[],"holds":[]}
 {"id":"item-5fd7d389f1c1ac20","type":"material","label":"Efabless","records":["detail-50f0825bdeeba36b"],"sources":["src-78d8a75600d0e282"],"preview":[],"measures":[],"holds":[]}

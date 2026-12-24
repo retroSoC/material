@@ -1,0 +1,1240 @@
+{
+  "sequence": 3,
+  "previous": "f832304611e86feb0e63b356b812eef4b5fd84fc3c41f896918302c5749dce99",
+  "createdAt": "2026-12-24T14:41:13.575Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "eda-origins",
+          "data": {
+            "sources": [
+              {
+                "id": "ngspice-pre",
+                "name": {
+                  "zh": "ngspice 项目早期版本档案",
+                  "en": "Early ngspice packages"
+                },
+                "author": "ngspice",
+                "url": "https://ngspice.sourceforge.io/prereleases.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "17",
+                  "267-269"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ngspice-log",
+                "name": {
+                  "zh": "ngspice 历史版本说明",
+                  "en": "ngspice release history"
+                },
+                "author": "ngspice",
+                "url": "https://ngspice.sourceforge.io/relinfo.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ngspice-site",
+                "name": {
+                  "zh": "ngspice 混合信号仿真器",
+                  "en": "ngspice mixed-signal simulator"
+                },
+                "author": "ngspice",
+                "url": "https://ngspice.sourceforge.io/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ngspice-47-notes",
+                "name": {
+                  "zh": "ngspice 47 发布公告",
+                  "en": "ngspice 47 release announcement"
+                },
+                "author": "ngspice",
+                "url": "https://ngspice.sourceforge.io/news.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-08-11",
+                "lines": [
+                  "267-269"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ghdl-index",
+                "name": {
+                  "zh": "Awesome HDL 的 GHDL 条目",
+                  "en": "GHDL in Awesome HDL"
+                },
+                "author": "Awesome HDL",
+                "url": "https://hdl.github.io/awesome/items/ghdl/",
+                "grade": "B",
+                "verification": "checked",
+                "lines": [
+                  "257-259"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ghdl-repo",
+                "name": {
+                  "zh": "GHDL 项目说明",
+                  "en": "GHDL project documentation"
+                },
+                "author": "GHDL",
+                "url": "https://github.com/ghdl/ghdl",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dreamplace-pdf",
+                "name": {
+                  "zh": "DREAMPlace 的 DAC 2019 论文",
+                  "en": "DREAMPlace paper at DAC 2019"
+                },
+                "author": "Yibo Lin et al.",
+                "url": "https://research.nvidia.com/sites/default/files/pubs/2019-06_DREAMPlace%3A-Deep-Learning/54_1_Lin_DREAMPLACE.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2019-06",
+                "lines": [
+                  "215-217"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dreamplace-page",
+                "name": {
+                  "zh": "NVIDIA 研究页面的 DREAMPlace 摘要",
+                  "en": "DREAMPlace abstract on NVIDIA Research"
+                },
+                "author": "NVIDIA Research",
+                "url": "https://research.nvidia.com/publication/2019-06_dreamplace-deep-learning-toolkit-enabled-gpu-acceleration-modern-vlsi-placement",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2019-06-03",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dreamplace-repo",
+                "name": {
+                  "zh": "DREAMPlace 源码与许可",
+                  "en": "DREAMPlace source and license"
+                },
+                "author": "DREAMPlace",
+                "url": "https://github.com/limbo018/DREAMPlace",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipyard-paper",
+                "name": {
+                  "zh": "IEEE Micro 的 Chipyard 论文",
+                  "en": "Chipyard in IEEE Micro"
+                },
+                "author": "Alon Amid et al.",
+                "url": "https://people.eecs.berkeley.edu/~ysshao/assets/papers/chipyard2020-ieeemicro.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-05-22",
+                "lines": [
+                  "386-388"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipyard-repo",
+                "name": {
+                  "zh": "Chipyard 的生成器与设计工具",
+                  "en": "Chipyard generators and design tools"
+                },
+                "author": "UC Berkeley",
+                "url": "https://github.com/ucb-bar/chipyard",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sv-ecosystem",
+                "name": {
+                  "zh": "ASIC 设计中的开源 SystemVerilog 工具",
+                  "en": "Open SystemVerilog tools in ASIC design"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2021/09/open-source-systemverilog-tools-in-asic-design.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-09-16",
+                "lines": [
+                  "464-466"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "antmicro-can",
+                "name": {
+                  "zh": "Antmicro 在定制 ASIC 中集成 CAN 控制器",
+                  "en": "Adapting a CAN core for a custom ASIC"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2022/12/open-source-can-core-for-a-custom-asic/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-12-01",
+                "lines": [
+                  "600-602"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "antmicro-tiny",
+                "name": {
+                  "zh": "为 FPGA 原型裁剪 OpenTitan",
+                  "en": "Scaling down OpenTitan for FPGA prototyping"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-03-24",
+                "lines": [
+                  "782-784"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-guide",
+                "name": {
+                  "zh": "Yosys 综合框架文档",
+                  "en": "Yosys synthesis framework documentation"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-bibliography",
+                "name": {
+                  "zh": "Yosys 参考文献中的本科论文条目",
+                  "en": "The Yosys thesis in the project bibliography"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "19",
+                  "244-246"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-example",
+                "name": {
+                  "zh": "Yosys 综合实例与网表转换",
+                  "en": "Synthesis and netlist conversion in Yosys"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ngspice",
+                "name": {
+                  "zh": "ngspice 电路仿真器",
+                  "en": "ngspice circuit simulator"
+                },
+                "intro": {
+                  "zh": "ngspice 用网表描述电路，可以在同一次仿真中处理模拟器件和数字信号。",
+                  "en": "ngspice reads circuit netlists and can simulate analog components and digital signals together."
+                },
+                "aliases": [
+                  "ngspice",
+                  "NGSPICE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "ngspice circuit simulator",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "ngspice-site"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ngspice-site",
+                  "ngspice-pre",
+                  "ngspice-log",
+                  "ngspice-47-notes"
+                ]
+              },
+              {
+                "id": "ghdl",
+                "name": {
+                  "zh": "GHDL 仿真器",
+                  "en": "GHDL simulator"
+                },
+                "intro": {
+                  "zh": "GHDL 可以分析、编译和仿真 VHDL 设计。项目还提供实验性的综合功能。",
+                  "en": "GHDL analyzes, compiles and simulates VHDL designs. The project also offers experimental synthesis support."
+                },
+                "aliases": [
+                  "GHDL",
+                  "VHDL simulator"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "GHDL simulator",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "ghdl-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ghdl-repo",
+                  "ghdl-index",
+                  "antmicro-can"
+                ]
+              },
+              {
+                "id": "dreamplace",
+                "name": {
+                  "zh": "DREAMPlace 布局器",
+                  "en": "DREAMPlace placer"
+                },
+                "intro": {
+                  "zh": "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。",
+                  "en": "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
+                },
+                "aliases": [
+                  "DREAMPlace",
+                  "GPU placement"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "DREAMPlace placer",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "dreamplace-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "dreamplace-pdf",
+                  "dreamplace-page",
+                  "dreamplace-repo"
+                ]
+              },
+              {
+                "id": "chipyard",
+                "name": {
+                  "zh": "Chipyard 系统芯片框架",
+                  "en": "Chipyard SoC framework"
+                },
+                "intro": {
+                  "zh": "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。",
+                  "en": "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
+                },
+                "aliases": [
+                  "Chipyard",
+                  "Rocket Chip"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Chipyard SoC framework",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "chipyard-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "chipyard-paper",
+                  "chipyard-repo"
+                ]
+              },
+              {
+                "id": "auc-oshw",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室",
+                  "en": "AUC Open Source Hardware Lab"
+                },
+                "intro": {
+                  "zh": "实验室的项目涵盖存储器生成、可测试性设计和云端数字电路设计。",
+                  "en": "The lab’s projects span memory generation, design for test and cloud-based digital design."
+                },
+                "aliases": [
+                  "AUC",
+                  "American University in Cairo"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "surelog",
+                "name": {
+                  "zh": "Surelog 前端",
+                  "en": "Surelog frontend"
+                },
+                "intro": {
+                  "zh": "Surelog 解析 SystemVerilog 设计，向其他工具提供可读取的中间表示。",
+                  "en": "Surelog processes SystemVerilog designs and provides an intermediate representation for other tools."
+                },
+                "aliases": [
+                  "Surelog",
+                  "UHDM"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Surelog frontend",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "sv-ecosystem"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sv-ecosystem",
+                  "antmicro-tiny"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS design environment",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "iic-tools-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo"
+                ]
+              },
+              {
+                "id": "openroad-initiative",
+                "name": {
+                  "zh": "OpenROAD Initiative",
+                  "en": "OpenROAD Initiative"
+                },
+                "intro": {
+                  "zh": "OpenROAD Initiative 为 OpenROAD 及相关开源工具的持续发展提供治理和技术方向。",
+                  "en": "The OpenROAD Initiative supports the long-term development of OpenROAD and related open tools through governance and technical direction."
+                },
+                "aliases": [
+                  "OpenROAD 非营利组织"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "openroad-history"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs."
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              },
+              {
+                "id": "yosys",
+                "name": {
+                  "zh": "Yosys 逻辑综合框架",
+                  "en": "Yosys synthesis framework"
+                },
+                "intro": {
+                  "zh": "Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。",
+                  "en": "Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms."
+                },
+                "aliases": [
+                  "Yosys",
+                  "Yosys Open Synthesis Suite"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Yosys",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "yosys-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "yosys-guide",
+                  "yosys-bibliography",
+                  "yosys-example"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ngspice-rework-4",
+                "title": {
+                  "zh": "ng-spice-rework-4 发布",
+                  "en": "ng-spice-rework-4 is released"
+                },
+                "summary": {
+                  "zh": "该版本试验了动态加载部分器件代码。项目另有更早的软件包，首次发布的年份尚未确认。",
+                  "en": "This version experimented with loading some device code dynamically. The project lists earlier packages without establishing a first release year."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "1999-12-22",
+                "entity": "ngspice",
+                "sources": [
+                  "ngspice-log",
+                  "ngspice-pre"
+                ]
+              },
+              {
+                "id": "ghdl-start",
+                "title": {
+                  "zh": "Awesome HDL 将 GHDL 的起点记在 2002 年",
+                  "en": "Awesome HDL traces GHDL to 2002"
+                },
+                "summary": {
+                  "zh": "这份硬件描述语言工具目录将 GHDL 列为 VHDL 分析、编译和仿真工具，未给出首次发布的月日。",
+                  "en": "The directory lists GHDL as a VHDL analysis, compilation and simulation tool. It gives no month or day for a first release."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2002",
+                "entity": "ghdl",
+                "sources": [
+                  "ghdl-index"
+                ]
+              },
+              {
+                "id": "dreamplace-dac",
+                "title": {
+                  "zh": "DREAMPlace 团队在 DAC 介绍 GPU 布局方法",
+                  "en": "DREAMPlace team presents GPU placement at DAC"
+                },
+                "summary": {
+                  "zh": "研究团队把线长和单元密度的计算移到 GPU 上，比较了 DREAMPlace 和多线程布局器 RePlAce。",
+                  "en": "The team moved wire length and density calculations to a GPU and compared DREAMPlace with the multithreaded RePlAce placer."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2019-06",
+                "entity": "dreamplace",
+                "sources": [
+                  "dreamplace-pdf",
+                  "dreamplace-page"
+                ]
+              },
+              {
+                "id": "chipyard-micro",
+                "title": {
+                  "zh": "IEEE Micro 七八月合刊收录 Chipyard 论文",
+                  "en": "Chipyard appears in the July and August issue of IEEE Micro"
+                },
+                "summary": {
+                  "zh": "这篇论文介绍了定制系统芯片的设计、仿真和实现。时间线采用合刊起始月，报道使用论文的在线发表日期。",
+                  "en": "The paper covers design, simulation and implementation of custom SoCs. The timeline uses the issue’s opening month and the report uses the online publication date."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2020-07",
+                "end": "2020-08",
+                "entity": "chipyard",
+                "sources": [
+                  "chipyard-paper"
+                ]
+              },
+              {
+                "id": "auc-openlane-iccad",
+                "title": {
+                  "zh": "ICCAD 收录 OpenLane 流程论文",
+                  "en": "ICCAD includes a paper on the OpenLane flow"
+                },
+                "summary": {
+                  "zh": "开罗美国大学实验室列出的论文介绍了 Mohamed Shalan 和 Tim Edwards 基于 OpenROAD 构建的 130 nm 设计流程。",
+                  "en": "The lab’s bibliography lists a paper by Mohamed Shalan and Tim Edwards describing a 130 nm design flow built on OpenROAD."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "related": [
+                  "openlane",
+                  "openroad"
+                ],
+                "on": "2020",
+                "entity": "auc-oshw",
+                "sources": [
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "sv-chips-transfer",
+                "title": {
+                  "zh": "Google 介绍开源 SystemVerilog 工具的移交进展",
+                  "en": "Google outlines the transfer of SystemVerilog tools"
+                },
+                "summary": {
+                  "zh": "Google 的开源博客介绍了 Surelog 和 UHDM 移交 CHIPS Alliance 的进展，以及这些工具与 Yosys 等项目的集成。",
+                  "en": "The Google Open Source Blog reported on contributions of Surelog and UHDM to CHIPS Alliance and on integration with tools including Yosys."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "related": [
+                  "yosys"
+                ],
+                "on": "2021-09-16",
+                "entity": "surelog",
+                "sources": [
+                  "sv-ecosystem"
+                ]
+              },
+              {
+                "id": "can-vhdl-integration",
+                "title": {
+                  "zh": "Antmicro 介绍 CAN 控制器的 VHDL 转换",
+                  "en": "Antmicro describes VHDL conversion for a CAN controller"
+                },
+                "summary": {
+                  "zh": "团队使用 GHDL 的 Yosys 插件把控制器转换成 Verilog，方便接入 OpenLane。日期取自技术文章。",
+                  "en": "The team used the GHDL plugin for Yosys to convert the controller to Verilog for use with OpenLane. The date is that of the technical article."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "openlane",
+                  "yosys"
+                ],
+                "on": "2022-12-01",
+                "entity": "ghdl",
+                "sources": [
+                  "antmicro-can"
+                ]
+              },
+              {
+                "id": "osic-tools-2022",
+                "title": {
+                  "zh": "IIC-OSIC-TOOLS 提供 2022.12 版设计环境",
+                  "en": "IIC-OSIC-TOOLS provides the 2022.12 environment"
+                },
+                "summary": {
+                  "zh": "该版本将面向 SKY130 的模拟和数字工具装入同一容器。版本标签可核对到月，确切发布日未定。",
+                  "en": "This version packaged analog and digital tools for SKY130 in one container. The tag identifies the month but leaves the release day unconfirmed."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "on": "2022-12",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-tools-tag"
+                ]
+              },
+              {
+                "id": "openroad-nonprofit",
+                "title": {
+                  "zh": "OpenROAD Initiative 成立",
+                  "en": "OpenROAD Initiative is formed"
+                },
+                "summary": {
+                  "zh": "据项目时间线，OpenROAD Initiative 在当月成立为 501(c)(3) 非营利组织，负责支持项目的长期发展。",
+                  "en": "The project timeline records the formation of the OpenROAD Initiative as a 501(c)(3) nonprofit to support the project over the long term."
+                },
+                "kind": "launch",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "related": [
+                  "openroad"
+                ],
+                "on": "2023-02",
+                "entity": "openroad-initiative",
+                "sources": [
+                  "openroad-history"
+                ]
+              },
+              {
+                "id": "opentitan-fpga-tiny",
+                "title": {
+                  "zh": "Antmicro 介绍面向 FPGA 的精简 OpenTitan 配置",
+                  "en": "Antmicro presents a smaller OpenTitan configuration for FPGAs"
+                },
+                "summary": {
+                  "zh": "团队介绍了 custom-tiny 配置，并说明正在推进其在开源 Yosys 和 UHDM 流程中的支持工作。",
+                  "en": "The team described the custom-tiny configuration and ongoing work to support it in the open Yosys and UHDM flow."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "yosys"
+                ],
+                "on": "2023-03-24",
+                "entity": "surelog",
+                "sources": [
+                  "antmicro-tiny"
+                ]
+              },
+              {
+                "id": "ngspice-v47",
+                "title": {
+                  "zh": "ngspice 47 发布",
+                  "en": "ngspice 47 is released"
+                },
+                "summary": {
+                  "zh": "维护者公布第 47 版的功能改进与错误修复。",
+                  "en": "The maintainers announced enhancements and bug fixes in version 47."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-08-11",
+                "entity": "ngspice",
+                "sources": [
+                  "ngspice-47-notes"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "dreamplace-report",
+                "title": {
+                  "zh": "DREAMPlace 两份摘要如何描述布局加速",
+                  "en": "How two DREAMPlace abstracts describe the speedup"
+                },
+                "summary": {
+                  "zh": "与多线程 RePlAce 比较时，DAC 论文摘要报告的全局布局加速超过 30 倍，NVIDIA 研究页面的摘要写作约 40 倍。两处表述均指作者的测试。",
+                  "en": "For global placement against multithreaded RePlAce, the DAC paper reports a speedup of over 30×. The NVIDIA Research abstract says about 40×. Both refer to the authors’ tests."
+                },
+                "source": "dreamplace-page",
+                "events": [
+                  "dreamplace-dac"
+                ]
+              },
+              {
+                "id": "chipyard-news",
+                "title": {
+                  "zh": "Chipyard 论文介绍定制系统芯片的开发流程",
+                  "en": "Chipyard paper describes a flow for custom SoCs"
+                },
+                "summary": {
+                  "zh": "Alon Amid 等人介绍了如何把硬件生成、仿真和物理实现放到一套框架中。论文首页将在线发表日列为 2020 年 5 月 22 日。",
+                  "en": "Alon Amid and colleagues describe bringing hardware generation, simulation and physical implementation together. The paper lists May 22, 2020 as its publication date."
+                },
+                "source": "chipyard-paper",
+                "events": [
+                  "chipyard-micro"
+                ]
+              },
+              {
+                "id": "sv-tools-news",
+                "title": {
+                  "zh": "Surelog 如何把设计交给其他工具",
+                  "en": "How Surelog passes designs to other tools"
+                },
+                "summary": {
+                  "zh": "Google 开源博客介绍了 Surelog 与 UHDM 的分工。前端解析 SystemVerilog，后续工具通过统一的数据模型读取设计。",
+                  "en": "The Google Open Source Blog explains how Surelog processes SystemVerilog and how downstream tools read the resulting design through UHDM."
+                },
+                "source": "sv-ecosystem",
+                "events": [
+                  "sv-chips-transfer"
+                ]
+              },
+              {
+                "id": "can-core-news",
+                "title": {
+                  "zh": "Antmicro 将开源 CAN 控制器接入定制 ASIC 流程",
+                  "en": "Antmicro adapts an open CAN controller for an ASIC flow"
+                },
+                "summary": {
+                  "zh": "团队选用了捷克理工大学 CAN FD 控制器的一个版本，并用 Migen 编写 Wishbone 接口封装，在仿真中检查集成结果。",
+                  "en": "The team selected a variant of the Czech Technical University CAN FD controller and built a Wishbone wrapper with Migen to test the integration in simulation."
+                },
+                "source": "antmicro-can",
+                "events": [
+                  "can-vhdl-integration"
+                ]
+              },
+              {
+                "id": "opentitan-fpga-news",
+                "title": {
+                  "zh": "裁剪 OpenTitan，方便在常用 FPGA 开发板上做原型",
+                  "en": "Scaling down OpenTitan for common FPGA boards"
+                },
+                "summary": {
+                  "zh": "Antmicro 介绍了如何用较小的设计测试 SystemVerilog 工具。团队将 custom-tiny 作为改进 Yosys 插件的一个测试案例。",
+                  "en": "Antmicro explains how a smaller design helps test SystemVerilog tools. The team used custom-tiny as a test case while improving its Yosys plugin."
+                },
+                "source": "antmicro-tiny",
+                "events": [
+                  "opentitan-fpga-tiny"
+                ]
+              },
+              {
+                "id": "ngspice-47-news",
+                "title": {
+                  "zh": "ngspice 团队公布第 47 版更新",
+                  "en": "ngspice team publishes version 47 update"
+                },
+                "summary": {
+                  "zh": "维护者发布了更新摘要，并引导用户查阅源码包中的 NEWS 文件以了解更多变更。",
+                  "en": "The maintainers summarized the release and pointed readers to the NEWS file in the source package for additional changes."
+                },
+                "source": "ngspice-47-notes",
+                "events": [
+                  "ngspice-v47"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ngspice": {
+              "zh": "项目档案保留了几份沿用伯克利 SPICE 目录结构的早期软件包。维护者说明，这些软件包发布时还没有使用 ngspice 这一名称。\n\n版本表给出了 ng-spice-rework-4 的确切日期。更早的软件包没有在这份档案中标明日期，因此项目首次发布的年份仍待核实。",
+              "en": "The archive preserves early packages that used Berkeley SPICE’s directory structure. The maintainers explain that these packages predate the ngspice name.\n\nThe release log dates ng-spice-rework-4 precisely. The earlier packages lack dates in this archive, leaving the year of the first release unresolved."
+            },
+            "ghdl": {
+              "zh": "GHDL 可以把设计编译为机器码，运行后输出波形，供工程师检查信号随时间的变化。\n\n在 Antmicro 的 CAN 控制器项目中，团队通过 GHDL 的 Yosys 插件将 VHDL 转成 Verilog，使原有设计能进入以 Verilog 为主的流程。",
+              "en": "GHDL can compile a design into machine code and produce waveforms for examining how signals change over time.\n\nIn a CAN controller project, Antmicro used the GHDL plugin for Yosys to translate VHDL into Verilog. This brought an existing design into a flow built around Verilog."
+            },
+            "dreamplace": {
+              "zh": "布局要同时考虑连线长度和单元密度。团队为这两项计算编写了专用算子。2019 年的论文首页列出得克萨斯大学奥斯汀分校和 NVIDIA，第一作者 Yibo Lin 当时署名为该校。",
+              "en": "Placement involves both wire length and cell density. The team wrote custom operators for these calculations. The 2019 paper lists the University of Texas at Austin and NVIDIA, with first author Yibo Lin affiliated with UT Austin."
+            },
+            "chipyard": {
+              "zh": "设计者可以用 Rocket Chip 生成处理器系统，接入加速器，再在仿真中运行软件。Chipyard 还通过 Hammer 连接物理实现流程。\n\n介绍该框架的论文在 2020 年 5 月在线发表，随后收入 IEEE Micro 的 7 月和 8 月合刊。",
+              "en": "Designers can use Rocket Chip to generate a processor system, add accelerators and run software in simulation. Chipyard also connects to physical implementation flows through Hammer.\n\nThe paper introducing the framework appeared online in May 2020 and subsequently in the July and August issue of IEEE Micro."
+            },
+            "auc-oshw": {
+              "zh": "实验室列出的 DFFRAM 用标准单元库里的触发器构建存储器。Fault 提供测试向量生成和扫描链连接等功能，CloudV 则把设计与仿真工具放到云端。\n\n实验室的论文清单还收录了 Mohamed Shalan 和 Tim Edwards 在 2020 年介绍 OpenLane 的工作。",
+              "en": "The lab lists DFFRAM, which builds memories from flip-flops in standard cell libraries. Fault provides test pattern generation and scan chain stitching. CloudV brings design and simulation tools to the cloud.\n\nThe lab’s bibliography also lists the 2020 work by Mohamed Shalan and Tim Edwards on OpenLane."
+            },
+            "surelog": {
+              "zh": "Surelog 把展开后的设计输出为 UHDM。UHDM 提供数据格式和配套程序库，其他工具可以用它们读取设计结构。\n\nAntmicro 在扩展 Yosys 的 SystemVerilog 支持时，使用了 Surelog 和 UHDM，并选用裁剪后的 OpenTitan 设计来推进测试。",
+              "en": "Surelog emits an elaborated design in UHDM. The format and its library give other tools access to the design structure.\n\nAntmicro used Surelog and UHDM to extend SystemVerilog support in Yosys and used a smaller OpenTitan design to test that work."
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version."
+            },
+            "openroad-initiative": {
+              "zh": "OpenROAD 的研发项目始于 2018 年。项目时间线把非营利组织的成立记在 2023 年 2 月，说明其职责包括长期维护、治理和技术规划。",
+              "en": "Work on OpenROAD began in 2018. The project timeline dates the formation of the nonprofit to February 2023 and describes its role in long-term support, governance and technical planning."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed."
+            },
+            "yosys": {
+              "zh": "硬件描述可以写成一段说明电路行为的代码。Yosys 教程展示了综合中的一步，运行 `proc` 命令，把过程中的逻辑转换成由多路选择器和寄存器等单元组成的网表。\n\n项目参考文献将 Yosys 的设计与实现追溯到 C. Wolf 在维也纳工业大学的本科论文。文献只给出 2013 年，未标明软件首次发布的日期。",
+              "en": "A hardware description can describe how a circuit behaves. The Yosys tutorial shows one step in synthesis. Running `proc` converts process logic into a netlist with elements such as multiplexers and registers.\n\nThe project bibliography traces the design and implementation of Yosys to a bachelor’s thesis by C. Wolf at Vienna University of Technology. It lists 2013 for the thesis and gives no date for the first software release."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+        },
+        "review": {
+          "batch": "eda-origins",
+          "base": 0,
+          "versions": {
+            "facts": "cd07cff7e227e8ab602a59be67f60e31320f6457aed6709973474733a2ba99ff",
+            "zh": "0a426ba63b86003c922f9d74ec6c5072a7e3a5b88ee0e1484a21ad265f032408",
+            "en": "a9c1cfe4c72825809240aa8d019e2a41febfb696c4698872273d384b412a23ca",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T14:40:35Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ngspice-pre",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ngspice-log",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ngspice-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ngspice-47-notes",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ghdl-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ghdl-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-pdf",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-page",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipyard-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipyard-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sv-ecosystem",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-can",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-tiny",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-bibliography",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-example",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A02 校样 d7901f34 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。"
+        }
+      }
+    ],
+    "reason": "A02 校样 d7901f34 经编辑批准，发布配对的中英文内容。"
+  },
+  "id": "c57ef16de09d687f5b0a3230644f210dc1249e18818f15bfb6f464ac11a425b9"
+}

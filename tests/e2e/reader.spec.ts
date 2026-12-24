@@ -84,7 +84,11 @@ test('timeline grouping, ascending dates, milestone selection and filter reset',
 test('wiki type links to an organization, evidence and related entries', async ({ page }) => {
   await page.goto('zh/wiki/');
   await page.locator('input[value=organization]').check();
-  await expect(page.locator('[data-entry]:visible')).toHaveCount(3);
+  const organizations = loadArchive().entities.filter((item) => item.kind === 'organization');
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(organizations.length);
+  for (const organization of organizations) {
+    await expect(page.locator('[data-entry="' + organization.id + '"]')).toBeVisible();
+  }
   await page.locator('[data-entry=fossi] a').click();
   await page.locator('.projects a[href*="/tim-ansell/"]').click();
   await expect(page.locator('h1')).toHaveText('Tim Ansell');

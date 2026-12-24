@@ -33,7 +33,7 @@ pnpm editorial history
 | approved | 已获得当前版本的批准，可显式选入发布 |
 | published | 当前版本与生效快照一致 |
 
-`tt01`、`yanqihu`、`retrosoc`、`early-silicon`、`isa`、`skywater`、`education`、`shuttles`、`physical-design` 和 `eda-history` 均可独立审核。新增批次要列出完整引用，包括实体、来源、父批次与所需指标。未列入的关联对象不会自动获批。重复引用同一 ID 只生成一份记录，同一 ID 的两个版本发生分歧时须一起更正、复核并发布。
+`tt01`、`yanqihu`、`retrosoc`、`early-silicon`、`isa`、`skywater`、`education`、`shuttles`、`physical-design` 和 `eda-history` 均可独立审核。此后批次见[审核记录](batch-log.md)。新增批次要列出完整引用，包括实体、来源、父批次与所需指标。未列入的关联对象不会自动获批。重复引用同一 ID 只生成一份记录，同一 ID 的两个版本发生分歧时须一起更正、复核并发布。
 
 ## 2　准备译稿
 

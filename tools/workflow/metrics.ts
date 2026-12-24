@@ -5,6 +5,15 @@ import { z } from 'zod';
 export const identifier = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
 export const category = z.enum(['maintenance', 'cross-module', 'core']);
 export const endpoint = z.enum(['pr', 'merge']);
+export const cohort = z.strictObject({
+  opened: z.iso.datetime(),
+  hours: z.int().positive().max(24 * 366),
+  maxRetries: z.int().nonnegative(),
+  kind: category,
+  target: endpoint,
+  goals: z.array(identifier).min(1).refine(ids => new Set(ids).size === ids.length, 'Duplicate goal ID.'),
+});
+type Cohort = z.infer<typeof cohort>;
 const interventions = ['prompt', 'correction', 'manual-rerun', 'takeover', 'approval', 'manual-merge'] as const;
 export const event = z.enum([...interventions, 'retry', 'conflict', 'blocked', 'timeout', 'cancelled', 'reverted']);
 const numberId = z.string().regex(/^[1-9]\d*$/);
@@ -25,6 +34,9 @@ export const goal = z.strictObject({
   merge: result.optional(),
 }).refine(({ pr, merge }) => !merge || (pr?.pr === merge.pr && pr.run !== merge.run),
   'A main result needs a distinct PR run for the same pull request.')
+  .refine(({ started, pr, merge }) =>
+    (!pr || Date.parse(pr.at) >= Date.parse(started)) &&
+    (!pr || !merge || Date.parse(merge.at) >= Date.parse(pr.at)), 'Evidence out of order.')
   .refine(({ pr, merge, retiredRuns }) =>
     !retiredRuns.some(id => id === pr?.run || id === merge?.run), 'Superseded run.');
 export type Goal = z.infer<typeof goal>;
@@ -60,32 +72,66 @@ export function record(item: Goal, action: string, ...evidence: string[]) {
   }
 }
 
-export function summarize(items: Goal[]) {
+function deadlineFor(batch: Cohort) {
+  return Date.parse(batch.opened) + batch.hours * 3_600_000;
+}
+
+export function checkMembership(batch: Cohort, item: Goal, writingAt?: number) {
+  if (!batch.goals.includes(item.id) || batch.kind !== item.kind || batch.target !== item.target ||
+      Date.parse(item.started) < Date.parse(batch.opened)) {
+    throw new Error('Goal is outside the registered cohort.');
+  }
+  if (writingAt !== undefined && (writingAt < Date.parse(item.started) || writingAt >= deadlineFor(batch))) {
+    throw new Error('Outside the observation window. Preserve the closed batch.');
+  }
+}
+
+export function summarize(items: Goal[], batch?: Cohort, now = Date.now()) {
+  const deadline = batch ? deadlineFor(batch) : Infinity;
+  const observing = !!batch && now < deadline;
   const seen = new Set<string>();
+  const runs = new Set<string>();
   const rows = items.map(item => {
     if (seen.has(item.id)) throw new Error('Duplicate goal ID in batch.');
     seen.add(item.id);
+    if (batch) {
+      checkMembership(batch, item);
+      for (const run of [...item.retiredRuns, item.pr?.run, item.merge?.run]) {
+        if (!run) continue;
+        if (runs.has(run)) throw new Error('A run cannot complete multiple original goals.');
+        runs.add(run);
+      }
+    }
     const human = item.events.filter(e => interventions.some(i => i === e)).length;
     const stopped = item.events.findLast(e => ['timeout', 'cancelled', 'reverted'].includes(e));
     const evidence = item[item.target];
     // A fresh PR run resolves the old block, even if main has not run yet.
     const blocked = !item.pr && item.events.includes('blocked');
-    const status = stopped ?? (evidence ? 'verified' : blocked ? 'blocked' : 'pending');
+    const retries = item.events.filter(e => e === 'retry').length;
+    const late = evidence ? Date.parse(evidence.at) >= deadline : now >= deadline;
+    const status = stopped ?? (late ? 'timeout' : evidence ? 'verified' : blocked ? 'blocked' : 'pending');
     return {
       id: item.id, kind: item.kind, target: item.target, status, human,
       pr: item.pr, merge: item.merge,
-      retries: item.events.filter(e => e === 'retry').length,
+      retries, overBudget: batch ? retries > batch.maxRetries : null,
       conflicts: item.events.filter(e => e === 'conflict').length,
       minutes: evidence ? Math.round((Date.parse(evidence.at) - Date.parse(item.started)) / 60000) : null,
     };
   });
+  const missing = batch?.goals.filter(id => !seen.has(id)) ?? [];
+  const total = rows.length + missing.length;
   const verified = rows.filter(row => row.status === 'verified');
-  const unattended = verified.filter(row => row.human === 0).length;
+  const unattended = verified.filter(row => row.human === 0 && !row.overBudget).length;
   const cohorts = new Set(rows.map(row => row.kind + '/' + row.target));
+  if (batch) cohorts.add(batch.kind + '/' + batch.target);
   return {
-    total: rows.length, verified: verified.length, unattended,
+    total, verified: verified.length, unattended,
+    observation: batch ? { opened: batch.opened, deadline: new Date(deadline).toISOString(),
+      maxRetries: batch.maxRetries, observing } : null,
+    unknown: missing.length,
     cohorts: [...cohorts],
-    unattendedRate: cohorts.size === 1 ? unattended / rows.length : null,
-    interventions: rows.reduce((n, row) => n + row.human, 0), rows,
+    unattendedRate: !observing && cohorts.size === 1 ? unattended / total : null,
+    interventions: rows.reduce((n, row) => n + row.human, 0),
+    rows: [...rows, ...missing.map(id => ({ id, status: 'unknown', human: null }))],
   };
 }

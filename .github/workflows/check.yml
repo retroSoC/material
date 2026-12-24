@@ -29,5 +29,5 @@ jobs:
           package_manager=$(node -p "require('./package.json').packageManager")
           npm install --global "$package_manager"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --only-shell chromium
       - run: pnpm check

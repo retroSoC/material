@@ -1,5 +1,7 @@
 import { fullSha, positive, read, requireState } from './authority.ts';
 import { assess } from './shadow-review.ts';
+import { createHash } from 'node:crypto';
+import { lockFingerprint } from './lock-fingerprint.ts';
 
 // A reproducible list of the actual actions used by protected workflows.
 // This is derived operational metadata. Never load a decision from this file.
@@ -48,9 +50,9 @@ function files(sha: string) {
   return map;
 }
 
-function blob(entry: Entry) {
+function blob(entry: Entry, limit = 65536) {
   requireState(entry.type === 'blob' && entry.mode === '100644' && positive(entry.size) &&
-    entry.size <= 65536 && fullSha(entry.sha), 'Unexpected object');
+    entry.size <= limit && fullSha(entry.sha), 'Unexpected object');
   const value = read('git/blobs/' + entry.sha);
   requireState(value.sha === entry.sha && value.encoding === 'base64', 'Missing data');
   const bytes = Buffer.from(value.content, 'base64');
@@ -70,9 +72,9 @@ export function report(base: string) {
   return { tree, expected: inventory(data), old: old ? blob(old) : null };
 }
 
-export function sameRemainder(before: Map<string, Entry>, after: Map<string, Entry>) {
+export function sameRemainder(before: Map<string, Entry>, after: Map<string, Entry>, except = reportPath) {
   for (const path of new Set([...before.keys(), ...after.keys()])) {
-    if (path === reportPath) continue;
+    if (path === except) continue;
     const a = before.get(path), b = after.get(path);
     if (!a || !b || a.sha !== b.sha || a.type !== b.type || a.mode !== b.mode) return false;
   }
@@ -97,17 +99,59 @@ export function reviewInventory(base: string, head: string) {
   };
 }
 
+const replayPath = 'tools/workflow/replay.ts';
+
+export function replayOnly(files: Change[], count: number) {
+  return count === 1 && files.length === 1 && files[0].filename === replayPath &&
+    files[0].status === 'modified' && !files[0].previous_filename;
+}
+
+const oldLine = "    lockSha256: hash(readFileSync('pnpm-lock.yaml')),";
+const newLine = "    lockSha256: lockFingerprint(readFileSync('pnpm-lock.yaml')),";
+const addition = "import { lockFingerprint } from './lock-fingerprint';\n";
+
+export function integrate(source: string) {
+  requireState(!source.includes('lockFingerprint') && source.split(oldLine).length === 2,
+    'Unexpected replay revision');
+  return addition + source.replace(oldLine, newLine);
+}
+
+export function replayCoverage(original: string, candidate: string, lock: Buffer) {
+  const expected = integrate(original);
+  const windows = Buffer.from(lock.toString('utf8').replaceAll('\n', '\r\n'));
+  requireState(!lock.includes(13) && lock.includes(10), 'Expected canonical lockfile');
+  const canonical = createHash('sha256').update(lock).digest('hex');
+  requireState(candidate === expected, 'Outside approved replay integration');
+  return {
+    normal: lockFingerprint(lock) === canonical && lockFingerprint(windows) === canonical,
+    rollback: candidate.slice(addition.length).replace(newLine, oldLine) === original,
+    counterexample: lockFingerprint(Buffer.concat([lock, Buffer.from('changed')])) !== canonical,
+  };
+}
+
+export function reviewReplay(base: string, head: string) {
+  const before = files(base), after = files(head);
+  const old = before.get(replayPath);
+  const candidate = after.get(replayPath);
+  const lock = before.get('pnpm-lock.yaml');
+  requireState(old && candidate && lock && sameRemainder(before, after, replayPath),
+    'Different files or missing replay evidence');
+  const bytes = Buffer.from(blob(lock, 512 * 1024));
+  return replayCoverage(blob(old), blob(candidate), bytes);
+}
+
 export type Proof = { normal: boolean; counterexample: boolean; rollback: boolean };
 
-export function authorizeInventory(state: {
+export function authorizeCategory(state: {
   files: Change[]; count: number; active: boolean; policy: string; base: string; head: string;
   expiresAt: number; open: number; ready: boolean; review: boolean; checked: number;
-}, proof: Proof) {
+}, proof: Proof, family: 'inventory' | 'replay' = 'inventory') {
   const decision = assess({
-    family: 'inventory', base: state.base, head: state.head, revision: state.policy,
+    family, base: state.base, head: state.head, revision: state.policy,
     observedAt: state.checked, validUntil: state.expiresAt, current: state.base === state.policy,
     protected: state.active, preview: state.ready, independent: state.review,
-    inScope: inventoryOnly(state.files, state.count), evidence: state.count === state.files.length,
+    inScope: family === 'replay' ? replayOnly(state.files, state.count) : inventoryOnly(state.files, state.count),
+    evidence: state.count === state.files.length,
     budget: state.open === 1, normal: proof.normal,
     counterexample: proof.counterexample, rollback: proof.rollback,
   }, state.checked);

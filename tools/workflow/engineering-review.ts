@@ -1,7 +1,7 @@
 // Read candidate files as data only. This is an independent scope and
 // regression check for the additive tools pilot, not a code sandbox.
 import { fullSha, positive, read, requireState } from './authority.ts';
-import { inventoryOnly, reviewInventory } from './automation-policy.ts';
+import { inventoryOnly, replayOnly, reviewInventory, reviewReplay } from './automation-policy.ts';
 
 type File = { filename: string; previous_filename?: string; status: string };
 export function pair(count: number, files: File[]) {
@@ -45,6 +45,9 @@ function execute() {
   const match = pair(pr.changed_files, files);
   if (inventoryOnly(files, pr.changed_files)) {
     reviewInventory(ref.base.sha, ref.head.sha);
+  } else if (replayOnly(files, pr.changed_files)) {
+    const proof = reviewReplay(ref.base.sha, ref.head.sha);
+    requireState(proof.normal && proof.rollback && proof.counterexample, 'Incomplete replay coverage');
   } else if (match) {
     reviewPair(match, ref.head.sha);
   } else {

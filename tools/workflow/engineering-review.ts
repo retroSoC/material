@@ -45,17 +45,15 @@ function execute() {
   const match = pair(pr.changed_files, files);
   if (inventoryOnly(files, pr.changed_files)) {
     reviewInventory(ref.base.sha, ref.head.sha);
-    console.log('Verified derived action inventory for ' + ref.head.sha);
-    return;
-  }
-  if (!match) {
+  } else if (match) {
+    reviewPair(match, ref.head.sha);
+  } else {
     console.log('Outside additive tools pilot. Separate review required.');
     return;
   }
-  reviewPair(match, ref.head.sha);
   const latest = read(path);
   requireState(latest.base.sha === ref.base.sha && latest.head.sha === ref.head.sha, 'PR changed');
-  console.log('Independent additive review passed for ' + ref.head.sha);
+  console.log('Independent engineering review passed for ' + ref.head.sha);
 }
 
 export function reviewPair(match: NonNullable<ReturnType<typeof pair>>, head: string) {

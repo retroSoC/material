@@ -117,12 +117,13 @@ function inspect(t: Ticket, operation: string) {
   if (operation === 'inventory') {
     const proof = reviewInventory(t.base, t.head);
     const open: Pull[] = read('pulls?base=main&state=open&per_page=100');
-    requireState(open.length < 100 && open.some(item => item.number === p.number), 'Incomplete queue');
-    const pending = open.filter(item => item.head.ref.startsWith('dev/agent-')).length;
+    const queue = open.filter(item => item.head.repo?.full_name === repo && item.head.ref.startsWith('dev/agent-'));
+    requireState(open.length < 100 && queue.length === 1 && queue[0].number === p.number &&
+      queue[0].head.sha === t.head && queue[0].base.sha === t.base, 'Incomplete queue');
     const result = authorizeInventory({
       files, count: p.changed_files, active: read('actions/workflows/material-merge.yml').state === 'active',
       policy: process.env.GITHUB_SHA!, base: t.base, head: t.head, expiresAt: t.expiresAt,
-      open: pending, ready: preview.conclusion === 'success', review: review.conclusion === 'success',
+      open: queue.length, ready: preview.conclusion === 'success', review: review.conclusion === 'success',
       checked: Date.now(),
     }, proof);
     console.log(JSON.stringify(result));

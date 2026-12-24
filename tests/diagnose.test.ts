@@ -58,18 +58,23 @@ describe('read-only preview diagnostics', () => {
 
   it('runs only trusted code with read-only access and no artifact or dependency installation', () => {
     const yaml = parse(readFileSync('.github/workflows/diagnose.yml', 'utf8'));
-    expect(yaml.permissions).toEqual({ actions: 'read', contents: 'read' });
+    expect(yaml.permissions).toEqual({ actions: 'read', contents: 'read', 'pull-requests': 'read' });
     const job = yaml.jobs.diagnose;
     expect(job.permissions).toBeUndefined();
     expect(job.if).toContain("github.ref == 'refs/heads/main'");
-    const [checkout, setup, report] = job.steps;
-    expect(job.steps).toHaveLength(3);
+    const [checkout, setup, report, engineering] = job.steps;
+    expect(job.steps).toHaveLength(4);
     expect(checkout.uses).toMatch(/^actions\/checkout@[a-f0-9]{40}$/);
     expect(checkout.with.ref).toBe('${{ github.sha }}');
     expect(checkout.with['persist-credentials']).toBe(false);
     expect(setup.uses).toMatch(/^actions\/setup-node@[a-f0-9]{40}$/);
     expect(setup.with['package-manager-cache']).toBe(false);
     expect(report.run).not.toContain('${{');
+    expect(engineering.if).toContain("github.event.workflow_run.conclusion == 'success'");
+    expect(engineering.if).toContain("github.event.workflow_run.event == 'pull_request'");
+    expect(engineering.env).toEqual({ GH_TOKEN: '${{ github.token }}', RUN_ID: '${{ github.event.workflow_run.id }}' });
+    expect(engineering.run).toBe('node tools/workflow/engineering-review.ts >> "$GITHUB_STEP_SUMMARY"');
+    expect(checkout.with['sparse-checkout']).toContain('tools/workflow/engineering-review.ts');
   });
 });
 

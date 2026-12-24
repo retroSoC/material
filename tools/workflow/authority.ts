@@ -14,10 +14,10 @@ export function requireState(ok: unknown, reason: string): asserts ok {
 
 // Avoid inheriting OIDC credentials in gh. Never print a CLI error, payload
 // or token. Return only parsed responses to the caller.
-function request(path: string, token: string | undefined, body?: object) {
+function request(path: string, token: string | undefined, body?: object, method: 'POST' | 'PUT' = 'POST') {
   requireState(token, 'Missing credential');
   const args = ['api', '--hostname', 'github.com', path];
-  if (body) args.push('--method', 'POST', '--input', '-');
+  if (body) args.push('--method', method, '--input', '-');
   const result = spawnSync('gh', args, {
     encoding: 'utf8', timeout: 15_000, maxBuffer: 8 * 1024 * 1024,
     env: { PATH: process.env.PATH, HOME: homedir(), GH_TOKEN: token, GH_PROMPT_DISABLED: '1',
@@ -57,6 +57,19 @@ export function onlyMaterial() {
   const page = JSON.parse(response.output);
   requireState(page.total_count === 1 && page.repositories.length === 1 &&
     page.repositories[0].id === 1509356844 && page.repositories[0].full_name === repo, 'Token exceeds approved repository');
+}
+
+// No bypass parameters. GitHub atomically compares the PR head and applies
+// the independent, up-to-date preview rule to the current target branch.
+export function squash(pr: number, head: string) {
+  checkContext(process.env, 'material-merge.yml');
+  requireState(positive(pr) && fullSha(head), 'Invalid merge identity');
+  const response = request('repos/' + repo + '/pulls/' + pr + '/merge', process.env.APP_TOKEN,
+    { sha: head, merge_method: 'squash' }, 'PUT');
+  requireState(response.ok, 'GitHub refused merge');
+  const result = JSON.parse(response.output);
+  requireState(result.merged === true && fullSha(result.sha), 'Unconfirmed merge');
+  return result.sha;
 }
 
 export function checkContext(env: NodeJS.ProcessEnv, workflow: string) {

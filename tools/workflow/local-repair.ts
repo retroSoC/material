@@ -3,6 +3,8 @@ import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFile
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { failure, repair, Stop, type Step, type Generator, type Attempt } from './repair';
+import { allowedOutput } from './generated';
+export { allowedOutput } from './generated';
 
 const scripts: Record<Step, string[]> = {
   install: ['install', '--offline', '--frozen-lockfile'],
@@ -17,17 +19,6 @@ Run once per revision in a trusted, clean local dev/ checkout with cached depend
 Regenerate only the selected tracked outputs in a disposable clone. After pnpm check
 passes, apply the verified diff locally for review. No staging, commits or remote calls.
 Review .cache/workflow/repair/<sha>.jsonl for the attempt history. Timeout: 10 minutes.`;
-
-const schema = 'schemas/archive.schema.json';
-const migration = new Set([
-  'docs/migration-report.md', 'data/library/manifest.json', 'data/library/review.json',
-  'data/library/mapping.tsv', ...['account', 'context', 'detail', 'entries', 'measurements',
-    'metric', 'milestone', 'sources', 'tapeout'].map(name => 'data/library/' + name + '.jsonl'),
-]);
-
-export function allowedOutput(path: string, generator: Generator) {
-  return generator === 'schema' ? path === schema : migration.has(path);
-}
 
 // pnpm launches nested processes. Bound output in memory and stop only this
 // invocation's process tree before discarding the checkout.

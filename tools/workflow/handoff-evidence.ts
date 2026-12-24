@@ -118,17 +118,18 @@ export function prepareRelease(observed: ReturnType<typeof observeHandoff>, expe
 if (import.meta.main) {
   const [task, pr, scope, attempts, flag, expected, ...extra] = process.argv.slice(2);
   if (task === '--help') {
-    console.log('pnpm exec tsx tools/workflow/handoff-evidence.ts <task> <pr> <schema|migration|both> <1|2> [--release <full-head>]');
-    console.log('Read-only by default. Only --release dispatches a ten-minute reservation on dev/agent-<task>. Stop local writing before release and check the workflow result before resuming.');
+    console.log('pnpm exec tsx tools/workflow/handoff-evidence.ts <task> <pr> <schema|migration|both> <1|2> [--release|--repair <full-head>]');
+    console.log('Read-only by default. Stop local writing before either ten-minute dispatch. --release only reserves. --repair permits one checked commit for a failed, generated-only PR. Verify remote progress before resuming.');
   } else {
     try {
-      if (extra.length || (flag !== undefined && (flag !== '--release' || !expected))) throw new Error();
+      if (extra.length || (flag !== undefined && (!['--release', '--repair'].includes(flag) || !expected))) throw new Error();
       requireLocalContext(process.env);
       const evidence = observeHandoff({ task, pr: Number(pr), scope, attempts: Number(attempts) }, reader);
-      if (flag === '--release') {
+      if (flag) {
         const release = prepareRelease(evidence, expected);
         console.log(read('gh', 'workflow', 'run', 'material-writer.yml', '--repo', 'github.com/' + repository,
-          '--ref', 'main', '-f', 'operation=handoff', '-f', 'release=' + JSON.stringify(release)));
+          '--ref', 'main', '-f', flag === '--repair' ? 'operation=repair' : 'operation=handoff',
+          '-f', 'release=' + JSON.stringify(release)));
       } else console.log(JSON.stringify(evidence));
     } catch {
       console.error('Handoff unavailable. Check local changes, branch tracking, PR ownership, main and requested scope.');

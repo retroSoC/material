@@ -1,8 +1,9 @@
 // This module is checked out from protected main. It never imports a
 // candidate module, accepts log instructions or executes repository scripts.
 import { fullSha, onlyMaterial, operator, positive, read, repo, requireState,
-  squash, verifyOperator } from './authority.ts';
+  squash, verifyLive, verifyOperator } from './authority.ts';
 import { pair, reviewPair } from './engineering-review.ts';
+import { authorizeInventory, inventoryOnly, reviewInventory } from './automation-policy.ts';
 
 export type Ticket = {
   repository: string; target: string; pr: number; base: string; head: string;
@@ -92,11 +93,14 @@ function jobs(id: number): Job[] {
   return page.jobs;
 }
 
-function inspect(t: Ticket) {
+function inspect(t: Ticket, operation: string) {
   const path = 'pulls/' + t.pr;
   const p: Pull = read(path);
   bindPull(t, p);
-  reviewPair(engineeringFiles(p.changed_files, read(path + '/files?per_page=100')), t.head);
+  const files: File[] = read(path + '/files?per_page=100');
+  if (operation === 'exact') reviewPair(engineeringFiles(p.changed_files, files), t.head);
+  else requireState(operation === 'inventory' && inventoryOnly(files, p.changed_files) &&
+    p.head.ref === 'dev/agent-inventory-' + t.base.slice(0, 12), 'Outside inventory scope');
   const merge = read('commits/pull/' + t.pr + '/merge');
   requireState(merge.sha === p.merge_commit_sha && merge.parents.length === 2 &&
     merge.parents[0].sha === t.base && merge.parents[1].sha === t.head, 'Stale merge tree');
@@ -110,6 +114,19 @@ function inspect(t: Ticket) {
     ['APPROVED', 'COMMENTED', 'DISMISSED'].includes(item.state)), 'Outstanding review objection');
   const statuses = read('commits/' + t.head + '/status?per_page=100');
   requireState(statuses.total_count === 0, 'Unexpected commit status');
+  if (operation === 'inventory') {
+    const proof = reviewInventory(t.base, t.head);
+    const open: Pull[] = read('pulls?base=main&state=open&per_page=100');
+    requireState(open.length < 100 && open.some(item => item.number === p.number), 'Incomplete queue');
+    const pending = open.filter(item => item.head.ref.startsWith('dev/agent-')).length;
+    const result = authorizeInventory({
+      files, count: p.changed_files, active: read('actions/workflows/material-merge.yml').state === 'active',
+      policy: process.env.GITHUB_SHA!, base: t.base, head: t.head, expiresAt: t.expiresAt,
+      open: pending, ready: preview.conclusion === 'success', review: review.conclusion === 'success',
+      checked: Date.now(),
+    }, proof);
+    console.log(JSON.stringify(result));
+  }
   return { tree: merge.commit.tree.sha, merge: merge.sha };
 }
 
@@ -119,12 +136,13 @@ function execute(mode: string) {
   verifyOperator(workflow);
   const t = parseTicket(process.env.TICKET!, process.env.GITHUB_SHA!);
   console.log('Checking PR ' + t.pr + ' at ' + t.head + ' against ' + t.base);
-  const { tree, merge } = inspect(t);
+  const { tree, merge } = inspect(t, process.env.OPERATION ?? '');
   requireState(fullSha(tree), 'Missing test tree');
   if (mode === 'preflight') return;
   onlyMaterial();
   verifyOperator(workflow);
   const current = read('pulls/' + t.pr);
+  verifyLive(workflow);
   bindPull(t, current);
   requireState(current.merge_commit_sha === merge, 'Stale merge tree');
   const merged = squash(t.pr, t.head);

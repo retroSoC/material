@@ -109,6 +109,17 @@ export function requireDeniedProbeRules() {
   return name;
 }
 
+export function activeRun(flow: { state: string; updated_at: string },
+  run: { status: string; created_at: string }) {
+  requireState(flow.state === 'active' && run.status === 'in_progress' &&
+    Date.parse(flow.updated_at) < Date.parse(run.created_at), 'Workflow stopped or replaced');
+}
+
+export function verifyLive(workflow: string) {
+  const run = read('actions/runs/' + process.env.GITHUB_RUN_ID);
+  activeRun(read('actions/workflows/' + workflow), run);
+}
+
 export function verifyOperator(workflow: string) {
   const env = process.env;
   checkContext(env, workflow);
@@ -119,7 +130,7 @@ export function verifyOperator(workflow: string) {
   requireState(run.event === 'workflow_dispatch' && run.run_attempt === 1 && run.status === 'in_progress' &&
     run.actor?.id === operator && run.head_branch === 'main' && run.head_sha === env.GITHUB_SHA &&
     run.path === '.github/workflows/' + workflow && age >= 0 && age < 15 * 60_000, 'Stale workflow run');
-  requireState(read('actions/workflows/' + workflow).state === 'active', 'Workflow disabled');
+  activeRun(read('actions/workflows/' + workflow), run);
   verifyMain(read('rules/branches/main'));
   requireState(read('branches/main').commit.sha === env.GITHUB_SHA, 'Base changed');
 }

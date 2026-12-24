@@ -1,6 +1,7 @@
 // Read candidate files as data only. This is an independent scope and
 // regression check for the additive tools pilot, not a code sandbox.
 import { fullSha, positive, read, requireState } from './authority.ts';
+import { inventoryOnly, reviewInventory } from './automation-policy.ts';
 
 type File = { filename: string; previous_filename?: string; status: string };
 export function pair(count: number, files: File[]) {
@@ -42,6 +43,11 @@ function execute() {
   const files = read(path + '/files?per_page=100');
   requireState(Array.isArray(files) && files.length === Math.min(pr.changed_files, 100), 'Incomplete PR files');
   const match = pair(pr.changed_files, files);
+  if (inventoryOnly(files, pr.changed_files)) {
+    reviewInventory(ref.base.sha, ref.head.sha);
+    console.log('Verified derived action inventory for ' + ref.head.sha);
+    return;
+  }
   if (!match) {
     console.log('Outside additive tools pilot. Separate review required.');
     return;

@@ -1,7 +1,7 @@
 import { appendFileSync } from 'node:fs';
 import { createTaskRef, fullSha, onlyMaterial, operator, positive, read, repo, requireState,
   requireDeniedProbeRules, requireTaskRules,
-  verifyDeniedProbe, verifyOperator } from './authority.ts';
+  verifyDeniedProbe, verifyLive, verifyOperator } from './authority.ts';
 
 export type Release = {
   task: string; pr: number; head: string; base: string; scope: 'schema' | 'migration' | 'both';
@@ -54,6 +54,7 @@ function execute(mode: string) {
   // GitHub creates a unique ref once, across jobs and across machines. A
   // duplicate handoff cannot reacquire the same PR head or refresh its budget.
   requireState(read('branches/main').commit.sha === GITHUB_SHA, 'Branch moved during preflight');
+  verifyLive('material-writer.yml');
   if (release) matchRelease(release, read('pulls/' + release.pr));
   createTaskRef(name, release?.head ?? GITHUB_SHA);
   const result = probe ? 'Probe collected. Verify both rules locally with node tools/workflow/verify-probe.ts ' + GITHUB_RUN_ID :

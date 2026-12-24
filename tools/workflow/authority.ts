@@ -12,6 +12,13 @@ export function requireState(ok: unknown, reason: string): asserts ok {
   if (!ok) throw new Error(reason);
 }
 
+// The create-ref REST endpoint may report the rule detail without the
+// GH013 prefix used by git push. An arbitrary 403/422 is not proof.
+export function refusedCreation(status: number | null, response: string) {
+  return status !== null && status !== 0 &&
+    /\bGH013\b|repository rule violations?\b|cannot create ref due to creations being restricted\b/i.test(response);
+}
+
 // Avoid inheriting OIDC credentials in gh. Never print a CLI error, payload
 // or token. Return only parsed responses to the caller.
 function request(path: string, token: string | undefined, body?: object) {
@@ -24,7 +31,7 @@ function request(path: string, token: string | undefined, body?: object) {
       GH_NO_UPDATE_NOTIFIER: '1' },
     input: body ? JSON.stringify(body) : undefined,
   });
-  const denied = !result.error && result.status !== 0 && /GH013|[Rr]epository rule violations/.test(result.stderr + result.stdout);
+  const denied = !result.error && refusedCreation(result.status, result.stderr + result.stdout);
   return { ok: result.status === 0 && !result.error, denied, output: result.stdout };
 }
 
@@ -111,4 +118,5 @@ export function verifyDeniedProbe() {
   const ref = 'refs/heads/' + requireDeniedProbeRules();
   const response = request('repos/' + repo + '/git/refs', env.APP_TOKEN, { ref, sha: env.GITHUB_SHA });
   requireState(response.denied, 'Expected an explicit ruleset refusal on a non-task ref');
+  console.log('GitHub refused the non-task branch under the creation rule.');
 }

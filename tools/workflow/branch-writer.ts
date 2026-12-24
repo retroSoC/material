@@ -67,6 +67,10 @@ if (import.meta.main) {
     execute(process.argv[2]);
   } catch (error) {
     // Do not relay GitHub response bodies, ticket data or environment values.
+    const reasons = ['Expected an explicit ruleset refusal on a non-task ref',
+      'Reservation refused or already claimed', 'Reservation mismatch', 'Cannot verify repository state',
+      'Branch moved during preflight', 'Task identity, scope or revision changed', 'Invalid release'];
+    if (error instanceof Error && reasons.includes(error.message)) console.error(error.message);
     console.error('Writer stopped. Verify run eligibility, branch rules, ownership and reservation state.');
     process.exitCode = 1;
   }

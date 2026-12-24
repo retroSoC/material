@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { checkContext, operator, repo, verifyMain } from '../tools/workflow/authority';
+import { checkContext, operator, refusedCreation, repo, verifyMain } from '../tools/workflow/authority';
 import { matchRelease, parseRelease } from '../tools/workflow/branch-writer';
 import { prepareRelease } from '../tools/workflow/handoff-evidence';
 
@@ -23,6 +23,16 @@ const context = {
 };
 
 describe('protected dispatch', () => {
+  it('distinguishes a GitHub creation restriction from an unrelated API failure', () => {
+    const restricted = 'Cannot create ref due to creations being restricted.';
+    for (const message of [restricted, 'GH013: Repository rule violations found', 'Repository rule violation']) {
+      expect(refusedCreation(1, message)).toBe(true);
+    }
+    for (const message of ['HTTP 422: Reference already exists', 'HTTP 403: Resource not accessible',
+      'HTTP 401: Bad credentials', 'timeout', 'GH0130']) expect(refusedCreation(1, message)).toBe(false);
+    for (const status of [0, null]) expect(refusedCreation(status, restricted)).toBe(false);
+  });
+
   it('rejects alternate callers, retries, different workflows and unprotected refs', () => {
     checkContext(context, workflow);
     for (const change of [

@@ -73,6 +73,6 @@ test('all linked preview pages are reachable, fit the viewport and have language
       if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }
-  expect(visited.size).toBe(86);
+  expect(visited.size).toBe(88);
   expect(errors).toEqual([]);
 });

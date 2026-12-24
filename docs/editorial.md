@@ -91,7 +91,7 @@ pnpm build:public
 
 每次成功变更须将新增的历史文件和相应审核记录一起纳入 Git 评审。历史文件包含当次选择的完整快照、版本、时间、理由和上一条记录的指纹。回放会按顺序检查引用与批准。历史指纹用于发现变动，不能代替 Git 评审。
 
-构建从过滤后的独立目录一次生成双语 HTML、Pagefind 索引、分语言的 `search.json` 快速检索文件、`zh/feed.xml` 和 `en/feed.xml`、`api/v1/archive.json`、`sitemap.xml` 以及 `manifest.json`。只保留当前有效记录，输出不附带审核人的签核信息或旧版本。`SITE_ORIGIN` 控制订阅与站点地图的源站，默认使用本机地址。`SITE_BASE` 可指定 `/material/` 等路径。正式部署前须设置实际地址。
+构建从过滤后的独立目录一次生成双语 HTML、Pagefind 索引、分语言的 `search.json` 快速检索文件、[三种格式的订阅、分组导出和双语站点地图](data-services.md)以及 `manifest.json`。只保留当前有效记录，输出不附带审核人的签核信息或旧版本。`SITE_ORIGIN` 控制订阅与站点地图的源站，默认使用本机地址。`SITE_BASE` 可指定 `/material/` 等路径。正式部署前须设置实际地址。
 
 ## 5　更正、撤回与恢复
 

@@ -49,7 +49,7 @@ const Content = story && (await render(story)).Content;
         {entity && <><Icon name="layers" />{zh?entityKinds[entity.kind].zh:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind]}</>}
       </div>
       <h1 data-pagefind-meta={entity ? 'aliases[data-aliases]' : undefined}
-        data-aliases={entity?.aliases.join(' ')}>{title}</h1>
+        data-aliases={entity && [...new Set([entity.name.zh,entity.name.en,...entity.aliases])].join(' ')}>{title}</h1>
       {report && <div class="byline-report"><span>{source(report.source).author}</span>
         <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{zh?'阅读原文':'Read original'} <Icon name="external" size={14}/></a></div>}
       {entity && <div class="aliases">{entity.aliases.filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}

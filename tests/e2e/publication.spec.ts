@@ -4,6 +4,7 @@ import { join, relative, resolve } from 'node:path';
 import { fixture } from '../editorial-fixture';
 import { candidates } from '../../tools/editorial/review';
 import { materialize } from '../../tools/editorial/output';
+import { siteAddress } from '../../tools/editorial/distribution';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 const host = 'https://edition.test' + base;
@@ -24,6 +25,21 @@ async function browserSearch(page: Page, lang: string, query: string) {
   );
 }
 
+async function serve(page: Page, out: string) {
+  // Serve a disposable output tree only, under the same base as CI.
+  await page.route('https://edition.test/**', async (route) => {
+    const url = new URL(route.request().url());
+    let path = url.pathname.slice(base.length + 1);
+    if (!path || path.endsWith('/')) path += 'index.html';
+    const target = resolve(out, path);
+    if (!url.pathname.startsWith(base + '/') || relative(out, target).startsWith('..') || !existsSync(target)) {
+      await route.fulfill({ status: 404, body: 'Not found' });
+      return;
+    }
+    await route.fulfill({ path: target, headers: { 'Cache-Control': 'no-store' } });
+  });
+}
+
 test('only approved snapshots reach the bilingual release, including real Pagefind results', async ({
   page,
 }) => {
@@ -33,22 +49,11 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
   const file = (name: string) => join(out, name);
   const manifest = () => JSON.parse(read(file('manifest.json')));
   try {
-    // Serve a disposable output tree only, under the same base as CI.
-    await page.route('https://edition.test/**', async (route) => {
-      const url = new URL(route.request().url());
-      let path = url.pathname.slice(base.length + 1);
-      if (!path || path.endsWith('/')) path += 'index.html';
-      const target = resolve(out, path);
-      if (
-        !url.pathname.startsWith(base + '/') ||
-        relative(out, target).startsWith('..') ||
-        !existsSync(target)
-      ) {
-        await route.fulfill({ status: 404, body: 'Not found' });
-        return;
-      }
-      await route.fulfill({ path: target, headers: { 'Cache-Control': 'no-store' } });
-    });
+    await serve(page, out);
+    // Use a unique, searchable word in both translations of a withheld draft.
+    const sentinel = 'unlistedquartzfixture';
+    f.change('data/news.yaml', '开发者谈 retroSoC', '开发者谈 ' + sentinel + ' retroSoC');
+    f.change('data/news.yaml', 'Developer outlines', 'Developer ' + sentinel + ' outlines');
     // A source consultation alone publishes nothing.
     await materialize(f.root);
     expect(manifest().records).toEqual([]);
@@ -58,15 +63,16 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.decide('yanqihu');
     const first = candidates(f.root, f.state(), ['tt01', 'yanqihu'], 'Fixture release');
     await materialize(f.root, first);
-    expect(manifest().pages.length).toBe(26);
+    expect(manifest().pages.length).toBe(28);
     expect(manifest().records).not.toContain('retrosoc');
     expect(existsSync(file('illustrations/retrosoc.svg'))).toBe(false);
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
     const visible = files
-      .filter((s) => /\.(json|html|xml)$/.test(s))
+      .filter((s) => /\.(jsonl?|csv|html|xml|js|svg)$/.test(s))
       .map((s) => read(file(s)))
       .join('\n');
     for (const marker of [
+      sentinel,
       'Fixture editor',
       'Fixture approval note',
       '1889856202001273007',
@@ -79,6 +85,11 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     for (const lang of ['zh', 'en']) {
       expect(read(file(lang + '/feed.xml'))).toContain('tt01-on-mpw7');
       expect(await browserSearch(page, lang, 'retroSoC')).toEqual([]);
+      expect(await browserSearch(page, lang, sentinel)).toEqual([]);
+      await page.locator('.launch-search').click();
+      await page.locator('#lookup-query').fill('1889856202001273007');
+      await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
+      await expect(page.locator('#lookup a')).toHaveCount(0);
       const hits = await browserSearch(page, lang, 'TT01');
       expect(hits.some((url) => url.includes(lang + '/wiki/tiny-tapeout/'))).toBe(true);
       const alias = await browserSearch(page, lang, 'YQH');
@@ -101,7 +112,12 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
     expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
-    expect(manifest().pages.length).toBe(32);
+    expect(manifest().pages.length).toBe(34);
+    for (const lang of ['zh', 'en']) {
+      expect(
+        (await browserSearch(page, lang, sentinel)).some((path) => path.endsWith('/news/retrosoc-tt10/')),
+      ).toBe(true);
+    }
     expect(manifest().records.filter((id: string) => id === 'shuttle-list')).toHaveLength(1);
 
     // Withdrawal of shared evidence must rebuild every derived surface.
@@ -111,19 +127,26 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       editor: 'Fixture editor',
       reason: 'Source retracted',
     });
-    expect(manifest().pages.length).toBe(18);
+    expect(manifest().pages.length).toBe(20);
     expect(manifest().revision).toBe(3);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
     expect(read(file('sitemap.xml'))).not.toMatch(/tiny-tapeout|retrosoc/i);
+    for (const filename of ['entities.csv', 'events.jsonl', 'projects.json', 'news.json']) {
+      expect(read(file('api/v1/' + filename))).not.toMatch(/tt01|retrosoc|9876/i);
+    }
     for (const lang of ['zh', 'en']) {
-      const index=read(file(lang+'/search.json'));
+      const index = read(file(lang + '/search.json'));
       expect(index).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
       expect(index).toContain('xiangshan');
     }
     for (const lang of ['zh', 'en']) {
+      expect(await browserSearch(page, lang, sentinel)).toEqual([]);
       expect(existsSync(file(lang + '/wiki/tiny-tapeout/index.html'))).toBe(false);
       expect(existsSync(file(lang + '/news/retrosoc-tt10/index.html'))).toBe(false);
       expect(read(file(lang + '/feed.xml'))).not.toMatch(/tt01|retrosoc/i);
+      expect(read(file(lang + '/atom.xml'))).not.toMatch(/tt01|retrosoc/i);
+      expect(read(file(lang + '/feed.json'))).not.toMatch(/tt01|retrosoc/i);
+      expect(existsSync(file(lang + '/feeds/project/tiny-tapeout/'))).toBe(false);
       expect(await browserSearch(page, lang, 'TT01')).toEqual([]);
       expect(await browserSearch(page, lang, 'retroSoC')).toEqual([]);
       expect((await browserSearch(page, lang, 'XiangShan')).length).toBeGreaterThan(0);
@@ -137,6 +160,76 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(manifest().pages).toEqual([]);
     expect(existsSync(file('pagefind'))).toBe(false);
     expect(existsSync(file('en/index.html'))).toBe(false);
+    expect(existsSync(file('zh/feed.xml'))).toBe(false);
+  } finally {
+    f.cleanup();
+  }
+});
+
+test('published search, subscription scopes and language links agree on the project base', async ({ page }) => {
+  test.setTimeout(90000);
+  const f = fixture();
+  try {
+    const names = ['tt01', 'yanqihu', 'isa', 'education'];
+    for (const name of names) f.decide(name);
+    const { out } = await materialize(f.root, candidates(f.root, f.state(), names, 'Bilingual search fixture'));
+    await serve(page, out);
+    const { site } = siteAddress();
+    const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
+    const documents = files
+      .filter((name) => name.endsWith('.xml'))
+      .map((name) => [name, read(join(out, name))]);
+    const errors = await page.evaluate((documents) => {
+      const parser = new DOMParser();
+      return documents.flatMap(([name, text]) => {
+        const doc = parser.parseFromString(text, 'application/xml');
+        const expected = name.endsWith('sitemap.xml') ? 'urlset' : name.endsWith('atom.xml') ? 'feed' : 'rss';
+        return doc.querySelector('parsererror') || doc.documentElement.localName !== expected ? [name] : [];
+      });
+    }, documents);
+    expect(errors).toEqual([]);
+    for (const lang of ['zh', 'en']) {
+      for (const [query, id] of [
+        ['香山', 'xiangshan'],
+        ['XiangShan', 'xiangshan'],
+        ['一生一芯', 'ysyx'],
+        ['YSYX', 'ysyx'],
+        ['TT01', 'tiny-tapeout'],
+        ['RISC-V', 'risc-v'],
+      ]) {
+        const hits = await browserSearch(page, lang, query);
+        expect(
+          hits.filter((url) => url === base + '/' + lang + '/wiki/' + id + '/'),
+          lang + query,
+        ).toHaveLength(1);
+      }
+      await page.goto(host + '/' + lang + '/resources/');
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + lang + '/resources/');
+      for (const peer of ['zh', 'en']) {
+        await expect(page.locator('link[hreflang="' + peer + '"]')).toHaveAttribute(
+          'href',
+          site + peer + '/resources/',
+        );
+      }
+      await expect(page.locator('link[rel=alternate][type]')).toHaveCount(3);
+      const prefix = base + '/' + lang + '/feeds/project/tiny-tapeout/';
+      await page.locator('#channel').selectOption(prefix);
+      await expect(page.locator('#feed-count')).toHaveText('1');
+      for (const file of ['feed.xml', 'atom.xml', 'feed.json']) {
+        await expect(page.locator('[data-format="' + file + '"] a')).toHaveAttribute('href', prefix + file);
+        expect(read(join(out, lang, 'feeds/project/tiny-tapeout', file))).toContain(
+          site + lang + '/news/tt01-on-mpw7/',
+        );
+      }
+      await page.locator('.launch-search').click();
+      await page.locator('#lookup-query').fill('152');
+      await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
+      await expect(page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]')).toHaveCount(1);
+      await page.locator('#lookup-query').fill('TT01');
+      await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
+      await expect(page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]')).toHaveCount(1);
+      await expect(page.locator('#lookup a[href$="/news/tt01-on-mpw7/"]')).toHaveCount(1);
+    }
   } finally {
     f.cleanup();
   }

@@ -1,0 +1,97 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive } from '../lib/catalog';
+import { base,href } from '../lib/i18n';
+import { published } from '../lib/edition';
+import { channels,formats } from '../lib/subscriptions';
+import Icon from './Icon';
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const list=channels(archive,lang);
+const feeds=list.map(item=>({...item,prefix:href(lang)+item.directory}));
+const datasets=[
+  {name:'entities',title:zh?'百科条目':'Wiki entries',count:archive.entities.length,formats:['json','csv','jsonl']},
+  {name:'events',title:zh?'历史事件':'Events',count:archive.events.length,formats:['json','csv','jsonl']},
+  {name:'news',title:zh?'新闻报道':'Reports',count:archive.news.length,formats:['json']},
+  {name:'sources',title:zh?'原始来源':'Sources',count:archive.sources.length,formats:['json']},
+  {name:'archive',title:zh?'完整双语数据':'Bilingual archive',count:null,formats:['json']},
+];
+---
+<div class="resources">
+  <header class="page-heading"><div>
+    <h1>{zh?'订阅与数据下载':'Feeds & downloads'}</h1>
+    <p>{zh?'选择关注的内容，或下载保留原始出处的双语数据。':'Follow a topic or download bilingual records with their sources.'}</p>
+  </div></header>
+  {!published && <p class="notice">{zh?'这是编辑预览。以下为待审内容，正式订阅地址和数据下载将在审核发布后开放。':'Editorial preview. Feed addresses and downloads become available after approval and publication.'}</p>}
+  <div class="resources-grid">
+    <section>
+      <h2><Icon name="feed"/>{zh?'新闻订阅':'News feeds'}</h2>
+      <p>{zh?'选择项目或技术分类，将订阅地址添加到阅读器。':'Choose a project or topic, then add the feed URL to your reader.'}</p>
+      <label for="channel">{zh?'订阅范围':'Coverage'}</label>
+      <select id="channel">
+        <option value={feeds[0].prefix} data-count={feeds[0].reports.length}>{feeds[0].label}</option>
+        {['project','topic'].map(group=>
+          <optgroup label={group==='project'?(zh?'按项目':'Projects'):(zh?'按技术分类':'Topics')}>
+            {feeds.filter(s=>s.type===group).map(s=><option value={s.prefix} data-count={s.reports.length}>{s.label}</option>)}
+          </optgroup>)}
+      </select>
+      <small aria-live="polite"><span id="feed-count">{feeds[0].reports.length}</span> {zh?'篇报道':'reports'}</small>
+      <ul>
+        {formats.map(f=><li data-format={f.file}>
+          <strong>{f.name}</strong>
+          {published ? <><a href={feeds[0].prefix+f.file}>{zh?'打开':'Open'} <Icon name="external" size={13}/></a>
+          <button class="outline" type="button">{zh?'复制地址':'Copy URL'}</button></> : <span>{zh?'待发布':'Not published'}</span>}
+        </li>)}
+      </ul>
+    </section>
+    <section>
+      <h2><Icon name="layers"/>{zh?'数据集':'Datasets'}</h2>
+      <p>{zh?'同一条记录的两种语言共用 ID。每份数据保留版本、更新时间和来源。':'Both languages share a stable ID. Exports include versions, update times and provenance.'}</p>
+      <ul>
+        {datasets.map(set=><li>
+          <strong>{set.title} <small>{set.count}</small></strong>
+          {set.formats.map(ext=>published?<a download href={base+'/api/v1/'+set.name+'.'+ext}>{ext.toUpperCase()}</a>:<span>{ext.toUpperCase()}</span>)}
+        </li>)}
+      </ul>
+      {published && <a class="more" href={base+'/manifest.json'}>{zh?'查看发布清单':'Release manifest'}<Icon name="arrow" size={15}/></a>}
+    </section>
+  </div>
+</div>
+<script>
+  const select=document.querySelector<HTMLSelectElement>('#channel')!;
+  const zh=document.documentElement.lang==='zh';
+  function update(){
+    document.querySelector('#feed-count')!.textContent=select.selectedOptions[0]?.dataset.count??'0';
+    for(const item of document.querySelectorAll<HTMLElement>('[data-format]')){
+      const link=item.querySelector('a');
+      if(link)link.href=select.value+item.dataset.format;
+    }
+  }
+  select.addEventListener('change',update);
+  window.addEventListener('pageshow',update);
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-format] button')){
+    button.addEventListener('click',async()=>{
+      const link=button.parentElement!.querySelector('a')!.href;
+      try {
+        await navigator.clipboard.writeText(link);
+        button.textContent=zh?'已复制':'Copied';
+        setTimeout(()=>{button.textContent=zh?'复制地址':'Copy URL'},1600);
+      } catch {window.prompt(zh?'复制订阅地址':'Copy feed URL',link)}
+    });
+  }
+</script>
+<style>
+  .resources-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,90px); margin-top:40px }
+  section { min-width:0; border-top:2px solid var(--ink); padding-top:22px }
+  section p { color:var(--muted);margin:12px 0 22px;line-height:1.8;font-size:15px }
+  label { display:block;font-size:13px;font-weight:700;margin-bottom:6px }
+  select { width:100%;background:white;padding:11px 15px;border:1px solid var(--border);border-radius:8px }
+  small,li span { font-size:13px;color:var(--muted) }
+  select + small {display:block;margin:8px 0 18px}
+  li { min-height:65px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;padding:12px 0 }
+  strong { margin-right:auto; font-size:16px }
+  strong small { margin-left:6px;font-family:var(--mono) }
+  li a { font-family:var(--mono);font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px }
+  .more {margin-top:22px}
+  @media(max-width:800px){.resources-grid{grid-template-columns:1fr}li{gap:10px}strong{font-size:14px}li a,li span{font-size:12px}}
+</style>

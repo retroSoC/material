@@ -1184,3 +1184,11 @@ nav a {
 .timeline .years[hidden] + .results {
   grid-column: 1 / -1;
 }
+
+.page-heading .browse-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; flex:none }
+.page-heading .browse-actions button { margin:0 }
+@media(max-width:700px) {
+  .page-heading .browse-actions { grid-area:1/2 }
+  .page-heading .browse-actions .outline { padding:6px 9px; gap:5px }
+}
+@media(max-width:360px) { .page-heading .browse-actions svg { display:none } }

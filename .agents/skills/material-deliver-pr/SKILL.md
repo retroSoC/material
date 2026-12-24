@@ -23,4 +23,6 @@ Stop at draft during the pilot. A human decision to merge must cover this PR and
 
 ## Local pilot metrics
 
+Before a new comparison batch starts, register its original goal IDs once using `pnpm workflow cohort <new-batch> <kind> <target> <hours> <max-retries-per-goal> <goal> [goal ...]`. Use one category and endpoint. Keep subtask and retry evidence under the original ID. Preserve unknown records in the denominator. Check the observation deadline and resource ceiling before a retry. Treat earlier unregistered runs as descriptive samples only. Do not infer zero interventions from missing records.
+
 For an active measurement batch, use `pnpm workflow --help` for arguments. One owner records one opaque ID per original goal. Set the target to merge for end-to-end delivery. Record each human correction, approval and takeover, including a manual merge. Record the PR SHA only after verifying its checks, and the merge SHA only after main passes. On a new push or invalidated result, immediately record `blocked` before waiting. This retires prior run IDs. Use only the current verified SHA, PR number and distinct PR and main run IDs. Recording results never substitutes for checking GitHub. Keep cancellations, timeouts and reverts in the batch. Do not upload local observations.

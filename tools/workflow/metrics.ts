@@ -68,7 +68,9 @@ export function summarize(items: Goal[]) {
     const human = item.events.filter(e => interventions.some(i => i === e)).length;
     const stopped = item.events.findLast(e => ['timeout', 'cancelled', 'reverted'].includes(e));
     const evidence = item[item.target];
-    const status = stopped ?? (evidence ? 'verified' : item.events.includes('blocked') ? 'blocked' : 'pending');
+    // A fresh PR run resolves the old block, even if main has not run yet.
+    const blocked = !item.pr && item.events.includes('blocked');
+    const status = stopped ?? (evidence ? 'verified' : blocked ? 'blocked' : 'pending');
     return {
       id: item.id, kind: item.kind, target: item.target, status, human,
       pr: item.pr, merge: item.merge,

@@ -136,7 +136,9 @@ describe('local pilot observations', () => {
     record(item, 'blocked');
     expect(summarize([item]).rows[0].status).toBe('blocked');
     record(item, 'pr', sha, '1', '14');
+    expect(summarize([item]).rows[0].status).toBe('pending');
     record(item, 'merge', 'e'.repeat(40), '1', '15');
+    expect(summarize([item]).rows[0].status).toBe('verified');
     record(item, 'reverted');
     expect(summarize([item]).unattended).toBe(0);
     expect(() => identifier.parse('../outside')).toThrow();

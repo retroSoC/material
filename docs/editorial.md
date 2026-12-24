@@ -58,6 +58,8 @@ pnpm editorial status
 
 ## 3　编辑审核
 
+A06 至 E02 的本轮清单由维护者预先授权逐批自动批准。受托助手以 `Codex (delegated)` 署名，在 `reason` 中注明授权、核验范围和校样指纹。时间记录实际作出决定的时刻。此前的个人签核保持原样。授权只覆盖这份清单，未经证实的主张仍须留档。逐批证据、双语、原帖身份、版本匹配、独立代码审查和部署验证仍须完成。
+
 ```sh
 pnpm editorial review tt01
 ```
@@ -66,7 +68,7 @@ pnpm editorial review tt01
 
 在 `.cache/editorial/tt01.review.yaml` 中只填写 `review`。复制材料与版本标识用于核对，不能手改。
 
-- `editor` 填写实际审核人的公开署名，`reviewedAt` 填写含时区的 ISO 时间，`reason` 记录可公开的决定理由。
+- `editor` 填写实际执行审核的人员或受托助手的公开署名，`reviewedAt` 填写含时区的 ISO 时间，`reason` 记录可公开的决定理由。
 - 通过时选择 `decision: approve`。逐项确认 `checks`，为每条证据确认 `original`。X、LinkedIn 等社交来源另需勾选 `identity`，并在 `identityEvidence` 写入已核对的 HTTPS 身份依据。
 - 退回时选择 `decision: changes-requested`，写明改动要求。退回不会将草稿放进发布包。
 
@@ -109,6 +111,6 @@ pnpm editorial withdraw shuttle-list --editor "审核人公开署名" --reason "
 
 Use `pnpm editorial status` for draft readiness and `pnpm editorial history` for releases. Run `pnpm editorial translate <id> <target>` to prepare a local work order, edit only its target copy, then run `pnpm editorial apply <id> <target>`. Translation and editorial approval are separate operations.
 
-Use `pnpm editorial review <batch>` to generate the parallel proof and form. The human editor verifies both languages and original evidence, including author identity for social posts. `pnpm editorial decide <batch>` records the decision for Git review. A reviewer name is an attestation, not an authenticated signature.
+Use `pnpm editorial review <batch>` to generate the parallel proof and form. The reviewer checks both languages, original evidence and social authorship. The maintainer preauthorized automated decisions for the A06–E02 queue. These receipts identify Codex as the delegated reviewer and distinguish this process from personal sign-off. `pnpm editorial decide <batch>` records the decision for Git review. A reviewer name is an attestation, not an authenticated signature.
 
 `pnpm editorial publish <batch...> --reason <reason>` creates a local release after checking the requested revisions. `pnpm editorial withdraw <record-id> --editor <name> --reason <reason>` removes all affected batches. `pnpm build:public` rebuilds only approved snapshots into `.cache/editorial/public/`. These commands do not deploy content.

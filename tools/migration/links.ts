@@ -234,4 +234,11 @@ export const previewLinks: Record<string, string[]> = {
   'item-21298dcd3f2785fd': ['mini-mosbius', 'mosbius-tutorial', 'mosbius-news'],
   'item-9365b1916892ad54': ['jku-sparx', 'jku-gallery-project'],
   'item-aec687f7e6075cd7': ['layout-code-study', 'layout-code-news'],
+  // A06 · shuttle-transitions
+  'ihp-first-tapein': ['ihp-free-mpw', 'ihp-first-tapein'],
+  'ihp-tapein-schedule': ['ihp-free-mpw', 'ihp-tapein-schedule'],
+  'item-9ffef59417f5be3e': ['software-shuttle', 'software-shuttle-report'],
+  'efabless-closure': ['efabless', 'efabless-closure', 'shutdown-response', 'closure-report', 'closure-coverage'],
+  'chipfoundry-acquisition': ['chipfoundry', 'chipfoundry-acquisition', 'acquisition-report'],
+  'wafer-space-first': ['wafer-space', 'wafer-space-first', 'wafer-first-news'],
 };

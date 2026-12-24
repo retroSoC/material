@@ -39,7 +39,7 @@ export function prepareReview(root: string, state: Edition, name: string) {
   return file;
 }
 
-// This operation records a human declaration. Git review is the attribution
+// This operation records an editorial declaration. Git review is the attribution
 // boundary. It cannot create an approval merely by calculating a fingerprint.
 export function recordReview(root: string, state: Edition, name: string) {
   const snapshot = prepare(root, selection(root, name));
@@ -60,7 +60,7 @@ export function candidates(root: string, state: Edition, names: string[], reason
     try {
       const snapshot = prepare(root, selection(root, name));
       const receipt = latestReview(root, name);
-      if (!receipt) throw new Error('no human decision');
+      if (!receipt) throw new Error('no editorial decision');
       const review = checkDecision(snapshot, reviewBase(state, snapshot), receipt);
       if (review.decision !== 'approve') throw new Error('changes requested');
       return [{ snapshot, review }];

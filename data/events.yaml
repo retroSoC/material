@@ -785,3 +785,85 @@
     zh: "第三轮在 GF180MCU 测试芯片上集成 16 个项目。赛程将 2027 年 5 月 31 日列为预计回片日。"
     en: "The GF180MCU test chip carried 16 projects. The schedule lists May 31, 2027 as the expected date for silicon return."
   sources: ["chipalooza-schedule", "chipalooza-site"]
+
+- id: software-shuttle
+  on: "2021-12-13"
+  kind: "release"
+  entity: "open-mpw"
+  topics: ["eda", "fabrication"]
+  related: ["efabless"]
+  title: {"zh":"Antmicro 介绍用软件辅助班车设计","en":"Antmicro describes software support for shuttle designs"}
+  summary:
+    zh: "团队介绍了为 SkyWater 班车引入 LiteX 和 Renode 的工作。"
+    en: "The team described work to bring LiteX and Renode into the SkyWater shuttle workflow."
+  sources: ["antmicro-shuttle"]
+
+- id: ihp-first-tapein
+  on: "2024-05-10"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP 免费班车表中的首个收件日","en":"First intake date in the IHP Free MPW table"}
+  summary:
+    zh: "IHP 为这轮 SG13G2 收件列出的可用面积为 10 mm²。"
+    en: "IHP listed 10 mm² of available space for this SG13G2 intake."
+  sources: ["ihp-mpw-intake"]
+
+- id: ihp-tapein-schedule
+  on: "2024-11-11"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP 后续六个收件节点","en":"Six further IHP intake dates"}
+  summary:
+    zh: "表中随后列出 2024 年 11 月 11 日、11 月 22 日和 2025 年 4 月 7 日、5 月 9 日、7 月 18 日、9 月 14 日。各日期分别对应一次收件。"
+    en: "The table lists separate intakes on November 11 and 22, 2024 and April 7, May 9, July 18 and September 14, 2025."
+  sources: ["ihp-mpw-intake"]
+  end: "2025-09-14"
+
+- id: efabless-closure
+  on: "2025-03"
+  kind: "results"
+  entity: "efabless"
+  topics: ["fabrication", "community"]
+  title: {"zh":"Efabless 关停影响 Tiny Tapeout 班车","en":"Efabless closure disrupts Tiny Tapeout shuttles"}
+  summary:
+    zh: "Tiny Tapeout 在 3 月 1 日说明了关停对三个批次的影响。公告发布时，TT08 和 TT09 的交付还没有定论。"
+    en: "Tiny Tapeout described the effects on three runs on March 1. Delivery of TT08 and TT09 remained uncertain at the time."
+  sources: ["efabless-tt-notice", "closure-press", "shuttle-list"]
+  milestone: true
+
+- id: chipfoundry-acquisition
+  on: "2025-09-03"
+  kind: "results"
+  entity: "chipfoundry"
+  topics: ["fabrication", "community"]
+  related: ["efabless"]
+  title: {"zh":"ChipFoundry 宣布收购 Efabless 技术资产","en":"ChipFoundry announces purchase of Efabless technology assets"}
+  summary:
+    zh: "收购方说明交易涵盖知识产权和技术资产，并披露专利组合。"
+    en: "The buyer described the intellectual property and technology assets covered by the deal and outlined the patent portfolio."
+  sources: ["chipfoundry-release"]
+
+- id: wafer-space-first
+  on: "2025-10-02"
+  kind: "opening"
+  entity: "wafer-space"
+  topics: ["fabrication", "pdk"]
+  title: {"zh":"wafer.space 首轮 GF180MCU 服务开放认购","en":"wafer.space opens its first GF180MCU campaign"}
+  summary:
+    zh: "首轮公告将 11 月 28 日列为购买截止日，将 12 月 3 日列为提交 GDS 版图的截止日。"
+    en: "The initial announcement set November 28 as the purchase deadline and December 3 as the deadline for GDS layouts."
+  sources: ["wafer-run-one"]
+
+- id: shutdown-response
+  on: "2025-03-02"
+  kind: "results"
+  entity: "efabless"
+  topics: ["community"]
+  title: {"zh":"社区讨论关停对小型芯片项目的影响","en":"Community discusses the impact on small chip projects"}
+  summary:
+    zh: "部分发帖者转述了关停消息，另一些人担心参与 Tiny Tapeout 的机会减少。对融资和商业模式的推测只代表发帖者的意见。"
+    en: "Some contributors relayed the news while others worried about future access to Tiny Tapeout. Speculation about financing and business models reflected personal views."
+  sources: ["ec-cnx", "ec-kanta", "ec-olofsson", "ec-union", "ec-arutema", "ec-comment", "ec-dj", "ec-blip", "ec-dsp"]
+  end: "2025-03-15"

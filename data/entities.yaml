@@ -502,3 +502,39 @@
     zh: "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。"
     en: "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
   sources: ["mini-mosbius-guide"]
+
+- id: ihp-free-mpw
+  kind: "project"
+  name: {"zh":"IHP 免费多项目晶圆计划","en":"IHP Free MPW"}
+  aliases: ["Free MPW", "IHP-Open-DesignLib", "FMD-QNC"]
+  intro:
+    zh: "IHP 通过开放设计库接收非商业芯片设计，支持高校教学和研究。"
+    en: "IHP accepts non-commercial chip designs through an open design library for applications including university teaching and research."
+  sources: ["ihp-mpw-intake"]
+
+- id: efabless
+  kind: "organization"
+  name: {"zh":"Efabless","en":"Efabless"}
+  aliases: ["Efabless Corporation", "eFabless"]
+  intro:
+    zh: "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。"
+    en: "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
+  sources: ["antmicro-shuttle", "efabless-tt-notice", "closure-press", "shuttle-list", "chipfoundry-release"]
+
+- id: chipfoundry
+  kind: "organization"
+  name: {"zh":"ChipFoundry","en":"ChipFoundry"}
+  aliases: ["Umbralogic Technologies"]
+  intro:
+    zh: "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。"
+    en: "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
+  sources: ["chipfoundry-release"]
+
+- id: wafer-space
+  kind: "project"
+  name: {"zh":"wafer.space","en":"wafer.space"}
+  aliases: ["Wafer Space", "wafer.space Run 1"]
+  intro:
+    zh: "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。"
+    en: "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
+  sources: ["wafer-run-one"]

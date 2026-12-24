@@ -44,6 +44,7 @@ jobs:
             tools/workflow/authority.ts
             tools/workflow/engineering-review.ts
             tools/workflow/automation-policy.ts
+            tools/workflow/lock-fingerprint.ts
             tools/workflow/shadow-review.ts
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

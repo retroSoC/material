@@ -3,7 +3,7 @@
 import { fullSha, onlyMaterial, operator, positive, read, repo, requireState,
   squash, verifyLive, verifyOperator } from './authority.ts';
 import { pair, reviewPair } from './engineering-review.ts';
-import { authorizeInventory, inventoryOnly, reviewInventory } from './automation-policy.ts';
+import { authorizeCategory, inventoryOnly, replayOnly, reviewInventory, reviewReplay } from './automation-policy.ts';
 
 export type Ticket = {
   repository: string; target: string; pr: number; base: string; head: string;
@@ -99,8 +99,9 @@ function inspect(t: Ticket, operation: string) {
   bindPull(t, p);
   const files: File[] = read(path + '/files?per_page=100');
   if (operation === 'exact') reviewPair(engineeringFiles(p.changed_files, files), t.head);
-  else requireState(operation === 'inventory' && inventoryOnly(files, p.changed_files) &&
-    p.head.ref === 'dev/agent-inventory-' + t.base.slice(0, 12), 'Outside inventory scope');
+  else requireState(((operation === 'inventory' && inventoryOnly(files, p.changed_files)) ||
+    (operation === 'replay' && replayOnly(files, p.changed_files))) &&
+    p.head.ref === 'dev/agent-' + operation + '-' + t.base.slice(0, 12), 'Outside category scope');
   const merge = read('commits/pull/' + t.pr + '/merge');
   requireState(merge.sha === p.merge_commit_sha && merge.parents.length === 2 &&
     merge.parents[0].sha === t.base && merge.parents[1].sha === t.head, 'Stale merge tree');
@@ -114,18 +115,18 @@ function inspect(t: Ticket, operation: string) {
     ['APPROVED', 'COMMENTED', 'DISMISSED'].includes(item.state)), 'Outstanding review objection');
   const statuses = read('commits/' + t.head + '/status?per_page=100');
   requireState(statuses.total_count === 0, 'Unexpected commit status');
-  if (operation === 'inventory') {
-    const proof = reviewInventory(t.base, t.head);
+  if (operation === 'inventory' || operation === 'replay') {
+    const proof = operation === 'replay' ? reviewReplay(t.base, t.head) : reviewInventory(t.base, t.head);
     const open: Pull[] = read('pulls?base=main&state=open&per_page=100');
     const queue = open.filter(item => item.head.repo?.full_name === repo && item.head.ref.startsWith('dev/agent-'));
     requireState(open.length < 100 && queue.length === 1 && queue[0].number === p.number &&
       queue[0].head.sha === t.head && queue[0].base.sha === t.base, 'Incomplete queue');
-    const result = authorizeInventory({
+    const result = authorizeCategory({
       files, count: p.changed_files, active: read('actions/workflows/material-merge.yml').state === 'active',
       policy: process.env.GITHUB_SHA!, base: t.base, head: t.head, expiresAt: t.expiresAt,
       open: queue.length, ready: preview.conclusion === 'success', review: review.conclusion === 'success',
       checked: Date.now(),
-    }, proof);
+    }, proof, operation);
     console.log(JSON.stringify(result));
   }
   return { tree: merge.commit.tree.sha, merge: merge.sha };

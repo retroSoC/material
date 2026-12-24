@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { activeRun } from '../tools/workflow/authority';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { authorizeInventory, exactReport, inventory, inventoryOnly, reportPath, sameRemainder } from '../tools/workflow/automation-policy';
+import { authorizeCategory, exactReport, inventory, inventoryOnly, reportPath, sameRemainder } from '../tools/workflow/automation-policy';
 
 const base = 'a'.repeat(40), head = 'b'.repeat(40);
 const file = { filename: reportPath, status: 'added' };
@@ -55,13 +55,18 @@ describe('independent action inventory', () => {
   });
 
   it('re-evaluates every admission, including work queued before a stop or policy change', () => {
-    expect(authorizeInventory(state, proof).decision).toBe('eligible');
+    expect(authorizeCategory(state, proof).decision).toBe('eligible');
+    expect(() => authorizeCategory(state, proof, 'replay')).toThrow();
+    const replay = { ...state, files: [{ filename: 'tools/workflow/replay.ts', status: 'modified' }] };
+    expect(authorizeCategory(replay, proof, 'replay').decision).toBe('eligible');
+    expect(() => authorizeCategory(replay, proof)).toThrow();
     for (const change of [{ active: false }, { policy: head }, { checked: 200 }, { open: 2 },
       { ready: false }, { review: false }, { count: 2 }, { files: [] }, { base: head }]) {
-      expect(() => authorizeInventory({ ...state, ...change }, proof)).toThrow();
+      expect(() => authorizeCategory({ ...state, ...change }, proof)).toThrow();
     }
     for (const field of ['normal', 'counterexample', 'rollback']) {
-      expect(() => authorizeInventory(state, { ...proof, [field]: false })).toThrow();
+      expect(() => authorizeCategory(state, { ...proof, [field]: false })).toThrow();
+      expect(() => authorizeCategory(replay, { ...proof, [field]: false }, 'replay')).toThrow();
     }
     const workflow = parse(readFileSync('.github/workflows/material-merge.yml', 'utf8'));
     expect(workflow.jobs.merge.if).toContain("vars.MATERIAL_MERGE_MODE == 'category'");

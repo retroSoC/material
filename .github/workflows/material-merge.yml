@@ -10,7 +10,7 @@ on:
         type: choice
         default: exact
         required: true
-        options: [exact, inventory]
+        options: [exact, inventory, replay]
 
 permissions: {}
 
@@ -22,7 +22,8 @@ jobs:
       github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
       github.actor_id == '13957314' &&
       ((inputs.operation == 'exact' && vars.MATERIAL_MERGE_MODE == 'exact') ||
-       (inputs.operation == 'inventory' && vars.MATERIAL_MERGE_MODE == 'category'))
+       (inputs.operation == 'inventory' && vars.MATERIAL_MERGE_MODE == 'category') ||
+       (inputs.operation == 'replay' && vars.MATERIAL_MERGE_MODE == 'replay'))
     env:
       OPERATION: ${{ inputs.operation }}
     runs-on: ubuntu-24.04
@@ -52,6 +53,7 @@ jobs:
             /tools/workflow/authority.ts
             /tools/workflow/engineering-review.ts
             /tools/workflow/automation-policy.ts
+            /tools/workflow/lock-fingerprint.ts
             /tools/workflow/shadow-review.ts
             /tools/workflow/merge-gate.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

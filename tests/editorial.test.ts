@@ -179,3 +179,20 @@ describe('independent versioned releases', () => {
     expect(() => candidates(f.root, after, ['tt01'], 'reuse')).toThrow('stale review');
   });
 });
+
+describe('effective site-wide interface', () => {
+  it('requires a reviewed UI and preserves all per-batch content checks', () => {
+    const log = [first('yanqihu')];
+    const original = replay(log);
+    f.change('site/src/lib/i18n.ts', 'Overview', 'Archive home');
+    expect(batchStatus(f.root, original, f.select('yanqihu')).status).toBe('outdated');
+    f.decide('tt01', 'approve', original);
+    const next = issue(log[0], candidates(f.root, original, ['tt01'], 'Review revised interface'));
+    const live = replay([...log, next]);
+    expect(live.approvedUI).not.toBe(original.approvedUI);
+    expect(batchStatus(f.root, live, f.select('yanqihu')).status).toBe('published');
+    expect(() => candidates(f.root, live, ['yanqihu'], 'No silent reuse')).toThrow(/stale review/);
+    f.change('data/events.yaml', "on: '2021-07'", "on: '2021-08'");
+    expect(batchStatus(f.root, live, f.select('yanqihu')).status).toBe('outdated');
+  });
+});

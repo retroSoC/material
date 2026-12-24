@@ -87,7 +87,15 @@ export function batchStatus(root: string, state: Edition, batch: Batch) {
   const pending = candidate.data.sources.filter((s) => s.verification === 'pending');
   if (pending.length)
     return { name, live, status: 'pending evidence', detail: pending.map((s) => s.id).join(', ') };
-  if (current && digest(current.snapshot) === digest(candidate)) return { name, live, status: 'published' };
+  // The active edition has one approved interface across all its snapshots.
+  // Compare the draft to that effective public version, without modifying any
+  // receipt or changing the per-batch checks required to publish a revision.
+  if (
+    current &&
+    state.approvedUI === candidate.ui &&
+    digest({ ...current.snapshot, ui: state.approvedUI }) === digest(candidate)
+  )
+    return { name, live, status: 'published' };
   const review = latestReview(root, name);
   if (!review) return { name, live, status: 'awaiting review' };
   try {

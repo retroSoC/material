@@ -652,3 +652,136 @@
     zh: "Sylvain Munaut 公开演示了 TT06 转换器与 TT07 混频器的组合。该日期来自作者发布的演示记录。"
     en: "Sylvain Munaut showed the TT06 converter working with a TT07 mixer. The date comes from the publication of his demonstration."
   sources: ["sdr-demonstration", "tt06-sar-adc", "tt07-gilbert"]
+
+- id: basilisk-bringup
+  on: "2025-03"
+  kind: "results"
+  entity: "basilisk"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"Basilisk 上电后输出问候消息","en":"Basilisk prints a greeting during bring-up"}
+  summary:
+    zh: "PULP 团队于 3 月 26 日公布了芯片输出 Hello World 的消息。实际测试日期保留到月。"
+    en: "On March 26 the PULP team reported a Hello World message from the chip. The test itself is dated to the month."
+  sources: ["basilisk-hello"]
+
+- id: basilisk-linux
+  on: "2025-05"
+  kind: "results"
+  entity: "basilisk"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"PULP 展示 Basilisk 启动 Linux","en":"PULP shows Basilisk booting Linux"}
+  summary:
+    zh: "团队在 5 月 1 日分享了启动视频。该演示进一步验证了芯片运行操作系统的能力。"
+    en: "The team shared a boot video on May 1, providing further evidence that the chip could run an operating system."
+  sources: ["basilisk-linux-demo"]
+  milestone: true
+
+- id: basilisk-paper
+  on: "2025-05"
+  kind: "results"
+  entity: "basilisk"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"Basilisk 实测报告列出两组电压与频率","en":"Basilisk measurements pair clock speeds with supply voltages"}
+  summary:
+    zh: "作者报告，芯片在额定核心电压 1.2 V 下运行于 62 MHz，在 1.64 V 下最高达到 102 MHz。两组数据对应不同条件。"
+    en: "The authors report 62 MHz at the nominal 1.2 V core voltage and up to 102 MHz at 1.64 V. The two results come from different operating conditions."
+  sources: ["basilisk-measurements"]
+
+- id: ciel-repository
+  on: "2025-04-06"
+  kind: "launch"
+  entity: "ciel"
+  topics: ["pdk", "eda"]
+  title: {"zh":"Ciel 项目仓库创建","en":"Ciel repository is created"}
+  summary:
+    zh: "FOSSi 基金会名下的 Ciel 仓库记录了这一天的创建时间。软件包发行有独立的版本记录。"
+    en: "The Ciel repository under the FOSSi Foundation records this creation date. Package releases have a separate version history."
+  sources: ["ciel-code", "ciel-package"]
+
+- id: jku-sky
+  on: "2025-11"
+  kind: "tapeout"
+  entity: "jku-gallery-project"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"JKU 的 IQ 调制器参加 TTSKY25b 流片","en":"JKU’s IQ modulator tapes out on TTSKY25b"}
+  summary:
+    zh: "画廊记录了这项采用 SkyWater SKY130A 工艺的 Tiny Tapeout 设计。"
+    en: "The gallery records this Tiny Tapeout design on the SkyWater SKY130A process."
+  sources: ["jku-gallery"]
+
+- id: jku-gf
+  on: "2025-12"
+  kind: "tapeout"
+  entity: "jku-gallery-project"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"JKU 多项目芯片参加 wafer.space 首轮流片","en":"JKU multi-project chip tapes out on wafer.space Run 1"}
+  summary:
+    zh: "这颗采用 GF180MCU 工艺的芯片尺寸为 4 mm × 5 mm。"
+    en: "The GF180MCU chip measures 4 mm × 5 mm."
+  sources: ["jku-gallery"]
+
+- id: jku-sparx
+  on: "2026-03"
+  kind: "tapeout"
+  entity: "jku-gallery-project"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"SPARX 与 TinyWhisper 在 IHP 班车流片","en":"SPARX and TinyWhisper tape out on an IHP shuttle"}
+  summary:
+    zh: "画廊列出两颗 SG13CMOS 芯片。SPARX 尺寸为 1 mm × 1.4 mm，TinyWhisper 为 2 mm × 2 mm。"
+    en: "The gallery lists two SG13CMOS chips. SPARX measures 1 mm × 1.4 mm and TinyWhisper measures 2 mm × 2 mm."
+  sources: ["jku-gallery"]
+
+- id: mosbius-tutorial
+  on: "2026-06-01"
+  kind: "release"
+  entity: "mini-mosbius"
+  topics: ["education"]
+  title: {"zh":"Tiny Tapeout 发布 Mini MOSBius 实验教程","en":"Tiny Tapeout publishes Mini MOSBius experiments"}
+  summary:
+    zh: "文章演示如何连接并测试反相器和锁存器。"
+    en: "The guide demonstrates how to wire and test an inverter and a latch."
+  sources: ["mini-mosbius-guide"]
+
+- id: sg13-pll-submitted
+  on: "2026-09-27"
+  kind: "results"
+  entity: "sg13-pll"
+  topics: ["eda", "pdk"]
+  title: {"zh":"设计团队报告已提交 2.4 GHz 锁相环","en":"Team reports submitting a 2.4 GHz PLL"}
+  summary:
+    zh: "团队报告已向 UNIC-CASS Program 2025 提交设计。事件按披露日期记录，制造和回片状态尚未确认。"
+    en: "The team reported submitting the design to UNIC-CASS Program 2025. This date marks the report. Fabrication and silicon return remain unconfirmed."
+  sources: ["pll-submission", "pll-paper"]
+
+- id: layout-code-study
+  on: "2026-10-28"
+  kind: "release"
+  entity: "glayout"
+  topics: ["eda"]
+  title: {"zh":"研究者比较直接绘制版图与修改生成器","en":"Researchers compare drawing layouts with editing generators"}
+  summary:
+    zh: "作者在 SKY130 上用 gLayout 做对照实验，分析两种方法的时间、计算开销和复用性。"
+    en: "The authors used gLayout on SKY130 to compare time, computational cost and reuse across the two approaches."
+  sources: ["layout-generators"]
+
+- id: chipalooza-2
+  on: "2026-11-09"
+  kind: "tapeout"
+  entity: "chipalooza"
+  topics: ["pdk", "fabrication", "community"]
+  title: {"zh":"Chipalooza 第二轮测试芯片流片","en":"Second Chipalooza test chip tapes out"}
+  summary:
+    zh: "主办方报告，IHP SG13CMOS5L 测试芯片集成了 18 个模拟 IP 模块。"
+    en: "The organizers report that the IHP SG13CMOS5L test chip carried 18 analog IP blocks."
+  sources: ["chipalooza-site"]
+
+- id: chipalooza-3
+  on: "2026-12-15"
+  kind: "tapeout"
+  entity: "chipalooza"
+  topics: ["pdk", "fabrication", "community"]
+  title: {"zh":"Chipalooza 第三轮通过 wafer.space 流片","en":"Third Chipalooza challenge tapes out through wafer.space"}
+  summary:
+    zh: "第三轮在 GF180MCU 测试芯片上集成 16 个项目。赛程将 2027 年 5 月 31 日列为预计回片日。"
+    en: "The GF180MCU test chip carried 16 projects. The schedule lists May 31, 2027 as the expected date for silicon return."
+  sources: ["chipalooza-schedule", "chipalooza-site"]

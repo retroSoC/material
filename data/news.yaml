@@ -301,3 +301,59 @@
   summary:
     zh: "Jenny List 介绍了两个独立设计如何在同一接收机中完成混频和模数转换。"
     en: "Jenny List described how two separate designs handled mixing and analog-to-digital conversion in one receiver."
+
+- id: basilisk-hello-news
+  source: "basilisk-hello"
+  events: ["basilisk-bringup"]
+  title: {"zh":"Basilisk 输出 Hello World","en":"Basilisk says Hello World"}
+  summary:
+    zh: "PULP 分享了首次上电调试的进展。这一阶段只确认芯片能输出消息。"
+    en: "PULP shared early bring-up progress. At this stage the team had confirmed output from the chip."
+
+- id: basilisk-boot-news
+  source: "basilisk-linux-demo"
+  events: ["basilisk-linux"]
+  title: {"zh":"团队发布 Basilisk 启动视频","en":"Team shares the Basilisk boot video"}
+  summary:
+    zh: "视频记录了采用 IHP 130 nm 工艺制造的芯片启动 Linux 的过程。"
+    en: "The video shows Linux starting on silicon fabricated in IHP’s 130 nm process."
+
+- id: basilisk-frequency-news
+  source: "basilisk-measurements"
+  events: ["basilisk-paper"]
+  title: {"zh":"Basilisk 团队披露回片测试数据","en":"Basilisk team reports measured silicon results"}
+  summary:
+    zh: "论文介绍了面积为 34 mm²、规模为 2.7 MGE 的芯片，并列出不同核心电压下的实测频率。"
+    en: "The paper describes a 34 mm², 2.7 MGE chip and reports measured clock frequencies at different core voltages."
+
+- id: pll-preprint-news
+  source: "pll-paper"
+  events: ["sg13-pll-submitted"]
+  title: {"zh":"论文介绍基于开放工艺的射频锁相环","en":"Paper details a radio-frequency PLL in an open process"}
+  summary:
+    zh: "作者使用开源工具设计片上螺旋电感。论文在 arXiv 的提交时间为 UTC 7 月 9 日，按新加坡时间对应 7 月 10 日。"
+    en: "The authors used open tools to design an on-chip spiral inductor. The arXiv submission on July 9 UTC corresponds to July 10 in Singapore."
+
+- id: pll-team-news
+  source: "pll-submission"
+  events: ["sg13-pll-submitted"]
+  title: {"zh":"团队向 UNIC-CASS 提交锁相环设计","en":"Team submits PLL design to UNIC-CASS"}
+  summary:
+    zh: "Manimohan Thiriloganathan 介绍了团队在 IHP SG13G2 工艺上完成的射频电路设计和提交进度。"
+    en: "Manimohan Thiriloganathan described the team’s radio-frequency circuit on IHP SG13G2 and reported its submission."
+
+- id: mosbius-news
+  source: "mini-mosbius-guide"
+  events: ["mosbius-tutorial"]
+  title: {"zh":"用可调反相器观察上升时间","en":"Exploring rise time with an adjustable inverter"}
+  summary:
+    zh: "教程演示了改变晶体管宽度后，如何用示波器比较输出信号的上升时间。"
+    en: "The guide shows how to compare output rise times on an oscilloscope after changing transistor width."
+
+- id: layout-code-news
+  source: "layout-generators"
+  events: ["layout-code-study"]
+  title: {"zh":"修改一处生成器代码能够影响哪些版图","en":"How a generator edit affects a family of layouts"}
+  summary:
+    zh: "论文作者发现，在他们的实验中，直接绘制版图耗时且消耗较多模型令牌。修改生成器的优势是能让多种参数配置复用同一项改进。"
+    en: "In their experiments the authors found that drawing layouts directly took time and many model tokens. Editing a generator allowed several parameter configurations to share an improvement."

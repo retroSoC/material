@@ -1,7 +1,8 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { archive,project,source,relatedEvents,forEntity } from '../lib/catalog';
-import { href,nav,topicNames,entityKinds,regionRoles,formatDate } from '../lib/i18n';
+import EventDate from './EventDate.astro';
+import { href,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
 import { listing,location,hasPendingEvidence } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
@@ -94,7 +95,7 @@ const descriptions={
           return <li data-entry={id} data-filter={JSON.stringify(meta)} data-date={date??''}>
             <a class="record" id={'entry-'+id} href={url} data-project={'name' in item?item.id:linked[0]?.entity}>
               {wiki && <div class="record-icon"><Badge id={id}/><span>{label}</span><Icon name="external" size={17}/></div>}
-              {timeline&&<div class="event-date"><time datetime={date}>{formatDate(date,lang)}</time></div>}
+              {timeline && 'on' in item && <div class="event-date"><EventDate on={item.on} end={item.end} {lang} timeline/></div>}
               <div class="record-copy">
                 {!wiki && <div class="record-top">
                   {news?<><time datetime={date}>{label}</time><i></i><span>{ref.author}</span></>:

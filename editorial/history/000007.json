@@ -1,0 +1,1055 @@
+{
+  "sequence": 7,
+  "previous": "b369985ed1d9cbcd75c5a8e3543576c220205596edc75be6cf766c69abb42e05",
+  "createdAt": "2026-12-24T23:38:18.032Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "measured-silicon",
+          "data": {
+            "sources": [
+              {
+                "id": "basilisk-hello",
+                "name": {
+                  "zh": "Basilisk 首次输出消息",
+                  "en": "First output from Basilisk"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1904808950010126846",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-03-26",
+                "lines": [
+                  "61",
+                  "1229-1231"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-linux-demo",
+                "name": {
+                  "zh": "Basilisk 启动 Linux 演示",
+                  "en": "Linux boot on Basilisk"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1917814959670530058",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-05-01",
+                "lines": [
+                  "61",
+                  "1232-1234"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-measurements",
+                "name": {
+                  "zh": "Basilisk 芯片实测论文",
+                  "en": "Measurements on the fabricated Basilisk chip"
+                },
+                "author": "Philippe Sauter et al.",
+                "url": "https://arxiv.org/abs/2505.10060",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-05-15",
+                "lines": [
+                  "61",
+                  "122",
+                  "1235-1237"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-site",
+                "name": {
+                  "zh": "Chipalooza 挑战赛官方记录",
+                  "en": "Chipalooza challenge records"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "92",
+                  "141",
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-schedule",
+                "name": {
+                  "zh": "第三轮 Chipalooza 进度与计划",
+                  "en": "Chipalooza third challenge schedule"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/schedule-3.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-code",
+                "name": {
+                  "zh": "Ciel 源码与版本管理说明",
+                  "en": "Ciel source and version management"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://github.com/fossi-foundation/ciel",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1286-1288"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-package",
+                "name": {
+                  "zh": "Ciel 构建工具的包说明",
+                  "en": "Ciel package documentation"
+                },
+                "author": "Ciel · PyPI",
+                "url": "https://pypi.org/project/ciel/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1286-1288"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-jku",
+                "name": {
+                  "zh": "JKU 2025.07 工具清单",
+                  "en": "JKU tool inventory for 2025.07"
+                },
+                "author": "IIC · JKU",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/2025.07/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1286-1288"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "jku-gallery",
+                "name": {
+                  "zh": "JKU 开源芯片画廊与流片记录",
+                  "en": "JKU open chip gallery and tapeout records"
+                },
+                "author": "IIC · JKU",
+                "url": "https://github.com/iic-jku/open-source-chip-gallery",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1306-1308",
+                  "1786-1788"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "pll-paper",
+                "name": {
+                  "zh": "2.4 GHz 分数分频锁相环设计",
+                  "en": "A 2.4 GHz fractional-N PLL design"
+                },
+                "author": "Manimohan Thiriloganathan et al.",
+                "url": "https://arxiv.org/abs/2607.08852",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-09",
+                "lines": [
+                  "1591-1593"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "pll-submission",
+                "name": {
+                  "zh": "团队报告提交 UNIC-CASS 设计",
+                  "en": "Team reports submission to UNIC-CASS"
+                },
+                "author": "Manimohan Thiriloganathan",
+                "authorUrl": "https://arxiv.org/abs/2607.08852",
+                "url": "https://www.linkedin.com/posts/tmanimohan_icdesign-rfic-cmos-activity-7509967111998439424-ImY4",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-09-27",
+                "lines": [
+                  "1591-1593"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mini-mosbius-guide",
+                "name": {
+                  "zh": "Tiny Tapeout 的 Mini MOSBius 实验指南",
+                  "en": "Tiny Tapeout guide to Mini MOSBius"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/mini-mosbius/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-06-01",
+                "lines": [
+                  "1730-1732"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "layout-generators",
+                "name": {
+                  "zh": "用 AI 智能体修改模拟版图生成器",
+                  "en": "AI agents for analog layout generators"
+                },
+                "author": "Minxing Chu et al.",
+                "url": "https://arxiv.org/abs/2610.38426",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-10-28",
+                "lines": [
+                  "1878-1880"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-preprint",
+                "name": {
+                  "zh": "Basilisk 的全开源实现论文",
+                  "en": "The open implementation of Basilisk"
+                },
+                "author": "Paul Scheffler et al.",
+                "url": "https://arxiv.org/abs/2406.15107",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-06-21",
+                "lines": [
+                  "54",
+                  "953-955"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-repo",
+                "name": {
+                  "zh": "Basilisk 项目与 Iguana 名称沿革",
+                  "en": "Basilisk project and the Iguana name"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-post",
+                "name": {
+                  "zh": "PULP 团队介绍 Basilisk",
+                  "en": "PULP presents Basilisk"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1805186297641701534",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-24",
+                "lines": [
+                  "54",
+                  "956-958"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-paper",
+                "name": {
+                  "zh": "GLayout 自然语言生成模拟版图论文",
+                  "en": "Human language to analog layout with GLayout"
+                },
+                "author": "Ali Hammoud et al.",
+                "url": "https://openreview.net/pdf?id=4ZzkZkequO",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "lines": [
+                  "56",
+                  "1063-1065"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-proceedings",
+                "name": {
+                  "zh": "MLCAD 2024 的 GLayout 论文出版记录",
+                  "en": "GLayout publication record from MLCAD 2024"
+                },
+                "author": "ACM · IEEE",
+                "url": "https://doi.org/10.1145/3670474.3685971",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-repo",
+                "name": {
+                  "zh": "OpenFASOC 中的 GLayout 设计工具",
+                  "en": "GLayout tools in OpenFASOC"
+                },
+                "author": "OpenFASOC",
+                "url": "https://github.com/idea-fasoc/OpenFASOC/tree/main/openfasoc/generators/glayout",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ciel",
+                "name": {
+                  "zh": "Ciel 工艺套件版本管理器",
+                  "en": "Ciel PDK version manager"
+                },
+                "intro": {
+                  "zh": "Ciel 帮助设计团队构建和切换开源工艺设计套件的版本。",
+                  "en": "Ciel helps design teams build and switch between versions of open process design kits."
+                },
+                "aliases": [
+                  "Ciel",
+                  "open_pdks"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Ciel PDK version manager",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "ciel-code"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ciel-code",
+                  "ciel-package",
+                  "ciel-jku"
+                ]
+              },
+              {
+                "id": "chipalooza",
+                "name": {
+                  "zh": "Chipalooza 模拟设计挑战赛",
+                  "en": "Chipalooza analog design challenge"
+                },
+                "intro": {
+                  "zh": "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。",
+                  "en": "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
+                },
+                "aliases": [
+                  "Chipalooza",
+                  "Chipalooza Challenge"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chipalooza-site",
+                  "chipalooza-schedule"
+                ]
+              },
+              {
+                "id": "jku-gallery-project",
+                "name": {
+                  "zh": "JKU 开源芯片画廊",
+                  "en": "JKU open chip gallery"
+                },
+                "intro": {
+                  "zh": "约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions."
+                },
+                "aliases": [
+                  "Open Source Chip Gallery",
+                  "IIC JKU"
+                ],
+                "kind": "project",
+                "sources": [
+                  "jku-gallery"
+                ]
+              },
+              {
+                "id": "sg13-pll",
+                "name": {
+                  "zh": "2.4 GHz 分数分频锁相环",
+                  "en": "2.4 GHz fractional-N PLL"
+                },
+                "intro": {
+                  "zh": "这项锁相环设计采用 IHP SG13G2 工艺，把带有定制螺旋电感的压控振荡器集成进电路。",
+                  "en": "This phase-locked loop design uses IHP SG13G2 and incorporates a voltage-controlled oscillator with a custom spiral inductor."
+                },
+                "aliases": [
+                  "LC-VCO",
+                  "UNIC-CASS",
+                  "ΔΣ PLL"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "UNIC-CASS / 2026",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "pll-paper"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "pll-submission"
+                  }
+                },
+                "sources": [
+                  "pll-paper",
+                  "pll-submission"
+                ]
+              },
+              {
+                "id": "mini-mosbius",
+                "name": {
+                  "zh": "Mini MOSBius 模拟电路实验平台",
+                  "en": "Mini MOSBius analog circuit playground"
+                },
+                "intro": {
+                  "zh": "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。",
+                  "en": "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
+                },
+                "aliases": [
+                  "Mini MOSBius",
+                  "MOSBius"
+                ],
+                "kind": "project",
+                "sources": [
+                  "mini-mosbius-guide"
+                ]
+              },
+              {
+                "id": "basilisk",
+                "name": {
+                  "zh": "Basilisk 系统芯片",
+                  "en": "Basilisk SoC"
+                },
+                "intro": {
+                  "zh": "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。",
+                  "en": "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
+                },
+                "aliases": [
+                  "Basilisk",
+                  "Iguana"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Basilisk / 2024",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "basilisk-preprint"
+                    },
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "basilisk-preprint"
+                  }
+                },
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-post",
+                  "basilisk-repo"
+                ]
+              },
+              {
+                "id": "glayout",
+                "name": {
+                  "zh": "GLayout 模拟版图框架",
+                  "en": "GLayout analog layout framework"
+                },
+                "intro": {
+                  "zh": "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。",
+                  "en": "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
+                },
+                "aliases": [
+                  "GLayout",
+                  "OpenFASOC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "glayout-paper",
+                  "glayout-proceedings",
+                  "glayout-repo"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "basilisk-bringup",
+                "title": {
+                  "zh": "Basilisk 上电后输出问候消息",
+                  "en": "Basilisk prints a greeting during bring-up"
+                },
+                "summary": {
+                  "zh": "PULP 团队于 3 月 26 日公布了芯片输出 Hello World 的消息。实际测试日期保留到月。",
+                  "en": "On March 26 the PULP team reported a Hello World message from the chip. The test itself is dated to the month."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2025-03",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-hello"
+                ]
+              },
+              {
+                "id": "basilisk-linux",
+                "title": {
+                  "zh": "PULP 展示 Basilisk 启动 Linux",
+                  "en": "PULP shows Basilisk booting Linux"
+                },
+                "summary": {
+                  "zh": "团队在 5 月 1 日分享了启动视频。该演示进一步验证了芯片运行操作系统的能力。",
+                  "en": "The team shared a boot video on May 1, providing further evidence that the chip could run an operating system."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2025-05",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-linux-demo"
+                ]
+              },
+              {
+                "id": "basilisk-paper",
+                "title": {
+                  "zh": "Basilisk 实测报告列出两组电压与频率",
+                  "en": "Basilisk measurements pair clock speeds with supply voltages"
+                },
+                "summary": {
+                  "zh": "作者报告，芯片在额定核心电压 1.2 V 下运行于 62 MHz，在 1.64 V 下最高达到 102 MHz。两组数据对应不同条件。",
+                  "en": "The authors report 62 MHz at the nominal 1.2 V core voltage and up to 102 MHz at 1.64 V. The two results come from different operating conditions."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2025-05",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-measurements"
+                ]
+              },
+              {
+                "id": "ciel-repository",
+                "title": {
+                  "zh": "Ciel 项目仓库创建",
+                  "en": "Ciel repository is created"
+                },
+                "summary": {
+                  "zh": "FOSSi 基金会名下的 Ciel 仓库记录了这一天的创建时间。软件包发行有独立的版本记录。",
+                  "en": "The Ciel repository under the FOSSi Foundation records this creation date. Package releases have a separate version history."
+                },
+                "kind": "launch",
+                "topics": [
+                  "pdk",
+                  "eda"
+                ],
+                "on": "2025-04-06",
+                "entity": "ciel",
+                "sources": [
+                  "ciel-code",
+                  "ciel-package"
+                ]
+              },
+              {
+                "id": "jku-sky",
+                "title": {
+                  "zh": "JKU 的 IQ 调制器参加 TTSKY25b 流片",
+                  "en": "JKU’s IQ modulator tapes out on TTSKY25b"
+                },
+                "summary": {
+                  "zh": "画廊记录了这项采用 SkyWater SKY130A 工艺的 Tiny Tapeout 设计。",
+                  "en": "The gallery records this Tiny Tapeout design on the SkyWater SKY130A process."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2025-11",
+                "entity": "jku-gallery-project",
+                "sources": [
+                  "jku-gallery"
+                ]
+              },
+              {
+                "id": "jku-gf",
+                "title": {
+                  "zh": "JKU 多项目芯片参加 wafer.space 首轮流片",
+                  "en": "JKU multi-project chip tapes out on wafer.space Run 1"
+                },
+                "summary": {
+                  "zh": "这颗采用 GF180MCU 工艺的芯片尺寸为 4 mm × 5 mm。",
+                  "en": "The GF180MCU chip measures 4 mm × 5 mm."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2025-12",
+                "entity": "jku-gallery-project",
+                "sources": [
+                  "jku-gallery"
+                ]
+              },
+              {
+                "id": "jku-sparx",
+                "title": {
+                  "zh": "SPARX 与 TinyWhisper 在 IHP 班车流片",
+                  "en": "SPARX and TinyWhisper tape out on an IHP shuttle"
+                },
+                "summary": {
+                  "zh": "画廊列出两颗 SG13CMOS 芯片。SPARX 尺寸为 1 mm × 1.4 mm，TinyWhisper 为 2 mm × 2 mm。",
+                  "en": "The gallery lists two SG13CMOS chips. SPARX measures 1 mm × 1.4 mm and TinyWhisper measures 2 mm × 2 mm."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2026-03",
+                "entity": "jku-gallery-project",
+                "sources": [
+                  "jku-gallery"
+                ]
+              },
+              {
+                "id": "mosbius-tutorial",
+                "title": {
+                  "zh": "Tiny Tapeout 发布 Mini MOSBius 实验教程",
+                  "en": "Tiny Tapeout publishes Mini MOSBius experiments"
+                },
+                "summary": {
+                  "zh": "文章演示如何连接并测试反相器和锁存器。",
+                  "en": "The guide demonstrates how to wire and test an inverter and a latch."
+                },
+                "kind": "release",
+                "topics": [
+                  "education"
+                ],
+                "on": "2026-06-01",
+                "entity": "mini-mosbius",
+                "sources": [
+                  "mini-mosbius-guide"
+                ]
+              },
+              {
+                "id": "sg13-pll-submitted",
+                "title": {
+                  "zh": "设计团队报告已提交 2.4 GHz 锁相环",
+                  "en": "Team reports submitting a 2.4 GHz PLL"
+                },
+                "summary": {
+                  "zh": "团队报告已向 UNIC-CASS Program 2025 提交设计。事件按披露日期记录，制造和回片状态尚未确认。",
+                  "en": "The team reported submitting the design to UNIC-CASS Program 2025. This date marks the report. Fabrication and silicon return remain unconfirmed."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "on": "2026-09-27",
+                "entity": "sg13-pll",
+                "sources": [
+                  "pll-submission",
+                  "pll-paper"
+                ]
+              },
+              {
+                "id": "layout-code-study",
+                "title": {
+                  "zh": "研究者比较直接绘制版图与修改生成器",
+                  "en": "Researchers compare drawing layouts with editing generators"
+                },
+                "summary": {
+                  "zh": "作者在 SKY130 上用 gLayout 做对照实验，分析两种方法的时间、计算开销和复用性。",
+                  "en": "The authors used gLayout on SKY130 to compare time, computational cost and reuse across the two approaches."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-10-28",
+                "entity": "glayout",
+                "sources": [
+                  "layout-generators"
+                ]
+              },
+              {
+                "id": "chipalooza-2",
+                "title": {
+                  "zh": "Chipalooza 第二轮测试芯片流片",
+                  "en": "Second Chipalooza test chip tapes out"
+                },
+                "summary": {
+                  "zh": "主办方报告，IHP SG13CMOS5L 测试芯片集成了 18 个模拟 IP 模块。",
+                  "en": "The organizers report that the IHP SG13CMOS5L test chip carried 18 analog IP blocks."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "pdk",
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2026-11-09",
+                "entity": "chipalooza",
+                "sources": [
+                  "chipalooza-site"
+                ]
+              },
+              {
+                "id": "chipalooza-3",
+                "title": {
+                  "zh": "Chipalooza 第三轮通过 wafer.space 流片",
+                  "en": "Third Chipalooza challenge tapes out through wafer.space"
+                },
+                "summary": {
+                  "zh": "第三轮在 GF180MCU 测试芯片上集成 16 个项目。赛程将 2027 年 5 月 31 日列为预计回片日。",
+                  "en": "The GF180MCU test chip carried 16 projects. The schedule lists May 31, 2027 as the expected date for silicon return."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "pdk",
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2026-12-15",
+                "entity": "chipalooza",
+                "sources": [
+                  "chipalooza-schedule",
+                  "chipalooza-site"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "basilisk-hello-news",
+                "title": {
+                  "zh": "Basilisk 输出 Hello World",
+                  "en": "Basilisk says Hello World"
+                },
+                "summary": {
+                  "zh": "PULP 分享了首次上电调试的进展。这一阶段只确认芯片能输出消息。",
+                  "en": "PULP shared early bring-up progress. At this stage the team had confirmed output from the chip."
+                },
+                "source": "basilisk-hello",
+                "events": [
+                  "basilisk-bringup"
+                ]
+              },
+              {
+                "id": "basilisk-boot-news",
+                "title": {
+                  "zh": "团队发布 Basilisk 启动视频",
+                  "en": "Team shares the Basilisk boot video"
+                },
+                "summary": {
+                  "zh": "视频记录了采用 IHP 130 nm 工艺制造的芯片启动 Linux 的过程。",
+                  "en": "The video shows Linux starting on silicon fabricated in IHP’s 130 nm process."
+                },
+                "source": "basilisk-linux-demo",
+                "events": [
+                  "basilisk-linux"
+                ]
+              },
+              {
+                "id": "basilisk-frequency-news",
+                "title": {
+                  "zh": "Basilisk 团队披露回片测试数据",
+                  "en": "Basilisk team reports measured silicon results"
+                },
+                "summary": {
+                  "zh": "论文介绍了面积为 34 mm²、规模为 2.7 MGE 的芯片，并列出不同核心电压下的实测频率。",
+                  "en": "The paper describes a 34 mm², 2.7 MGE chip and reports measured clock frequencies at different core voltages."
+                },
+                "source": "basilisk-measurements",
+                "events": [
+                  "basilisk-paper"
+                ]
+              },
+              {
+                "id": "pll-preprint-news",
+                "title": {
+                  "zh": "论文介绍基于开放工艺的射频锁相环",
+                  "en": "Paper details a radio-frequency PLL in an open process"
+                },
+                "summary": {
+                  "zh": "作者使用开源工具设计片上螺旋电感。论文在 arXiv 的提交时间为 UTC 7 月 9 日，按新加坡时间对应 7 月 10 日。",
+                  "en": "The authors used open tools to design an on-chip spiral inductor. The arXiv submission on July 9 UTC corresponds to July 10 in Singapore."
+                },
+                "source": "pll-paper",
+                "events": [
+                  "sg13-pll-submitted"
+                ]
+              },
+              {
+                "id": "pll-team-news",
+                "title": {
+                  "zh": "团队向 UNIC-CASS 提交锁相环设计",
+                  "en": "Team submits PLL design to UNIC-CASS"
+                },
+                "summary": {
+                  "zh": "Manimohan Thiriloganathan 介绍了团队在 IHP SG13G2 工艺上完成的射频电路设计和提交进度。",
+                  "en": "Manimohan Thiriloganathan described the team’s radio-frequency circuit on IHP SG13G2 and reported its submission."
+                },
+                "source": "pll-submission",
+                "events": [
+                  "sg13-pll-submitted"
+                ]
+              },
+              {
+                "id": "mosbius-news",
+                "title": {
+                  "zh": "用可调反相器观察上升时间",
+                  "en": "Exploring rise time with an adjustable inverter"
+                },
+                "summary": {
+                  "zh": "教程演示了改变晶体管宽度后，如何用示波器比较输出信号的上升时间。",
+                  "en": "The guide shows how to compare output rise times on an oscilloscope after changing transistor width."
+                },
+                "source": "mini-mosbius-guide",
+                "events": [
+                  "mosbius-tutorial"
+                ]
+              },
+              {
+                "id": "layout-code-news",
+                "title": {
+                  "zh": "修改一处生成器代码能够影响哪些版图",
+                  "en": "How a generator edit affects a family of layouts"
+                },
+                "summary": {
+                  "zh": "论文作者发现，在他们的实验中，直接绘制版图耗时且消耗较多模型令牌。修改生成器的优势是能让多种参数配置复用同一项改进。",
+                  "en": "In their experiments the authors found that drawing layouts directly took time and many model tokens. Editing a generator allowed several parameter configurations to share an improvement."
+                },
+                "source": "layout-generators",
+                "events": [
+                  "layout-code-study"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ciel": {
+              "zh": "不同项目可能需要不同版本的工艺文件。Ciel 管理按 open_pdks 目录格式组织的构建结果，便于设计者为项目选择所需版本。\n\nJKU 的 IIC-OSIC-TOOLS 在 2025.07 版工具清单中列出了 Ciel。",
+              "en": "Different designs may require different revisions of the process files. Ciel manages builds organized in the open_pdks directory format so a designer can select the required version.\n\nJKU listed Ciel in the tool inventory for IIC-OSIC-TOOLS version 2025.07."
+            },
+            "chipalooza": {
+              "zh": "第二轮使用 IHP SG13CMOS5L 工艺，第三轮改用 GF180MCU。每轮公布的模块数只对应本轮测试芯片。\n\n第四轮接受了 44 份提案，主办方计划在 2027 年 5 月 19 日流片。提案数与实际集成的模块数分开记录。",
+              "en": "The second challenge used IHP SG13CMOS5L and the third used GF180MCU. Each reported block count belongs to a specific test chip.\n\nThe fourth challenge accepted 44 proposals and targeted May 19, 2027 for tapeout. Proposal counts are kept separate from the number of integrated blocks."
+            },
+            "jku-gallery-project": {
+              "zh": "画廊可以用来比较不同班车的设计规模。2025 年末的两个例子分别是 Tiny Tapeout 上的 IQ 调制器和 wafer.space 上的多项目芯片。\n\n2026 年 3 月，SPARX 与 TinyWhisper 参加同一工艺的多项目晶圆班车。它们分别有自己的设计记录和版图。",
+              "en": "The gallery lets readers compare designs across shuttles. Late 2025 examples include an IQ modulator on Tiny Tapeout and a multi-project chip on wafer.space.\n\nIn March 2026, SPARX and TinyWhisper used the same process and shuttle. Each has its own entry and layout."
+            },
+            "sg13-pll": {
+              "zh": "论文报告，电感值为 4 nH，在 2.45 GHz 时品质因数为 16.8。锁相环的相位噪声在偏离载波 1 MHz 处为 −100.8 dBc/Hz。\n\n团队随后报告已向 UNIC-CASS 提交设计。上述数值按论文的设计结果记录，未列作回片实测。",
+              "en": "The authors report a 4 nH inductor with a quality factor of 16.8 at 2.45 GHz. They give PLL phase noise of −100.8 dBc/Hz at a 1 MHz offset from the carrier.\n\nThe team subsequently reported submitting the design to UNIC-CASS. The figures are recorded as design results. Measurements on returned chips remain unconfirmed."
+            },
+            "mini-mosbius": {
+              "zh": "Tiny Tapeout 委托 Andrew Kang 开发这个小型版本。实验者使用 Sylvain Munaut 的配置器选择连接方式，生成配置数据。\n\n教程先用可调反相器展示晶体管宽度如何影响输出波形，再用 SR 锁存器说明如何保存状态。",
+              "en": "Tiny Tapeout commissioned Andrew Kang to create the smaller version. Experimenters choose connections in Sylvain Munaut’s configurator and generate a bitstream.\n\nThe tutorial uses an adjustable inverter to show how transistor width affects the output waveform, then explores state storage with an SR latch."
+            },
+            "basilisk": {
+              "zh": "芯片配备全数字 HyperRAM 控制器、USB 1.1 和 VGA 接口。论文介绍了把 SystemVerilog 转成 Verilog、用 Yosys 综合并用 OpenROAD 完成布局布线的方法。\n\n项目早期代号为 Iguana，仓库仍沿用 iguana_chip 作为顶层设计名。这里记录的是 2024 年的设计和流片报告。后续上电测试需单独核对。",
+              "en": "The chip includes a digital HyperRAM controller, USB 1.1 and VGA. The paper describes converting SystemVerilog to Verilog, synthesizing with Yosys and using OpenROAD for placement and routing.\n\nIguana was the working name. The repository still uses iguana_chip for the top-level design. This entry covers the 2024 design and tapeout report. Subsequent bring-up results require separate evidence."
+            },
+            "glayout": {
+              "zh": "研究者把版图表示与具体工艺分离，再用电路样例训练模型。生成结果还要经过设计规则检查（DRC）和版图与原理图一致性检查（LVS）。\n\n论文分别统计了任务完成率和通过两项检查的比例。团队验证正确的模块最多含四个晶体管，不能据此推断更大电路的通过率。",
+              "en": "The researchers separated the layout representation from process details and trained models with example circuits. Generated layouts still needed design rule checking (DRC) and layout versus schematic (LVS) checks.\n\nThe paper reports task completion and passing both checks separately. Verified blocks contained at most four transistors, limiting what can be inferred about larger circuits."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "measured-silicon",
+          "base": 0,
+          "versions": {
+            "facts": "84849715444a755f7eed3d690b6e41b9b3e476120f39fc3613b47c220aef09a2",
+            "zh": "e11382c2cb9ec531acc636d4d05f4668f36c92a85be363c8316d37d703c682d2",
+            "en": "8a029de6b90cbb84d27c7db1295cd98c6f22289d1c9e284351190046b5fd5777",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "maksyuki",
+          "reviewedAt": "2026-12-24T23:37:28Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "basilisk-hello",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "basilisk-linux-demo",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "basilisk-measurements",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-package",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-jku",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "jku-gallery",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pll-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pll-submission",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://arxiv.org/abs/2607.08852"
+            },
+            {
+              "id": "mini-mosbius-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "layout-generators",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "glayout-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-proceedings",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A05 校样 4de06412 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。已复核原帖与作者身份，同意全站采用新版双语日期区间显示。"
+        }
+      }
+    ],
+    "reason": "A05 校样 4de06412 经编辑批准，发布配对的中英文内容。"
+  },
+  "id": "bedc398396279a238bb84add4c6bbe8356bc5a5bdc46ef00411696b53ff33978"
+}

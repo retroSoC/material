@@ -455,3 +455,50 @@
     zh: "Sylvain Munaut 把两个批次的模拟芯片设计组合成一台软件定义无线电接收机。"
     en: "Sylvain Munaut combined analog designs from two Tiny Tapeout runs to build a software-defined radio receiver."
   sources: ["sdr-demonstration", "sdr-hackaday", "tt06-sar-adc", "tt07-gilbert"]
+
+- id: ciel
+  kind: "project"
+  name: {"zh":"Ciel 工艺套件版本管理器","en":"Ciel PDK version manager"}
+  aliases: ["Ciel", "open_pdks"]
+  intro:
+    zh: "Ciel 帮助设计团队构建和切换开源工艺设计套件的版本。"
+    en: "Ciel helps design teams build and switch between versions of open process design kits."
+  disclosure: {"version":"Ciel PDK version manager","layers":[{"layer":"tools","access":"open","source":"ciel-code"}]}
+  sources: ["ciel-code", "ciel-package", "ciel-jku"]
+
+- id: chipalooza
+  kind: "project"
+  name: {"zh":"Chipalooza 模拟设计挑战赛","en":"Chipalooza analog design challenge"}
+  aliases: ["Chipalooza", "Chipalooza Challenge"]
+  intro:
+    zh: "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。"
+    en: "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
+  sources: ["chipalooza-site", "chipalooza-schedule"]
+
+- id: jku-gallery-project
+  kind: "project"
+  name: {"zh":"JKU 开源芯片画廊","en":"JKU open chip gallery"}
+  aliases: ["Open Source Chip Gallery", "IIC JKU"]
+  intro:
+    zh: "约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。"
+    en: "The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions."
+  sources: ["jku-gallery"]
+
+- id: sg13-pll
+  kind: "project"
+  name: {"zh":"2.4 GHz 分数分频锁相环","en":"2.4 GHz fractional-N PLL"}
+  aliases: ["LC-VCO", "UNIC-CASS", "ΔΣ PLL"]
+  intro:
+    zh: "这项锁相环设计采用 IHP SG13G2 工艺，把带有定制螺旋电感的压控振荡器集成进电路。"
+    en: "This phase-locked loop design uses IHP SG13G2 and incorporates a voltage-controlled oscillator with a custom spiral inductor."
+  disclosure: {"version":"UNIC-CASS / 2026","layers":[{"layer":"tools","access":"open","source":"pll-paper"}],"silicon":{"stage":"submitted","source":"pll-submission"}}
+  sources: ["pll-paper", "pll-submission"]
+
+- id: mini-mosbius
+  kind: "project"
+  name: {"zh":"Mini MOSBius 模拟电路实验平台","en":"Mini MOSBius analog circuit playground"}
+  aliases: ["Mini MOSBius", "MOSBius"]
+  intro:
+    zh: "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。"
+    en: "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
+  sources: ["mini-mosbius-guide"]

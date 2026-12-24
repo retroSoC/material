@@ -1,0 +1,40 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { formatDate } from '../lib/i18n';
+const { on, end, lang, compact = false, timeline = false } = Astro.props as {
+  on: string; end?: string; lang: Language; compact?: boolean; timeline?: boolean;
+};
+const short = (s: string) => s.replaceAll('-', '.');
+const display = (s: string) => compact ? short(s) : formatDate(s, lang);
+let first = display(on);
+let last = end && display(end);
+if (end && end !== on && end.length === on.length && end.slice(0,4) === on.slice(0,4)) {
+  const sameMonth = end.length === 10 && on.slice(0,7) === end.slice(0,7);
+  if (compact) last = short(end.slice(sameMonth ? 8 : 5));
+  else if (lang === 'zh') {
+    last = formatDate(end,lang).replace(/^\d+ 年 /,'');
+    if (sameMonth) last = last.replace(/^\d+ 月 /,'');
+  } else first = sameMonth ? String(Number(on.slice(8))) : first.replace(/ \d{4}$/, '');
+}
+if (end && timeline) {
+  // Keep both endpoints together in the narrow timeline date column.
+  const shorten = (date: string) => lang === 'zh'
+    ? date.replaceAll(' ', '')
+    : date.replace(/[A-Za-z]{4,}/g, month => month.slice(0, 3));
+  first = shorten(first);
+  last = shorten(last!);
+}
+---
+{end && end !== on ? (
+  <span class:list={['interval', { compact }]}>
+    <time datetime={on} aria-label={formatDate(on, lang)}>{first}</time><span>{lang === 'zh' && !compact ? '至' : '–'}</span><time datetime={end} aria-label={formatDate(end, lang)}>{last}</time>
+  </span>
+) : <time datetime={on} aria-label={formatDate(on, lang)}>{display(on)}</time>}
+<style>
+  .interval { display: inline-flex; align-items: baseline; gap: .1em; flex-wrap: wrap; font-size: inherit; }
+  .interval > span { font: inherit; font-size: .9em; }
+  .interval.compact { width: 88px; flex: none; color: var(--muted); font-size: 12px; gap: 0; }
+  .interval.compact time { width: auto; font-size: 11px; }
+  @media (max-width: 700px) { .interval > span { font: inherit; font-size: .9em; }
+  .interval.compact { width: auto; } }
+</style>

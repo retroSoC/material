@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inventory } from './changes';
+import { localRepair, repairUsage } from './local-repair';
 import { category, endpoint, goal, identifier, record, summarize } from './metrics';
 
 const usage = `pnpm workflow plan [base [head]]  (omit head to include local edits)
@@ -8,6 +9,7 @@ pnpm workflow start <batch> <goal> <maintenance|cross-module|core> <pr|merge>
 pnpm workflow record <batch> <goal> <prompt|correction|manual-rerun|takeover|approval|manual-merge|retry|conflict|blocked|timeout|cancelled|reverted>
 pnpm workflow record <batch> <goal> <pr|merge> <full-sha> <pr-number> <actions-run-id>
 pnpm workflow report <batch>
+${repairUsage}
 
 Use opaque lower-case IDs. One owner records each goal locally under .cache.
 Use one category and target per batch. Mixed batches have no combined rate.
@@ -16,6 +18,7 @@ are self-recorded observations, not proof of permission or CI success.`;
 
 function run([command, ...args]: string[]) {
   if (!command || command === '--help') return usage;
+  if (command === 'repair') return localRepair(args);
   if (command === 'plan' && args.length <= 2) return inventory(args[0], args[1]);
   const [batch, id, action, value] = args;
   const dir = join('.cache', 'workflow', 'batch-' + identifier.parse(batch));
@@ -40,7 +43,7 @@ function run([command, ...args]: string[]) {
 }
 
 try {
-  console.log(run(process.argv.slice(2)));
+  console.log(await run(process.argv.slice(2)));
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Invalid workflow request');
   process.exitCode = 1;

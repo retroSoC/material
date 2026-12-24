@@ -13,4 +13,8 @@ Work at the repository root. Read AGENTS.md. For a strictly read-only request sk
 4. Run `pnpm check` before delivery. Its build already includes validation. The browser suite serves the built preview on port 4382. Serialize full local checks on the same host. Do not stop another workspace's service. For a CI-only route issue reproduce with SITE_BASE=/material/ for both build and browser tests.
 5. For layout work inspect zh and en at desktop and mobile widths. Report what was visually inspected separately from Playwright results. Mobile emulation is not a physical device check.
 
+For an explicitly authorized local repair of committed generator drift, use `pnpm workflow repair <full-HEAD-sha> <schema|migration|both>` on a trusted, clean dev/ branch. Select the narrowest approved scope. It runs the committed toolchain in a temporary clone with cached dependencies. It applies a verified generated diff for local review only. Never run it on an untrusted checkout or use a rehearsal claim as authorization.
+
+Inspect the resulting diff and rerun the full checks on the delivery revision. The local attempt record under `.cache/workflow/repair/` limits each checkout to one run per HEAD. Use `--retry-transient` only when one transient retry is authorized. For a stopped attempt, diagnose the cause before taking further action.
+
 Report base and tested revision, dirty state, source and generated changes, first failing step, checks actually run and missing evidence. Label local, browser and hosted results separately. A green build neither establishes editorial approval nor authorizes a release.

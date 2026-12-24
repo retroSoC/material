@@ -1,0 +1,451 @@
+{
+  "issues": [
+    {
+      "code": "echiphub-start",
+      "status": "hold",
+      "field": "launchDate",
+      "lines": [
+        87,
+        1541,
+        2115
+      ],
+      "finding": "里程碑写 2026-10-15，详细记录称 FAQ 未标出日期，附录明确排除了仅见于搜索摘要的启动日。",
+      "action": "保留原说法，暂不采用精确启动日。需查有日期的首发公告。",
+      "id": "echiphub-start-87-1541-2115",
+      "records": [
+        "milestone-2b89413970be2f7d",
+        "detail-3ba097ef6b7c8ec3"
+      ]
+    },
+    {
+      "code": "ecos-cores",
+      "status": "hold",
+      "field": "coreCount",
+      "lines": [
+        75,
+        119,
+        1421,
+        1448
+      ],
+      "finding": "ECOS 的 GDSII 提交回顾称 26 核，回片报道给出 C1、C2、C3 各 4、13、13 核。合计 30 个集成位置，无法据此确定独立设计数。",
+      "action": "保留两种口径，暂停该项汇总。需核对批次、复用和计数对象。",
+      "id": "ecos-cores-75-119-1421-1448",
+      "records": [
+        "milestone-c60a79d64172613b",
+        "metric-acf5950b49fbe80c",
+        "detail-fea684f478c8099a",
+        "detail-bd6f06e1b66da611"
+      ]
+    },
+    {
+      "code": "workshop-scope",
+      "status": "explained",
+      "field": "participants",
+      "lines": [
+        115,
+        134,
+        1057,
+        1072
+      ],
+      "finding": "同一轮美国工作坊既有 250+ 也有约 250 的表述。",
+      "action": "按一项观察保存两个限定词，不能加成 500 人。",
+      "id": "workshop-scope-115-134-1057-1072",
+      "records": [
+        "metric-1a4354f7a01393d4",
+        "metric-8dbf2b77ec53c407",
+        "detail-00b0413e6218d446",
+        "detail-6372d5c752658159"
+      ]
+    },
+    {
+      "code": "librelane-date",
+      "status": "explained",
+      "field": "publication",
+      "lines": [
+        65,
+        1280,
+        1283,
+        2099
+      ],
+      "finding": "FOSSi 正文署期为 2025-07-17，地址含 08-17，LinkedIn 发布于 08-18，账号索引写八月。",
+      "action": "保留官网署期及后续社交报道日期。网址日期不能覆盖正文。",
+      "id": "librelane-date-65-1280-1283-2099",
+      "records": [
+        "milestone-8f29212f32daaed1",
+        "detail-b2d5e503135dd812",
+        "detail-8a2b54b0d41a2ef6",
+        "account-455bde11e0953410"
+      ]
+    },
+    {
+      "code": "tt10-state",
+      "status": "explained",
+      "field": "runStatus",
+      "lines": [
+        57,
+        59,
+        156,
+        1122,
+        1200,
+        1346
+      ],
+      "finding": "开发者的投稿意向、截止提醒、暂停及最终取消是不同状态。",
+      "action": "仅在批次表保留最终取消，计划不计作已提交或已流片。",
+      "id": "tt10-state-57-59-156-1122-1200-1346",
+      "records": [
+        "milestone-98c3ff5b8d213577",
+        "milestone-5219da6f93b54301",
+        "tapeout-d963dd151054e904",
+        "detail-23822b0dc625e373",
+        "detail-76a74d8166de4f36",
+        "detail-8d04cb9926e50ebb"
+      ]
+    },
+    {
+      "code": "shenzhen-date",
+      "status": "explained",
+      "field": "eventDate",
+      "lines": [
+        89,
+        120,
+        1460
+      ],
+      "finding": "活动在 11 月 11 日，回顾发布于 12 月 9 日。60+ 指报名人数。",
+      "action": "分列发生和报道时间，不推算到场人数。",
+      "id": "shenzhen-date-89-120-1460",
+      "records": [
+        "milestone-ecdae7a0eb9aac91",
+        "metric-5dc9ce2e85418dd1",
+        "detail-f1298f85c99a3036"
+      ]
+    },
+    {
+      "code": "gaber-location",
+      "status": "explained",
+      "field": "attribution",
+      "lines": [
+        2041,
+        2097,
+        2099
+      ],
+      "finding": "同一人出现在欧洲和非洲索引中，分别涉及基金会和埃及高校。",
+      "action": "合并人物索引，保留机构及其各自归类。",
+      "id": "gaber-location-2041-2097-2099",
+      "records": [
+        "account-463b21b837cf6dbd",
+        "account-e8fc4c0b346efde9",
+        "account-455bde11e0953410"
+      ]
+    },
+    {
+      "code": "kolos-country",
+      "status": "gap",
+      "field": "country",
+      "lines": [
+        1019,
+        2032,
+        2123
+      ],
+      "finding": "项目页面未证实作者国籍。",
+      "action": "保留分区，人物国籍留空。",
+      "id": "kolos-country-1019-2032-2123",
+      "records": [
+        "detail-cdfb072f555990e4",
+        "account-751362d972e87dce"
+      ]
+    },
+    {
+      "code": "bolivia-year",
+      "status": "hold",
+      "field": "eventYear",
+      "lines": [
+        1908,
+        2123
+      ],
+      "finding": "正文没有年份，2026 来自地点文字。",
+      "action": "保留推定区间，年份待活动方核实。",
+      "id": "bolivia-year-1908-2123",
+      "records": [
+        "detail-423645153a5e5929"
+      ]
+    },
+    {
+      "code": "identity-chipfoundry",
+      "status": "gap",
+      "field": "account",
+      "lines": [
+        8,
+        2057
+      ],
+      "finding": "无法确认两个候选 X 账号为官方身份。",
+      "action": "组织条目可归并，两账号均不设为官方。",
+      "id": "identity-chipfoundry-8-2057",
+      "records": [
+        "account-ee86ce36c32ff644"
+      ]
+    },
+    {
+      "code": "identity-shalan",
+      "status": "explained",
+      "field": "account",
+      "lines": [
+        8,
+        396,
+        2096
+      ],
+      "finding": "同名近似账号与 Mohamed Shalan 资料不符。",
+      "action": "不把 @mshalan 关联给该人物。",
+      "id": "identity-shalan-8-396-2096",
+      "records": [
+        "account-4073f862323e0d3a"
+      ]
+    },
+    {
+      "code": "regional-roles",
+      "status": "explained",
+      "field": "geography",
+      "lines": [
+        207,
+        215,
+        901,
+        1591,
+        2123,
+        2125,
+        2127
+      ],
+      "finding": "素材分区可能由现任机构、团队来源或作者位置决定。",
+      "action": "保留原始分区和说明，不自动写入活动地点或制造地。",
+      "id": "regional-roles-207-215-901-1591-2123-2125-2127",
+      "records": [
+        "detail-1b6136e71aa14113",
+        "detail-e78d48166edf48c7",
+        "detail-d152dbfc42d789f1"
+      ]
+    },
+    {
+      "code": "marked-designs",
+      "status": "gap",
+      "field": "designs",
+      "lines": [
+        149,
+        181
+      ],
+      "finding": "TT03 的设计数附有星号。",
+      "action": "保留标注，使用前核对原表注释。",
+      "id": "marked-designs-149-181",
+      "records": [
+        "tapeout-47b6c4ed9cb470d3"
+      ]
+    },
+    {
+      "code": "missing-deadline",
+      "status": "gap",
+      "field": "deadline",
+      "lines": [
+        154
+      ],
+      "finding": "TT08 缺截止日期及母批次。",
+      "action": "不按其他班车的日期补齐。",
+      "id": "missing-deadline-154",
+      "records": [
+        "tapeout-8fccc2999ea374c5"
+      ]
+    },
+    {
+      "code": "undated",
+      "status": "gap",
+      "field": "date",
+      "lines": [
+        226
+      ],
+      "finding": "早年背景（页面未标注具体流片年份）",
+      "action": "不使用分区年份或虚构月日。",
+      "id": "undated-226",
+      "records": [
+        "detail-aea238dd703a5e8d"
+      ]
+    },
+    {
+      "code": "undated",
+      "status": "gap",
+      "field": "date",
+      "lines": [
+        254
+      ],
+      "finding": "早年起源（持续维护）",
+      "action": "不使用分区年份或虚构月日。",
+      "id": "undated-254",
+      "records": [
+        "detail-1f530a7324a4972e"
+      ]
+    },
+    {
+      "code": "undated",
+      "status": "gap",
+      "field": "date",
+      "lines": [
+        397
+      ],
+      "finding": "页面未标注日期",
+      "action": "不使用分区年份或虚构月日。",
+      "id": "undated-397",
+      "records": [
+        "detail-e209035d7d3107d7"
+      ]
+    },
+    {
+      "code": "post-day",
+      "status": "hold",
+      "field": "sourceDate",
+      "lines": [
+        6,
+        1098,
+        2121
+      ],
+      "finding": "LinkedIn 原字段为 2024-12-11，按链接 ID 换算的 UTC+8 候选日为 2024-12-10。",
+      "action": "复核时区及发布日期语义。ID 提示不能替代原始证据。",
+      "id": "post-day-6-1098-2121",
+      "records": [
+        "detail-dcf442002edebe4a"
+      ]
+    },
+    {
+      "code": "post-day",
+      "status": "hold",
+      "field": "sourceDate",
+      "lines": [
+        6,
+        1169,
+        2121
+      ],
+      "finding": "LinkedIn 原字段为 2025-12-27，按链接 ID 换算的 UTC+8 候选日为 2025-12-26。",
+      "action": "复核时区及发布日期语义。ID 提示不能替代原始证据。",
+      "id": "post-day-6-1169-2121",
+      "records": [
+        "detail-918c2b449394e9fc"
+      ]
+    },
+    {
+      "code": "after-collection",
+      "status": "hold",
+      "field": "collectedAt",
+      "lines": [
+        5,
+        1486
+      ],
+      "finding": "记录 2026-12-24 晚于素材库标注的采集日 2026-12-23。",
+      "action": "先核对采集批次和新加坡时区，不回填采集日。",
+      "id": "after-collection-5-1486",
+      "records": [
+        "detail-c2c147556b287834"
+      ]
+    },
+    {
+      "code": "post-day",
+      "status": "hold",
+      "field": "sourceDate",
+      "lines": [
+        6,
+        1762
+      ],
+      "finding": "X 原字段为 2026-12-20，按链接 ID 换算的 UTC+8 候选日为 2026-12-21。",
+      "action": "复核时区及发布日期语义。ID 提示不能替代原始证据。",
+      "id": "post-day-6-1762",
+      "records": [
+        "detail-d78323215967dd5b"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "lines": [
+        29,
+        383
+      ],
+      "score": 0.595,
+      "decision": "2019 年捐赠与 2020 年再次捐赠。"
+    },
+    {
+      "lines": [
+        44,
+        761
+      ],
+      "score": 0.519,
+      "decision": "获奖与竞赛征集是两件事。"
+    },
+    {
+      "lines": [
+        44,
+        861
+      ],
+      "score": 0.555,
+      "decision": "首届获奖与第二届评委任命。"
+    },
+    {
+      "lines": [
+        285,
+        383
+      ],
+      "score": 0.523,
+      "decision": "前次与再次捐赠，不能复用前次金额。"
+    },
+    {
+      "lines": [
+        347,
+        437
+      ],
+      "score": 0.5,
+      "decision": "两年不同的 Dial-Up 主题。"
+    },
+    {
+      "lines": [
+        503,
+        637
+      ],
+      "score": 0.546,
+      "decision": "同一教学系列的不同学期。"
+    },
+    {
+      "lines": [
+        684,
+        689
+      ],
+      "score": 0.769,
+      "decision": "分享标题有差异，未取得同一目标链接。"
+    },
+    {
+      "lines": [
+        689,
+        836
+      ],
+      "score": 0.794,
+      "decision": "分享标题有差异，未取得同一目标链接。"
+    },
+    {
+      "lines": [
+        888,
+        891
+      ],
+      "score": 0.531,
+      "decision": "同一作者的验证结果与后续回顾。"
+    },
+    {
+      "lines": [
+        908,
+        914
+      ],
+      "score": 0.5,
+      "decision": "批次开放与后续混合信号能力公告。"
+    },
+    {
+      "lines": [
+        914,
+        1004
+      ],
+      "score": 0.6,
+      "decision": "不同作者的消息，未确认同一原始公告。"
+    }
+  ],
+  "comparisons": 9,
+  "checkedPosts": 313
+}

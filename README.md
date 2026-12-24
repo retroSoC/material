@@ -2,13 +2,19 @@
 
 [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，本轮整理了三组待审双语样例，尚未公开发布。
+这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，715 条原始记录已迁入编辑素材库。网站仅展示三组待审双语样例，尚未公开发布。
 
 | 案例 | 本地路径 | 核对重点 |
 | --- | --- | --- |
 | Tiny Tapeout 01 | [中文](http://127.0.0.1:4321/zh/wiki/tiny-tapeout/) · [English](http://127.0.0.1:4321/en/wiki/tiny-tapeout/) | 开放、截止和报道日期各自独立，父子批次共享同一份统计。 |
 | 香山雁栖湖 | [中文](http://127.0.0.1:4321/zh/wiki/xiangshan/) · [English](http://127.0.0.1:4321/en/wiki/xiangshan/) | 同一来源记录流片、回片两个事件，精度保留到月。 |
 | retroSoC | [中文](http://127.0.0.1:4321/zh/wiki/retrosoc/) · [English](http://127.0.0.1:4321/en/wiki/retrosoc/) | 开发者的投稿计划和 TT10 取消状态分别标明证据。 |
+
+## 迁移与核查
+
+[核对报告](docs/migration-report.md) · [逐行对照表](data/library/mapping.tsv) · [迁移说明](docs/migration.md) · [结构化素材库](data/library/)
+
+运行 `pnpm migrate` 可离线复现迁移，`pnpm migrate:check` 只检查不写入。原文保留作档案。迁移记录、归并后的编辑索引、公开内容分别统计。
 
 ## 在本地运行
 
@@ -35,7 +41,7 @@ pnpm preview
 
 ## English
 
-This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. Three case studies connect project profiles, news, events and source evidence. Open Silicon is a working title. The preview includes editorial drafts.
+This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). Three case studies connect project profiles, news, events and source evidence. Open Silicon is a working title. The preview includes editorial drafts.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 

@@ -32,3 +32,28 @@ test('OpenROAD Initiative points back to its nonprofit announcement in both lang
     }
   }
 });
+
+test('date intervals keep both endpoints on the timeline, event and wiki without inventing days', async ({
+  page,
+}) => {
+  for (const lang of ['zh', 'en']) {
+    for (const [event, entity, from, to] of [
+      ['glayout-mlcad', 'glayout', '2024-09-09', '2024-09-11'],
+      ['chipyard-micro', 'chipyard', '2020-07', '2020-08'],
+    ]) {
+      for (const [route, selector] of [
+        ['timeline/', '#entry-' + event + ' .event-date'],
+        ['events/' + event + '/', 'main .eyebrow'],
+        ['wiki/' + entity + '/', 'a[href$="/events/' + event + '/"]'],
+      ]) {
+        await page.goto(lang + '/' + route);
+        const dates = page.locator(selector + ' time');
+        await expect(dates).toHaveCount(2);
+        await expect(dates.first()).toHaveAttribute('datetime', from);
+        await expect(dates.last()).toHaveAttribute('datetime', to);
+        await expect(dates.last()).toBeVisible();
+        expect(await dates.last().getAttribute('aria-label')).toContain(to.slice(0, 4));
+      }
+    }
+  }
+});

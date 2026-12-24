@@ -221,4 +221,17 @@ export const previewLinks: Record<string, string[]> = {
   'glayout-mlcad': ['glayout', 'glayout-mlcad', 'glayout-news'],
   'item-5370900013029b14': ['tt-sdr', 'tt-sdr-demo', 'tt-sdr-news'],
   'item-b797b651d540e857': ['tt06-analog-result', 'tt06-analog-news'],
+  // A05 · measured-silicon
+  'basilisk-bringup': ['basilisk-bringup', 'basilisk-hello-news'],
+  'basilisk-linux': ['basilisk-linux', 'basilisk-boot-news'],
+  'basilisk-paper': ['basilisk-paper', 'basilisk-frequency-news'],
+  'chipalooza-2': ['chipalooza', 'chipalooza-2'],
+  'chipalooza-3': ['chipalooza', 'chipalooza-3'],
+  'jku-sky': ['jku-sky', 'jku-gallery-project'],
+  'jku-gf': ['jku-gf', 'jku-gallery-project'],
+  'item-979ac0357dd2962e': ['ciel', 'ciel-repository'],
+  'item-75c27c468f6b6b29': ['sg13-pll', 'sg13-pll-submitted', 'pll-preprint-news', 'pll-team-news'],
+  'item-21298dcd3f2785fd': ['mini-mosbius', 'mosbius-tutorial', 'mosbius-news'],
+  'item-9365b1916892ad54': ['jku-sparx', 'jku-gallery-project'],
+  'item-aec687f7e6075cd7': ['layout-code-study', 'layout-code-news'],
 };

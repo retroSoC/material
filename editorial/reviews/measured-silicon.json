@@ -1,0 +1,141 @@
+{
+  "batch": "measured-silicon",
+  "base": 0,
+  "versions": {
+    "facts": "84849715444a755f7eed3d690b6e41b9b3e476120f39fc3613b47c220aef09a2",
+    "zh": "e11382c2cb9ec531acc636d4d05f4668f36c92a85be363c8316d37d703c682d2",
+    "en": "8a029de6b90cbb84d27c7db1295cd98c6f22289d1c9e284351190046b5fd5777",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T23:37:28Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "basilisk-hello",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "basilisk-linux-demo",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "basilisk-measurements",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-schedule",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ciel-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ciel-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ciel-jku",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "jku-gallery",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pll-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pll-submission",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://arxiv.org/abs/2607.08852"
+    },
+    {
+      "id": "mini-mosbius-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "layout-generators",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "glayout-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "glayout-proceedings",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "glayout-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A05 校样 4de06412 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。已复核原帖与作者身份，同意全站采用新版双语日期区间显示。"
+}

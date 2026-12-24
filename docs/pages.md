@@ -26,7 +26,9 @@ gh workflow run pages.yml --repo retroSoC/material --ref main -f check_run=CHECK
 
 ## 隔离演练
 
-运行 `pnpm release:rehearse`。脚本在临时目录中读取首份真实签核快照，构建 A，模拟撤回 IHP 报道得到 B，再恢复保存的 A。每一步均访问两种语言、搜索、订阅、报道地址与数据版本。记录位于 `.cache/release/rehearsal.json`，临时撤回不进入真实发布历史。
+运行 `pnpm release:rehearse`。脚本在临时目录中重放当前签核历史，构建 A，模拟撤回 IHP 来源得到 B，再恢复保存的 A。演练根据当前有效快照查找引用这条来源的全部批次，按稳定 ID 合并其余批次。每一步都核对发布清单的完整记录与页面集合、双语订阅和公开数据，并在浏览器中验证搜索与报道地址。记录位于 `.cache/release/rehearsal.json`，临时撤回不进入真实发布历史。
+
+例如，内容版本 6 中的 `shuttles` 和 `open-processes` 都引用 `ihp-pilot-report`。在隔离副本里撤回这条来源，页面由 282 减为 240。恢复后回到 282 页，843 个文件的指纹全部与原包一致。页面增减量会随着批次引用关系变化。
 
 2026-12-24 首次上线前在本地完成演练，结果如下。跨平台构建可能产生不同的资源文件名，恢复对比以同一份备份为准。
 

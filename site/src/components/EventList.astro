@@ -1,6 +1,7 @@
 ---
 import type { Milestone, Language } from '../../../schemas/archive';
-import { href, kinds, formatDate } from '../lib/i18n';
+import EventDate from './EventDate.astro';
+import { href, kinds } from '../lib/i18n';
 import { source } from '../lib/catalog';
 import Icon from './Icon';
 interface Props { items: Milestone[]; lang: Language; expanded?: boolean; }
@@ -11,7 +12,7 @@ const { items, lang, expanded } = Astro.props;
     <li>
       <a class="event-row" href={href(lang,'events/' + item.id)} data-project={item.entity}>
         <span class="pin"></span>
-        <time datetime={item.on} aria-label={formatDate(item.on,lang)}>{item.on.replaceAll('-', '.')}</time>
+        <EventDate on={item.on} end={item.end} {lang} compact/>
         <span class="tag">{kinds[item.kind][lang]}</span>
         <span class="event-title"><span>{item.title[lang]}</span>
           {expanded && <span class="event-summary">{item.summary[lang]}</span>}

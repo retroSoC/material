@@ -711,3 +711,130 @@
   grade: "B"
   verification: "checked"
   lines: ["1024-1026"]
+
+- id: basilisk-hello
+  name: {"zh":"Basilisk 首次输出消息","en":"First output from Basilisk"}
+  author: "PULP Platform"
+  url: "https://x.com/pulp_platform/status/1904808950010126846"
+  published: "2025-03-26"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+  lines: ["61", "1229-1231"]
+
+- id: basilisk-linux-demo
+  name: {"zh":"Basilisk 启动 Linux 演示","en":"Linux boot on Basilisk"}
+  author: "PULP Platform"
+  url: "https://x.com/pulp_platform/status/1917814959670530058"
+  published: "2025-05-01"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+  lines: ["61", "1232-1234"]
+
+- id: basilisk-measurements
+  name: {"zh":"Basilisk 芯片实测论文","en":"Measurements on the fabricated Basilisk chip"}
+  author: "Philippe Sauter et al."
+  url: "https://arxiv.org/abs/2505.10060"
+  published: "2025-05-15"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["61", "122", "1235-1237"]
+
+- id: chipalooza-site
+  name: {"zh":"Chipalooza 挑战赛官方记录","en":"Chipalooza challenge records"}
+  author: "Open Circuit Design"
+  url: "https://opencircuitdesign.com/chipalooza/"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["92", "141", "1887-1889"]
+
+- id: chipalooza-schedule
+  name: {"zh":"第三轮 Chipalooza 进度与计划","en":"Chipalooza third challenge schedule"}
+  author: "Open Circuit Design"
+  url: "https://opencircuitdesign.com/chipalooza/schedule-3.html"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1887-1889"]
+
+- id: ciel-code
+  name: {"zh":"Ciel 源码与版本管理说明","en":"Ciel source and version management"}
+  author: "FOSSi Foundation"
+  url: "https://github.com/fossi-foundation/ciel"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1286-1288"]
+
+- id: ciel-package
+  name: {"zh":"Ciel 构建工具的包说明","en":"Ciel package documentation"}
+  author: "Ciel · PyPI"
+  url: "https://pypi.org/project/ciel/"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1286-1288"]
+
+- id: ciel-jku
+  name: {"zh":"JKU 2025.07 工具清单","en":"JKU tool inventory for 2025.07"}
+  author: "IIC · JKU"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/2025.07/README.md"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1286-1288"]
+
+- id: jku-gallery
+  name: {"zh":"JKU 开源芯片画廊与流片记录","en":"JKU open chip gallery and tapeout records"}
+  author: "IIC · JKU"
+  url: "https://github.com/iic-jku/open-source-chip-gallery"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1306-1308", "1786-1788"]
+
+- id: pll-paper
+  name: {"zh":"2.4 GHz 分数分频锁相环设计","en":"A 2.4 GHz fractional-N PLL design"}
+  author: "Manimohan Thiriloganathan et al."
+  url: "https://arxiv.org/abs/2607.08852"
+  published: "2026-07-09"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1591-1593"]
+
+- id: pll-submission
+  name: {"zh":"团队报告提交 UNIC-CASS 设计","en":"Team reports submission to UNIC-CASS"}
+  author: "Manimohan Thiriloganathan"
+  url: "https://www.linkedin.com/posts/tmanimohan_icdesign-rfic-cmos-activity-7509967111998439424-ImY4"
+  published: "2026-09-27"
+  consulted: "2026-12-24"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://arxiv.org/abs/2607.08852"
+  lines: ["1591-1593"]
+
+- id: mini-mosbius-guide
+  name: {"zh":"Tiny Tapeout 的 Mini MOSBius 实验指南","en":"Tiny Tapeout guide to Mini MOSBius"}
+  author: "Tiny Tapeout"
+  url: "https://tinytapeout.com/news/mini-mosbius/"
+  published: "2026-06-01"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1730-1732"]
+
+- id: layout-generators
+  name: {"zh":"用 AI 智能体修改模拟版图生成器","en":"AI agents for analog layout generators"}
+  author: "Minxing Chu et al."
+  url: "https://arxiv.org/abs/2610.38426"
+  published: "2026-10-28"
+  consulted: "2026-12-24"
+  grade: "S"
+  verification: "checked"
+  lines: ["1878-1880"]

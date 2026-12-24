@@ -8,6 +8,7 @@
 | [A02](../editorial/reviews/eda-origins.json) | [3](../editorial/history/000003.json) | 13 | 8 | 11 | 6 | 17 | 651 |
 | [A03](../editorial/reviews/flows-silicon.json) | [5](../editorial/history/000005.json) | 15 | 6 | 9 | 8 | 15 | 636 |
 | [A04](../editorial/reviews/open-processes.json) | [6](../editorial/history/000006.json) | 13 | 4 | 7 | 6 | 13 | 623 |
+| [A05](../editorial/reviews/measured-silicon.json) | [7](../editorial/history/000007.json) | 14 | 5 | 12 | 7 | 13 | 609 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -50,3 +51,14 @@
 - 第 48、114、825 行。[2023 年公告](https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html)涵盖八次 SKY130 和一次 GF180MCU 试运行。600 多份投稿与 360 个已制造设计分别列出，不与上年累计数相加。两套 PDK 的移交当时仍属计划。
 - 第 56、1063 行。[GLayout 论文](https://doi.org/10.1145/3670474.3685971)把 70% 的任务完成率和 44% 的 DRC、LVS 同时通过率区分开来，会议保留起止日。
 - 第 1024 行。原报道页面无法直接核对，原始行使用相对年份推算。改用 [Sylvain Munaut 的演示](https://www.youtube.com/watch?v=ynHy9gpcBgc)与 [Hackaday 报道](https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/)的明确日期。第 1069 行的 [TT06 锯齿波测试](https://tinytapeout.com/news/analog-infrastructure/)单独成项。
+
+## A05　工艺、模拟设计与芯片实测 · 2025–2026（2/2）
+
+校样 4de06412 核对了 19 个出处。
+
+- 第 61、122、1229、1232、1235 行。分列首次输出、演示启动 Linux 和[硅片实测报告](https://arxiv.org/abs/2505.10060)。1.2 V 对应 62 MHz，1.64 V 对应最高 102 MHz。保留 2024 年设计档案，新增 2025 年实测节点。
+- 第 92、141、1887 行。[Chipalooza 赛程](https://opencircuitdesign.com/chipalooza/schedule-3.html)列出第二轮 18 个模块和第三轮 16 个项目。第四轮 44 份提案与计划回片不计为制造结果。
+- 第 1286 行的 Ciel 日期是[代码库](https://github.com/fossi-foundation/ciel)创建时间。第 1306、1786 行按 [JKU 芯片画廊](https://github.com/iic-jku/open-source-chip-gallery)的月份分列不同工艺和班车。
+- 第 1591 行。[论文](https://arxiv.org/abs/2607.08852)采用 arXiv 的 UTC 日期，披露说明同时列出新加坡本地日期。团队提交设计的消息没有提升为流片或回片实测。
+- 第 1730 行取自 [Mini MOSBius 教程](https://tinytapeout.com/news/mini-mosbius/)。第 1878 行按[生成器研究](https://arxiv.org/abs/2610.38426)的实验范围描述复用性。
+- 同批核对双语界面，会议日期与合刊月份在时间线、详情和关联列表上保留结束日期。

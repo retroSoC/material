@@ -4,22 +4,53 @@ import { join } from 'node:path';
 import { preview } from 'astro';
 import { chromium } from '@playwright/test';
 import { fixture } from '../../tests/editorial-fixture';
-import { history } from '../editorial/history';
+import { history, replay } from '../editorial/history';
 import { materialize } from '../editorial/output';
-import { digest } from '../editorial/batch';
+import { digest, groups } from '../editorial/batch';
 import { fileMap, fingerprint } from './bundle';
 
 // Exercise a switch and recovery without touching real approvals or a deployed site.
-// The first candidate is the actual signed launch edition. The second simulates
+// The first candidate is the current signed edition. The second simulates
 // removing the IHP report in a private copy of that edition's history.
 process.env.SITE_BASE = '/material/';
 process.env.SITE_ORIGIN = 'https://retrosoc.github.io';
-const before = digest(history('.'));
+const log = history('.');
+const before = digest(log);
+const active = log.at(-1)!.sequence;
+const target = 'ihp-pilot-report';
+const signed = [...replay(log).active.values()].map(({ snapshot }) => snapshot);
+const affected = signed.filter(({ data }) => data.sources.some((source) => source.id === target));
+assert(affected.length, 'The IHP source must be active for this rehearsal');
+const retained = signed.filter((snapshot) => !affected.includes(snapshot));
+// Derive expected membership directly from the signed input. Later editions
+// may share the source, or keep records shared with an unaffected batch.
+function expectedOutput(snapshots: typeof signed) {
+  const ids = (group: (typeof groups)[number]) =>
+    [...new Set(snapshots.flatMap(({ data }) => data[group].map((row) => row.id)))].sort();
+  const paths = [
+    '',
+    'news/',
+    'timeline/',
+    'wiki/',
+    'sources/',
+    'resources/',
+    ...ids('entities').map((id) => 'wiki/' + id + '/'),
+    ...ids('events').map((id) => 'events/' + id + '/'),
+    ...ids('news').map((id) => 'news/' + id + '/'),
+  ];
+  return {
+    records: groups.flatMap(ids).sort(),
+    pages: ['zh', 'en'].flatMap((lang) => paths.map((path) => '/material/' + lang + '/' + path)).sort(),
+    reports: ids('news'),
+  };
+}
+const expectedA = expectedOutput(signed);
+const expectedB = expectedOutput(retained);
+console.log('Affected batches:', affected.map(({ name }) => name).join(', '));
 const rehearsal = fixture();
 const records: { name: string; revision: number; files: number; artifact: string; pages: number }[] = [];
 try {
-  mkdirSync(rehearsal.path('editorial/history'));
-  cpSync('editorial/history/000001.json', rehearsal.path('editorial/history/000001.json'));
+  cpSync('editorial/history', rehearsal.path('editorial/history'), { recursive: true });
   const { out } = await materialize(rehearsal.root);
   const saved = rehearsal.path('candidate-a');
   cpSync(out, saved, { recursive: true });
@@ -38,7 +69,14 @@ try {
         const data = await (await page.request.get(url + 'api/v1/archive.json')).json();
         assert.equal(manifest.revision, revision);
         assert.equal(data.revision, revision);
-        assert.equal(manifest.records.includes('ihp-news'), revision === 1);
+        const expected = revision === active ? expectedA : expectedB;
+        assert.deepEqual(manifest.records.sort(), expected.records);
+        assert.deepEqual(manifest.pages.sort(), expected.pages);
+        assert.deepEqual(
+          groups.flatMap((group) => data[group].map((item: { id: string }) => item.id)).sort(),
+          expected.records,
+        );
+        assert.equal(manifest.records.includes('ihp-news'), revision === active);
         for (const lang of ['zh', 'en']) {
           const home = url + lang + '/';
           assert((await page.goto(home))?.ok());
@@ -48,11 +86,18 @@ try {
           await page.locator('#lookup [data-engine=pagefind]').waitFor({ timeout: 8000 });
           await page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]').click();
           assert.equal(page.url(), home + 'wiki/tiny-tapeout/');
-          assert.equal((await page.request.get(home + 'news/ihp-news/')).status(), revision === 1 ? 200 : 404);
+          assert.equal(
+            (await page.request.get(home + 'news/ihp-news/')).status(),
+            revision === active ? 200 : 404,
+          );
           const feed = await (await page.request.get(home + 'feed.json')).json();
+          assert.deepEqual(
+            feed.items.map((item: { _archive: { id: string } }) => item._archive.id).sort(),
+            expected.reports,
+          );
           assert.equal(
             feed.items.some((r: { url: string }) => r.url.endsWith('/news/ihp-news/')),
-            revision === 1,
+            revision === active,
           );
         }
         await page.close();
@@ -68,17 +113,17 @@ try {
         await server.stop();
       }
     }
-    await exercise('A', 1);
+    await exercise('A', active);
     await materialize(rehearsal.root, {
       kind: 'withdraw',
-      target: 'ihp-pilot-report',
+      target,
       editor: 'local-rehearsal',
       reason: 'Temporary removal in an isolated launch rehearsal',
     });
-    await exercise('B', 2);
+    await exercise('B', active + 1);
     renameSync(out, rehearsal.path('candidate-b'));
     renameSync(saved, out);
-    await exercise('restore A', 1);
+    await exercise('restore A', active);
   } finally {
     await browser.close();
   }

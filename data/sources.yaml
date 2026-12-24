@@ -150,3 +150,135 @@
   grade: S
   verification: checked
   lines: ['69', '1134-1136']
+
+- id: verilator-origins
+  name: { zh: Verilator 贡献者与项目起源, en: Verilator contributors and origins }
+  author: Verilator
+  url: https://verilator.org/guide/latest/contributors.html
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['18', '270-272']
+
+- id: verilator-guide
+  name: { zh: Verilator 仿真模型与许可, en: Verilator simulation models and licensing }
+  author: Veripool
+  url: https://www.veripool.org/verilator/
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: yosys-bibliography
+  name: { zh: Yosys 参考文献中的本科论文条目, en: The Yosys thesis in the project bibliography }
+  author: YosysHQ
+  url: https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['19', '244-246']
+
+- id: yosys-guide
+  name: { zh: Yosys 综合框架文档, en: Yosys synthesis framework documentation }
+  author: YosysHQ
+  url: https://yosyshq.readthedocs.io/projects/yosys/en/latest/
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: qflow-versions
+  name: { zh: qflow 版本表和工具配置, en: qflow release history and tool configuration }
+  author: Tim Edwards · Open Circuit Design
+  url: https://github.com/RTimothyEdwards/qflow
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['20', '291-293']
+
+- id: cocotb-ten
+  name: { zh: cocotb 十周年回顾, en: Ten years of cocotb }
+  author: Philipp Wagner · cocotb
+  url: https://www.cocotb.org/2023/06/12/10-years-of-cocotb.html
+  published: '2023-06-12'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['21', '303-305']
+
+- id: cocotb-code
+  name: { zh: cocotb 代码仓库与许可, en: cocotb source repository and license }
+  author: cocotb
+  url: https://github.com/cocotb/cocotb
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['306-308']
+
+- id: openram-project
+  name: { zh: OpenRAM 生成的设计文件与项目论文, en: OpenRAM design views and publications }
+  author: OpenRAM
+  url: https://openram.org/
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['22', '294-296']
+
+- id: openram-paper
+  name: { zh: ICCAD 论文介绍开源存储器编译器 OpenRAM, en: OpenRAM memory compiler paper at ICCAD }
+  author: Matthew R. Guthaus et al.
+  url: https://escholarship.org/content/qt8x19c778/qt8x19c778_noSplash_b2b3fbbb57f1269f86d0de77865b0691.pdf
+  published: '2016'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: openroad-history
+  name: { zh: OpenROAD 项目时间线, en: OpenROAD project timeline }
+  author: OpenROAD
+  url: https://openroad.org/about/timeline.html
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['23', '273-275']
+
+- id: openroad-grant
+  name: { zh: 加州大学圣迭戈分校牵头开发开源设计自动化工具, en: UC San Diego selected to lead open design automation effort }
+  author: UC San Diego Jacobs School of Engineering
+  url: https://jacobsschool.ucsd.edu/news/release/2605?id=2605
+  published: '2018-07-24'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: openroad-guide
+  name: { zh: OpenROAD 数字芯片设计流程, en: OpenROAD digital design flow }
+  author: OpenROAD
+  url: https://openroad.readthedocs.io/en/latest/
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: opensta-changes
+  name: { zh: OpenSTA 2.0.0 版本说明, en: OpenSTA 2.0.0 release notes }
+  author: Parallax Software
+  url: https://github.com/parallaxsw/OpenSTA/blob/master/doc/ChangeLog.md
+  published: '2018-09-28'
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+  lines: ['24', '297-299']
+
+- id: opensta-guide
+  name: { zh: OpenSTA 输入格式、时序报告与许可, en: "OpenSTA inputs, timing reports and licensing" }
+  author: Parallax Software
+  url: https://github.com/parallaxsw/OpenSTA
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked
+
+- id: yosys-example
+  name: { zh: Yosys 综合实例与网表转换, en: Synthesis and netlist conversion in Yosys }
+  author: YosysHQ
+  url: https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html
+  consulted: '2026-12-24'
+  grade: S
+  verification: checked

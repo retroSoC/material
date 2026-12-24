@@ -197,3 +197,87 @@
     version: ICS55 / 2025-10
     layers: [{ layer: pdk, access: open, source: ics55-docs }]
   sources: [ics55-docs]
+
+- id: verilator
+  kind: project
+  name: { zh: "Verilator", en: "Verilator" }
+  aliases: ["Verilator2", "Verilog 仿真器"]
+  intro:
+    zh: Verilator 将 Verilog 或 SystemVerilog 设计转换为 C++ 或 SystemC 模型。设计者编译模型后，就能在软件中运行仿真。
+    en: Verilator translates Verilog or SystemVerilog designs into C++ or SystemC models. Designers compile the models to run simulations in software.
+  disclosure:
+    version: Verilator
+    layers: [{ layer: tools, access: open, source: verilator-guide }]
+  sources: [verilator-guide, verilator-origins]
+
+- id: yosys
+  kind: project
+  name: { zh: "Yosys 逻辑综合框架", en: "Yosys synthesis framework" }
+  aliases: ["Yosys", "Yosys Open Synthesis Suite"]
+  intro:
+    zh: Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。
+    en: Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms.
+  disclosure:
+    version: Yosys
+    layers: [{ layer: tools, access: open, source: yosys-guide }]
+  sources: [yosys-guide, yosys-bibliography, yosys-example]
+
+- id: qflow
+  kind: project
+  name: { zh: "qflow 数字设计流程", en: "qflow digital design flow" }
+  aliases: ["qflow", "Qflow"]
+  intro:
+    zh: qflow 把数字芯片设计中的综合、布局和布线工具串联起来。设计者可以为不同的目标工艺选择相应的技术文件。
+    en: qflow connects synthesis, placement and routing tools for digital chip design. Designers can select a set of technology files for each target process.
+  disclosure:
+    version: qflow 1.4
+    layers: [{ layer: tools, access: open, source: qflow-versions }]
+  sources: [qflow-versions]
+
+- id: cocotb
+  kind: project
+  name: { zh: "cocotb 验证框架", en: "cocotb verification framework" }
+  aliases: ["cocotb", "Python RTL 验证"]
+  intro:
+    zh: cocotb 让工程师用 Python 编写测试平台，驱动仿真器中的 VHDL 或 Verilog 设计，并检查输出信号。
+    en: cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs.
+  disclosure:
+    version: cocotb
+    layers: [{ layer: tools, access: open, source: cocotb-code }]
+  sources: [cocotb-code, cocotb-ten]
+
+- id: openram
+  kind: project
+  name: { zh: "OpenRAM 存储器编译器", en: "OpenRAM memory compiler" }
+  aliases: ["OpenRAM", "SRAM 编译器", "SRAM compiler"]
+  intro:
+    zh: OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。
+    en: OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models.
+  disclosure:
+    version: OpenRAM
+    layers: [{ layer: tools, access: open, source: openram-project }]
+  sources: [openram-project, openram-paper]
+
+- id: openroad
+  kind: project
+  name: { zh: "OpenROAD", en: "OpenROAD" }
+  aliases: ["OpenROAD Project", "OpenROAD 项目"]
+  intro:
+    zh: OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。
+    en: OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team.
+  disclosure:
+    version: OpenROAD
+    layers: [{ layer: tools, access: open, source: openroad-guide }]
+  sources: [openroad-guide, openroad-history, openroad-grant]
+
+- id: opensta
+  kind: project
+  name: { zh: "OpenSTA 静态时序分析器", en: "OpenSTA static timing analyzer" }
+  aliases: ["OpenSTA", "Parallax Static Timing Analyzer"]
+  intro:
+    zh: OpenSTA 在门级网表上检查信号传输时间。它读取单元库、时序约束和延迟数据，报告哪些路径未满足设计要求。
+    en: OpenSTA checks signal timing on gate-level netlists. It reads cell libraries, timing constraints and delay data to report paths that miss design requirements.
+  disclosure:
+    version: OpenSTA
+    layers: [{ layer: tools, access: open, source: opensta-guide }]
+  sources: [opensta-guide, opensta-changes]

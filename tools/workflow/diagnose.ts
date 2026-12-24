@@ -48,9 +48,12 @@ export function diagnostic(run: Run, jobs: Job[], failedLog: (id: number) => str
   const previews = jobs.filter(job => job.name === 'preview');
   if (previews.length !== 1) throw new Error('Expected exactly one preview job.');
   const [job] = previews;
-  const failed = job.steps.find(step => step.conclusion === 'failure');
+  const failures = job.steps.filter(step => step.conclusion === 'failure');
+  const [failed] = failures;
+  // --log-failed combines all failed steps. A cleanup error must not cause a
+  // retry recommendation for an earlier assertion.
   const label = run.conclusion === 'timed_out' || job.conclusion === 'timed_out' ? 'timeout'
-    : failed ? classify(failed.name, failedLog(job.id)) : 'unknown';
+    : failed ? classify(failed.name, failures.length === 1 ? failedLog(job.id) : '') : 'unknown';
   // Never interpolate PR text, step names, paths or log lines into Markdown.
   const pr = run.pull_requests.length === 1 ? run.pull_requests[0].number : null;
   const scope = run.event === 'pull_request' && Number.isSafeInteger(pr) ? 'pr-' + pr : 'run-' + run.id;
@@ -70,20 +73,36 @@ export function reviewRefs(run: Run, trustedBase: string) {
   if (run.path !== workflow || run.status !== 'completed' || run.event !== 'pull_request' ||
       run.conclusion !== 'success' || !/^[0-9a-f]{40}$/.test(trustedBase) ||
       !/^[0-9a-f]{40}$/.test(run.head_sha) || run.pull_requests.length !== 1 ||
-      pr.base?.ref !== 'main' || pr.base.sha !== trustedBase || pr.head?.sha !== run.head_sha) {
+      !Number.isSafeInteger(pr.number) || pr.number < 1 || pr.base?.ref !== 'main' ||
+      pr.base.sha !== trustedBase || pr.head?.sha !== run.head_sha) {
     throw new Error('Cannot match the tested PR to the trusted main revision.');
   }
-  return { base: trustedBase, head: run.head_sha };
+  return { base: trustedBase, head: run.head_sha, number: pr.number };
 }
 
-function reviewAssociations(run: Run) {
-  const { base, head } = reviewRefs(run, process.env.GITHUB_SHA ?? gh('api',
+export function verifiedMerge(refs: ReturnType<typeof reviewRefs>, jobs: Job[],
+  merge: { sha: string; parents: string[] }) {
+  const previews = jobs.filter(job => job.name === 'preview');
+  const checks = previews[0]?.steps.filter(step => step.name === 'Run full preview checks');
+  if (previews.length !== 1 || previews[0].conclusion !== 'success' ||
+      checks?.length !== 1 || checks[0].conclusion !== 'success' ||
+      !/^[0-9a-f]{40}$/.test(merge.sha) || merge.parents.length !== 2 ||
+      merge.parents[0] !== refs.base || merge.parents[1] !== refs.head) {
+    throw new Error('Missing preview execution or stale PR merge tree.');
+  }
+  return merge.sha;
+}
+
+function reviewAssociations(run: Run, jobs: Job[]) {
+  const refs = reviewRefs(run, process.env.GITHUB_SHA ?? gh('api',
     'repos/' + repo + '/commits/main', '--jq', '.sha').trim());
-  const lines = ['### Baseline preview links', '', `Base ${base} · PR head ${head}`, ''];
+  const merge = verifiedMerge(refs, jobs, JSON.parse(gh('api',
+    'repos/' + repo + '/commits/pull/' + refs.number + '/merge', '--jq', '{sha,parents:[.parents[].sha]}')));
+  const lines = ['### Baseline preview links', '', `Base ${refs.base} · PR head ${refs.head} · merge ${merge}`, ''];
   for (const table of tables) {
     const path = 'repos/' + repo + '/contents/data/library/' + table + '.jsonl?ref=';
     const read = (sha: string) => gh('api', path + sha, '-H', 'Accept: application/vnd.github.raw+json');
-    const { retained, added } = compareLinks(table, read(base), read(head));
+    const { retained, added } = compareLinks(table, read(refs.base), read(merge));
     lines.push(`- ${table} · ${retained} retained · ${added} new`);
   }
   return lines.join('\n');
@@ -96,12 +115,12 @@ export function diagnose(ids: string[]) {
     const path = 'repos/' + repo + '/actions/runs/' + id;
     const run: Run = JSON.parse(gh('api', path));
     if (String(run.id) !== id || !Number.isSafeInteger(run.run_attempt)) throw new Error('Unexpected run metadata.');
-    if (run.conclusion === 'success') {
-      messages.set(id, reviewAssociations(run));
-      continue;
-    }
     const page = JSON.parse(gh('api', path + '/attempts/' + run.run_attempt + '/jobs?per_page=100'));
     if (page.jobs.length !== page.total_count) throw new Error('Incomplete job list.');
+    if (run.conclusion === 'success') {
+      messages.set(id, reviewAssociations(run, page.jobs));
+      continue;
+    }
     const finding = diagnostic(run, page.jobs, jobId => {
       try {
         return gh('run', 'view', id, '--repo', repo, '--attempt', String(run.run_attempt),

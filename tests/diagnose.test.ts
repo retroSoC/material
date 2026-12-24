@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { classify, diagnose, diagnostic, reviewRefs } from '../tools/workflow/diagnose';
+import { classify, diagnose, diagnostic, reviewRefs, verifiedMerge } from '../tools/workflow/diagnose';
 import { compareLinks, tables } from '../tools/workflow/associations';
 
 const run = {
@@ -14,7 +14,7 @@ const preview = {
   steps: [
     { name: 'Install locked dependencies', conclusion: 'success' },
     { name: 'Run full preview checks', conclusion: 'failure' },
-    { name: 'Post checkout', conclusion: 'failure' },
+    { name: 'Post checkout', conclusion: 'success' },
   ],
 };
 
@@ -40,6 +40,11 @@ describe('read-only preview diagnostics', () => {
     expect(classify('Run pnpm check', 'ETIMEDOUT')).toBe('network');
     expect(classify('Run pnpm check', 'Run pnpm migrate, then review')).toBe('drift');
     expect(classify('unknown', '')).toBe('unknown');
+  });
+
+  it('never attributes a later network failure to the first failing check', () => {
+    const job = { ...preview, steps: [...preview.steps, { name: 'cleanup', conclusion: 'failure' }] };
+    expect(diagnostic(run, [job], () => 'AssertionError\nECONNRESET').label).toBe('checks');
   });
 
   it('rejects unrelated, incomplete or ambiguous runs and invalid input before contacting GitHub', () => {
@@ -78,11 +83,24 @@ describe('independent checks of preview links', () => {
   const original = entries(['first', 'shared'], ['second', 'shared']);
 
   it('requires the same trusted base and tested head before comparing data', () => {
-    expect(reviewRefs(success, base)).toEqual({ base, head });
+    expect(reviewRefs(success, base)).toEqual({ base, head, number: 7 });
     expect(() => reviewRefs(success, head)).toThrow();
     expect(() => reviewRefs({ ...success, head_sha: base }, base)).toThrow();
     expect(() => reviewRefs({ ...success, pull_requests: [] }, base)).toThrow();
     expect(() => reviewRefs({ ...success, event: 'push' }, base)).toThrow();
+  });
+
+  it('requires a unique successful preview with the expected parents and full check step', () => {
+    const refs = reviewRefs(success, base);
+    const merge = { sha: 'c'.repeat(40), parents: [base, head] };
+    const step = { name: 'Run full preview checks', conclusion: 'success' };
+    const job = { ...preview, conclusion: 'success', steps: [step] };
+    expect(verifiedMerge(refs, [job], merge)).toBe(merge.sha);
+    expect(() => verifiedMerge(refs, [job], { ...merge, parents: [head, base] })).toThrow();
+    for (const jobs of [[], [job, job], [preview], [{ ...job, steps: [] }],
+      [{ ...job, steps: [{ ...step, conclusion: 'skipped' }] }]]) {
+      expect(() => verifiedMerge(refs, jobs, merge)).toThrow();
+    }
   });
 
   it('allows reorder and additions but detects dropped or swapped edges even if totals match', () => {

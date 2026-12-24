@@ -1,0 +1,51 @@
+name: Review preview evidence
+
+on:
+  workflow_run:
+    workflows: [Check bilingual preview]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Failed preview or current successful PR run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  diagnose:
+    if: >-
+      github.repository == 'retroSoC/material' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') ||
+      contains(fromJSON('["failure","timed_out"]'), github.event.workflow_run.conclusion))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: diagnose-${{ github.event.workflow_run.id || inputs.run_id }}
+      cancel-in-progress: false
+    steps:
+      # github.sha is the default branch revision on workflow_run. Never use
+      # workflow_run.head_sha, PR artifacts or dependencies in this job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .node-version
+            package.json
+            tools/workflow/diagnose.ts
+            tools/workflow/associations.ts
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Report failure category or verify protected associations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: node tools/workflow/diagnose.ts "$RUN_ID" >> "$GITHUB_STEP_SUMMARY"

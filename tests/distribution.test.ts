@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { fixture } from './editorial-fixture';
 import { candidates } from '../tools/editorial/review';
+import { channels } from '../site/src/lib/subscriptions';
 import { issue, replay } from '../tools/editorial/history';
 import { publicFiles, csvCell, siteAddress } from '../tools/editorial/distribution';
 
@@ -55,6 +56,22 @@ test('each export preserves ID, evidence and the batch revision, not the latest 
       expect(read(prefix + 'atom.xml').match(/<entry>/g)).toHaveLength(1);
       expect(read(lang + '/sitemap.xml').match(/<loc>/g)).toHaveLength(1);
       expect(read(lang + '/sitemap.xml').match(/hreflang=/g)).toHaveLength(2);
+    }
+  } finally {
+    f.cleanup();
+  }
+});
+
+test('partial editions only link to news filters with matching reports', () => {
+  const f = fixture();
+  try {
+    const { data } = f.snapshot('shuttles');
+    expect(data.events.some((event) => event.topics?.includes('community'))).toBe(true);
+    for (const language of ['zh', 'en'] as const) {
+      const list = channels(data, language);
+      expect(list.some((scope) => scope.id === 'community')).toBe(false);
+      expect(list.some((scope) => scope.id === 'tiny-platform')).toBe(true);
+      expect(list.every((scope) => scope.reports.length > 0)).toBe(true);
     }
   } finally {
     f.cleanup();

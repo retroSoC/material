@@ -40,5 +40,5 @@ export function channels(data: Archive, lang: Language) {
     ...Object.entries(topicNames)
       .filter(([id]) => data.events.some((e) => e.topics?.some((topic) => topic === id)))
       .map(([id, name]) => channel('topic', id, name[lang])),
-  ];
+  ].filter((scope) => scope.type === 'all' || scope.reports.length > 0);
 }

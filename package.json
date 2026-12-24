@@ -11,7 +11,9 @@
     "schema": "tsx tools/schema.ts",
     "migrate": "tsx tools/migrate.ts",
     "migrate:check": "tsx tools/migrate.ts --check",
-    "validate": "tsx tools/validate.ts && pnpm migrate:check",
+    "editorial": "tsx tools/editorial/cli.ts",
+    "build:public": "tsx tools/editorial/cli.ts build",
+    "validate": "tsx tools/validate.ts && pnpm migrate:check && pnpm editorial validate",
     "typecheck": "astro check",
     "test:unit": "vitest run",
     "build": "pnpm validate && astro build",
@@ -36,6 +38,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "vitest": "5.1.2"

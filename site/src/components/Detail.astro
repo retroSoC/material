@@ -40,7 +40,8 @@ const Content = story && (await render(story)).Content;
         {report && <>{zh ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
         {entity && <><Icon name="layers" />{zh ? '项目档案' : 'Project profile'}</>}
       </div>
-      <h1>{title}</h1>
+      <h1 data-pagefind-meta={entity ? 'aliases[data-aliases]' : undefined}
+        data-aliases={entity?.aliases.join(' ')}>{title}</h1>
       {citations.some(s => s.verification === 'pending') && <div class="notice">
         {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}
@@ -66,10 +67,10 @@ const Content = story && (await render(story)).Content;
         </dl>
       )}
       {Content && <div class="prose"><Content /></div>}
-      {!event && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
+      {!event && selected.length > 0 && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} />
       </Section>}
-      {!report && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
+      {!report && relatedReports(selected).length > 0 && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
         <ReportList items={relatedReports(selected)} lang={lang}/>
       </Section>}
     </div>

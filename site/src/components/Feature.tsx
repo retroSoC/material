@@ -36,14 +36,14 @@ export default function Feature({ projects, lang }: Props) {
           width="640" height="422" fetchPriority="high"
           alt={item.name[lang] + (zh ? ' 芯片概念图' : ' chip illustration')} />
       </div>
-      <div className="switcher">
+      {projects.length > 1 && <div className="switcher">
         <button type="button" onClick={() => move(-1)} aria-label={zh ? '上一个项目' : 'Previous project'}><Icon name="prev" size={16}/></button>
         <button type="button" onClick={() => move(1)} aria-label={zh ? '下一个项目' : 'Next project'}><Icon name="next" size={16}/></button>
         <div className="indicators">
           {projects.map((p,i) => <button type="button" key={p.id} aria-label={p.name[lang]}
             aria-pressed={index === i} onClick={() => select(i)} />)}
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

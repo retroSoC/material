@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { archive,project,source,relatedEvents,forEntity } from '../lib/catalog';
-import { nav,topicNames,entityKinds,regionRoles,formatDate } from '../lib/i18n';
+import { href,nav,topicNames,entityKinds,regionRoles,formatDate } from '../lib/i18n';
 import { listing,location,hasPendingEvidence } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
@@ -29,7 +29,10 @@ const descriptions={
       <h1>{nav[section][lang]}</h1>
       <p>{descriptions[section]}</p>
     </div>
-    <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+    <div class="browse-actions">
+      {news&&<a class="outline" href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅':'Feeds'}</a>}
+      <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+    </div>
   </header>
   <form class="filter-panel interactive" aria-label={zh?'筛选档案':'Filter archive'}>
     {wiki &&

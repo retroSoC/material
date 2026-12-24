@@ -1,6 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import {href} from '../lib/i18n';
+import {base,href} from '../lib/i18n';
+import {published} from '../lib/edition';
 import Icon from './Icon';
 const {lang}=Astro.props as {lang:Language};
 const zh=lang==='zh';
@@ -8,7 +9,7 @@ const zh=lang==='zh';
 <button type="button" class="launch-search" aria-label={zh?'搜索全站':'Search archive'} aria-haspopup="dialog" aria-controls="lookup">
   <Icon name="search" size={17}/><span>{zh?'搜索档案':'Search archive'}</span><kbd>/</kbd>
 </button>
-<dialog id="lookup" aria-labelledby="lookup-title" data-url={href(lang)+'search.json'} data-pagefind-ignore>
+<dialog id="lookup" aria-labelledby="lookup-title" data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
   <form method="dialog" class="search-input">
     <Icon name="search" size={21}/>
     <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站':'Search archive'}</label>
@@ -30,15 +31,14 @@ const zh=lang==='zh';
   const zh=document.documentElement.lang==='zh';
   let entries: Hit[]|undefined;
   let loading:Promise<void>|undefined;
-  function draw() {
-    if(!entries)return;
-    const q=fold(input.value);
-    const words=q.split(/\s+/);
-    const hits=entries.filter(item=>words.every(word=>item.terms.includes(word)));
-    const score=(item:Hit)=>fold(item.name)===q?0:item.aliases.includes(q)?1:fold(item.name).includes(q)?2:3;
-    hits.sort((a,b)=>score(a)-score(b));
-    status.textContent=!hits.length?(zh?'没有找到结果，请换一个名称或缩写。':'No matches. Try a different name or acronym.') :
-      q ? (zh?'找到 '+hits.length+' 条记录':hits.length+(hits.length===1?' result':' results')):(zh?'浏览档案':'Browse the archive');
+  type Index={search:(query:string)=>Promise<{results:{data:()=>Promise<{url:string;content:string}>}[]}>};
+  let index:Promise<Index>|undefined;
+  let generation=0;
+  let timer:number;
+  function render(hits:Hit[],q:string,restricted=false){
+    status.textContent=(!hits.length?(zh?'没有找到结果，请换一个名称或缩写。':'No matches. Try a different name or acronym.') :
+      q ? (zh?'找到 '+hits.length+' 条记录':hits.length+(hits.length===1?' result':' results')):(zh?'浏览档案':'Browse the archive'))+
+      (restricted?(zh?' · 全文索引不可用，显示快速检索结果':' · Full text unavailable, showing quick matches'):'');
     list.replaceChildren();
     list.scrollTop=0;
     for (const item of hits) {
@@ -49,6 +49,45 @@ const zh=lang==='zh';
       }
       li.append(a);list.append(li);
     }
+  }
+  function draw() {
+    if(!entries)return;
+    const token=++generation;
+    delete status.dataset.engine;
+    window.clearTimeout(timer);
+    const q=fold(input.value);
+    const words=q.split(/\s+/);
+    const hits=entries.filter(item=>words.every(word=>item.terms.includes(word)));
+    const score=(item:Hit)=>fold(item.name)===q?0:item.aliases.includes(q)?1:fold(item.name).includes(q)?2:3;
+    hits.sort((a,b)=>score(a)-score(b));
+    render(hits,q);
+    const modulePath=panel.dataset.fulltext;
+    if(!modulePath || !q)return;
+    const query=input.value.trim();
+    const known=new Map(entries.map(item=>[item.url,item]));
+    // Only accept hits that are part of this edition and language.
+    timer=window.setTimeout(async()=>{
+      try {
+        index??=import(/* @vite-ignore */ modulePath);
+        const found=await (await index).search(query);
+        if(token!==generation)return;
+        const matches=await Promise.all(found.results.map(r=>r.data()));
+        if(token!==generation||!panel.open||list.contains(document.activeElement))return;
+        const unique=new Map(hits.map(hit=>[hit.url,hit]));
+        for(const match of matches){
+          // A long identifier may tokenize into unrelated dates and counts.
+          if(/^\d+$/.test(query) && !match.content.includes(query))continue;
+          const path=new URL(match.url,location.href).pathname;
+          const hit=known.get(path);
+          if(hit)unique.set(hit.url,hit);
+        }
+        render([...unique.values()],q);
+        status.dataset.engine='pagefind';
+      }catch{
+        index=undefined;
+        if(token===generation && !list.contains(document.activeElement))render(hits,q,true);
+      }
+    },120);
   }
   async function load() {
     status.textContent=zh?'正在加载…':'Loading…';

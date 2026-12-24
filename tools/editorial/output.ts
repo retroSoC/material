@@ -18,67 +18,7 @@ import { digest, groups, interfaceRevision, read } from './batch';
 import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
 
-function write(file: string, contents: string) {
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, contents);
-}
-const json = (value: unknown) => JSON.stringify(value, null, 2) + '\n';
-const xml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-
-function publicFiles(out: string, edition: Edition, paths: string[]) {
-  const { data, wiki, last } = edition;
-  const origin = new URL(process.env.SITE_ORIGIN ?? 'http://127.0.0.1:4321');
-  if (
-    !['http:', 'https:'].includes(origin.protocol) ||
-    origin.username ||
-    origin.password ||
-    origin.pathname !== '/' ||
-    origin.search ||
-    origin.hash
-  )
-    throw new Error('SITE_ORIGIN must be an HTTP(S) origin without a path');
-  const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
-  if (base && !/^\/[\w-]+(?:\/[\w-]+)*$/.test(base)) throw new Error('Invalid SITE_BASE');
-  const site = origin.origin + base + '/';
-  const revision = last?.sequence ?? 0;
-  // Never expose review decisions, superseded snapshots, notes or local paths.
-  write(
-    join(out, 'manifest.json'),
-    json({
-      revision,
-      languages,
-      records: groups.flatMap((group) => data[group].map((row) => row.id)),
-      pages: paths.map((path) => base + '/' + path),
-    }),
-  );
-  write(join(out, 'api/v1/archive.json'), json({ revision, ...data, wiki }));
-  write(
-    join(out, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((path) => '<url><loc>' + xml(site + path) + '</loc></url>').join('\n')}
-</urlset>\n`,
-  );
-  const dates = new Map(data.sources.map((s) => [s.id, s.published]));
-  const news = [...data.news].sort((a, b) =>
-    (dates.get(b.source) ?? '').localeCompare(dates.get(a.source) ?? ''),
-  );
-  for (const lang of languages) {
-    const home = site + lang + '/';
-    const items = news.map((item) => {
-      const link = xml(home + 'news/' + item.id + '/');
-      return `<item><title>${xml(item.title[lang])}</title><link>${link}</link><guid>${link}</guid><description>${xml(item.summary[lang])}</description></item>`;
-    });
-    write(
-      join(out, lang, 'feed.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Open Silicon</title><language>${lang}</language>
-<link>${xml(home)}</link><description>${lang === 'zh' ? '开源芯片新闻' : 'Open silicon news'}</description>
-${items.join('\n')}
-</channel></rss>\n`,
-    );
-  }
-}
+import { json, publicFiles, siteAddress, write } from './distribution';
 
 // Build from an allowlisted source tree. Astro and Vite can never glob the
 // draft Markdown, YAML, migration input or editorial forms during this build.
@@ -100,7 +40,12 @@ function render(root: string, stage: string, edition: Edition) {
     mkdirSync(dirname(join(stage, file)), { recursive: true });
     copyFileSync(join(root, file), join(stage, file));
   }
-  write(join(stage, 'site/src/lib/edition.ts'), 'export const published = true;\n');
+  write(
+    join(stage, 'site/src/lib/edition.ts'),
+    'export const published = true;\nexport const publicOrigin = ' +
+      JSON.stringify(siteAddress().origin) +
+      ';\n',
+  );
   for (const group of groups) write(join(stage, 'data', group + '.yaml'), json(edition.data[group]));
   for (const [id, body] of Object.entries(edition.wiki)) {
     for (const lang of languages) write(join(stage, 'content/wiki', id, lang + '.md'), body[lang] + '\n');
@@ -123,6 +68,7 @@ function render(root: string, stage: string, edition: Edition) {
     'timeline/',
     'wiki/',
     'sources/',
+    'resources/',
     ...edition.data.entities.map((r) => 'wiki/' + r.id + '/'),
     ...edition.data.events.map((r) => 'events/' + r.id + '/'),
     ...edition.data.news.map((r) => 'news/' + r.id + '/'),
@@ -189,9 +135,10 @@ export async function materialize(root: string, action?: Action) {
     locked = true;
     const log = history(root);
     const append = action ? issue(log.at(-1), action) : undefined;
-    const result = replay(append ? [...log, append] : log);
+    const nextLog = append ? [...log, append] : log;
+    const result = replay(nextLog);
     const paths = render(root, stage, result);
-    publicFiles(next, result, paths);
+    publicFiles(next, result, paths, nextLog);
     await indexPages(next, paths);
     if (history(root).at(-1)?.id !== log.at(-1)?.id)
       throw new Error('History changed during the build. Retry.');

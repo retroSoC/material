@@ -19,7 +19,7 @@
 
 ## 双语审核与发布
 
-[编辑操作指南](docs/editorial.md) · [审核批次](editorial/batches.yaml) · [术语和别名](editorial/glossary.yaml)
+[订阅与数据下载](docs/data-services.md) · [编辑操作指南](docs/editorial.md) · [审核批次](editorial/batches.yaml) · [术语和别名](editorial/glossary.yaml)
 
 用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成双语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。初次运行没有生效版本，清单为空。普通 `pnpm build` 仍构建草稿预览。
 
@@ -53,6 +53,8 @@ pnpm preview
 默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。CI 检查该路径，不部署网站。预览包含待编辑审核的内容，禁止将 `dist/` 当作正式发布包。
 
 ## English
+
+[Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
 This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The eight draft batches connect projects, organizations, people and technologies to their news, events and evidence. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. Open Silicon is a working title. The preview includes editorial drafts.
 

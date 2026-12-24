@@ -2,7 +2,8 @@
 import type { Language } from '../../../schemas/archive';
 import { base, href, nav } from '../lib/i18n';
 import Icon from './Icon';
-import { published } from '../lib/edition';
+import { published, publicOrigin } from '../lib/edition';
+import { formats } from '../lib/subscriptions';
 import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import Search from './Search.astro';
@@ -24,10 +25,14 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {published ? <link rel="alternate" type="application/rss+xml" href={base + '/' + lang + '/feed.xml'} /> : <meta name="robots" content="noindex,nofollow" />}
+    {published ? <>
+      <link rel="canonical" href={publicOrigin+href(lang,path)}/>
+      <link rel="alternate" hreflang={lang} href={publicOrigin+href(lang,path)} />
+      {formats.map(format=><link rel="alternate" title={'Open Silicon · '+format.name} type={format.type} href={publicOrigin+href(lang)+format.file}/>)}
+    </> : <meta name="robots" content="noindex,nofollow" />}
     <title>{title} · Open Silicon</title>
     <link rel="icon" type="image/svg+xml" href={base + '/mark.svg'} />
-    <link rel="alternate" hreflang={other} href={href(other,path)} />
+    <link rel="alternate" hreflang={other} href={publicOrigin+href(other,path)} />
   </head>
   <body>
     <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
@@ -54,6 +59,7 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
     <footer class="wrap">
       {published ? <span>{zh ? '开源芯片档案 · 中文与英文' : 'Open Silicon · Chinese and English'}</span> :
         <span><span class="led"></span> {zh ? '本地双语预览 · 内容待编辑审核' : 'Local bilingual preview · Editorial review pending'}</span>}
+      <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅与数据下载':'Feeds & downloads'}</a>
       <a href={href(lang,'sources')}>{zh ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
     </footer>
     <script>

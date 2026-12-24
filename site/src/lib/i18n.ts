@@ -1,6 +1,6 @@
 import type { Language, Milestone, Source } from '../../../schemas/archive';
 
-export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 export const href = (lang: Language, path = '') => base + '/' + lang + '/' + (path ? path + '/' : '');
 
 export const nav = {

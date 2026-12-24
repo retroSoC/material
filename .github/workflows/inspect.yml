@@ -1,0 +1,155 @@
+name: AI engineering inspection
+
+on:
+  schedule:
+    # 08:17 China time. Monday also checks upstream package versions.
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        description: Inspection scope
+        default: daily
+        required: true
+        options: [daily, weekly]
+  workflow_run:
+    workflows: [Check bilingual preview]
+    types: [completed]
+
+permissions: {}
+
+# Serialize the budget check and the model invocation. Never interrupt a paid request.
+concurrency:
+  group: material-ai-inspection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: >-
+      github.repository == 'retroSoC/material' && github.ref == 'refs/heads/main' &&
+      vars.MATERIAL_AI_DISABLED != 'true' && github.run_attempt == 1 &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.run_attempt == 1 &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        ((github.event.workflow_run.event == 'pull_request' &&
+          contains(fromJSON('["success","failure","timed_out"]'), github.event.workflow_run.conclusion) &&
+          startsWith(github.event.workflow_run.head_branch, 'dev/')) ||
+         (github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          contains(fromJSON('["failure","timed_out"]'), github.event.workflow_run.conclusion)))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      snapshot: ${{ steps.collect.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /package.json
+            /.agents/skills/*/SKILL.md
+            /.github/workflows/*.yml
+            /tools/workflow/inspection.ts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Collect bounded engineering signals from trusted main
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: ${{ inputs.scope }}
+          PREVIEW_RUN: ${{ github.event.workflow_run.id }}
+        run: node tools/workflow/inspection.ts collect
+
+  inspect:
+    needs: collect
+    if: github.run_attempt == 1 && needs.collect.outputs.snapshot != '' && vars.MATERIAL_AI_DISABLED != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment:
+      name: codex-dev
+      deployment: false
+    outputs:
+      report: ${{ steps.codex.outputs.final-message }}
+    steps:
+      # No repository checkout, PR code, artifacts, logs or dependency scripts here.
+      - name: Initialize an empty workspace
+        run: git init --quiet
+      - name: Prioritize the supplied evidence
+        id: codex
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          codex-version: '0.180.0'
+          model: gpt-5.4-mini
+          effort: low
+          permission-profile: ':read-only'
+          safety-strategy: drop-sudo
+          codex-args: '["--ephemeral"]'
+          prompt: |
+            Inspect Material's engineering health using only the JSON below.
+            Do not call tools, read files, access the network or run commands.
+            Write a short Simplified Chinese summary and up to three prioritized
+            findings. Each must name an observed metric and value, its impact,
+            and one specific follow-up for a maintainer. Use single-line plain
+            text under 180 characters per field, without URLs, markup or mentions.
+            Prefer reducing repeated manual work. Separate current main from
+            historical PR failures. Missing evidence is unknown. A newer package
+            is not evidence of a vulnerability. PR statistics are not a code review.
+            Do not claim to have fixed, approved, tested or released anything.
+            No findings are needed for a healthy snapshot.
+            ${{ needs.collect.outputs.snapshot }}
+          output-schema: |
+            {
+              "type":"object","additionalProperties":false,"required":["summary","findings"],
+              "properties":{
+                "summary":{"type":"string"},
+                "findings":{"type":"array","items":{
+                  "type":"object","additionalProperties":false,
+                  "required":["priority","area","observation","next"],
+                  "properties":{
+                    "priority":{"type":"string","enum":["P0","P1","P2"]},
+                    "area":{"type":"string","enum":["ci","review","toolchain","skills","dependencies"]},
+                    "observation":{"type":"string"},"next":{"type":"string"}
+                  }
+                }}
+              }
+            }
+
+  report:
+    needs: [collect, inspect]
+    if: always() && needs.collect.result == 'success' && needs.collect.outputs.snapshot != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /package.json
+            /tools/workflow/inspection.ts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Validate and publish advisory results to the job summary only
+        env:
+          SNAPSHOT: ${{ needs.collect.outputs.snapshot }}
+          REPORT: ${{ needs.inspect.outputs.report }}
+          INSPECT_RESULT: ${{ needs.inspect.result }}
+        run: node tools/workflow/inspection.ts report

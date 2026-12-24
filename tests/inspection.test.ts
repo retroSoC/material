@@ -94,12 +94,46 @@ describe('public engineering evidence', () => {
     }
   });
 
+  it('keeps a failed main push separate from any associated pull request', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'inspection-'));
+    const env = {
+      GITHUB_REPOSITORY: repo.full_name, GITHUB_REF: 'refs/heads/main', GITHUB_SHA: base,
+      GITHUB_EVENT_NAME: 'workflow_run', PREVIEW_RUN: '12', GITHUB_RUN_ID: '20',
+      GITHUB_RUN_ATTEMPT: '1', GITHUB_OUTPUT: join(dir, 'output'),
+    };
+    const incident = { ...run, head_branch: 'main', head_sha: base, event: 'push', conclusion: 'failure' };
+    try {
+      await collect(env, path => {
+        if (path.startsWith('actions/workflows/inspect.yml/')) return { total_count: 0, workflow_runs: [] };
+        if (path === 'commits/main') return { sha: base };
+        if (path === 'actions/runs/12') return incident;
+        if (path.startsWith('actions/runs/12/attempts/1/jobs')) return {
+          total_count: 1, jobs: [{ name: 'preview', conclusion: 'failure',
+            steps: [{ name: 'Install locked dependencies', conclusion: 'failure' }] }],
+        };
+        if (path.startsWith('actions/workflows/check.yml/')) return { workflow_runs: [incident] };
+        if (path.startsWith('pulls?')) return [];
+        throw new Error('Main incident must not fetch PR metadata or diffs.');
+      });
+      const snapshot = JSON.parse(readFileSync(env.GITHUB_OUTPUT, 'utf8').slice('snapshot='.length));
+      expect(snapshot.scope).toBe('incident');
+      expect(snapshot.trigger).toEqual({ run: 12, stage: 'install' });
+      expect(snapshot.ci.currentMain).toBe('failed');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('distinguishes old PR failures from current main and never forwards raw text', () => {
     const bad = { ...run, conclusion: 'failure', display_title: 'forbidden payload' };
     const main = { ...run, event: 'push', head_branch: 'main', head_sha: base };
-    const stats = ciStats([bad, main, { ...run, conclusion: 'cancelled' }], base);
+    const checked = () => ({ total_count: 1, jobs: [{ name: 'preview', conclusion: 'success',
+      steps: [{ name: 'Run full preview checks', conclusion: 'success' }] }] });
+    const stats = ciStats([bad, main, { ...run, conclusion: 'cancelled' }], base, checked);
     expect(stats).toMatchObject({ currentMain: 'passed', sampled: 3, failedPRs: 1, cancellations: 1, p50Seconds: 48 });
-    expect(ciStats([bad], base).currentMain).toBe('unknown');
+    expect(ciStats([bad], base, checked).currentMain).toBe('unknown');
+    expect(() => ciStats([main], base, () => ({ total_count: 0, jobs: [] }))).toThrow();
+    expect(ciStats([{ ...main, status: 'in_progress' }, main], base, checked).currentMain).toBe('unknown');
     const change = { filename: 'data/library/forbidden payload.jsonl', previous_filename: 'tests/old.ts',
       additions: 56, deletions: 1, patch: 'forbidden payload' };
     const review = reviewStats([change]);

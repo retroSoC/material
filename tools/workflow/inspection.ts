@@ -41,15 +41,27 @@ export function withinBudget(page: { total_count: number; workflow_runs: Run[] }
     page.workflow_runs.filter(r => r.id !== current && r.conclusion !== 'skipped').length < maxRuns;
 }
 
-export function ciStats(runs: Run[], base: string) {
+function checkedStage(run: Run, api: typeof readGitHub) {
+  if (!numericId(run.id) || !numericId(run.run_attempt)) throw new Error('Invalid run');
+  const page = api('actions/runs/' + run.id + '/attempts/' + run.run_attempt + '/jobs?per_page=100');
+  if (page.jobs.length !== page.total_count) throw new Error('Incomplete evidence');
+  return failureStage(page.jobs, run.conclusion);
+}
+
+export function ciStats(runs: Run[], base: string, api: typeof readGitHub) {
   const sample = runs.filter(r => r.path === previewPath && r.status === 'completed' &&
     (r.event === 'push' || r.event === 'pull_request')).slice(0, 20);
-  const main = sample.find(r => r.event === 'push' && r.head_branch === 'main' && r.head_sha === base);
+  const main = runs.find(r => r.path === previewPath && r.event === 'push' && r.head_branch === 'main' && r.head_sha === base);
+  let currentMain = 'unknown';
+  if (main?.status === 'completed') {
+    if (main.conclusion === 'success') currentMain = checkedStage(main, api);
+    if (main.conclusion === 'failure' || main.conclusion === 'timed_out') currentMain = 'failed';
+  }
   const durations = sample.map(r => (Date.parse(r.updated_at) - Date.parse(r.run_started_at)) / 1000)
     .filter(n => Number.isFinite(n) && n >= 0).sort((a, b) => a - b);
   const failed = sample.filter(r => r.conclusion === 'failure' || r.conclusion === 'timed_out');
   return {
-    currentMain: main?.conclusion === 'success' ? 'passed' : main && failed.includes(main) ? 'failed' : 'unknown',
+    currentMain,
     sampled: sample.length, passed: sample.filter(r => r.conclusion === 'success').length,
     failedPRs: failed.filter(r => r.event === 'pull_request').length,
     failedPushes: failed.filter(r => r.event === 'push').length,
@@ -164,18 +176,14 @@ export async function collect(env: NodeJS.ProcessEnv, api = readGitHub) {
     if (!numericId(id)) throw new Error('Invalid run');
     const path = 'actions/runs/' + id;
     const run: Run = api(path);
-    const number = run.pull_requests[0]?.number;
+    const number = run.event === 'pull_request' ? run.pull_requests[0]?.number : 0;
     const pull: Pull | undefined = numericId(number) ? api('pulls/' + number) : undefined;
     if (run.id !== id || !trustedTrigger(run, base, pull)) return 'Skipped stale or out-of-scope preview.';
-    const page = api(path + '/attempts/1/jobs?per_page=100');
-    if (page.jobs.length !== page.total_count) throw new Error('Incomplete evidence');
-    const stage = failureStage(page.jobs, run.conclusion);
+    const stage = checkedStage(run, api);
     let changes;
     if (pull) {
       const files = api('pulls/' + number + '/files?per_page=100', '[.[] | {filename,previous_filename,additions,deletions}]');
-      if (files.length !== pull.changed_files || !trustedTrigger(run, base, api('pulls/' + number))) {
-        return 'Skipped incomplete or superseded PR diff.';
-      }
+      if (files.length !== pull.changed_files) return 'Skipped incomplete PR diff.';
       changes = reviewStats(files);
     }
     scope = run.event === 'pull_request' ? 'pr' : 'incident';
@@ -185,13 +193,18 @@ export async function collect(env: NodeJS.ProcessEnv, api = readGitHub) {
   const history = api('actions/workflows/check.yml/runs?per_page=30').workflow_runs;
   const pulls: Pull[] = api('pulls?state=open&base=main&per_page=50');
   const snapshot = JSON.stringify({
-    scope, trigger, ci: ciStats(history, base),
+    scope, trigger, ci: ciStats(history, base, api),
     review: { sampledOpen: pulls.length, drafts: pulls.filter(p => p.draft).length,
       olderThan24h: pulls.filter(p => +now - Date.parse(p.created_at) >= 86_400_000).length },
     ...engineering(), dependencies: scope === 'weekly' ? await dependencies() : undefined,
   });
   if (Buffer.byteLength(snapshot) > 4096) throw new Error('Snapshot exceeds input bound');
   if (api('commits/main', '{sha}').sha !== base) return 'Main changed during collection.';
+  if (trigger) {
+    const latest: Run = api('actions/runs/' + trigger.run);
+    const pull = trigger.pr ? api('pulls/' + trigger.pr) : undefined;
+    if (latest.id !== trigger.run || !trustedTrigger(latest, base, pull)) return 'Preview changed during collection.';
+  }
   appendFileSync(env.GITHUB_OUTPUT!, 'snapshot=' + snapshot + '\n');
   return 'Collected a bounded ' + scope + ' engineering snapshot.';
 }
@@ -233,7 +246,7 @@ function report() {
     `开放 PR 样本 ${review.sampledOpen} 个，其中 ${review.olderThan24h} 个超过 24 小时。`,
     `检查 ${skills.sampled} 项 Skills，失效命令引用 ${skills.missingCommands} 个。未固定提交的 Action 引用 ${toolchain.unpinnedActions} 个。`,
   ];
-  if (trigger) lines.push(`[触发检查](https://github.com/${repo}/actions/runs/${trigger.run}) · ${trigger.stage}` +
+  if (trigger) lines.push(`[触发检查](https://github.com/${repo}/actions/runs/${trigger.run}/attempts/1) · ${trigger.stage}` +
     (trigger.pr ? ` · PR #${trigger.pr} · ${trigger.changes.files} 个文件` : ''));
   if (dependencies) {
     lines.push('', '| 依赖 | 当前 | 上游 latest |', '|---|---|---|');

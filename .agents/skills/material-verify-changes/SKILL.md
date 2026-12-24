@@ -1,0 +1,16 @@
+---
+name: material-verify-changes
+description: Select and verify Material repository changes, including generated drift, preview coverage and delivery evidence. Use for a diff or validation request. Skip pure planning, editorial judgments and remote PR management.
+---
+
+# Verify Material changes
+
+Work at the repository root. Read AGENTS.md. For a strictly read-only request skip installs, regeneration, builds and any checks that write files. If project tools are unavailable use Git status and diff statistics, and report missing checks. Confirm Node matches .node-version and pnpm matches package.json. For a fresh checkout use `pnpm install --frozen-lockfile`. Do not upgrade tooling to make a check pass.
+
+1. Inspect `git status --short --branch` and run `pnpm workflow plan`. This compares the merge base with origin/main to the local tree, including staged and untracked paths. For committed snapshots use `pnpm workflow plan <base> <head>`. If a ref is missing, resolve the intended base before claiming coverage. Inspect the actual diff as well. The inventory is advisory.
+2. Separate handwritten changes, generated changes and unrelated local work. Investigate unexpected paths before delivery.
+3. Choose early feedback according to the diff. For data, mappings and generated files run `pnpm validate`. It already compares the schema and migration outputs. For authorized contract edits regenerate with `pnpm schema`. For migration rule edits use `pnpm migrate`. Inspect the generated diff against the source change. Never fix drift by editing outputs, changing expectations to fit, or weakening checks.
+4. Run `pnpm check` before delivery. Its build already includes validation. The browser suite serves the built preview on port 4382. Serialize full local checks on the same host. Do not stop another workspace's service. For a CI-only route issue reproduce with SITE_BASE=/material/ for both build and browser tests.
+5. For layout work inspect zh and en at desktop and mobile widths. Report what was visually inspected separately from Playwright results. Mobile emulation is not a physical device check.
+
+Report base and tested revision, dirty state, source and generated changes, first failing step, checks actually run and missing evidence. Label local, browser and hosted results separately. A green build neither establishes editorial approval nor authorizes a release.

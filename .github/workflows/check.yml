@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Supersede stale PR runs. Keep each main push and manual run independent.
+concurrency:
+  group: preview-${{ github.event.pull_request.number || github.run_id }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   preview:
     runs-on: ubuntu-24.04
@@ -21,6 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
@@ -29,6 +35,39 @@ jobs:
         run: |
           package_manager=$(node -p "require('./package.json').packageManager")
           npm install --global "$package_manager"
-      - run: pnpm install --frozen-lockfile
-      - run: google-chrome --version
-      - run: pnpm check
+      - name: Install locked dependencies
+        id: dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Summarize the tested merge relative to its base
+        if: github.event_name == 'pull_request'
+        run: pnpm --silent workflow plan HEAD^1 HEAD >> "$GITHUB_STEP_SUMMARY"
+      - name: Record preview environment
+        id: environment
+        run: |
+          browser=$(google-chrome --version)
+          {
+            echo "### Preview environment"
+            echo "- Tested commit · $GITHUB_SHA"
+            echo "- Node $(node --version) · pnpm $(pnpm --version) · $browser"
+            echo "- Base path · $SITE_BASE"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Run full preview checks
+        id: checks
+        run: pnpm check
+      - name: Classify failure without publishing logs
+        if: failure()
+        env:
+          INSTALL: ${{ steps.dependencies.outcome }}
+          ENVIRONMENT: ${{ steps.environment.outcome }}
+          CHECKS: ${{ steps.checks.outcome }}
+        run: |
+          if [[ "$INSTALL" == failure ]]; then
+            reason="Dependency installation failed. Check the pins and lockfile."
+          elif [[ "$ENVIRONMENT" == failure ]]; then
+            reason="Preview environment failed. Check browser availability."
+          elif [[ "$CHECKS" == failure ]]; then
+            reason="Full checks failed. Inspect the first failing stage of pnpm check before retrying."
+          else
+            reason="Setup or scope reporting failed. The preview was not verified."
+          fi
+          echo "$reason" >> "$GITHUB_STEP_SUMMARY"

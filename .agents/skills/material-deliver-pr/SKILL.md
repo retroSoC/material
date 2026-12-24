@@ -1,0 +1,26 @@
+---
+name: material-deliver-pr
+description: Prepare a short Material branch for review, hand off a draft PR, or trace a GitHub Actions failure through the current revision. Use for delivery and CI follow-up. Skip local-only validation and planning.
+---
+
+# Deliver a Material change
+
+Use local Git and the authenticated gh CLI for retroSoC/material. Respect the requested scope throughout. A readiness assessment alone never authorizes a branch, staging, commits, metrics writes, retries or publishing. For a local-only request skip remote checks and identify what remains unverified.
+
+## Prepare one reviewable goal
+
+- Check the repository, remote, branch, working tree, upstream and task owner. Preserve existing work. Start a new task from current main on a short dev/ branch. Use a separate worktree for independent concurrent writers. Keep related sources, tests and generated outputs together. A disconnected writer has not handed off their branch.
+- Use the material-verify-changes skill for local evidence. Inspect staged changes and run `git diff --cached --check`. Keep intake archives, private notes, .cache, dist, credentials and raw logs out of the public PR. Separate source changes from generated counts. Give a rollback path and list missing evidence.
+- Before publishing, confirm the task authorizes the exact repository and branch. Check for an existing PR using `gh pr list --repo retroSoC/material --head <branch> --state all`. Reuse an open PR. Check for previous completion or closure before retrying. Push only the task branch and create a draft targeting main unless instructed otherwise. Never force-push or discard local work during handoff.
+
+## Verify delivery
+
+Record the PR number, owner, base, head SHA and next step. Use `gh pr view <number> --json baseRefName,baseRefOid,headRefOid,isDraft,state,url` and `gh pr checks <number> --watch`. Recheck the head after waiting. On a new push discard stale evidence. Check the current base and verify that preview ran successfully in Check bilingual preview for this PR and was reported by GitHub Actions. Follow the check link to the Actions run. Use `gh run view <run-id> --json event,headSha,headBranch,jobs,conclusion,url` and verify the workflow path via `gh api repos/retroSoC/material/actions/runs/<run-id> --jq .path`. Expect a pull_request run of .github/workflows/check.yml for this PR revision. Confirm the tested merge still covers the current base. A test merge SHA can differ from the PR head. For main require a separate push run on main matching the merged SHA. A manual run, a skipped job or a previous green revision does not establish readiness.
+
+For failures inspect the first failing step via `gh run view <run-id> --log-failed`. Summarize without publishing logs. Separate setup, assertions and permissions. Deduplicate by PR, revision and cause. Only retry an identified transient failure once when authorized. Stop after two unsuccessful repair rounds or when ownership, budget or authority is unclear.
+
+Stop at draft during the pilot. A human decision to merge must cover this PR and current commit. Never bypass protection, enable unattended merging, deploy or release as part of this skill. After an authorized merge verify the main push check for the actual merge commit separately. Only offer cleanup for a confirmed merged branch without pending work.
+
+## Local pilot metrics
+
+For an active measurement batch, use `pnpm workflow --help` for arguments. One owner records one opaque ID per original goal. Set the target to merge for end-to-end delivery. Record each human correction, approval and takeover, including a manual merge. Record the PR SHA only after verifying its checks, and the merge SHA only after main passes. On a new push or invalidated result, immediately record `blocked` before waiting. This retires prior run IDs. Use only the current verified SHA, PR number and distinct PR and main run IDs. Recording results never substitutes for checking GitHub. Keep cancellations, timeouts and reverts in the batch. Do not upload local observations.

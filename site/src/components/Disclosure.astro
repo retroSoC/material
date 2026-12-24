@@ -1,0 +1,31 @@
+---
+import {layers,type Project,type Language} from '../../../schemas/archive';
+import {source} from '../lib/catalog';
+import {accessNames,stageNames,layerNames} from '../lib/i18n';
+import Icon from './Icon';
+interface Props {entity:Project; lang:Language}
+const {entity,lang}=Astro.props;
+const zh=lang==='zh';
+const evidence=entity.disclosure;
+const definitions=layers.map(key=>{
+  const claim=evidence?.layers.find(c=>c.layer===key);
+  return {name:layerNames[key][lang],value:claim&&accessNames[claim.access][lang],ref:claim?.source};
+});
+definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
+---
+<section class="disclosure">
+  <div class="section-heading">
+    <h2><Icon name="layers" size={20}/>{zh?'开放范围与验证':'Access & validation'}</h2>
+    {evidence&&<span class="version">{evidence.version}</span>}
+  </div>
+  <dl>
+    {definitions.map(d=><div>
+      <dt>{d.name}</dt>
+      <dd>
+        {d.ref ? <a href={'#'+d.ref} title={source(d.ref).name[lang]}>{d.value} <Icon name="source" size={14}/></a> :
+          <span>{zh?'资料未说明':'Not documented'}</span>}
+      </dd>
+    </div>)}
+  </dl>
+  <p>{zh?'仅列出所引资料能证明的范围。未说明的项目仍需核实。':'Each assessment applies to the cited version. Missing evidence leaves a field unclassified.'}</p>
+</section>

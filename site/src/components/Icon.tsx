@@ -1,4 +1,10 @@
 const paths = {
+  search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+  filters: 'M3 6h6m4 0h8M3 18h10m4 0h4M11 4v4m4 8v4M3 12h2m4 0h12M7 10v4',
+  calendar: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2',
+  organization:'M4 21V4h11v17m0-12h5v12M2 21h20M8 8h3m-3 4h3m-3 4h3',
+  person:'M17 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM4 21a8 6 0 1 1 16 0',
+  milestone:'M5 21V4m0 1c5-6 9 5 15 0v10c-6 5-10-6-15 0',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   back: 'M20 12H4m6 6-6-6 6-6',
   next: 'm9 6 6 6-6 6',

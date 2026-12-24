@@ -1,0 +1,125 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive,project,source,relatedEvents,forEntity } from '../lib/catalog';
+import { nav,topicNames,entityKinds,regionRoles,formatDate } from '../lib/i18n';
+import { listing,location,hasPendingEvidence } from '../lib/records';
+import type { Section } from '../lib/browse';
+import Icon from './Icon';
+import Badge from './Badge.astro';
+
+const {section,lang}=Astro.props as {section:Section;lang:Language};
+const zh=lang==='zh';
+const timeline=section==='timeline', wiki=section==='wiki', news=section==='news';
+const items=listing(section,lang);
+const facets=items.flatMap(row=>row.meta.facets);
+const years=[...new Set(facets.map(f=>f.year))].sort().reverse();
+const projects=archive.entities.filter(p=>p.kind==='project'&&facets.some(f=>f.projects.includes(p.id)));
+const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
+const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
+const grouped=timeline?years.map(y=>({year:y,rows:items.filter(row=>row.date?.startsWith(y))})):[{year:'',rows:items}];
+const descriptions={
+  timeline:zh?'按事件发生时间浏览。日期仅精确到资料所支持的年、月或日。':'Browse by event date, with only the precision supported by the sources.',
+  news:zh?'按原始报道的发布时间排列。未标明发布日期的资料列在最后。':'Ordered by publication date. Undated reports appear last.',
+  wiki:zh?'从项目、人物、组织和技术条目追溯相关事件与原始资料。':'Follow the connections between projects, people, organizations and technologies.',
+};
+---
+<div class="browse" data-section={section}>
+  <header class="page-heading">
+    <div>
+      <h1>{nav[section][lang]}</h1>
+      <p>{descriptions[section]}</p>
+    </div>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+  </header>
+  <form class="filter-panel interactive" aria-label={zh?'筛选档案':'Filter archive'}>
+    {wiki &&
+      <fieldset class="kind-options">
+        <legend class="sr-only">{zh?'条目类型':'Entry type'}</legend>
+        {[['',zh?'全部':'All'], ...Object.entries(entityKinds).map(([k,value])=>[k,value[lang]])].map(([k,label])=>
+          <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
+      </fieldset>}
+    <div class="filter-row">
+      <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>
+      <button class="filter-toggle outline" type="button" aria-expanded="false" aria-controls="filters"><Icon name="filters"/>{zh?'筛选':'Filters'}<span></span></button>
+      <div id="filters">
+        <label><span class="sr-only">{zh?'年份':'Year'}</span>
+          <select name="year"><option value="">{zh?'全部年份':'All years'}</option>
+            {years.filter(y=>y!=='undated').map(y=><option value={y}>{y}</option>)}
+            {years.includes('undated')&&<option value="undated">{zh?'日期未知':'Undated'}</option>}
+          </select>
+        </label>
+        <label><span class="sr-only">{zh?'项目':'Project'}</span>
+          <select name="project"><option value="">{zh?'全部项目':'All projects'}</option>
+            {projects.map(p=><option value={p.id}>{p.name[lang]}</option>)}
+          </select>
+        </label>
+        <label><span class="sr-only">{zh?'技术分类':'Topic'}</span>
+          <select name="topic"><option value="">{zh?'全部分类':'All topics'}</option>
+            {topics.map(([key,value])=><option value={key}>{value[lang]}</option>)}
+          </select>
+        </label>
+        <label><span class="sr-only">{zh?'地区':'Region'}</span>
+          <select name="region"><option value="">{zh?'全部地区':'All regions'}</option>
+            {places.map(([key,value])=><option value={key}>{value}</option>)}
+            {facets.some(f=>f.region==='unknown')&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
+          </select>
+        </label>
+        <label class="only"><input type="checkbox" name="milestone" value="1"/>{zh?'仅里程碑':'Milestones only'}</label>
+      </div>
+    </div>
+    <div class="active-filters" aria-label={zh?'已选条件':'Selected filters'}></div>
+    <div class="results-status">
+      <span aria-live="polite" data-count></span>
+      <button type="reset" class="reset" hidden><Icon name="close" size={13}/>{zh?'清空筛选':'Reset filters'}</button>
+      {!wiki && <label class="order"><span class="sr-only">{zh?'排序':'Order'}</span>
+        <select name="order"><option value="">{zh?'最新在前':'Newest first'}</option><option value="oldest">{zh?'最早在前':'Oldest first'}</option></select>
+      </label>}
+    </div>
+  </form>
+  <div class:list={['directory',section]}>
+    {timeline&&<aside class="years interactive">
+      <strong>{zh?'按年定位':'Jump to year'}</strong>
+      {years.map(y=><a href={'#year-'+y} data-year={y}>{y}<span>{items.filter(i=>i.date?.startsWith(y)).length}</span></a>)}
+    </aside>}
+    <div class="results">
+      {grouped.map(group=><section class="result-group" data-period={group.year}>
+        {group.year&&<h2 id={'year-'+group.year} tabindex="-1">{group.year}</h2>}
+        <ul>{group.rows.map(({id,url,title,description,date,meta,item,label})=>{
+          const linked='source' in item?relatedEvents(item):'name' in item?forEntity(item.id):[item];
+          const place='on' in item?location(item):undefined;
+          const ref=source('source' in item?item.source:item.sources[0]);
+          return <li data-entry={id} data-filter={JSON.stringify(meta)} data-date={date??''}>
+            <a class="record" id={'entry-'+id} href={url} data-project={'name' in item?item.id:linked[0]?.entity}>
+              {wiki && <div class="record-icon"><Badge id={id}/><span>{label}</span><Icon name="external" size={17}/></div>}
+              {timeline&&<div class="event-date"><time datetime={date}>{formatDate(date,lang)}</time></div>}
+              <div class="record-copy">
+                {!wiki && <div class="record-top">
+                  {news?<><time datetime={date}>{label}</time><i></i><span>{ref.author}</span></>:
+                    <><span class="tag">{label}</span><span>{project(linked[0].entity).name[lang]}</span></>}
+                  {timeline&&linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
+                </div>}
+                <strong>{title}</strong>
+                <p>{description}</p>
+                <div class="record-meta">
+                  {wiki ? <><Icon name="clock" size={14}/>{linked.length} {zh?'个事件':linked.length===1?'event':'events'}</>:
+                    <><span class="grade">{ref.grade}</span>
+                    {news&&<span>{project(linked[0].entity).name[lang]}</span>}
+                    {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}</>}
+                  {hasPendingEvidence(item)&&<span class="pending">{zh?'待核实':'Pending'}</span>}
+                  {[...new Set(linked.flatMap(e=>e.topics??[]))].slice(0,2).map(topic=><span>{topicNames[topic][lang]}</span>)}
+                </div>
+              </div>
+              {!wiki && <Icon name="arrow" size={19}/>}
+            </a>
+          </li>
+        })}</ul>
+      </section>)}
+    </div>
+  </div>
+  <section class="no-results" hidden>
+    <Icon name="search" size={30}/>
+    <h2>{zh?'没有匹配的记录':'No matching records'}</h2>
+    <p>{zh?'请换个关键词，或减少筛选条件。':'Try another term or remove a filter.'}</p>
+    <button type="button" class="outline" data-clear>{zh?'显示全部':'Show all'}</button>
+  </section>
+</div>

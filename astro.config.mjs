@@ -8,5 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [react()],
   devToolbar: { enabled: false },
+  // Windows directory watchers must not lock isolated publication staging trees.
+  vite: { server: { watch: { ignored: ['**/.cache/**'] } } },
   server: { host: '127.0.0.1' },
 });

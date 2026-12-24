@@ -1,0 +1,191 @@
+import { listParams, matches, sections, type FilterRow, type Section } from './browse';
+import { href, nav } from './i18n';
+import type { Language } from '../../../schemas/archive';
+
+const lang = document.documentElement.lang as Language;
+const zh = lang === 'zh';
+const view = document.querySelector<HTMLElement>('.browse');
+const form = view?.querySelector<HTMLFormElement>('.filter-panel');
+const language = document.querySelector<HTMLAnchorElement>('.language')!;
+const peer = language.href;
+const details = document.querySelector<HTMLElement>('.detail');
+const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
+
+function linkContext() {
+  const { searchParams, hash } = new URL(location.href);
+  const query = listParams(searchParams);
+  const from = searchParams.get('from');
+  const anchor = searchParams.get('at');
+  const retain = details && allowed(from);
+  if (retain) {
+    const back = details.querySelector<HTMLAnchorElement>('.crumb')!;
+    const target = new URL(href(lang, from), location.href);
+    target.search = query.toString();
+    if (anchor && /^[a-z0-9-]+$/.test(anchor)) {
+      target.hash = 'entry-' + anchor;
+      query.set('at', anchor);
+    }
+    query.set('from', from);
+    back.href = target.href;
+    back.querySelector('span')!.textContent = (zh ? '返回' : 'Back to ') + nav[from][lang];
+  }
+  const translated = new URL(peer);
+  translated.search = query.toString();
+  if (searchParams.has('feature')) translated.searchParams.set('feature', searchParams.get('feature')!);
+  translated.hash = hash;
+  language.href = translated.href;
+  if (!view && !retain) return;
+  const area = view ?? details!;
+  for (const link of area.querySelectorAll<HTMLAnchorElement>(
+    '.record, .event-row, .report-list a, .projects a, .source-list-link',
+  )) {
+    const target = new URL(link.href);
+    const params = new URLSearchParams(query);
+    if (view && params.size) {
+      params.set('from', view.dataset.section!);
+      params.set('at', link.closest<HTMLElement>('[data-entry]')!.dataset.entry!);
+    }
+    target.search = params.toString();
+    link.href = target.href;
+  }
+}
+
+if (view && form) {
+  const entries = Array.from(view.querySelectorAll<HTMLElement>('[data-entry]'), (node) => ({
+    node,
+    meta: JSON.parse(node.dataset.filter!) as FilterRow,
+  }));
+  const empty = view.querySelector<HTMLElement>('.no-results')!;
+  const results = view.querySelector<HTMLElement>('.directory')!;
+  const more = form.querySelector<HTMLButtonElement>('.filter-toggle')!;
+  const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
+  more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
+
+  function refresh(update: boolean) {
+    const values = new URLSearchParams();
+    new FormData(form!).forEach((value, key) => values.set(key, String(value)));
+    const params = listParams(values);
+    const oldest = params.get('order') === 'oldest';
+    let count = 0;
+    for (const { node, meta } of entries) {
+      node.hidden = !matches(meta, params);
+      if (!node.hidden) count++;
+    }
+    const byDate = (a: string, b: string) =>
+      !a ? Number(!!b) : !b ? -1 : (oldest ? 1 : -1) * a.localeCompare(b);
+    for (const group of view!.querySelectorAll<HTMLElement>('.result-group')) {
+      const list = group.querySelector('ul')!;
+      const visible = list.querySelectorAll('li:not([hidden])').length;
+      group.hidden = !visible;
+      const year = group.dataset.period;
+      if (year) {
+        const link = view!.querySelector<HTMLAnchorElement>('[data-year="' + year + '"]')!;
+        link.hidden = !visible;
+        link.querySelector('span')!.textContent = String(visible);
+      }
+      if (view!.dataset.section !== 'wiki') {
+        const sorted = Array.from(list.children) as HTMLElement[];
+        sorted.sort((a, b) => byDate(a.dataset.date!, b.dataset.date!)).forEach((node) => list.append(node));
+      }
+    }
+    const groups = Array.from(view!.querySelectorAll<HTMLElement>('.result-group[data-period]'));
+    const rail = view!.querySelector<HTMLElement>('.years');
+    if (rail) rail.hidden = groups.filter((g) => !g.hidden).length < 2;
+    if (groups.length > 1)
+      groups
+        .sort((a, b) => byDate(a.dataset.period!, b.dataset.period!))
+        .forEach((group) => {
+          group.parentElement!.append(group);
+          const link = view!.querySelector<HTMLElement>('[data-year="' + group.dataset.period + '"]')!;
+          link.parentElement!.append(link);
+        });
+    empty.hidden = !!count;
+    results.hidden = !count;
+    form!.querySelector('[data-count]')!.textContent = zh
+      ? '共 ' + count + ' 条记录'
+      : count + (count === 1 ? ' result' : ' results');
+    form!.querySelector<HTMLButtonElement>('.reset')!.hidden = !params.size;
+    const chips = form!.querySelector<HTMLElement>('.active-filters')!;
+    chips.replaceChildren();
+    for (const input of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+      '#filters select, #filters input',
+    )) {
+      if (!params.has(input.name)) continue;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      const text =
+        input instanceof HTMLSelectElement
+          ? input.selectedOptions[0].text
+          : input.parentElement!.textContent!.trim();
+      chip.textContent = text;
+      chip.setAttribute('aria-label', (zh ? '移除筛选条件 ' : 'Remove filter ') + text);
+      chip.onclick = () => {
+        if (input instanceof HTMLSelectElement) input.value = '';
+        else input.checked = false;
+        refresh(true);
+        if (input.offsetWidth) input.focus();
+        else more.focus();
+      };
+      chips.append(chip);
+    }
+    more.querySelector('span')!.textContent = chips.childElementCount
+      ? '(' + chips.childElementCount + ')'
+      : '';
+    if (update) {
+      const url = new URL(location.href);
+      url.search = params.toString();
+      url.hash = '';
+      history.replaceState(null, '', url);
+    }
+    linkContext();
+  }
+
+  function restore() {
+    const params = listParams(new URLSearchParams(location.search));
+    for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
+      const value = params.get(el.name) ?? '';
+      if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
+        el.checked = value === el.value;
+      else el.value = value;
+    }
+    refresh(false);
+    const id = location.hash.slice(1);
+    if (id.startsWith('entry-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
+  }
+  form.addEventListener('input', () => refresh(true));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    refresh(true);
+  });
+  form.addEventListener('reset', () => queueMicrotask(() => refresh(true)));
+  view.querySelector<HTMLButtonElement>('[data-clear]')!.onclick = () => {
+    form.reset();
+    form.querySelector('input[type=search]')?.scrollIntoView({ block: 'center' });
+    form.querySelector<HTMLInputElement>('input[type=search]')?.focus();
+  };
+  window.addEventListener('popstate', restore);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) restore();
+  });
+  restore();
+} else linkContext();
+
+window.addEventListener('archivechange', linkContext);
+window.addEventListener('hashchange', linkContext);
+
+document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) => {
+  let timer: number;
+  button.addEventListener('click', async () => {
+    const label = button.querySelector('span')!;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      label.textContent = zh ? '已复制' : 'Copied';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = zh ? '复制链接' : 'Copy link';
+      }, 2000);
+    } catch {
+      window.prompt(zh ? '复制以下链接' : 'Copy this link', location.href);
+    }
+  });
+});

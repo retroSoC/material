@@ -5,7 +5,9 @@ import Icon from './Icon';
 import { published } from '../lib/edition';
 import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-500.css';
+import Search from './Search.astro';
 import '../styles/global.css';
+import '../styles/reader.css';
 
 interface Props {
   lang: Language;
@@ -38,6 +40,7 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
           )}
         </nav>
         <div class="tools">
+          <Search {lang}/>
           <a class="language" href={href(other,path)} hreflang={other} lang={other}
             aria-label={zh ? 'Switch to English' : '切换到中文'}><Icon name="globe" size={17}/>{zh ? 'English' : '中文'}</a>
           <span class="divider"></span>
@@ -53,5 +56,9 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
         <span><span class="led"></span> {zh ? '本地双语预览 · 内容待编辑审核' : 'Local bilingual preview · Editorial review pending'}</span>}
       <a href={href(lang,'sources')}>{zh ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
     </footer>
+    <script>
+      import '../lib/navigation';
+    </script>
+    <noscript><style>.interactive,.launch-search,.switcher{display:none!important}</style></noscript>
   </body>
 </html>

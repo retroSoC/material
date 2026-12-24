@@ -81,3 +81,15 @@ describe('preview replay', () => {
     }
   });
 });
+
+it('accepts a localized recovery page and only search entries that target emitted locale pages',()=>{
+  const files=preview('/material/');
+  files.set('404.html',files.get('index.html')!);
+  const index=(url:string)=>Buffer.from(JSON.stringify([{name:'entry',kind:'wiki',url,terms:'entry',aliases:[],info:'details'}]));
+  files.set('zh/search.json',index('/material/zh/'));
+  expect(summarizePreview(files,'/material/')).toMatchObject({zh:1,en:1});
+  files.set('zh/search.json',index('/material/en/'));
+  expect(()=>summarizePreview(files,'/material/')).toThrow();
+  files.set('zh/search.json',index('/material/zh/news/missing/'));
+  expect(()=>summarizePreview(files,'/material/')).toThrow();
+});

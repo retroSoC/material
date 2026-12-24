@@ -1,0 +1,1 @@
+When designers share a processor core or a bus controller, the next team can start with an existing module. OpenCores brought the search for reusable hardware and the work of sharing it into one community.

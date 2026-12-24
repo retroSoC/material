@@ -2,6 +2,8 @@
   on: '2021-07'
   kind: tapeout
   entity: xiangshan
+  topics: [architecture, processor]
+  milestone: true
   title: { zh: 第一代香山处理器雁栖湖交付流片, en: XiangShan tapes out Yanqihu }
   summary:
     zh: 香山团队与微核芯、鹏城实验室合作，将第一代处理器设计交付制造。
@@ -12,6 +14,8 @@
   on: '2022-01'
   kind: return
   entity: xiangshan
+  topics: [architecture, processor]
+  milestone: true
   title: { zh: 香山雁栖湖首批芯片回片, en: First Yanqihu chips return }
   summary:
     zh: 团队收到首代处理器芯片。项目文档还记录了芯片运行 Debian 的验证结果。
@@ -21,7 +25,9 @@
 - id: tt01-opens
   on: '2022-08-17'
   kind: opening
+  milestone: true
   entity: tiny-tapeout
+  topics: [fabrication, pdk]
   shuttle: tt01
   title: { zh: Tiny Tapeout 首次开放项目提交, en: Tiny Tapeout opens its first call for designs }
   summary:
@@ -33,6 +39,7 @@
   on: '2022-09-01'
   kind: deadline
   entity: tiny-tapeout
+  topics: [fabrication, pdk]
   shuttle: tt01
   title: { zh: Tiny Tapeout 01 截止投稿, en: Tiny Tapeout 01 closes for submissions }
   summary:
@@ -44,9 +51,134 @@
   on: '2025-02-13'
   kind: plan
   entity: retrosoc
+  topics: [processor, fabrication]
   shuttle: tt10
   title: { zh: retroSoC 计划向 TT10 提交精简版设计, en: A compact retroSoC design proposed for TT10 }
   summary:
     zh: Yuchi Miao 在收到 TT07 开发板后提到了这个计划。原帖说明了设计意向，未确认已提交设计或完成流片。
     en: Yuchi Miao described the plan after receiving a TT07 board. The post establishes intent, without confirming a submission or tapeout.
   sources: [tt10-post]
+
+- id: opencores-start
+  on: '1999'
+  kind: launch
+  entity: opencores
+  milestone: true
+  topics: [community, architecture]
+  title: { zh: OpenCores 社区萌芽, en: The beginnings of OpenCores }
+  summary:
+    zh: Damjan Lampret 开始探索如何让设计者共享硬件模块，减少重复开发。现有回顾只将这段历史定位到年份。
+    en: Damjan Lampret began exploring ways for hardware designers to share modules and avoid duplicating work. The retrospective dates these beginnings to the year.
+  sources: [fossi-retrospective]
+
+- id: leon-model
+  on: '1999-10'
+  kind: release
+  entity: leon
+  topics: [processor, architecture]
+  title: { zh: LEON 处理器的 VHDL 模型公开, en: LEON’s VHDL model becomes public }
+  summary:
+    zh: 欧洲空间局的 Jiri Gaisler 公开了 LEON 的硬件描述，供设计者研究这颗面向空间应用的处理器。
+    en: Jiri Gaisler of the European Space Agency made the hardware description available for others to study.
+  sources: [fossi-retrospective]
+
+- id: riscv-start
+  on: '2010-05-18'
+  kind: launch
+  entity: risc-v
+  milestone: true
+  topics: [architecture]
+  location: berkeley-us
+  title: { zh: 伯克利团队启动新指令集设计, en: Berkeley begins work on a new instruction set }
+  summary:
+    zh: 研究人员决定从头设计一套指令集，服务于研究和教学。这项工作后来有了 RISC-V 这个名字。
+    en: The researchers chose to design a fresh instruction set for research and teaching. The name RISC-V came later.
+  sources: [riscv-birthday]
+
+- id: ysyx-start
+  on: '2019-08'
+  kind: launch
+  entity: ysyx
+  topics: [education, processor]
+  milestone: true
+  location: ucas-cn
+  title: { zh: 一生一芯教学计划启动, en: One Student One Chip begins }
+  summary:
+    zh: 中国科学院大学与中科院计算所联合启动教学流片实践，把课堂教学和芯片设计项目联系起来。
+    en: The University of Chinese Academy of Sciences and the Institute of Computing Technology began a teaching program linking coursework to chip design.
+  sources: [ysyx-intro]
+
+- id: sky130-launch
+  on: '2020-06-30'
+  kind: release
+  entity: open-mpw
+  related: [sky130, fossi, tim-ansell]
+  topics: [pdk, fabrication]
+  milestone: true
+  title: { zh: SkyWater 130 nm 工艺设计套件公开, en: The SkyWater 130 nm PDK opens to designers }
+  summary:
+    zh: Tim Ansell 在 FOSSi Dial-Up 介绍了开放的 SKY130 工艺资料和由 Google 支持的共享流片计划。
+    en: Tim Ansell presented the open SKY130 process data and plans for shared fabrication backed by Google at FOSSi Dial-Up.
+  sources: [sky130-talk]
+
+- id: ysyx-linux
+  on: '2020-07-25'
+  kind: results
+  entity: ysyx
+  location: ucas-cn
+  topics: [processor, education]
+  title: { zh: 国科大公布一生一芯首期成果, en: UCAS presents the first cohort’s working chip }
+  summary:
+    zh: 五位本科生主导设计的 64 位 RISC-V SoC 成功运行 Linux 和教学操作系统 UCAS-Core。
+    en: The 64-bit RISC-V SoC designed by a team of five undergraduates ran both Linux and UCAS-Core, a teaching operating system.
+  sources: [ucas-linux]
+
+- id: mpw-first
+  on: '2021-04-06'
+  kind: results
+  entity: open-mpw
+  related: [sky130]
+  topics: [pdk, fabrication]
+  location: skywater-us
+  title: { zh: SkyWater 公布首轮开放班车流片结果, en: SkyWater announces the first sponsored tapeout }
+  summary:
+    zh: SkyWater 和 Efabless 公布了首轮流片进展。全部设计使用 SkyWater 的 130 nm 开放工艺套件。
+    en: SkyWater and Efabless announced the first tapeout. The submitted designs used the open 130 nm process kit.
+  sources: [skywater-shuttle]
+
+- id: tt-ihp-pilot
+  on: '2024-08-10'
+  kind: results
+  entity: tiny-platform
+  milestone: true
+  topics: [pdk, fabrication]
+  title: { zh: Tiny Tapeout 公布首批 IHP 实验流片, en: Tiny Tapeout reports its first IHP pilot }
+  summary:
+    zh: 试验芯片集成了 24 项社区设计，涵盖 RISC-V 内核、视频输出和小型 FPGA。
+    en: The pilot brought 24 community designs together, including RISC-V cores, video outputs and a small FPGA.
+  sources: [ihp-pilot-report]
+
+- id: ecos-first-results
+  on: '2026-09-22'
+  kind: results
+  entity: ysyx
+  related: [ecos]
+  topics: [processor, fabrication]
+  milestone: true
+  title: { zh: ECOS 公布首轮 55 nm 芯片测试结果, en: ECOS shares results from its first 55 nm run }
+  summary:
+    zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
+    en: ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces.
+  sources: [ecos-results]
+
+- id: ttihp-call
+  on: '2026-12-10'
+  kind: opening
+  entity: tiny-platform
+  shuttle: ttihp27a
+  topics: [fabrication, community]
+  title: { zh: TTIHP27a 开放设计提交, en: TTIHP27a opens for submissions }
+  summary:
+    zh: Tiny Tapeout 为 IHP-2703 班车开启了设计提交窗口。实际提交要求以官方批次表为准。
+    en: Tiny Tapeout opened a submission window for the IHP-2703 shuttle. The official register lists the current terms.
+  sources: [shuttle-list]

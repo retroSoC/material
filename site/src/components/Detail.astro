@@ -2,8 +2,11 @@
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
 import { href, nav, kinds, formatDate } from '../lib/i18n';
-import { archive, events, reports, source, relatedReports, relatedEvents, runDetails } from '../lib/catalog';
+import { archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Section from './Section.astro';
+import Disclosure from './Disclosure.astro';
+import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
+import {location as eventPlace} from '../lib/records';
 import Icon from './Icon';
 import ProjectList from './ProjectList.astro';
 import ReportList from './ReportList.astro';
@@ -16,14 +19,16 @@ const zh = lang === 'zh';
 const entity = archive.entities.find(row => row.id === id);
 const event = events.find(row => row.id === id);
 const report = reports.find(row => row.id === id);
-const selected = event ? [event] : report ? relatedEvents(report) : events.filter(e => e.entity === id);
-const projects = archive.entities.filter(p => selected.some(e => e.entity === p.id));
+const selected = event ? [event] : report ? relatedEvents(report) : forEntity(id);
+const projects = archive.entities.filter(p => p.id!==id && selected.some(e => participants(e).includes(p.id)));
+const place=event && eventPlace(event);
+const related=relatedReports(selected);
 const runs = runDetails(selected);
 const silicon = entity?.silicon ?? (report && projects.length === 1 ? projects[0].silicon : undefined);
 const references = new Set([
   ...(entity?.sources ?? []), ...(report ? [report.source] : []),
   ...selected.flatMap(e => e.sources), ...runs.flatMap(r => r.sources),
-  ...(silicon ? [silicon.source] : []),
+  ...(silicon ? [silicon.source] : []), ...(place?.sources??[]),
 ]);
 const citations = Array.from(references,source);
 const section = event ? 'timeline' : report ? 'news' : 'wiki';
@@ -32,16 +37,27 @@ if (entity && !story) throw new Error('Missing wiki page: ' + id + '/' + lang);
 const Content = story && (await render(story)).Content;
 ---
 <article class="detail">
-  <a class="crumb" href={href(lang,section)}><Icon name="back" size={17}/>{nav[section][lang]}</a>
+  <div class="detail-actions">
+    <a class="crumb" href={href(lang,section)}><Icon name="back" size={17}/><span>{nav[section][lang]}</span></a>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+  </div>
   <div class="detail-grid">
     <div class="story">
       <div class="eyebrow">
         {event && <>{kinds[event.kind][lang]}<span class="rule"/><time datetime={event.on}>{formatDate(event.on,lang)}</time></>}
         {report && <>{zh ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
-        {entity && <><Icon name="layers" />{zh ? '项目档案' : 'Project profile'}</>}
+        {entity && <><Icon name="layers" />{zh?entityKinds[entity.kind].zh:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind]}</>}
       </div>
       <h1 data-pagefind-meta={entity ? 'aliases[data-aliases]' : undefined}
         data-aliases={entity?.aliases.join(' ')}>{title}</h1>
+      {report && <div class="byline-report"><span>{source(report.source).author}</span>
+        <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{zh?'阅读原文':'Read original'} <Icon name="external" size={14}/></a></div>}
+      {entity && <div class="aliases">{entity.aliases.filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
+      {event && <div class="aliases">
+        {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
+        {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}
+        {event.topics?.map(topic=><a href={href(lang,'timeline')+'?topic='+topic}>{topicNames[topic][lang]}</a>)}
+      </div>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
         {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}
@@ -57,8 +73,8 @@ const Content = story && (await render(story)).Content;
             <dd>{run.name}</dd>
           </div>
           <div>
-            <dt>{zh ? '批次状态' : 'Run status'}</dt>
-            <dd class:list={{cancelled: run.status === 'cancelled'}}>{run.status === 'cancelled' ?
+            <dt>{run.call ? (zh?'投稿截止':'Submission deadline') : (zh ? '批次状态' : 'Run status')}</dt>
+            <dd class:list={{cancelled: run.status === 'cancelled'}}>{run.call ? formatDate(run.call.deadline, lang) : run.status === 'cancelled' ?
               (zh ? '已取消' : 'Cancelled') : run.status === 'submitted' ? (zh ? '已提交' : 'Submitted') : (zh ? '母批次' : 'Host')}</dd>
           </div>
           {run.host && <div><dt>{zh ? '母批次' : 'Host shuttle'}</dt><dd>{run.host.name}</dd></div>}
@@ -67,15 +83,16 @@ const Content = story && (await render(story)).Content;
         </dl>
       )}
       {Content && <div class="prose"><Content /></div>}
+      {entity && (entity.kind==='project'||entity.kind==='technology') && <Disclosure {entity} {lang}/>}
       {!event && selected.length > 0 && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
-        <EventList items={selected} lang={lang} />
+        <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
-      {!report && relatedReports(selected).length > 0 && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
-        <ReportList items={relatedReports(selected)} lang={lang}/>
+      {!report && related.length > 0 && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
+        <ReportList items={related} lang={lang}/>
       </Section>}
     </div>
     <aside>
-      {!entity && <Section icon="book" title={nav.wiki[lang]}>
+      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
         <ProjectList items={projects} lang={lang}/>
       </Section>}
       <Section icon="source" title={zh ? '原始来源' : 'Original sources'} more={zh ? '等级说明' : 'Grades'} href={href(lang,'sources')}>

@@ -116,6 +116,11 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
     expect(read(file('sitemap.xml'))).not.toMatch(/tiny-tapeout|retrosoc/i);
     for (const lang of ['zh', 'en']) {
+      const index=read(file(lang+'/search.json'));
+      expect(index).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
+      expect(index).toContain('xiangshan');
+    }
+    for (const lang of ['zh', 'en']) {
       expect(existsSync(file(lang + '/wiki/tiny-tapeout/index.html'))).toBe(false);
       expect(existsSync(file(lang + '/news/retrosoc-tt10/index.html'))).toBe(false);
       expect(read(file(lang + '/feed.xml'))).not.toMatch(/tt01|retrosoc/i);

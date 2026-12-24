@@ -1,0 +1,93 @@
+---
+import type { Language } from '../../../schemas/archive';
+import {href} from '../lib/i18n';
+import Icon from './Icon';
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+---
+<button type="button" class="launch-search" aria-label={zh?'搜索全站':'Search archive'} aria-haspopup="dialog" aria-controls="lookup">
+  <Icon name="search" size={17}/><span>{zh?'搜索档案':'Search archive'}</span><kbd>/</kbd>
+</button>
+<dialog id="lookup" aria-labelledby="lookup-title" data-url={href(lang)+'search.json'} data-pagefind-ignore>
+  <form method="dialog" class="search-input">
+    <Icon name="search" size={21}/>
+    <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站':'Search archive'}</label>
+    <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={zh?'搜索项目、别名、新闻和历史事件':'Search names, aliases, news and events'}/>
+    <button aria-label={zh?'关闭搜索':'Close search'}><Icon name="close"/></button>
+  </form>
+  <p role="status" aria-live="polite"></p>
+  <ul></ul>
+  <div class="shortcut">{zh?'↑ ↓ 选择　Enter 打开　Esc 关闭':'↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
+</dialog>
+<script>
+  import {fold} from '../lib/browse';
+  type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[]};
+  const launch=document.querySelector<HTMLButtonElement>('.launch-search')!;
+  const panel=document.querySelector<HTMLDialogElement>('#lookup')!;
+  const input=panel.querySelector('input')!;
+  const list=panel.querySelector('ul')!;
+  const status=panel.querySelector('p')!;
+  const zh=document.documentElement.lang==='zh';
+  let entries: Hit[]|undefined;
+  let loading:Promise<void>|undefined;
+  function draw() {
+    if(!entries)return;
+    const q=fold(input.value);
+    const words=q.split(/\s+/);
+    const hits=entries.filter(item=>words.every(word=>item.terms.includes(word)));
+    const score=(item:Hit)=>fold(item.name)===q?0:item.aliases.includes(q)?1:fold(item.name).includes(q)?2:3;
+    hits.sort((a,b)=>score(a)-score(b));
+    status.textContent=!hits.length?(zh?'没有找到结果，请换一个名称或缩写。':'No matches. Try a different name or acronym.') :
+      q ? (zh?'找到 '+hits.length+' 条记录':hits.length+(hits.length===1?' result':' results')):(zh?'浏览档案':'Browse the archive');
+    list.replaceChildren();
+    list.scrollTop=0;
+    for (const item of hits) {
+      const li=document.createElement('li'),a=document.createElement('a');
+      a.href=item.url;
+      for(const [tag,copy] of [['small',item.kind],['strong',item.name],['span',item.info]]) {
+        const part=document.createElement(tag);part.textContent=copy;a.append(part);
+      }
+      li.append(a);list.append(li);
+    }
+  }
+  async function load() {
+    status.textContent=zh?'正在加载…':'Loading…';
+    try {
+      const response=await fetch(panel.dataset.url!,{cache:'no-cache'});
+      if(!response.ok)throw new Error();
+      entries=await response.json();
+      draw();
+    } catch {
+      entries=undefined;
+      status.textContent=zh?'搜索暂不可用，请关闭后重试。':'Search unavailable. Close and reopen to retry.';
+    } finally {loading=undefined}
+  }
+  function show(){
+    input.value='';
+    panel.showModal();input.focus();
+    if(entries)draw();
+    else loading??=load();
+  }
+  launch.addEventListener('click',show);
+  panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
+  panel.addEventListener('close',()=>launch.focus({preventScroll:true}));
+  input.addEventListener('input',draw);
+  document.addEventListener('keydown',async e=>{
+    if(e.isComposing)return;
+    if(!panel.open){
+      if(e.target instanceof HTMLElement && (e.target.closest('input,select,textarea')||e.target.isContentEditable))return;
+      if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')) {e.preventDefault();show()}
+      return;
+    }
+    if(e.key==='Escape') {e.preventDefault();panel.close();return;}
+    if(e.key==='Enter'&&e.target===input){e.preventDefault();await loading;if(panel.open) list.querySelector('a')?.click()}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      await loading;
+      if(!panel.open)return;
+      const links=Array.from(list.querySelectorAll('a'));
+      const next=links.indexOf(document.activeElement as HTMLAnchorElement)+(e.key==='ArrowDown'?1:-1);
+      (next<0 ? input : links[next]??input).focus();
+    }
+  });
+</script>

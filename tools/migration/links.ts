@@ -169,4 +169,11 @@ export const previewLinks: Record<string, string[]> = {
   'retrosoc-plan': ['retrosoc', 'retrosoc-plan', 'retrosoc-tt10'],
   'yanqihu-tapeout': ['xiangshan', 'yanqihu-tapeout', 'yanqihu-silicon'],
   'yanqihu-return': ['xiangshan', 'yanqihu-return', 'yanqihu-silicon'],
+  'sky130-launch': ['sky130-launch', 'sky130', 'fossi', 'tim-ansell', 'sky130-news'],
+  'mpw-first': ['mpw-first', 'open-mpw', 'mpw-news'],
+  'ysyx-start': ['ysyx-start', 'ysyx'],
+  'ysyx-linux': ['ysyx-linux', 'ysyx-news'],
+  'ecos-first-results': ['ecos-first-results', 'ecos', 'ecos-news'],
+  'tt-ihp-pilot': ['tt-ihp-pilot', 'tiny-platform', 'ihp-news'],
+  ttihp27a: ['ttihp27a', 'ttihp-call'],
 };

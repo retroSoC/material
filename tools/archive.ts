@@ -45,13 +45,24 @@ export function validateArchive(input: unknown): Archive {
   for (const group of ['entities', 'events', 'tapeouts', 'metrics', 'geography'] as const) {
     data[group].forEach((row, i) => checkRefs(at(group, i, 'sources'), 'sources', row.sources));
   }
+  data.sources.forEach((source,i) => {
+    if (!source.lines && !source.consulted) errors.push(at('sources',i,'consulted')+': record the consultation date for new evidence');
+  });
   data.entities.forEach((entity, i) => {
+    const access = entity.disclosure;
+    if (access) {
+      const labels = access.layers.map(item => item.layer);
+      if (new Set(labels).size !== labels.length) errors.push(at('entities',i,'disclosure')+': duplicate layer');
+      for (const claim of [...access.layers, ...(access.silicon ? [access.silicon] : [])]) {
+        if (!entity.sources.includes(claim.source)) errors.push(at('entities',i,'disclosure')+': evidence must be cited by the entity');
+      }
+    }
     if (entity.silicon && !entity.sources.includes(entity.silicon.source)) {
       errors.push(`${at('entities', i, 'silicon.source')}: measurement must cite an entity source`);
     }
   });
   data.events.forEach((event, i) => {
-    checkRefs(at('events', i, 'entity'), 'entities', [event.entity]);
+    checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     if (event.location) checkRefs(at('events', i, 'location'), 'geography', [event.location]);
     if (event.shuttle) checkRefs(at('events', i, 'shuttle'), 'tapeouts', [event.shuttle]);
     if (event.end && (event.end.length !== event.on.length || event.end < event.on)) {
@@ -64,6 +75,10 @@ export function validateArchive(input: unknown): Archive {
   });
   const shuttles = new Map(data.tapeouts.map(row => [row.id, row]));
   data.tapeouts.forEach((row, i) => {
+    const call = row.call;
+    if ((row.status==='open') !== !!call || (call && (call.opens > call.asOf || call.deadline < call.asOf || !row.sources.includes(call.source)))) {
+      errors.push(at('tapeouts',i,'call')+': an open submission must have a cited schedule valid at the observation date');
+    }
     if (!row.parent) return;
     const path = at('tapeouts', i, 'parent');
     checkRefs(path, 'tapeouts', [row.parent]);

@@ -48,7 +48,7 @@ test('month precision and cancellation are preserved in both languages', async (
 });
 
 test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
-  test.setTimeout(90000);
+  test.setTimeout(120000);
   const visited = new Set<string>();
   const queue = new Set([new URL('zh/', baseURL).href]);
   const errors: string[] = [];
@@ -70,9 +70,9 @@ test('all linked preview pages are reachable, fit the viewport and have language
     expect(overflow, url).toBeLessThanOrEqual(1);
     const links = await page.evaluate(() => Array.from(document.links, link => link.href));
     for (const link of links) {
-      if (link.startsWith(baseURL!)) queue.add(link.split('#')[0]);
+      if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }
-  expect(visited.size).toBe(32);
+  expect(visited.size).toBe(86);
   expect(errors).toEqual([]);
 });

@@ -49,6 +49,11 @@
             "items": {
               "$ref": "#/$defs/__schema4"
             }
+          },
+          "consulted": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
           }
         },
         "required": [
@@ -57,8 +62,7 @@
           "author",
           "url",
           "grade",
-          "verification",
-          "lines"
+          "verification"
         ],
         "additionalProperties": false
       }
@@ -91,6 +95,79 @@
               "person",
               "technology"
             ]
+          },
+          "disclosure": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "layers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "layer": {
+                      "type": "string",
+                      "enum": [
+                        "isa",
+                        "rtl",
+                        "verification",
+                        "tools",
+                        "pdk",
+                        "gds"
+                      ]
+                    },
+                    "access": {
+                      "type": "string",
+                      "enum": [
+                        "open",
+                        "partial",
+                        "restricted",
+                        "closed"
+                      ]
+                    },
+                    "source": {
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "layer",
+                    "access",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "silicon": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "proposed",
+                      "submitted",
+                      "fabricated",
+                      "returned",
+                      "validated"
+                    ]
+                  },
+                  "source": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "stage",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "version",
+              "layers"
+            ],
+            "additionalProperties": false
           },
           "silicon": {
             "type": "object",
@@ -150,8 +227,24 @@
               "deadline",
               "tapeout",
               "return",
-              "plan"
+              "plan",
+              "launch",
+              "release",
+              "results"
             ]
+          },
+          "topics": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema6"
+            }
+          },
+          "milestone": {
+            "type": "boolean"
+          },
+          "related": {
+            "$ref": "#/$defs/__schema5"
           },
           "on": {
             "$ref": "#/$defs/__schema3"
@@ -234,8 +327,39 @@
             "enum": [
               "host",
               "submitted",
-              "cancelled"
+              "cancelled",
+              "open"
             ]
+          },
+          "call": {
+            "type": "object",
+            "properties": {
+              "opens": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "deadline": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "source": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "opens",
+              "deadline",
+              "asOf",
+              "source"
+            ],
+            "additionalProperties": false
           },
           "process": {
             "$ref": "#/$defs/__schema2"
@@ -297,6 +421,9 @@
           },
           "name": {
             "$ref": "#/$defs/__schema1"
+          },
+          "region": {
+            "$ref": "#/$defs/__schema0"
           },
           "role": {
             "type": "string",
@@ -383,6 +510,18 @@
       "items": {
         "$ref": "#/$defs/__schema0"
       }
+    },
+    "__schema6": {
+      "type": "string",
+      "enum": [
+        "architecture",
+        "processor",
+        "eda",
+        "pdk",
+        "fabrication",
+        "education",
+        "community"
+      ]
     }
   }
 }

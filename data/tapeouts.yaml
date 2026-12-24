@@ -14,3 +14,15 @@
   name: TT10
   status: cancelled
   sources: [shuttle-list]
+
+- id: ttihp27a
+  name: TTIHP27a
+  status: open
+  parent: ihp-2703
+  call: { opens: '2026-12-10', deadline: '2027-03-08', asOf: '2026-12-24', source: shuttle-list }
+  sources: [shuttle-list]
+
+- id: ihp-2703
+  name: IHP-2703
+  status: host
+  sources: [shuttle-list]

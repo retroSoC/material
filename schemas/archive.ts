@@ -22,12 +22,29 @@ const source = z.strictObject({
   verification: z.enum(['checked', 'pending']),
   published: date.optional(),
   // Origin in the fixed source snapshot, separate from the external citation.
-  lines: z.array(z.string().regex(/^[1-9]\d*(?:-[1-9]\d*)?$/)).min(1),
+  lines: z.array(z.string().regex(/^[1-9]\d*(?:-[1-9]\d*)?$/)).min(1).optional(),
+  consulted: z.iso.date().optional(),
+});
+
+export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
+export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
+const disclosure = z.strictObject({
+  version: text,
+  layers: z.array(z.strictObject({
+    layer: z.enum(layers),
+    access: z.enum(['open','partial','restricted','closed']),
+    source: id,
+  })),
+  silicon: z.strictObject({
+    stage: z.enum(['proposed','submitted','fabricated','returned','validated']),
+    source: id,
+  }).optional(),
 });
 
 const entity = z.strictObject({
   id, name: localized, intro: localized, aliases: z.array(text),
   kind: z.enum(['project', 'organization', 'person', 'technology']),
+  disclosure: disclosure.optional(),
   silicon: z.strictObject({
     processNm: z.number().positive(),
     frequencyGHz: z.number().positive(),
@@ -38,7 +55,10 @@ const entity = z.strictObject({
 
 const event = z.strictObject({
   id, title: localized, summary: localized,
-  kind: z.enum(['opening', 'deadline', 'tapeout', 'return', 'plan']),
+  kind: z.enum(['opening', 'deadline', 'tapeout', 'return', 'plan', 'launch', 'release', 'results']),
+  topics: z.array(z.enum(topics)).min(1).optional(),
+  milestone: z.boolean().optional(),
+  related: links.optional(),
   on: date, end: date.optional(),
   entity: id, shuttle: id.optional(), sources: links,
   location: id.optional(),
@@ -51,7 +71,8 @@ const news = z.strictObject({
 
 const tapeout = z.strictObject({
   id, name: text, parent: id.optional(),
-  status: z.enum(['host', 'submitted', 'cancelled']),
+  status: z.enum(['host', 'submitted', 'cancelled','open']),
+  call: z.strictObject({ opens: z.iso.date(), deadline: z.iso.date(), asOf: z.iso.date(), source: id }).optional(),
   process: text.optional(), sources: links,
 });
 
@@ -61,7 +82,7 @@ const metric = z.strictObject({
 });
 
 const geography = z.strictObject({
-  id, name: localized,
+  id, name: localized, region: id.optional(),
   role: z.enum(['venue', 'institution', 'author', 'foundry']),
   sources: links,
 });

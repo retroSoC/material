@@ -2,7 +2,14 @@
 
 [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，715 条原始记录已迁入编辑素材库。网站仅展示三组待审双语样例，尚未公开发布。
+这里是全球开源芯片时间线、新闻与百科的本地双语样例。Open Silicon 是预览用名。原始素材仍保存在 [info.md](info.md)，715 条原始记录已迁入编辑素材库。网站预览包含 8 个待审双语批次。13 个百科条目、15 个历史事件和 10 篇报道可以交叉浏览，尚未公开发布。
+
+## 浏览档案
+
+- [首页](http://127.0.0.1:4321/zh/)展示精选项目、最新报道、流片日程和里程碑。按 `/` 或 `Ctrl+K` 打开搜索框，使用方向键选择、回车打开、Esc 关闭。
+- [新闻](http://127.0.0.1:4321/zh/news/)按报道日期排列，[时间线](http://127.0.0.1:4321/zh/timeline/)按发生日期排列。年份、项目、技术、地区、里程碑和排序可组合，并随链接分享。
+- [百科](http://127.0.0.1:4321/zh/wiki/)按项目、组织、人物或技术浏览。开放性表按证据给出设计各层的可用情况和硅验证阶段。点击有出处的状态可以定位原文。
+- 试试[国科大报道的筛选结果](http://127.0.0.1:4321/zh/news/?year=2020&project=ysyx&region=cn)。进入事件和百科后切换语言，再点返回新闻，仍能看到同一组结果。
 
 | 案例 | 本地路径 | 核对重点 |
 | --- | --- | --- |
@@ -47,7 +54,7 @@ pnpm preview
 
 ## English
 
-This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). Three case studies connect project profiles, news, events and source evidence. Open Silicon is a working title. The preview includes editorial drafts.
+This repository holds a bilingual prototype of an open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The eight draft batches connect projects, organizations, people and technologies to their news, events and evidence. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. Open Silicon is a working title. The preview includes editorial drafts.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 

@@ -22,8 +22,9 @@ const zh = lang === 'zh';
       </a>
       <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.author} ↗</a> : item.author}{item.published && ' · ' + formatDate(item.published,lang)}</div>
       <div class="origin">
-        {zh ? '素材库' : 'Archive'}
-        {item.lines.map(line => <a target="_blank" rel="noopener noreferrer"
+        {item.lines && (zh ? '素材库' : 'Archive')}
+        {!item.lines && (zh ? '查阅于 ' : 'Consulted ') + formatDate(item.consulted,lang)}
+        {item.lines?.map(line => <a target="_blank" rel="noopener noreferrer"
           href={'https://github.com/retroSoC/material/blob/' + baseline + '/info.md#L' + line.replace('-', '-L')}>L{line}</a>)}
       </div>
     </li>

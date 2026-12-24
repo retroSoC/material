@@ -1,0 +1,77 @@
+import { archive, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
+import { entityKinds, formatDate, href, kinds, nav, topicNames } from './i18n';
+import type { Language, Milestone, Project, Report } from '../../../schemas/archive';
+import type { Facet, FilterRow, Section } from './browse';
+
+export function hasPendingEvidence(item: Milestone | Project | Report, resolve = source) {
+  const ids = 'source' in item ? [item.source] : item.sources;
+  return ids.some((id) => resolve(id).verification === 'pending');
+}
+
+export function location(event: Milestone) {
+  return archive.geography.find((place) => place.id === event.location);
+}
+
+function facet(event: Milestone): Facet {
+  const place = location(event);
+  return {
+    year: event.on.slice(0, 4),
+    topics: event.topics ?? [],
+    projects: participants(event).filter((id) => project(id).kind === 'project'),
+    region: place?.region ?? place?.id ?? 'unknown',
+    milestone: event.milestone ?? false,
+  };
+}
+
+export function metadata(item: Milestone | Report | Project): FilterRow {
+  const related = 'events' in item ? relatedEvents(item) : 'on' in item ? [item] : forEntity(item.id);
+  const facets = related.map(facet);
+  const labels =
+    'name' in item
+      ? [...Object.values(item.name), ...Object.values(item.intro), ...item.aliases]
+      : [...Object.values(item.title), ...Object.values(item.summary)];
+  if ('events' in item) {
+    const ref = source(item.source);
+    labels.push(ref.author, ...Object.values(ref.name));
+    for (const f of facets) f.year = ref.published?.slice(0, 4) ?? 'undated';
+  }
+  if (!('name' in item)) {
+    for (const id of new Set(related.flatMap(participants))) {
+      const entity = project(id);
+      labels.push(...Object.values(entity.name), ...entity.aliases);
+    }
+  }
+  for (const event of related) {
+    for (const topic of event.topics ?? []) labels.push(...Object.values(topicNames[topic]));
+    if (event.shuttle) labels.push(event.shuttle);
+  }
+  if (!facets.length)
+    facets.push({ year: 'undated', region: 'unknown', topics: [], projects: [], milestone: false });
+  return { text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
+}
+
+export function listing(section: Section, lang: Language) {
+  const entries = section === 'news' ? reports : section === 'timeline' ? events : archive.entities;
+  return entries.map((item) => {
+    const meta = metadata(item);
+    const date = 'on' in item ? item.on : 'source' in item ? source(item.source).published : undefined;
+    const path = section === 'timeline' ? 'events' : section;
+    const label =
+      'name' in item
+        ? entityKinds[item.kind][lang]
+        : 'on' in item
+          ? kinds[item.kind][lang]
+          : formatDate(date, lang);
+    return {
+      id: item.id,
+      url: href(lang, path + '/' + item.id),
+      title: 'name' in item ? item.name[lang] : item.title[lang],
+      description: 'intro' in item ? item.intro[lang] : item.summary[lang],
+      date,
+      section: nav[section][lang],
+      label,
+      meta,
+      item,
+    };
+  });
+}

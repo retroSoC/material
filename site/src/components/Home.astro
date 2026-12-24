@@ -1,0 +1,37 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive,featured,events,reports } from '../lib/catalog';
+import { href } from '../lib/i18n';
+import Section from './Section.astro';
+import Feature from './Feature';
+import OpenRuns from './OpenRuns.astro';
+import EventList from './EventList.astro';
+import ReportList from './ReportList.astro';
+import WikiCards from './WikiCards.astro';
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const more=zh?'查看全部':'View all';
+const milestones=events.filter(e=>e.milestone);
+const highlights=['project','organization','person','technology'].flatMap(kind=>{
+  const item=archive.entities.find(e=>e.kind===kind);
+  return item?[item]:[];
+});
+---
+{featured.length>0 ? <Feature client:load projects={featured} lang={lang}/> :
+  <header class="page-heading"><div><h1>Open Silicon</h1><p>{zh?'开源芯片新闻、历史与百科':'Open silicon news, history and reference'}</p></div></header>}
+<div class="overview portal">
+  <Section title={zh?'最新报道':'Latest news'} icon="feed" more={more} href={href(lang,'news')}>
+    <ReportList lang={lang} items={reports.slice(0,4)}/>
+  </Section>
+  <div>
+    <Section title={zh?'流片机会':'Open shuttles'} icon="chip">
+      <OpenRuns {lang}/>
+    </Section>
+    <Section title={zh?'历史里程碑':'Milestones'} icon="milestone" more={zh?'时间线':'Timeline'} href={href(lang,'timeline')}>
+      <EventList items={milestones.slice(0,4)} lang={lang}/>
+    </Section>
+  </div>
+</div>
+<Section title={zh?'百科选读':'Explore the wiki'} icon="book" more={more} href={href(lang,'wiki')}>
+  <WikiCards items={highlights} lang={lang}/>
+</Section>

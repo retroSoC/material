@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { fold, matches, windowState, listParams } from '../site/src/lib/browse';
+import { hasPendingEvidence, listing } from '../site/src/lib/records';
+import { archive, reports, source } from '../site/src/lib/catalog';
+import { loadArchive, validateArchive } from '../tools/archive';
+
+describe('bilingual browsing', () => {
+  const find = (section: 'news' | 'timeline' | 'wiki', query: string) =>
+    listing(section, 'en')
+      .filter((row) => matches(row.meta, new URLSearchParams(query)))
+      .map((row) => row.id);
+  it('flags an unchecked second source on event and wiki cards regardless of order', () => {
+    const copy = loadArchive();
+    const lookup = (id: string) => copy.sources.find((s) => s.id === id)!;
+    const event = copy.events.find((e) => e.id === 'tt01-opens')!;
+    const entity = copy.entities.find((e) => e.id === 'tiny-tapeout')!;
+    expect(hasPendingEvidence(entity, lookup)).toBe(false);
+    lookup('shuttle-list').verification = 'pending';
+    expect(hasPendingEvidence(event, lookup)).toBe(true);
+    expect(hasPendingEvidence(entity, lookup)).toBe(true);
+    expect(hasPendingEvidence({ ...event, sources: [...event.sources].reverse() }, lookup)).toBe(true);
+    expect(hasPendingEvidence(copy.news.find((n) => n.id === 'tt01-on-mpw7')!, lookup)).toBe(false);
+  });
+  it('uses a publication date for news and an occurrence date for timeline entries', () => {
+    expect(find('news', 'year=2024')).toContain('riscv-anniversary');
+    expect(find('timeline', 'year=2010')).toEqual(['riscv-start']);
+    expect(find('timeline', 'year=2024')).not.toContain('riscv-start');
+    expect(source(reports.at(-1)!.source).published).toBeUndefined();
+    expect(find('news', 'year=undated')).toEqual(['yanqihu-silicon']);
+  });
+  it('requires a single linked occurrence to satisfy all selected filters', () => {
+    expect(find('wiki', 'year=2019&project=ysyx&region=cn&milestone=1')).toEqual(['ysyx']);
+    expect(find('wiki', 'year=2019&topic=fabrication')).not.toContain('ysyx');
+    expect(find('timeline', 'topic=pdk&milestone=1')).toContain('sky130-launch');
+    expect(find('wiki', 'type=person&project=open-mpw')).toEqual(['tim-ansell']);
+    expect(find('wiki', 'q=一生一芯')).toContain('ysyx');
+    expect(find('wiki', 'q=YQH')).toContain('xiangshan');
+    expect(fold('RISC‑V')).toBe(fold('RISC-V'));
+    expect(listParams(new URLSearchParams('year=2020&from=//bad&region=cn&random=x')).toString()).toBe(
+      'year=2020&region=cn',
+    );
+  });
+  it('keeps submission deadlines separate from the observation date and hides closed windows', () => {
+    const call = archive.tapeouts.find((row) => row.id === 'ttihp27a')!.call!;
+    expect(windowState(call.opens, call.deadline, '2026-11-01')).toBe('upcoming');
+    expect(windowState(call.opens, call.deadline, call.asOf)).toBe('open');
+    expect(windowState(call.opens, call.deadline, call.deadline)).toBe('deadline');
+    expect(windowState(call.opens, call.deadline, '2027-03-09')).toBe('closed');
+    const draft = loadArchive();
+    draft.tapeouts.find((r) => r.call)!.call!.deadline = '2020-01-01';
+    expect(() => validateArchive(draft)).toThrow('an open submission');
+  });
+  it('requires attribution for assessments and prevents guesses about unknown layers', () => {
+    const data = loadArchive();
+    const tt = data.entities.find((e) => e.id === 'tiny-tapeout')!;
+    expect(tt.disclosure?.layers.map((l) => l.layer)).toEqual(['pdk']);
+    tt.disclosure!.layers[0].source = 'xiangshan-docs';
+    expect(() => validateArchive(data)).toThrow('evidence must be cited');
+    const next = loadArchive();
+    delete next.sources.find((s) => s.id === 'riscv-birthday')!.consulted;
+    expect(() => validateArchive(next)).toThrow('consultation date');
+  });
+});
+
+it('does not accept a duplicate access assessment or a source with no provenance', () => {
+  const data = loadArchive();
+  const disclosure = data.entities[0].disclosure!;
+  disclosure.layers.push(disclosure.layers[0]);
+  expect(() => validateArchive(data)).toThrow('duplicate layer');
+});

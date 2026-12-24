@@ -14,6 +14,7 @@
     "editorial": "tsx tools/editorial/cli.ts",
     "build:public": "tsx tools/editorial/cli.ts build",
     "release:verify": "tsx tools/release/verify.ts",
+    "release:rehearse": "tsx tools/release/rehearse.ts",
     "validate": "tsx tools/validate.ts && pnpm migrate:check && pnpm editorial validate",
     "typecheck": "astro check",
     "test:unit": "vitest run",

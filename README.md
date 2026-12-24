@@ -1,8 +1,8 @@
 # Open Silicon · 开源芯片档案
 
-[English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
+[访问中文站](https://retrosoc.github.io/material/zh/) · [English site](https://retrosoc.github.io/material/en/) · [发布与恢复](docs/pages.md) · [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首发候选版](docs/release-candidate.md)包含 9 个审核通过的批次，共 17 个百科条目、19 个事件和 14 篇报道。
+Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版验收记录](docs/release-candidate.md)所列内容包含 9 个审核通过的批次，共 17 个百科条目、19 个事件和 14 篇报道。
 
 ## 浏览档案
 
@@ -50,16 +50,16 @@ pnpm preview
 
 `pnpm check` 执行类型检查、单元测试、数据与 Schema 检查、静态构建、端到端测试和发布包验收。Playwright 在本地 4382 端口启动独立的测试预览，测试结束后关闭。只生成静态预览可运行 `pnpm build`。
 
-默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。CI 检查该路径，不部署网站。预览包含待编辑审核的内容，禁止将 `dist/` 当作正式发布包。
+默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。PR 仅检查与预览。`main` 推送通过后，独立部署工作流会校验并发布同一份公开产物。预览可包含待审稿，禁止将 `dist/` 当作正式发布包。
 
 ## English
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
-This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The [first release candidate](docs/release-candidate.md) contains nine approved batches with 17 wiki entries, 19 events and 14 news reports. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
+This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). The [first edition](docs/release-candidate.md) contains nine approved batches with 17 wiki entries, 19 events and 14 news reports. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 
 The [editorial workflow](docs/editorial.md#english-quick-reference) separates translations, human approvals and versioned local releases. Use `pnpm editorial status` to inspect the queue.
 
-Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). The validation workflow has no deployment step.
+Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). Only a verified main push can trigger automatic publication. See [deployment and recovery](docs/pages.md).

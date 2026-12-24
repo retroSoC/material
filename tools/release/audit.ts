@@ -22,6 +22,7 @@ export const launchIds = [
   'ecos',
   'retrosoc',
   'ics55',
+  'ttihp27a',
 ];
 
 export function inventory(root: string, edition: Edition, requireCurrent = false) {
@@ -101,6 +102,21 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
 // launch entry. Their history must still replay and pass all public site checks.
 export function assertLaunch(report: ReturnType<typeof inventory>) {
   assert.equal(report.revision, 1);
+  assert.deepEqual(
+    report.live.map((batch) => batch.name).sort(),
+    [
+      'early-silicon',
+      'education',
+      'isa',
+      'physical-design',
+      'retrosoc',
+      'shuttles',
+      'skywater',
+      'tt01',
+      'yanqihu',
+    ],
+    'Unexpected launch batch set',
+  );
   assert.equal(report.source.total, 715);
   assert.equal(report.source.unmapped, 0);
   assert.deepEqual(report.incomplete, []);

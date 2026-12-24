@@ -1,0 +1,39 @@
+{
+  "batch": "retrosoc",
+  "base": 0,
+  "versions": {
+    "facts": "046b9f18d8de9d67ea94c4d69bc658835b4f548d3f46dbf1a09a06b1dc61bd6d",
+    "zh": "85e603ea4131b8c1e621ea44e4ab54766f1cd24973e065e32f4570cfbb1dcd47",
+    "en": "fccb901fc3cd3d940eb2246ded2fe9eface4027fe40179f80e427e67ad95f12a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "tt10-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/maksyuki"
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。已核实原帖及作者身份，TT10 保留为投稿计划。"
+}

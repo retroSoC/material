@@ -26,7 +26,9 @@ describe('bilingual browsing', () => {
     expect(find('timeline', 'year=2010')).toEqual(['riscv-start']);
     expect(find('timeline', 'year=2024')).not.toContain('riscv-start');
     expect(source(reports.at(-1)!.source).published).toBeUndefined();
-    expect(find('news', 'year=undated')).toEqual(['yanqihu-silicon']);
+    expect(find('news', 'year=undated')).toEqual(['yanqihu-silicon', 'ics55-news']);
+    expect(find('timeline', 'year=2025')).toContain('ics55-release');
+    expect(find('news', 'year=2025')).not.toContain('ics55-news');
   });
   it('requires a single linked occurrence to satisfy all selected filters', () => {
     expect(find('wiki', 'year=2019&project=ysyx&region=cn&milestone=1')).toEqual(['ysyx']);

@@ -1,0 +1,45 @@
+{
+  "batch": "skywater",
+  "base": 0,
+  "versions": {
+    "facts": "3ec462009a9d4bac523a93ff339538124701dd69655347b9bb58ba82e4ae84be",
+    "zh": "4469af2f7b43cffd86e9ed5c6383cc17771d2228b0d00df591401bae0182835b",
+    "en": "2e2fca360627f2034df25174a6bcea82c46e5c8f918d29f5091589dc6eb527d1",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "skywater-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+}

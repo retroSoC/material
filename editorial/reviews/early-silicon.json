@@ -1,0 +1,45 @@
+{
+  "batch": "early-silicon",
+  "base": 0,
+  "versions": {
+    "facts": "998150cf9ebb690fac99c6c62b2924ed8d70f10793363990ab84597bad9e07d1",
+    "zh": "5c7433da7494a049f97b8b4f02dc159bbfadf730a5db252079d9061463f9a6f5",
+    "en": "109902a9cd426b30e1e40dad4b080d61bed433bd39377ad64594163c48effa03",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "fossi-retrospective",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "magic-berkeley",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "magic-retrospective",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+}

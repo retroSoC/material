@@ -162,6 +162,10 @@ export const identities: Link[] = [
 ];
 
 export const previewLinks: Record<string, string[]> = {
+  'magic-start': ['magic-start', 'magic', 'magic-news'],
+  'open-mpw-start': ['open-mpw-start', 'open-mpw', 'openlane', 'openlane-news'],
+  'ieda-paper': ['ieda-paper', 'ieda', 'ieda-news'],
+  'ics55-release': ['ics55-release', 'ics55', 'ics55-news'],
   tt01: ['tiny-tapeout', 'tt01', 'mpw7', 'tt01-projects', 'tt01-on-mpw7'],
   'tt01-opens': ['tt01-opens'],
   'tt01-closes': ['tt01-closes'],

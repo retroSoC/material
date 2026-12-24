@@ -101,8 +101,8 @@
   name: { zh: FOSSi 基金会, en: FOSSi Foundation }
   aliases: [Free and Open Source Silicon, FOSSi Dial-Up, FOSSi Foundation]
   intro:
-    zh: FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。首场 Dial-Up 介绍了开放工艺和共享流片的进展。
-    en: The FOSSi Foundation documents open silicon through talks and reporting. Its first Dial-Up brought news of an open process and shared fabrication.
+    zh: FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。
+    en: The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication.
   sources: [sky130-talk]
 
 - id: tim-ansell
@@ -130,7 +130,7 @@
 - id: ecos
   kind: organization
   name: { zh: ECOS 开源芯片社区, en: ECOS Open Silicon }
-  aliases: [ECOS, ECOS Open Silicon, ICsprout, ICS55]
+  aliases: [ECOS, ECOS Open Silicon]
   intro:
     zh: ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。
     en: ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests.
@@ -148,3 +148,52 @@
     layers: []
     silicon: { stage: submitted, source: ihp-pilot-report }
   sources: [ihp-pilot-report, shuttle-list]
+
+- id: magic
+  kind: project
+  name: { zh: Magic 版图编辑器, en: Magic layout editor }
+  aliases: [Magic, Magic VLSI]
+  intro:
+    zh: Magic 把设计规则检查放到版图编辑过程中。设计者移动一块几何图形，就能在编辑器里看到新的规则冲突。
+    en: Magic checks design rules while a designer edits a chip layout. Moving a shape can reveal new violations directly in the editor.
+  disclosure:
+    version: Magic / ISPD 2024
+    layers: [{ layer: tools, access: open, source: magic-retrospective }]
+  sources: [magic-berkeley, magic-retrospective]
+
+- id: openlane
+  kind: project
+  name: { zh: OpenLane, en: OpenLane }
+  aliases: [openLANE]
+  intro:
+    zh: OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。
+    en: OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs.
+  disclosure:
+    version: OpenLane / 2020
+    layers: [{ layer: tools, access: open, source: mpw-call }]
+  sources: [mpw-call]
+
+- id: ieda
+  kind: project
+  name: { zh: iEDA 物理设计工具, en: iEDA physical design tools }
+  aliases: [iEDA]
+  intro:
+    zh: iEDA 提供从芯片布局到布线的开源工具和程序库，供研究者实现和评估物理设计方法。
+    en: iEDA provides open tools and libraries for placement and routing so researchers can implement and evaluate physical design methods.
+  disclosure:
+    version: iEDA / arXiv v1
+    layers: [{ layer: tools, access: open, source: ieda-preprint }]
+    silicon: { stage: submitted, source: ieda-preprint }
+  sources: [ieda-preprint]
+
+- id: ics55
+  kind: technology
+  name: { zh: 浙江创芯 55 nm 工艺设计套件, en: ICsprout 55 nm process design kit }
+  aliases: [ICS55, ICsprout, 浙江创芯]
+  intro:
+    zh: 浙江创芯和浙江大学集成电路学院共同研发 ICS55，ECOS 团队负责维护与发布。该套件提供设计规则、器件模型和标准单元库。
+    en: ICsprout and Zhejiang University’s School of Integrated Circuits developed ICS55. ECOS maintains and releases the kit, which provides design rules, device models and standard cells.
+  disclosure:
+    version: ICS55 / 2025-10
+    layers: [{ layer: pdk, access: open, source: ics55-docs }]
+  sources: [ics55-docs]

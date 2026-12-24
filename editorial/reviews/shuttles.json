@@ -1,0 +1,39 @@
+{
+  "batch": "shuttles",
+  "base": 0,
+  "versions": {
+    "facts": "677c3426ae628cab016e95662e80da631981d0d4e2b589a99c4d11cc33745f1d",
+    "zh": "9faa0f1d54c396f84339e7b8eb6905be71bdb7028525b6d7e1db5187ce644baf",
+    "en": "3563e42426a2760497557ce3a421badada51b84ac5877ca8a0770aae601ccd44",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+}

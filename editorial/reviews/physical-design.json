@@ -1,0 +1,33 @@
+{
+  "batch": "physical-design",
+  "base": 0,
+  "versions": {
+    "facts": "c78daf55c21e1c28ec1a44d8a088aca79fd3bf518c247fd13264dbfc7c7f5d44",
+    "zh": "ed382cf4157df5cfc8c9ba8321ca59c43157542e3be55018d666a5e8c7d7b76c",
+    "en": "4eecfcc9950160684a825b46c4067b32a711ccc1a425a1ad52fb8c4d4924c91d",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+  },
+  "decision": "approve",
+  "editor": "maksyuki",
+  "reviewedAt": "2026-12-24T12:37:48Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "ieda-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+}

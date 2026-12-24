@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { batches, digest, groups, read } from '../editorial/batch';
+import { batchStatus } from '../editorial/review';
+import { latestReview, type Edition } from '../editorial/history';
+
+type IntakeEntry = { id: string; preview: string[]; records: string[]; holds: string[] };
+type Issue = { id: string; status: string; field: string; lines: number[] };
+export const launchIds = [
+  'magic',
+  'opencores',
+  'leon',
+  'risc-v',
+  'sky130',
+  'open-mpw',
+  'openlane',
+  'tiny-tapeout',
+  'tt01',
+  'xiangshan',
+  'ysyx',
+  'ieda',
+  'ecos',
+  'retrosoc',
+  'ics55',
+];
+
+export function inventory(root: string, edition: Edition, requireCurrent = false) {
+  const file = (name: string) => read(join(root, 'data/library', name));
+  const input = JSON.parse(file('manifest.json'));
+  const entries: IntakeEntry[] = file('entries.jsonl')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  const issues: Issue[] = JSON.parse(file('review.json')).issues;
+  const active = new Set(groups.flatMap((group) => edition.data[group].map((row) => row.id)));
+  const states = batches(root).map((b) => batchStatus(root, edition, b));
+  const live = [...edition.active].map(([name, { snapshot, review }]) => {
+    if (requireCurrent)
+      assert.equal(
+        digest(latestReview(root, name) ?? null),
+        digest(review),
+        'Missing or changed launch receipt for ' + name,
+      );
+    return {
+      name,
+      revision: edition.bases.get(name),
+      versions: review.versions,
+      reviewedAt: review.reviewedAt,
+      records: groups.flatMap((group) => snapshot.data[group].map((r) => r.id)),
+    };
+  });
+  const mapping = file('mapping.tsv').trim().split('\n').slice(1);
+  const links = new Map(entries.map((row) => [row.id, row]));
+  const destinations = mapping.flatMap((line) => {
+    const [start, end, kind, rowId, ids, flags] = line.split('\t');
+    if (!(kind in input.counts)) return [];
+    const targets = ids.split(',').map((id) => {
+      const item = links.get(id);
+      assert(item && item.records.includes(rowId), 'Missing intake mapping for ' + rowId);
+      return { id, publishedRefs: item.preview.filter((ref) => active.has(ref)), holds: item.holds };
+    });
+    return [
+      { start: Number(start), end: Number(end), kind, rowId, targets, issues: flags ? flags.split(',') : [] },
+    ];
+  });
+  assert.equal(destinations.length, input.records);
+  assert.equal(new Set(destinations.map((row) => row.rowId)).size, input.records);
+  const linked = destinations.filter((r) => r.targets.some((t) => t.publishedRefs.length)).length;
+  const statuses = issues.reduce<Record<string, number>>((counts, item) => {
+    counts[item.status] = (counts[item.status] ?? 0) + 1;
+    return counts;
+  }, {});
+  const marked = entries
+    .filter((item) => item.holds.length && item.preview.some((ref) => active.has(ref)))
+    .map((item) => ({ id: item.id, holds: item.holds }));
+  return {
+    source: {
+      commit: input.commit,
+      sha256: input.sha256,
+      total: input.records,
+      linked,
+      editorialOnly: input.records - linked,
+      entries: entries.length,
+      unmapped: input.records - destinations.length,
+      checks: statuses,
+      marked,
+    },
+    revision: edition.last?.sequence ?? 0,
+    published: live.length,
+    pending: states.filter((b) => b.status !== 'published').length,
+    incomplete: states.filter((b) => b.status === 'incomplete').map((b) => b.name),
+    outdated: states.filter((b) => b.status === 'outdated').map((b) => b.name),
+    states,
+    live,
+    issues,
+    destinations,
+  };
+}
+
+// Specific to the reviewed first edition. Subsequent withdrawals can remove a
+// launch entry. Their history must still replay and pass all public site checks.
+export function assertLaunch(report: ReturnType<typeof inventory>) {
+  assert.equal(report.revision, 1);
+  assert.equal(report.source.total, 715);
+  assert.equal(report.source.unmapped, 0);
+  assert.deepEqual(report.incomplete, []);
+  assert.deepEqual(report.outdated, []);
+  const active = new Set(report.live.flatMap((b) => b.records));
+  for (const id of launchIds) assert(active.has(id), 'Missing launch coverage for ' + id);
+  for (const batch of report.live)
+    assert(
+      report.states.some((s) => s.name === batch.name && s.status === 'published'),
+      'Launch input or sign-off changed: ' + batch.name,
+    );
+  // The ECOS board test is cited independently. Its uncertain aggregate core
+  // count is excluded from the reviewed edition and kept in the intake ledger.
+  assert.deepEqual(report.source.marked, [
+    { id: 'ecos-first-results', holds: ['ecos-cores-75-119-1421-1448'] },
+  ]);
+}

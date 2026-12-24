@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import { inventory } from './changes';
 import { localRepair, repairUsage } from './local-repair';
-import { category, checkMembership, cohort, endpoint, goal, identifier, record, summarize } from './metrics';
+import { category, checkMembership, cohort, compareBatches, endpoint, goal, identifier, record, summarize } from './metrics';
 
 const usage = `pnpm workflow plan [base [head]]  (omit head to include local edits)
 pnpm workflow cohort <new-batch> <kind> <target> <hours> <max-retries-per-goal> <goal> [goal ...]
@@ -10,6 +10,7 @@ pnpm workflow start <batch> <goal> <maintenance|cross-module|core> <pr|merge>
 pnpm workflow record <batch> <goal> <prompt|correction|manual-rerun|takeover|approval|manual-merge|retry|conflict|blocked|timeout|cancelled|reverted>
 pnpm workflow record <batch> <goal> <pr|merge> <full-sha> <pr-number> <actions-run-id>
 pnpm workflow report <batch>
+pnpm workflow compare <earlier-batch> <later-batch>
 ${repairUsage}
 
 Use opaque lower-case IDs. One owner records each goal locally under .cache.
@@ -19,9 +20,17 @@ Use one category and target per batch. Mixed batches have no combined rate.
 Record pr after PR checks and merge after main checks. Reported results
 are self-recorded observations, not proof of permission or CI success.`;
 
-function run([command, ...args]: string[]) {
+function run([command, ...args]: string[]): string | ReturnType<typeof localRepair> {
   if (!command || command === '--help') return usage;
   if (command === 'repair') return localRepair(args);
+  if (command === 'compare' && args.length === 2) {
+    const report = (batch: string): ReturnType<typeof summarize> => {
+      const data = run(['report', batch]);
+      if (typeof data !== 'string') throw new Error('Missing batch');
+      return JSON.parse(data);
+    };
+    return JSON.stringify(compareBatches(report(args[0]), report(args[1])), null, 2);
+  }
   if (command === 'plan' && args.length <= 2) return inventory(args[0], args[1]);
   const [batch, id, action, value] = args;
   const dir = join('.cache', 'workflow', 'batch-' + identifier.parse(batch));

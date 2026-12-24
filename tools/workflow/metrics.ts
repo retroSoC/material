@@ -135,3 +135,33 @@ export function summarize(items: Goal[], batch?: Cohort, now = Date.now()) {
     rows: [...rows, ...missing.map(id => ({ id, status: 'unknown', human: null }))],
   };
 }
+
+// Preserve the denominator. Timing, conflicts and retries are workload
+// indicators. Do not estimate cost from unknown invoices or missing records.
+export function compareBatches(before: ReturnType<typeof summarize>, after: ReturnType<typeof summarize>) {
+  const duration = (s: ReturnType<typeof summarize>) => s.observation ?
+    Date.parse(s.observation.deadline) - Date.parse(s.observation.opened) : null;
+  if (!before.observation || !after.observation || duration(before) !== duration(after) ||
+    before.observation.maxRetries !== after.observation.maxRetries ||
+    before.cohorts.length !== 1 || after.cohorts.length !== 1 || before.cohorts[0] !== after.cohorts[0] ||
+    Date.parse(before.observation.opened) >= Date.parse(after.observation.opened)) {
+    throw new Error('Compare registered batches of the same kind, target, window and retry budget in time order.');
+  }
+  const runs = (s: ReturnType<typeof summarize>) => s.rows.flatMap(row =>
+    'pr' in row ? [row.pr?.run, row.merge?.run].filter(Boolean) : []);
+  const earlier = new Set(runs(before));
+  if (runs(after).some(id => earlier.has(id))) throw new Error('A run cannot count toward both batches.');
+  const overlap = Date.parse(before.observation.deadline) > Date.parse(after.observation.opened);
+  const totals = (s: ReturnType<typeof summarize>) => {
+    const elapsed = s.rows.flatMap(row => 'minutes' in row && row.minutes !== null ? [row.minutes] : []);
+    return { selected: s.total, verified: s.verified, unknown: s.unknown,
+      interventions: s.interventions, retries: s.rows.reduce((n, r) => n + ('retries' in r ? r.retries : 0), 0),
+      conflicts: s.rows.reduce((n, r) => n + ('conflicts' in r ? r.conflicts : 0), 0),
+      overBudget: s.rows.filter(r => 'overBudget' in r && r.overBudget).length,
+      timed: elapsed.length, elapsedMinutes: elapsed.reduce((total, v) => total + v, 0),
+      unattendedRate: s.unattendedRate };
+  };
+  return { cohort: before.cohorts[0], overlap, provisional: overlap || before.observation.observing ||
+    after.observation.observing || before.unknown > 0 || after.unknown > 0,
+    earlier: totals(before), later: totals(after) };
+}

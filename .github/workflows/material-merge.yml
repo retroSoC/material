@@ -1,16 +1,18 @@
 name: Material independent merge
 on:
+  schedule:
+    - cron: '04 3 * * 2'
   workflow_dispatch:
     inputs:
       ticket:
         description: Exact PR, head, protected base, preview, independent review and expiry
         type: string
-        required: true
+        required: false
       operation:
         type: choice
         default: exact
         required: true
-        options: [exact, inventory, replay]
+        options: [exact, inventory, replay, maintain]
 
 permissions: {}
 
@@ -19,13 +21,15 @@ jobs:
     if: >-
       github.repository_id == '1509356844' && github.repository == 'retroSoC/material' &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
-      github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
+      github.run_attempt == 1 &&
       github.actor_id == '13957314' &&
-      ((inputs.operation == 'exact' && vars.MATERIAL_MERGE_MODE == 'exact') ||
+      (((github.event_name == 'schedule' || inputs.operation == 'maintain') &&
+        vars.MATERIAL_MAINTENANCE == 'enabled' && vars.MATERIAL_MERGE_MODE == 'category' && !inputs.ticket) ||
+       (inputs.operation == 'exact' && vars.MATERIAL_MERGE_MODE == 'exact') ||
        (inputs.operation == 'inventory' && vars.MATERIAL_MERGE_MODE == 'category') ||
        (inputs.operation == 'replay' && vars.MATERIAL_MERGE_MODE == 'replay'))
     env:
-      OPERATION: ${{ inputs.operation }}
+      OPERATION: ${{ github.event_name == 'schedule' && 'maintain' || inputs.operation }}
     runs-on: ubuntu-24.04
     environment:
       name: material-merge
@@ -56,16 +60,19 @@ jobs:
             /tools/workflow/lock-fingerprint.ts
             /tools/workflow/shadow-review.ts
             /tools/workflow/merge-gate.ts
+            /tools/workflow/maintenance.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
       - name: Require a fresh decision and trusted evidence
+        id: preflight
         env:
           GH_TOKEN: ${{ github.token }}
           TICKET: ${{ inputs.ticket }}
         run: node tools/workflow/merge-gate.ts preflight
       - name: Mint a dedicated merge identity
+        if: steps.preflight.outputs.admit == 'true'
         id: merger
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
@@ -74,8 +81,9 @@ jobs:
           repositories: material
           permission-contents: write
       - name: Recheck the exact tree and merge through normal protection
+        if: steps.preflight.outputs.admit == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.merger.outputs.token }}
-          TICKET: ${{ inputs.ticket }}
+          TICKET: ${{ steps.preflight.outputs.ticket }}
         run: node tools/workflow/merge-gate.ts merge

@@ -12,7 +12,10 @@ export function inventory(workflows: Map<string, string>) {
   for (const [file, text] of workflows) {
     if (!/^[a-z0-9-]+\.ya?ml$/.test(file)) throw new Error('Invalid workflow name');
     for (const line of text.split(/\r?\n/)) {
-      if (!/^\s*(?:-\s*)?uses\s*:/.test(line)) continue;
+      if (!/^\s*(?:-\s*)?uses\s*:/.test(line)) {
+        if (/\buses['"]?\s*:/.test(line) && !/^\s*#/.test(line)) throw new Error('Unsupported action mapping');
+        continue;
+      }
       const item = line.match(/^\s*(?:-\s*)?uses:\s*([a-zA-Z0-9_.\/-]+)@([a-f0-9]{40})\s*(?:#.*)?$/);
       if (!item) throw new Error('Unrecognized action');
       const key = item[1] + '@' + item[2];

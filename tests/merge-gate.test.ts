@@ -101,7 +101,10 @@ describe('protected independent merge', () => {
 
   it('separates merge credentials from writing and inspection', () => {
     const config = parse(readFileSync('.github/workflows/material-merge.yml', 'utf8'));
-    expect(Object.keys(config.on)).toEqual(['workflow_dispatch']);
+    expect(Object.keys(config.on).sort()).toEqual(['schedule', 'workflow_dispatch']);
+    expect(() => bindPull(ticket, { ...pull, user: { id: 373065434 } }, now)).toThrow();
+    bindPull(ticket, { ...pull, user: { id: 373065434 } }, now, true);
+    expect(() => bindPull(ticket, pull, now, true)).toThrow();
     expect(config.permissions).toEqual({});
     const merge = config.jobs.merge;
     expect(merge.environment).toEqual({ name: 'material-merge', deployment: false });

@@ -73,9 +73,11 @@ export function squash(pr: number, head: string) {
 }
 
 export function checkContext(env: NodeJS.ProcessEnv, workflow: string) {
+  const scheduled = env.GITHUB_EVENT_NAME === 'schedule' && env.OPERATION === 'maintain' &&
+    (workflow === 'material-merge.yml' || workflow === 'material-writer.yml');
   requireState(env.GITHUB_ACTIONS === 'true' && env.GITHUB_REPOSITORY === repo &&
     env.GITHUB_REPOSITORY_ID === '1509356844' && env.GITHUB_REF === 'refs/heads/main' &&
-    env.GITHUB_REF_PROTECTED === 'true' && env.GITHUB_EVENT_NAME === 'workflow_dispatch' &&
+    env.GITHUB_REF_PROTECTED === 'true' && (scheduled || env.GITHUB_EVENT_NAME === 'workflow_dispatch') &&
     env.GITHUB_WORKFLOW_REF === repo + '/.github/workflows/' + workflow + '@refs/heads/main' &&
     env.GITHUB_ACTOR_ID === String(operator) && env.GITHUB_ACTOR === env.GITHUB_TRIGGERING_ACTOR &&
     env.GITHUB_RUN_ATTEMPT === '1' && fullSha(env.GITHUB_SHA) &&
@@ -127,12 +129,37 @@ export function verifyOperator(workflow: string) {
   requireState(person.user?.id === operator && person.permission === 'admin', 'Operator permission changed');
   const run = read('actions/runs/' + env.GITHUB_RUN_ID);
   const age = Date.now() - Date.parse(run.created_at);
-  requireState(run.event === 'workflow_dispatch' && run.run_attempt === 1 && run.status === 'in_progress' &&
+  requireState(run.event === env.GITHUB_EVENT_NAME && run.run_attempt === 1 && run.status === 'in_progress' &&
     run.actor?.id === operator && run.head_branch === 'main' && run.head_sha === env.GITHUB_SHA &&
     run.path === '.github/workflows/' + workflow && age >= 0 && age < 15 * 60_000, 'Stale workflow run');
   activeRun(read('actions/workflows/' + workflow), run);
   verifyMain(read('rules/branches/main'));
   requireState(read('branches/main').commit.sha === env.GITHUB_SHA, 'Base changed');
+}
+
+export function openInventory(branch: string) {
+  const base = process.env.GITHUB_SHA;
+  checkContext(process.env, 'material-writer.yml');
+  requireState(fullSha(base) && branch === 'dev/agent-inventory-' + base.slice(0, 12) &&
+    process.env.OPERATION === 'maintain', 'Invalid proposal');
+  const res = request('repos/' + repo + '/pulls', process.env.APP_TOKEN, {
+    head: branch, base: 'main', draft: true, title: 'chore: refresh the pinned Actions inventory',
+    body: 'Regenerate only the operational inventory from protected main. The protected reviewer must reproduce all bytes and reject extra changes. The merge service rechecks the task budget, current head and CI. Revert this report to restore the prior inventory.',
+  });
+  requireState(res.ok, 'Draft refused');
+  return JSON.parse(res.output);
+}
+
+export function readyInventory(node: string) {
+  checkContext(process.env, 'material-writer.yml');
+  requireState(/^PR_[a-zA-Z0-9_-]+$/.test(node) && process.env.OPERATION === 'maintain', 'Unknown PR');
+  const response = request('graphql', process.env.APP_TOKEN, {
+    query: 'mutation($id:ID!){ markPullRequestReadyForReview(input:{pullRequestId:$id}){ pullRequest{id isDraft} } }',
+    variables: { id: node },
+  });
+  requireState(response.ok, 'Readiness refused');
+  const data = JSON.parse(response.output).data?.markPullRequestReadyForReview?.pullRequest;
+  requireState(data?.id === node && data.isDraft === false, 'Unconfirmed readiness');
 }
 
 export function createTaskRef(branch: string, sha: string) {

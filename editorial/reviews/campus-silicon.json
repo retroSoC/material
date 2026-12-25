@@ -1,0 +1,129 @@
+{
+  "batch": "campus-silicon",
+  "base": 0,
+  "versions": {
+    "facts": "4ec98e7e6c87e86b2aa9dc7cdcf45f49c6d6d9dc7f764c42baeddb8c6e853303",
+    "zh": "1b271f7b6cb477f73b52c9f52a6c5e57c89f119e0eef8382da0a8bbac7b0b628",
+    "en": "2610afb09be71aef07a26a76b829590e66357d85112a2ef1cb0e8eaa6e98838a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T00:42:13Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "croc-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "croc-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chile-repost",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://riscv.org/"
+    },
+    {
+      "id": "croc-team-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "vlsi2-notice",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "cornell-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "utfsm-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dtu-course-slides",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dtu-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dtu-workshop-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "galileo-ladib",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "hanyang-catalog",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "skywater-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A09 校样 3f92f1ba。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。原帖与公开署名已核对，韩国论文只采用馆藏目录可证事实。"
+}

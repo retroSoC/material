@@ -1,0 +1,1 @@
+Universidad Galileo and Universidad de San Carlos de Guatemala jointly organized the 2025 program. Its announcement outlined design exercises and possible future fabrication through Tiny Tapeout. Submission and delivery require further evidence.

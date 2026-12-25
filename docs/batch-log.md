@@ -12,6 +12,7 @@
 | [A06](../editorial/reviews/shuttle-transitions.json) | [9](../editorial/history/000009.json) | 19 | 4 | 12 | 5 | 15 | 590 |
 | [A07](../editorial/reviews/shuttle-expansion.json) | [10](../editorial/history/000010.json) | 18 | 3 | 12 | 8 | 11 | 572 |
 | [A08](../editorial/reviews/open-ic-education.json) | [11](../editorial/history/000011.json) | 16 | 4 | 9 | 3 | 9 | 556 |
+| [A09](../editorial/reviews/campus-silicon.json) | [12](../editorial/history/000012.json) | 15 | 5 | 9 | 6 | 12 | 541 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -92,3 +93,12 @@
 - 第 125、126、642、656、711、844、849、871 行。不同地区对同届竞赛的报道只建一个事件。以学会时间线核对启动月份，[SSCS 报告](https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf)核对团队与项目。IEEE Xplore 直连未返回可读正文，核对出版登记与公开资料后仅保留专栏年份。团队公告时间与项目启动时间分别看待。
 - 第 37、572 行采用[巴黎会议日程](https://wiki.f-si.org/index.php?title=FSiC2022)的完整区间。第 503、637 行按两份斯坦福课程大纲保留春季学期，不补造具体开课日。
 - 第 133、831 行。[校方报道](https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html)记录 27 名学生，[课程仓库](https://github.com/asinghani/open-eda-course)确认设计经多路复用共享芯片。
+
+## A09　课程、竞赛与教学芯片 · 2024–2026（2/4）
+
+校样 3f92f1ba 核对了 17 个出处。
+
+- 第 58、968、1217、1220、1223 行。[项目仓库](https://github.com/pulp-platform/croc)区分 MLEM 流片和后续核心功能验证。[论文](https://arxiv.org/abs/2502.05090)与两条项目原帖分开核对。VLSI2 采用以开源工具为主的流程，不声称所有工具均开放。
+- 第 78、121、124、1322、1814 行。[DTU 工作坊](https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop)与[2026 年流片报告](https://wiki.f-si.org/images/6/65/Student-tapeout-fsic2026.pdf)分别记录。13 周是课程长度，报告中 100 颗封装芯片对应制造报价。
+- 第 1066、1090、1093、1385 行。康奈尔项目按研究目标描述，智利首颗的说法归因于 RISC-V International。未推算回片年份。LADIB 按校方预告记录课程计划。
+- 第 1179 行。RISS 直连返回浏览器验证页，改用韩国国会图书馆馆藏条目 64 核对作者、标题、学位和月份。未将暂未复核的全文结论或流片状态写入页面。

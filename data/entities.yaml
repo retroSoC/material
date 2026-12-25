@@ -602,3 +602,50 @@
     zh: "18-224 课程让不同学习阶段的学生用开源工具设计和验证数字电路。"
     en: "Course 18-224 brings students at different stages of study together to design and verify digital circuits with open tools."
   sources: ["cmu-ece-story", "cmu-labs"]
+
+- id: croc
+  kind: "project"
+  name: {"zh":"Croc 教学系统芯片","en":"Croc teaching SoC"}
+  aliases: ["Croc", "MLEM", "VLSI2"]
+  intro:
+    zh: "Croc 是 PULP 团队开发的可扩展微控制器平台，用于教授 RISC-V 芯片设计与实现。"
+    en: "Croc is an extensible microcontroller platform from the PULP team for teaching RISC-V chip design and implementation."
+  disclosure: {"version":"MLEM","layers":[{"layer":"rtl","access":"open","source":"vlsi2-notice"}],"silicon":{"stage":"validated","source":"croc-source"}}
+  sources: ["croc-paper", "croc-source", "croc-team-post", "vlsi2-notice"]
+
+- id: dtu-teaching
+  kind: "project"
+  name: {"zh":"丹麦技术大学教学芯片","en":"DTU teaching SoC"}
+  aliases: ["dtu-soc-2026", "DTU Compute"]
+  intro:
+    zh: "丹麦技术大学把芯片设计引入本科教学，学生使用个人电脑完成数字设计和物理实现。"
+    en: "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
+  disclosure: {"version":"dtu-soc-2026","layers":[{"layer":"tools","access":"open","source":"dtu-course-slides"}],"silicon":{"stage":"submitted","source":"dtu-course-slides"}}
+  sources: ["dtu-course-slides", "dtu-project", "dtu-workshop-report"]
+
+- id: cornell-c2s2
+  kind: "project"
+  name: {"zh":"康奈尔学生芯片团队","en":"Cornell Custom Silicon Systems"}
+  aliases: ["C2S2"]
+  intro:
+    zh: "C2S2 是康奈尔大学本科生团队，使用开源工具设计和测试定制芯片。"
+    en: "C2S2 is a Cornell undergraduate team that designs and tests custom chips with open tools."
+  sources: ["cornell-report"]
+
+- id: utfsm-rv
+  kind: "project"
+  name: {"zh":"智利 UTFSM 的 RISC-V 教学项目","en":"RISC-V education at UTFSM in Chile"}
+  aliases: ["UTFSM", "Universidad Técnica Federico Santa María"]
+  intro:
+    zh: "智利费德里科圣玛丽亚理工大学的团队把单周期处理器扩展到 RV32I，并使用开放工艺资料完成设计。"
+    en: "A team at Universidad Técnica Federico Santa María in Chile extended a single-cycle processor to RV32I and used open process data for implementation."
+  sources: ["utfsm-report", "chile-repost"]
+
+- id: ladib
+  kind: "project"
+  name: {"zh":"拉丁美洲数字集成电路设计训练营","en":"Latin American Digital IC Design Bootcamp"}
+  aliases: ["LADIB", "LATAM Digital IC Design Bootcamp"]
+  intro:
+    zh: "LADIB 通过短期密集课程教授数字集成电路的设计和实现。"
+    en: "LADIB is an intensive program on digital integrated circuit design and implementation."
+  sources: ["galileo-ladib"]

@@ -1168,3 +1168,107 @@
     zh: "首期课程共有 27 名学生参与。课程仓库另列了 2022 年秋季的试验工作坊。"
     en: "The first class enrolled 27 students. The course repository separately records an experimental workshop in fall 2022."
   sources: ["cmu-ece-story", "cmu-labs"]
+
+- id: cornell-chip-project
+  on: "2024-05-06"
+  kind: "results"
+  entity: "cornell-c2s2"
+  topics: ["education"]
+  title: {"zh":"康奈尔报道学生团队设计低功耗录音芯片","en":"Cornell describes student work on a low-power recording chip"}
+  summary:
+    zh: "团队希望为鸟类研究提供轻便的声音记录设备。事件时间采用报道日期。"
+    en: "The project aimed to provide a lightweight sound recorder for bird research. The date marks the university report."
+  sources: ["cornell-report"]
+
+- id: chile-riscv
+  on: "2024-10-11"
+  kind: "results"
+  entity: "utfsm-rv"
+  topics: ["processor", "education"]
+  related: ["sky130", "openlane"]
+  title: {"zh":"RISC-V International 报道智利大学团队流片","en":"RISC-V International reports a Chilean university tapeout"}
+  summary:
+    zh: "报道将这项工作称为智利首次 RISC-V 流片。团队使用开源工具完成了 RV32I 处理器的实现。"
+    en: "The account describes this as Chile’s first RISC-V tapeout. The team used open tools to implement its RV32I processor."
+  sources: ["utfsm-report", "chile-repost"]
+
+- id: mlem-tapeout
+  on: "2024-11"
+  kind: "tapeout"
+  entity: "croc"
+  topics: ["fabrication", "education"]
+  title: {"zh":"苏黎世联邦理工学院本科生完成 MLEM 流片","en":"ETH Zurich undergraduates tape out MLEM"}
+  summary:
+    zh: "项目仓库保留了流片时使用的代码和脚本。维护者另记载芯片的核心功能于 2026 年初得到实物验证。"
+    en: "The project preserves the tapeout code and scripts. The maintainers separately report verification of core functions on silicon in early 2026."
+  sources: ["croc-source"]
+
+- id: croc-release
+  on: "2025-02"
+  kind: "release"
+  entity: "croc"
+  topics: ["processor", "education"]
+  title: {"zh":"PULP 发布 Croc 教学平台论文","en":"PULP publishes the Croc teaching platform paper"}
+  summary:
+    zh: "团队介绍了可扩展的 RISC-V 微控制器平台，并在项目账号上分享论文。"
+    en: "The team presented its extensible RISC-V microcontroller platform and shared the paper through the project account."
+  sources: ["croc-paper", "croc-team-post"]
+
+- id: dtu-workshop
+  on: "2025-02-15"
+  kind: "results"
+  entity: "dtu-teaching"
+  topics: ["education", "community"]
+  related: ["tiny-platform"]
+  title: {"zh":"丹麦技术大学举办四小时芯片设计工作坊","en":"DTU hosts a four-hour chip design workshop"}
+  summary:
+    zh: "DTU Compute 和 Tiny Tapeout 在周六组织了动手设计活动，参加者超过 80 人。"
+    en: "More than 80 people attended the Saturday workshop organized by DTU Compute and Tiny Tapeout."
+  sources: ["dtu-workshop-report"]
+
+- id: croc-course
+  on: "2025-02-21"
+  kind: "release"
+  entity: "croc"
+  topics: ["education", "eda"]
+  title: {"zh":"PULP 公布 VLSI2 课程采用 Croc","en":"PULP announces Croc for the VLSI2 course"}
+  summary:
+    zh: "公告把工具描述为以开源为主，并列出 Croc 和 IHP 的开放工艺资料。"
+    en: "The team described the tools as mostly open source and named Croc and the IHP open process kit."
+  sources: ["vlsi2-notice"]
+
+- id: ladib-2025
+  on: "2025-07-07"
+  kind: "plan"
+  entity: "ladib"
+  topics: ["education"]
+  title: {"zh":"危地马拉数字芯片训练营公布的举办时段","en":"Scheduled dates for the digital chip bootcamp in Guatemala"}
+  summary:
+    zh: "校方预告在伽利略大学举办五天的线下课程。日期范围取自该预告。"
+    en: "The announcement scheduled five days of in-person instruction at Universidad Galileo. The dates follow that announcement."
+  sources: ["galileo-ladib"]
+  end: "2025-07-11"
+
+- id: hanyang-tiny-thesis
+  on: "2025-08"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"汉阳大学硕士论文研究 Tiny Tapeout 数字电路设计","en":"Hanyang thesis examines digital design using Tiny Tapeout"}
+  summary:
+    zh: "韩国国会图书馆目录收录了 이동준 关于数字电路设计和适用性验证的论文。此条只记录论文，未据此推断已流片。"
+    en: "The Korean National Assembly Library catalogs a thesis by 이동준 on digital circuit design and suitability evaluation. The record establishes a thesis without confirming fabrication."
+  sources: ["hanyang-catalog"]
+
+- id: dtu-soc
+  on: "2026-05"
+  kind: "tapeout"
+  entity: "dtu-teaching"
+  topics: ["education", "fabrication"]
+  related: ["sky130"]
+  title: {"zh":"丹麦技术大学学生完成课程芯片流片","en":"DTU students tape out a course chip"}
+  summary:
+    zh: "据 Martin Schoeberl 在 FSiC 的报告，学生用 LibreLane 和 SKY130 在 13 周的课程内完成了从 RTL 到 GDSII 的流程。"
+    en: "Martin Schoeberl reported at FSiC that students used LibreLane and SKY130 to complete an RTL-to-GDSII flow in a 13-week course."
+  sources: ["dtu-course-slides", "dtu-project"]
+  milestone: true

@@ -879,3 +879,120 @@
     zh: "Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。"
     en: "Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor."
   sources: ["as2650-feature"]
+
+- id: yuchi-miao
+  kind: "person"
+  name: {"zh":"Yuchi Miao","en":"Yuchi Miao"}
+  aliases: ["maksyuki", "@maksyuki"]
+  intro:
+    zh: "Yuchi Miao 参与了开放芯片设计云平台的技术交流。"
+    en: "Yuchi Miao contributed to a presentation on cloud tools for open chip design."
+  sources: ["miao-profile", "fsic-germany-program"]
+
+- id: cnx-software
+  kind: "organization"
+  name: {"zh":"CNX Software","en":"CNX Software"}
+  aliases: ["CNXSoft", "@cnxsoft"]
+  intro:
+    zh: "CNX Software 报道嵌入式系统、开发板与开源硬件。"
+    en: "CNX Software covers embedded systems, development boards and open hardware."
+  sources: ["cnx-about", "ec-cnx"]
+
+- id: ishi-kai
+  kind: "organization"
+  name: {"zh":"ISHI 会","en":"ISHI-KAI"}
+  aliases: ["ISHI会", "ISHI-kai"]
+  intro:
+    zh: "日本的开放芯片社区，面向专业设计人员和希望动手做芯片的爱好者。"
+    en: "A Japanese open silicon community for professional designers and people learning to make their own chips."
+  sources: ["ishi-intro", "ishi-events"]
+
+- id: junichi-okamura
+  kind: "person"
+  name: {"zh":"岡村淳一","en":"Jun-ichi Okamura"}
+  aliases: ["Junichi Okamura", "Jun Okamura"]
+  intro:
+    zh: "日本产业技术综合研究所的资料将岡村淳一列为 OpenSUSI 的代表理事。"
+    en: "Japan’s National Institute of Advanced Industrial Science and Technology identifies Jun-ichi Okamura as representative director of OpenSUSI."
+  sources: ["okamura-aist"]
+
+- id: ternary-flow
+  kind: "project"
+  name: {"zh":"三值逻辑设计流程","en":"Ternary logic design flow"}
+  aliases: ["OpenSUSI TR-1um", "@Penguininin_"]
+  intro:
+    zh: "设计者介绍了一条利用 OpenSUSI TR-1um 工艺套件实现三值逻辑的流程。"
+    en: "A designer described a ternary logic flow using the OpenSUSI TR-1um process kit."
+  sources: ["tr-ternary"]
+
+- id: blueqat-control
+  kind: "project"
+  name: {"zh":"blueqat 低温控制芯片","en":"blueqat cryogenic controller"}
+  aliases: ["cryo-CMOS", "@blueqat_os"]
+  intro:
+    zh: "blueqat 介绍了一款用于量子比特控制的 130 nm 低温 CMOS 设计。"
+    en: "blueqat described a 130 nm cryogenic CMOS design for qubit control."
+  sources: ["blueqat-design"]
+
+- id: johan-euphrosine
+  kind: "person"
+  name: {"zh":"Johan Euphrosine","en":"Johan Euphrosine"}
+  aliases: ["proppy", "@proppy"]
+  intro:
+    zh: "Johan Euphrosine 通过演讲演示如何把软件例程改写成硬件设计。"
+    en: "Johan Euphrosine demonstrated how to turn a software routine into a hardware design."
+  sources: ["proppy-xls", "proppy-profile"]
+
+- id: uart-sky-layout
+  kind: "project"
+  name: {"zh":"SKY130 串口收发器版图","en":"SKY130 UART layout"}
+  aliases: ["UART", "@ssamarth27"]
+  intro:
+    zh: "一位设计者记录了使用 OpenLane 2 实现串口收发器版图的过程。"
+    en: "A designer documented an OpenLane 2 layout for a UART transceiver."
+  sources: ["uart-sky-post"]
+
+- id: vsd-training
+  kind: "organization"
+  name: {"zh":"VLSI System Design","en":"VLSI System Design"}
+  aliases: ["VSD"]
+  intro:
+    zh: "VLSI System Design 提供芯片设计课程、工作坊和实习项目。"
+    en: "VLSI System Design offers chip design courses, workshops and internships."
+  sources: ["vsd-program"]
+
+- id: echiphub-scl
+  kind: "project"
+  name: {"zh":"eChipHub 与 SCL","en":"eChipHub and SCL"}
+  aliases: ["eChipHub", "NIELIT", "Semi-Conductor Laboratory"]
+  intro:
+    zh: "印度 SCL 通过 NIELIT 的 eChipHub 平台提供两套开放工艺设计套件。"
+    en: "India’s SCL distributes two open process design kits through NIELIT’s eChipHub platform."
+  sources: ["echiphub-report"]
+
+- id: tapeloop
+  kind: "project"
+  name: {"zh":"TapeLoop","en":"TapeLoop"}
+  aliases: ["@nikhilrdev"]
+  intro:
+    zh: "TapeLoop 的开发者将它描述为面向 Tiny Tapeout 的终端设计助手。"
+    en: "TapeLoop’s developer describes it as a terminal-based design assistant for Tiny Tapeout."
+  sources: ["tapeloop-post"]
+
+- id: tan-eeg-design
+  kind: "project"
+  name: {"zh":"Jackie Tan 的脑电放大器设计","en":"Jackie Tan’s EEG amplifier design"}
+  aliases: ["EEG", "@jackietanyen"]
+  intro:
+    zh: "Jackie Tan 介绍了从改造开放脑电采集板到设计放大器芯片的过程。"
+    en: "Jackie Tan described moving from an open EEG board redesign to an amplifier chip design."
+  sources: ["tan-eeg"]
+
+- id: nju-placement-team
+  kind: "organization"
+  name: {"zh":"南京大学布局布线研究团队","en":"Nanjing University placement and routing researchers"}
+  aliases: ["NJU", "Ke Xue", "Chao Qian"]
+  intro:
+    zh: "南京大学研究人员参与了由智能体编写专用布局布线工具的对照研究。"
+    en: "Nanjing University researchers contributed to a comparison of placement and routing tools written by AI agents."
+  sources: ["ppa-full"]

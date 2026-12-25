@@ -1,0 +1,75 @@
+{
+  "batch": "australia-africa-contributors",
+  "base": 0,
+  "versions": {
+    "facts": "0d2437e72bd7f9a372a3c320e1cb07e9bd259604ab7111791a1e7a65d41da457",
+    "zh": "eb6f6a839ca363a87ce4d98ffcb2831d6644a073bb1266987ee0e733f2538ec4",
+    "en": "81145bf5a84481565b09d2828420247d9fb68583dbc20958ef4b5aeb2ebe748a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T06:04:38Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "pearce-unsw",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-authors",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "underflow-schedule",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "australia-tt",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipchat-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-run-one",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "auc-lab",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "C08 校样 271f7355。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 7 行，5 行有公开依据。第 2098 行为普通评论，第 2100 行未能独立确认对应的院校与项目，两行仅留编辑索引。未采用身份冲突账号。"
+}

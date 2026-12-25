@@ -29,6 +29,7 @@
 | [C05](../editorial/reviews/european-tools-education.json) | [28](../editorial/history/000028.json) | 15 | 10 | 0 | 0 | 10 | 350 |
 | [C06](../editorial/reviews/american-silicon-projects.json) | [29](../editorial/history/000029.json) | 15 | 12 | 0 | 0 | 15 | 336 |
 | [C07](../editorial/reviews/university-chip-tools.json) | [30](../editorial/history/000030.json) | 17 | 8 | 0 | 0 | 7 | 319 |
+| [C08](../editorial/reviews/australia-africa-contributors.json) | [31](../editorial/history/000031.json) | 7 | 3 | 0 | 0 | 2 | 314 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -246,3 +247,11 @@
 - 第 2067–2071、2083 行。[Tim Edwards](https://opencircuitdesign.com/~tim/resume.html) 与工具集合分开，Chipalooza 复用已有项目。UFJF 像素研究采用[论文](https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf)，未采用日期有争议的转述。
 - 第 2072–2076 行。[玻利维亚训练营](https://events.vtools.ieee.org/m/573960)按 IEEE 记录列出组织者，年份留空。[三国合作报告](https://wiki.f-si.org/images/4/4f/Marin_Rojas.pdf)支持 CubeSat 项目。课程目标和已完成流片分开。
 - 第 2077–2082 行。复用既有 cocotb、GLayout、CORE-V 和高校团队条目。VerilogEval 的单位关系按[后续论文](https://arxiv.org/pdf/2408.11053)首页逐人核对。
+
+## C08　大洋洲与非洲人物及组织
+
+校样 271f7355 核对了 8 个出处。
+
+- 第 2088–2091 行。复用 Tim Ansell 与 wafer.space 条目。Down Underflow 的组织与活动资料相互印证。Hammond Pearce 根据 [UNSW 主页](https://www.unsw.edu.au/staff/hammond-pearce)与 Chip-Chat 作者名单确认。
+- 第 2096 行。按[开发者名单](https://github.com/librelane/librelane/blob/main/Authors.md)与[开罗美国大学实验室](https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html)确认 Mohamed Shalan 的工作，未采用身份冲突的社交账号。
+- 第 2098 行为一般性讨论。[IEEE 报告第 8 页](https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf#page=8)出现 Egypt 2 字样，但无法独立确认第 2100 行的两校组合和 2022 年项目归属，原专栏正文也未能回读。7 行复核完毕，5 行关联，2 行留档。

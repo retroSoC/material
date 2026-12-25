@@ -1527,3 +1527,30 @@
     zh: "2024 年的后续论文重新评估了语言模型生成硬件代码的能力。"
     en: "A 2024 follow-up study reassessed the ability of language models to generate hardware code."
   sources: ["verilogeval-team", "verilogeval-update"]
+
+- id: down-underflow-conference
+  kind: "project"
+  name: {"zh":"Down Underflow 会议","en":"Down Underflow conference"}
+  aliases: ["Down Underflow", "FOSSi Sydney"]
+  intro:
+    zh: "Down Underflow 是 FOSSi 基金会在南半球组织的开源芯片会议。"
+    en: "Down Underflow is an open silicon conference organized by the FOSSi Foundation in the Southern Hemisphere."
+  sources: ["underflow-schedule", "australia-tt"]
+
+- id: hammond-pearce
+  kind: "person"
+  name: {"zh":"Hammond Pearce","en":"Hammond Pearce"}
+  aliases: ["UNSW Sydney", "Chip-Chat"]
+  intro:
+    zh: "Hammond Pearce 是 Chip-Chat 论文的共同作者，研究对话模型在硬件设计中的应用。"
+    en: "Hammond Pearce coauthored Chip-Chat, a study of conversational models in hardware design."
+  sources: ["pearce-unsw", "chipchat-preprint"]
+
+- id: mohamed-shalan
+  kind: "person"
+  name: {"zh":"Mohamed Shalan","en":"Mohamed Shalan"}
+  aliases: ["OpenLane 2.0", "AUC"]
+  intro:
+    zh: "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。"
+    en: "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
+  sources: ["librelane-authors", "auc-lab"]

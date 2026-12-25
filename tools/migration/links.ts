@@ -478,4 +478,10 @@ export const previewLinks: Record<string, string[]> = {
   'profile-950df338de7b6f40': ['core-v-devkit'],
   'profile-f4d951746d756e85': ['cmu-18224', 'cornell-c2s2'],
   'profile-15a7631cc3b68fcf': ['uoft-asic'],
+  // C08 · australia-africa-contributors
+  'x-mithro': ['tim-ansell'],
+  'profile-3b72eb4218e2d0e8': ['down-underflow-conference'],
+  'profile-48ba9fe0471400d3': ['hammond-pearce'],
+  'profile-e71605a685d8da75': ['wafer-space'],
+  'profile-d3bd8d88d7471dc0': ['mohamed-shalan'],
 };

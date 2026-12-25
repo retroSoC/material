@@ -1,6 +1,6 @@
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'topic', 'region', 'milestone', 'type', 'q', 'order'] as const;
+export const filters = ['year', 'project', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface Facet {

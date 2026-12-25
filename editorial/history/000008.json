@@ -1,0 +1,851 @@
+{
+  "sequence": 8,
+  "previous": "bedc398396279a238bb84add4c6bbe8356bc5a5bdc46ef00411696b53ff33978",
+  "createdAt": "2026-12-24T23:57:09.387Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "shuttle-transitions",
+          "data": {
+            "sources": [
+              {
+                "id": "ihp-mpw-intake",
+                "name": {
+                  "zh": "IHP 免费多项目晶圆收件表",
+                  "en": "IHP Free MPW intake schedule"
+                },
+                "author": "IHP",
+                "url": "https://ihp-open-ip.readthedocs.io/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "53",
+                  "127",
+                  "934-936"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "antmicro-shuttle",
+                "name": {
+                  "zh": "用软件辅助 SkyWater 班车原型开发",
+                  "en": "Software-assisted prototyping on the SkyWater shuttle"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-12-13",
+                "lines": [
+                  "467-469"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-tt-notice",
+                "name": {
+                  "zh": "Tiny Tapeout 说明 Efabless 关停影响",
+                  "en": "Tiny Tapeout explains the impact of the Efabless closure"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/news/efabless-shutsdown/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-01",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "closure-press",
+                "name": {
+                  "zh": "媒体追踪在途设计的交付风险",
+                  "en": "Press coverage of delivery risks for designs in progress"
+                },
+                "author": "Tom’s Hardware",
+                "url": "https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-run-one",
+                "name": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务上线",
+                  "en": "wafer.space opens its first GF180MCU run"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/gf180mcu-run1-live",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-02",
+                "lines": [
+                  "68",
+                  "1400-1402"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-union",
+                "name": {
+                  "zh": "社区转发关停消息",
+                  "en": "Community relay of the closure notice"
+                },
+                "author": "@HeddaMacDonald5",
+                "authorUrl": "https://x.com/HeddaMacDonald5",
+                "url": "https://x.com/HeddaMacDonald5/status/1896489729132298634",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-03",
+                "lines": [
+                  "1125-1127"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-cnx",
+                "name": {
+                  "zh": "CNX Software 对小型设计服务的评论",
+                  "en": "CNX Software comments on small design projects"
+                },
+                "author": "@cnxsoft",
+                "authorUrl": "https://x.com/cnxsoft",
+                "url": "https://x.com/cnxsoft/status/1896129932813861154",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1139-1141"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-arutema",
+                "name": {
+                  "zh": "日语社区对消息的回应",
+                  "en": "A Japanese-language reaction to the news"
+                },
+                "author": "@arutema47",
+                "authorUrl": "https://x.com/arutema47",
+                "url": "https://x.com/arutema47/status/1896040703786140120",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1150-1152"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-kanta",
+                "name": {
+                  "zh": "计划参与 Tiny Tapeout 的读者回应",
+                  "en": "A prospective Tiny Tapeout participant responds"
+                },
+                "author": "@Kanta_107",
+                "authorUrl": "https://x.com/Kanta_107",
+                "url": "https://x.com/Kanta_107/status/1896061528060887488",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1153-1155"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-comment",
+                "name": {
+                  "zh": "用户分享一篇对关停原因的评论",
+                  "en": "A reader shares commentary on the closure"
+                },
+                "author": "@IpceAkitovski",
+                "authorUrl": "https://x.com/IpceAkitovski",
+                "url": "https://x.com/IpceAkitovski/status/1900580375564533842",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-15",
+                "lines": [
+                  "1156-1158"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-dj",
+                "name": {
+                  "zh": "用户转发媒体报道",
+                  "en": "A reader shares press coverage"
+                },
+                "author": "@DJone01",
+                "authorUrl": "https://x.com/DJone01",
+                "url": "https://x.com/DJone01/status/1896231692391559393",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-03",
+                "lines": [
+                  "1266-1268"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-blip",
+                "name": {
+                  "zh": "社区讨论 Tiny Tapeout 的处境",
+                  "en": "A community reaction to Tiny Tapeout’s situation"
+                },
+                "author": "@blip_tm",
+                "authorUrl": "https://x.com/blip_tm",
+                "url": "https://x.com/blip_tm/status/1895886581912969464",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1349-1351"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-dsp",
+                "name": {
+                  "zh": "用户回应 Efabless 消息",
+                  "en": "A user responds to Efabless news"
+                },
+                "author": "@dsp8bit",
+                "authorUrl": "https://x.com/dsp8bit",
+                "url": "https://x.com/dsp8bit/status/1896719164158673283",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-04",
+                "lines": [
+                  "1380-1382"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ec-olofsson",
+                "name": {
+                  "zh": "Andreas Olofsson 向工具开发者致谢",
+                  "en": "Andreas Olofsson thanks tool developers"
+                },
+                "author": "Andreas Olofsson",
+                "authorUrl": "https://www.linkedin.com/in/andreasolofsson/",
+                "url": "https://www.linkedin.com/posts/andreasolofsson_chipignite-tinytapeout-activity-7301634865857269761-pg_a",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1352-1354"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "ihp-free-mpw",
+                "name": {
+                  "zh": "IHP 免费多项目晶圆计划",
+                  "en": "IHP Free MPW"
+                },
+                "intro": {
+                  "zh": "IHP 通过开放设计库接收非商业芯片设计，支持高校教学和研究。",
+                  "en": "IHP accepts non-commercial chip designs through an open design library for applications including university teaching and research."
+                },
+                "aliases": [
+                  "Free MPW",
+                  "IHP-Open-DesignLib",
+                  "FMD-QNC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ihp-mpw-intake"
+                ]
+              },
+              {
+                "id": "efabless",
+                "name": {
+                  "zh": "Efabless",
+                  "en": "Efabless"
+                },
+                "intro": {
+                  "zh": "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。",
+                  "en": "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
+                },
+                "aliases": [
+                  "Efabless Corporation",
+                  "eFabless"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "antmicro-shuttle",
+                  "efabless-tt-notice",
+                  "closure-press",
+                  "shuttle-list",
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "chipfoundry",
+                "name": {
+                  "zh": "ChipFoundry",
+                  "en": "ChipFoundry"
+                },
+                "intro": {
+                  "zh": "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。",
+                  "en": "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
+                },
+                "aliases": [
+                  "Umbralogic Technologies"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "wafer-space",
+                "name": {
+                  "zh": "wafer.space",
+                  "en": "wafer.space"
+                },
+                "intro": {
+                  "zh": "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。",
+                  "en": "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
+                },
+                "aliases": [
+                  "Wafer Space",
+                  "wafer.space Run 1"
+                ],
+                "kind": "project",
+                "sources": [
+                  "wafer-run-one"
+                ]
+              },
+              {
+                "id": "open-mpw",
+                "name": {
+                  "zh": "Google Open MPW",
+                  "en": "Google Open MPW"
+                },
+                "intro": {
+                  "zh": "这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。",
+                  "en": "The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled."
+                },
+                "aliases": [
+                  "MPW",
+                  "多项目晶圆",
+                  "Google",
+                  "Efabless",
+                  "SkyWater"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "MPW / 2021",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "skywater-shuttle"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "skywater-shuttle"
+                  }
+                },
+                "sources": [
+                  "skywater-shuttle",
+                  "sky130-talk"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "software-shuttle",
+                "title": {
+                  "zh": "Antmicro 介绍用软件辅助班车设计",
+                  "en": "Antmicro describes software support for shuttle designs"
+                },
+                "summary": {
+                  "zh": "团队介绍了为 SkyWater 班车引入 LiteX 和 Renode 的工作。",
+                  "en": "The team described work to bring LiteX and Renode into the SkyWater shuttle workflow."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "related": [
+                  "efabless"
+                ],
+                "on": "2021-12-13",
+                "entity": "open-mpw",
+                "sources": [
+                  "antmicro-shuttle"
+                ]
+              },
+              {
+                "id": "ihp-first-tapein",
+                "title": {
+                  "zh": "IHP 免费班车表中的首个收件日",
+                  "en": "First intake date in the IHP Free MPW table"
+                },
+                "summary": {
+                  "zh": "IHP 为这轮 SG13G2 收件列出的可用面积为 10 mm²。",
+                  "en": "IHP listed 10 mm² of available space for this SG13G2 intake."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-05-10",
+                "entity": "ihp-free-mpw",
+                "sources": [
+                  "ihp-mpw-intake"
+                ]
+              },
+              {
+                "id": "ihp-tapein-schedule",
+                "title": {
+                  "zh": "IHP 后续六个收件节点",
+                  "en": "Six further IHP intake dates"
+                },
+                "summary": {
+                  "zh": "表中随后列出 2024 年 11 月 11 日、11 月 22 日和 2025 年 4 月 7 日、5 月 9 日、7 月 18 日、9 月 14 日。各日期分别对应一次收件。",
+                  "en": "The table lists separate intakes on November 11 and 22, 2024 and April 7, May 9, July 18 and September 14, 2025."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-11-11",
+                "end": "2025-09-14",
+                "entity": "ihp-free-mpw",
+                "sources": [
+                  "ihp-mpw-intake"
+                ]
+              },
+              {
+                "id": "efabless-closure",
+                "title": {
+                  "zh": "Efabless 关停影响 Tiny Tapeout 班车",
+                  "en": "Efabless closure disrupts Tiny Tapeout shuttles"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 在 3 月 1 日说明了关停对三个批次的影响。公告发布时，TT08 和 TT09 的交付还没有定论。",
+                  "en": "Tiny Tapeout described the effects on three runs on March 1. Delivery of TT08 and TT09 remained uncertain at the time."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2025-03",
+                "entity": "efabless",
+                "sources": [
+                  "efabless-tt-notice",
+                  "closure-press",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "chipfoundry-acquisition",
+                "title": {
+                  "zh": "ChipFoundry 宣布收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces purchase of Efabless technology assets"
+                },
+                "summary": {
+                  "zh": "收购方说明交易涵盖知识产权和技术资产，并披露专利组合。",
+                  "en": "The buyer described the intellectual property and technology assets covered by the deal and outlined the patent portfolio."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "related": [
+                  "efabless"
+                ],
+                "on": "2025-09-03",
+                "entity": "chipfoundry",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "wafer-space-first",
+                "title": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务开放认购",
+                  "en": "wafer.space opens its first GF180MCU campaign"
+                },
+                "summary": {
+                  "zh": "首轮公告将 11 月 28 日列为购买截止日，将 12 月 3 日列为提交 GDS 版图的截止日。",
+                  "en": "The initial announcement set November 28 as the purchase deadline and December 3 as the deadline for GDS layouts."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2025-10-02",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-run-one"
+                ]
+              },
+              {
+                "id": "shutdown-response",
+                "title": {
+                  "zh": "社区讨论关停对小型芯片项目的影响",
+                  "en": "Community discusses the impact on small chip projects"
+                },
+                "summary": {
+                  "zh": "部分发帖者转述了关停消息，另一些人担心参与 Tiny Tapeout 的机会减少。对融资和商业模式的推测只代表发帖者的意见。",
+                  "en": "Some contributors relayed the news while others worried about future access to Tiny Tapeout. Speculation about financing and business models reflected personal views."
+                },
+                "kind": "results",
+                "topics": [
+                  "community"
+                ],
+                "on": "2025-03-02",
+                "end": "2025-03-15",
+                "entity": "efabless",
+                "sources": [
+                  "ec-cnx",
+                  "ec-kanta",
+                  "ec-olofsson",
+                  "ec-union",
+                  "ec-arutema",
+                  "ec-comment",
+                  "ec-dj",
+                  "ec-blip",
+                  "ec-dsp"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "software-shuttle-report",
+                "title": {
+                  "zh": "Antmicro 介绍开源工艺资料整理和原型验证",
+                  "en": "Antmicro discusses process documentation and prototype verification"
+                },
+                "summary": {
+                  "zh": "文章回顾了 SkyWater 工艺资料的整理工作，并介绍团队如何将软件开发工具用于芯片验证。",
+                  "en": "The article looks back at organizing SkyWater process data and describes how the team used software development tools in chip verification."
+                },
+                "source": "antmicro-shuttle",
+                "events": [
+                  "software-shuttle"
+                ]
+              },
+              {
+                "id": "closure-report",
+                "title": {
+                  "zh": "Tiny Tapeout 说明 TT08、TT09 与 TT10 的进度",
+                  "en": "Tiny Tapeout updates participants on TT08, TT09 and TT10"
+                },
+                "summary": {
+                  "zh": "团队在关停公告中区分了等待封装的 TT08、仍在制造的 TT09 和暂停的 TT10，并说明了无法交付时的退款安排。",
+                  "en": "The team distinguished TT08 awaiting packaging, TT09 still at the fab and TT10 on hold. It also outlined refunds in case of non-delivery."
+                },
+                "source": "efabless-tt-notice",
+                "events": [
+                  "efabless-closure"
+                ]
+              },
+              {
+                "id": "closure-coverage",
+                "title": {
+                  "zh": "媒体追踪 Efabless 关停后的制造风险",
+                  "en": "Press examines manufacturing risks after the Efabless closure"
+                },
+                "summary": {
+                  "zh": "Tom’s Hardware 追踪了关停对在途设计的影响。报道反映了当时的交付风险。",
+                  "en": "Tom’s Hardware covered the impact on ongoing designs and described the delivery risks as understood at the time."
+                },
+                "source": "closure-press",
+                "events": [
+                  "efabless-closure"
+                ]
+              },
+              {
+                "id": "acquisition-report",
+                "title": {
+                  "zh": "ChipFoundry 披露所购专利组合",
+                  "en": "ChipFoundry details the acquired patent portfolio"
+                },
+                "summary": {
+                  "zh": "ChipFoundry 表示，交易涉及 15 项已授权专利和 3 项申请中的专利。",
+                  "en": "ChipFoundry said the deal covered 15 issued patents and three pending applications."
+                },
+                "source": "chipfoundry-release",
+                "events": [
+                  "chipfoundry-acquisition"
+                ]
+              },
+              {
+                "id": "wafer-first-news",
+                "title": {
+                  "zh": "wafer.space 在 Crowd Supply 推出首轮服务",
+                  "en": "wafer.space launches its first run on Crowd Supply"
+                },
+                "summary": {
+                  "zh": "Tim Ansell 公布了名额价格、版图提交窗口和当时的发货目标。每个完整名额预计提供 1,000 颗裸片。",
+                  "en": "Tim Ansell outlined pricing, the layout submission window and the initial shipping target. Each full slot was intended to yield 1,000 bare dies."
+                },
+                "source": "wafer-run-one",
+                "events": [
+                  "wafer-space-first"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ihp-free-mpw": {
+              "zh": "多项目晶圆让几个设计共享制造资源。德国 FMD-QNC 项目资助的免费面积限于非商业用途。IHP 将设计收件时间列在 Tape In 一栏。\n\n例如，2025 年 9 月班车先要求提交项目信息，最终版图和设计文件的截止日为 9 月 14 日。收件表无法说明芯片何时交付。",
+              "en": "Multiple designs share wafer space. The German FMD-QNC project funds space for non-commercial work. IHP lists design intake dates under Tape In.\n\nFor the September 2025 run, participants first had to provide project information. Final layouts and design files were due September 14. The intake table gives no delivery date."
+            },
+            "efabless": {
+              "zh": "Tiny Tapeout 在 2025 年 3 月的公告中说，TT08 还在等待封装，TT09 仍在晶圆厂。团队当时暂停了 TT10，后来的批次表将它列为取消。\n\n同年 9 月，ChipFoundry 宣布收购 Efabless 的知识产权和技术资产。公告说明了资产范围，未对每一笔在途订单作出交付承诺。",
+              "en": "In March 2025 Tiny Tapeout reported that TT08 awaited packaging while TT09 was still at the fab. The team paused TT10. The later shuttle register lists it as cancelled.\n\nThat September, ChipFoundry announced its purchase of Efabless intellectual property and technology assets. The announcement describes the assets without promising delivery for every outstanding order."
+            },
+            "chipfoundry": {
+              "zh": "ChipFoundry 的收购公告列出 15 项已授权专利和 3 项仍在申请的专利。两组数字对应不同法律状态，不能合并成已获授权的数量。",
+              "en": "ChipFoundry listed 15 issued patents and three pending applications in its acquisition announcement. Only the first group counts as issued patents."
+            },
+            "wafer-space": {
+              "zh": "首轮招募方案为一个完整名额提供约 20 mm² 的设计面积，报价为 7,000 美元，计划制造 1,000 颗裸片。\n\n购买名额和提交最终版图有两个截止日。招募时给出的交货日期是当时的目标，实际进度需要查看后续制造记录。",
+              "en": "The first campaign priced a full slot of about 20 mm² at US$7,000 for a planned 1,000 bare dies.\n\nSlot purchases and final layout submissions had separate deadlines. The initial shipping date was a target, with actual progress documented separately."
+            },
+            "open-mpw": {
+              "zh": "MPW 是多项目晶圆的缩写。通过一次制造安排容纳多个独立设计，参与者可以分摊制造成本。\n\n在 Google 赞助的计划中，SkyWater 提供制造工艺，Efabless 参与组织设计提交。每一轮班车都有独立的征集窗口。",
+              "en": "MPW stands for multi-project wafer. Combining independent designs in a single run allows participants to share fabrication costs.\n\nSkyWater supplied the process for the Google-sponsored program, and Efabless helped organize submissions. Each shuttle had its own submission window."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "shuttle-transitions",
+          "base": 0,
+          "versions": {
+            "facts": "80460b3463425095ac4b9476b2fbf0c1bdd60527c912763780affd00826cbb52",
+            "zh": "ba237ee6bcfc26c814bdf9eeaf02b90c34705214fe05895d0b0f748d158ef783",
+            "en": "9f86cacc78f9f62579e4cab0baa1977524ed3df7be6c141292666f240f5fd0c2",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-24T23:57:00Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ihp-mpw-intake",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "efabless-tt-notice",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "closure-press",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-run-one",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ec-union",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/HeddaMacDonald5"
+            },
+            {
+              "id": "ec-cnx",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/cnxsoft"
+            },
+            {
+              "id": "ec-arutema",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/arutema47"
+            },
+            {
+              "id": "ec-kanta",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Kanta_107"
+            },
+            {
+              "id": "ec-comment",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/IpceAkitovski"
+            },
+            {
+              "id": "ec-dj",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/DJone01"
+            },
+            {
+              "id": "ec-blip",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/blip_tm"
+            },
+            {
+              "id": "ec-dsp",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/dsp8bit"
+            },
+            {
+              "id": "ec-olofsson",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.linkedin.com/in/andreasolofsson/"
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A06 校样 949107ad。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。原帖按署名账号核验，社区推测未作为事实。"
+        }
+      }
+    ],
+    "reason": "A06 校样 949107ad 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "00b274a36c6dda85c7a9112e6460ab89c4a974060135ef62b5fe213308b56094"
+}

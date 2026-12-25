@@ -357,3 +357,43 @@
   summary:
     zh: "论文作者发现，在他们的实验中，直接绘制版图耗时且消耗较多模型令牌。修改生成器的优势是能让多种参数配置复用同一项改进。"
     en: "In their experiments the authors found that drawing layouts directly took time and many model tokens. Editing a generator allowed several parameter configurations to share an improvement."
+
+- id: software-shuttle-report
+  source: "antmicro-shuttle"
+  events: ["software-shuttle"]
+  title: {"zh":"Antmicro 介绍开源工艺资料整理和原型验证","en":"Antmicro discusses process documentation and prototype verification"}
+  summary:
+    zh: "文章回顾了 SkyWater 工艺资料的整理工作，并介绍团队如何将软件开发工具用于芯片验证。"
+    en: "The article looks back at organizing SkyWater process data and describes how the team used software development tools in chip verification."
+
+- id: closure-report
+  source: "efabless-tt-notice"
+  events: ["efabless-closure"]
+  title: {"zh":"Tiny Tapeout 说明 TT08、TT09 与 TT10 的进度","en":"Tiny Tapeout updates participants on TT08, TT09 and TT10"}
+  summary:
+    zh: "团队在关停公告中区分了等待封装的 TT08、仍在制造的 TT09 和暂停的 TT10，并说明了无法交付时的退款安排。"
+    en: "The team distinguished TT08 awaiting packaging, TT09 still at the fab and TT10 on hold. It also outlined refunds in case of non-delivery."
+
+- id: closure-coverage
+  source: "closure-press"
+  events: ["efabless-closure"]
+  title: {"zh":"媒体追踪 Efabless 关停后的制造风险","en":"Press examines manufacturing risks after the Efabless closure"}
+  summary:
+    zh: "Tom’s Hardware 追踪了关停对在途设计的影响。报道反映了当时的交付风险。"
+    en: "Tom’s Hardware covered the impact on ongoing designs and described the delivery risks as understood at the time."
+
+- id: acquisition-report
+  source: "chipfoundry-release"
+  events: ["chipfoundry-acquisition"]
+  title: {"zh":"ChipFoundry 披露所购专利组合","en":"ChipFoundry details the acquired patent portfolio"}
+  summary:
+    zh: "ChipFoundry 表示，交易涉及 15 项已授权专利和 3 项申请中的专利。"
+    en: "ChipFoundry said the deal covered 15 issued patents and three pending applications."
+
+- id: wafer-first-news
+  source: "wafer-run-one"
+  events: ["wafer-space-first"]
+  title: {"zh":"wafer.space 在 Crowd Supply 推出首轮服务","en":"wafer.space launches its first run on Crowd Supply"}
+  summary:
+    zh: "Tim Ansell 公布了名额价格、版图提交窗口和当时的发货目标。每个完整名额预计提供 1,000 颗裸片。"
+    en: "Tim Ansell outlined pricing, the layout submission window and the initial shipping target. Each full slot was intended to yield 1,000 bare dies."

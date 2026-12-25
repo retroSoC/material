@@ -33,7 +33,7 @@ describe('paired translations', () => {
     expect(after.wiki[id].en).toBe(packet.target.body);
     expect(after.data.entities[0].silicon).toEqual(before.data.entities[0].silicon);
     expect(after.data.entities[0].name.en).toBe(packet.target.name);
-    expect(() => candidates(f.root, f.state(), ['yanqihu'], 'test')).toThrow('no human decision');
+    expect(() => candidates(f.root, f.state(), ['yanqihu'], 'test')).toThrow('no editorial decision');
   });
 
   it('refuses stale or edited originals and rejects injected target fields', () => {

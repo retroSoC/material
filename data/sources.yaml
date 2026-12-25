@@ -838,3 +838,161 @@
   grade: "S"
   verification: "checked"
   lines: ["1878-1880"]
+
+- id: ihp-mpw-intake
+  name: {"zh":"IHP 免费多项目晶圆收件表","en":"IHP Free MPW intake schedule"}
+  author: "IHP"
+  url: "https://ihp-open-ip.readthedocs.io/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["53", "127", "934-936"]
+
+- id: antmicro-shuttle
+  name: {"zh":"用软件辅助 SkyWater 班车原型开发","en":"Software-assisted prototyping on the SkyWater shuttle"}
+  author: "Antmicro"
+  url: "https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle"
+  published: "2021-12-13"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["467-469"]
+
+- id: efabless-tt-notice
+  name: {"zh":"Tiny Tapeout 说明 Efabless 关停影响","en":"Tiny Tapeout explains the impact of the Efabless closure"}
+  author: "Tiny Tapeout"
+  url: "https://www.tinytapeout.com/news/efabless-shutsdown/"
+  published: "2025-03-01"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["59", "1346-1348"]
+
+- id: closure-press
+  name: {"zh":"媒体追踪在途设计的交付风险","en":"Press coverage of delivery risks for designs in progress"}
+  author: "Tom’s Hardware"
+  url: "https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "B"
+  verification: "checked"
+  lines: ["59", "1346-1348"]
+
+- id: chipfoundry-release
+  name: {"zh":"ChipFoundry 公告收购 Efabless 技术资产","en":"ChipFoundry announces an acquisition of Efabless assets"}
+  author: "ChipFoundry · GlobeNewswire"
+  url: "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
+  published: "2025-09-03"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["66", "1355-1357"]
+
+- id: wafer-run-one
+  name: {"zh":"wafer.space 首轮 GF180MCU 服务上线","en":"wafer.space opens its first GF180MCU run"}
+  author: "Tim Ansell · wafer.space"
+  url: "https://wafer.space/news/gf180mcu-run1-live"
+  published: "2025-10-02"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["68", "1400-1402"]
+
+- id: ec-union
+  name: {"zh":"社区转发关停消息","en":"Community relay of the closure notice"}
+  author: "@HeddaMacDonald5"
+  url: "https://x.com/HeddaMacDonald5/status/1896489729132298634"
+  published: "2025-03-03"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/HeddaMacDonald5"
+  lines: ["1125-1127"]
+
+- id: ec-cnx
+  name: {"zh":"CNX Software 对小型设计服务的评论","en":"CNX Software comments on small design projects"}
+  author: "@cnxsoft"
+  url: "https://x.com/cnxsoft/status/1896129932813861154"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/cnxsoft"
+  lines: ["1139-1141"]
+
+- id: ec-arutema
+  name: {"zh":"日语社区对消息的回应","en":"A Japanese-language reaction to the news"}
+  author: "@arutema47"
+  url: "https://x.com/arutema47/status/1896040703786140120"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/arutema47"
+  lines: ["1150-1152"]
+
+- id: ec-kanta
+  name: {"zh":"计划参与 Tiny Tapeout 的读者回应","en":"A prospective Tiny Tapeout participant responds"}
+  author: "@Kanta_107"
+  url: "https://x.com/Kanta_107/status/1896061528060887488"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/Kanta_107"
+  lines: ["1153-1155"]
+
+- id: ec-comment
+  name: {"zh":"用户分享一篇对关停原因的评论","en":"A reader shares commentary on the closure"}
+  author: "@IpceAkitovski"
+  url: "https://x.com/IpceAkitovski/status/1900580375564533842"
+  published: "2025-03-15"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/IpceAkitovski"
+  lines: ["1156-1158"]
+
+- id: ec-dj
+  name: {"zh":"用户转发媒体报道","en":"A reader shares press coverage"}
+  author: "@DJone01"
+  url: "https://x.com/DJone01/status/1896231692391559393"
+  published: "2025-03-03"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/DJone01"
+  lines: ["1266-1268"]
+
+- id: ec-blip
+  name: {"zh":"社区讨论 Tiny Tapeout 的处境","en":"A community reaction to Tiny Tapeout’s situation"}
+  author: "@blip_tm"
+  url: "https://x.com/blip_tm/status/1895886581912969464"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/blip_tm"
+  lines: ["1349-1351"]
+
+- id: ec-dsp
+  name: {"zh":"用户回应 Efabless 消息","en":"A user responds to Efabless news"}
+  author: "@dsp8bit"
+  url: "https://x.com/dsp8bit/status/1896719164158673283"
+  published: "2025-03-04"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/dsp8bit"
+  lines: ["1380-1382"]
+
+- id: ec-olofsson
+  name: {"zh":"Andreas Olofsson 向工具开发者致谢","en":"Andreas Olofsson thanks tool developers"}
+  author: "Andreas Olofsson"
+  url: "https://www.linkedin.com/posts/andreasolofsson_chipignite-tinytapeout-activity-7301634865857269761-pg_a"
+  published: "2025-03-02"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://www.linkedin.com/in/andreasolofsson/"
+  lines: ["1352-1354"]

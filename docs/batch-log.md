@@ -9,6 +9,7 @@
 | [A03](../editorial/reviews/flows-silicon.json) | [5](../editorial/history/000005.json) | 15 | 6 | 9 | 8 | 15 | 636 |
 | [A04](../editorial/reviews/open-processes.json) | [6](../editorial/history/000006.json) | 13 | 4 | 7 | 6 | 13 | 623 |
 | [A05](../editorial/reviews/measured-silicon.json) | [7](../editorial/history/000007.json) | 14 | 5 | 12 | 7 | 13 | 609 |
+| [A06](../editorial/reviews/shuttle-transitions.json) | [9](../editorial/history/000009.json) | 19 | 4 | 12 | 5 | 15 | 590 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -62,3 +63,12 @@
 - 第 1591 行。[论文](https://arxiv.org/abs/2607.08852)采用 arXiv 的 UTC 日期，披露说明同时列出新加坡本地日期。团队提交设计的消息没有提升为流片或回片实测。
 - 第 1730 行取自 [Mini MOSBius 教程](https://tinytapeout.com/news/mini-mosbius/)。第 1878 行按[生成器研究](https://arxiv.org/abs/2610.38426)的实验范围描述复用性。
 - 同批核对双语界面，会议日期与合刊月份在时间线、详情和关联列表上保留结束日期。
+
+## A06　流片服务与平台变动 · 2021–2025（1/2）
+
+校样 9d5d3943 核对了 18 个出处。[版本 8](../editorial/history/000008.json) 在提交 PR 前经独立审查发现收件表跨年筛选问题。版本 9 将后六次收件逐条建档，两种语言均按实际年份显示。版本 8 未单独部署。
+
+- 第 53、127、934 行。[IHP 的收件表](https://ihp-open-ip.readthedocs.io/)列出七个收件日。它们是设计提交节点，不能据此认定已制造或回片。第 467 行按 [Antmicro 原文](https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle)记录软件工具支持。
+- 第 59、1346 行及九条社区动态。按 [Tiny Tapeout 当时的公告](https://www.tinytapeout.com/news/efabless-shutsdown/)与[后续登记表](https://tinytapeout.com/chips/)区分暂停和取消。核对八个 X 帖子的公开作者链接与原文，以及一条 LinkedIn 原帖。账号仅按公开署名归因，不推断作者的地理位置，不把转发视为独立的关停证明。
+- 第 66、1355 行。按[收购方公告](https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html)分别列出 15 项授权专利与 3 项申请。第 68、1400 行采用[首轮招募时的条款](https://wafer.space/news/gf180mcu-run1-live)，不推断实际交货时间。
+- 本批起，维护者已预先授权剩余清单逐批自动批准。审核单标明执行者为 Codex，人工逐批阅稿只在实际发生时记录。

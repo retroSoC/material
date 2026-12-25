@@ -1,0 +1,1 @@
+The main repository catalogs hardware, firmware and security architecture resources. It says the bootloader remains unpublished. A separate RTL repository provides SystemVerilog for the auditable portion and uses behavioral models for several proprietary blocks.

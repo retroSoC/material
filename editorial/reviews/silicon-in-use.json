@@ -1,0 +1,123 @@
+{
+  "batch": "silicon-in-use",
+  "base": 0,
+  "versions": {
+    "facts": "445f85b93ba8512c9f8f176340757851c084c50ab31e68de8cf5d81d8b2ea4f5",
+    "zh": "a2e242cd2455aa884e5486afa902b8dd5a1cc55a5b1871197efa10d656db8047",
+    "en": "68506b35b7d2717753f5cd7ca41f81376e3a4461b4e99ba5a520ac1525d4311d",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T02:20:40Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "hunity-interview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tropic-shipping",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tropic-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tropic-hw",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tropic-main-date",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tropic-hw-date",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "as2650-feature",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "underflow-schedule",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "waterloo-meeting",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "latchup-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "latchup-arrival",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/PsychogenicTech"
+    },
+    {
+      "id": "fsic-ljubljana",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-2022-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "australia-tt",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A15 校样 ebcd8fe9。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对会议起止日与实际举办情况，未重复累计工作坊。TROPIC01 区分两次建库和量产，RTL 只覆盖可审计部分。HUNITY 记录实验方案。"
+}

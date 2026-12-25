@@ -1,0 +1,1 @@
+Pat Deegan designed the payload board. An RP2040 selects a design on the chip and communicates with the satellite computer over I²C. The team described a way to submit experiments in MicroPython and receive the results by radio.

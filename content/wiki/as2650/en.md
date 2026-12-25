@@ -1,0 +1,1 @@
+According to wafer.space, Tholin built test boards and firmware to run the fabricated processors. AS2650-2 adds peripherals, improves bus control and debugging, and uses a custom cell library for GF180MCU.

@@ -851,3 +851,31 @@
     en: "The OpenHW community paired a RISC-V microcontroller and development board with Eclipse-based software tools."
   disclosure: {"version":"CORE-V MCU","layers":[{"layer":"rtl","access":"partial","source":"core-v-manual"}],"silicon":{"stage":"fabricated","source":"core-v-manual"}}
   sources: ["core-v-manual", "core-v-orders"]
+
+- id: hunity
+  kind: "project"
+  name: {"zh":"HUNITY 卫星","en":"HUNITY satellite"}
+  aliases: ["HUNITY", "Hungarian University and Unity", "PocketQube"]
+  intro:
+    zh: "布达佩斯技术与经济大学建造的三单元 PocketQube 卫星，载荷包括 Tiny Tapeout 芯片实验平台。"
+    en: "A three-unit PocketQube satellite built at Budapest University of Technology and Economics, with a Tiny Tapeout experiment platform among its payloads."
+  sources: ["hunity-interview"]
+
+- id: tropic01
+  kind: "project"
+  name: {"zh":"TROPIC01","en":"TROPIC01"}
+  aliases: ["Tropic Square", "SPECT"]
+  intro:
+    zh: "Tropic Square 的安全芯片集成 RISC-V 内核和 SPECT 协处理器。厂商公开了部分设计供审查。"
+    en: "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review."
+  disclosure: {"version":"TROPIC01","layers":[{"layer":"rtl","access":"partial","source":"tropic-hw"}],"silicon":{"stage":"fabricated","source":"tropic-shipping"}}
+  sources: ["tropic-guide", "tropic-hw", "tropic-shipping"]
+
+- id: as2650
+  kind: "project"
+  name: {"zh":"AS2650 系列","en":"AS2650 family"}
+  aliases: ["AS2650", "AS2650-2", "Signetics 2650", "Avalon Semiconductors"]
+  intro:
+    zh: "Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。"
+    en: "Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor."
+  sources: ["as2650-feature"]

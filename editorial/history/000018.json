@@ -1,0 +1,818 @@
+{
+  "sequence": 18,
+  "previous": "f9d8da5d7ce3fde5c426f91c9db7bb68a6ff6598ce9f70b57466ed741a297f83",
+  "createdAt": "2026-12-25T02:20:48.254Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "silicon-in-use",
+          "data": {
+            "sources": [
+              {
+                "id": "hunity-interview",
+                "name": {
+                  "zh": "HUNITY 卫星的芯片实验平台",
+                  "en": "A chip experiment platform for HUNITY"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/interview-hunity/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-05-02",
+                "lines": [
+                  "1317-1319"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-ihp",
+                "name": {
+                  "zh": "IHP 回顾第五届自由硅会议",
+                  "en": "IHP looks back on the fifth Free Silicon Conference"
+                },
+                "author": "IHP",
+                "url": "https://www.ihp-microelectronics.com/news/detail/the-future-of-open-source-silicon-was-widely-debated-at-ihp-summary-of-the-fsic-2025-conference",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-07",
+                "lines": [
+                  "64"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-shipping",
+                "name": {
+                  "zh": "Tropic Square 宣布 TROPIC01 量产",
+                  "en": "Tropic Square announces full production of TROPIC01"
+                },
+                "author": "Tropic Square",
+                "url": "https://tropicsquare.com/news-and-events/tropic01-the-future-proof-secure-element-now-in-full-production-and-available-worldwide",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-06",
+                "lines": [
+                  "71",
+                  "1330-1332"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-guide",
+                "name": {
+                  "zh": "TROPIC01 主仓库与资料索引",
+                  "en": "TROPIC01 main repository and resources"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "71",
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-hw",
+                "name": {
+                  "zh": "TROPIC01 可审计的 RTL 与模型",
+                  "en": "Auditable RTL and models for TROPIC01"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01-rtl",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-main-date",
+                "name": {
+                  "zh": "TROPIC01 主仓库创建时间",
+                  "en": "Creation date of the TROPIC01 main repository"
+                },
+                "author": "GitHub",
+                "url": "https://api.github.com/repos/tropicsquare/tropic01",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-hw-date",
+                "name": {
+                  "zh": "TROPIC01 RTL 仓库创建时间",
+                  "en": "Creation date of the TROPIC01 RTL repository"
+                },
+                "author": "GitHub",
+                "url": "https://api.github.com/repos/tropicsquare/tropic01-rtl",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "as2650-feature",
+                "name": {
+                  "zh": "Tholin 用开放工具重做经典处理器",
+                  "en": "Tholin revisits a vintage processor with open tools"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/tholin-feature",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-11-14",
+                "lines": [
+                  "1403-1405"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "underflow-schedule",
+                "name": {
+                  "zh": "首届 Down Underflow 日程",
+                  "en": "Schedule for the inaugural Down Underflow"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/downunderflow/2026",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1934-1936"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "waterloo-meeting",
+                "name": {
+                  "zh": "滑铁卢大学的 Latch-Up 会议信息",
+                  "en": "University of Waterloo event listing for Latch-Up"
+                },
+                "author": "University of Waterloo",
+                "url": "https://uwaterloo.ca/electrical-computer-engineering/events/latch-2026-conference-free-and-open-source-silicon",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "77",
+                  "1916-1918"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "latchup-program",
+                "name": {
+                  "zh": "加拿大 Latch-Up 会议回顾",
+                  "en": "Latch-Up in Canada"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/latch-up/2026",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "77",
+                  "1916-1918"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "latchup-arrival",
+                "name": {
+                  "zh": "与会者在开幕日抵达滑铁卢",
+                  "en": "An attendee arrives in Waterloo on opening day"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://x.com/PsychogenicTech",
+                "url": "https://x.com/PsychogenicTech/status/2050183682602807600",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-01",
+                "lines": [
+                  "1913-1915"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-ljubljana",
+                "name": {
+                  "zh": "卢布尔雅那大学回顾自由硅会议",
+                  "en": "University of Ljubljana reports on the Free Silicon Conference"
+                },
+                "author": "University of Ljubljana",
+                "url": "https://fe.uni-lj.si/en/news-en/faculty-of-electrical-engineering-hosts-the-international-free-silicon-conference-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-09",
+                "lines": [
+                  "82"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-2022-program",
+                "name": {
+                  "zh": "巴黎自由硅会议议程",
+                  "en": "Paris Free Silicon Conference program"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2022",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "37",
+                  "572-574"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "australia-tt",
+                "name": {
+                  "zh": "澳大利亚 Tiny Tapeout 工作坊",
+                  "en": "Australian Tiny Tapeout workshop"
+                },
+                "author": "IQonIC Works",
+                "url": "https://iqonicworks.com/from-ideas-to-chips-iqonic-works-backs-tiny-tapeout-workshop-debut-in-australia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1937-1939"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "hunity",
+                "name": {
+                  "zh": "HUNITY 卫星",
+                  "en": "HUNITY satellite"
+                },
+                "intro": {
+                  "zh": "布达佩斯技术与经济大学建造的三单元 PocketQube 卫星，载荷包括 Tiny Tapeout 芯片实验平台。",
+                  "en": "A three-unit PocketQube satellite built at Budapest University of Technology and Economics, with a Tiny Tapeout experiment platform among its payloads."
+                },
+                "aliases": [
+                  "HUNITY",
+                  "Hungarian University and Unity",
+                  "PocketQube"
+                ],
+                "kind": "project",
+                "sources": [
+                  "hunity-interview"
+                ]
+              },
+              {
+                "id": "tropic01",
+                "name": {
+                  "zh": "TROPIC01",
+                  "en": "TROPIC01"
+                },
+                "intro": {
+                  "zh": "Tropic Square 的安全芯片集成 RISC-V 内核和 SPECT 协处理器。厂商公开了部分设计供审查。",
+                  "en": "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review."
+                },
+                "aliases": [
+                  "Tropic Square",
+                  "SPECT"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TROPIC01",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "partial",
+                      "source": "tropic-hw"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "fabricated",
+                    "source": "tropic-shipping"
+                  }
+                },
+                "sources": [
+                  "tropic-guide",
+                  "tropic-hw",
+                  "tropic-shipping"
+                ]
+              },
+              {
+                "id": "as2650",
+                "name": {
+                  "zh": "AS2650 系列",
+                  "en": "AS2650 family"
+                },
+                "intro": {
+                  "zh": "Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。",
+                  "en": "Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor."
+                },
+                "aliases": [
+                  "AS2650",
+                  "AS2650-2",
+                  "Signetics 2650",
+                  "Avalon Semiconductors"
+                ],
+                "kind": "project",
+                "sources": [
+                  "as2650-feature"
+                ]
+              },
+              {
+                "id": "fsic",
+                "name": {
+                  "zh": "自由硅会议",
+                  "en": "Free Silicon Conference"
+                },
+                "intro": {
+                  "zh": "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。",
+                  "en": "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
+                },
+                "aliases": [
+                  "FSiC",
+                  "Free Silicon"
+                ],
+                "kind": "project",
+                "sources": [
+                  "fsic-2022-program"
+                ]
+              },
+              {
+                "id": "fossi",
+                "name": {
+                  "zh": "FOSSi 基金会",
+                  "en": "FOSSi Foundation"
+                },
+                "intro": {
+                  "zh": "FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。",
+                  "en": "The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication."
+                },
+                "aliases": [
+                  "Free and Open Source Silicon",
+                  "FOSSi Dial-Up",
+                  "FOSSi Foundation"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sky130-talk"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tropic-main-repo",
+                "title": {
+                  "zh": "Tropic Square 创建 TROPIC01 主仓库",
+                  "en": "Tropic Square creates the main TROPIC01 repository"
+                },
+                "summary": {
+                  "zh": "日期来自 GitHub 的仓库记录。今天这个仓库汇集了产品文档和设计资料。",
+                  "en": "GitHub records this date for repository creation. The repository now brings together product documentation and design resources."
+                },
+                "kind": "launch",
+                "topics": [
+                  "architecture"
+                ],
+                "on": "2020-10-27",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-main-date",
+                  "tropic-guide"
+                ]
+              },
+              {
+                "id": "hunity-payload",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍 HUNITY 的卫星实验板",
+                  "en": "Tiny Tapeout presents the HUNITY payload board"
+                },
+                "summary": {
+                  "zh": "团队在访谈中介绍了如何通过星载计算机控制 ASIC 实验，未报告在轨实验结果。",
+                  "en": "In an interview the team explained how the onboard computer would control ASIC experiments. It gave no results from orbit."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2025-05-02",
+                "entity": "hunity",
+                "sources": [
+                  "hunity-interview"
+                ]
+              },
+              {
+                "id": "fsic-2025",
+                "title": {
+                  "zh": "第五届自由硅会议在德国 IHP 举行",
+                  "en": "IHP hosts the fifth Free Silicon Conference in Germany"
+                },
+                "summary": {
+                  "zh": "会议在奥得河畔法兰克福举行，议题包括数字和模拟电路设计、射频仿真和工艺设计套件。",
+                  "en": "The meeting in Frankfurt (Oder) covered digital and analog design, RF simulation and process design kits."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2025-07-02",
+                "end": "2025-07-04",
+                "entity": "fsic",
+                "sources": [
+                  "fsic-ihp"
+                ]
+              },
+              {
+                "id": "tropic-production",
+                "title": {
+                  "zh": "Tropic Square 宣布 TROPIC01 进入全面量产",
+                  "en": "Tropic Square announces full production of TROPIC01"
+                },
+                "summary": {
+                  "zh": "厂商表示这款安全芯片已从工程样片进入批量出货阶段，可通过分销商在全球订购。",
+                  "en": "The company said the secure element had moved from engineering samples to volume shipments and was available worldwide through distributors."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2025-10-06",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-shipping"
+                ]
+              },
+              {
+                "id": "tropic-rtl-repo",
+                "title": {
+                  "zh": "Tropic Square 创建独立的 TROPIC01 RTL 仓库",
+                  "en": "Tropic Square creates a separate TROPIC01 RTL repository"
+                },
+                "summary": {
+                  "zh": "GitHub 为硬件仓库记录了独立的创建时间。该仓库提供可审查的设计部分和仿真用模型。",
+                  "en": "GitHub gives the hardware repository its own creation date. The repository contains auditable portions of the design and models for simulation."
+                },
+                "kind": "launch",
+                "topics": [
+                  "architecture"
+                ],
+                "on": "2025-10-17",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-hw-date",
+                  "tropic-hw"
+                ]
+              },
+              {
+                "id": "as2650-profile",
+                "title": {
+                  "zh": "wafer.space 回顾 AS2650 系列的开发和测试",
+                  "en": "wafer.space profiles development and testing of the AS2650 family"
+                },
+                "summary": {
+                  "zh": "文章介绍了早期芯片的流片与上板测试，并单独介绍了 Tholin 为当轮班车准备的提交。",
+                  "en": "The article describes fabrication and board tests for earlier chips and separately covers Tholin’s submission for the current shuttle."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2025-11-14",
+                "entity": "as2650",
+                "sources": [
+                  "as2650-feature"
+                ]
+              },
+              {
+                "id": "down-underflow-sydney",
+                "title": {
+                  "zh": "首届 Down Underflow 在悉尼举行",
+                  "en": "Sydney hosts the inaugural Down Underflow"
+                },
+                "summary": {
+                  "zh": "FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。",
+                  "en": "The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "education"
+                ],
+                "on": "2026-02-28",
+                "end": "2026-03-01",
+                "entity": "fossi",
+                "sources": [
+                  "underflow-schedule",
+                  "australia-tt"
+                ]
+              },
+              {
+                "id": "latchup-2026",
+                "title": {
+                  "zh": "Latch-Up 在加拿大滑铁卢举行",
+                  "en": "Latch-Up comes to Waterloo, Canada"
+                },
+                "summary": {
+                  "zh": "FOSSi 基金会举办为期三天的开源芯片会议。与会者 @PsychogenicTech 在开幕日发帖记录抵达滑铁卢。",
+                  "en": "The FOSSi Foundation held a three-day gathering for the open silicon community. On opening day, attendee @PsychogenicTech posted about arriving in Waterloo."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2026-05-01",
+                "end": "2026-05-03",
+                "entity": "fossi",
+                "sources": [
+                  "waterloo-meeting",
+                  "latchup-program",
+                  "latchup-arrival"
+                ]
+              },
+              {
+                "id": "fsic-2026",
+                "title": {
+                  "zh": "卢布尔雅那大学承办自由硅会议",
+                  "en": "University of Ljubljana hosts the Free Silicon Conference"
+                },
+                "summary": {
+                  "zh": "据校方统计，超过 120 名专家参加了这届会议。这是斯洛文尼亚首次承办该会议。",
+                  "en": "The university reported more than 120 experts at the meeting, the first edition held in Slovenia."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2026-07-06",
+                "end": "2026-07-08",
+                "entity": "fsic",
+                "sources": [
+                  "fsic-ljubljana"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "hunity-news",
+                "title": {
+                  "zh": "如何让用户给卫星上的芯片提交实验",
+                  "en": "How users could send experiments to a satellite chip"
+                },
+                "summary": {
+                  "zh": "Tibor Herman 和 Pat Deegan 介绍了卫星载荷设计。实验板把用户的 MicroPython 程序与芯片上的设计连接起来。",
+                  "en": "Tibor Herman and Pat Deegan described the satellite payload. Its experiment board connects users’ MicroPython programs to designs on the chip."
+                },
+                "source": "hunity-interview",
+                "events": [
+                  "hunity-payload"
+                ]
+              },
+              {
+                "id": "fsic-ihp-news",
+                "title": {
+                  "zh": "IHP 回顾三天的开放芯片设计交流",
+                  "en": "IHP looks back on three days of open chip design"
+                },
+                "summary": {
+                  "zh": "据 IHP 统计，技术报告、讨论和工作坊合计超过 30 场，内容从电路设计工具延伸到工艺资料。",
+                  "en": "IHP counted more than 30 technical presentations, panels and workshops in total, ranging from circuit design tools to process resources."
+                },
+                "source": "fsic-ihp",
+                "events": [
+                  "fsic-2025"
+                ]
+              },
+              {
+                "id": "tropic-shipping-news",
+                "title": {
+                  "zh": "TROPIC01 开始批量出货",
+                  "en": "TROPIC01 begins shipping in volume"
+                },
+                "summary": {
+                  "zh": "据 Tropic Square 介绍，从工程样片到批量出货经历了六个月，公司也推出了配套开发板。",
+                  "en": "Tropic Square said it took six months to move from engineering samples to volume shipments. It also offered development boards."
+                },
+                "source": "tropic-shipping",
+                "events": [
+                  "tropic-production"
+                ]
+              },
+              {
+                "id": "as2650-news",
+                "title": {
+                  "zh": "用开源工具把经典处理器带回测试台",
+                  "en": "Bringing a vintage processor back to the test bench with open tools"
+                },
+                "summary": {
+                  "zh": "Tholin 用自制板卡和固件运行重新设计的处理器，并为 AS2650-2 定制了 GF180MCU 单元库。",
+                  "en": "Tholin ran the redesigned processors on custom boards with dedicated firmware and used a custom GF180MCU cell library for AS2650-2."
+                },
+                "source": "as2650-feature",
+                "events": [
+                  "as2650-profile"
+                ]
+              },
+              {
+                "id": "fsic-ljubljana-news",
+                "title": {
+                  "zh": "斯洛文尼亚首次承办自由硅会议",
+                  "en": "Slovenia hosts its first Free Silicon Conference"
+                },
+                "summary": {
+                  "zh": "卢布尔雅那大学电气工程学院介绍了研究人员、设计工具开发者和产业代表围绕开源集成电路的交流。",
+                  "en": "The University of Ljubljana’s Faculty of Electrical Engineering described how researchers, design tool developers and industry representatives came together to discuss open IC design."
+                },
+                "source": "fsic-ljubljana",
+                "events": [
+                  "fsic-2026"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "hunity": {
+              "zh": "Pat Deegan 为实验载荷设计了电路板，板上的 RP2040 负责选择芯片设计，通过 I²C 与星载计算机通信。团队介绍的方案允许用户提交 MicroPython 实验，并通过无线电接收结果。",
+              "en": "Pat Deegan designed the payload board. An RP2040 selects a design on the chip and communicates with the satellite computer over I²C. The team described a way to submit experiments in MicroPython and receive the results by radio."
+            },
+            "tropic01": {
+              "zh": "主仓库索引了硬件设计、固件和安全架构资料，并注明引导程序暂未公开。单独的 RTL 仓库提供可审查部分的 SystemVerilog 源码，以行为模型代替若干专有模块。",
+              "en": "The main repository catalogs hardware, firmware and security architecture resources. It says the bootloader remains unpublished. A separate RTL repository provides SystemVerilog for the auditable portion and uses behavioral models for several proprietary blocks."
+            },
+            "as2650": {
+              "zh": "据 wafer.space 介绍，Tholin 为流片后的处理器制作了测试板和固件。AS2650-2 扩展了外设，改进了总线控制和调试功能，并采用面向 GF180MCU 的定制单元库。",
+              "en": "According to wafer.space, Tholin built test boards and firmware to run the fabricated processors. AS2650-2 adds peripherals, improves bus control and debugging, and uses a custom cell library for GF180MCU."
+            },
+            "fsic": {
+              "zh": "巴黎的 2022 年会议延续了 2019 年的活动。议程从系统架构延伸到版图和验证，同时覆盖模拟与数字电路设计。",
+              "en": "The 2022 Paris conference built on the 2019 edition. Its program ranged from system architecture to layout and verification for both analog and digital designs."
+            },
+            "fossi": {
+              "zh": "FOSSi 是 Free and Open Source Silicon 的缩写。基金会的 Dial-Up 系列让设计者直接介绍技术进展。其官网报道也为后续读者保留了当时的背景和链接。",
+              "en": "FOSSi stands for Free and Open Source Silicon. The foundation’s Dial-Up series gives designers a place to present their work. Its reporting preserves context and links for later readers."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "silicon-in-use",
+          "base": 0,
+          "versions": {
+            "facts": "445f85b93ba8512c9f8f176340757851c084c50ab31e68de8cf5d81d8b2ea4f5",
+            "zh": "a2e242cd2455aa884e5486afa902b8dd5a1cc55a5b1871197efa10d656db8047",
+            "en": "68506b35b7d2717753f5cd7ca41f81376e3a4461b4e99ba5a520ac1525d4311d",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T02:20:40Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "hunity-interview",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-ihp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-shipping",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-hw",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-main-date",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-hw-date",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "as2650-feature",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "underflow-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "waterloo-meeting",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "latchup-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "latchup-arrival",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/PsychogenicTech"
+            },
+            {
+              "id": "fsic-ljubljana",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-2022-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "australia-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A15 校样 ebcd8fe9。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对会议起止日与实际举办情况，未重复累计工作坊。TROPIC01 区分两次建库和量产，RTL 只覆盖可审计部分。HUNITY 记录实验方案。"
+        }
+      }
+    ],
+    "reason": "A15 校样 ebcd8fe9 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "a2712ec39e68eb25cea9ada0d53e110e512840f607dc41f19f65eb8b23f0c812"
+}

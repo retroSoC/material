@@ -145,7 +145,18 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       expect(index).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
       expect(index).toContain('xiangshan');
       expect(index).not.toContain('/tapeouts/tt01/');
-      expect(read(file(lang + '/landscape/index.html'))).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
+      // The canonical host and repository URL always contain the organization name.
+      // Check the published directory itself, including hidden metadata and links.
+      const directory = await page.evaluate(html => {
+        const root = new DOMParser().parseFromString(html, 'text/html').querySelector('main')!;
+        return {
+          ids: Array.from(root.querySelectorAll('[data-project-id]'), el => el.getAttribute('data-project-id')),
+          markup: root.innerHTML,
+        };
+      }, read(file(lang + '/landscape/index.html')));
+      expect(directory.ids).toEqual(['xiangshan']);
+      expect(directory.markup).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
+      expect(directory.markup).toContain('/wiki/xiangshan/');
       expect(existsSync(file(lang + '/tapeouts/tt01/index.html'))).toBe(false);
       expect(read(file(lang + '/tapeouts/index.html'))).not.toContain('TT01');
     }

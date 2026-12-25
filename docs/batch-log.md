@@ -36,6 +36,7 @@
 | [D04](../editorial/reviews/tool-releases-2026.json) | [35](../editorial/history/000035.json) | 18 | 2 | 17 | 5 | 18 | 242 |
 | [D05](../editorial/reviews/open-pdk-discussions.json) | [36](../editorial/history/000036.json) | 18 | 1 | 15 | 4 | 18 | 224 |
 | [D06](../editorial/reviews/analog-layout-and-testing.json) | [37](../editorial/history/000037.json) | 17 | 1 | 15 | 3 | 20 | 207 |
+| [D07](../editorial/reviews/analog-and-foundry-updates.json) | [38](../editorial/history/000038.json) | 18 | 2 | 17 | 5 | 16 | 189 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -309,3 +310,11 @@
 - 第 801、931、950、1042、1048、1082、1241 行。区分 GF180 调试访谈、IHP 版图展示、讲座和活动通知，以 [Latch-Up 日程](https://fossi-foundation.org/latch-up/2024)核实议题。
 - 第 911、914、920、1004、1014、1085、1189、1195 行。两份 TT05 测试消息合并，模拟与混合信号支持的两次传播合并。依据 [TT07 目录](https://tinytapeout.com/chips/tt07/tt_um_rnunes2311_12bit_sar_adc)确认 12 位转换器的设计者。演示不代替精度测量。
 - 第 1289、1294 行。分别记录 GLayout 说明和专著。按[出版页](https://link.springer.com/book/10.1007/978-3-031-68562-0)区分电子版 1 月 10 日、精装版 1 月 11 日与书讯 1 月 21 日。
+
+## D07　工艺与模拟设计 · 2025–2026（3/3）
+
+校样 3e7c4eb5 核对了 39 个出处。
+
+- 第 79、1418、1436、1445 行。ECOS 上电公告只计一次，不据此重算后续测试报告的内核总数。[9 月的 IP 说明](https://x.com/openecos/status/2095892765959934045)区分两种验证范围，SRAM 容量按 Kib 记录，均未提供 GDS。
+- 第 1312、1375、1483、1564、1598、1604、1627、1792 行。按 Simon Dorrer 的原帖区分 2025 年底已投稿的设计与当时尚在计划中的 IHP 版本。论文题名中的检测器数字保留单位，渲染、仿真和回片分开。
+- 第 1712、1727、1744、1770、1881、1949 行。BOAT 计划与批次关闭分列。Chipalooza 提案截止与已记录的 12 月流片分列。[公开范围的观点](https://vitalik.eth.limo/general/2026/11/26/a_shallow_dive_into_open-source_chip_design.html)按原文归因，不作通用标准。

@@ -1,0 +1,1810 @@
+{
+  "sequence": 38,
+  "previous": "21cc0a27c066c445d1709d63526a777472a3a612c3581f3442206bb841aba215",
+  "createdAt": "2026-12-25T08:32:14.067Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "analog-and-foundry-updates",
+          "data": {
+            "sources": [
+              {
+                "id": "dorrer-submissions",
+                "name": {
+                  "zh": "Simon Dorrer 回顾三项芯片设计投稿",
+                  "en": "Simon Dorrer reports on three design submissions"
+                },
+                "author": "Simon Dorrer",
+                "authorUrl": "https://github.com/iic-jku/TinyWhisper/blob/main/README.md",
+                "url": "https://www.linkedin.com/posts/simon-dorrer-47168a189_tetris-stacker-risc-activity-7409332331792019456-jJQw",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-24",
+                "lines": [
+                  "1312-1314"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipalooza-three-start",
+                "name": {
+                  "zh": "Tim Edwards 公布第三轮 Chipalooza 征集安排",
+                  "en": "Tim Edwards announces the third Chipalooza call"
+                },
+                "author": "Tim Edwards",
+                "authorUrl": "https://opencircuitdesign.com/~tim/resume.html",
+                "url": "https://www.linkedin.com/posts/tim-edwards-4376a18_announcing-the-start-of-chipalooza-3-gf180mcu-activity-7495092030562349057-ua25",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-08-17",
+                "lines": [
+                  "1881-1883"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chip-openness-essay",
+                "name": {
+                  "zh": "开源芯片设计中的信息公开层次",
+                  "en": "Levels of disclosure in open chip design"
+                },
+                "author": "Vitalik Buterin",
+                "url": "https://vitalik.eth.limo/general/2026/11/26/a_shallow_dive_into_open-source_chip_design.html",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2026-11-26",
+                "lines": [
+                  "1770-1772"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sg13-learner-post",
+                "name": {
+                  "zh": "开发者尝试学习 IHP SG13G2 工艺",
+                  "en": "A developer explores the IHP SG13G2 process"
+                },
+                "author": "@k1thR95",
+                "authorUrl": "https://x.com/k1thR95",
+                "url": "https://x.com/k1thR95/status/1896431383754731910",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-03",
+                "lines": [
+                  "1375-1377"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wulff-render-post",
+                "name": {
+                  "zh": "Matt Venn 分享 TT06 模数转换器渲染图",
+                  "en": "Matt Venn shares a rendering of a TT06 ADC"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/2044443859464180174",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-04-15",
+                "lines": [
+                  "1598-1600"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ecos-power-post",
+                "name": {
+                  "zh": "ECOS 报告 55 nm RISC-V 处理器成功上电",
+                  "en": "ECOS reports powering up a 55 nm RISC-V chip"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2059202904884744282",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-05-26",
+                "lines": [
+                  "79",
+                  "1418-1420"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analog-mosbius-demo-post",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍模拟电路动手实验",
+                  "en": "Tiny Tapeout highlights hands-on analog experiments"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://x.com/tinytapeout",
+                "url": "https://x.com/tinytapeout/status/2066847762507776263",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-06-16",
+                "lines": [
+                  "1727-1729"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "factory-sram-pll-post",
+                "name": {
+                  "zh": "ECOS 发布 SRAM 和锁相环 IP 资料",
+                  "en": "ECOS releases SRAM and PLL resources"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2095892765959934045",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-09-04",
+                "lines": [
+                  "1436-1438"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "factory-ip-tools-post",
+                "name": {
+                  "zh": "ECOS Factory 介绍存储器生成工具",
+                  "en": "ECOS Factory presents memory generation tools"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2102400618912780757",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1445-1447"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "boat-selection-post",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍 BOAT 合集计划",
+                  "en": "Tiny Tapeout outlines plans for the BOAT collection"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://x.com/tinytapeout",
+                "url": "https://x.com/tinytapeout/status/2115424089515192775",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-10-28",
+                "lines": [
+                  "1712-1714"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "power-detector-paper-post",
+                "name": {
+                  "zh": "社区分享 44 GHz 对数功率检测器论文",
+                  "en": "Community post highlights a 44 GHz logarithmic power detector paper"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/2115865943406428373",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-10-30",
+                "lines": [
+                  "1792-1794"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gds-discussion-post",
+                "name": {
+                  "zh": "社区讨论芯片设计应公开到哪一步",
+                  "en": "Community discussion examines how much of a chip design to publish"
+                },
+                "author": "@skyvense",
+                "authorUrl": "https://x.com/skyvense",
+                "url": "https://x.com/skyvense/status/2125910384246682084",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-11-26",
+                "lines": [
+                  "1770-1772"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "venn-radio-post",
+                "name": {
+                  "zh": "Matt Venn 介绍 433.92 MHz 收发器",
+                  "en": "Matt Venn describes a 433.92 MHz transceiver"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/2128873400089112929",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-04",
+                "lines": [
+                  "1604-1606"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gmid-toolbox-post",
+                "name": {
+                  "zh": "社区分享 SG13G2 晶体管尺寸设计工具",
+                  "en": "Community post highlights an SG13G2 sizing tool"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/2129220135596544411",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-05",
+                "lines": [
+                  "1627-1629"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tool-opinion-post",
+                "name": {
+                  "zh": "社区用户讨论模拟设计工具选择",
+                  "en": "A community member discusses analog design tool choices"
+                },
+                "author": "@hamstronics",
+                "authorUrl": "https://x.com/hamstronics",
+                "url": "https://x.com/hamstronics/status/2128236994270552564",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-03",
+                "lines": [
+                  "1949-1951"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "inverter-workflow-post",
+                "name": {
+                  "zh": "开发者展示 SKY130A 反相器流程",
+                  "en": "Developer demonstrates a SKY130A inverter flow"
+                },
+                "author": "@changwei1006",
+                "authorUrl": "https://x.com/changwei1006",
+                "url": "https://x.com/changwei1006/status/2133949371423293508",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-18",
+                "lines": [
+                  "1483-1485"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-repo",
+                "name": {
+                  "zh": "IHP 开放工艺与使用状态",
+                  "en": "IHP open process kits and release status"
+                },
+                "author": "IHP",
+                "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "43",
+                  "731-733"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-discussion",
+                "name": {
+                  "zh": "Hacker News 上的 IHP 工艺讨论",
+                  "en": "IHP process discussion on Hacker News"
+                },
+                "author": "henrikf · Hacker News",
+                "url": "https://news.ycombinator.com/item?id=35107810",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-11",
+                "lines": [
+                  "734-736"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tinywhisper-repo",
+                "name": {
+                  "zh": "TinyWhisper 开源短波发射机",
+                  "en": "TinyWhisper open shortwave transmitter"
+                },
+                "author": "Simon Dorrer et al.",
+                "url": "https://github.com/iic-jku/TinyWhisper/blob/main/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2017",
+                  "2021"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mosbius-readout",
+                "name": {
+                  "zh": "Emmanuel Innocent 介绍读出电路提案",
+                  "en": "Emmanuel Innocent describes a readout proposal"
+                },
+                "author": "@emmanuelinnocUD",
+                "authorUrl": "https://x.com/emmanuelinnocUD",
+                "url": "https://x.com/emmanuelinnocUD/status/2015857342609314226",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-01-27",
+                "lines": [
+                  "2036"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wulff-ntnu",
+                "name": {
+                  "zh": "Carsten Wulff 的研究与教学",
+                  "en": "Carsten Wulff’s research and teaching"
+                },
+                "author": "NTNU",
+                "url": "https://www.ntnu.edu/employees/carstenw",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2019"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt06-sar-adc",
+                "name": {
+                  "zh": "TT06 项目 231 的八位逐次逼近转换器",
+                  "en": "TT06 project 231 and its eight-bit SAR converter"
+                },
+                "author": "Carsten Wulff · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_TT06_SAR_wulffern",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sdr-hackaday",
+                "name": {
+                  "zh": "Hackaday 报道两颗 Tiny Tapeout 芯片组成的接收机",
+                  "en": "Hackaday covers a receiver built from two Tiny Tapeout chips"
+                },
+                "author": "Jenny List · Hackaday",
+                "url": "https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-02-11",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ecos-results",
+                "name": {
+                  "zh": "ECOS 首轮 55 nm 流片测试结果",
+                  "en": "ECOS reports results from its first 55 nm run"
+                },
+                "author": "ECOS Open Silicon",
+                "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1448-1450"
+                ]
+              },
+              {
+                "id": "ics55-docs",
+                "name": {
+                  "zh": "浙江创芯 55 nm 开源 PDK 文档",
+                  "en": "ICsprout 55 nm open PDK documentation"
+                },
+                "author": "ECOS",
+                "url": "https://icsproutpdk.openecos.com/zh-cn/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "69",
+                  "1134-1136"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mini-mosbius-guide",
+                "name": {
+                  "zh": "Tiny Tapeout 的 Mini MOSBius 实验指南",
+                  "en": "Tiny Tapeout guide to Mini MOSBius"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/mini-mosbius/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-06-01",
+                "lines": [
+                  "1730-1732"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-site",
+                "name": {
+                  "zh": "Chipalooza 挑战赛官方记录",
+                  "en": "Chipalooza challenge records"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "92",
+                  "141",
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-schedule",
+                "name": {
+                  "zh": "第三轮 Chipalooza 进度与计划",
+                  "en": "Chipalooza third challenge schedule"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/schedule-3.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "grabinski-models",
+                "name": {
+                  "zh": "射频器件紧凑模型与开源电路仿真",
+                  "en": "Open circuit simulation for RF device models"
+                },
+                "author": "Wladek Grabinski et al.",
+                "url": "https://repository.londonmet.ac.uk/3978/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2014",
+                "lines": [
+                  "2008"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "grabinski-share",
+                "name": {
+                  "zh": "Wladek Grabinski 分享 IHP 工艺资料",
+                  "en": "Wladek Grabinski shares IHP process resources"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/1636625294432796673",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-17",
+                "lines": [
+                  "2008"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tan-eeg",
+                "name": {
+                  "zh": "Jackie Tan 介绍脑电放大器设计",
+                  "en": "Jackie Tan describes an EEG amplifier design"
+                },
+                "author": "@jackietanyen",
+                "authorUrl": "https://x.com/jackietanyen",
+                "url": "https://x.com/jackietanyen/status/2128738274202259922",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-04",
+                "lines": [
+                  "1981"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-people",
+                "name": {
+                  "zh": "Tiny Tapeout 团队与课程",
+                  "en": "Tiny Tapeout team and courses"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "matt-venn-site",
+                "name": {
+                  "zh": "Matt Venn 的工程教育工作",
+                  "en": "Matt Venn’s engineering education work"
+                },
+                "author": "Matt Venn",
+                "url": "https://mattvenn.net/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "ecos-factory-ip",
+                "name": {
+                  "zh": "ECOS Factory 宏单元库",
+                  "en": "ECOS Factory macro library"
+                },
+                "intro": {
+                  "zh": "ECOS Factory 为 ICsprout 55 nm 设计提供存储器和锁相环等宏单元资料。",
+                  "en": "ECOS Factory supplies memory, PLL and other macro resources for ICsprout 55 nm designs."
+                },
+                "aliases": [
+                  "ECOS Factory",
+                  "ICsprout",
+                  "SRAM Compiler"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ecos-results",
+                  "factory-sram-pll-post",
+                  "factory-ip-tools-post"
+                ]
+              },
+              {
+                "id": "chip-design-disclosure",
+                "name": {
+                  "zh": "芯片设计资料的公开范围",
+                  "en": "Chip design disclosure"
+                },
+                "intro": {
+                  "zh": "芯片设计可以公开硬件描述、物理版图等不同层次的资料。",
+                  "en": "Chip projects can publish design information at different levels, including hardware descriptions and physical layouts."
+                },
+                "aliases": [
+                  "GDS",
+                  "Verilog",
+                  "Vitalik Buterin"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "chip-openness-essay"
+                ]
+              },
+              {
+                "id": "sg13g2",
+                "name": {
+                  "zh": "IHP SG13G2 开放工艺套件",
+                  "en": "IHP SG13G2 open process kit"
+                },
+                "intro": {
+                  "zh": "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。",
+                  "en": "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
+                },
+                "aliases": [
+                  "IHP SG13G2",
+                  "SG13G2",
+                  "IHP-Open-PDK"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SG13G2 / Early access",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ihp-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              },
+              {
+                "id": "tinywhisper",
+                "name": {
+                  "zh": "TinyWhisper 短波发射机",
+                  "en": "TinyWhisper shortwave transmitter"
+                },
+                "intro": {
+                  "zh": "TinyWhisper 是一款用于业余无线电的开源发射机，支持弱信号传播报告协议。",
+                  "en": "TinyWhisper is an open transmitter for amateur radio that supports the Weak Signal Propagation Reporter protocol."
+                },
+                "aliases": [
+                  "WSPR",
+                  "Simon Dorrer",
+                  "Harald Pretl"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tinywhisper-repo"
+                ]
+              },
+              {
+                "id": "mosbius-readout-proposal",
+                "name": {
+                  "zh": "面向存内计算的 MOSbius 读出电路提案",
+                  "en": "A MOSbius readout proposal for compute-in-memory"
+                },
+                "intro": {
+                  "zh": "Emmanuel Innocent 介绍了团队在 MOSbius 赛道提出的存内计算读出电路。",
+                  "en": "Emmanuel Innocent described a team proposal for a compute-in-memory readout circuit in the MOSbius track."
+                },
+                "aliases": [
+                  "ROIC-CIM",
+                  "Emmanuel Innocent"
+                ],
+                "kind": "project",
+                "sources": [
+                  "mosbius-readout"
+                ]
+              },
+              {
+                "id": "carsten-wulff",
+                "name": {
+                  "zh": "Carsten Wulff",
+                  "en": "Carsten Wulff"
+                },
+                "intro": {
+                  "zh": "Carsten Wulff 从事模拟集成电路研究，为 Tiny Tapeout 6 设计了模数转换器。",
+                  "en": "Carsten Wulff works on analog integrated circuits and designed an analog-to-digital converter for Tiny Tapeout 6."
+                },
+                "aliases": [
+                  "NTNU"
+                ],
+                "kind": "person",
+                "sources": [
+                  "wulff-ntnu",
+                  "tt06-sar-adc",
+                  "sdr-hackaday"
+                ]
+              },
+              {
+                "id": "ecos",
+                "name": {
+                  "zh": "ECOS 开源芯片社区",
+                  "en": "ECOS Open Silicon"
+                },
+                "intro": {
+                  "zh": "ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。",
+                  "en": "ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests."
+                },
+                "aliases": [
+                  "ECOS",
+                  "ECOS Open Silicon"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "ics55",
+                "name": {
+                  "zh": "浙江创芯 55 nm 工艺设计套件",
+                  "en": "ICsprout 55 nm process design kit"
+                },
+                "intro": {
+                  "zh": "浙江创芯和浙江大学集成电路学院共同研发 ICS55，ECOS 团队负责维护与发布。该套件提供设计规则、器件模型和标准单元库。",
+                  "en": "ICsprout and Zhejiang University’s School of Integrated Circuits developed ICS55. ECOS maintains and releases the kit, which provides design rules, device models and standard cells."
+                },
+                "aliases": [
+                  "ICS55",
+                  "ICsprout",
+                  "浙江创芯"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "ICS55 / 2025-10",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ics55-docs"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ics55-docs"
+                ]
+              },
+              {
+                "id": "mini-mosbius",
+                "name": {
+                  "zh": "Mini MOSBius 模拟电路实验平台",
+                  "en": "Mini MOSBius analog circuit playground"
+                },
+                "intro": {
+                  "zh": "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。",
+                  "en": "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
+                },
+                "aliases": [
+                  "Mini MOSBius",
+                  "MOSBius"
+                ],
+                "kind": "project",
+                "sources": [
+                  "mini-mosbius-guide"
+                ]
+              },
+              {
+                "id": "chipalooza",
+                "name": {
+                  "zh": "Chipalooza 模拟设计挑战赛",
+                  "en": "Chipalooza analog design challenge"
+                },
+                "intro": {
+                  "zh": "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。",
+                  "en": "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
+                },
+                "aliases": [
+                  "Chipalooza",
+                  "Chipalooza Challenge"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chipalooza-site",
+                  "chipalooza-schedule"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "wladek-grabinski",
+                "name": {
+                  "zh": "Wladek Grabinski",
+                  "en": "Wladek Grabinski"
+                },
+                "intro": {
+                  "zh": "Wladek Grabinski 参与研究如何用开源仿真工具建立射频器件模型。",
+                  "en": "Wladek Grabinski has studied how open simulation tools can support RF device modeling."
+                },
+                "aliases": [
+                  "@wladek60"
+                ],
+                "kind": "person",
+                "sources": [
+                  "grabinski-models",
+                  "grabinski-share"
+                ]
+              },
+              {
+                "id": "tan-eeg-design",
+                "name": {
+                  "zh": "Jackie Tan 的脑电放大器设计",
+                  "en": "Jackie Tan’s EEG amplifier design"
+                },
+                "intro": {
+                  "zh": "Jackie Tan 介绍了从改造开放脑电采集板到设计放大器芯片的过程。",
+                  "en": "Jackie Tan described moving from an open EEG board redesign to an amplifier chip design."
+                },
+                "aliases": [
+                  "EEG",
+                  "@jackietanyen"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tan-eeg"
+                ]
+              },
+              {
+                "id": "matthew-venn",
+                "name": {
+                  "zh": "Matthew Venn",
+                  "en": "Matthew Venn"
+                },
+                "intro": {
+                  "zh": "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。",
+                  "en": "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+                },
+                "aliases": [
+                  "Matt Venn",
+                  "@matthewvenn",
+                  "Zero to ASIC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-people",
+                  "matt-venn-site"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS design environment",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "iic-tools-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo"
+                ]
+              },
+              {
+                "id": "sky130",
+                "name": {
+                  "zh": "SKY130 开放 PDK",
+                  "en": "SKY130 open PDK"
+                },
+                "intro": {
+                  "zh": "SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。",
+                  "en": "SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication."
+                },
+                "aliases": [
+                  "SkyWater",
+                  "130 nm",
+                  "Process Design Kit",
+                  "工艺设计套件"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SKY130 / 2020",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "sky130-talk"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sky130-talk",
+                  "skywater-shuttle"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "sg13-learner",
+                "title": {
+                  "zh": "开发者尝试学习 IHP SG13G2 工艺",
+                  "en": "A developer explores the IHP SG13G2 process"
+                },
+                "summary": {
+                  "zh": "@k1thR95 将 SG13G2 视为 SKY130 的潜在替代方案，表示想试着配置项目。这是个人计划。",
+                  "en": "@k1thR95 described SG13G2 as a possible alternative to SKY130 and expressed interest in setting up a project. The post described a personal plan."
+                },
+                "kind": "plan",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2025-03-03",
+                "entity": "sg13g2",
+                "sources": [
+                  "sg13-learner-post"
+                ]
+              },
+              {
+                "id": "winter-designs",
+                "title": {
+                  "zh": "Simon Dorrer 回顾年末的三项设计投稿",
+                  "en": "Simon Dorrer reviews three year-end design submissions"
+                },
+                "summary": {
+                  "zh": "Dorrer 报告团队在 11 月和 12 月提交了一项模拟设计和两项数字设计。当时 TinyWhisper 的 IHP 集成版仍在规划中。",
+                  "en": "Dorrer reported one analog and two digital submissions in November and December. An integrated IHP version of TinyWhisper was still in planning at that point."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2025-12-24",
+                "entity": "tinywhisper",
+                "sources": [
+                  "dorrer-submissions"
+                ]
+              },
+              {
+                "id": "mosbius-cim-announcement",
+                "title": {
+                  "zh": "参赛者分享 MOSbius 读出电路提案",
+                  "en": "Entrant shares a MOSbius readout proposal"
+                },
+                "summary": {
+                  "zh": "Emmanuel Innocent 介绍了团队为开放教学平台提出的存内计算读出电路。原帖未确认流片。",
+                  "en": "Emmanuel Innocent described the team’s proposed readout IC for compute-in-memory on an open teaching platform. The post did not confirm tapeout."
+                },
+                "kind": "plan",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2026-01-27",
+                "entity": "mosbius-readout-proposal",
+                "sources": [
+                  "mosbius-readout"
+                ]
+              },
+              {
+                "id": "wulff-render",
+                "title": {
+                  "zh": "Matt Venn 分享 TT06 模数转换器渲染图",
+                  "en": "Matt Venn shares a rendering of a TT06 ADC"
+                },
+                "summary": {
+                  "zh": "Venn 分享的是 Carsten Wulff 设计的逐次逼近型模数转换器的版图图像。",
+                  "en": "Venn shared an image of the layout of Carsten Wulff’s successive-approximation ADC."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2026-04-15",
+                "entity": "carsten-wulff",
+                "sources": [
+                  "wulff-render-post"
+                ]
+              },
+              {
+                "id": "ecos-power",
+                "title": {
+                  "zh": "ECOS 报告 55 nm RISC-V 处理器成功上电",
+                  "en": "ECOS reports powering up a 55 nm RISC-V chip"
+                },
+                "summary": {
+                  "zh": "团队称已完成处理器流片并上电，设计采用开放的 EDA、IP、系统芯片和 ICsprout 55 nm 工艺资料。日期为公告日。",
+                  "en": "The team reported tapeout and power-up of a processor built with open EDA, IP, SoC and ICsprout 55 nm process resources. The date marks the announcement."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "pdk",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "ics55"
+                ],
+                "on": "2026-05-26",
+                "entity": "ecos",
+                "sources": [
+                  "ecos-power-post"
+                ]
+              },
+              {
+                "id": "analog-mosbius-demo",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍模拟电路动手实验",
+                  "en": "Tiny Tapeout highlights hands-on analog experiments"
+                },
+                "summary": {
+                  "zh": "团队介绍了使用晶体管和示波器学习模拟电路的方式。其教程说明 Andrew Kang 根据 Peter Kinget 的平台制作了小型版本。",
+                  "en": "The team described learning with transistors and an oscilloscope. Its guide credits Andrew Kang with creating a smaller version of Peter Kinget’s platform."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2026-06-16",
+                "entity": "mini-mosbius",
+                "sources": [
+                  "analog-mosbius-demo-post",
+                  "mini-mosbius-guide"
+                ]
+              },
+              {
+                "id": "chipalooza-proposals",
+                "title": {
+                  "zh": "第三轮 Chipalooza 开始征集提案",
+                  "en": "Third Chipalooza call opens for proposals"
+                },
+                "summary": {
+                  "zh": "Tim Edwards 公布了基于 GF180MCU 的挑战安排，提案截止日期为 8 月 31 日。",
+                  "en": "Tim Edwards announced the GF180MCU challenge and set August 31 as the proposal deadline."
+                },
+                "kind": "opening",
+                "topics": [
+                  "pdk",
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2026-08-17",
+                "entity": "chipalooza",
+                "sources": [
+                  "chipalooza-three-start"
+                ]
+              },
+              {
+                "id": "factory-sram-pll",
+                "title": {
+                  "zh": "ECOS 发布 SRAM 和锁相环 IP 资料",
+                  "en": "ECOS releases SRAM and PLL resources"
+                },
+                "summary": {
+                  "zh": "公告列出的同步单端口 SRAM 容量上限为 640 Kib，只在 SoC 层级测试过，仍有流片风险。团队称锁相环经过硅验证。两者都不提供 GDS。",
+                  "en": "The notice lists a maximum of 640 Kib for the synchronous single-port SRAM. Testing was limited to the SoC level and tapeout risk remained. The team described the PLL as silicon-proven. Neither package included GDS."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2026-09-04",
+                "entity": "ecos-factory-ip",
+                "sources": [
+                  "factory-sram-pll-post"
+                ]
+              },
+              {
+                "id": "factory-ip-tools",
+                "title": {
+                  "zh": "ECOS Factory 介绍存储器生成工具",
+                  "en": "ECOS Factory presents memory generation tools"
+                },
+                "summary": {
+                  "zh": "团队介绍了 SRAM 编译器、在线 ROM 编译器和锁相环等 IP，目标工艺为 ICsprout 55 nm。",
+                  "en": "The team highlighted its SRAM compiler, online ROM compiler and PLL for the ICsprout 55 nm process."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2026-09-22",
+                "entity": "ecos-factory-ip",
+                "sources": [
+                  "factory-ip-tools-post",
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "boat-selection",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍 BOAT 合集计划",
+                  "en": "Tiny Tapeout outlines plans for the BOAT collection"
+                },
+                "summary": {
+                  "zh": "团队将 Mini MOSBius 和一款小型 FPGA 列入拟汇集的设计。此时尚未到征集截止日。",
+                  "en": "The team named Mini MOSBius and a small FPGA among the designs it planned to bring together. The submission deadline was still ahead."
+                },
+                "kind": "plan",
+                "topics": [
+                  "pdk",
+                  "fabrication"
+                ],
+                "on": "2026-10-28",
+                "entity": "tiny-platform",
+                "sources": [
+                  "boat-selection-post",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "power-detector-paper",
+                "title": {
+                  "zh": "社区分享 44 GHz 对数功率检测器论文",
+                  "en": "Community post highlights a 44 GHz logarithmic power detector paper"
+                },
+                "summary": {
+                  "zh": "Grabinski 分享 Patrick Fath 与 Harald Pretl 的研究，题名报告了 62 dB 动态范围和 −56 dBm 灵敏度。",
+                  "en": "Grabinski shared work by Patrick Fath and Harald Pretl. The paper title reports a 62 dB dynamic range and −56 dBm sensitivity."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2026-10-30",
+                "entity": "wladek-grabinski",
+                "sources": [
+                  "power-detector-paper-post"
+                ]
+              },
+              {
+                "id": "gds-discussion",
+                "title": {
+                  "zh": "社区讨论芯片设计应公开到哪一步",
+                  "en": "Community discussion examines how much of a chip design to publish"
+                },
+                "summary": {
+                  "zh": "@skyvense 分享了 Vitalik Buterin 的文章。文章主张将公开范围延伸至 GDS，便于核对现有芯片。",
+                  "en": "@skyvense shared an essay by Vitalik Buterin arguing for disclosure down to GDS to facilitate checks against an existing chip."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2026-11-26",
+                "entity": "chip-design-disclosure",
+                "sources": [
+                  "gds-discussion-post",
+                  "chip-openness-essay"
+                ]
+              },
+              {
+                "id": "eeg-amplifier-account",
+                "title": {
+                  "zh": "Jackie Tan 介绍脑电采集板与放大器设计",
+                  "en": "Jackie Tan describes an EEG board and amplifier design"
+                },
+                "summary": {
+                  "zh": "Tan 在活动回顾中介绍了改造开放采集板和为 Tiny Tapeout 设计放大器的经历。",
+                  "en": "Tan’s event recap described redesigning an open acquisition board and designing an amplifier for Tiny Tapeout."
+                },
+                "kind": "release",
+                "topics": [
+                  "community"
+                ],
+                "on": "2026-12-04",
+                "entity": "tan-eeg-design",
+                "sources": [
+                  "tan-eeg"
+                ]
+              },
+              {
+                "id": "venn-radio",
+                "title": {
+                  "zh": "Matt Venn 介绍 433.92 MHz 收发器",
+                  "en": "Matt Venn describes a 433.92 MHz transceiver"
+                },
+                "summary": {
+                  "zh": "Venn 称这款 FSK 设计在 GlobalFoundries 180 nm 工艺上占四个设计单元，使用五个反相器组成的环和数模转换器。",
+                  "en": "Venn described a four-tile FSK design on GlobalFoundries’ 180 nm process, using a ring of five inverters and a DAC."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2026-12-04",
+                "entity": "matthew-venn",
+                "sources": [
+                  "venn-radio-post"
+                ]
+              },
+              {
+                "id": "gmid-toolbox",
+                "title": {
+                  "zh": "社区分享 SG13G2 晶体管尺寸设计工具",
+                  "en": "Community post highlights an SG13G2 sizing tool"
+                },
+                "summary": {
+                  "zh": "Grabinski 介绍了基于 ngspice 预计算查找表的 gm/ID 工具箱。",
+                  "en": "Grabinski described a gm/ID toolbox built on lookup tables precomputed with ngspice."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2026-12-05",
+                "entity": "sg13g2",
+                "sources": [
+                  "gmid-toolbox-post"
+                ]
+              },
+              {
+                "id": "tool-opinion",
+                "title": {
+                  "zh": "社区用户讨论模拟设计工具选择",
+                  "en": "A community member discusses analog design tool choices"
+                },
+                "summary": {
+                  "zh": "@hamstronics 提到了 LibreLane 和约翰内斯·开普勒大学的工具。原帖是个人评论，未提供使用率统计。",
+                  "en": "@hamstronics mentioned LibreLane and tools from Johannes Kepler University. This was a personal comment without adoption figures."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2026-12-03",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "tool-opinion-post"
+                ]
+              },
+              {
+                "id": "inverter-workflow",
+                "title": {
+                  "zh": "开发者展示 SKY130A 反相器流程",
+                  "en": "Developer demonstrates a SKY130A inverter flow"
+                },
+                "summary": {
+                  "zh": "作者用 Xschem 绘制原理图、ngspice 仿真、Magic 绘制版图，介绍了如何导出网表和 GDSII。",
+                  "en": "The author used Xschem for schematic capture, ngspice for simulation and Magic for layout, and described exporting netlists and GDSII."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "pdk"
+                ],
+                "on": "2026-12-18",
+                "entity": "sky130",
+                "sources": [
+                  "inverter-workflow-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "winter-designs-news",
+                "title": {
+                  "zh": "TinyWhisper 团队回顾分开实现的设计",
+                  "en": "TinyWhisper team looks back at separate implementations"
+                },
+                "summary": {
+                  "zh": "Dorrer 区分了当时的 SkyWater 混合信号设计和计划中的 IHP 版本。",
+                  "en": "Dorrer distinguished the SkyWater mixed-signal design at the time from the planned IHP version."
+                },
+                "source": "dorrer-submissions",
+                "events": [
+                  "winter-designs"
+                ]
+              },
+              {
+                "id": "ecos-power-news",
+                "title": {
+                  "zh": "ECOS 公布 55 nm 处理器上电进展",
+                  "en": "ECOS shares progress on its 55 nm processor"
+                },
+                "summary": {
+                  "zh": "团队表示其 RISC-V 芯片已经上电。公告未列出完整测试结果或单独的投片日期。",
+                  "en": "The team reported powering up its RISC-V chip. It did not include a complete set of tests or a separate tapeout date."
+                },
+                "source": "ecos-power-post",
+                "events": [
+                  "ecos-power"
+                ]
+              },
+              {
+                "id": "chipalooza-proposals-news",
+                "title": {
+                  "zh": "Chipalooza 第三轮将通过 wafer.space 实现设计",
+                  "en": "Chipalooza plans to use wafer.space for its third round"
+                },
+                "summary": {
+                  "zh": "Edwards 在征集公告中讨论了 GF180MCU 工艺对模拟电路设计的要求。",
+                  "en": "Edwards discussed analog design requirements for GF180MCU in the call for proposals."
+                },
+                "source": "chipalooza-three-start",
+                "events": [
+                  "chipalooza-proposals"
+                ]
+              },
+              {
+                "id": "factory-sram-pll-news",
+                "title": {
+                  "zh": "ECOS 说明两种宏单元的验证范围",
+                  "en": "ECOS explains validation limits for two macros"
+                },
+                "summary": {
+                  "zh": "团队列出的锁相环输入范围为 5 至 40 MHz，输出范围为 0.5 至 1.2 GHz。公告分别说明 SRAM 和锁相环的测试情况。",
+                  "en": "The team gave a PLL input range of 5 to 40 MHz and an output range of 0.5 to 1.2 GHz. It reported separate test status for the SRAM and PLL."
+                },
+                "source": "factory-sram-pll-post",
+                "events": [
+                  "factory-sram-pll"
+                ]
+              },
+              {
+                "id": "inverter-workflow-news",
+                "title": {
+                  "zh": "用开放工具完成一个反相器设计示例",
+                  "en": "An inverter design example with open tools"
+                },
+                "summary": {
+                  "zh": "开发者分享了从绘制原理图到完成版图的步骤，没有报告流片。",
+                  "en": "The developer shared the steps from schematic capture to layout without reporting a tapeout."
+                },
+                "source": "inverter-workflow-post",
+                "events": [
+                  "inverter-workflow"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ecos-factory-ip": {
+              "zh": "据团队介绍，宏单元资料包含 LEF、Liberty、Verilog 模型和接口说明。2026 年 9 月的 SRAM 和锁相环公告都注明不提供 GDS 文件。仅凭接口资料无法确认物理版图的开放范围。",
+              "en": "The team describes packages containing LEF, Liberty and Verilog models with interface documentation. Its September 2026 notice specified that neither the SRAM nor the PLL package included GDS files. Interface data alone cannot establish which layouts are open."
+            },
+            "chip-design-disclosure": {
+              "zh": "Vitalik Buterin 在文章中区分了用 Verilog 再实现功能与核对已有芯片的版图。他认为后者需要把设计资料公开到 GDS 层级。",
+              "en": "Vitalik Buterin distinguishes reproducing functionality from Verilog and checking the layout of an existing chip. He argues for publishing GDS data to support the latter task."
+            },
+            "sg13g2": {
+              "zh": "IHP 的仓库说明将 SG13G2 列为 2023 年 3 月时已支持的工艺。同期的社区讨论也留下了公众查阅这些资料的记录。\n\nIHP 将开放版套件标为早期访问。底层工艺已有制造经验，开放版设计文件是否适合量产仍须按发布方说明判断。",
+              "en": "IHP documents support for SG13G2 as of March 2023. A community discussion that month also records public access to the design files.\n\nIHP classifies the open kit as early access. The underlying process has a manufacturing history, but the release notes caution against using the open kit for production."
+            },
+            "tinywhisper": {
+              "zh": "项目由 Simon Dorrer、Jonathan Hager、Matthias Jung 和 Harald Pretl 共同署名。设计采用 IHP SG13CMOS 工艺套件，在片上生成 WSPR 所需的调制信号。",
+              "en": "The project credits Simon Dorrer, Jonathan Hager, Matthias Jung and Harald Pretl. It uses the IHP SG13CMOS process kit and generates the modulated signals needed for WSPR on chip."
+            },
+            "mosbius-readout-proposal": {
+              "zh": "设计目标是为开放的 MOSbius 教学芯片平台提供读出功能。作者的说明停留在提案阶段，未提供投片或实测结果。",
+              "en": "The proposal aimed to add readout capability to the open MOSbius teaching platform. The author described a proposal and provided no fabrication or test results."
+            },
+            "carsten-wulff": {
+              "zh": "TT06 的项目目录将 Wulff 列为一款 8 位逐次逼近型模数转换器的作者。Sylvain Munaut 后来在软件定义无线电演示中使用了这个电路。",
+              "en": "The TT06 directory credits Wulff with an eight-bit successive-approximation ADC. Sylvain Munaut later used the circuit in a software-defined radio demonstration."
+            },
+            "ecos": {
+              "zh": "在首轮社区流片中，ECOS 除了组织芯片设计和制造，还进行了封装后的测试与交付。报告对处理器、存储器和不同接口分别给出了实测情况。\n\n板级测试可以发现仿真阶段未暴露的问题。报告中披露的 UART 和 I²C 异常也保留在事件记录中。",
+              "en": "ECOS coordinated chip design and fabrication, then tested and distributed devices after packaging. Its first report describes separate results for processors, memory and interfaces.\n\nBoard testing can reveal issues that simulation misses. The event record preserves the UART and I²C issues noted in the report."
+            },
+            "ics55": {
+              "zh": "ICS55 的器件模型描述电路元件的行为，标准单元库为数字设计提供可复用的逻辑单元。设计规则文件用于检查版图是否符合工艺约束。\n\nECOS 文档把套件首次发布记到月份，并提醒读者区分测试流片与量产资格。这里的日期指套件公开，具体芯片的投片、回片和板级测试需要分别查证。",
+              "en": "Device models in ICS55 describe how circuit components behave. The standard cell library supplies reusable logic cells for digital designs. Design rule files help check a layout against process constraints.\n\nECOS dates the first kit release to the month and distinguishes test fabrication from production qualification. The date here covers availability of the kit. Tapeout, silicon return and board testing each need their own evidence."
+            },
+            "mini-mosbius": {
+              "zh": "Tiny Tapeout 委托 Andrew Kang 开发这个小型版本。实验者使用 Sylvain Munaut 的配置器选择连接方式，生成配置数据。\n\n教程先用可调反相器展示晶体管宽度如何影响输出波形，再用 SR 锁存器说明如何保存状态。",
+              "en": "Tiny Tapeout commissioned Andrew Kang to create the smaller version. Experimenters choose connections in Sylvain Munaut’s configurator and generate a bitstream.\n\nThe tutorial uses an adjustable inverter to show how transistor width affects the output waveform, then explores state storage with an SR latch."
+            },
+            "chipalooza": {
+              "zh": "第二轮使用 IHP SG13CMOS5L 工艺，第三轮改用 GF180MCU。每轮公布的模块数只对应本轮测试芯片。\n\n第四轮接受了 44 份提案，主办方计划在 2027 年 5 月 19 日流片。提案数与实际集成的模块数分开记录。",
+              "en": "The second challenge used IHP SG13CMOS5L and the third used GF180MCU. Each reported block count belongs to a specific test chip.\n\nThe fourth challenge accepted 44 proposals and targeted May 19, 2027 for tapeout. Proposal counts are kept separate from the number of integrated blocks."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "wladek-grabinski": {
+              "zh": "Grabinski 与合作者在 2014 年的论文中讨论射频半导体器件的紧凑建模。2023 年，他还分享了包含 IHP 130 nm BiCMOS 工艺资料的设计环境。",
+              "en": "Grabinski and coauthors discussed compact modeling of RF semiconductor devices in a 2014 paper. In 2023 he also shared a design environment featuring IHP’s 130 nm BiCMOS process resources."
+            },
+            "tan-eeg-design": {
+              "zh": "Tan 在活动回顾中说，自己先改造了一块开放脑电采集板，后来为 Tiny Tapeout 设计了脑电放大器芯片。该帖没有提供流片或测试结果。",
+              "en": "In a report on the event, Tan described redesigning an open EEG board and then designing an EEG amplifier chip for Tiny Tapeout. The post gave no fabrication or test results."
+            },
+            "matthew-venn": {
+              "zh": "Tiny Tapeout 团队介绍了 Venn 的 Zero to ASIC 课程。学员的电路设计曾通过 Google 的共享晶圆计划提交制造。",
+              "en": "Tiny Tapeout’s team page describes Venn’s Zero to ASIC course. Participants contributed designs for fabrication through Google’s multi-project wafer program."
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version."
+            },
+            "sky130": {
+              "zh": "设计套件把制造工艺的约束带入设计环境。工程师利用工艺资料设计电路，并检查版图是否符合制造要求。\n\n开放套件解决了获取设计资料的问题。实际加工还需要制造名额和经费，共享班车为这一步提供了途径。",
+              "en": "A design kit makes fabrication constraints available to circuit designers. Engineers use process information to create circuits and check layouts against manufacturing rules.\n\nAccess to the kit is one part of the process. Building a chip also takes a fabrication slot and funding, which a shared shuttle can provide."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "analog-and-foundry-updates",
+          "base": 0,
+          "versions": {
+            "facts": "a3bf7d88ab2c2b87dae269554cd5951705d2ba8875aa3587f1e30118ee727690",
+            "zh": "2b1aa78b79ae3bae08cfb38fc28d8edbcb85d0b77a2c9a0bc78017ce85dafa54",
+            "en": "f8b683df5de2604cff68cc2c57ef889cf0f3950505515b2aec053d6d3423b52c",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T08:32:04Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "dorrer-submissions",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/iic-jku/TinyWhisper/blob/main/README.md"
+            },
+            {
+              "id": "chipalooza-three-start",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://opencircuitdesign.com/~tim/resume.html"
+            },
+            {
+              "id": "chip-openness-essay",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sg13-learner-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/k1thR95"
+            },
+            {
+              "id": "wulff-render-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "ecos-power-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            },
+            {
+              "id": "analog-mosbius-demo-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/tinytapeout"
+            },
+            {
+              "id": "factory-sram-pll-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            },
+            {
+              "id": "factory-ip-tools-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            },
+            {
+              "id": "boat-selection-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/tinytapeout"
+            },
+            {
+              "id": "power-detector-paper-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "gds-discussion-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/skyvense"
+            },
+            {
+              "id": "venn-radio-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "gmid-toolbox-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "tool-opinion-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/hamstronics"
+            },
+            {
+              "id": "inverter-workflow-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/changwei1006"
+            },
+            {
+              "id": "ihp-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-discussion",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinywhisper-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mosbius-readout",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/emmanuelinnocUD"
+            },
+            {
+              "id": "wulff-ntnu",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-sar-adc",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sdr-hackaday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-results",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ics55-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mini-mosbius-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "grabinski-models",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "grabinski-share",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "tan-eeg",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/jackietanyen"
+            },
+            {
+              "id": "tt-people",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "matt-venn-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "D07 校样 3e7c4eb5。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 18 行。保留 ECOS 公告的 640 Kib 单位、验证条件与 GDS 限制。区分 TinyWhisper 早期分立设计和后续集成版本、征集与提交，以及个人观点和项目公告。"
+        }
+      }
+    ],
+    "reason": "D07 校样 3e7c4eb5 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "202ed2e404061500d8ccf38842c45706f21096b6f6f44429ca249f6e3ed5632f"
+}

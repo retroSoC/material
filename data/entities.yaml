@@ -1601,3 +1601,21 @@
     zh: "模拟版图自动化工具可以从 SPICE 网表生成电路版图。"
     en: "Analog layout automation tools can turn a SPICE netlist into a circuit layout."
   sources: ["springer-layout"]
+
+- id: ecos-factory-ip
+  kind: "project"
+  name: {"zh":"ECOS Factory 宏单元库","en":"ECOS Factory macro library"}
+  aliases: ["ECOS Factory", "ICsprout", "SRAM Compiler"]
+  intro:
+    zh: "ECOS Factory 为 ICsprout 55 nm 设计提供存储器和锁相环等宏单元资料。"
+    en: "ECOS Factory supplies memory, PLL and other macro resources for ICsprout 55 nm designs."
+  sources: ["ecos-results", "factory-sram-pll-post", "factory-ip-tools-post"]
+
+- id: chip-design-disclosure
+  kind: "technology"
+  name: {"zh":"芯片设计资料的公开范围","en":"Chip design disclosure"}
+  aliases: ["GDS", "Verilog", "Vitalik Buterin"]
+  intro:
+    zh: "芯片设计可以公开硬件描述、物理版图等不同层次的资料。"
+    en: "Chip projects can publish design information at different levels, including hardware descriptions and physical layouts."
+  sources: ["chip-openness-essay"]

@@ -1,0 +1,1 @@
+The tasks use SKY130 and ngspice. The developers describe grading submitted SPICE netlists in a separate verification environment. Problems span six circuit families, including power management, amplifiers and data conversion.

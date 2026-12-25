@@ -1,0 +1,207 @@
+{
+  "batch": "ai-assisted-circuits",
+  "base": 0,
+  "versions": {
+    "facts": "875fdd0721deb78f2fbac147634aeed9df9f942d6fa588472070fae5a7119abd",
+    "zh": "fff3e524b0599bfa8ac6bea71ef57665e63fafd938e13a35a81e20e34ca345d2",
+    "en": "1229f22a5f2896eae9bef3a33676aebba86a10245a8e0fc17f0e6c89ac85e5b2",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T10:52:35Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "klayoutclaw-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "codex-ic-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tsumiki-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analog-bench-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analog-bench-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r2g-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wevolver-ai-challenge-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/WevolverApp"
+    },
+    {
+      "id": "tbsi-contest-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "pearce-judge-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "caravel-peripherals-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "pearce-webinar-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "venn-rf-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "tsumiki-sharing-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/arutema47"
+    },
+    {
+      "id": "r2g-skills-post-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/CommunismHaruh1"
+    },
+    {
+      "id": "klayout-community-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/TommyLin777"
+    },
+    {
+      "id": "ic-agent-community-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/CommunismHaruh1"
+    },
+    {
+      "id": "analog-bench-reporting-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/thePandaily"
+    },
+    {
+      "id": "antmicro-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "efabless-tt-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "closure-press",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipfoundry-release",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pearce-unsw",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipchat-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt-people",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "matt-venn-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-grant",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tapeloop-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/nikhilrdev"
+    }
+  ],
+  "reason": "D13 校样 99a1079d。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行和 30 个出处。保留作品提交状态、竞赛角色和项目功能边界。TSUMIKI 限定留出模块和验证反馈轮次，模拟电路评测未采用未经交叉验证的排名。"
+}

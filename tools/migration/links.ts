@@ -684,4 +684,17 @@ export const previewLinks: Record<string, string[]> = {
   'item-e0e9689d3001da97': ['tokyo-workshop-submission'],
   'singapore-museum': ['singapore-museum', 'singapore-museum-news'],
   'item-5e5d4e2830724817': ['ishi-award-reports'],
+  // D13 · ai-assisted-circuits
+  'item-05812fc852e338cd': ['wevolver-ai-challenge'],
+  'item-1dcabb49a74643f1': ['tbsi-contest', 'tbsi-contest-news'],
+  'item-bd3088a053ac0ba5': ['pearce-judge'],
+  'item-365cdd97f64c0ad8': ['caravel-peripherals'],
+  'item-1d5c20b8ba54b175': ['pearce-webinar'],
+  'venn-rf': ['venn-rf', 'venn-rf-news'],
+  'item-04c503081c8560c1': ['tsumiki-sharing', 'tsumiki-sharing-news', 'tsumiki'],
+  'item-4f8c512265ae3b6b': ['r2g-skills-post'],
+  'item-adcf224fb3210079': ['klayout-community', 'klayoutclaw'],
+  'item-277f756213c8cb31': ['ic-agent-community', 'agent-ic-flow'],
+  'tapeloop': ['tapeloop-intro', 'tapeloop-intro-news'],
+  'item-9d799031e8a6b5e6': ['analog-bench-reporting', 'analog-bench-reporting-news', 'analog-design-bench'],
 };

@@ -1365,3 +1365,43 @@
   summary:
     zh: "Tiny Tapeout 报告九场工作坊约有 400 名参加者。一位学员于 11 月 28 日分享了经历，授课者于 12 月 22 日回顾了这组活动。"
     en: "Tiny Tapeout reported about 400 participants across nine sessions. A participant posted on November 28 and an instructor reflected on the series on December 22."
+
+- id: tbsi-contest-news
+  source: "tbsi-contest-post"
+  events: ["tbsi-contest"]
+  title: {"zh":"RISC-V 处理器设计获得 Efabless 竞赛第二名","en":"RISC-V CPU design takes second place in an Efabless contest"}
+  summary:
+    zh: "主办方分享了三位参赛者介绍处理器设计的视频与问答。"
+    en: "The organizer shared a video and questions and answers with the three designers."
+
+- id: venn-rf-news
+  source: "venn-rf-post"
+  events: ["venn-rf"]
+  title: {"zh":"一周约 700 条提示，Matt Venn 回顾射频设计过程","en":"Matt Venn recalls about 700 prompts in a week of radio chip design"}
+  summary:
+    zh: "Venn 介绍了如何检查智能体给出的答案，并报告提交了混合信号设计。"
+    en: "Venn discussed checking the agent’s answers and reported submitting the mixed-signal design."
+
+- id: tsumiki-sharing-news
+  source: "tsumiki-sharing-post"
+  events: ["tsumiki-sharing"]
+  title: {"zh":"TSUMIKI 用 GDS 独立检查版图","en":"TSUMIKI checks layouts independently from GDS"}
+  summary:
+    zh: "论文报告本地模型在最多四轮验证反馈后通过了 164 个留出模块中的 155 个。"
+    en: "The paper reports that the local model solved 155 of 164 held-out blocks in up to four verifier-guided runs."
+
+- id: tapeloop-intro-news
+  source: "tapeloop-post"
+  events: ["tapeloop-intro"]
+  title: {"zh":"TapeLoop 面向 Tiny Tapeout 投稿准备","en":"TapeLoop targets preparation for Tiny Tapeout submissions"}
+  summary:
+    zh: "开发者称工具基于 Pi 框架，用户可以自行连接模型。"
+    en: "The developer said the tool uses the Pi framework and lets users connect a model of their choice."
+
+- id: analog-bench-reporting-news
+  source: "analog-bench-reporting-post"
+  events: ["analog-bench-reporting"]
+  title: {"zh":"模拟电路基准采用 50 道设计题","en":"Analog benchmark uses 50 circuit design problems"}
+  summary:
+    zh: "评测团队使用独立环境检查 SPICE 网表，媒体随后分享了模型比较结果。"
+    en: "The team used a separate environment to evaluate SPICE netlists. A media post later shared model comparisons."

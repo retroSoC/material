@@ -4869,3 +4869,135 @@
     en: "According to ECOS, Outerfab organized the meetup at Chaihuo Maker Space. More than 60 people registered. Topics included shared fabrication, chip design and wire bonding."
   sources: ["shenzhen-meetup-post", "ecos-meetup", "shenzhen-invite"]
   milestone: true
+
+- id: spasics-first-data
+  on: "2026-01-10"
+  kind: "results"
+  entity: "pat-deegan"
+  topics: ["community"]
+  title: {"zh":"SpASICs 团队成员报告收到首批数据","en":"SpASICs contributor reports receiving initial data"}
+  summary:
+    zh: "作者说明收到的是 RP2040 温度传感器的数据。这个微控制器负责调度搭载 Tiny Tapeout 芯片的载荷实验。"
+    en: "The author identified the data as temperature readings from the RP2040 that controls the payload experiments involving a Tiny Tapeout chip."
+  sources: ["spasics-results", "tt-orbit"]
+
+- id: kianv-dual-boot
+  on: "2026-05-30"
+  kind: "results"
+  entity: "kianv"
+  topics: ["processor", "community"]
+  title: {"zh":"KianV 开发者报告支持双启动","en":"KianV developer reports dual boot support"}
+  summary:
+    zh: "@splinedrive 先介绍向 TT06 移植 Zephyr，随后报告 TT05 和 TT06 版本可以选择启动 Zephyr 或 MicroPython。"
+    en: "@splinedrive first described porting Zephyr to TT06 and then reported a choice of Zephyr or MicroPython at boot on TT05 and TT06."
+  sources: ["kianv-boot", "zephyr-port"]
+
+- id: kianv-thanks
+  on: "2026-07-16"
+  kind: "release"
+  entity: "kianv"
+  topics: ["community", "education"]
+  title: {"zh":"开发者回顾 Tiny Tapeout 学习经历","en":"Developer reflects on learning with Tiny Tapeout"}
+  summary:
+    zh: "@splinedrive 感谢 Tiny Tapeout 团队和多位社区成员在学习 ASIC 设计过程中提供帮助。"
+    en: "@splinedrive credited the Tiny Tapeout team and several community members with helping them learn ASIC design."
+  sources: ["kianv-thanks-post"]
+
+- id: kianv-pdk-comment
+  on: "2026-08-17"
+  kind: "release"
+  entity: "kianv"
+  topics: ["community", "pdk"]
+  title: {"zh":"开发者呼吁开放更多工艺资料","en":"Developer calls for more open process kits"}
+  summary:
+    zh: "@splinedrive 认为设计透明度和开放工艺资料有助于更多人自己构建和验证芯片。"
+    en: "@splinedrive argued that transparency and open process kits could help more people build and verify their own chips."
+  sources: ["kianv-pdk-comment-post"]
+
+- id: kianv-rework
+  on: "2026-11-14"
+  kind: "plan"
+  entity: "kianv"
+  topics: ["processor", "community"]
+  title: {"zh":"开发者分享 KianV Legacy 架构改版","en":"Developer describes a KianV Legacy redesign"}
+  summary:
+    zh: "作者提到修改微架构、改进缓存和修复错误，给出 45 至 50 MHz 的数字。原帖把这一版的流片作为后续条件。"
+    en: "The author described microarchitecture changes, cache improvements and bug fixes and cited 45 to 50 MHz. The post treated tapeout of this revision as conditional."
+  sources: ["kianv-rework-post"]
+
+- id: jst-ecos-education
+  on: "2026-11-30"
+  kind: "release"
+  entity: "ecos"
+  topics: ["education", "pdk"]
+  title: {"zh":"日本科学门户介绍 ECOS 与学生芯片实践","en":"Science Portal China covers ECOS and student chip projects"}
+  summary:
+    zh: "高须正和介绍学生如何借助开放的设计工具和 55 nm 工艺资料完成芯片设计，文章以 retroSoC 为例讨论原型制作。"
+    en: "Masakazu Takasu described student projects using open tools and 55 nm process information and discussed retroSoC as a prototyping example."
+  sources: ["jst-ecos-education-post", "jst-ecos"]
+
+- id: tropic-disclosure-discussion
+  on: "2026-12-10"
+  kind: "release"
+  entity: "tropic01"
+  topics: ["community"]
+  title: {"zh":"Tech.eu 报道 Tropic Square 的设计公开策略","en":"Tech.eu examines Tropic Square’s approach to disclosure"}
+  summary:
+    zh: "厂商在 11 月介绍了 RTL 和固件的开放工作。报道随后讨论透明度问题。仓库说明部分专有模块由行为模型替代。"
+    en: "The vendor outlined its RTL and firmware work in November. The subsequent report examined transparency. The repository notes that behavioral models stand in for some proprietary blocks."
+  sources: ["tropic-disclosure-discussion-post", "tech-tropic-story", "tropic-open-comment", "tropic-hw"]
+
+- id: protocol-sram
+  on: "2026-12-11"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["eda", "community"]
+  title: {"zh":"参赛者介绍协议模拟器的 SRAM 版本","en":"Contest entrant describes an SRAM protocol emulator design"}
+  summary:
+    zh: "@no1089 表示设计正在验证，四个状态机各用一个 64 × 16 的 IHP 宏单元。该布局下，256 字版本未能完成布线。"
+    en: "@no1089 reported ongoing validation with one 64 × 16 IHP macro for each of four state machines. The 256-word version could not be routed on that floorplan."
+  sources: ["protocol-sram-post", "jane-protocol-contest"]
+
+- id: ecos-maker-fair
+  on: "2026-12-12"
+  kind: "plan"
+  entity: "ecos"
+  topics: ["community"]
+  title: {"zh":"ECOS 公布参加深圳 Maker Faire 的安排","en":"ECOS announces plans for Maker Faire Shenzhen"}
+  summary:
+    zh: "团队预告于 12 月 12 日至 13 日在 I10 展位展示项目。该公告提供的是参展安排。"
+    en: "The team announced plans to exhibit at booth I10 on December 12 and 13. The notice describes the planned appearance."
+  sources: ["ecos-maker-fair-post", "ecos-maker-preview"]
+
+- id: greek-mux-demo
+  on: "2026-12-15"
+  kind: "results"
+  entity: "greek-inventors-mux"
+  topics: ["community"]
+  title: {"zh":"Greek Inventors 分享多路选择器版图","en":"Greek Inventors shares a multiplexer layout"}
+  summary:
+    zh: "该账号称二选一多路选择器通过八种输入组合测试，随后得到 GDSII 版图。"
+    en: "The account reported testing all eight input combinations of a two-input multiplexer and producing a GDSII layout."
+  sources: ["greek-mux-post"]
+
+- id: tokyo-workshop-announcement
+  on: "2026-12-23"
+  kind: "plan"
+  entity: "pulp-platform"
+  topics: ["community"]
+  title: {"zh":"PULP 公布东京开放芯片工作坊的报告安排","en":"PULP shares plans for the Tokyo open silicon workshop"}
+  summary:
+    zh: "活动计划于 2027 年 1 月 29 日在东京日本桥举办。议程包括 PULP 的研究和技术转移，以及开放设计工具的流片实践。"
+    en: "The organizers scheduled the event for January 29, 2027 in Nihonbashi, Tokyo. The agenda covers PULP research and technology transfer and experience with open design tools for tapeout."
+  sources: ["tokyo-workshop-announcement-post", "tokyo-2027-program", "tokyo-host-note", "tokyo-calendar"]
+
+- id: amaar-flow-notes
+  on: "2026-12-23"
+  kind: "release"
+  entity: "amaar-sky-flow"
+  topics: ["community", "eda"]
+  title: {"zh":"开发者列出开源工具流程","en":"Developer lists an open tool flow"}
+  summary:
+    zh: "@Amaar_Ali12 介绍了如何组合 Icarus Verilog、GTKWave、Yosys 和 OpenLane 2，目标输出为 GDSII 版图。"
+    en: "@Amaar_Ali12 described using Icarus Verilog, GTKWave, Yosys and OpenLane 2 together to produce GDSII layouts."
+  sources: ["amaar-tools"]

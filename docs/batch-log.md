@@ -11,6 +11,7 @@
 | [A05](../editorial/reviews/measured-silicon.json) | [7](../editorial/history/000007.json) | 14 | 5 | 12 | 7 | 13 | 609 |
 | [A06](../editorial/reviews/shuttle-transitions.json) | [9](../editorial/history/000009.json) | 19 | 4 | 12 | 5 | 15 | 590 |
 | [A07](../editorial/reviews/shuttle-expansion.json) | [10](../editorial/history/000010.json) | 18 | 3 | 12 | 8 | 11 | 572 |
+| [A08](../editorial/reviews/open-ic-education.json) | [11](../editorial/history/000011.json) | 16 | 4 | 9 | 3 | 9 | 556 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -82,3 +83,12 @@
 - 第 74、80、83、1397、1558、1942 行。[wafer.space 首轮回片](https://wafer.space/news/run1-wafers-arrived)与[第三轮招募](https://wafer.space/news/run3-announcement)分别记载晶圆返回、开始发货和下一轮的计划节点。
 - 第 123、1206、1209、1212、1703、1736 行。[年度回顾](https://tinytapeout.com/news/2025-review/)统计的是芯片数，不能代替投稿项目数。功能测试消息采用[团队披露日期](https://tinytapeout.com/news/wafer-space-gf180/)，与制造服务商通报晶圆返回的日期各自保留。
 - 第 1272 行。[设计档案](https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/039.html)将 3 × 4 格的 GF 0.2 版本列在 2025 年 11 月，12 月另列独立名额。24 MHz 取自项目参数，未标为实测上限。
+
+## A08　课程、竞赛与教学芯片 · 2021–2023（1/4）
+
+校样 5f4550d8 核对了 14 个出处。
+
+- 第 36、479 行。[SSCS 时间线](https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/)分别记录 2021 年 4 月的工作坊、6 月的制造赞助和 7 月的竞赛。
+- 第 125、126、642、656、711、844、849、871 行。不同地区对同届竞赛的报道只建一个事件。以学会时间线核对启动月份，[SSCS 报告](https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf)核对团队与项目。IEEE Xplore 直连未返回可读正文，核对出版登记与公开资料后仅保留专栏年份。团队公告时间与项目启动时间分别看待。
+- 第 37、572 行采用[巴黎会议日程](https://wiki.f-si.org/index.php?title=FSiC2022)的完整区间。第 503、637 行按两份斯坦福课程大纲保留春季学期，不补造具体开课日。
+- 第 133、831 行。[校方报道](https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html)记录 27 名学生，[课程仓库](https://github.com/asinghani/open-eda-course)确认设计经多路复用共享芯片。

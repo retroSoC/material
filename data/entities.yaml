@@ -566,3 +566,39 @@
     zh: "Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。"
     en: "Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run."
   sources: ["tinyqv-layout"]
+
+- id: sscs-pico
+  kind: "project"
+  name: {"zh":"IEEE SSCS PICO 计划","en":"IEEE SSCS PICO"}
+  aliases: ["Chipathon", "Platform for Integrated Circuit Design Outreach"]
+  intro:
+    zh: "PICO 通过线上工作坊、制造资助和团队竞赛，让参与者接触集成电路设计。"
+    en: "PICO combines online workshops, fabrication sponsorship and team challenges to introduce participants to integrated circuit design."
+  sources: ["pico-timeline", "pico-slides", "pico-2022-column", "pico-2023-column"]
+
+- id: fsic
+  kind: "project"
+  name: {"zh":"自由硅会议","en":"Free Silicon Conference"}
+  aliases: ["FSiC", "Free Silicon"]
+  intro:
+    zh: "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。"
+    en: "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
+  sources: ["fsic-2022-program"]
+
+- id: stanford-vlsi
+  kind: "project"
+  name: {"zh":"斯坦福 VLSI 项目课","en":"Stanford VLSI design projects"}
+  aliases: ["EE272B", "EE372", "Design Projects in VLSI Systems II"]
+  intro:
+    zh: "课程以两人小组为单位，引导学生从设计提案走到物理验证和流片准备。"
+    en: "Students work in pairs, taking a proposal through physical verification and tapeout preparation."
+  sources: ["ee272b-spring", "ee372-spring"]
+
+- id: cmu-18224
+  kind: "project"
+  name: {"zh":"卡内基梅隆大学开源芯片设计课","en":"Carnegie Mellon open chip design course"}
+  aliases: ["CMU 18-224", "18-224"]
+  intro:
+    zh: "18-224 课程让不同学习阶段的学生用开源工具设计和验证数字电路。"
+    en: "Course 18-224 brings students at different stages of study together to design and verify digital circuits with open tools."
+  sources: ["cmu-ece-story", "cmu-labs"]

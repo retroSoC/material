@@ -1,0 +1,1642 @@
+{
+  "sequence": 33,
+  "previous": "d41573dccee5510e0beb505d3f6a126d6cdb0d4f70ef54eda574ff1adeff8181",
+  "createdAt": "2026-12-25T06:42:50.368Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "design-flow-reports",
+          "data": {
+            "sources": [
+              {
+                "id": "xschem-waves-article",
+                "name": {
+                  "zh": "Xschem 中的仿真波形显示",
+                  "en": "Viewing simulation waveforms in Xschem"
+                },
+                "author": "stefan S.",
+                "authorUrl": "https://github.com/StefanSchippers/xschem",
+                "url": "https://www.linkedin.com/pulse/waveform-display-xschem-stefan-schippers",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-02-01",
+                "lines": [
+                  "595-597"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-dpo-post",
+                "name": {
+                  "zh": "OpenROAD 合入详细布局优化器",
+                  "en": "OpenROAD merges a detailed placement optimizer"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1476353771277938688",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2021-12-30",
+                "lines": [
+                  "500-502"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-access-video-post",
+                "name": {
+                  "zh": "OpenROAD 分享开放设计工具解说视频",
+                  "en": "OpenROAD shares an explainer on open design tools"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1480727048289067019",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-01-11",
+                "lines": [
+                  "607-609"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "misato-openlane-post",
+                "name": {
+                  "zh": "Olof Kindgren 在 OpenLane 中试用 Misato 内核",
+                  "en": "Olof Kindgren tries the Misato core in OpenLane"
+                },
+                "author": "@OlofKindgren",
+                "authorUrl": "https://github.com/olofk",
+                "url": "https://x.com/OlofKindgren/status/1483930699396788229",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-01-20",
+                "lines": [
+                  "577-579"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-stars-post",
+                "name": {
+                  "zh": "SiliconCompiler 报告 GitHub 星标数达到 400",
+                  "en": "SiliconCompiler reports 400 GitHub stars"
+                },
+                "author": "@siliconcompiler",
+                "authorUrl": "https://x.com/siliconcompiler",
+                "url": "https://x.com/siliconcompiler/status/1502667785708748802",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-03-12",
+                "lines": [
+                  "610-612"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-090-post",
+                "name": {
+                  "zh": "SiliconCompiler 发布 0.9.0 更新公告",
+                  "en": "SiliconCompiler announces version 0.9.0"
+                },
+                "author": "@siliconcompiler",
+                "authorUrl": "https://x.com/siliconcompiler",
+                "url": "https://x.com/siliconcompiler/status/1527735191812329473",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-05-21",
+                "lines": [
+                  "616-618"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-finfet-report-post",
+                "name": {
+                  "zh": "SiliconCompiler 转述第三方 FinFET 流片消息",
+                  "en": "SiliconCompiler relays a third-party FinFET tapeout report"
+                },
+                "author": "@siliconcompiler",
+                "authorUrl": "https://x.com/siliconcompiler",
+                "url": "https://x.com/siliconcompiler/status/1559233490230599680",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2022-08-16",
+                "lines": [
+                  "622-624"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-ucsc-plan-post",
+                "name": {
+                  "zh": "OpenROAD 预告工具将用于加州大学圣克鲁兹分校的课程",
+                  "en": "OpenROAD previews use in UC Santa Cruz extension courses"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1574908134140694531",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-09-28",
+                "lines": [
+                  "631-633"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openram-home-post",
+                "name": {
+                  "zh": "开发者比较两种容量的 SKY130 存储器",
+                  "en": "A developer compares two SKY130 memory configurations"
+                },
+                "author": "@Processing_Unit",
+                "authorUrl": "https://x.com/Processing_Unit",
+                "url": "https://x.com/Processing_Unit/status/1581656073647190016",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2022-10-16",
+                "lines": [
+                  "533-535"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-browser-post",
+                "name": {
+                  "zh": "Chipathon 参与者在浏览器中启动设计工具",
+                  "en": "A Chipathon participant launches design tools in a browser"
+                },
+                "author": "@keropiyo_",
+                "authorUrl": "https://x.com/keropiyo_",
+                "url": "https://x.com/keropiyo_/status/1680687329021919232",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-07-17",
+                "lines": [
+                  "700-702"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipathon-m1-post",
+                "name": {
+                  "zh": "开发者为 Chipathon 配置 M1 Mac",
+                  "en": "A developer sets up an M1 Mac for the Chipathon"
+                },
+                "author": "@maple0705",
+                "authorUrl": "https://x.com/maple0705",
+                "url": "https://x.com/maple0705/status/1683127147198808064",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-07-23",
+                "lines": [
+                  "703-705"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-simulation-issue-post",
+                "name": {
+                  "zh": "Sadakata Lab 报告仿真绘图错误",
+                  "en": "Sadakata Lab reports a simulation plotting error"
+                },
+                "author": "@Sadakata_Lab",
+                "authorUrl": "https://x.com/Sadakata_Lab",
+                "url": "https://x.com/Sadakata_Lab/status/1694712949456470075",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-08-24",
+                "lines": [
+                  "706-708"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyml-mcu-plan-post",
+                "name": {
+                  "zh": "Efabless 预告定制微控制器讲座",
+                  "en": "Efabless announces a talk on custom microcontrollers"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1716486017967173868",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-10-24",
+                "lines": [
+                  "868-870"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iitg-openroad-notice-post",
+                "name": {
+                  "zh": "OpenROAD 发布 IITG 工作坊报名提醒",
+                  "en": "OpenROAD shares a registration reminder for the IITG workshop"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1745582634544291930",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-01-12",
+                "lines": [
+                  "880-882"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "basilisk-munich-post",
+                "name": {
+                  "zh": "PULP 团队在慕尼黑展示 Basilisk 海报",
+                  "en": "PULP presents a Basilisk poster in Munich"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/1805979420450070982",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-26",
+                "lines": [
+                  "962-964"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "basilisk-bruges-post",
+                "name": {
+                  "zh": "PULP 分享布鲁日 ESSERC 报告资料",
+                  "en": "PULP shares material from ESSERC in Bruges"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/1833557615852376327",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-11",
+                "lines": [
+                  "965-967"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "xschem-repo",
+                "name": {
+                  "zh": "Xschem 原理图编辑器与网表生成",
+                  "en": "Xschem schematic capture and netlist generation"
+                },
+                "author": "Stefan Schippers",
+                "url": "https://github.com/StefanSchippers/xschem",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2020"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-site",
+                "name": {
+                  "zh": "SiliconCompiler 的 Python 接口",
+                  "en": "The SiliconCompiler Python interface"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://www.siliconcompiler.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-code",
+                "name": {
+                  "zh": "SiliconCompiler 的设计流程",
+                  "en": "Design flows in SiliconCompiler"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://github.com/siliconcompiler/siliconcompiler",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-history",
+                "name": {
+                  "zh": "Zero ASIC 项目历程",
+                  "en": "Zero ASIC project history"
+                },
+                "author": "Zero ASIC",
+                "url": "https://www.zeroasic.com/history",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2058",
+                  "2060",
+                  "2062"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openram-project",
+                "name": {
+                  "zh": "OpenRAM 生成的设计文件与项目论文",
+                  "en": "OpenRAM design views and publications"
+                },
+                "author": "OpenRAM",
+                "url": "https://openram.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "22",
+                  "294-296"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openram-paper",
+                "name": {
+                  "zh": "ICCAD 论文介绍开源存储器编译器 OpenRAM",
+                  "en": "OpenRAM memory compiler paper at ICCAD"
+                },
+                "author": "Matthew R. Guthaus et al.",
+                "url": "https://escholarship.org/content/qt8x19c778/qt8x19c778_noSplash_b2b3fbbb57f1269f86d0de77865b0691.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2016",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dtu-workshop-report",
+                "name": {
+                  "zh": "DTU 芯片设计工作坊报道",
+                  "en": "DTU chip design workshop report"
+                },
+                "author": "DTU Compute",
+                "url": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-02-19",
+                "lines": [
+                  "121",
+                  "1322-1324"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "schoeberl-chisel",
+                "name": {
+                  "zh": "Martin Schoeberl 试用 Chisel 示例",
+                  "en": "Martin Schoeberl tests a Chisel example"
+                },
+                "author": "@MartinSchoeberl",
+                "authorUrl": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop",
+                "url": "https://x.com/MartinSchoeberl/status/1679212076953137171",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-07-13",
+                "lines": [
+                  "2018"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-org",
+                "name": {
+                  "zh": "YosysHQ 的开放工具项目",
+                  "en": "Open tools from YosysHQ"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2009"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "yosys-meetup",
+                "name": {
+                  "zh": "Yosys 用户组的等价性检查演示预告",
+                  "en": "Yosys user group plans an equivalence checking demo"
+                },
+                "author": "@YosysHQ",
+                "authorUrl": "https://github.com/YosysHQ",
+                "url": "https://x.com/YosysHQ/status/1692491559965466794",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-08-18",
+                "lines": [
+                  "2009"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-authors",
+                "name": {
+                  "zh": "LibreLane 与 OpenLane 开发者名单",
+                  "en": "LibreLane and OpenLane developer credits"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane/blob/main/Authors.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2096"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-preprint",
+                "name": {
+                  "zh": "Basilisk 的全开源实现论文",
+                  "en": "The open implementation of Basilisk"
+                },
+                "author": "Paul Scheffler et al.",
+                "url": "https://arxiv.org/abs/2406.15107",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-06-21",
+                "lines": [
+                  "54",
+                  "953-955"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-post",
+                "name": {
+                  "zh": "PULP 团队介绍 Basilisk",
+                  "en": "PULP presents Basilisk"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1805186297641701534",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-24",
+                "lines": [
+                  "54",
+                  "956-958"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-repo",
+                "name": {
+                  "zh": "Basilisk 项目与 Iguana 名称沿革",
+                  "en": "Basilisk project and the Iguana name"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs."
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              },
+              {
+                "id": "xschem",
+                "name": {
+                  "zh": "Xschem 原理图编辑器",
+                  "en": "Xschem schematic editor"
+                },
+                "intro": {
+                  "zh": "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。",
+                  "en": "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
+                },
+                "aliases": [
+                  "Xschem",
+                  "Stefan Schippers"
+                ],
+                "kind": "project",
+                "sources": [
+                  "xschem-repo"
+                ]
+              },
+              {
+                "id": "siliconcompiler",
+                "name": {
+                  "zh": "SiliconCompiler",
+                  "en": "SiliconCompiler"
+                },
+                "intro": {
+                  "zh": "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。",
+                  "en": "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
+                },
+                "aliases": [
+                  "Silicon Compiler"
+                ],
+                "kind": "project",
+                "sources": [
+                  "sc-site",
+                  "sc-code",
+                  "zero-history"
+                ]
+              },
+              {
+                "id": "openram",
+                "name": {
+                  "zh": "OpenRAM 存储器编译器",
+                  "en": "OpenRAM memory compiler"
+                },
+                "intro": {
+                  "zh": "OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。",
+                  "en": "OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models."
+                },
+                "aliases": [
+                  "OpenRAM",
+                  "SRAM 编译器",
+                  "SRAM compiler"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenRAM",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openram-project"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openram-project",
+                  "openram-paper"
+                ]
+              },
+              {
+                "id": "martin-schoeberl",
+                "name": {
+                  "zh": "Martin Schoeberl",
+                  "en": "Martin Schoeberl"
+                },
+                "intro": {
+                  "zh": "Martin Schoeberl 在丹麦技术大学参与组织 Tiny Tapeout 芯片设计工作坊。",
+                  "en": "Martin Schoeberl helped organize a Tiny Tapeout workshop at the Technical University of Denmark."
+                },
+                "aliases": [
+                  "@MartinSchoeberl",
+                  "DTU Compute"
+                ],
+                "kind": "person",
+                "sources": [
+                  "dtu-workshop-report",
+                  "schoeberl-chisel"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS design environment",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "iic-tools-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo"
+                ]
+              },
+              {
+                "id": "yosyshq",
+                "name": {
+                  "zh": "YosysHQ",
+                  "en": "YosysHQ"
+                },
+                "intro": {
+                  "zh": "YosysHQ 维护开放的数字设计工具，覆盖逻辑综合和形式验证。",
+                  "en": "YosysHQ maintains open digital design tools for logic synthesis and formal verification."
+                },
+                "aliases": [
+                  "YosysHQ GmbH",
+                  "@YosysHQ",
+                  "OSS CAD Suite"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "yosys-org",
+                  "yosys-meetup"
+                ]
+              },
+              {
+                "id": "mohamed-shalan",
+                "name": {
+                  "zh": "Mohamed Shalan",
+                  "en": "Mohamed Shalan"
+                },
+                "intro": {
+                  "zh": "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。",
+                  "en": "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
+                },
+                "aliases": [
+                  "OpenLane 2.0",
+                  "AUC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "librelane-authors",
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "basilisk",
+                "name": {
+                  "zh": "Basilisk 系统芯片",
+                  "en": "Basilisk SoC"
+                },
+                "intro": {
+                  "zh": "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。",
+                  "en": "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
+                },
+                "aliases": [
+                  "Basilisk",
+                  "Iguana"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Basilisk / 2024",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "basilisk-preprint"
+                    },
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "basilisk-preprint"
+                  }
+                },
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-post",
+                  "basilisk-repo"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "openroad-dpo",
+                "title": {
+                  "zh": "OpenROAD 合入详细布局优化器",
+                  "en": "OpenROAD merges a detailed placement optimizer"
+                },
+                "summary": {
+                  "zh": "项目组感谢滑铁卢大学的 Andrew Kennings 教授贡献详细布局优化器，并确认代码已合入主分支。",
+                  "en": "The project credited Andrew Kennings of the University of Waterloo for the detailed placement optimizer and confirmed its merge into the main development branch."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2021-12-30",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-dpo-post"
+                ]
+              },
+              {
+                "id": "openroad-access-video",
+                "title": {
+                  "zh": "OpenROAD 分享开放设计工具解说视频",
+                  "en": "OpenROAD shares an explainer on open design tools"
+                },
+                "summary": {
+                  "zh": "团队推荐了 Asianometry 介绍 OpenROAD 和 OpenLane 的视频，关注设计成本和工具获取问题。",
+                  "en": "The team recommended an Asianometry video on OpenROAD and OpenLane that addressed cost and access to tools."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "related": [
+                  "openlane"
+                ],
+                "on": "2022-01-11",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-access-video-post"
+                ]
+              },
+              {
+                "id": "misato-openlane",
+                "title": {
+                  "zh": "Olof Kindgren 在 OpenLane 中试用 Misato 内核",
+                  "en": "Olof Kindgren tries the Misato core in OpenLane"
+                },
+                "summary": {
+                  "zh": "Kindgren 报告使用 FuseSoC 和 Edalize，将用 Amaranth 编写的 RISC-V 设计交给 OpenLane 和 SKY130 流程处理。",
+                  "en": "Kindgren reported using FuseSoC and Edalize to pass an Amaranth RISC-V design through OpenLane with SKY130."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2022-01-20",
+                "entity": "openlane",
+                "sources": [
+                  "misato-openlane-post"
+                ]
+              },
+              {
+                "id": "xschem-waves",
+                "title": {
+                  "zh": "Xschem 支持在原理图内查看波形",
+                  "en": "Xschem adds waveform viewing in schematics"
+                },
+                "summary": {
+                  "zh": "文章介绍了如何直接查看 SPICE 仿真波形，并将曲线选择、位置和颜色随原理图保存。",
+                  "en": "The article shows how to view SPICE waveforms directly and save trace selection, position and colors with the schematic."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2022-02-01",
+                "entity": "xschem",
+                "sources": [
+                  "xschem-waves-article"
+                ]
+              },
+              {
+                "id": "sc-stars",
+                "title": {
+                  "zh": "SiliconCompiler 报告 GitHub 星标数达到 400",
+                  "en": "SiliconCompiler reports 400 GitHub stars"
+                },
+                "summary": {
+                  "zh": "这是团队在 2022 年 3 月公布的仓库星标数，统计对象是平台上的关注标记。",
+                  "en": "The figure counts GitHub stars as reported by the team in March 2022."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2022-03-12",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "sc-stars-post"
+                ]
+              },
+              {
+                "id": "sc-090",
+                "title": {
+                  "zh": "SiliconCompiler 发布 0.9.0 更新公告",
+                  "en": "SiliconCompiler announces version 0.9.0"
+                },
+                "summary": {
+                  "zh": "项目组公布版本号和通过 pip 更新软件包的方法。日期采用公告的东八区日期。",
+                  "en": "The project announced the version and explained how to update the package using pip. The date follows the post in UTC+8."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2022-05-21",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "sc-090-post"
+                ]
+              },
+              {
+                "id": "sc-finfet-report",
+                "title": {
+                  "zh": "SiliconCompiler 转述第三方 FinFET 流片消息",
+                  "en": "SiliconCompiler relays a third-party FinFET tapeout report"
+                },
+                "summary": {
+                  "zh": "项目账号称有外部团队使用该工具完成流片，未给出团队名称、具体节点或实测结果。日期为发帖日。",
+                  "en": "The project account reported a tapeout by an outside team without identifying the team, the exact node or test results. The date marks the post."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2022-08-16",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "sc-finfet-report-post"
+                ]
+              },
+              {
+                "id": "openroad-ucsc-plan",
+                "title": {
+                  "zh": "OpenROAD 预告工具将用于加州大学圣克鲁兹分校的课程",
+                  "en": "OpenROAD previews use in UC Santa Cruz extension courses"
+                },
+                "summary": {
+                  "zh": "团队称硅谷继续教育课程将使用 OpenROAD 教授物理设计和时序分析。",
+                  "en": "The team said Silicon Valley Extension courses would use OpenROAD to teach physical design and timing analysis."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2022-09-28",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-ucsc-plan-post"
+                ]
+              },
+              {
+                "id": "openram-home",
+                "title": {
+                  "zh": "开发者比较两种容量的 SKY130 存储器",
+                  "en": "A developer compares two SKY130 memory configurations"
+                },
+                "summary": {
+                  "zh": "@Processing_Unit 报告 16 KB 配置的面积约为 3.5 mm²，频率约为 67 MHz，2 KB 配置对应 0.4 mm² 和 120 MHz。原帖未提供硅片测试证据。",
+                  "en": "@Processing_Unit reported about 3.5 mm² and 67 MHz for the 16 KB configuration, compared with 0.4 mm² and 120 MHz for 2 KB. The post did not provide silicon measurements."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2022-10-16",
+                "entity": "openram",
+                "sources": [
+                  "openram-home-post"
+                ]
+              },
+              {
+                "id": "chisel-tt-example",
+                "title": {
+                  "zh": "Martin Schoeberl 跑通 Chisel 版 Tiny Tapeout 示例",
+                  "en": "Martin Schoeberl runs a Tiny Tapeout example in Chisel"
+                },
+                "summary": {
+                  "zh": "Schoeberl 介绍了对 Matt Venn 示例的改写，并分享了实现链接。该帖只说明示例已运行。",
+                  "en": "Schoeberl described adapting an example from Matt Venn and shared the implementation. The post documents running the example."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2023-07-13",
+                "entity": "martin-schoeberl",
+                "sources": [
+                  "schoeberl-chisel"
+                ]
+              },
+              {
+                "id": "iic-browser",
+                "title": {
+                  "zh": "Chipathon 参与者在浏览器中启动设计工具",
+                  "en": "A Chipathon participant launches design tools in a browser"
+                },
+                "summary": {
+                  "zh": "@keropiyo_ 使用 IIC-OSIC-TOOLS 容器启动了 Xschem 和 KLayout。",
+                  "en": "@keropiyo_ used the IIC-OSIC-TOOLS container to start Xschem and KLayout."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "related": [
+                  "xschem"
+                ],
+                "on": "2023-07-17",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-browser-post"
+                ]
+              },
+              {
+                "id": "chipathon-m1",
+                "title": {
+                  "zh": "开发者为 Chipathon 配置 M1 Mac",
+                  "en": "A developer sets up an M1 Mac for the Chipathon"
+                },
+                "summary": {
+                  "zh": "@maple0705 介绍了日本团队的组建，称已完成本地环境配置，并希望尝试锁相环设计。",
+                  "en": "@maple0705 described a Japanese team forming, reported completing the local setup and expressed interest in designing a PLL."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2023-07-23",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "chipathon-m1-post"
+                ]
+              },
+              {
+                "id": "yosys-users-preview",
+                "title": {
+                  "zh": "Yosys 用户组预告等价性检查演示",
+                  "en": "Yosys user group previews an equivalence checking demo"
+                },
+                "summary": {
+                  "zh": "主办方计划于 9 月 7 日演示面向 OpenLane 流程的新工具，并邀请参加者自带设计。",
+                  "en": "The organizers planned a September 7 demonstration of a new tool for OpenLane flows and invited attendees to bring their own designs."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2023-08-18",
+                "entity": "yosyshq",
+                "sources": [
+                  "yosys-meetup"
+                ]
+              },
+              {
+                "id": "iic-simulation-issue",
+                "title": {
+                  "zh": "Sadakata Lab 报告仿真绘图错误",
+                  "en": "Sadakata Lab reports a simulation plotting error"
+                },
+                "summary": {
+                  "zh": "作者在容器环境中用 Xschem 绘制了原理图，但在尝试绘制仿真输出时遇到错误。",
+                  "en": "The author drew a schematic in Xschem inside the container and encountered an error when trying to plot simulation output."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "related": [
+                  "xschem"
+                ],
+                "on": "2023-08-24",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-simulation-issue-post"
+                ]
+              },
+              {
+                "id": "tinyml-mcu-plan",
+                "title": {
+                  "zh": "Efabless 预告定制微控制器讲座",
+                  "en": "Efabless announces a talk on custom microcontrollers"
+                },
+                "summary": {
+                  "zh": "Efabless 计划于 10 月 31 日由 Mohamed Shalan 介绍面向人工智能应用的低成本微控制器设计。",
+                  "en": "Efabless scheduled an October 31 talk by Mohamed Shalan on low-cost microcontroller design for AI applications."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2023-10-24",
+                "entity": "mohamed-shalan",
+                "sources": [
+                  "tinyml-mcu-plan-post"
+                ]
+              },
+              {
+                "id": "iitg-openroad-notice",
+                "title": {
+                  "zh": "OpenROAD 发布 IITG 工作坊报名提醒",
+                  "en": "OpenROAD shares a registration reminder for the IITG workshop"
+                },
+                "summary": {
+                  "zh": "公告列出的活动日期为 1 月 17 日至 24 日，安排包括低成本芯片设计讲座、实验和专家报告。",
+                  "en": "The announcement listed January 17 to 24 for talks on low-cost chip design, hands-on labs and expert presentations."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2024-01-12",
+                "entity": "openroad",
+                "sources": [
+                  "iitg-openroad-notice-post"
+                ]
+              },
+              {
+                "id": "basilisk-munich",
+                "title": {
+                  "zh": "PULP 团队在慕尼黑展示 Basilisk 海报",
+                  "en": "PULP presents a Basilisk poster in Munich"
+                },
+                "summary": {
+                  "zh": "团队在 RISC-V 峰会介绍如何使用开放设计工具实现能运行 Linux 的系统芯片。",
+                  "en": "At the RISC-V Summit, the team presented its work using open tools to implement a Linux-capable SoC."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2024-06-26",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-munich-post"
+                ]
+              },
+              {
+                "id": "basilisk-bruges",
+                "title": {
+                  "zh": "PULP 分享布鲁日 ESSERC 报告资料",
+                  "en": "PULP shares material from ESSERC in Bruges"
+                },
+                "summary": {
+                  "zh": "报告以 Basilisk 为例讨论开放数字设计流程能否广泛用于芯片开发。日期为分享资料的时间。",
+                  "en": "The talk used Basilisk to examine prospects for wider adoption of open digital design flows. The date marks the release of the slides."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2024-09-11",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-bruges-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "openroad-dpo-news",
+                "title": {
+                  "zh": "详细布局优化器进入 OpenROAD 主分支",
+                  "en": "Detailed placement optimizer lands in OpenROAD"
+                },
+                "summary": {
+                  "zh": "项目组用 DPO 指代这个优化器，并在合入当天向开发者致谢。",
+                  "en": "The project referred to the optimizer as DPO and credited its contributor on the day of the merge."
+                },
+                "source": "openroad-dpo-post",
+                "events": [
+                  "openroad-dpo"
+                ]
+              },
+              {
+                "id": "xschem-waves-news",
+                "title": {
+                  "zh": "重开原理图即可恢复仿真波形设置",
+                  "en": "Reopening a schematic restores waveform settings"
+                },
+                "summary": {
+                  "zh": "Xschem 的波形显示可以嵌入层次化设计的子模块，读取顶层仿真数据。",
+                  "en": "Waveform displays in Xschem can sit inside hierarchical blocks and read data from a top-level simulation."
+                },
+                "source": "xschem-waves-article",
+                "events": [
+                  "xschem-waves"
+                ]
+              },
+              {
+                "id": "sc-090-news",
+                "title": {
+                  "zh": "SiliconCompiler 用户可通过 pip 更新到 0.9.0",
+                  "en": "SiliconCompiler users can update to 0.9.0 via pip"
+                },
+                "summary": {
+                  "zh": "团队发布了主要版本更新的说明，并给出 Python 软件包的升级方式。",
+                  "en": "The team announced a major update and provided instructions for upgrading the Python package."
+                },
+                "source": "sc-090-post",
+                "events": [
+                  "sc-090"
+                ]
+              },
+              {
+                "id": "openram-home-news",
+                "title": {
+                  "zh": "在家运行 OpenRAM，比较容量和面积",
+                  "en": "Running OpenRAM at home to compare capacity and area"
+                },
+                "summary": {
+                  "zh": "作者给出的 16 KB 配置包含 4,096 个 32 位字，工艺为 SkyWater 130 nm。",
+                  "en": "The author’s 16 KB configuration had 4,096 words of 32 bits each on SkyWater’s 130 nm process."
+                },
+                "source": "openram-home-post",
+                "events": [
+                  "openram-home"
+                ]
+              },
+              {
+                "id": "basilisk-munich-news",
+                "title": {
+                  "zh": "Basilisk 海报聚焦开放工具的实现性能",
+                  "en": "Basilisk poster examines implementation performance with open tools"
+                },
+                "summary": {
+                  "zh": "PULP 团队分享了慕尼黑海报环节的资料，讨论开放流程在 RISC-V 芯片上的表现。",
+                  "en": "PULP shared material from the Munich poster session on the performance of an open flow for a RISC-V chip."
+                },
+                "source": "basilisk-munich-post",
+                "events": [
+                  "basilisk-munich"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed."
+            },
+            "xschem": {
+              "zh": "Xschem 支持层次化和参数化设计，便于重复使用电路。它能从原理图生成 SPICE、Verilog 和 VHDL 网表。",
+              "en": "Xschem supports hierarchical and parameterized designs so circuits can be reused. It can generate SPICE, Verilog and VHDL netlists from schematics."
+            },
+            "siliconcompiler": {
+              "zh": "项目支持分布式执行，仓库提供了配置和运行设计流程的示例。开发者可以用 Python 描述要运行的任务。",
+              "en": "The project supports distributed execution and includes examples for configuring and running design flows. Developers can describe the tasks in Python."
+            },
+            "openram": {
+              "zh": "把一块 SRAM 放进芯片，布局工具需要知道它占多少空间，时序分析工具则要知道读写操作会用多长时间。OpenRAM 为同一块存储器生成这些不同用途的文件。\n\n2016 年 ICCAD 邀请论文介绍了编译器如何支持不同的容量、配置和工艺。项目文档还列出了可供布局布线使用的模型，以及供功耗分析使用的数据。",
+              "en": "To place an SRAM block on a chip, a layout tool needs its dimensions. A timing tool needs to know how long reads and writes take. OpenRAM generates these different views of the same memory.\n\nThe invited paper at ICCAD 2016 describes support for different sizes, configurations and technologies. The project also lists models for placement and routing and data for power analysis."
+            },
+            "martin-schoeberl": {
+              "zh": "Schoeberl 在 2023 年分享了用 Chisel 运行 Tiny Tapeout 示例的经历。2025 年 2 月，他和 Luca Pezzarossa 在 DTU 举办了四小时的动手工作坊，有 80 多人参加。",
+              "en": "Schoeberl described getting a Tiny Tapeout example running in Chisel in 2023. In February 2025 he and Luca Pezzarossa organized a four-hour workshop at DTU that drew more than 80 participants."
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version."
+            },
+            "yosyshq": {
+              "zh": "团队的公开项目包括用于形式验证的 SBY。Yosys 用户组还曾预告一场演示，介绍面向 OpenLane 流程的等价性检查工具。",
+              "en": "Its public projects include SBY for formal verification. The Yosys user group also announced a demonstration of an equivalence checker for OpenLane flows."
+            },
+            "mohamed-shalan": {
+              "zh": "项目的贡献者名单区分了 OpenLane 和后续的 LibreLane。开罗美国大学开源硬件实验室还将 Shalan 列为开源可测试性设计工具 Fault 论文的作者之一。",
+              "en": "The contributor list distinguishes OpenLane and its successor LibreLane. The AUC Open Source Hardware Lab also credits Shalan as a coauthor of a paper on Fault, an open design-for-test tool."
+            },
+            "basilisk": {
+              "zh": "芯片配备全数字 HyperRAM 控制器、USB 1.1 和 VGA 接口。论文介绍了把 SystemVerilog 转成 Verilog、用 Yosys 综合并用 OpenROAD 完成布局布线的方法。\n\n项目早期代号为 Iguana，仓库仍沿用 iguana_chip 作为顶层设计名。这里记录的是 2024 年的设计和流片报告。后续上电测试需单独核对。",
+              "en": "The chip includes a digital HyperRAM controller, USB 1.1 and VGA. The paper describes converting SystemVerilog to Verilog, synthesizing with Yosys and using OpenROAD for placement and routing.\n\nIguana was the working name. The repository still uses iguana_chip for the top-level design. This entry covers the 2024 design and tapeout report. Subsequent bring-up results require separate evidence."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "design-flow-reports",
+          "base": 0,
+          "versions": {
+            "facts": "60daf9a9abbc49f1ebfea62e47da0e5eec5aa5f0dac98f5c9312c09bf0ecd1d0",
+            "zh": "7de794ff02eab911ca012c91c8d16e4679d2870b6b051a554f996a14c1be302b",
+            "en": "bfad059f426b11089ee8c43bb4c95d70098285a8559cb42d86521470c3dbf149",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T06:42:42Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "xschem-waves-article",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/StefanSchippers/xschem"
+            },
+            {
+              "id": "openroad-dpo-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-access-video-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "misato-openlane-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/olofk"
+            },
+            {
+              "id": "sc-stars-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/siliconcompiler"
+            },
+            {
+              "id": "sc-090-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/siliconcompiler"
+            },
+            {
+              "id": "sc-finfet-report-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/siliconcompiler"
+            },
+            {
+              "id": "openroad-ucsc-plan-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openram-home-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Processing_Unit"
+            },
+            {
+              "id": "iic-browser-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/keropiyo_"
+            },
+            {
+              "id": "chipathon-m1-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/maple0705"
+            },
+            {
+              "id": "iic-simulation-issue-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Sadakata_Lab"
+            },
+            {
+              "id": "tinyml-mcu-plan-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "iitg-openroad-notice-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "basilisk-munich-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "basilisk-bruges-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "xschem-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dtu-workshop-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "schoeberl-chisel",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop"
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-org",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-meetup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/YosysHQ"
+            },
+            {
+              "id": "librelane-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "basilisk-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "D02 校样 e93aa4ac。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 18 行，保留用户生成结果、工具试用与仿真报错，明确未具名的第三方流片消息以及预告性质。频率与面积并未认定为回片实测。"
+        }
+      }
+    ],
+    "reason": "D02 校样 e93aa4ac 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "bf5ba83fc064564828340fb3fc5ac7c772f6491f02d5082285d1997f0057f23a"
+}

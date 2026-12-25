@@ -2481,3 +2481,204 @@
     zh: "预览方案让 FuseSoC 继续管理 IP 库，再通过 SiliconCompiler 接入更多芯片实现流程。"
     en: "The preview kept IP library management in FuseSoC and used SiliconCompiler to reach additional ASIC implementation flows."
   sources: ["fusesoc-sc-preview-post"]
+
+- id: openroad-dpo
+  on: "2021-12-30"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda"]
+  title: {"zh":"OpenROAD 合入详细布局优化器","en":"OpenROAD merges a detailed placement optimizer"}
+  summary:
+    zh: "项目组感谢滑铁卢大学的 Andrew Kennings 教授贡献详细布局优化器，并确认代码已合入主分支。"
+    en: "The project credited Andrew Kennings of the University of Waterloo for the detailed placement optimizer and confirmed its merge into the main development branch."
+  sources: ["openroad-dpo-post"]
+
+- id: openroad-access-video
+  on: "2022-01-11"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda", "community"]
+  related: ["openlane"]
+  title: {"zh":"OpenROAD 分享开放设计工具解说视频","en":"OpenROAD shares an explainer on open design tools"}
+  summary:
+    zh: "团队推荐了 Asianometry 介绍 OpenROAD 和 OpenLane 的视频，关注设计成本和工具获取问题。"
+    en: "The team recommended an Asianometry video on OpenROAD and OpenLane that addressed cost and access to tools."
+  sources: ["openroad-access-video-post"]
+
+- id: misato-openlane
+  on: "2022-01-20"
+  kind: "release"
+  entity: "openlane"
+  topics: ["eda", "processor"]
+  title: {"zh":"Olof Kindgren 在 OpenLane 中试用 Misato 内核","en":"Olof Kindgren tries the Misato core in OpenLane"}
+  summary:
+    zh: "Kindgren 报告使用 FuseSoC 和 Edalize，将用 Amaranth 编写的 RISC-V 设计交给 OpenLane 和 SKY130 流程处理。"
+    en: "Kindgren reported using FuseSoC and Edalize to pass an Amaranth RISC-V design through OpenLane with SKY130."
+  sources: ["misato-openlane-post"]
+
+- id: xschem-waves
+  on: "2022-02-01"
+  kind: "release"
+  entity: "xschem"
+  topics: ["eda"]
+  title: {"zh":"Xschem 支持在原理图内查看波形","en":"Xschem adds waveform viewing in schematics"}
+  summary:
+    zh: "文章介绍了如何直接查看 SPICE 仿真波形，并将曲线选择、位置和颜色随原理图保存。"
+    en: "The article shows how to view SPICE waveforms directly and save trace selection, position and colors with the schematic."
+  sources: ["xschem-waves-article"]
+
+- id: sc-stars
+  on: "2022-03-12"
+  kind: "release"
+  entity: "siliconcompiler"
+  topics: ["eda", "community"]
+  title: {"zh":"SiliconCompiler 报告 GitHub 星标数达到 400","en":"SiliconCompiler reports 400 GitHub stars"}
+  summary:
+    zh: "这是团队在 2022 年 3 月公布的仓库星标数，统计对象是平台上的关注标记。"
+    en: "The figure counts GitHub stars as reported by the team in March 2022."
+  sources: ["sc-stars-post"]
+
+- id: sc-090
+  on: "2022-05-21"
+  kind: "release"
+  entity: "siliconcompiler"
+  topics: ["eda"]
+  title: {"zh":"SiliconCompiler 发布 0.9.0 更新公告","en":"SiliconCompiler announces version 0.9.0"}
+  summary:
+    zh: "项目组公布版本号和通过 pip 更新软件包的方法。日期采用公告的东八区日期。"
+    en: "The project announced the version and explained how to update the package using pip. The date follows the post in UTC+8."
+  sources: ["sc-090-post"]
+
+- id: sc-finfet-report
+  on: "2022-08-16"
+  kind: "results"
+  entity: "siliconcompiler"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"SiliconCompiler 转述第三方 FinFET 流片消息","en":"SiliconCompiler relays a third-party FinFET tapeout report"}
+  summary:
+    zh: "项目账号称有外部团队使用该工具完成流片，未给出团队名称、具体节点或实测结果。日期为发帖日。"
+    en: "The project account reported a tapeout by an outside team without identifying the team, the exact node or test results. The date marks the post."
+  sources: ["sc-finfet-report-post"]
+
+- id: openroad-ucsc-plan
+  on: "2022-09-28"
+  kind: "plan"
+  entity: "openroad"
+  topics: ["eda", "education"]
+  title: {"zh":"OpenROAD 预告工具将用于加州大学圣克鲁兹分校的课程","en":"OpenROAD previews use in UC Santa Cruz extension courses"}
+  summary:
+    zh: "团队称硅谷继续教育课程将使用 OpenROAD 教授物理设计和时序分析。"
+    en: "The team said Silicon Valley Extension courses would use OpenROAD to teach physical design and timing analysis."
+  sources: ["openroad-ucsc-plan-post"]
+
+- id: openram-home
+  on: "2022-10-16"
+  kind: "release"
+  entity: "openram"
+  topics: ["eda", "community"]
+  title: {"zh":"开发者比较两种容量的 SKY130 存储器","en":"A developer compares two SKY130 memory configurations"}
+  summary:
+    zh: "@Processing_Unit 报告 16 KB 配置的面积约为 3.5 mm²，频率约为 67 MHz，2 KB 配置对应 0.4 mm² 和 120 MHz。原帖未提供硅片测试证据。"
+    en: "@Processing_Unit reported about 3.5 mm² and 67 MHz for the 16 KB configuration, compared with 0.4 mm² and 120 MHz for 2 KB. The post did not provide silicon measurements."
+  sources: ["openram-home-post"]
+
+- id: chisel-tt-example
+  on: "2023-07-13"
+  kind: "release"
+  entity: "martin-schoeberl"
+  topics: ["education", "eda"]
+  title: {"zh":"Martin Schoeberl 跑通 Chisel 版 Tiny Tapeout 示例","en":"Martin Schoeberl runs a Tiny Tapeout example in Chisel"}
+  summary:
+    zh: "Schoeberl 介绍了对 Matt Venn 示例的改写，并分享了实现链接。该帖只说明示例已运行。"
+    en: "Schoeberl described adapting an example from Matt Venn and shared the implementation. The post documents running the example."
+  sources: ["schoeberl-chisel"]
+
+- id: iic-browser
+  on: "2023-07-17"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "community"]
+  related: ["xschem"]
+  title: {"zh":"Chipathon 参与者在浏览器中启动设计工具","en":"A Chipathon participant launches design tools in a browser"}
+  summary:
+    zh: "@keropiyo_ 使用 IIC-OSIC-TOOLS 容器启动了 Xschem 和 KLayout。"
+    en: "@keropiyo_ used the IIC-OSIC-TOOLS container to start Xschem and KLayout."
+  sources: ["iic-browser-post"]
+
+- id: chipathon-m1
+  on: "2023-07-23"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "community"]
+  title: {"zh":"开发者为 Chipathon 配置 M1 Mac","en":"A developer sets up an M1 Mac for the Chipathon"}
+  summary:
+    zh: "@maple0705 介绍了日本团队的组建，称已完成本地环境配置，并希望尝试锁相环设计。"
+    en: "@maple0705 described a Japanese team forming, reported completing the local setup and expressed interest in designing a PLL."
+  sources: ["chipathon-m1-post"]
+
+- id: yosys-users-preview
+  on: "2023-08-18"
+  kind: "plan"
+  entity: "yosyshq"
+  topics: ["eda", "education"]
+  title: {"zh":"Yosys 用户组预告等价性检查演示","en":"Yosys user group previews an equivalence checking demo"}
+  summary:
+    zh: "主办方计划于 9 月 7 日演示面向 OpenLane 流程的新工具，并邀请参加者自带设计。"
+    en: "The organizers planned a September 7 demonstration of a new tool for OpenLane flows and invited attendees to bring their own designs."
+  sources: ["yosys-meetup"]
+
+- id: iic-simulation-issue
+  on: "2023-08-24"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "community"]
+  related: ["xschem"]
+  title: {"zh":"Sadakata Lab 报告仿真绘图错误","en":"Sadakata Lab reports a simulation plotting error"}
+  summary:
+    zh: "作者在容器环境中用 Xschem 绘制了原理图，但在尝试绘制仿真输出时遇到错误。"
+    en: "The author drew a schematic in Xschem inside the container and encountered an error when trying to plot simulation output."
+  sources: ["iic-simulation-issue-post"]
+
+- id: tinyml-mcu-plan
+  on: "2023-10-24"
+  kind: "plan"
+  entity: "mohamed-shalan"
+  topics: ["eda", "education"]
+  title: {"zh":"Efabless 预告定制微控制器讲座","en":"Efabless announces a talk on custom microcontrollers"}
+  summary:
+    zh: "Efabless 计划于 10 月 31 日由 Mohamed Shalan 介绍面向人工智能应用的低成本微控制器设计。"
+    en: "Efabless scheduled an October 31 talk by Mohamed Shalan on low-cost microcontroller design for AI applications."
+  sources: ["tinyml-mcu-plan-post"]
+
+- id: iitg-openroad-notice
+  on: "2024-01-12"
+  kind: "plan"
+  entity: "openroad"
+  topics: ["eda", "education"]
+  title: {"zh":"OpenROAD 发布 IITG 工作坊报名提醒","en":"OpenROAD shares a registration reminder for the IITG workshop"}
+  summary:
+    zh: "公告列出的活动日期为 1 月 17 日至 24 日，安排包括低成本芯片设计讲座、实验和专家报告。"
+    en: "The announcement listed January 17 to 24 for talks on low-cost chip design, hands-on labs and expert presentations."
+  sources: ["iitg-openroad-notice-post"]
+
+- id: basilisk-munich
+  on: "2024-06-26"
+  kind: "release"
+  entity: "basilisk"
+  topics: ["eda", "processor"]
+  title: {"zh":"PULP 团队在慕尼黑展示 Basilisk 海报","en":"PULP presents a Basilisk poster in Munich"}
+  summary:
+    zh: "团队在 RISC-V 峰会介绍如何使用开放设计工具实现能运行 Linux 的系统芯片。"
+    en: "At the RISC-V Summit, the team presented its work using open tools to implement a Linux-capable SoC."
+  sources: ["basilisk-munich-post"]
+
+- id: basilisk-bruges
+  on: "2024-09-11"
+  kind: "release"
+  entity: "basilisk"
+  topics: ["eda", "processor"]
+  title: {"zh":"PULP 分享布鲁日 ESSERC 报告资料","en":"PULP shares material from ESSERC in Bruges"}
+  summary:
+    zh: "报告以 Basilisk 为例讨论开放数字设计流程能否广泛用于芯片开发。日期为分享资料的时间。"
+    en: "The talk used Basilisk to examine prospects for wider adoption of open digital design flows. The date marks the release of the slides."
+  sources: ["basilisk-bruges-post"]

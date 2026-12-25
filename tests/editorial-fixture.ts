@@ -15,6 +15,7 @@ export function fixture() {
     'editorial/batches.yaml',
     'editorial/glossary.yaml',
     'tools/archive.ts',
+    'tools/tapeouts.ts',
     'schemas/archive.ts',
     'tsconfig.json',
     'astro.config.mjs',

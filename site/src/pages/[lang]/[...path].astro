@@ -4,6 +4,8 @@ import { archive, events, reports } from '../../lib/catalog';
 import { nav, grades } from '../../lib/i18n';
 import Frame from '../../components/Frame.astro';
 import { published } from '../../lib/edition';
+import Tapeouts from '../../components/Tapeouts.astro';
+import TapeoutDetail from '../../components/TapeoutDetail.astro';
 import Resources from '../../components/Resources.astro';
 import Home from '../../components/Home.astro';
 import Browse from '../../components/Browse.astro';
@@ -20,6 +22,7 @@ export function getStaticPaths() {
     return [
       page('resources',lang==='zh'?'订阅与数据下载':'Feeds & downloads'),
       ...Object.entries(nav).map(([key,label])=>page(key==='home'?'':key,label[lang])),
+      ...archive.tapeouts.map(r=>page('tapeouts/'+r.id,r.name,r.id)),
       ...archive.entities.map(p=>page('wiki/'+p.id,p.name[lang],p.id)),
       ...events.map(e=>page('events/'+e.id,e.title[lang],e.id)),
       ...reports.map(n=>page('news/'+n.id,n.title[lang],n.id)),
@@ -30,7 +33,8 @@ const {lang,path,title,id}=Astro.props;
 const zh=lang==='zh';
 ---
 <Frame {lang} {path} {title}>
-  {!path ? <Home {lang}/> : path==='resources' ? <Resources {lang}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
+  {!path ? <Home {lang}/> : path==='resources' ? <Resources {lang}/> :
+    path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
       <h1>{zh?'资料来源':'Sources'}</h1>
       <p class="lead">{zh?'等级表示资料来自哪里，查阅状态表示编辑是否已打开原文核对。':'Grades describe where the evidence comes from. The check mark indicates that the source was consulted.'}

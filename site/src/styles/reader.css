@@ -6,6 +6,11 @@
   --paper: #fdfefc;
   --wash: #f2f7f4;
 }
+.facts dd .run-link { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 540px) {
+  html[lang="en"] .head nav { gap: 6px; }
+  html[lang="en"] .head nav a { font-size: clamp(11px, 3.2vw, 14px); }
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -35,11 +40,13 @@ html:has(dialog[open]) {
 body {
   overflow-wrap: anywhere;
 }
+html[lang="en"] .head { gap: clamp(16px, 2vw, 32px); }
 .head {
   gap: clamp(24px, 4.8vw, 70px);
 }
 nav {
-  gap: clamp(22px, 2.55vw, 40px);
+  gap: clamp(12px, 2vw, 33px);
+  white-space: nowrap;
 }
 nav a {
   min-height: 100%;
@@ -816,7 +823,7 @@ nav a {
 .sources li {
   scroll-margin-top: 24px;
 }
-@media (max-width: 1150px) {
+@media (max-width: 1220px) {
   .launch-search {
     min-width: 0;
   }
@@ -887,7 +894,7 @@ nav a {
   }
 }
 @media (max-width: 890px) {
-  .head {
+  html[lang="en"] .head, .head {
     gap: 0;
   }
 }

@@ -1,0 +1,39 @@
+import type { Language } from '../../../schemas/archive';
+import type { RunRecord } from '../../../tools/tapeouts';
+import { windowState } from './browse';
+
+export const runLabels = {
+  submitted: { zh: '已提交', en: 'Submitted' },
+  cancelled: { zh: '已取消', en: 'Cancelled' },
+  host: { zh: '母批次', en: 'Host' },
+  open: { zh: '开放投稿', en: 'Open' },
+  deadline: { zh: '今日截止', en: 'Due today' },
+  upcoming: { zh: '即将开放', en: 'Upcoming' },
+  closed: { zh: '已截止', en: 'Closed' },
+  schedule: { zh: '征集日程', en: 'Listed call' },
+};
+export type RunState = keyof typeof runLabels;
+
+export function displayState(status: RunRecord['run']['status'], opens: string, deadline: string, today: string): RunState {
+  if (status !== 'open') return status;
+  return today ? windowState(opens, deadline, today) : 'schedule';
+}
+
+// Group by published shuttle codes, without inferring a foundry or process.
+export function series({run, host}: RunRecord) {
+  const code = (host ?? run).name.match(/^(CI-|IHP-|WS-|w\.s |Google MPW)/)?.[1];
+  switch (code) {
+    case 'CI-': return 'CI';
+    case 'IHP-': return 'IHP';
+    case 'w.s ':
+    case 'WS-': return 'WS';
+    case 'Google MPW': return 'Google MPW';
+    default: return '';
+  }
+}
+
+export function processLabel({run}: RunRecord, lang: Language) {
+  if (run.process) return run.process;
+  if (run.status === 'host') return lang === 'zh' ? '不适用' : 'N/A';
+  return lang === 'zh' ? '未注明' : 'Unknown';
+}

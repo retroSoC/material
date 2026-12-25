@@ -1,9 +1,11 @@
+import { tapeoutIndex } from '../../../tools/tapeouts';
 import { loadArchive } from '../../../tools/archive';
 import type { Milestone, Report } from '../../../schemas/archive';
 
 // Vite tracks each source file, including edits while the local preview runs.
 const yamlFiles = import.meta.glob<string>('/data/*.yaml', { eager: true, query: '?raw', import: 'default' });
 export const archive = loadArchive((file) => yamlFiles['/' + file]);
+export const shuttles = tapeoutIndex(archive);
 export const events = [...archive.events].sort((a, b) => b.on.localeCompare(a.on));
 export const source = (id: string) => archive.sources.find((s) => s.id === id)!;
 export const project = (id: string) => archive.entities.find((p) => p.id === id)!;

@@ -12,10 +12,9 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
   {calls.map(run=>{
     const call=run.call!;
     const ref=source(call.source);
-    const event=archive.events.find(e=>e.shuttle===run.id);
     return <article class="run-call" data-open={call.opens} data-deadline={call.deadline}>
       <div class="call-status"><span class="led"></span><span data-window>{zh?'官方日程':'Listed window'}</span><span>{archive.tapeouts.find(t=>t.id===run.parent)?.name ?? run.process}</span></div>
-      <h3>{event?<a href={href(lang,'events/'+event.id)}>{run.name}</a>:run.name}</h3>
+      <h3><a href={href(lang,'tapeouts/'+run.id)}>{run.name}</a></h3>
       <p><Icon name="calendar" size={16}/>{zh?'投稿截止':'Deadline'} <time datetime={call.deadline}>{formatDate(call.deadline,lang)}</time></p>
       <div class="call-bottom">
         <small>{zh?'核对于':'Checked'} {call.asOf}</small>

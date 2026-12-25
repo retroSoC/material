@@ -24,7 +24,7 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
     <ReportList lang={lang} items={reports.slice(0,4)}/>
   </Section>
   <div>
-    <Section title={zh?'流片机会':'Open shuttles'} icon="chip">
+    <Section title={zh?'流片机会':'Open shuttles'} icon="chip" more={zh?'全部批次':'All runs'} href={href(lang,'tapeouts')}>
       <OpenRuns {lang}/>
     </Section>
     <Section title={zh?'历史里程碑':'Milestones'} icon="milestone" more={zh?'时间线':'Timeline'} href={href(lang,'timeline')}>

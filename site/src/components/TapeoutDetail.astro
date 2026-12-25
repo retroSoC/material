@@ -1,0 +1,70 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, participants, shuttles, source } from '../lib/catalog';
+import { href, nav, formatDate } from '../lib/i18n';
+import { series, processLabel } from '../lib/shuttles';
+import EventList from './EventList.astro';
+import ProjectList from './ProjectList.astro';
+import ReportList from './ReportList.astro';
+import SourceList from './SourceList.astro';
+import Section from './Section.astro';
+import Icon from './Icon';
+import RunStatus from './RunStatus.astro';
+import '../styles/tapeouts.css';
+
+interface Props { lang: Language; id: string }
+const {lang,id} = Astro.props;
+const zh=lang==='zh';
+const row=shuttles.find(t=>t.run.id===id)!;
+const {run,host,children,events,reports,metric,sources}=row;
+const projects=archive.entities.filter(p=>events.some(e=>participants(e).includes(p.id)));
+const unknown=zh?'未注明':'Unknown';
+const call=run.call;
+---
+<article class="detail run-detail">
+  <div class="detail-actions">
+    <a class="crumb" href={href(lang,'tapeouts')}><Icon name="back" size={17}/><span>{nav.tapeouts[lang]}</span></a>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+  </div>
+  <div class="detail-grid">
+    <div class="story">
+      <div class="eyebrow"><Icon name="chip" size={18}/>{zh?'流片批次':'Shuttle record'}</div>
+      <div class="run-title"><h1>{run.name}</h1><RunStatus {run} {lang}/></div>
+      <dl class="facts">
+        <div><dt>{zh?'平台系列':'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>
+        {host && <div><dt>{zh?'母批次':'Host shuttle'}</dt>
+          <dd><a class="run-link" href={href(lang,'tapeouts/'+host.id)}>{host.name} ↗</a></dd></div>}
+        {run.status!=='host' && <div><dt>{zh?'工艺':'Process'}</dt><dd>{processLabel(row,lang)}</dd></div>}
+        {run.status==='submitted' && <div><dt>{zh?'投稿项目':'Submissions'}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
+        {run.status==='host' && <div><dt>{zh?'已收录子批次':'Listed child runs'}</dt><dd>{children.length}</dd></div>}
+      </dl>
+      {run.status==='submitted' && <p class="run-info">{zh?'已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。':'Submission records a design handoff. Fabrication, chip delivery and testing each require separate evidence.'}</p>}
+      {run.status==='cancelled' && <p class="run-info">{zh?'此批次已取消。投稿意向不计入实际投稿或完成流片。':'This run was cancelled. Proposals do not count as submissions or completed tapeouts.'}</p>}
+      {call && <section class="run-window">
+        <h2>{zh?'投稿窗口':'Submission window'}</h2>
+        <p><time datetime={call.opens}>{formatDate(call.opens,lang)}</time> – <time datetime={call.deadline}>{formatDate(call.deadline,lang)}</time></p>
+        <p>{zh?'日程核对于 ':'Schedule checked '}{formatDate(call.asOf,lang)} · <a class="run-link" href={source(call.source).url}>{zh?'查看官方日程':'Official schedule'} ↗</a></p>
+      </section>}
+      {children.length>0 && <Section icon="layers" title={zh?'子批次':'Child runs'}>
+        <ul class="run-children">{children.map(child=><li>
+          <a class="run-link" href={href(lang,'tapeouts/'+child.id)}>{child.name}<Icon name="arrow" size={17}/></a>
+          <RunStatus run={child} {lang}/>
+        </li>)}</ul>
+      </Section>}
+      {events.length>0 && <Section icon="clock" title={zh?'关联事件':'Related events'}>
+        <EventList {lang} items={events} expanded/>
+      </Section>}
+      {reports.length>0 && <Section icon="feed" title={zh?'相关报道':'Related coverage'}>
+        <ReportList {lang} items={reports}/>
+      </Section>}
+    </div>
+    <aside>
+      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
+        <ProjectList items={projects} {lang}/>
+      </Section>}
+      <Section icon="source" title={zh?'批次来源':'Shuttle sources'} more={zh?'等级说明':'Grades'} href={href(lang,'sources')}>
+        <SourceList items={sources.map(source)} {lang}/>
+      </Section>
+    </aside>
+  </div>
+</article>

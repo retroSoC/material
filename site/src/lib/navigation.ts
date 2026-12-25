@@ -1,3 +1,4 @@
+import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
 import { href, nav } from './i18n';
 import type { Language } from '../../../schemas/archive';
@@ -13,6 +14,23 @@ const allowed = (value: string | null): value is Section => sections.some((s) =>
 
 function linkContext() {
   const { searchParams, hash } = new URL(location.href);
+  if (document.querySelector('.run-index, .run-detail')) {
+    const params = runParams(searchParams).toString();
+    const translated = new URL(peer);
+    translated.search = params;
+    translated.hash = hash;
+    language.href = translated.href;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.run-detail .crumb, .run-detail .run-link')) {
+      const target = new URL(link.href);
+      if (target.origin !== location.origin) continue;
+      target.search = params;
+      if (params && link.classList.contains('crumb')) {
+        target.hash = 'run-' + location.pathname.split('/').at(-2);
+      }
+      link.href = target.href;
+    }
+    return;
+  }
   const query = listParams(searchParams);
   const from = searchParams.get('from');
   const anchor = searchParams.get('at');
@@ -49,6 +67,8 @@ function linkContext() {
     link.href = target.href;
   }
 }
+
+if (document.querySelector('.run-index, .run-detail')) setupRuns(lang);
 
 if (view && form) {
   const entries = Array.from(view.querySelectorAll<HTMLElement>('[data-entry]'), (node) => ({

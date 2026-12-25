@@ -1,0 +1,105 @@
+{
+  "batch": "open-silicon-systems",
+  "base": 0,
+  "versions": {
+    "facts": "427371aeaaaf8c7fc07828f3840ed5d0602528eb2e5e251b52773d02ff324045",
+    "zh": "973718f9431fa49f9cf92a3406f0e3a687b759d8121041e136e71fb480bc544b",
+    "en": "9e5dbba9d1f39db14e33f28593e138a853cfb8636fac567a45c1513c4fff9652",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T02:01:37Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "ot-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ot-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ot-discrete",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ot-integrated",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ot-commercial",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ot-coverage",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/lowRISC"
+    },
+    {
+      "id": "hazard3-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "hazard3-metadata",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "hazard3-pico",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "core-v-orders",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "core-v-manual",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ysyx-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ucas-linux",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A14 校样 6709b5bb。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 OpenTitan 两份公告及历史页，投片月份存疑，仅保留年份。区分果壳版图提交、Hazard3 建库、套件订购和商业可用，并保留嵌入式 FPGA 的许可例外。"
+}

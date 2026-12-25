@@ -32,7 +32,11 @@ describe('bilingual browsing', () => {
   });
   it('requires a single linked occurrence to satisfy all selected filters', () => {
     expect(find('wiki', 'year=2019&project=ysyx&region=cn&milestone=1')).toEqual(['ysyx']);
-    expect(find('wiki', 'year=2019&topic=fabrication')).not.toContain('ysyx');
+    expect(find('timeline', 'year=2019&topic=fabrication')).toContain('ysyx-guoke');
+    expect(find('wiki', 'year=2019&topic=fabrication')).toContain('ysyx');
+    // The 2020 results and the 2019 layout submission are different occurrences.
+    expect(find('wiki', 'year=2020&topic=education')).toContain('ysyx');
+    expect(find('wiki', 'year=2020&topic=fabrication')).not.toContain('ysyx');
     expect(find('timeline', 'topic=pdk&milestone=1')).toContain('sky130-launch');
     expect(find('wiki', 'type=person&project=open-mpw')).toEqual(['tim-ansell']);
     expect(find('wiki', 'q=一生一芯')).toContain('ysyx');

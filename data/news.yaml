@@ -781,3 +781,43 @@
   summary:
     zh: "论文记录了布局布线和后续修复，并列出流片前仍需完成的检查。"
     en: "The paper reports placement, routing and subsequent repairs and lists checks still needed before tapeout."
+
+- id: ot-launch-news
+  source: "ot-intro"
+  events: ["opentitan-announcement"]
+  title: {"zh":"OpenTitan 将硅信任根设计开放给设备厂商","en":"OpenTitan opens up root-of-trust design for device makers"}
+  summary:
+    zh: "Google 介绍了项目的应用场景。服务器主板、网卡和路由器等设备都可利用信任根检查启动过程。"
+    en: "Google outlined how devices such as server motherboards, network cards and routers could use a root of trust to check integrity at boot."
+
+- id: core-v-board-news
+  source: "core-v-orders"
+  events: ["core-v-orders-open"]
+  title: {"zh":"从 CV32E40P 内核到可订购的开发板","en":"From a CV32E40P core to a board developers could order"}
+  summary:
+    zh: "OpenHW 把处理器、板卡和软件工具整合为开发套件。手册说明了微控制器中哪些 RTL 可以复用。"
+    en: "OpenHW brought a processor, a board and software tools together in one kit. The hardware manual identifies which parts of the microcontroller RTL are available for reuse."
+
+- id: ot-integration-news
+  source: "ot-integrated"
+  events: ["ot-environment", "opentitan-tapeout"]
+  title: {"zh":"OpenTitan 从独立芯片走向 SoC 集成","en":"OpenTitan moves from a discrete chip to SoC integration"}
+  summary:
+    zh: "在独立芯片投片后，合作伙伴公布了内嵌安全执行环境的早期版本，让设计团队可以在自己的系统中集成信任根。"
+    en: "After the discrete chip taped out, the partners released an early embedded secure execution environment so teams could integrate a root of trust into their own systems."
+
+- id: ot-commercial-news
+  source: "ot-commercial"
+  events: ["opentitan-available"]
+  title: {"zh":"OpenTitan 联盟报告已取得经过验证的芯片","en":"OpenTitan partners report validated chips in hand"}
+  summary:
+    zh: "联盟以芯片验证结果为依据宣布商业可用。lowRISC 随后分享了 IEEE Spectrum 对这一进展的报道。"
+    en: "The coalition cited chip validation in announcing commercial availability. lowRISC later shared IEEE Spectrum’s coverage of the milestone."
+
+- id: hazard3-pico-news
+  source: "hazard3-pico"
+  events: ["hazard3-pico-report"]
+  title: {"zh":"Pico 2 的 RISC-V 内核从何而来","en":"Where the RISC-V core in the Pico 2 came from"}
+  summary:
+    zh: "Luke Wren 讲述了业余项目与 RP2350 的联系。开发者可以直接查阅 Hazard3 的设计文件。"
+    en: "Luke Wren traced the connection between his spare-time project and the RP2350. Developers can inspect the Hazard3 design files themselves."

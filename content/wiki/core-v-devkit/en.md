@@ -1,0 +1,1 @@
+The board carries a chip fabricated on GlobalFoundries’ 22FDX process. It combines a CV32E40P core, memory, peripherals and an embedded FPGA from QuickLogic. The manual excludes that FPGA from the RTL released under Solderpad 2.1.

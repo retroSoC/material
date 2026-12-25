@@ -17,6 +17,7 @@
 | [A11](../editorial/reviews/university-labs.json) | [14](../editorial/history/000014.json) | 16 | 4 | 15 | 9 | 18 | 510 |
 | [A12](../editorial/reviews/llm-hardware-studies.json) | [15](../editorial/history/000015.json) | 12 | 6 | 8 | 8 | 10 | 498 |
 | [A13](../editorial/reviews/design-agent-studies.json) | [16](../editorial/history/000016.json) | 11 | 6 | 9 | 8 | 12 | 487 |
+| [A14](../editorial/reviews/open-silicon-systems.json) | [17](../editorial/history/000017.json) | 10 | 3 | 9 | 5 | 11 | 477 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -138,3 +139,11 @@
 - 第 901、1060、1142、1145 行。按 arXiv 的首版日期记录 [AnalogCoder](https://arxiv.org/abs/2405.14918) 和 [AnalogCoder-Pro](https://arxiv.org/abs/2508.02518)。将 [VerilogEval 后续实验](https://arxiv.org/abs/2408.11053)与 [OpenLLM-RTL](https://arxiv.org/abs/2503.15112) 关联到原有基准，分别列出任务、样本数和训练集规模。
 - 第 1642、1884 行。用 [AION 设计页](https://tinytapeout.com/chips/ttihp26b/tt_um_aion)对照[论文](https://arxiv.org/abs/2612.07261)所述流片。面积与线长来自版图比较，未据此宣称回片实测。[ReLay](https://arxiv.org/abs/2611.25328) 的 API 成本降幅限定在论文实验内。
 - 第 93、1469、1475、1773、1927 行。对照[布局实验全文](https://arxiv.org/html/2612.35488v1)、作者说明与社区讨论，限定工艺角、设计与对照设置。[NPU 设计报告](https://arxiv.org/abs/2612.36377)的标称条件收敛与流片签核分列。
+
+## A14　处理器、芯片项目与社区活动 · 2019–2024（1/2）
+
+校样 6709b5bb 核对了 13 个出处。
+
+- 第 28、52、300、726、939、942 行。[Google 公告](https://opensource.googleblog.com/2019/11/opentitan-open-sourcing-transparent.html)注明首次公开时间。[项目历史](https://opentitan.org/history/)将 Earl Grey 投片标题放在 11 月，[集成版公告](https://lowrisc.org/news/opentitan-partnership-announces-first-public-secure-execution-environment-for-integrated/)与[商业可用公告](https://lowrisc.org/news/opentitan-commercial-availability/)均称 6 月。投片仅记年份，分别记录 RTL 冻结和集成版发布。lowRISC 分享报道的日期按原资料的东八区口径。
+- 第 30 行。复用[国科大回顾](https://news.ucas.ac.cn/kyrw/aecc101ef2054a1d849a1d10f479e5e0.htm)与一生一芯条目。记录 COOSCA 1.0 版图提交，说明后来的果壳命名。
+- 第 472、839、945 行。[Hazard3 仓库创建](https://api.github.com/repos/Wren6991/Hazard3)与[Pico 2 技术文章](https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/)分列。按公告正文记录 CORE-V 开放订购，依据[开发板手册](https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html)标明嵌入式 FPGA 的许可例外。

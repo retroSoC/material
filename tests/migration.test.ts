@@ -90,6 +90,9 @@ describe('lossless intake', () => {
     expect(at(23).targets).not.toEqual(at(42).targets);
     expect(at(300).targets).toEqual(['opentitan-announcement']);
     expect(at(726).targets).toEqual(['opentitan-freeze', 'opentitan-tapeout']);
+    expect(entry('opentitan-freeze').date).toBe('2023-06');
+    expect(entry('opentitan-tapeout').date).toBe('2023');
+    expect(at(726)).toMatchObject({ date: { raw: expect.stringContaining('2023-11') } });
     expect(at(409).targets).toEqual(['yanqihu-tapeout', 'yanqihu-return']);
     expect(at(409)).toMatchObject({
       continent: '亚洲',

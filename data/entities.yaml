@@ -822,3 +822,32 @@
     zh: "研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。"
     en: "The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure."
   sources: ["npu-conversation"]
+
+- id: opentitan
+  kind: "project"
+  name: {"zh":"OpenTitan","en":"OpenTitan"}
+  aliases: ["Earl Grey", "硅信任根", "Silicon root of trust"]
+  intro:
+    zh: "OpenTitan 将硅信任根设计用于独立芯片和更大系统中的安全执行环境。"
+    en: "OpenTitan provides a silicon root of trust both as a discrete chip and within a larger system."
+  sources: ["ot-history", "ot-intro", "ot-discrete", "ot-integrated", "ot-commercial"]
+
+- id: hazard3
+  kind: "project"
+  name: {"zh":"Hazard3","en":"Hazard3"}
+  aliases: ["Hazard 3", "RP2350", "Pico 2"]
+  intro:
+    zh: "Luke Wren 设计的三级流水线 RISC-V 内核，用于树莓派 RP2350。"
+    en: "Luke Wren’s three-stage RISC-V core powers part of Raspberry Pi’s RP2350."
+  disclosure: {"version":"Hazard3","layers":[{"layer":"rtl","access":"open","source":"hazard3-source"}]}
+  sources: ["hazard3-source", "hazard3-metadata", "hazard3-pico"]
+
+- id: core-v-devkit
+  kind: "project"
+  name: {"zh":"CORE-V MCU 开发套件","en":"CORE-V MCU DevKit"}
+  aliases: ["CORE-V MCU", "CV32E40P"]
+  intro:
+    zh: "OpenHW 社区将 RISC-V 微控制器、开发板和基于 Eclipse 的软件工具整合为一套开发环境。"
+    en: "The OpenHW community paired a RISC-V microcontroller and development board with Eclipse-based software tools."
+  disclosure: {"version":"CORE-V MCU","layers":[{"layer":"rtl","access":"partial","source":"core-v-manual"}],"silicon":{"stage":"fabricated","source":"core-v-manual"}}
+  sources: ["core-v-manual", "core-v-orders"]

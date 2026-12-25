@@ -1714,3 +1714,106 @@
     zh: "作者介绍了如何定位并修复顶层的转换时间违规，也指出加入工艺变化后仍有保持时间问题。"
     en: "The author describes finding and repairing top-level transition violations and identifies remaining hold issues when variation is introduced."
   sources: ["npu-conversation"]
+
+- id: opentitan-announcement
+  on: "2019-11-05"
+  kind: "launch"
+  entity: "opentitan"
+  topics: ["architecture"]
+  title: {"zh":"Google 与合作伙伴公布 OpenTitan","en":"Google and partners unveil OpenTitan"}
+  summary:
+    zh: "合作方宣布开放硅信任根设计，由 lowRISC 管理项目，供服务器、存储设备和外设等系统采用。"
+    en: "The partners announced an open silicon root of trust for systems including servers, storage devices and peripherals. They named lowRISC as project steward."
+  sources: ["ot-history", "ot-intro"]
+  milestone: true
+
+- id: ysyx-guoke
+  on: "2019-12-19"
+  kind: "tapeout"
+  entity: "ysyx"
+  topics: ["education", "processor", "fabrication"]
+  title: {"zh":"一生一芯首期团队提交 COOSCA 1.0 版图","en":"First YSYX cohort submits the COOSCA 1.0 layout"}
+  summary:
+    zh: "五名本科生主导的 64 位 RISC-V SoC 在版图冻结后正式提交，采用中芯国际 110 nm 工艺。团队后来将设计命名为果壳。"
+    en: "Five undergraduates led the 64-bit RISC-V SoC design. The team froze and submitted its layout for SMIC’s 110 nm process and later named the design NutShell."
+  sources: ["ucas-linux"]
+  location: "ucas-cn"
+  milestone: true
+
+- id: hazard3-repo
+  on: "2021-05-22"
+  kind: "launch"
+  entity: "hazard3"
+  topics: ["processor"]
+  title: {"zh":"Luke Wren 创建 Hazard3 代码仓库","en":"Luke Wren creates the Hazard3 repository"}
+  summary:
+    zh: "GitHub 记录了仓库的创建日期。现有仓库按 Apache 2.0 许可提供三级流水线处理器及调试组件。"
+    en: "GitHub records the creation date of the repository. Today it hosts the three-stage processor and debug components under Apache 2.0."
+  sources: ["hazard3-metadata", "hazard3-source", "hazard3-pico"]
+
+- id: opentitan-tapeout
+  on: "2023"
+  kind: "tapeout"
+  entity: "opentitan"
+  topics: ["fabrication"]
+  title: {"zh":"OpenTitan 首款独立芯片 Earl Grey 投片","en":"Earl Grey, the first discrete OpenTitan chip, tapes out"}
+  summary:
+    zh: "lowRISC 在两份公告中把投片时间写为 6 月，项目历史页的标题则标为 11 月。两者对月份的记载有分歧。"
+    en: "Two lowRISC announcements date the tapeout to June. A heading on the project timeline places it in November. The month remains disputed."
+  sources: ["ot-history", "ot-integrated", "ot-commercial"]
+
+- id: opentitan-freeze
+  on: "2023-06"
+  kind: "release"
+  entity: "opentitan"
+  topics: ["architecture", "fabrication"]
+  title: {"zh":"Earl Grey 独立芯片的 RTL 冻结","en":"Earl Grey reaches RTL freeze"}
+  summary:
+    zh: "lowRISC 宣布冻结首款独立硅信任根的寄存器传输级设计，当时预计年内取得工程样片。"
+    en: "lowRISC announced a freeze of the register-transfer level design for the first discrete root of trust. It expected engineering samples later that year."
+  sources: ["ot-history", "ot-discrete"]
+
+- id: core-v-orders-open
+  on: "2023-08-16"
+  kind: "opening"
+  entity: "core-v-devkit"
+  topics: ["processor"]
+  title: {"zh":"OpenHW 开放 CORE-V MCU 开发套件订购","en":"OpenHW opens orders for the CORE-V MCU DevKit"}
+  summary:
+    zh: "套件包含搭载 CORE-V MCU 的开源电路板、基于 Eclipse 的软件开发环境和 AWS IoT ExpressLink 连接功能。"
+    en: "The kit included an open-source board carrying the CORE-V MCU, an Eclipse-based development environment and connectivity via AWS IoT ExpressLink."
+  sources: ["core-v-orders", "core-v-manual"]
+
+- id: ot-environment
+  on: "2023-11-13"
+  kind: "release"
+  entity: "opentitan"
+  topics: ["architecture"]
+  title: {"zh":"OpenTitan 预发布集成版安全执行环境","en":"OpenTitan previews an integrated secure execution environment"}
+  summary:
+    zh: "lowRISC 与 zeroRISC 公布可嵌入 SoC 的早期版本，其中包含信任根功能。"
+    en: "lowRISC and zeroRISC announced an early version that embeds root-of-trust functionality in an SoC."
+  sources: ["ot-integrated"]
+
+- id: opentitan-available
+  on: "2024-02-13"
+  kind: "results"
+  entity: "opentitan"
+  topics: ["fabrication"]
+  title: {"zh":"OpenTitan 联盟宣布芯片达到商业可用阶段","en":"OpenTitan coalition announces commercial availability"}
+  summary:
+    zh: "联盟表示已拿到经过验证的芯片，并称 OpenTitan 是首个达到这一阶段的开源硅项目。"
+    en: "The coalition said it had validated chips in hand and described OpenTitan as the first open silicon project to reach this stage."
+  sources: ["ot-commercial", "ot-coverage"]
+  milestone: true
+
+- id: hazard3-pico-report
+  on: "2024-09-25"
+  kind: "release"
+  entity: "hazard3"
+  topics: ["processor"]
+  title: {"zh":"Luke Wren 介绍 Pico 2 中的 Hazard3","en":"Luke Wren introduces Hazard3 in the Pico 2"}
+  summary:
+    zh: "Wren 在树莓派官网介绍了 RP2350 所用的开源 RISC-V 内核。他利用业余时间完成了这款内核的设计。"
+    en: "Writing for Raspberry Pi, Wren described the open RISC-V core in the RP2350. He designed it in his spare time."
+  sources: ["hazard3-pico"]

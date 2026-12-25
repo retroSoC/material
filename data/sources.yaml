@@ -1797,3 +1797,110 @@
   grade: "S"
   verification: "checked"
   lines: ["1773-1775"]
+
+- id: ot-history
+  name: {"zh":"OpenTitan 官方项目史","en":"The OpenTitan project timeline"}
+  author: "OpenTitan"
+  url: "https://opentitan.org/history/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["28", "300-302", "726-728"]
+
+- id: ot-intro
+  name: {"zh":"Google 宣布 OpenTitan 项目","en":"Google announces the OpenTitan project"}
+  author: "Google"
+  url: "https://opensource.googleblog.com/2019/11/opentitan-open-sourcing-transparent.html"
+  published: "2019-11-05"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["28", "300-302"]
+
+- id: ot-discrete
+  name: {"zh":"Earl Grey 独立芯片的 RTL 冻结","en":"RTL freeze for the discrete Earl Grey chip"}
+  author: "lowRISC"
+  url: "https://lowrisc.org/news/opentitans-rtl-freeze-leveraging-transparency-to-create-trustworthy-computing/"
+  published: "2023-06"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["52", "726-728"]
+
+- id: ot-integrated
+  name: {"zh":"集成版安全执行环境预发布","en":"Early release of the integrated secure execution environment"}
+  author: "lowRISC"
+  url: "https://lowrisc.org/news/opentitan-partnership-announces-first-public-secure-execution-environment-for-integrated/"
+  published: "2023-11-13"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["52", "726-728"]
+
+- id: ot-commercial
+  name: {"zh":"OpenTitan 联盟宣布商业可用","en":"OpenTitan coalition announces commercial availability"}
+  author: "lowRISC"
+  url: "https://lowrisc.org/news/opentitan-commercial-availability/"
+  published: "2024-02-13"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["52", "942-944"]
+
+- id: ot-coverage
+  name: {"zh":"lowRISC 分享 IEEE Spectrum 报道","en":"lowRISC shares coverage in IEEE Spectrum"}
+  author: "@lowRISC"
+  url: "https://x.com/lowRISC/status/1760451591264506041"
+  published: "2024-02-22"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/lowRISC"
+  lines: ["939-941"]
+
+- id: hazard3-source
+  name: {"zh":"Hazard3 处理器与调试组件","en":"Hazard3 processor and debug components"}
+  author: "Luke Wren"
+  url: "https://github.com/Wren6991/Hazard3"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["472-474"]
+
+- id: hazard3-metadata
+  name: {"zh":"Hazard3 仓库创建时间与许可证","en":"Hazard3 repository creation time and license"}
+  author: "GitHub"
+  url: "https://api.github.com/repos/Wren6991/Hazard3"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["472-474"]
+
+- id: hazard3-pico
+  name: {"zh":"Pico 2 上的 RISC-V 内核","en":"RISC-V cores on the Pico 2"}
+  author: "Luke Wren · Raspberry Pi"
+  url: "https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/"
+  published: "2024-09-25"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["945-947"]
+
+- id: core-v-orders
+  name: {"zh":"OpenHW 开放 CORE-V MCU 开发套件订购","en":"OpenHW opens orders for the CORE-V MCU DevKit"}
+  author: "OpenHW Group · RISC-V International"
+  url: "https://riscv.org/blog/openhw-group-announces-tape-out-of-risc-v-based-core-v-mcu-development-kit-for-iot-built-with-open-source-hardware-software/"
+  published: "2023-08-16"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["839-841"]
+
+- id: core-v-manual
+  name: {"zh":"CORE-V MCU 开发套件硬件说明","en":"Hardware in the CORE-V MCU DevKit"}
+  author: "OpenHW Group"
+  url: "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["839-841"]

@@ -123,7 +123,8 @@ export const topics: Link[] = [
   ['yanqihu-tapeout', '雁栖湖交付流片', [409], '2021-07'],
   ['yanqihu-return', '雁栖湖回片', [409], '2022-01'],
   ['opentitan-freeze', 'Earl Grey RTL 冻结', [52, 726], '2023-06'],
-  ['opentitan-tapeout', 'Earl Grey 流片', [52, 726], '2023-11'],
+  // The history heading says November, but lowRISC dates tapeout to June (A14).
+  ['opentitan-tapeout', 'Earl Grey 流片', [52, 726], '2023'],
   ['retrosoc-plan', 'retroSoC 计划投稿，非完成流片', [1122], '2025-02-13'],
   ['jku-sky', 'JKU IQ Modulator', [1306], '2025-11'],
   ['jku-gf', 'JKU 多项目芯片', [1306], '2025-12'],
@@ -314,4 +315,13 @@ export const previewLinks: Record<string, string[]> = {
   'item-f6d91d32c96abb53': ['aion-news', 'aion-tapeout', 'aion-preprint', 'aion'],
   'agent-ppa': ['ppa-news', 'agent-ppa', 'agent-placement'],
   'item-7d08b2334307bf75': ['npu-array-news', 'npu-layout-report', 'npu-array'],
+  // A14 · open-silicon-systems
+  'opentitan-announcement': ['opentitan', 'ot-launch-news', 'opentitan-announcement'],
+  'ysyx-guoke': ['ysyx-guoke'],
+  'opentitan-available': ['opentitan-available', 'ot-commercial-news', 'opentitan'],
+  'opentitan-freeze': ['opentitan-freeze'],
+  'opentitan-tapeout': ['opentitan-tapeout', 'ot-integration-news'],
+  'item-c0bfacfdd9cdf254': ['hazard3-repo', 'hazard3'],
+  'item-a73681c79a15d20b': ['core-v-devkit', 'core-v-orders-open', 'core-v-board-news'],
+  'item-03f93f1070d43ef4': ['hazard3-pico-report', 'hazard3-pico-news', 'hazard3'],
 };

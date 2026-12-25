@@ -20,6 +20,7 @@
 | [A14](../editorial/reviews/open-silicon-systems.json) | [17](../editorial/history/000017.json) | 10 | 3 | 9 | 5 | 11 | 477 |
 | [A15](../editorial/reviews/silicon-in-use.json) | [18](../editorial/history/000018.json) | 11 | 3 | 9 | 5 | 13 | 466 |
 | [B01](../editorial/reviews/tiny-shuttle-records.json) | [19](../editorial/history/000019.json) | 15 | 0 | 10 | 5 | 12 | 451 |
+| [B02](../editorial/reviews/tiny-multi-process.json) | [20](../editorial/history/000020.json) | 13 | 0 | 12 | 0 | 15 | 438 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -166,3 +167,11 @@
 - 第 50、150–153、908 行。对照[批次表](https://tinytapeout.com/chips/)与六份项目目录，分别记录承载班车、截止日和设计数。[TT06](https://tinytapeout.com/chips/tt06/) 于 1 月 30 日开放，2 月 2 日为发帖日。
 - 第 115、134、155、1057、1072 行。[美国工作坊](https://tinytapeout.com/news/usa-events/)约 250 人，[TT09 回顾](https://zerotoasiccourse.com/post/tinytapeout09/)称超过 250 人。参加者数与 369 个投稿分开，95% 为利用率。
 - 统计观察日为 2026-12-25。本批核对 6 个子批次与 6 个承载班车。设计数按子批次记录，承载班车不另计。
+
+## B02　Tiny Tapeout 批次与统计（2/3）
+
+校样 3d170bed 核对了 17 个出处。
+
+- 第 60、157–159、163 行。[TTIHP0p2](https://tinytapeout.com/chips/ttihp0p2/) 与 [TTIHP25a](https://tinytapeout.com/chips/ttihp25a/) 共用 IHP-2504。前者是试验批次，后者的 547 个设计只计一次。
+- 第 160–162、164–168 行。按[官方批次表](https://tinytapeout.com/chips/)和各项目目录核对 12 批的征集日期、承载班车及设计数。TTSKY26b、TTGF26a、TTGF26b 另以项目索引复算。WS-2606 承载两个常规批次和一个试验批次。仅在分批资料明确工艺时写入工艺字段，预计交付时间未作回片依据。
+- 统计观察日为 2026-12-25。本批核对 12 个子批次与 8 个承载班车。设计数按子批次记录，承载班车不另计。

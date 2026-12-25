@@ -343,4 +343,17 @@ export const previewLinks: Record<string, string[]> = {
   'tt06': ['tt06', 'ci-2404', 'tt06-projects', 'tt06-closes'],
   'tt07': ['tt07', 'ci-2406', 'tt07-projects', 'tt07-closes'],
   'tt09': ['tt09', 'ci-2411', 'tt09-projects', 'tt09-closes', 'tt09-design-news'],
+  // B02 · tiny-multi-process
+  'ttihp0p2': ['ttihp0p2', 'ihp-2504', 'ttihp0p2-projects', 'ttihp0p2-closes'],
+  'ttihp25a': ['ttihp25a', 'ihp-2504', 'ttihp25a-projects', 'ttihp25a-closes'],
+  'ttihp25b': ['ttihp25b', 'ihp-2509', 'ttihp25b-projects', 'ttihp25b-closes'],
+  'ttsky25a': ['ttsky25a', 'ci-2509', 'ttsky25a-projects', 'ttsky25a-closes'],
+  'ttsky25b': ['ttsky25b', 'ci-2511', 'ttsky25b-projects', 'ttsky25b-closes'],
+  'ttgf0p2': ['ttgf0p2', 'ws-2512', 'ttgf0p2-projects', 'ttgf0p2-closes'],
+  'ttihp26a': ['ttihp26a', 'ihp-2603', 'ttihp26a-projects', 'ttihp26a-closes'],
+  'ttsky26a': ['ttsky26a', 'ci-2605', 'ttsky26a-projects', 'ttsky26a-closes'],
+  'ttsky26b': ['ttsky26b', 'ci-2605', 'ttsky26b-projects', 'ttsky26b-closes'],
+  'ttgf26a': ['ttgf26a', 'ws-2606', 'ttgf26a-projects', 'ttgf26a-closes'],
+  'ttgf26b': ['ttgf26b', 'ws-2606', 'ttgf26b-projects', 'ttgf26b-closes'],
+  'ttgf0p3': ['ttgf0p3', 'ws-2606', 'ttgf0p3-projects', 'ttgf0p3-closes'],
 };

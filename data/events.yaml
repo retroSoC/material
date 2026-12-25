@@ -2045,3 +2045,148 @@
     en: "A November 15 report put utilization at 95%. It counted design submissions separately from US workshop attendees."
   sources: ["shuttle-list", "tt09-index", "tt09-report"]
   shuttle: "tt09"
+
+- id: ttihp0p2-closes
+  on: "2024-11-04"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTIHP0p2 截止投稿，收录 95 个设计","en":"TTIHP0p2 closes with 95 designs"}
+  summary:
+    zh: "10 月 22 日启动的 IHP 试验批次采用 SG13G2 工艺。官方目录注明不向参与者寄送芯片。"
+    en: "This IHP test run opened on October 22 using SG13G2. The directory says chips from this run would not ship to participants."
+  sources: ["shuttle-list", "ttihp0p2-directory"]
+  shuttle: "ttihp0p2"
+
+- id: ttihp25a-closes
+  on: "2025-03-28"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTIHP25a 截止投稿，收录 547 个设计","en":"TTIHP25a closes with 547 designs"}
+  summary:
+    zh: "这一批从 3 月 12 日开始征集，与更早截止的 TTIHP0p2 共用 IHP-2504 班车。两批的项目数分别记录。"
+    en: "This call opened on March 12 and shared the IHP-2504 shuttle with the earlier TTIHP0p2 test run. The two project counts are separate."
+  sources: ["shuttle-list", "ttihp25a-directory"]
+  shuttle: "ttihp25a"
+  milestone: true
+
+- id: ttihp25b-closes
+  on: "2025-09-01"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTIHP25b 截止投稿，收录 81 个设计","en":"TTIHP25b closes with 81 designs"}
+  summary:
+    zh: "团队于 4 月 20 日开放投稿，选用 IHP 的 130 nm SG13G2 工艺，经 IHP-2509 提交。"
+    en: "The call opened on April 20. The team used IHP’s 130 nm SG13G2 process and submitted the designs through IHP-2509."
+  sources: ["shuttle-list", "ttihp25b-directory"]
+  shuttle: "ttihp25b"
+
+- id: ttsky25a-closes
+  on: "2025-09-15"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY25a 截止投稿，收录 237 个设计","en":"TTSKY25a closes with 237 designs"}
+  summary:
+    zh: "这一批采用 SkyWater 130 nm 工艺。项目页将 ChipFoundry 的 CI2509 标为原来的 CC2509。"
+    en: "The run used SkyWater’s 130 nm process. The project page identifies ChipFoundry’s CI2509 as the shuttle previously called CC2509."
+  sources: ["shuttle-list", "ttsky25a-directory"]
+  shuttle: "ttsky25a"
+
+- id: ttsky25b-closes
+  on: "2025-11-10"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY25b 截止投稿，收录 316 个设计","en":"TTSKY25b closes with 316 designs"}
+  summary:
+    zh: "这一批从 9 月 18 日开始征集，采用 SkyWater 130 nm 工艺，随 ChipFoundry 的 CI-2511 提交。"
+    en: "Submissions opened on September 18. The designs went to ChipFoundry’s CI-2511 shuttle on SkyWater’s 130 nm process."
+  sources: ["shuttle-list", "ttsky25b-directory"]
+  shuttle: "ttsky25b"
+
+- id: ttgf0p2-closes
+  on: "2025-11-24"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF0p2 截止投稿，收录 52 个设计","en":"TTGF0p2 closes with 52 designs"}
+  summary:
+    zh: "这次试验批次于 11 月 6 日开放，使用 GF180MCU 的 D 版工艺套件，经 wafer.space 提交。"
+    en: "The test run opened on November 6 and used the D variant of the GF180MCU kit for submission through wafer.space."
+  sources: ["shuttle-list", "ttgf0p2-directory"]
+  shuttle: "ttgf0p2"
+
+- id: ttihp26a-closes
+  on: "2026-03-23"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTIHP26a 截止投稿，收录 283 个设计","en":"TTIHP26a closes with 283 designs"}
+  summary:
+    zh: "这次跨年度征集从 2025 年 11 月 25 日开始，采用 IHP SG13G2 工艺，归入 IHP-2603 班车。"
+    en: "This call opened on November 25, 2025 and ran into the following year. It used IHP SG13G2 on the IHP-2603 shuttle."
+  sources: ["shuttle-list", "ttihp26a-directory"]
+  shuttle: "ttihp26a"
+
+- id: ttsky26a-closes
+  on: "2026-05-11"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY26a 截止投稿，收录 289 个设计","en":"TTSKY26a closes with 289 designs"}
+  summary:
+    zh: "官方目录列出 2 月 27 日开放的这一批。另一批 TTSKY26b 也在 CI-2605 上，晚一周截止。"
+    en: "The directory lists a February 27 opening. TTSKY26b shared the CI-2605 shuttle and closed a week later."
+  sources: ["shuttle-list", "ttsky26a-directory"]
+  shuttle: "ttsky26a"
+
+- id: ttsky26b-closes
+  on: "2026-05-18"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY26b 截止投稿，收录 273 个设计","en":"TTSKY26b closes with 273 designs"}
+  summary:
+    zh: "这一批的提交窗口为 4 月 25 日至 5 月 18 日。项目索引中的 273 个设计单独归入 TTSKY26b。"
+    en: "The submission window ran from April 25 to May 18. The shuttle index lists 273 designs for TTSKY26b alone."
+  sources: ["shuttle-list", "ttsky26b-directory", "ttsky26b-json"]
+  shuttle: "ttsky26b"
+
+- id: ttgf26a-closes
+  on: "2026-06-22"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26a 截止投稿，收录 95 个设计","en":"TTGF26a closes with 95 designs"}
+  summary:
+    zh: "这一批从 4 月 17 日开始征集，与较晚开放的 TTGF26b 同日截止，均归入 WS-2606。"
+    en: "This run opened on April 17. It shared both its closing date and the WS-2606 shuttle with the later-opening TTGF26b."
+  sources: ["shuttle-list", "ttgf26a-directory", "ttgf26a-json"]
+  shuttle: "ttgf26a"
+
+- id: ttgf26b-closes
+  on: "2026-06-22"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26b 截止投稿，收录 90 个设计","en":"TTGF26b closes with 90 designs"}
+  summary:
+    zh: "这一批在 6 月 5 日开放。独立项目索引列出 90 个设计，与同日截止的 TTGF26a 分开统计。"
+    en: "This run opened on June 5. Its own index lists 90 designs separately from TTGF26a, which closed the same day."
+  sources: ["shuttle-list", "ttgf26b-directory", "ttgf26b-json"]
+  shuttle: "ttgf26b"
+
+- id: ttgf0p3-closes
+  on: "2026-07-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF0p3 截止投稿，收录 32 个设计","en":"TTGF0p3 closes with 32 designs"}
+  summary:
+    zh: "wafer.space 的 WS-2606 还承载了这次 GF180MCU 试验批次。它在两批常规征集结束后才截止。"
+    en: "The WS-2606 shuttle at wafer.space also carried this GF180MCU test run. It closed after the two regular calls."
+  sources: ["shuttle-list", "ttgf0p3-directory"]
+  shuttle: "ttgf0p3"

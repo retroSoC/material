@@ -68,7 +68,8 @@ export function setupRuns(lang: Language) {
   }
   form?.addEventListener('input',()=>refresh(true));
   form?.addEventListener('submit',e=>{e.preventDefault();refresh(true)});
-  form?.addEventListener('reset',()=>queueMicrotask(()=>refresh(true)));
+  // A native reset can run microtasks before the controls regain their defaults.
+  form?.addEventListener('reset', () => window.setTimeout(() => refresh(true), 0));
   empty?.querySelector('button')?.addEventListener('click',()=>{
     form?.reset();
     form?.querySelector('input')?.focus();

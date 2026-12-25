@@ -64,3 +64,18 @@ test('call dates change availability without inventing a submission', async ({pa
   await expect(page.locator('.run-window time').last()).toHaveAttribute('datetime','2027-03-08');
   await expect(page.locator('[data-submissions]')).toHaveCount(0);
 });
+
+test('native reset clears the URL and host navigation restores the selected child', async ({page}) => {
+  await page.goto('zh/tapeouts/');
+  await page.locator('[name=year]').selectOption('2022');
+  await page.locator('#run-tt01').click();
+  await page.locator('.facts .run-link').click();
+  await page.locator('.language').click();
+  await page.locator('.crumb').click();
+  await expect(page).toHaveURL(/en\/tapeouts\/\?year=2022#run-tt01$/);
+  await expect(page.locator('#run-tt01')).toBeFocused();
+  await page.locator('.run-select button[type=reset]').click();
+  await expect(page).toHaveURL(/en\/tapeouts\/$/);
+  await expect(page.locator('.run-line:visible')).toHaveCount(data.tapeouts.length);
+  await expect(page.locator('.language')).toHaveAttribute('href', /zh\/tapeouts\/$/);
+});

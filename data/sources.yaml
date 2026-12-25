@@ -3680,3 +3680,166 @@
   verification: "checked"
   authorUrl: "https://x.com/pulp_platform"
   lines: ["965-967"]
+
+- id: latchup-2025-schedule
+  name: {"zh":"Latch-Up 2025 会议日程","en":"Latch-Up 2025 program"}
+  author: "FOSSi Foundation"
+  url: "https://fossi-foundation.org/latch-up/2025"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["63", "1128-1130"]
+
+- id: iic-202507-note
+  name: {"zh":"Harald Pretl 介绍 2025.07 版工具镜像","en":"Harald Pretl on the 2025.07 tool image"}
+  author: "Harald Pretl"
+  url: "https://www.linkedin.com/posts/harald-pretl-4911ba10_github-iic-jkuiic-osic-tools-iic-osic-tools-activity-7355907848087728128-_9yU"
+  published: "2025-07-29"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/iic-jku/IIC-OSIC-TOOLS"
+  lines: ["1303-1305"]
+
+- id: sc-single-command-post
+  name: {"zh":"Andreas Olofsson 分享 Verilog 到 GDS 的命令行示例","en":"Andreas Olofsson shares a command-line Verilog-to-GDS example"}
+  author: "@zeroasic"
+  url: "https://x.com/zeroasic/status/1753094722246373690"
+  published: "2024-02-02"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://www.zeroasic.com/about"
+  lines: ["1039-1041"]
+
+- id: edalize-tiny-backend-post
+  name: {"zh":"Olof Kindgren 着手开发 Edalize 的 Tiny Tapeout 后端","en":"Olof Kindgren starts work on a Tiny Tapeout backend for Edalize"}
+  author: "@OlofKindgren"
+  url: "https://x.com/OlofKindgren/status/1787937595457945613"
+  published: "2024-05-08"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/olofk"
+  lines: ["984-986"]
+
+- id: silice-terrain-post
+  name: {"zh":"Silice 地形渲染器使用两个设计单元","en":"A Silice terrain renderer fits in two tiles"}
+  author: "@sylefeb"
+  url: "https://x.com/sylefeb/status/1797337985681158216"
+  published: "2024-06-03"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/sylefeb/tt09-silice-template"
+  lines: ["973-975"]
+
+- id: european-roadmap-plan-post
+  name: {"zh":"FOSSi 受邀起草欧洲开源 EDA 路线图","en":"FOSSi is invited to draft a European open EDA roadmap"}
+  author: "@FossiFoundation"
+  url: "https://x.com/FossiFoundation/status/1825425395304313075"
+  published: "2024-08-19"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/FossiFoundation"
+  lines: ["1009-1011"]
+
+- id: silice-actions-post
+  name: {"zh":"Silice 设计接入 GitHub Actions 综合流程","en":"Silice designs enter a GitHub Actions synthesis flow"}
+  author: "@sylefeb"
+  url: "https://x.com/sylefeb/status/1833568035237728681"
+  published: "2024-09-11"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/sylefeb/tt09-silice-template"
+  lines: ["976-978"]
+
+- id: mlem-render-post
+  name: {"zh":"PULP 分享可缩放的 MLEM 芯片版图","en":"PULP shares a zoomable view of the MLEM chip layout"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/1894023982736679407"
+  published: "2025-02-24"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1226-1228"]
+
+- id: retrosoc-latch-up-post
+  name: {"zh":"Yuchi Miao 分享 retroSoC 两条后端流程","en":"Yuchi Miao shares two backend flows for retroSoC"}
+  author: "@maksyuki"
+  url: "https://x.com/maksyuki/status/1917860954454573253"
+  published: "2025-05-01"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/maksyuki"
+  lines: ["63", "1128-1130"]
+
+- id: iic-setup-guide-post
+  name: {"zh":"Vikram Sekar 发布芯片设计环境教程","en":"Vikram Sekar shares a chip tool setup guide"}
+  author: "@vikramskr"
+  url: "https://x.com/vikramskr/status/1921735668117684281"
+  published: "2025-05-12"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/vikramskr"
+  lines: ["1300-1302"]
+
+- id: fsic-platform-slides-post
+  name: {"zh":"Yuchi Miao 分享 FSiC 2025 会议资料","en":"Yuchi Miao shares FSiC 2025 materials"}
+  author: "@maksyuki"
+  url: "https://x.com/maksyuki/status/1940322789480890855"
+  published: "2025-07-02"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/maksyuki"
+  lines: ["1131-1133"]
+
+- id: heichips-librelane-post
+  name: {"zh":"PULP 分享 HeiChips 暑校经历","en":"PULP shares a report from the HeiChips summer school"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/1957375435538305156"
+  published: "2025-08-18"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1249-1251"]
+
+- id: kianv-gf-tools-post
+  name: {"zh":"KianV 开发者分享 Linux 系统芯片进展","en":"KianV developer posts a Linux SoC update"}
+  author: "@splinedrive"
+  url: "https://x.com/splinedrive/status/1993367751361282252"
+  published: "2025-11-26"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/splinedrive"
+  lines: ["1258-1260"]
+
+- id: spade-librelane-post
+  name: {"zh":"开发者介绍从 Spade 到 LibreLane 的设计路径","en":"A developer describes a flow from Spade to LibreLane"}
+  author: "@BreakingTaps"
+  url: "https://x.com/BreakingTaps/status/1996591026098798978"
+  published: "2025-12-04"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/BreakingTaps"
+  lines: ["1364-1366"]
+
+- id: chipshub-librelane-post
+  name: {"zh":"nanoHUB 宣布在 Chipshub 上提供 LibreLane","en":"nanoHUB announces LibreLane on Chipshub"}
+  author: "@nanoHUBnews"
+  url: "https://x.com/nanoHUBnews/status/2006092928993595881"
+  published: "2025-12-31"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/nanoHUBnews"
+  lines: ["1367-1369"]

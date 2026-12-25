@@ -1013,3 +1013,43 @@
   summary:
     zh: "PULP 团队分享了慕尼黑海报环节的资料，讨论开放流程在 RISC-V 芯片上的表现。"
     en: "PULP shared material from the Munich poster session on the performance of an open flow for a RISC-V chip."
+
+- id: european-roadmap-plan-news
+  source: "european-roadmap-plan-post"
+  events: ["european-roadmap-plan"]
+  title: {"zh":"FOSSi 邀请社区讨论欧洲开源 EDA 路线图","en":"FOSSi invites discussion of a European open EDA roadmap"}
+  summary:
+    zh: "基金会公布了起草任务和拟议的讨论日期，尚未在该帖中发布最终文本。"
+    en: "The foundation outlined its drafting assignment and proposed discussion date. The post did not include a final text."
+
+- id: silice-actions-news
+  source: "silice-actions-post"
+  events: ["silice-template-release", "silice-actions"]
+  title: {"zh":"Silice 模板把综合工作交给 GitHub Actions","en":"Silice template runs synthesis on GitHub Actions"}
+  summary:
+    zh: "作者描述了如何从提交代码走到生成可供 Tiny Tapeout 投稿的设计。自动综合完成后仍需投稿。"
+    en: "The author described how a code push produces a design ready for Tiny Tapeout. Submission remains a separate step."
+
+- id: fusesoc-24-news
+  source: "olof-fusesoc"
+  events: ["fusesoc-24"]
+  title: {"zh":"FuseSoC 2.4 引入 EDAM 过滤函数","en":"FuseSoC 2.4 introduces EDAM filter functions"}
+  summary:
+    zh: "Olof Kindgren 在发布公告中给出新功能的文档入口。"
+    en: "Olof Kindgren pointed readers to documentation for the feature in the release announcement."
+
+- id: retrosoc-latch-up-news
+  source: "retrosoc-latch-up-post"
+  events: ["retrosoc-latch-up"]
+  title: {"zh":"retroSoC 分享 SMIC110 和 SKY130 实现经验","en":"retroSoC shares implementation experience on SMIC110 and SKY130"}
+  summary:
+    zh: "作者把 SKY130 实现与 Tiny Tapeout 联系起来，未在原帖中给出批次编号或两次投片的确切日期。"
+    en: "The author associated the SKY130 implementation with Tiny Tapeout. The post specified neither a run number nor exact tapeout dates."
+
+- id: iic-image-transition-news
+  source: "iic-202507-note"
+  events: ["iic-image-transition"]
+  title: {"zh":"设计工具镜像更新流程和模拟仿真工具","en":"Design image updates its flow and analog simulation tools"}
+  summary:
+    zh: "团队宣布用 LibreLane 接替 OpenLane 2，用 Ciel 接替 Volare。"
+    en: "The team announced that LibreLane replaced OpenLane 2 and Ciel replaced Volare."

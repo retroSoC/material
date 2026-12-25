@@ -49,9 +49,10 @@ test('month precision and cancellation are preserved in both languages', async (
 });
 
 test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
-  test.setTimeout(120000);
   const { entities, events, news } = loadArchive();
   const expected = 2 * (6 + entities.length + events.length + news.length);
+  // Budget for every route on each device as the bilingual collection grows.
+  test.setTimeout(Math.max(120_000, expected * 250));
   const visited = new Set<string>();
   const queue = new Set([new URL('zh/', baseURL).href]);
   const errors: string[] = [];
@@ -62,17 +63,23 @@ test('all linked preview pages are reachable, fit the viewport and have language
     const response = await page.goto(url);
     expect(response?.ok(), url).toBe(true);
     visited.add(url);
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('html')).toHaveAttribute('lang', url.includes('/zh/') ? 'zh' : 'en');
-    const peer = await page.locator('.language').getAttribute('href');
-    expect(new URL(peer!,url).href).toBe(url.includes('/zh/') ? url.replace('/zh/', '/en/') : url.replace('/en/', '/zh/'));
-    const overflow = await page.evaluate(async () => {
+    // Read the rendered DOM in one round trip, after fonts have settled.
+    const view = await page.evaluate(async () => {
       await document.fonts.ready;
-      return document.documentElement.scrollWidth - window.innerWidth;
+      return {
+        headings: document.querySelectorAll('h1').length,
+        lang: document.documentElement.lang,
+        peers: Array.from(document.querySelectorAll<HTMLAnchorElement>('.language'), (link) => link.href),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        links: Array.from(document.links, (link) => link.href),
+      };
     });
-    expect(overflow, url).toBeLessThanOrEqual(1);
-    const links = await page.evaluate(() => Array.from(document.links, link => link.href));
-    for (const link of links) {
+    const chinese = url.includes('/zh/');
+    expect(view.headings, url).toBe(1);
+    expect(view.lang, url).toBe(chinese ? 'zh' : 'en');
+    expect(view.peers, url).toEqual([chinese ? url.replace('/zh/', '/en/') : url.replace('/en/', '/zh/')]);
+    expect(view.overflow, url).toBeLessThanOrEqual(1);
+    for (const link of view.links) {
       if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }

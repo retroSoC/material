@@ -16,6 +16,7 @@
 | [A10](../editorial/reviews/design-workshops.json) | [13](../editorial/history/000013.json) | 15 | 3 | 7 | 6 | 9 | 526 |
 | [A11](../editorial/reviews/university-labs.json) | [14](../editorial/history/000014.json) | 16 | 4 | 15 | 9 | 18 | 510 |
 | [A12](../editorial/reviews/llm-hardware-studies.json) | [15](../editorial/history/000015.json) | 12 | 6 | 8 | 8 | 10 | 498 |
+| [A13](../editorial/reviews/design-agent-studies.json) | [16](../editorial/history/000016.json) | 11 | 6 | 9 | 8 | 12 | 487 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -129,3 +130,11 @@
 - 第 44、49、795、798、1036 行。[Chip-Chat 论文](https://arxiv.org/abs/2305.13243)、[获奖公告](https://engineering.nyu.edu/news/chip-chat-conversations-ai-models-can-help-create-microprocessing-chips-nyu-tandon-researchers)及制造报道分列。Efabless 原帖把名字倒写，采用论文与校方一致的 Hammond Pearce。首创性判断保留校方归因。
 - 第 676、679、804 行。[RTLLM](https://arxiv.org/abs/2308.05345)、[ChatEDA](https://arxiv.org/abs/2308.10204) 和 [VerilogEval](https://arxiv.org/abs/2309.07544) 各自建档，也补齐第 45 行此前未关联的三个目标。原始记录不重复累计。
 - 第 46、47、822、828 行。[ChipNeMo](https://arxiv.org/abs/2311.00176) 的结果按应用场景描述。[AutoChip 修订版](https://arxiv.org/pdf/2311.04887v2)中 89.19% 的通过率与论文所称的 24.2% 改善分别保留。
+
+## A13　AI 辅助设计论文与评估 · 2024–2026（2/2）
+
+校样 19904810 核对了 14 个出处。
+
+- 第 901、1060、1142、1145 行。按 arXiv 的首版日期记录 [AnalogCoder](https://arxiv.org/abs/2405.14918) 和 [AnalogCoder-Pro](https://arxiv.org/abs/2508.02518)。将 [VerilogEval 后续实验](https://arxiv.org/abs/2408.11053)与 [OpenLLM-RTL](https://arxiv.org/abs/2503.15112) 关联到原有基准，分别列出任务、样本数和训练集规模。
+- 第 1642、1884 行。用 [AION 设计页](https://tinytapeout.com/chips/ttihp26b/tt_um_aion)对照[论文](https://arxiv.org/abs/2612.07261)所述流片。面积与线长来自版图比较，未据此宣称回片实测。[ReLay](https://arxiv.org/abs/2611.25328) 的 API 成本降幅限定在论文实验内。
+- 第 93、1469、1475、1773、1927 行。对照[布局实验全文](https://arxiv.org/html/2612.35488v1)、作者说明与社区讨论，限定工艺角、设计与对照设置。[NPU 设计报告](https://arxiv.org/abs/2612.36377)的标称条件收敛与流片签核分列。

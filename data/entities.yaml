@@ -767,3 +767,58 @@
     zh: "AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。"
     en: "AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation."
   sources: ["autochip-study", "autochip-results"]
+
+- id: analogcoder
+  kind: "project"
+  name: {"zh":"AnalogCoder 模拟电路生成","en":"AnalogCoder for analog circuits"}
+  aliases: ["AnalogCoder", "AnalogCoder-Pro"]
+  intro:
+    zh: "AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。"
+    en: "AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions."
+  sources: ["analogcoder-study", "analogcoder-pro-study"]
+
+- id: openllm-rtl
+  kind: "project"
+  name: {"zh":"OpenLLM-RTL 数据与评测","en":"OpenLLM-RTL datasets and benchmarks"}
+  aliases: ["OpenLLM-RTL", "AssertEval", "RTLCoder-Data"]
+  intro:
+    zh: "OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。"
+    en: "OpenLLM-RTL brings together work on RTL generation, verification assertions and training data."
+  sources: ["openllm-rtl-study"]
+
+- id: relay-layout
+  kind: "project"
+  name: {"zh":"ReLay 模拟版图生成器","en":"ReLay analog layout generators"}
+  aliases: ["ReLay", "layout-code"]
+  intro:
+    zh: "ReLay 研究如何从已有模拟版图恢复生成器代码，以便改变尺寸或移植工艺。"
+    en: "ReLay recovers generator programs from analog layouts to support resizing and porting between processes."
+  sources: ["relay-layout-study"]
+
+- id: aion
+  kind: "project"
+  name: {"zh":"AION 定制标准单元流程","en":"AION custom standard cell flow"}
+  aliases: ["AION", "AI-Optimized Netlist-to-Layout"]
+  intro:
+    zh: "AION 为目标电路生成定制单元，用开源设计工具判断单元能否进入库中。"
+    en: "AION generates cells for a specific circuit and uses open design tools to decide which cells can enter the library."
+  disclosure: {"version":"AION / TTIHP26b","layers":[{"layer":"tools","access":"open","source":"aion-study"}],"silicon":{"stage":"submitted","source":"aion-study"}}
+  sources: ["aion-study", "aion-tile"]
+
+- id: agent-placement
+  kind: "project"
+  name: {"zh":"智能体布局布线实验","en":"Agent-written placement and routing experiment"}
+  aliases: ["Agent PPA", "PPA"]
+  intro:
+    zh: "研究团队让模型为不同的处理器设计编写专用布局布线工具，再与两条现有流程进行比较。"
+    en: "Researchers had a model write placement and routing tools for individual processor designs and compared them with two existing flows."
+  sources: ["ppa-study", "ppa-full", "ppa-discussion", "ppa-author-note"]
+
+- id: npu-array
+  kind: "project"
+  name: {"zh":"对话式设计的 NPU 阵列","en":"Conversationally designed NPU array"}
+  aliases: ["NPU array", "ASAP7"]
+  intro:
+    zh: "研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。"
+    en: "The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure."
+  sources: ["npu-conversation"]

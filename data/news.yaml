@@ -717,3 +717,67 @@
   summary:
     zh: "纽约大学介绍了与 GPT-4 的多轮对话，以及 Efabless 如何将获奖设计送去制造。"
     en: "NYU described the exchanges with GPT-4 and how Efabless submitted the prize-winning design for fabrication."
+
+- id: analogcoder-news
+  source: "analogcoder-study"
+  events: ["analogcoder-publication"]
+  title: {"zh":"AnalogCoder 用子电路库支持组合设计","en":"AnalogCoder uses a subcircuit library for composite designs"}
+  summary:
+    zh: "作者在论文基准上报告了 20 个成功设计的电路。"
+    en: "The authors report 20 successful circuit designs on their benchmark."
+
+- id: verilogeval-update-news
+  source: "verilogeval-update"
+  events: ["verilogeval-revisit"]
+  title: {"zh":"从补全代码到根据规格设计电路","en":"From code completion to designing from specifications"}
+  summary:
+    zh: "修订评测增加了从规格到 RTL 的任务，也提供了失败原因分类。"
+    en: "The revised evaluation adds specification-to-RTL tasks and classifies failure modes."
+
+- id: openllm-news
+  source: "openllm-rtl-study"
+  events: ["openllm-release"]
+  title: {"zh":"OpenLLM-RTL 分列两类评测问题","en":"OpenLLM-RTL separates two evaluation tasks"}
+  summary:
+    zh: "作者用 50 个设计考察 RTL 生成，另用 18 个设计考察断言生成。"
+    en: "The authors use 50 designs to evaluate RTL generation and 18 designs to evaluate assertion generation."
+
+- id: analogcoder-pro-news
+  source: "analogcoder-pro-study"
+  events: ["analogcoder-pro"]
+  title: {"zh":"模拟电路设计研究加入器件尺寸优化","en":"Analog circuit study adds device sizing optimization"}
+  summary:
+    zh: "团队报告在覆盖 13 类电路的基准中成功设计了 28 个电路。"
+    en: "The team reports 28 successful designs on a benchmark covering 13 circuit types."
+
+- id: relay-study-news
+  source: "relay-layout-study"
+  events: ["relay-preprint"]
+  title: {"zh":"ReLay 研究比较生成器和直接绘图成本","en":"ReLay study compares generator and direct drawing costs"}
+  summary:
+    zh: "团队报告，相比直接生成几何图形，其实验中每项已完成任务的接口调用成本下降了 64% 至 77%。"
+    en: "The team reports a 64% to 77% reduction in API cost per completed task compared with direct geometry generation in its experiments."
+
+- id: aion-news
+  source: "aion-study"
+  events: ["aion-tapeout", "aion-preprint"]
+  title: {"zh":"AION 用定制单元减少布线长度","en":"AION uses custom cells to reduce wire length"}
+  summary:
+    zh: "论文报告，在该运算单元上，相比只使用套件自带单元的基线，标准单元面积减少 8.37%，布线长度减少 11.50%。"
+    en: "On the arithmetic unit, the authors report 8.37% less standard cell area and 11.50% less routed wire length than the baseline using only the process kit’s cells."
+
+- id: ppa-news
+  source: "ppa-study"
+  events: ["agent-ppa"]
+  title: {"zh":"布局布线研究报告建立时间检查结果","en":"Placement and routing study reports setup timing results"}
+  summary:
+    zh: "作者称，专用工具在 14 个测试案例中有 12 个满足建立时间要求，商业流程有 10 个。结果限于论文中的测试条件。"
+    en: "The authors report that their tools met setup timing in 12 of 14 cases compared with ten for the commercial flow. The figures apply to the tested conditions."
+
+- id: npu-array-news
+  source: "npu-conversation"
+  events: ["npu-layout-report"]
+  title: {"zh":"125 mm² 阵列版图的验证范围","en":"Verification limits of a 125 mm² array layout"}
+  summary:
+    zh: "论文记录了布局布线和后续修复，并列出流片前仍需完成的检查。"
+    en: "The paper reports placement, routing and subsequent repairs and lists checks still needed before tapeout."

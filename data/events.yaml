@@ -1614,3 +1614,103 @@
     en: "NYU describes QTcore-C1 as the first chip designed through conversations with an AI platform. The date marks the university announcement."
   sources: ["qtcore-nyu"]
   milestone: true
+
+- id: analogcoder-publication
+  on: "2024-05-23"
+  kind: "release"
+  entity: "analogcoder"
+  topics: ["eda"]
+  title: {"zh":"AnalogCoder 团队提交模拟电路生成论文","en":"AnalogCoder team submits its analog circuit generation paper"}
+  summary:
+    zh: "作者用反馈和可复用子电路改进设计。arXiv 将首次提交记为 UTC 5 月 23 日，对应新加坡时间 5 月 24 日。"
+    en: "The authors combined feedback with reusable subcircuits. arXiv records the first submission on May 23 UTC, corresponding to May 24 in Singapore."
+  sources: ["analogcoder-study"]
+
+- id: verilogeval-revisit
+  on: "2024-08-20"
+  kind: "release"
+  entity: "verilogeval"
+  topics: ["eda"]
+  title: {"zh":"VerilogEval 研究扩展到规格生成 RTL","en":"VerilogEval expands to generating RTL from specifications"}
+  summary:
+    zh: "作者介绍了从设计规格生成 RTL 的评测方法，并分析不同提示方式对结果的影响。"
+    en: "The authors describe evaluating RTL generation from specifications and analyze how prompting affects results."
+  sources: ["verilogeval-update"]
+
+- id: openllm-release
+  on: "2025-03-19"
+  kind: "release"
+  entity: "openllm-rtl"
+  topics: ["eda"]
+  related: ["rtllm"]
+  title: {"zh":"OpenLLM-RTL 预印本介绍生成和验证基准","en":"OpenLLM-RTL preprint describes generation and verification benchmarks"}
+  summary:
+    zh: "团队在同一框架内介绍 RTLLM 2.0、AssertEval 和训练数据。日期为预印本提交日。"
+    en: "The team describes RTLLM 2.0, AssertEval and training data in one framework. The date marks the preprint submission."
+  sources: ["openllm-rtl-study"]
+
+- id: analogcoder-pro
+  on: "2025-08-04"
+  kind: "release"
+  entity: "analogcoder"
+  topics: ["eda"]
+  title: {"zh":"AnalogCoder-Pro 引入波形反馈","en":"AnalogCoder-Pro introduces waveform feedback"}
+  summary:
+    zh: "研究团队将仿真错误与波形图结合，帮助模型定位和修复电路问题。"
+    en: "The team combined simulator diagnostics with waveform images to help the model identify and repair circuit problems."
+  sources: ["analogcoder-pro-study"]
+
+- id: aion-tapeout
+  on: "2026-09"
+  kind: "tapeout"
+  entity: "aion"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"AION 研究报告 posit 运算单元流片","en":"AION study reports tapeout of a posit arithmetic unit"}
+  summary:
+    zh: "论文记载，该运算单元在 9 月通过 Tiny Tapeout 提交流片。项目目录将它列为 TTIHP26b 的 42 号设计。"
+    en: "The paper dates the Tiny Tapeout submission to September. The project directory lists the arithmetic unit as design 42 on TTIHP26b."
+  sources: ["aion-study", "aion-tile"]
+
+- id: relay-preprint
+  on: "2026-11-19"
+  kind: "release"
+  entity: "relay-layout"
+  topics: ["eda"]
+  title: {"zh":"ReLay 论文研究从版图恢复代码","en":"ReLay study investigates recovering code from layouts"}
+  summary:
+    zh: "该方法从已有版图提取程序，供其他尺寸和工艺复用。"
+    en: "The approach recovers programs from existing layouts for reuse at other sizes and on other processes."
+  sources: ["relay-layout-study"]
+
+- id: aion-preprint
+  on: "2026-12-04"
+  kind: "release"
+  entity: "aion"
+  topics: ["eda"]
+  title: {"zh":"AION 论文介绍模型生成单元的验收流程","en":"AION paper explains acceptance checks for generated cells"}
+  summary:
+    zh: "研究者用确定性的工具检查模型绘制的单元，再比较这些单元与原设计的实现结果。"
+    en: "The researchers used deterministic tools to check generated cells and then compared the implementation with the original design."
+  sources: ["aion-study", "aion-tile"]
+
+- id: agent-ppa
+  on: "2026-12-21"
+  kind: "release"
+  entity: "agent-placement"
+  topics: ["eda"]
+  title: {"zh":"研究者公布 14 个布局布线对照案例","en":"Researchers publish a 14-case placement and routing comparison"}
+  summary:
+    zh: "作者报告了在 45 nm 和 7 nm 上进行的对照实验。对比范围限于论文指定的七个设计及评估条件。"
+    en: "The authors report experiments at 45 nm and 7 nm. The comparison covers the seven designs and evaluation conditions specified in the paper."
+  sources: ["ppa-study", "ppa-full", "ppa-author-note", "ppa-discussion"]
+
+- id: npu-layout-report
+  on: "2026-12-22"
+  kind: "release"
+  entity: "npu-array"
+  topics: ["eda", "processor"]
+  title: {"zh":"NPU 阵列论文报告标称条件下的收敛","en":"NPU array paper reports closure under nominal conditions"}
+  summary:
+    zh: "作者介绍了如何定位并修复顶层的转换时间违规，也指出加入工艺变化后仍有保持时间问题。"
+    en: "The author describes finding and repairing top-level transition violations and identifies remaining hold issues when variation is introduced."
+  sources: ["npu-conversation"]

@@ -1,0 +1,886 @@
+{
+  "sequence": 16,
+  "previous": "b8adc1afb5c2e3fe3575c398b21249e24ef2a8d81f50bb902a2f77013e5c6382",
+  "createdAt": "2026-12-25T01:42:15.139Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "design-agent-studies",
+          "data": {
+            "sources": [
+              {
+                "id": "analogcoder-study",
+                "name": {
+                  "zh": "AnalogCoder 模拟电路生成论文",
+                  "en": "AnalogCoder study on analog circuit generation"
+                },
+                "author": "Yao Lai et al.",
+                "url": "https://arxiv.org/abs/2405.14918",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-23",
+                "lines": [
+                  "901-903"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "verilogeval-update",
+                "name": {
+                  "zh": "VerilogEval 改进版评估",
+                  "en": "Revisiting VerilogEval"
+                },
+                "author": "Nathaniel Pinckney et al.",
+                "url": "https://arxiv.org/abs/2408.11053",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-20",
+                "lines": [
+                  "1060-1062"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openllm-rtl-study",
+                "name": {
+                  "zh": "OpenLLM-RTL 数据集和评测",
+                  "en": "OpenLLM-RTL dataset and evaluation"
+                },
+                "author": "Shang Liu et al.",
+                "url": "https://arxiv.org/abs/2503.15112",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-19",
+                "lines": [
+                  "1142-1144"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analogcoder-pro-study",
+                "name": {
+                  "zh": "AnalogCoder-Pro 多模态电路优化",
+                  "en": "Multimodal circuit optimization with AnalogCoder-Pro"
+                },
+                "author": "Yao Lai et al.",
+                "url": "https://arxiv.org/abs/2508.02518",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-08-04",
+                "lines": [
+                  "1145-1147"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "relay-layout-study",
+                "name": {
+                  "zh": "ReLay 版图与代码互译研究",
+                  "en": "ReLay study on layout and code translation"
+                },
+                "author": "Minxing Chu et al.",
+                "url": "https://arxiv.org/abs/2611.25328",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-11-19",
+                "lines": [
+                  "1884-1886"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "aion-study",
+                "name": {
+                  "zh": "AION 的定制单元生成研究",
+                  "en": "AION study of design-specific cells"
+                },
+                "author": "Filippo Quadri et al.",
+                "url": "https://arxiv.org/abs/2612.07261",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-04",
+                "lines": [
+                  "1642-1644"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "aion-tile",
+                "name": {
+                  "zh": "Tiny Tapeout 上的 AION 项目",
+                  "en": "AION project on Tiny Tapeout"
+                },
+                "author": "Tiny Tapeout · AION",
+                "url": "https://tinytapeout.com/chips/ttihp26b/tt_um_aion",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1642-1644"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ppa-study",
+                "name": {
+                  "zh": "智能体编写布局布线工具的对照研究",
+                  "en": "Benchmark of agent-written placement and routing tools"
+                },
+                "author": "Ming Chen et al.",
+                "url": "https://arxiv.org/abs/2612.35488",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-21",
+                "lines": [
+                  "93",
+                  "1469-1471"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ppa-full",
+                "name": {
+                  "zh": "物理设计实验的评估设置",
+                  "en": "Physical design evaluation protocol"
+                },
+                "author": "Ming Chen et al.",
+                "url": "https://arxiv.org/html/2612.35488v1",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-21",
+                "lines": [
+                  "1469-1471"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ppa-discussion",
+                "name": {
+                  "zh": "读者讨论布局布线对照实验",
+                  "en": "Reader discussion of the placement and routing comparison"
+                },
+                "author": "@omeganyanya",
+                "authorUrl": "https://x.com/omeganyanya",
+                "url": "https://x.com/omeganyanya/status/2135411859364737140",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-23",
+                "lines": [
+                  "1475-1477"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ppa-author-note",
+                "name": {
+                  "zh": "论文作者介绍物理设计实验",
+                  "en": "An author introduces the physical design experiment"
+                },
+                "author": "@rongxitan1",
+                "authorUrl": "https://arxiv.org/abs/2612.35488",
+                "url": "https://x.com/rongxitan1/status/2135047801113350442",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1927-1929"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "npu-conversation",
+                "name": {
+                  "zh": "从 RTL 到版图的 NPU 阵列设计研究",
+                  "en": "NPU array design from RTL to layout"
+                },
+                "author": "Shaohua Dong",
+                "url": "https://arxiv.org/abs/2612.36377",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1773-1775"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "verilogeval-study",
+                "name": {
+                  "zh": "VerilogEval 基准论文",
+                  "en": "VerilogEval benchmark paper"
+                },
+                "author": "Mingjie Liu et al.",
+                "url": "https://arxiv.org/abs/2309.07544",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-09-14",
+                "lines": [
+                  "804-806"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "rtllm-study",
+                "name": {
+                  "zh": "RTLLM 评估方法",
+                  "en": "RTLLM evaluation methodology"
+                },
+                "author": "Yao Lu et al.",
+                "url": "https://arxiv.org/abs/2308.05345",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-10",
+                "lines": [
+                  "676-678"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "analogcoder",
+                "name": {
+                  "zh": "AnalogCoder 模拟电路生成",
+                  "en": "AnalogCoder for analog circuits"
+                },
+                "intro": {
+                  "zh": "AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。",
+                  "en": "AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions."
+                },
+                "aliases": [
+                  "AnalogCoder",
+                  "AnalogCoder-Pro"
+                ],
+                "kind": "project",
+                "sources": [
+                  "analogcoder-study",
+                  "analogcoder-pro-study"
+                ]
+              },
+              {
+                "id": "openllm-rtl",
+                "name": {
+                  "zh": "OpenLLM-RTL 数据与评测",
+                  "en": "OpenLLM-RTL datasets and benchmarks"
+                },
+                "intro": {
+                  "zh": "OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。",
+                  "en": "OpenLLM-RTL brings together work on RTL generation, verification assertions and training data."
+                },
+                "aliases": [
+                  "OpenLLM-RTL",
+                  "AssertEval",
+                  "RTLCoder-Data"
+                ],
+                "kind": "project",
+                "sources": [
+                  "openllm-rtl-study"
+                ]
+              },
+              {
+                "id": "relay-layout",
+                "name": {
+                  "zh": "ReLay 模拟版图生成器",
+                  "en": "ReLay analog layout generators"
+                },
+                "intro": {
+                  "zh": "ReLay 研究如何从已有模拟版图恢复生成器代码，以便改变尺寸或移植工艺。",
+                  "en": "ReLay recovers generator programs from analog layouts to support resizing and porting between processes."
+                },
+                "aliases": [
+                  "ReLay",
+                  "layout-code"
+                ],
+                "kind": "project",
+                "sources": [
+                  "relay-layout-study"
+                ]
+              },
+              {
+                "id": "aion",
+                "name": {
+                  "zh": "AION 定制标准单元流程",
+                  "en": "AION custom standard cell flow"
+                },
+                "intro": {
+                  "zh": "AION 为目标电路生成定制单元，用开源设计工具判断单元能否进入库中。",
+                  "en": "AION generates cells for a specific circuit and uses open design tools to decide which cells can enter the library."
+                },
+                "aliases": [
+                  "AION",
+                  "AI-Optimized Netlist-to-Layout"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "AION / TTIHP26b",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "aion-study"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "aion-study"
+                  }
+                },
+                "sources": [
+                  "aion-study",
+                  "aion-tile"
+                ]
+              },
+              {
+                "id": "agent-placement",
+                "name": {
+                  "zh": "智能体布局布线实验",
+                  "en": "Agent-written placement and routing experiment"
+                },
+                "intro": {
+                  "zh": "研究团队让模型为不同的处理器设计编写专用布局布线工具，再与两条现有流程进行比较。",
+                  "en": "Researchers had a model write placement and routing tools for individual processor designs and compared them with two existing flows."
+                },
+                "aliases": [
+                  "Agent PPA",
+                  "PPA"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ppa-study",
+                  "ppa-full",
+                  "ppa-discussion",
+                  "ppa-author-note"
+                ]
+              },
+              {
+                "id": "npu-array",
+                "name": {
+                  "zh": "对话式设计的 NPU 阵列",
+                  "en": "Conversationally designed NPU array"
+                },
+                "intro": {
+                  "zh": "研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。",
+                  "en": "The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure."
+                },
+                "aliases": [
+                  "NPU array",
+                  "ASAP7"
+                ],
+                "kind": "project",
+                "sources": [
+                  "npu-conversation"
+                ]
+              },
+              {
+                "id": "verilogeval",
+                "name": {
+                  "zh": "VerilogEval 功能评测",
+                  "en": "VerilogEval functional evaluation"
+                },
+                "intro": {
+                  "zh": "VerilogEval 通过比较仿真输出，判断模型生成的 Verilog 是否实现了指定功能。",
+                  "en": "VerilogEval checks whether generated Verilog implements a requested function by comparing simulation outputs."
+                },
+                "aliases": [
+                  "VerilogEval",
+                  "HDLBits"
+                ],
+                "kind": "project",
+                "sources": [
+                  "verilogeval-study"
+                ]
+              },
+              {
+                "id": "rtllm",
+                "name": {
+                  "zh": "RTLLM 评测基准",
+                  "en": "RTLLM benchmark"
+                },
+                "intro": {
+                  "zh": "RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。",
+                  "en": "RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions."
+                },
+                "aliases": [
+                  "RTLLM",
+                  "RTL generation"
+                ],
+                "kind": "project",
+                "sources": [
+                  "rtllm-study"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "analogcoder-publication",
+                "title": {
+                  "zh": "AnalogCoder 团队提交模拟电路生成论文",
+                  "en": "AnalogCoder team submits its analog circuit generation paper"
+                },
+                "summary": {
+                  "zh": "作者用反馈和可复用子电路改进设计。arXiv 将首次提交记为 UTC 5 月 23 日，对应新加坡时间 5 月 24 日。",
+                  "en": "The authors combined feedback with reusable subcircuits. arXiv records the first submission on May 23 UTC, corresponding to May 24 in Singapore."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-05-23",
+                "entity": "analogcoder",
+                "sources": [
+                  "analogcoder-study"
+                ]
+              },
+              {
+                "id": "verilogeval-revisit",
+                "title": {
+                  "zh": "VerilogEval 研究扩展到规格生成 RTL",
+                  "en": "VerilogEval expands to generating RTL from specifications"
+                },
+                "summary": {
+                  "zh": "作者介绍了从设计规格生成 RTL 的评测方法，并分析不同提示方式对结果的影响。",
+                  "en": "The authors describe evaluating RTL generation from specifications and analyze how prompting affects results."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-08-20",
+                "entity": "verilogeval",
+                "sources": [
+                  "verilogeval-update"
+                ]
+              },
+              {
+                "id": "openllm-release",
+                "title": {
+                  "zh": "OpenLLM-RTL 预印本介绍生成和验证基准",
+                  "en": "OpenLLM-RTL preprint describes generation and verification benchmarks"
+                },
+                "summary": {
+                  "zh": "团队在同一框架内介绍 RTLLM 2.0、AssertEval 和训练数据。日期为预印本提交日。",
+                  "en": "The team describes RTLLM 2.0, AssertEval and training data in one framework. The date marks the preprint submission."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "rtllm"
+                ],
+                "on": "2025-03-19",
+                "entity": "openllm-rtl",
+                "sources": [
+                  "openllm-rtl-study"
+                ]
+              },
+              {
+                "id": "analogcoder-pro",
+                "title": {
+                  "zh": "AnalogCoder-Pro 引入波形反馈",
+                  "en": "AnalogCoder-Pro introduces waveform feedback"
+                },
+                "summary": {
+                  "zh": "研究团队将仿真错误与波形图结合，帮助模型定位和修复电路问题。",
+                  "en": "The team combined simulator diagnostics with waveform images to help the model identify and repair circuit problems."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-08-04",
+                "entity": "analogcoder",
+                "sources": [
+                  "analogcoder-pro-study"
+                ]
+              },
+              {
+                "id": "aion-tapeout",
+                "title": {
+                  "zh": "AION 研究报告 posit 运算单元流片",
+                  "en": "AION study reports tapeout of a posit arithmetic unit"
+                },
+                "summary": {
+                  "zh": "论文记载，该运算单元在 9 月通过 Tiny Tapeout 提交流片。项目目录将它列为 TTIHP26b 的 42 号设计。",
+                  "en": "The paper dates the Tiny Tapeout submission to September. The project directory lists the arithmetic unit as design 42 on TTIHP26b."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2026-09",
+                "entity": "aion",
+                "sources": [
+                  "aion-study",
+                  "aion-tile"
+                ]
+              },
+              {
+                "id": "relay-preprint",
+                "title": {
+                  "zh": "ReLay 论文研究从版图恢复代码",
+                  "en": "ReLay study investigates recovering code from layouts"
+                },
+                "summary": {
+                  "zh": "该方法从已有版图提取程序，供其他尺寸和工艺复用。",
+                  "en": "The approach recovers programs from existing layouts for reuse at other sizes and on other processes."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-11-19",
+                "entity": "relay-layout",
+                "sources": [
+                  "relay-layout-study"
+                ]
+              },
+              {
+                "id": "aion-preprint",
+                "title": {
+                  "zh": "AION 论文介绍模型生成单元的验收流程",
+                  "en": "AION paper explains acceptance checks for generated cells"
+                },
+                "summary": {
+                  "zh": "研究者用确定性的工具检查模型绘制的单元，再比较这些单元与原设计的实现结果。",
+                  "en": "The researchers used deterministic tools to check generated cells and then compared the implementation with the original design."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-12-04",
+                "entity": "aion",
+                "sources": [
+                  "aion-study",
+                  "aion-tile"
+                ]
+              },
+              {
+                "id": "agent-ppa",
+                "title": {
+                  "zh": "研究者公布 14 个布局布线对照案例",
+                  "en": "Researchers publish a 14-case placement and routing comparison"
+                },
+                "summary": {
+                  "zh": "作者报告了在 45 nm 和 7 nm 上进行的对照实验。对比范围限于论文指定的七个设计及评估条件。",
+                  "en": "The authors report experiments at 45 nm and 7 nm. The comparison covers the seven designs and evaluation conditions specified in the paper."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-12-21",
+                "entity": "agent-placement",
+                "sources": [
+                  "ppa-study",
+                  "ppa-full",
+                  "ppa-author-note",
+                  "ppa-discussion"
+                ]
+              },
+              {
+                "id": "npu-layout-report",
+                "title": {
+                  "zh": "NPU 阵列论文报告标称条件下的收敛",
+                  "en": "NPU array paper reports closure under nominal conditions"
+                },
+                "summary": {
+                  "zh": "作者介绍了如何定位并修复顶层的转换时间违规，也指出加入工艺变化后仍有保持时间问题。",
+                  "en": "The author describes finding and repairing top-level transition violations and identifies remaining hold issues when variation is introduced."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2026-12-22",
+                "entity": "npu-array",
+                "sources": [
+                  "npu-conversation"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "analogcoder-news",
+                "title": {
+                  "zh": "AnalogCoder 用子电路库支持组合设计",
+                  "en": "AnalogCoder uses a subcircuit library for composite designs"
+                },
+                "summary": {
+                  "zh": "作者在论文基准上报告了 20 个成功设计的电路。",
+                  "en": "The authors report 20 successful circuit designs on their benchmark."
+                },
+                "source": "analogcoder-study",
+                "events": [
+                  "analogcoder-publication"
+                ]
+              },
+              {
+                "id": "verilogeval-update-news",
+                "title": {
+                  "zh": "从补全代码到根据规格设计电路",
+                  "en": "From code completion to designing from specifications"
+                },
+                "summary": {
+                  "zh": "修订评测增加了从规格到 RTL 的任务，也提供了失败原因分类。",
+                  "en": "The revised evaluation adds specification-to-RTL tasks and classifies failure modes."
+                },
+                "source": "verilogeval-update",
+                "events": [
+                  "verilogeval-revisit"
+                ]
+              },
+              {
+                "id": "openllm-news",
+                "title": {
+                  "zh": "OpenLLM-RTL 分列两类评测问题",
+                  "en": "OpenLLM-RTL separates two evaluation tasks"
+                },
+                "summary": {
+                  "zh": "作者用 50 个设计考察 RTL 生成，另用 18 个设计考察断言生成。",
+                  "en": "The authors use 50 designs to evaluate RTL generation and 18 designs to evaluate assertion generation."
+                },
+                "source": "openllm-rtl-study",
+                "events": [
+                  "openllm-release"
+                ]
+              },
+              {
+                "id": "analogcoder-pro-news",
+                "title": {
+                  "zh": "模拟电路设计研究加入器件尺寸优化",
+                  "en": "Analog circuit study adds device sizing optimization"
+                },
+                "summary": {
+                  "zh": "团队报告在覆盖 13 类电路的基准中成功设计了 28 个电路。",
+                  "en": "The team reports 28 successful designs on a benchmark covering 13 circuit types."
+                },
+                "source": "analogcoder-pro-study",
+                "events": [
+                  "analogcoder-pro"
+                ]
+              },
+              {
+                "id": "relay-study-news",
+                "title": {
+                  "zh": "ReLay 研究比较生成器和直接绘图成本",
+                  "en": "ReLay study compares generator and direct drawing costs"
+                },
+                "summary": {
+                  "zh": "团队报告，相比直接生成几何图形，其实验中每项已完成任务的接口调用成本下降了 64% 至 77%。",
+                  "en": "The team reports a 64% to 77% reduction in API cost per completed task compared with direct geometry generation in its experiments."
+                },
+                "source": "relay-layout-study",
+                "events": [
+                  "relay-preprint"
+                ]
+              },
+              {
+                "id": "aion-news",
+                "title": {
+                  "zh": "AION 用定制单元减少布线长度",
+                  "en": "AION uses custom cells to reduce wire length"
+                },
+                "summary": {
+                  "zh": "论文报告，在该运算单元上，相比只使用套件自带单元的基线，标准单元面积减少 8.37%，布线长度减少 11.50%。",
+                  "en": "On the arithmetic unit, the authors report 8.37% less standard cell area and 11.50% less routed wire length than the baseline using only the process kit’s cells."
+                },
+                "source": "aion-study",
+                "events": [
+                  "aion-tapeout",
+                  "aion-preprint"
+                ]
+              },
+              {
+                "id": "ppa-news",
+                "title": {
+                  "zh": "布局布线研究报告建立时间检查结果",
+                  "en": "Placement and routing study reports setup timing results"
+                },
+                "summary": {
+                  "zh": "作者称，专用工具在 14 个测试案例中有 12 个满足建立时间要求，商业流程有 10 个。结果限于论文中的测试条件。",
+                  "en": "The authors report that their tools met setup timing in 12 of 14 cases compared with ten for the commercial flow. The figures apply to the tested conditions."
+                },
+                "source": "ppa-study",
+                "events": [
+                  "agent-ppa"
+                ]
+              },
+              {
+                "id": "npu-array-news",
+                "title": {
+                  "zh": "125 mm² 阵列版图的验证范围",
+                  "en": "Verification limits of a 125 mm² array layout"
+                },
+                "summary": {
+                  "zh": "论文记录了布局布线和后续修复，并列出流片前仍需完成的检查。",
+                  "en": "The paper reports placement, routing and subsequent repairs and lists checks still needed before tapeout."
+                },
+                "source": "npu-conversation",
+                "events": [
+                  "npu-layout-report"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "analogcoder": {
+              "zh": "初版研究用面向电路任务的提示和反馈改进设计，把成功的子电路保存在可复用的工具库中。\n\n后续的 AnalogCoder-Pro 同时读取波形图像和错误信息，并用贝叶斯优化调整器件尺寸。",
+              "en": "The initial study used circuit-specific prompts and feedback to refine designs and kept successful subcircuits in a reusable library.\n\nAnalogCoder-Pro later combined waveform images with error messages and used Bayesian optimization to tune device sizes."
+            },
+            "openllm-rtl": {
+              "zh": "RTLLM 2.0 包含 50 个手工设计的例题，每个例题有说明、测试和参考代码。AssertEval 用另外 18 个设计考察断言生成能力。\n\n论文还介绍了包含 8 万条指令与代码样本的训练数据。这些样本与评测题目的用途不同。",
+              "en": "RTLLM 2.0 includes 50 handcrafted designs with descriptions, tests and reference code. AssertEval uses 18 designs to evaluate assertion generation.\n\nThe paper also describes 80,000 instruction and code samples for training. These samples serve a different purpose from evaluation tasks."
+            },
+            "relay-layout": {
+              "zh": "研究者把几何布局转换为可复用的程序，再用程序生成新的布局。论文考察了模型对已学习函数的调用情况，并比较生成器和直接生成几何图形的成本。",
+              "en": "The authors translated geometry into reusable programs and used the programs to produce new layouts. They measured reuse of learned functions and compared costs with direct geometry generation."
+            },
+            "aion": {
+              "zh": "模型编写版图生成程序。Magic、KLayout 和 Netgen 等工具检查设计规则和电路连接，流程还要验证可布线性。\n\n研究团队在 IHP SG13G2 工艺上设计了可在两种精度间切换的 posit 运算单元。论文中的面积和线长比较针对实现结果，不能当作回片功耗实测。",
+              "en": "The model writes layout generators. Tools including Magic, KLayout and Netgen check design rules and connectivity. The flow also checks routability.\n\nThe team designed a posit arithmetic unit with two selectable precisions on IHP SG13G2. Area and wire length comparisons describe implementation results and give no measured silicon power figure."
+            },
+            "agent-placement": {
+              "zh": "论文用七个 RISC-V 设计和两种工艺节点构成 14 个案例。对照对象是 OpenROAD 和一条商业流程，评估使用典型工艺角。\n\n作者报告在 12 个案例中满足建立时间要求，商业流程对应 10 个。这是指定评测条件下的结果，不能推出所有电路和工艺角下的性能。",
+              "en": "The study used seven RISC-V designs at two process nodes for 14 cases. The comparison involved OpenROAD and a commercial flow at a typical process corner.\n\nThe authors report meeting setup timing in 12 cases, compared with ten for the commercial flow. The result is specific to those cases and does not generalize to every circuit or process corner."
+            },
+            "npu-array": {
+              "zh": "设计由 128 个重复模块组成，在 ASAP7 上的版图面积为 125 mm²。作者报告修复了标称条件下的转换时间违规。\n\n加入片上变化降额后，顶层保持时间检查仍会失败。论文明确将结果限定在标称工艺角，未宣称可以直接流片。",
+              "en": "The design repeats a tile 128 times over a 125 mm² ASAP7 layout. The author reports repairing transition violations under nominal conditions.\n\nTop-level hold checks still failed with an on-chip variation derate. The paper limits its closure claim to nominal corners and does not claim tapeout readiness."
+            },
+            "verilogeval": {
+              "zh": "论文选取 156 道 HDLBits 题目，覆盖组合逻辑和有限状态机。评测将生成设计在仿真中的输出与参考实现对照。结果反映了指定题集上的功能表现。",
+              "en": "The study draws on 156 HDLBits problems spanning combinational logic and finite-state machines. It compares simulated outputs with a reference implementation. Results describe functional performance on this problem set."
+            },
+            "rtllm": {
+              "zh": "生成结果可以分三个层次检查。先检查语法，再用测试验证功能，最后评估设计质量。同一个功能可以有多种实现，因此功能通过后仍有比较空间。",
+              "en": "The evaluation starts with syntax, then checks functionality and finally design quality. Several implementations can perform the same function, so there is still room for comparison after functional tests pass."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "design-agent-studies",
+          "base": 0,
+          "versions": {
+            "facts": "889398c320784b28ca44f90dd02e0b2783077e26d0706c9c3810bc5c834a04d2",
+            "zh": "5c90d115f408b9d273eba1027f83b6d593cac2adbd09db6332fc8cf627e3f232",
+            "en": "c1d98706a751bac7cb50ca8aaa62251303141bc041ab9ef06c92cada4f251446",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T01:42:06Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "analogcoder-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilogeval-update",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openllm-rtl-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "analogcoder-pro-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "relay-layout-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "aion-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "aion-tile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ppa-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ppa-full",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ppa-discussion",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/omeganyanya"
+            },
+            {
+              "id": "ppa-author-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://arxiv.org/abs/2612.35488"
+            },
+            {
+              "id": "npu-conversation",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilogeval-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "rtllm-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A13 校样 19904810。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对论文版本、社交账号与原帖、双语文案和统计条件。AION 只记提交流片，NPU 的收敛仅限标称条件，布局布线结果限于论文中的对照实验。"
+        }
+      }
+    ],
+    "reason": "A13 校样 19904810 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "92a7a7c91e02c1bc55433f08fd9bd7085d218609147276aed3e2e2e3bd23cd7b"
+}

@@ -40,7 +40,7 @@
 | [D08](../editorial/reviews/early-shuttle-reports.json) | [39](../editorial/history/000039.json) | 18 | 0 | 15 | 4 | 16 | 171 |
 | [D09](../editorial/reviews/chip-delivery-reports.json) | [40](../editorial/history/000040.json) | 18 | 1 | 16 | 4 | 17 | 153 |
 | [D10](../editorial/reviews/shuttle-plans-and-tests.json) | [41](../editorial/history/000041.json) | 18 | 0 | 16 | 6 | 16 | 135 |
-| [D11](../editorial/reviews/early-education-reports.json) | [42](../editorial/history/000042.json) | 13 | 0 | 10 | 4 | 12 | 122 |
+| [D11](../editorial/reviews/early-education-reports.json) | [43](../editorial/history/000043.json) | 13 | 0 | 10 | 4 | 12 | 122 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -349,7 +349,7 @@
 
 ## D11　教育与竞赛 · 2021–2025（1/2）
 
-校样 527f25db 核对了 31 个出处。
+校样 892db7a0 核对了 31 个出处。第 43 版与 C02（校样 d32eac69）一同复核 RVCE 的共享出处。依据原始记录与 LinkedIn 活动编号换算的新加坡日期，补入 2025 年 9 月 22 日及第 136、1174–1176 行，保留第 1996 行。[本地第 42 版](../editorial/history/000042.json)未单独上线。
 
 - 第 136、1174 行沿用 C02 的设计清单与取消记录。第 417 行结合[开发者文章](https://riscv.org/blog/google-summer-of-code21-at-fossi-foundation-m-extension-support-for-serv-zeeshan-rafique-risc-v-ambassador/)介绍 SERV 扩展项目。
 - 第 582 行的 LinkedIn 转述无法直接回读，与第 613 行同一征集。只采用学会原帖可确认的遴选方式，未采用转述中的截止日期。第 718、721 行按[官方程序](https://wiki.f-si.org/index.php/FSiC2023)合并，会议日期与会后分享分开。

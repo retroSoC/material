@@ -1253,3 +1253,51 @@
   summary:
     zh: "公司分别公布了 57 次流片与 553 个 Tiny Tapeout 设计。年度汇总未再叠加到子批次统计。"
     en: "The company reported 57 tapeouts and 553 Tiny Tapeout designs. The annual figure is kept separate from per-run counts."
+
+- id: chipignite-q2-update-news
+  source: "cf-merge-dates"
+  events: ["chipignite-q2-update"]
+  title: {"zh":"ChipFoundry 调整 2026 年第二季度计划","en":"ChipFoundry revises its second-quarter plan for 2026"}
+  summary:
+    zh: "公告把 5 月 13 日列为计划流片日，12 月的具体日期当时仍待确定。"
+    en: "The notice listed May 13 as a planned tapeout date and left the December date open."
+
+- id: wafer-run1-production-news
+  source: "moser-run1-post"
+  events: ["wafer-run1-production"]
+  title: {"zh":"首轮 wafer.space 班车汇集处理器和可编程逻辑设计","en":"First wafer.space run brings together CPUs and programmable logic"}
+  summary:
+    zh: "Moser 列举了可运行 Linux 的系统芯片和自己的 FPGA 设计，当时报告的是进入生产阶段。"
+    en: "Moser highlighted a Linux-capable SoC and his own FPGA design as the run went into production."
+
+- id: ecos-cadence-news
+  source: "ecos-cadence-post"
+  events: ["ecos-cadence"]
+  title: {"zh":"ECOS 介绍低成本流片需求和班车计划","en":"ECOS outlines demand for low-cost fabrication and future runs"}
+  summary:
+    zh: "团队表示收到学生、研究人员和爱好者的需求，未来安排仍取决于投稿和工艺进度。"
+    en: "The team cited requests from students, researchers and hobbyists. Future runs would depend on submissions and process availability."
+
+- id: jane-protocol-plan-news
+  source: "jane-protocol-plan-post"
+  events: ["jane-protocol-plan"]
+  title: {"zh":"协议模拟器竞赛征集开放芯片设计","en":"Protocol emulator challenge seeks open chip designs"}
+  summary:
+    zh: "Jane Street 计划为入选设计承担制造费用。最终制造时间取决于晶圆厂安排。"
+    en: "Jane Street plans to cover fabrication for selected designs. The final timing depends on the foundry schedule."
+
+- id: kianv-linux-ws02-news
+  source: "kianv-linux-ws02-post"
+  events: ["kianv-ws02-arrival", "kianv-linux-ws02"]
+  title: {"zh":"KianV Legacy 回片后的软件测试","en":"Software tests on returned KianV Legacy silicon"}
+  summary:
+    zh: "开发者在收货后进一步报告了 Linux 启动和应用程序运行情况。"
+    en: "After receiving the chips, the developer reported booting Linux and running applications."
+
+- id: ws3-students-news
+  source: "ws3-students-post"
+  events: ["ws3-students"]
+  title: {"zh":"高中生参与 wafer.space 第三轮班车","en":"High school students participate in the third wafer.space run"}
+  summary:
+    zh: "据 Baragona 介绍，第三轮采用 GF180MCU 工艺，投稿已送交制造。"
+    en: "Baragona reported that the third run used GF180MCU and designs had gone to fabrication."

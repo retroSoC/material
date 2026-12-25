@@ -1,0 +1,219 @@
+{
+  "batch": "shuttle-plans-and-tests",
+  "base": 0,
+  "versions": {
+    "facts": "f46478d4503648bd9ee1d49e3d5545447d50cdafd85d656e78d21b16ca1f14a4",
+    "zh": "b2ecb13151310cdfe4b9e2ce5494831757820b08b8bf8eee5ce25f4068260c0a",
+    "en": "748fa38bce0c9065f70e8a6532edfd051802f433a37f212a26636381a70b58a4",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T09:36:26Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "cf-merge-dates",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
+    },
+    {
+      "id": "wafer-tt-followup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://wafer.space/about"
+    },
+    {
+      "id": "moser-run1-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+    },
+    {
+      "id": "jane-protocol-contest",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ws03-credit",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "kianv-sv32-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "ecos-cadence-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "ecos-2610-review-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "opensusi-delivery-forecast-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "jane-protocol-plan-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/tinytapeout"
+    },
+    {
+      "id": "stealthv-ws03-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "kianv-legacy-recall-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "bell-chip-demo-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/tinytapeout"
+    },
+    {
+      "id": "ishi-run2-arrival-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+    },
+    {
+      "id": "kianv-linux-ws02-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "ws3-students-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/KevinBaragona"
+    },
+    {
+      "id": "tiny-tpot-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/i2cjak"
+    },
+    {
+      "id": "wafer-run-one",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipfoundry-release",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-maintainers",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-fsic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-tt06",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "kianv-legacy",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "ecos-results",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "opensusi-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "opensusi-service",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tinyqv-layout",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ishi-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ishi-events",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D10 校样 9d253df9。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。已核对 18 行。班车计划与投片、到货、板上测试分开，保留 ECOS 的计划条件和 OpenSUSI 的预计交付属性。学生人数、赞助数量和 WS03 的时序频率按各自口径记录。"
+}

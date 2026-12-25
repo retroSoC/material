@@ -39,6 +39,7 @@
 | [D07](../editorial/reviews/analog-and-foundry-updates.json) | [38](../editorial/history/000038.json) | 18 | 2 | 17 | 5 | 16 | 189 |
 | [D08](../editorial/reviews/early-shuttle-reports.json) | [39](../editorial/history/000039.json) | 18 | 0 | 15 | 4 | 16 | 171 |
 | [D09](../editorial/reviews/chip-delivery-reports.json) | [40](../editorial/history/000040.json) | 18 | 1 | 16 | 4 | 17 | 153 |
+| [D10](../editorial/reviews/shuttle-plans-and-tests.json) | [41](../editorial/history/000041.json) | 18 | 0 | 16 | 6 | 16 | 135 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -336,3 +337,11 @@
 - 第 135、1370 行。按 ChipFoundry 年度回顾记录两批 57 次流片与 553 个 Tiny Tapeout 设计，不将汇总叠加到各批数据。
 - 第 649、665、756、813、816、819、883、917、923、928、996、1045 行。[TT02 测试报告](https://zerotoasiccourse.com/post/tt02-silicon-is-alive/)与发货公告分开，TT09 数据手册页数按作者描述，历史价格不作现行报价。
 - 第 1103 行的 LinkedIn 原帖未能直接回读。[OpenLane MPW 名录](https://github.com/The-OpenROAD-Project/OpenLane-MPW-CI/blob/main/designs/README.md)仅确认项目 1291 与负责人，未确认到货日或首创性。第 1159 行不采用未经确认的团队延续和报价推测。第 1269、1343 行分别按投稿消息和问答预告处理。
+
+## D10　流片与交付 · 2025–2026（3/3）
+
+校样 9d253df9 核对了 32 个出处。
+
+- 第 132、1358、1361、1406、1427、1439、1494、1822、1866 行。赞助名额、预定班车、评审、生产和交付分别表述。约 30 指学生人数，未据此增加流片次数。
+- 第 1533、1647、1668、1671、1674、1677、1680 行。WS03 的 48 MHz 是时序结果，名额致谢与计划共用一项记录。两位参与者的 WS02 到货分别归因，Linux 软件运行按后续报告核实。
+- 第 1715、1721 行。[竞赛日程](https://tinytapeout.com/competitions/jane-street-tt-protocol-emulator/)以 2027 年 1 月 18 日为投稿截止，3 月班车视晶圆厂排期而定。TT08 展示日期与原比赛区分。

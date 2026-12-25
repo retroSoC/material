@@ -46,6 +46,7 @@
 | [D14](../editorial/reviews/model-layout-studies.json) | [47](../editorial/history/000047.json) | 14 | 6 | 13 | 5 | 19 | 80 |
 | [D15](../editorial/reviews/early-community-notes.json) | [48](../editorial/history/000048.json) | 17 | 0 | 12 | 3 | 18 | 63 |
 | [D16](../editorial/reviews/community-and-orbit.json) | [49](../editorial/history/000049.json) | 17 | 0 | 13 | 4 | 16 | 46 |
+| [D17](../editorial/reviews/community-and-prototypes.json) | [50](../editorial/history/000050.json) | 17 | 0 | 12 | 3 | 16 | 30 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -399,3 +400,11 @@
 - 第 72、1203 行。原帖预告的 11 月 19 日未用作实际入轨时间。[校方报告](https://www.bme.hu/en/news/251130/bme-small-satellite-hunity)确认 11 月 28 日发射并入轨，11 月 29 日首次收到信号。
 - 第 89、120、1451、1460 行共用[深圳活动回顾](https://openecos.com/en/news/20261209_szoss_2026)。11 月 11 日是举办日，超过 60 人为报名口径。第 1433 行保留 3 月的事件精度和 6 月的报道日期。
 - 第 1077、1164、1186、1192、1238、1252、1255、1275、1327、1392 行。分享日期与活动或交货日期分开。通过 [wafer.space 访谈目录](https://wafer.space/news/recent-publicity)复核讲者，个人评价只作个人观点。
+
+## D17　个人及社区动态 · 2026（3/3）
+
+校样 4f01fad1 核对了 31 个出处。
+
+- 第 1463、1497、1500、1524、1781 行。深圳展览按预告记载，[日文报道](https://spap.jst.go.jp/china/experiences/science/st_26089.html)与原作者分享交叉核对。三条东京工作坊消息共用[主办方日程](https://www.rise-a.jp/event/detail/20270129.html)，预定日期为 2027 年 1 月 29 日。
+- 第 1586、1650、1653、1656、1659、1665、1754、1759、1924 行。KianV 软件移植与双启动合并，改版数据不作回片实测。SpASICs 首批数据来自 RP2040。
+- 第 1838、1841 行按项目仓库标明专有模块例外。第 1954 行只有一般性意愿，不能确认本地项目或具体行动，留在编辑索引。17 行已审，16 行关联，1 行留档。

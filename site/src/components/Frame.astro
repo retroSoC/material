@@ -41,7 +41,7 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
         <a class="brand" href={href(lang)}><img src={base + '/mark.svg'} width="34" height="34" alt=""/>Open Silicon</a>
         <nav aria-label={zh ? '主导航' : 'Main navigation'}>
           {Object.entries(nav).map(([key, label]) =>
-            <a href={href(lang,key === 'home' ? '' : key)} aria-current={active === key ? 'page' : undefined}>{label[lang]}</a>
+            <a href={href(lang,key === 'home' ? '' : key)} aria-current={active === key ? 'page' : undefined}>{!zh && (key==='home'||key==='tapeouts') ? <><span class="nav-long">{label[lang]}</span><span class="nav-short">{key==='home'?'Home':'Runs'}</span></> : label[lang]}</a>
           )}
         </nav>
         <div class="tools">

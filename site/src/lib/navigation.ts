@@ -1,4 +1,5 @@
 import { setupTracks } from './tracks';
+import { setupLandscape, landscapeLinks } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
 import { href, nav } from './i18n';
@@ -14,6 +15,7 @@ const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 
 function linkContext() {
+  if (landscapeLinks(lang, peer)) return;
   const { searchParams, hash } = new URL(location.href);
   if (document.querySelector('.run-index, .run-detail')) {
     const params = runParams(searchParams);
@@ -73,6 +75,12 @@ function linkContext() {
   }
 }
 
+const landscapeFilter = document.querySelector<HTMLFormElement>('.land-filters');
+if (landscapeFilter) setupLandscape(landscapeFilter, lang);
+const activeLink = document.querySelector<HTMLElement>('nav a[aria-current]');
+if (activeLink && activeLink.parentElement!.scrollWidth > activeLink.parentElement!.clientWidth) {
+  activeLink.parentElement!.scrollLeft = activeLink.offsetLeft - activeLink.parentElement!.clientWidth / 2;
+}
 if (document.querySelector('.run-index, .run-detail')) setupRuns(lang);
 
 if (view && form) {

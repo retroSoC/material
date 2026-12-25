@@ -1,0 +1,46 @@
+import type { Archive } from '../../../schemas/archive';
+import { fold } from './browse';
+
+// Topics describe documented activity. Co-participation is an undirected
+// link with the original event as evidence, never an inferred dependency.
+export function landscape(data: Archive) {
+  const projects = data.entities.filter(p => p.kind === 'project');
+  const byId = new Map(projects.map(p => [p.id,p]));
+  return projects.map(project => {
+    const events = data.events.filter(e => e.entity === project.id || e.related?.includes(project.id));
+    const topics = [...new Set(events.flatMap(e => e.topics ?? []))];
+    const peers = new Map<string, Archive['events']>();
+    for (const event of events) {
+      for (const id of new Set([event.entity, ...(event.related ?? [])])) {
+        if (id === project.id || !byId.has(id)) continue;
+        const shared = peers.get(id) ?? [];
+        shared.push(event);
+        peers.set(id, shared);
+      }
+    }
+    const relations = [...peers].map(([id, shared]) => ({ peer: byId.get(id)!, shared }));
+    const layers = project.disclosure?.layers ?? [];
+    const meta = {
+      topics: topics.length ? topics : ['unclassified'],
+      layers: layers.map(l => l.layer),
+      stage: project.disclosure?.silicon?.stage ?? 'unknown',
+      related: peers.size > 0,
+      text: fold([project.id, ...Object.values(project.name), ...project.aliases,
+        ...Object.values(project.intro)].join(' ')),
+    };
+    return { project, events, topics, relations, meta };
+  }).sort((a,b) => a.project.id.localeCompare(b.project.id));
+}
+
+export type LandscapeMeta = ReturnType<typeof landscape>[number]['meta'];
+
+export function inLandscape(meta: LandscapeMeta, params: URLSearchParams) {
+  const topic = params.get('topic');
+  const layer = params.get('layer');
+  const stage = params.get('stage');
+  return (!topic || meta.topics.includes(topic)) &&
+    (!layer || (layer === 'unknown' ? !meta.layers.length : meta.layers.some(key => key === layer))) &&
+    (!stage || stage === meta.stage) &&
+    (params.get('linked') !== '1' || meta.related) &&
+    fold(params.get('q') ?? '').split(/\s+/).every(word => meta.text.includes(word));
+}

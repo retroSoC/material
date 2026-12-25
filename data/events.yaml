@@ -4449,3 +4449,146 @@
     zh: "Pandaily 介绍了不同模型的首试通过率。评测包含 50 项 SKY130 与 ngspice 任务，成绩取决于模型版本和运行配置。"
     en: "Pandaily discussed first-attempt pass rates for several models. The benchmark has 50 SKY130 and ngspice tasks. Results depend on model versions and run settings."
   sources: ["analog-bench-reporting-post", "analog-bench-docs", "analog-bench-report"]
+
+- id: analog-learning
+  on: "2026-11-20"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["eda", "education"]
+  title: {"zh":"Matt Venn 讨论 AI 辅助设计中的学习过程","en":"Matt Venn discusses learning in AI-assisted design"}
+  summary:
+    zh: "Venn 先向读者征集问题，随后分享对 Harald Pretl 和 Carsten Wulff 的访谈。两位受访者都谈到保留实际练习的重要性。"
+    en: "Venn invited questions and later shared an interview with Harald Pretl and Carsten Wulff. Both discussed the importance of retaining hands-on practice."
+  sources: ["analog-learning-post", "interview-questions"]
+
+- id: neon-slot-plan
+  on: "2026-11-23"
+  kind: "plan"
+  entity: "tiny-platform"
+  topics: ["eda", "community"]
+  title: {"zh":"社区用户介绍开放式设计试验","en":"Community member describes an open-ended design experiment"}
+  summary:
+    zh: "@i2cjak 表示让一个名为 neon 的助手在 8 × 2 个设计单元内自由尝试，未报告项目提交或制造结果。"
+    en: "@i2cjak described letting a tool called neon experiment within an 8 × 2 tile allocation. The post gave no submission or fabrication results."
+  sources: ["neon-slot-plan-post"]
+
+- id: rv328-preview
+  on: "2026-11-24"
+  kind: "release"
+  entity: "rv328"
+  topics: ["processor", "community"]
+  title: {"zh":"Jonathan Bobrow 分享 RV328 设计尝试","en":"Jonathan Bobrow shares an RV328 design experiment"}
+  summary:
+    zh: "开发者使用 Claude 尝试设计 32 引脚 RISC-V 微控制器，说明当时还没有实物芯片。"
+    en: "The developer used Claude to explore a 32-pin RISC-V microcontroller and said no physical chip existed yet."
+  sources: ["rv328-preview-post"]
+
+- id: l2p-share
+  on: "2026-12-01"
+  kind: "release"
+  entity: "layout-to-physics"
+  topics: ["eda", "community"]
+  title: {"zh":"论文资讯账号分享 L2P 研究","en":"Research feed shares the L2P study"}
+  summary:
+    zh: "论文于 11 月 28 日提交，资讯账号在 12 月 1 日分享。研究讨论如何减少模拟版图学习对人工标签的依赖。"
+    en: "The preprint was submitted November 28 and shared December 1. It examines how to reduce reliance on manual labels for analog layout learning."
+  sources: ["l2p-share-post", "l2p-paper"]
+
+- id: montebianco-share
+  on: "2026-12-04"
+  kind: "release"
+  entity: "montebianco"
+  topics: ["eda", "processor"]
+  title: {"zh":"PULP 介绍香山处理器源码转换研究","en":"PULP presents research on translating XiangShan source code"}
+  summary:
+    zh: "团队介绍了用 Claude Code 构建的 MonteBianco 流程，面向昆明湖的指定配置。论文首版于 11 月 30 日提交。"
+    en: "The team presented MonteBianco, a pipeline built with Claude Code for a specific Kunminghu configuration. The first preprint was submitted November 30."
+  sources: ["montebianco-share-post", "montebianco-paper"]
+
+- id: smolcpu-report
+  on: "2026-12-09"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["eda", "community"]
+  title: {"zh":"设计者报告已提交 smolcpu","en":"Designer reports a smolcpu submission"}
+  summary:
+    zh: "作者分享了助手提醒和设计投稿经历。Tiny Tapeout 的项目目录将 smolcpu 描述为从 SPI 闪存读取程序的 8 位处理器。"
+    en: "The author described using reminders and submitting a design. Tiny Tapeout’s catalog describes smolcpu as an eight-bit CPU that reads programs from SPI flash."
+  sources: ["smolcpu-report-post", "smolcpu-list"]
+
+- id: iic-mcp-note
+  on: "2026-12-14"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "community"]
+  title: {"zh":"社区用户介绍 IIC 工具环境的配套接口","en":"Community member describes an interface for the IIC environment"}
+  summary:
+    zh: "@Tanatonium 在推荐开源设计工具时表示已为 IIC-OSIC-TOOLS 编写安装脚本和 MCP 接口。"
+    en: "@Tanatonium recommended open design tools and reported writing an installation script and an MCP interface for IIC-OSIC-TOOLS."
+  sources: ["iic-mcp-note-post"]
+
+- id: blueqat-progress
+  on: "2026-12-17"
+  kind: "plan"
+  entity: "blueqat-control"
+  topics: ["eda", "pdk"]
+  title: {"zh":"blueqat 报告低温控制芯片准备就绪","en":"blueqat reports a cryogenic controller ready for tapeout"}
+  summary:
+    zh: "团队称已借助智能体和开放工艺套件完成 130 nm 设计，公告未确认实际提交流片。"
+    en: "The team reported completing the 130 nm design using agents and an open process kit. The announcement did not confirm submission."
+  sources: ["blueqat-design"]
+
+- id: vibe-article
+  on: "2026-12-18"
+  kind: "release"
+  entity: "ishi-kai"
+  topics: ["eda", "community"]
+  title: {"zh":"ISHI 会分享 AI 辅助芯片设计实践文章","en":"ISHI-KAI shares an account of AI-assisted chip design"}
+  summary:
+    zh: "社区在开放半导体系列中推荐了 @arutema47 的设计经验文章。"
+    en: "The group highlighted an article by @arutema47 in its open semiconductor series."
+  sources: ["vibe-article-post"]
+
+- id: int8-lanes
+  on: "2026-12-19"
+  kind: "results"
+  entity: "int8-engine"
+  topics: ["eda", "community"]
+  title: {"zh":"项目方区分 INT8 引擎的 FPGA 与 ASIC 进度","en":"Project reports distinguish FPGA and ASIC progress on an INT8 engine"}
+  summary:
+    zh: "两个账号均报告 FPGA 在硬件上产生逐位一致的结果。ASIC 版本完成了布局布线，未公布硅片测试结果。"
+    en: "Two accounts reported bit-exact FPGA results on hardware. The ASIC version reached placement and routing. Neither post reported ASIC silicon tests."
+  sources: ["int8-lanes-post", "int8-second-note"]
+
+- id: agent-adc-report
+  on: "2026-12-20"
+  kind: "results"
+  entity: "vco-analog-agent"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"Zhishuai Zhang 报告已提交模拟芯片设计","en":"Zhishuai Zhang reports submitting an analog chip design"}
+  summary:
+    zh: "作者称该设计已通过 Tiny Tapeout 提交。论文中的 79.5 dB 是版图后仿真结果之一，未报告硅片实测。"
+    en: "The author reported submitting the design through Tiny Tapeout. The 79.5 dB figure is one post-layout simulation result in the paper. No silicon measurement was reported."
+  sources: ["agent-adc-report-post", "vco-adc-paper"]
+
+- id: opensusi-ai-plan
+  on: "2026-12-22"
+  kind: "plan"
+  entity: "opensusi"
+  topics: ["eda", "community"]
+  title: {"zh":"社区预告 OpenSUSI-MPW 的设计平台计划","en":"Community post previews a planned platform for OpenSUSI-MPW"}
+  summary:
+    zh: "@jun1okamura 分享文章，介绍拟覆盖规格到 GDSII 的辅助设计平台，发帖时仍是计划。"
+    en: "@jun1okamura shared an article about a proposed design platform spanning specifications to GDSII. Its launch was still planned."
+  sources: ["opensusi-ai-plan-post"]
+
+- id: beyonddrc-study
+  on: "2026-12-22"
+  kind: "release"
+  entity: "beyonddrc"
+  topics: ["eda"]
+  title: {"zh":"研究者发布 BeyondDRC 评测介绍","en":"Researchers present the BeyondDRC evaluation"}
+  summary:
+    zh: "团队评估了九个智能体。论文称，在通过基础验证的智能体版图中，94.5% 在至少一项应力测试上落后于人工参考版图。"
+    en: "The team evaluated nine agents. The paper reports that 94.5% of agent layouts passing basic verification trailed the human reference on at least one stress test."
+  sources: ["beyonddrc-study-post", "beyonddrc-paper"]

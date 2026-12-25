@@ -1,0 +1,1 @@
+The study used 30 SKY130A circuits. Two engineers spent a total of 248 hours on reference layouts. Five additional physical stress tests examined layout-dependent performance degradation beyond baseline verification.

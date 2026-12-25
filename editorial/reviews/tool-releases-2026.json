@@ -1,0 +1,285 @@
+{
+  "batch": "tool-releases-2026",
+  "base": 0,
+  "versions": {
+    "facts": "830331329114b482510ef98c90dd22a445120b8feca7360e777fdd4fb5caaa6b",
+    "zh": "c5514118aa8697ce68afb427168d73fd9ffa046ab95086b851d62784a7ae5194",
+    "en": "f10659638d359d0e66e4abe3e4f0b8c9a869b8df6d6a2daac6f2c49a8fa1a0db",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T07:27:22Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "librelane-3-blog",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-april-notes",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ecos-meetup",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tmrx-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chips-verilator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-3-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "iic-april-update-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "ecos-studio-intro-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "pulp-benchmarks-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "pulp-eth-plan-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "tiny-fabric-mention-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/gojimmypi"
+    },
+    {
+      "id": "topwrap-library-update-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/antmicro"
+    },
+    {
+      "id": "ishi-photonics-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+    },
+    {
+      "id": "basilisk-size-comment-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/jdmurray21"
+    },
+    {
+      "id": "tmrx-demo-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "verilator-sampling-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/CHIPSAlliance"
+    },
+    {
+      "id": "education-flow-comment-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/shinonome_tk"
+    },
+    {
+      "id": "openlatch-note-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/TheMalcore"
+    },
+    {
+      "id": "librelane-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-followup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+    },
+    {
+      "id": "openlane-april",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "uart-sky-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/ssamarth27"
+    },
+    {
+      "id": "iic-tools-tag",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pulp-background",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "regymm-layout",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/regymm0"
+    },
+    {
+      "id": "fabulous-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fabulous-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-fsic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tr-ternary",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Penguininin_"
+    },
+    {
+      "id": "topwrap-libraries",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "antmicro-tiny",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ishi-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ishi-events",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "basilisk-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilator-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilator-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openram-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "stine-memory",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://openram.org/"
+    },
+    {
+      "id": "openram-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D04 校样 e211ca4b。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。逐项复核 18 行，LibreLane 3.0 以 3 月 25 日官方公告为准。保留 IHP 工艺套件开发阶段，规模比较限于发帖者个人查找范围，社区评论未用于推断用户身份和所在地。"
+}

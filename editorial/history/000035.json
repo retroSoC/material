@@ -1,0 +1,1877 @@
+{
+  "sequence": 35,
+  "previous": "cb9053e26aa798a93c464edc26212e8a59fb483b12ac0b74243e2a25818c4ce8",
+  "createdAt": "2026-12-25T07:27:30.934Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tool-releases-2026",
+          "data": {
+            "sources": [
+              {
+                "id": "librelane-3-blog",
+                "name": {
+                  "zh": "LibreLane 3.0 正式发布公告",
+                  "en": "LibreLane 3.0 release announcement"
+                },
+                "author": "Leo Moser · Mohamed Gaber",
+                "url": "https://fossi-foundation.org/librelane/blog/2026-03-25-website_release_3-0",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-03-25",
+                "lines": [
+                  "76",
+                  "1612-1614"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-april-notes",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 镜像更新记录",
+                  "en": "IIC-OSIC-TOOLS release notes"
+                },
+                "author": "IIC · JKU",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/main/RELEASE_NOTES.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1789-1791"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ecos-meetup",
+                "name": {
+                  "zh": "深圳开放芯片聚会中的 ECOS Studio 案例",
+                  "en": "An ECOS Studio example at the Shenzhen open silicon meetup"
+                },
+                "author": "ECOS Open Silicon",
+                "url": "https://openecos.com/en/news/20261209_szoss_2026",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-09",
+                "lines": [
+                  "1424-1426"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tmrx-paper",
+                "name": {
+                  "zh": "TMRX 网表冗余研究",
+                  "en": "TMRX study of netlist redundancy"
+                },
+                "author": "Felix Niederer et al.",
+                "url": "https://arxiv.org/abs/2612.24570",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "1633-1635"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chips-verilator",
+                "name": {
+                  "zh": "Verilator 约束随机化改进",
+                  "en": "Improved constrained randomization for Verilator"
+                },
+                "author": "CHIPS Alliance",
+                "url": "https://www.chipsalliance.org/news/improving-constrained-randomization-in-verilator/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-14",
+                "lines": [
+                  "1830-1832"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-3-post",
+                "name": {
+                  "zh": "LibreLane 团队宣布发布 3.0 版",
+                  "en": "LibreLane team announces version 3.0"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/2038899628943266246",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-03-31",
+                "lines": [
+                  "76",
+                  "1612-1614"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-april-update-post",
+                "name": {
+                  "zh": "社区介绍 IIC-OSIC-TOOLS 2026.04 版",
+                  "en": "Community update covers IIC-OSIC-TOOLS 2026.04"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/2052288438393544739",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-07",
+                "lines": [
+                  "1789-1791"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ecos-studio-intro-post",
+                "name": {
+                  "zh": "ECOS 介绍面向 55 nm 的芯片设计环境",
+                  "en": "ECOS presents a design environment for 55 nm chips"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2059817712399073536",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-05-28",
+                "lines": [
+                  "1424-1426"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pulp-benchmarks-post",
+                "name": {
+                  "zh": "PULP 发布 SystemVerilog 基准设计集",
+                  "en": "PULP releases a SystemVerilog benchmark suite"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/2115461922812272868",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-10-28",
+                "lines": [
+                  "1618-1620"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pulp-eth-plan-post",
+                "name": {
+                  "zh": "PULP 预告在苏黎世的端到端设计讲座",
+                  "en": "PULP announces an end-to-end design talk in Zürich"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/2125877372985520415",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-11-26",
+                "lines": [
+                  "1621-1623"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tiny-fabric-mention-post",
+                "name": {
+                  "zh": "社区推荐小型 FABulous 阵列",
+                  "en": "Community member highlights a small FABulous fabric"
+                },
+                "author": "@gojimmypi",
+                "authorUrl": "https://x.com/gojimmypi",
+                "url": "https://x.com/gojimmypi/status/2127536343077302553",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-01",
+                "lines": [
+                  "1860-1862"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "topwrap-library-update-post",
+                "name": {
+                  "zh": "Antmicro 介绍 Topwrap 组件库和插件机制",
+                  "en": "Antmicro details Topwrap libraries and plugins"
+                },
+                "author": "@antmicro",
+                "authorUrl": "https://x.com/antmicro",
+                "url": "https://x.com/antmicro/status/2131021472256643520",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-10",
+                "lines": [
+                  "1827-1829"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ishi-photonics-post",
+                "name": {
+                  "zh": "ISHI 会分享 KLayout 硅光设计文章",
+                  "en": "ISHI-KAI shares an article on silicon photonics in KLayout"
+                },
+                "author": "@Ishi_Kai_ASIC",
+                "authorUrl": "https://x.com/Ishi_Kai_ASIC",
+                "url": "https://x.com/Ishi_Kai_ASIC/status/2131059903049683272",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-11",
+                "lines": [
+                  "1515-1517"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "basilisk-size-comment-post",
+                "name": {
+                  "zh": "社区讨论 Basilisk 的设计规模",
+                  "en": "A community discussion examines the size of Basilisk"
+                },
+                "author": "@jdmurray21",
+                "authorUrl": "https://x.com/jdmurray21",
+                "url": "https://x.com/jdmurray21/status/2132681822396207240",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "1630-1632"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tmrx-demo-post",
+                "name": {
+                  "zh": "PULP 展示 TMRX 在 Croc 上的应用",
+                  "en": "PULP demonstrates TMRX on Croc"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/2133113672373325839",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-16",
+                "lines": [
+                  "1633-1635"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "verilator-sampling-post",
+                "name": {
+                  "zh": "CHIPS Alliance 分享 Verilator 约束随机化进展",
+                  "en": "CHIPS Alliance shares progress on Verilator constrained randomization"
+                },
+                "author": "@CHIPSAlliance",
+                "authorUrl": "https://x.com/CHIPSAlliance",
+                "url": "https://x.com/CHIPSAlliance/status/2132942998191083840",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-16",
+                "lines": [
+                  "1830-1832"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "education-flow-comment-post",
+                "name": {
+                  "zh": "社区讨论从仿真到 FPGA 验证的学习路径",
+                  "en": "A community comment describes a path from simulation to FPGA testing"
+                },
+                "author": "@shinonome_tk",
+                "authorUrl": "https://x.com/shinonome_tk",
+                "url": "https://x.com/shinonome_tk/status/2133438839343468791",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-17",
+                "lines": [
+                  "1478-1480"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openlatch-note-post",
+                "name": {
+                  "zh": "开发者针对小容量存储器介绍 OpenLATCH",
+                  "en": "Developer describes OpenLATCH for small memories"
+                },
+                "author": "@TheMalcore",
+                "authorUrl": "https://x.com/TheMalcore",
+                "url": "https://x.com/TheMalcore/status/2135214471589359663",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1872-1874"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-history",
+                "name": {
+                  "zh": "LibreLane 发布与项目沿革",
+                  "en": "LibreLane release and project history"
+                },
+                "author": "Mohamed Gaber · FOSSi Foundation",
+                "url": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-17",
+                "lines": [
+                  "51",
+                  "65",
+                  "1280-1282"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-repo",
+                "name": {
+                  "zh": "LibreLane 实现流程库",
+                  "en": "LibreLane implementation infrastructure"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-followup",
+                "name": {
+                  "zh": "Mohamed Gaber 回顾 LibreLane 的发布",
+                  "en": "Mohamed Gaber on releasing LibreLane"
+                },
+                "author": "Mohamed Gaber",
+                "authorUrl": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "url": "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1283-1285"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openlane-april",
+                "name": {
+                  "zh": "Efabless 公布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2"
+                },
+                "author": "Efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1781000542212493374",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "51",
+                  "1051-1053"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "uart-sky-post",
+                "name": {
+                  "zh": "作者记录 UART 的版图结果",
+                  "en": "A designer reports UART layout results"
+                },
+                "author": "@ssamarth27",
+                "authorUrl": "https://x.com/ssamarth27",
+                "url": "https://x.com/ssamarth27/status/2039992294150205557",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-04-03",
+                "lines": [
+                  "1977"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "pulp-background",
+                "name": {
+                  "zh": "PULP 的合作团队与研究方向",
+                  "en": "PULP partners and research goals"
+                },
+                "author": "PULP Platform",
+                "url": "https://pulp-platform.org/projectinfo.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2007"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "regymm-layout",
+                "name": {
+                  "zh": "设计者介绍面向 ICSprout 的版图",
+                  "en": "A designer describes a layout targeting ICSprout"
+                },
+                "author": "@regymm0",
+                "authorUrl": "https://x.com/regymm0",
+                "url": "https://x.com/regymm0/status/2117154301617537267",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-11-02",
+                "lines": [
+                  "1990"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fabulous-docs",
+                "name": {
+                  "zh": "FABulous 框架文档",
+                  "en": "FABulous framework documentation"
+                },
+                "author": "FABulous",
+                "url": "https://fabulous.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1263-1265"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-project",
+                "name": {
+                  "zh": "FABulous 阵列生成与用户设计流程",
+                  "en": "FABulous fabric generation and user design flow"
+                },
+                "author": "FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "greyhound-fsic",
+                "name": {
+                  "zh": "Leo Moser 在 FSiC 介绍 Greyhound",
+                  "en": "Leo Moser presents Greyhound at FSiC"
+                },
+                "author": "Leo Moser · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "62",
+                  "1297-1299"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tr-ternary",
+                "name": {
+                  "zh": "作者介绍三值逻辑设计流程",
+                  "en": "A designer describes a ternary logic flow"
+                },
+                "author": "@Penguininin_",
+                "authorUrl": "https://x.com/Penguininin_",
+                "url": "https://x.com/Penguininin_/status/2129556829177061824",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-06",
+                "lines": [
+                  "1974"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "topwrap-libraries",
+                "name": {
+                  "zh": "Topwrap 的共享组件库与插件",
+                  "en": "Shared libraries and plugins for Topwrap"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2026/12/topwraps-library-support-and-initial-plugin-system",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2037"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "antmicro-tiny",
+                "name": {
+                  "zh": "为 FPGA 原型裁剪 OpenTitan",
+                  "en": "Scaling down OpenTitan for FPGA prototyping"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-03-24",
+                "lines": [
+                  "782-784"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ishi-intro",
+                "name": {
+                  "zh": "ISHI 会社区介绍",
+                  "en": "Introduction to the ISHI-KAI community"
+                },
+                "author": "ISHI-KAI",
+                "url": "https://ishi-kai.org/assets/presentation/2025/ISHI-KAI_EN_2025.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1972"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ishi-events",
+                "name": {
+                  "zh": "ISHI 会活动和出版物",
+                  "en": "ISHI-KAI activities and publications"
+                },
+                "author": "ISHI-KAI",
+                "url": "https://ishi-kai.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1972"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "basilisk-preprint",
+                "name": {
+                  "zh": "Basilisk 的全开源实现论文",
+                  "en": "The open implementation of Basilisk"
+                },
+                "author": "Paul Scheffler et al.",
+                "url": "https://arxiv.org/abs/2406.15107",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-06-21",
+                "lines": [
+                  "54",
+                  "953-955"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-post",
+                "name": {
+                  "zh": "PULP 团队介绍 Basilisk",
+                  "en": "PULP presents Basilisk"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1805186297641701534",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-24",
+                "lines": [
+                  "54",
+                  "956-958"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-repo",
+                "name": {
+                  "zh": "Basilisk 项目与 Iguana 名称沿革",
+                  "en": "Basilisk project and the Iguana name"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "verilator-guide",
+                "name": {
+                  "zh": "Verilator 仿真模型与许可",
+                  "en": "Verilator simulation models and licensing"
+                },
+                "author": "Veripool",
+                "url": "https://www.veripool.org/verilator/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "verilator-origins",
+                "name": {
+                  "zh": "Verilator 贡献者与项目起源",
+                  "en": "Verilator contributors and origins"
+                },
+                "author": "Verilator",
+                "url": "https://verilator.org/guide/latest/contributors.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "18",
+                  "270-272"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openram-paper",
+                "name": {
+                  "zh": "ICCAD 论文介绍开源存储器编译器 OpenRAM",
+                  "en": "OpenRAM memory compiler paper at ICCAD"
+                },
+                "author": "Matthew R. Guthaus et al.",
+                "url": "https://escholarship.org/content/qt8x19c778/qt8x19c778_noSplash_b2b3fbbb57f1269f86d0de77865b0691.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2016",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "stine-memory",
+                "name": {
+                  "zh": "James Stine 回顾与 Matthew Guthaus 合作开发 OpenRAM",
+                  "en": "James Stine recalls working with Matthew Guthaus on OpenRAM"
+                },
+                "author": "@JamesStineJr",
+                "authorUrl": "https://openram.org/",
+                "url": "https://x.com/JamesStineJr/status/2135379925754671596",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "2066"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openram-project",
+                "name": {
+                  "zh": "OpenRAM 生成的设计文件与项目论文",
+                  "en": "OpenRAM design views and publications"
+                },
+                "author": "OpenRAM",
+                "url": "https://openram.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "22",
+                  "294-296"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ecos-studio",
+                "name": {
+                  "zh": "ECOS Studio",
+                  "en": "ECOS Studio"
+                },
+                "intro": {
+                  "zh": "ECOS Studio 将芯片设计工具、IP 和工艺资料整合在同一个开发环境中。",
+                  "en": "ECOS Studio brings chip design tools, IP and process data into one development environment."
+                },
+                "aliases": [
+                  "ICsprout 55nm"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ecos-studio-intro-post",
+                  "ecos-meetup"
+                ]
+              },
+              {
+                "id": "tmrx",
+                "name": {
+                  "zh": "TMRX",
+                  "en": "TMRX"
+                },
+                "intro": {
+                  "zh": "TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。",
+                  "en": "TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist."
+                },
+                "aliases": [
+                  "Triple Modular Redundancy",
+                  "三模冗余"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tmrx-paper",
+                  "tmrx-demo-post"
+                ]
+              },
+              {
+                "id": "librelane",
+                "name": {
+                  "zh": "LibreLane",
+                  "en": "LibreLane"
+                },
+                "intro": {
+                  "zh": "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。",
+                  "en": "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows."
+                },
+                "aliases": [
+                  "OpenLane 2",
+                  "OpenLane2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LibreLane",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "librelane-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "librelane-history",
+                  "librelane-repo",
+                  "librelane-followup",
+                  "openlane-april"
+                ]
+              },
+              {
+                "id": "uart-sky-layout",
+                "name": {
+                  "zh": "SKY130 串口收发器版图",
+                  "en": "SKY130 UART layout"
+                },
+                "intro": {
+                  "zh": "一位设计者记录了使用 OpenLane 2 实现串口收发器版图的过程。",
+                  "en": "A designer documented an OpenLane 2 layout for a UART transceiver."
+                },
+                "aliases": [
+                  "UART",
+                  "@ssamarth27"
+                ],
+                "kind": "project",
+                "sources": [
+                  "uart-sky-post"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS design environment",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "iic-tools-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo"
+                ]
+              },
+              {
+                "id": "pulp-platform",
+                "name": {
+                  "zh": "PULP 平台",
+                  "en": "PULP Platform"
+                },
+                "intro": {
+                  "zh": "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。",
+                  "en": "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
+                },
+                "aliases": [
+                  "Parallel Ultra Low Power",
+                  "PULP"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pulp-background"
+                ]
+              },
+              {
+                "id": "icsprout-layout",
+                "name": {
+                  "zh": "面向 ICSprout 的存储器与锁相环版图",
+                  "en": "Memory and PLL layout targeting ICSprout"
+                },
+                "intro": {
+                  "zh": "设计者展示了一份面向 ICSprout 55 nm 工艺的 GDS 版图。",
+                  "en": "A designer showed a GDS layout targeting the ICSprout 55 nm process."
+                },
+                "aliases": [
+                  "@regymm0",
+                  "OpenRAM"
+                ],
+                "kind": "project",
+                "sources": [
+                  "regymm-layout"
+                ]
+              },
+              {
+                "id": "fabulous",
+                "name": {
+                  "zh": "FABulous 嵌入式 FPGA 框架",
+                  "en": "FABulous embedded FPGA framework"
+                },
+                "intro": {
+                  "zh": "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。",
+                  "en": "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it."
+                },
+                "aliases": [
+                  "FABulous",
+                  "eFPGA"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "FABulous embedded FPGA framework",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "fabulous-project"
+                    }
+                  ]
+                },
+                "sources": [
+                  "fabulous-docs",
+                  "fabulous-project",
+                  "greyhound-fsic"
+                ]
+              },
+              {
+                "id": "ternary-flow",
+                "name": {
+                  "zh": "三值逻辑设计流程",
+                  "en": "Ternary logic design flow"
+                },
+                "intro": {
+                  "zh": "设计者介绍了一条利用 OpenSUSI TR-1um 工艺套件实现三值逻辑的流程。",
+                  "en": "A designer described a ternary logic flow using the OpenSUSI TR-1um process kit."
+                },
+                "aliases": [
+                  "OpenSUSI TR-1um",
+                  "@Penguininin_"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tr-ternary"
+                ]
+              },
+              {
+                "id": "antmicro",
+                "name": {
+                  "zh": "Antmicro",
+                  "en": "Antmicro"
+                },
+                "intro": {
+                  "zh": "Antmicro 为 FPGA 和专用芯片设计开发开放工具，也参与 OpenTitan 原型验证。",
+                  "en": "Antmicro develops open tools for FPGA and ASIC design and works on OpenTitan prototyping."
+                },
+                "aliases": [
+                  "Topwrap"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "topwrap-libraries",
+                  "antmicro-tiny"
+                ]
+              },
+              {
+                "id": "ishi-kai",
+                "name": {
+                  "zh": "ISHI 会",
+                  "en": "ISHI-KAI"
+                },
+                "intro": {
+                  "zh": "日本的开放芯片社区，面向专业设计人员和希望动手做芯片的爱好者。",
+                  "en": "A Japanese open silicon community for professional designers and people learning to make their own chips."
+                },
+                "aliases": [
+                  "ISHI会",
+                  "ISHI-kai"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ishi-intro",
+                  "ishi-events"
+                ]
+              },
+              {
+                "id": "basilisk",
+                "name": {
+                  "zh": "Basilisk 系统芯片",
+                  "en": "Basilisk SoC"
+                },
+                "intro": {
+                  "zh": "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。",
+                  "en": "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
+                },
+                "aliases": [
+                  "Basilisk",
+                  "Iguana"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Basilisk / 2024",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "basilisk-preprint"
+                    },
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "basilisk-preprint"
+                  }
+                },
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-post",
+                  "basilisk-repo"
+                ]
+              },
+              {
+                "id": "verilator",
+                "name": {
+                  "zh": "Verilator",
+                  "en": "Verilator"
+                },
+                "intro": {
+                  "zh": "Verilator 将 Verilog 或 SystemVerilog 设计转换为 C++ 或 SystemC 模型。设计者编译模型后，就能在软件中运行仿真。",
+                  "en": "Verilator translates Verilog or SystemVerilog designs into C++ or SystemC models. Designers compile the models to run simulations in software."
+                },
+                "aliases": [
+                  "Verilator2",
+                  "Verilog 仿真器"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Verilator",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "verilator-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "verilator-guide",
+                  "verilator-origins"
+                ]
+              },
+              {
+                "id": "james-stine",
+                "name": {
+                  "zh": "James E. Stine Jr.",
+                  "en": "James E. Stine Jr."
+                },
+                "intro": {
+                  "zh": "James Stine 与 Matthew Guthaus 等人共同撰写了 OpenRAM 论文。",
+                  "en": "James Stine coauthored the OpenRAM paper with Matthew Guthaus and other researchers."
+                },
+                "aliases": [
+                  "@JamesStineJr",
+                  "James Stine"
+                ],
+                "kind": "person",
+                "sources": [
+                  "openram-paper",
+                  "stine-memory"
+                ]
+              },
+              {
+                "id": "openram",
+                "name": {
+                  "zh": "OpenRAM 存储器编译器",
+                  "en": "OpenRAM memory compiler"
+                },
+                "intro": {
+                  "zh": "OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。",
+                  "en": "OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models."
+                },
+                "aliases": [
+                  "OpenRAM",
+                  "SRAM 编译器",
+                  "SRAM compiler"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenRAM",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openram-project"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openram-project",
+                  "openram-paper"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "librelane-3",
+                "title": {
+                  "zh": "LibreLane 团队宣布发布 3.0 版",
+                  "en": "LibreLane team announces version 3.0"
+                },
+                "summary": {
+                  "zh": "项目公告列出 IHP 的 SG13G2 和 SG13CMOS5L 模板，并介绍了面向 wafer.space 的 GF180MCU 支持。Wladek Grabinski 于 3 月 31 日转发。",
+                  "en": "The announcement lists IHP templates for SG13G2 and SG13CMOS5L and describes GF180MCU support for wafer.space. Wladek Grabinski shared it on March 31."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2026-03-25",
+                "entity": "librelane",
+                "sources": [
+                  "librelane-3-post",
+                  "librelane-3-blog"
+                ]
+              },
+              {
+                "id": "uart-gds",
+                "title": {
+                  "zh": "开发者报告 SKY130 串口版图结果",
+                  "en": "Designer reports SKY130 UART layout results"
+                },
+                "summary": {
+                  "zh": "作者称设计包含 515 个标准单元，利用率为 49.3%。在 50 MHz 约束下，报告的时序裕量为 13.99 ns。",
+                  "en": "The author reported 515 standard cells and 49.3% utilization, with 13.99 ns of timing slack under a 50 MHz constraint."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-04-03",
+                "entity": "uart-sky-layout",
+                "sources": [
+                  "uart-sky-post"
+                ]
+              },
+              {
+                "id": "iic-april-update",
+                "title": {
+                  "zh": "社区介绍 IIC-OSIC-TOOLS 2026.04 版",
+                  "en": "Community update covers IIC-OSIC-TOOLS 2026.04"
+                },
+                "summary": {
+                  "zh": "版本记录列出 kepler-formal 等价性检查和 IHP SG13CMOS5L 支持，注明该工艺套件仍在开发。",
+                  "en": "The release notes list kepler-formal for equivalence checking and support for IHP SG13CMOS5L. They flag the process kit as a work in progress."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "on": "2026-05-07",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-april-update-post",
+                  "iic-april-notes"
+                ]
+              },
+              {
+                "id": "ecos-studio-intro",
+                "title": {
+                  "zh": "ECOS 介绍面向 55 nm 的芯片设计环境",
+                  "en": "ECOS presents a design environment for 55 nm chips"
+                },
+                "summary": {
+                  "zh": "团队称 ECOS Studio 支持从 RTL 描述到 GDS 版图的流程，使用 ICsprout 55 nm 工艺资料。",
+                  "en": "The team said ECOS Studio supported a flow from RTL descriptions to GDS layouts using the ICsprout 55 nm process kit."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk"
+                ],
+                "on": "2026-05-28",
+                "entity": "ecos-studio",
+                "sources": [
+                  "ecos-studio-intro-post"
+                ]
+              },
+              {
+                "id": "pulp-benchmarks",
+                "title": {
+                  "zh": "PULP 发布 SystemVerilog 基准设计集",
+                  "en": "PULP releases a SystemVerilog benchmark suite"
+                },
+                "summary": {
+                  "zh": "团队为设计配备 Yosys 综合脚本、文件清单、Verilator 支持和面向 ASAP7 的时序约束。",
+                  "en": "The team provided Yosys synthesis scripts, file lists, Verilator support and timing constraints for ASAP7."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "eda"
+                ],
+                "on": "2026-10-28",
+                "entity": "pulp-platform",
+                "sources": [
+                  "pulp-benchmarks-post"
+                ]
+              },
+              {
+                "id": "icsprout-macros",
+                "title": {
+                  "zh": "开发者展示面向 ICsprout 的两个硬宏",
+                  "en": "Designer shows two hard macros targeting ICsprout"
+                },
+                "summary": {
+                  "zh": "版图包含 OpenRAM 存储器和全数字锁相环。作者明确说明使用了 Cadence 工具。",
+                  "en": "The layout includes OpenRAM memory and an all-digital PLL. The author identified Cadence as the tool provider."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-11-02",
+                "entity": "icsprout-layout",
+                "sources": [
+                  "regymm-layout"
+                ]
+              },
+              {
+                "id": "pulp-eth-plan",
+                "title": {
+                  "zh": "PULP 预告在苏黎世的端到端设计讲座",
+                  "en": "PULP announces an end-to-end design talk in Zürich"
+                },
+                "summary": {
+                  "zh": "公告预告了基于 IHP 130 nm 工艺的设计流程，以及 Croc、Basilisk 和 Ristretto 等案例。",
+                  "en": "The announcement outlined a flow using IHP’s 130 nm process and examples including Croc, Basilisk and Ristretto."
+                },
+                "kind": "plan",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2026-11-26",
+                "entity": "pulp-platform",
+                "sources": [
+                  "pulp-eth-plan-post"
+                ]
+              },
+              {
+                "id": "tiny-fabric-mention",
+                "title": {
+                  "zh": "社区推荐小型 FABulous 阵列",
+                  "en": "Community member highlights a small FABulous fabric"
+                },
+                "summary": {
+                  "zh": "@gojimmypi 分享了 Leo Moser 的 FPGA 阵列设计，提到配套的 Yosys 和 nextpnr 工具。",
+                  "en": "@gojimmypi shared a fabric design by Leo Moser and mentioned Yosys and nextpnr support."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-01",
+                "entity": "fabulous",
+                "sources": [
+                  "tiny-fabric-mention-post"
+                ]
+              },
+              {
+                "id": "ternary-poster-plan",
+                "title": {
+                  "zh": "三值逻辑流程作者预告海报展示",
+                  "en": "Ternary flow designer announces a poster presentation"
+                },
+                "summary": {
+                  "zh": "作者称项目入选 Code-a-Chip，计划在 ISSCC 2027 展示使用 OpenSUSI TR-1um 工艺套件的流程。",
+                  "en": "The author reported selection for Code-a-Chip and planned to present the OpenSUSI TR-1um flow at ISSCC 2027."
+                },
+                "kind": "plan",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-06",
+                "entity": "ternary-flow",
+                "sources": [
+                  "tr-ternary"
+                ]
+              },
+              {
+                "id": "topwrap-library-update",
+                "title": {
+                  "zh": "Antmicro 介绍 Topwrap 组件库和插件机制",
+                  "en": "Antmicro details Topwrap libraries and plugins"
+                },
+                "summary": {
+                  "zh": "团队介绍了如何在项目之间共享本地或远端组件，并通过插件扩展设计工具。",
+                  "en": "The team described sharing local or remote components across projects and extending the tool with plugins."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-12-10",
+                "entity": "antmicro",
+                "sources": [
+                  "topwrap-library-update-post",
+                  "topwrap-libraries"
+                ]
+              },
+              {
+                "id": "ishi-photonics",
+                "title": {
+                  "zh": "ISHI 会分享 KLayout 硅光设计文章",
+                  "en": "ISHI-KAI shares an article on silicon photonics in KLayout"
+                },
+                "summary": {
+                  "zh": "社区专题介绍了用参数化单元和光波导布线工具搭建设计环境的尝试。",
+                  "en": "The community series highlighted an experiment building a design environment with parameterized cells and an optical waveguide router."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-11",
+                "entity": "ishi-kai",
+                "sources": [
+                  "ishi-photonics-post"
+                ]
+              },
+              {
+                "id": "basilisk-size-comment",
+                "title": {
+                  "zh": "社区讨论 Basilisk 的设计规模",
+                  "en": "A community discussion examines the size of Basilisk"
+                },
+                "summary": {
+                  "zh": "Jackson Murray 在个人检索中提到约 270 万门的 Basilisk。该帖描述个人查找范围，不能用于确定全球排名。",
+                  "en": "Jackson Murray cited Basilisk at about 2.7 million gates in a personal survey. The search was limited in scope and does not establish a global ranking."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-15",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-size-comment-post"
+                ]
+              },
+              {
+                "id": "tmrx-demo",
+                "title": {
+                  "zh": "PULP 展示 TMRX 在 Croc 上的应用",
+                  "en": "PULP demonstrates TMRX on Croc"
+                },
+                "summary": {
+                  "zh": "团队发布了选择性三模冗余插入的演示。论文在前一天提交至 arXiv。",
+                  "en": "The team presented a demonstration of selective triple modular redundancy insertion. The paper was submitted to arXiv the previous day."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "eda"
+                ],
+                "on": "2026-12-16",
+                "entity": "tmrx",
+                "sources": [
+                  "tmrx-demo-post",
+                  "tmrx-paper"
+                ]
+              },
+              {
+                "id": "verilator-sampling",
+                "title": {
+                  "zh": "CHIPS Alliance 分享 Verilator 约束随机化进展",
+                  "en": "CHIPS Alliance shares progress on Verilator constrained randomization"
+                },
+                "summary": {
+                  "zh": "12 月 14 日的技术文章介绍了 Antmicro 为改善结果分布均匀性所做的工作。联盟随后分享文章。",
+                  "en": "A December 14 article describes Antmicro’s work toward a more uniform distribution of results. The alliance shared the article later."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-12-16",
+                "entity": "verilator",
+                "sources": [
+                  "verilator-sampling-post",
+                  "chips-verilator"
+                ]
+              },
+              {
+                "id": "education-flow-comment",
+                "title": {
+                  "zh": "社区讨论从仿真到 FPGA 验证的学习路径",
+                  "en": "A community comment describes a path from simulation to FPGA testing"
+                },
+                "summary": {
+                  "zh": "一位用户在讨论中提到 LibreLane、Verilator 和 cocotb，随后用 FPGA 做原型。这是个人观察。",
+                  "en": "A user described a learning path involving LibreLane, Verilator and cocotb followed by FPGA prototyping. The comment reflects one person’s observations."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-17",
+                "entity": "verilator",
+                "sources": [
+                  "education-flow-comment-post"
+                ]
+              },
+              {
+                "id": "stine-openram-recall",
+                "title": {
+                  "zh": "James Stine 回顾 OpenRAM 合作",
+                  "en": "James Stine recalls the OpenRAM collaboration"
+                },
+                "summary": {
+                  "zh": "Stine 提到与 Matthew Guthaus 共同开发工具的经历，并称项目仍在维护。",
+                  "en": "Stine recalled developing the tool with Matthew Guthaus and said the project was still maintained."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-22",
+                "entity": "james-stine",
+                "sources": [
+                  "stine-memory"
+                ]
+              },
+              {
+                "id": "openlatch-note",
+                "title": {
+                  "zh": "开发者针对小容量存储器介绍 OpenLATCH",
+                  "en": "Developer describes OpenLATCH for small memories"
+                },
+                "summary": {
+                  "zh": "Evan Stenger 讨论了小容量 SRAM 的面积效率，并称自己为 SKY130 编写了锁存器阵列生成器。",
+                  "en": "Evan Stenger discussed area efficiency in small SRAMs and reported writing a latch-array generator for SKY130."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2026-12-22",
+                "entity": "openram",
+                "sources": [
+                  "openlatch-note-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "librelane-3-news",
+                "title": {
+                  "zh": "社区分享 LibreLane 3.0 的班车支持",
+                  "en": "Community post highlights shuttle support in LibreLane 3.0"
+                },
+                "summary": {
+                  "zh": "Grabinski 介绍了新版流程支持的工艺。项目方在 3 月 25 日发布了正式公告。",
+                  "en": "Grabinski highlighted processes supported by the new flow. The maintainers published the release announcement on March 25."
+                },
+                "source": "librelane-3-post",
+                "events": [
+                  "librelane-3"
+                ]
+              },
+              {
+                "id": "iic-april-update-news",
+                "title": {
+                  "zh": "IIC 工具镜像增加等价性检查工具",
+                  "en": "IIC tool image adds equivalence checking"
+                },
+                "summary": {
+                  "zh": "Grabinski 在 5 月 7 日回顾了 2026.04 版工具镜像的变化，涉及仿真、代码检查与工艺支持。",
+                  "en": "Grabinski’s May 7 post covered simulation, linting and process support in the 2026.04 image."
+                },
+                "source": "iic-april-update-post",
+                "events": [
+                  "iic-april-update"
+                ]
+              },
+              {
+                "id": "ecos-studio-intro-news",
+                "title": {
+                  "zh": "ECOS Studio 整合开放工具、IP 和工艺资料",
+                  "en": "ECOS Studio integrates open tools, IP and process data"
+                },
+                "summary": {
+                  "zh": "团队介绍了在同一环境中完成芯片设计和物理实现的方法。",
+                  "en": "The team described designing a chip and completing physical implementation in one environment."
+                },
+                "source": "ecos-studio-intro-post",
+                "events": [
+                  "ecos-studio-intro"
+                ]
+              },
+              {
+                "id": "pulp-benchmarks-news",
+                "title": {
+                  "zh": "PULP 为工具评测整理实际设计",
+                  "en": "PULP collects practical designs for tool evaluation"
+                },
+                "summary": {
+                  "zh": "这套 SystemVerilog 设计附带综合和验证所需的配套文件。",
+                  "en": "The SystemVerilog designs come with support files for synthesis and verification."
+                },
+                "source": "pulp-benchmarks-post",
+                "events": [
+                  "pulp-benchmarks"
+                ]
+              },
+              {
+                "id": "tmrx-demo-news",
+                "title": {
+                  "zh": "TMRX 在逻辑优化后插入冗余",
+                  "en": "TMRX adds redundancy after logic optimization"
+                },
+                "summary": {
+                  "zh": "PULP 介绍了 Yosys 插件及其在 Croc 处理器系统上的应用。",
+                  "en": "PULP described the Yosys plugin and its use on the Croc processor system."
+                },
+                "source": "tmrx-demo-post",
+                "events": [
+                  "tmrx-demo"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ecos-studio": {
+              "zh": "ECOS 团队介绍了从 RTL 到 GDS 的设计流程。在深圳的开源芯片聚会上，团队用 55 nm retroSoC 展示如何把 RTL 转成提交流片的版图。",
+              "en": "The ECOS team described a flow from RTL to GDS. At a Shenzhen open silicon meetup, the team used the 55 nm retroSoC to show how to turn RTL into a layout for submission."
+            },
+            "tmrx": {
+              "zh": "设计者可以选择需要保护的逻辑。TMRX 在逻辑优化之后插入冗余，研究者用 Croc RISC-V 系统芯片演示了这一方法。",
+              "en": "Designers choose which logic to protect. TMRX adds redundancy after logic optimization. The researchers demonstrated the approach on the Croc RISC-V SoC."
+            },
+            "librelane": {
+              "zh": "Mohamed Gaber 回忆，他和 Kareem Farid、Mohamed Shalan 于 2022 年在 Efabless 开始重写 OpenLane。团队希望保留已有配置文件的用法，同时让流程更容易扩展。\n\nEfabless 关停后，Gaber 加入 FOSSi 基金会并继续维护这套代码。团队以 LibreLane 的名字发布了后续版本。",
+              "en": "Mohamed Gaber recalls starting a rewrite of OpenLane at Efabless in 2022 with Kareem Farid and Mohamed Shalan. They wanted to keep existing configuration files usable while making flows easier to extend.\n\nAfter Efabless closed, Gaber joined the FOSSi Foundation to continue maintaining the code. The team released the successor under the name LibreLane."
+            },
+            "uart-sky-layout": {
+              "zh": "据 @ssamarth27 的记录，设计在 SKY130 上生成 GDS，使用了 515 个标准单元，利用率为 49.3%。这些数据来自版图流程。",
+              "en": "According to @ssamarth27, the SKY130 flow produced a GDS layout with 515 standard cells at 49.3% utilization. These figures describe the layout."
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version."
+            },
+            "pulp-platform": {
+              "zh": "两个研究组在 2013 年发起 PULP 计划。团队利用开放的 RISC-V 指令集和协作式硬件设计，研究如何提高计算效率。",
+              "en": "The two research groups began PULP in 2013. They use the open RISC-V instruction set and collaborative hardware design to explore more efficient computing."
+            },
+            "icsprout-layout": {
+              "zh": "@regymm0 说明版图中包含 OpenRAM 存储器和全数字锁相环两个硬宏，并提到使用了 Cadence 工具。该帖没有报告回片。",
+              "en": "@regymm0 identified two hard macros in the layout, an OpenRAM memory and an all-digital PLL, and reported using Cadence tools. The post gave no report of returned silicon."
+            },
+            "fabulous": {
+              "zh": "开发者在 fabric.csv 中定义阵列，再生成可编程硬件。使用该阵列的人可以通过 Yosys 和 nextpnr 把自己的电路映射到现有资源上。\n\n框架支持按帧局部重配置，可以在运行中修改特定区域。Greyhound 展示了这种阵列如何连接到处理器。",
+              "en": "A developer defines the fabric in fabric.csv and generates the programmable hardware. Users can then map their circuits onto its resources with Yosys and nextpnr.\n\nFrame-based partial reconfiguration lets users update individual regions at runtime. Greyhound illustrates how a fabric can connect to a processor."
+            },
+            "ternary-flow": {
+              "zh": "@Penguininin_ 介绍了从硬件描述语言到 GDS 版图的实现，并提到计划在 ISSCC 2027 展示海报。该帖描述的是展示计划。",
+              "en": "@Penguininin_ described taking a hardware description to a GDS layout and announced plans to present a poster at ISSCC 2027. The post concerns a planned presentation."
+            },
+            "antmicro": {
+              "zh": "Topwrap 帮助设计者连接硬件描述语言模块，组装成系统芯片。团队还为它加入了共享组件库和初步的插件支持。",
+              "en": "Topwrap helps designers connect hardware description language modules to assemble an SoC. The team also added component libraries for reuse and initial plugin support."
+            },
+            "ishi-kai": {
+              "zh": "社区活动围绕开放的设计工具和工艺套件展开。成员在网站上记录共享流片实践，也通过《Open Source Silicon Magazine》介绍芯片设计。",
+              "en": "The community focuses on open design tools and process kits. Members document shared fabrication projects on the website and introduce chip design through Open Source Silicon Magazine."
+            },
+            "basilisk": {
+              "zh": "芯片配备全数字 HyperRAM 控制器、USB 1.1 和 VGA 接口。论文介绍了把 SystemVerilog 转成 Verilog、用 Yosys 综合并用 OpenROAD 完成布局布线的方法。\n\n项目早期代号为 Iguana，仓库仍沿用 iguana_chip 作为顶层设计名。这里记录的是 2024 年的设计和流片报告。后续上电测试需单独核对。",
+              "en": "The chip includes a digital HyperRAM controller, USB 1.1 and VGA. The paper describes converting SystemVerilog to Verilog, synthesizing with Yosys and using OpenROAD for placement and routing.\n\nIguana was the working name. The repository still uses iguana_chip for the top-level design. This entry covers the 2024 design and tapeout report. Subsequent bring-up results require separate evidence."
+            },
+            "verilator": {
+              "zh": "在 Digital Equipment Corporation，Paul Wasson 最初要解决的问题是让 Verilog 电路和用 C 编写的 Alpha 处理器模型一起运行。他在 1994 年构思了把电路描述转换成 C 代码的办法。\n\n项目文档区分了两个公开节点。1998 年，Digital 同意公开源码。到 2001 年，Wilson Snyder 加入 SystemC 模式，并以 Verilator2 的名称发布了可供公众使用的软件包。",
+              "en": "At Digital Equipment Corporation, Paul Wasson needed to run a Verilog circuit alongside an Alpha processor model written in C. In 1994 he conceived a way to translate the circuit description into C code.\n\nThe project records two milestones for public access. In 1998 Digital agreed to release the source. In 2001 Wilson Snyder added a SystemC mode and distributed the package as Verilator2."
+            },
+            "james-stine": {
+              "zh": "Stine 在一则回顾中提到自己曾与加州大学圣克鲁兹分校的 Guthaus 合作开发 OpenRAM。2016 年论文保留了团队署名。",
+              "en": "Stine recalled working on OpenRAM with Guthaus at UC Santa Cruz. The 2016 paper records the team’s authorship."
+            },
+            "openram": {
+              "zh": "把一块 SRAM 放进芯片，布局工具需要知道它占多少空间，时序分析工具则要知道读写操作会用多长时间。OpenRAM 为同一块存储器生成这些不同用途的文件。\n\n2016 年 ICCAD 邀请论文介绍了编译器如何支持不同的容量、配置和工艺。项目文档还列出了可供布局布线使用的模型，以及供功耗分析使用的数据。",
+              "en": "To place an SRAM block on a chip, a layout tool needs its dimensions. A timing tool needs to know how long reads and writes take. OpenRAM generates these different views of the same memory.\n\nThe invited paper at ICCAD 2016 describes support for different sizes, configurations and technologies. The project also lists models for placement and routing and data for power analysis."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "tool-releases-2026",
+          "base": 0,
+          "versions": {
+            "facts": "830331329114b482510ef98c90dd22a445120b8feca7360e777fdd4fb5caaa6b",
+            "zh": "c5514118aa8697ce68afb427168d73fd9ffa046ab95086b851d62784a7ae5194",
+            "en": "f10659638d359d0e66e4abe3e4f0b8c9a869b8df6d6a2daac6f2c49a8fa1a0db",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T07:27:22Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "librelane-3-blog",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-april-notes",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-meetup",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tmrx-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chips-verilator",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-3-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "iic-april-update-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "ecos-studio-intro-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            },
+            {
+              "id": "pulp-benchmarks-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "pulp-eth-plan-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "tiny-fabric-mention-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/gojimmypi"
+            },
+            {
+              "id": "topwrap-library-update-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/antmicro"
+            },
+            {
+              "id": "ishi-photonics-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+            },
+            {
+              "id": "basilisk-size-comment-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/jdmurray21"
+            },
+            {
+              "id": "tmrx-demo-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "verilator-sampling-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/CHIPSAlliance"
+            },
+            {
+              "id": "education-flow-comment-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/shinonome_tk"
+            },
+            {
+              "id": "openlatch-note-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/TheMalcore"
+            },
+            {
+              "id": "librelane-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-followup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+            },
+            {
+              "id": "openlane-april",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            },
+            {
+              "id": "uart-sky-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/ssamarth27"
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pulp-background",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "regymm-layout",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/regymm0"
+            },
+            {
+              "id": "fabulous-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-fsic",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tr-ternary",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Penguininin_"
+            },
+            {
+              "id": "topwrap-libraries",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-tiny",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ishi-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ishi-events",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "basilisk-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilator-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilator-origins",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "stine-memory",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://openram.org/"
+            },
+            {
+              "id": "openram-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "D04 校样 e211ca4b。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。逐项复核 18 行，LibreLane 3.0 以 3 月 25 日官方公告为准。保留 IHP 工艺套件开发阶段，规模比较限于发帖者个人查找范围，社区评论未用于推断用户身份和所在地。"
+        }
+      }
+    ],
+    "reason": "D04 校样 e211ca4b 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "b6cc8d9661361d65efa04d66b8dfdc1ff0c15c3ecd55c935040ec3c0819abf41"
+}

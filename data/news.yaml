@@ -1053,3 +1053,43 @@
   summary:
     zh: "团队宣布用 LibreLane 接替 OpenLane 2，用 Ciel 接替 Volare。"
     en: "The team announced that LibreLane replaced OpenLane 2 and Ciel replaced Volare."
+
+- id: librelane-3-news
+  source: "librelane-3-post"
+  events: ["librelane-3"]
+  title: {"zh":"社区分享 LibreLane 3.0 的班车支持","en":"Community post highlights shuttle support in LibreLane 3.0"}
+  summary:
+    zh: "Grabinski 介绍了新版流程支持的工艺。项目方在 3 月 25 日发布了正式公告。"
+    en: "Grabinski highlighted processes supported by the new flow. The maintainers published the release announcement on March 25."
+
+- id: iic-april-update-news
+  source: "iic-april-update-post"
+  events: ["iic-april-update"]
+  title: {"zh":"IIC 工具镜像增加等价性检查工具","en":"IIC tool image adds equivalence checking"}
+  summary:
+    zh: "Grabinski 在 5 月 7 日回顾了 2026.04 版工具镜像的变化，涉及仿真、代码检查与工艺支持。"
+    en: "Grabinski’s May 7 post covered simulation, linting and process support in the 2026.04 image."
+
+- id: ecos-studio-intro-news
+  source: "ecos-studio-intro-post"
+  events: ["ecos-studio-intro"]
+  title: {"zh":"ECOS Studio 整合开放工具、IP 和工艺资料","en":"ECOS Studio integrates open tools, IP and process data"}
+  summary:
+    zh: "团队介绍了在同一环境中完成芯片设计和物理实现的方法。"
+    en: "The team described designing a chip and completing physical implementation in one environment."
+
+- id: pulp-benchmarks-news
+  source: "pulp-benchmarks-post"
+  events: ["pulp-benchmarks"]
+  title: {"zh":"PULP 为工具评测整理实际设计","en":"PULP collects practical designs for tool evaluation"}
+  summary:
+    zh: "这套 SystemVerilog 设计附带综合和验证所需的配套文件。"
+    en: "The SystemVerilog designs come with support files for synthesis and verification."
+
+- id: tmrx-demo-news
+  source: "tmrx-demo-post"
+  events: ["tmrx-demo"]
+  title: {"zh":"TMRX 在逻辑优化后插入冗余","en":"TMRX adds redundancy after logic optimization"}
+  summary:
+    zh: "PULP 介绍了 Yosys 插件及其在 Croc 处理器系统上的应用。"
+    en: "PULP described the Yosys plugin and its use on the Croc processor system."

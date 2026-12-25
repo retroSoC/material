@@ -34,6 +34,7 @@ function render(root: string, stage: string, edition: Edition) {
     'astro.config.mjs',
     'tsconfig.json',
     'tools/archive.ts',
+    'tools/tapeouts.ts',
     'schemas/archive.ts',
     'site/public/mark.svg',
   ]) {
@@ -69,6 +70,8 @@ function render(root: string, stage: string, edition: Edition) {
     'wiki/',
     'sources/',
     'resources/',
+    'tapeouts/',
+    ...edition.data.tapeouts.map(r => 'tapeouts/' + r.id + '/'),
     ...edition.data.entities.map((r) => 'wiki/' + r.id + '/'),
     ...edition.data.events.map((r) => 'events/' + r.id + '/'),
     ...edition.data.news.map((r) => 'news/' + r.id + '/'),

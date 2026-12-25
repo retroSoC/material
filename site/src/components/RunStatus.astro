@@ -1,0 +1,10 @@
+---
+import type { RunRecord } from '../../../tools/tapeouts';
+import type { Language } from '../../../schemas/archive';
+import { displayState, runLabels } from '../lib/shuttles';
+
+interface Props { lang: Language; run: RunRecord['run'] }
+const {lang,run} = Astro.props;
+const state=displayState(run.status,'','','');
+---
+<span class="run-state" data-state={state} data-status={run.status} data-opens={run.call?.opens} data-until={run.call?.deadline}>{runLabels[state][lang]}</span>

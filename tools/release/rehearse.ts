@@ -34,6 +34,8 @@ function expectedOutput(snapshots: typeof signed) {
     'wiki/',
     'sources/',
     'resources/',
+    'tapeouts/',
+    ...ids('tapeouts').map(id => 'tapeouts/' + id + '/'),
     ...ids('entities').map((id) => 'wiki/' + id + '/'),
     ...ids('events').map((id) => 'events/' + id + '/'),
     ...ids('news').map((id) => 'news/' + id + '/'),

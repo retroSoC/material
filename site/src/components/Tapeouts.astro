@@ -1,0 +1,97 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { tapeoutSummary } from '../../../tools/tapeouts';
+import { shuttles } from '../lib/catalog';
+import { href } from '../lib/i18n';
+import { series, processLabel, runLabels } from '../lib/shuttles';
+import Icon from './Icon';
+import RunStatus from './RunStatus.astro';
+import '../styles/tapeouts.css';
+
+interface Props { lang: Language }
+const {lang} = Astro.props;
+const zh = lang === 'zh';
+const rows = [...shuttles].sort((a,b) =>
+  (b.dates.at(-1) ?? '').localeCompare(a.dates.at(-1) ?? '') || a.run.name.localeCompare(b.run.name));
+const unique = (values:string[]) => [...new Set(values.filter(Boolean))].sort();
+const totals = tapeoutSummary(rows);
+const years = unique(rows.flatMap(r=>r.years)).reverse();
+const platforms = unique(rows.map(series));
+const processes = unique(rows.map(r=>r.run.process ?? ''));
+const unknown = zh?'未注明':'Unknown';
+const fields = [
+  { name:'year',label:zh?'年份':'Year', choices:years.map(y=>[y,y]) },
+  { name:'platform',label:zh?'平台系列':'Shuttle series', choices:platforms.map(p=>[p,p]) },
+  { name:'process',label:zh?'工艺':'Process', choices:processes.map(p=>[p,p]) },
+];
+---
+<div class="run-index">
+  <header class="run-intro">
+    <div>
+      <div class="eyebrow"><Icon name="chip" size={18}/>{zh?'制造与流片':'Fabrication'}</div>
+      <h1>{zh?'流片数据库':'Tapeout directory'}</h1>
+      <p>{zh?'查找投稿时间、工艺和母批次，沿每条记录回查原始证据。':'Trace submission windows, processes and host shuttles back to the original evidence.'}</p>
+    </div>
+    <svg class="wafer" aria-hidden="true" viewBox="0 0 230 180">
+      <defs><pattern id="dies" patternUnits="userSpaceOnUse" width="19" height="19">
+        <rect x="1" y="1" width="17" height="17" rx="2" fill="currentColor" opacity=".16"/>
+        <path d="M4 5h8v5h3M4 9h4v6h6" fill="none" stroke="currentColor" opacity=".34"/>
+      </pattern></defs>
+      <g transform="translate(27 4) rotate(-18 95 95)">
+        <circle cx="95" cy="95" r="89" stroke="currentColor" stroke-width="1.5" fill="url(#dies)"/>
+        <circle cx="95" cy="95" r="95" stroke="currentColor" stroke-dasharray="2 5" fill="none"/>
+        {[ [77,58],[96,58],[96,77],[115,96],[58,115] ].map(([x,y])=><rect {x} {y} width="17" height="17" fill="currentColor" rx="2" opacity=".72"/>)}
+      </g>
+    </svg>
+  </header>
+  <dl class="run-stats">
+    {[[zh?'全部记录':'All records',totals.records],[zh?'母批次':'Hosts',totals.statuses.host],
+      [zh?'已提交批次':'Submitted runs',totals.statuses.submitted],
+      [zh?'投稿项目合计':'Total submissions',totals.submissions?.toLocaleString('en-US') ?? '—']].map(([label,value])=>
+        <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+  <p class="count-note">{zh?'投稿总数按有记录的 '+totals.measured+' 个批次汇总。母批次不重复计数，已提交不代表已制成。':
+    'Submissions across '+totals.measured+' measured runs. Hosts add no extra submissions. Submission does not confirm fabrication.'}</p>
+  <form class="run-select interactive" data-pagefind-ignore>
+    <label><span>{zh?'查找批次':'Find a run'}</span>
+      <input name="q" type="search" placeholder={zh?'批次或母批次名称':'Run or host name'} maxlength="80"/>
+    </label>
+    {fields.map(({name,label,choices})=><label><span>{label}</span><select {name}>
+      <option value="">{zh?'全部':'All'}</option>
+      {choices.map(([value,text])=><option {value}>{text}</option>)}
+      <option value="unknown">{unknown}</option>
+      {name==='process'&&<option value="host">{zh?'不适用':'N/A'}</option>}
+    </select></label>)}
+    <label><span>{zh?'状态':'Status'}</span><select name="status">
+      <option value="">{zh?'全部':'All'}</option>
+      {(['open','upcoming','closed','submitted','cancelled','host'] as const).map(s=><option value={s}>{runLabels[s][lang]}</option>)}
+    </select></label>
+    <button type="reset">{zh?'重置':'Reset'}</button>
+  </form>
+  <div class="run-result">
+    <span aria-live="polite" data-run-count>{zh?'共 '+rows.length+' 条记录':rows.length+' records'}</span>
+    <span>{zh?'按最近批次日期排序':'Latest run dates first'}</span>
+  </div>
+  <div class="run-list">
+    <div class="run-grid run-cols" aria-hidden="true">
+      <span>{zh?'批次':'Run'}</span><span>{zh?'状态':'Status'}</span><span>{zh?'母批次':'Host'}</span>
+      <span>{zh?'工艺':'Process'}</span><span>{zh?'最近日期':'Latest date'}</span><span>{zh?'投稿数':'Submissions'}</span>
+    </div>
+    {rows.map(row=>{
+      const {run,host,metric,dates,years}=row;
+      const date=dates.at(-1);
+      return <a class="run-grid run-line" id={'run-'+run.id} href={href(lang,'tapeouts/'+run.id)}
+        data-q={[run.name,run.id,host?.name,host?.id].join(' ')} data-year={years.join(' ')||'unknown'}
+        data-platform={series(row)||'unknown'} data-process={run.process || (run.status==='host'?'host':'unknown')}>
+        <strong>{run.name}</strong>
+        <RunStatus {run} {lang}/>
+        <span><small>{zh?'母批次':'Host'}</small>{host?.name ?? (run.status==='host'?'—':unknown)}</span>
+        <span><small>{zh?'工艺':'Process'}</small>{processLabel(row,lang)}</span>
+        <span><small>{zh?'最近日期':'Latest date'}</small>{date?<time datetime={date}>{date}</time>:'—'}</span>
+        <span><small>{zh?'投稿数':'Submissions'}</small>{metric?.value ?? (run.status==='submitted'?unknown:'—')}</span>
+        <Icon name="arrow" size={16}/>
+      </a>
+    })}
+  </div>
+  <p class="run-empty" hidden>{zh?'未找到对应批次。':'No runs match these filters.'} <button type="button">{zh?'清除筛选':'Clear filters'}</button></p>
+</div>

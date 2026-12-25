@@ -63,7 +63,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.decide('yanqihu');
     const first = candidates(f.root, f.state(), ['tt01', 'yanqihu'], 'Fixture release');
     await materialize(f.root, first);
-    expect(manifest().pages.length).toBe(28);
+    expect(manifest().pages.length).toBe(34);
     expect(manifest().records).not.toContain('retrosoc');
     expect(existsSync(file('illustrations/retrosoc.svg'))).toBe(false);
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
@@ -84,6 +84,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     }
     for (const lang of ['zh', 'en']) {
       expect(read(file(lang + '/feed.xml'))).toContain('tt01-on-mpw7');
+      expect(read(file(lang + '/tapeouts/tt01/index.html'))).toContain('152');
+      expect(existsSync(file(lang + '/tapeouts/tt10/index.html'))).toBe(false);
+      expect(read(file(lang + '/search.json'))).toContain('/tapeouts/tt01/');
       expect(await browserSearch(page, lang, 'retroSoC')).toEqual([]);
       expect(await browserSearch(page, lang, sentinel)).toEqual([]);
       await page.locator('.launch-search').click();
@@ -112,7 +115,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
     expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
-    expect(manifest().pages.length).toBe(34);
+    expect(manifest().pages.length).toBe(42);
     for (const lang of ['zh', 'en']) {
       expect(
         (await browserSearch(page, lang, sentinel)).some((path) => path.endsWith('/news/retrosoc-tt10/')),
@@ -127,7 +130,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       editor: 'Fixture editor',
       reason: 'Source retracted',
     });
-    expect(manifest().pages.length).toBe(20);
+    expect(manifest().pages.length).toBe(22);
     expect(manifest().revision).toBe(3);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
     expect(read(file('sitemap.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tiny-tapeout|retrosoc/i);
@@ -138,6 +141,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       const index = read(file(lang + '/search.json'));
       expect(index).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
       expect(index).toContain('xiangshan');
+      expect(index).not.toContain('/tapeouts/tt01/');
+      expect(existsSync(file(lang + '/tapeouts/tt01/index.html'))).toBe(false);
+      expect(read(file(lang + '/tapeouts/index.html'))).not.toContain('TT01');
     }
     for (const lang of ['zh', 'en']) {
       expect(await browserSearch(page, lang, sentinel)).toEqual([]);

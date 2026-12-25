@@ -386,6 +386,8 @@ export const previewLinks: Record<string, string[]> = {
   'x-jackietanyen': ['tan-eeg-design'],
   'profile-f65661f23143fc38': ['nju-placement-team'],
   // C02 · asian-design-teams
+  'x-shinonome_tk': ['education-flow-comment'],
+  'x-mosfetism': ['run-three-adc-report'],
   'profile-01995c9eef673ee0': ['shakti-iris'],
   'x-urishaked': ['uri-shaked'],
   'x-merluit': ['merl-uit'],
@@ -446,6 +448,8 @@ export const previewLinks: Record<string, string[]> = {
   'profile-ffd15758d5840b2e': ['epfl-esl'],
   'auc-lab': ['auc-oshw'],
   // C06 · american-silicon-projects
+  'x-winsontang': ['tiny-vga-share'],
+  'x-k1thr95': ['sg13-learner'],
   'x-efabless': ['efabless'],
   'x-sscsociety': ['ieee-sscs'],
   'x-openroad_eda': ['openroad'],
@@ -479,6 +483,8 @@ export const previewLinks: Record<string, string[]> = {
   'profile-f4d951746d756e85': ['cmu-18224', 'cornell-c2s2'],
   'profile-15a7631cc3b68fcf': ['uoft-asic'],
   // C08 · australia-africa-contributors
+  'x-hamstronics': ['tool-opinion'],
+  'profile-dffd967dcef1b811': ['chipathon-oscillator-listing'],
   'x-mithro': ['tim-ansell'],
   'profile-3b72eb4218e2d0e8': ['down-underflow-conference'],
   'profile-48ba9fe0471400d3': ['hammond-pearce'],
@@ -745,6 +751,7 @@ export const previewLinks: Record<string, string[]> = {
   'shenzhen-meetup': ['shenzhen-meetup', 'shenzhen-meetup-news'],
   'item-1db1509c3a62b2b4': ['shenzhen-meetup', 'shenzhen-meetup-news'],
   // D17 · community-and-prototypes
+  'item-9edfe75daea5a42f': ['open-silicon-request'],
   'item-008d99c37e969c17': ['spasics-first-data', 'spasics-first-data-news'],
   'item-7795c53dec07d778': ['kianv-dual-boot'],
   'item-9c600a9e8d50bb2c': ['kianv-thanks'],
@@ -762,6 +769,7 @@ export const previewLinks: Record<string, string[]> = {
   'item-2787a15ee8ee5a10': ['kianv-dual-boot'],
   'item-16d8cef3e8f8004f': ['tropic-disclosure-discussion'],
   // E01 · reconciled-reports
+  'item-30b7cdb5eec0be93': ['run-three-adc-report', 'run-three-adc-news'],
   'ecos-first-opens': ['ecos-first-opens', 'ecos-first-recap-news'],
   'ecos-first-gds': ['ecos-first-gds', 'ecos-first-recap-news'],
   'chipathon-2025': ['chipathon-2025', 'indonesia-eligibility'],

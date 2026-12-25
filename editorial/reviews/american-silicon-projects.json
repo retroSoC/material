@@ -1,16 +1,16 @@
 {
   "batch": "american-silicon-projects",
-  "base": 29,
+  "base": 53,
   "versions": {
-    "facts": "4f07834ce7416e4b5359f460d74fe3d766f299ed94744c71023f8dc109859386",
-    "zh": "4c128ddfd38e4b947986a835ffafe08a0fc03d0de66276ce8756ad62c811428a",
-    "en": "a7ea426618d9c778435af9526e8fea67d0804c7360de94f4eb88edb718c1c54c",
+    "facts": "9208d11934aa8baea15301eb8eadd5c6ad308941f9becea08f2f045a732ed6d2",
+    "zh": "e829e753fb7b9aa7e6c687b16fcfd3e8048bd64e2b233bfdcd8d38123b022696",
+    "en": "fae50d8f24bc89d88864d8b8195a742226be8efc26aff4bdbb1dfcaf3904c9be",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-25T14:42:13.371Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,36 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-vga-share-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/winsontang"
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sg13-learner-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/k1thR95"
+    },
     {
       "id": "tt-orbit",
       "original": true,
@@ -185,5 +215,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C06 校样 cb15db2d。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "C06 校样 bdc83a7a。按本次补证与发布委托复核，保留此前各版签核。两位作者分别分享链接、介绍学习计划，不推断共同所在地或开发者身份。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
 }

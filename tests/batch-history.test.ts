@@ -32,6 +32,25 @@ test('each incremental release is attached to its own reviewed scope', { timeout
   }
 });
 
+test('the supplement links only supported claims without backdating the ADC report', { timeout: 60_000 }, () => {
+  const before = inventory('.', replay(log.slice(0, 53)));
+  const edition = replay(log.slice(0, 54));
+  const after = inventory('.', edition);
+  expect(before.source).toMatchObject({ linked: 708, editorialOnly: 7 });
+  expect(after.source).toMatchObject({ linked: 715, editorialOnly: 0 });
+  const targets = (start: number) => after.destinations.find((r) => r.start === start)!.targets;
+  expect(targets(2055).map((t) => t.publishedRefs)).toEqual([['tiny-vga-share'], ['sg13-learner']]);
+  for (const start of [1486, 1997]) expect(targets(start)[0].publishedRefs).toContain('run-three-adc-report');
+  expect(targets(1486)[0].holds).toContain('after-collection-5-1486');
+  expect(edition.data.events.filter((e) => e.sources.includes('run-three-adc-post'))).toEqual([
+    expect.objectContaining({ on: '2026-12-24', kind: 'release', entity: 'wafer-space' }),
+  ]);
+  for (const start of [1993, 2098, 1954, 2100]) {
+    const event = edition.data.events.find((e) => e.id === targets(start)[0].publishedRefs[0])!;
+    expect(event.location).toBeUndefined();
+  }
+});
+
 test('A02 keeps package dates distinct from project origins and online dates distinct from journal issues', () => {
   const version = replay(log.slice(0, 3));
   const batch = version.active.get('eda-origins')!;

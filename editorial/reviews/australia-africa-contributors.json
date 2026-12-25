@@ -1,16 +1,16 @@
 {
   "batch": "australia-africa-contributors",
-  "base": 0,
+  "base": 31,
   "versions": {
-    "facts": "0d2437e72bd7f9a372a3c320e1cb07e9bd259604ab7111791a1e7a65d41da457",
-    "zh": "eb6f6a839ca363a87ce4d98ffcb2831d6644a073bb1266987ee0e733f2538ec4",
-    "en": "81145bf5a84481565b09d2828420247d9fb68583dbc20958ef4b5aeb2ebe748a",
+    "facts": "16e7581c05826c1ac21fdde7942c68031f54d74cd20f20d2536222cf9d023809",
+    "zh": "c5b84f0a384b47366d91961a3003d220f7cb5b8452c4130281952cfd4e85a705",
+    "en": "63e564909eba4be6468144e797b938d39c11ad6eb7630bf65962e0b26f1933ea",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T06:04:38Z",
+  "reviewedAt": "2026-12-25T14:42:13.527Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,54 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "iic-tools-tag",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tool-opinion-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/hamstronics"
+    },
+    {
+      "id": "pico-timeline",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pico-slides",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pico-2022-column",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pico-2023-column",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipathon-projects-2022",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pearce-unsw",
       "original": true,
@@ -71,5 +119,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C08 校样 271f7355。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 7 行，5 行有公开依据。第 2098 行为普通评论，第 2100 行未能独立确认对应的院校与项目，两行仅留编辑索引。未采用身份冲突账号。"
+  "reason": "C08 校样 7a0207f0。按本次补证与发布委托复核，保留此前各版签核。保留个人工具观点及项目 882 的入列信息，不确认团队、学籍或制造结果。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
 }

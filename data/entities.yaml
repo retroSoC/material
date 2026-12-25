@@ -1554,3 +1554,13 @@
     zh: "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。"
     en: "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
   sources: ["librelane-authors", "auc-lab"]
+
+- id: opendb
+  kind: "project"
+  name: {"zh":"OpenDB 物理设计数据库","en":"OpenDB physical design database"}
+  aliases: ["OpenDB", "OpenROAD database"]
+  intro:
+    zh: "OpenDB 为芯片物理设计工具提供共享的数据结构。"
+    en: "OpenDB provides shared data structures for physical design tools."
+  disclosure: {"version":"OpenDB physical design database","layers":[{"layer":"tools","access":"open","source":"opendb-terms"}]}
+  sources: ["opendb-terms", "opendb-repo", "opendb-bsd-post"]

@@ -2310,3 +2310,174 @@
     en: "TTGF26g opened on the day five other calls on the shuttle closed. Its submission window ran from December 7 to 11."
   sources: ["shuttle-list", "ttgf26g-directory", "ttgf26g-json"]
   shuttle: "ttgf26g"
+
+- id: openroad-first-post
+  on: "2019-08-31"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda", "community"]
+  title: {"zh":"OpenROAD 邀请社区关注项目进展","en":"OpenROAD invites readers to follow its work"}
+  summary:
+    zh: "项目账号分享官网，邀请读者关注从 RTL 到 GDS 的开放工具开发。日期按新加坡时间记录。"
+    en: "The project account linked to its website and invited readers to follow work on an open RTL-to-GDS flow. The date uses Singapore time."
+  sources: ["openroad-greeting"]
+
+- id: fastroute-community-award
+  on: "2019-09-06"
+  kind: "results"
+  entity: "openroad"
+  topics: ["eda", "education"]
+  title: {"zh":"OpenROAD 表彰 FastRoute4-lefdef 的学生开发者","en":"OpenROAD recognizes the students behind FastRoute4-lefdef"}
+  summary:
+    zh: "项目方将首个开源社区贡献奖授予 Vitor Bandeira、Eder Monteiro 和 Isadora Oliveira，表彰三人在巴西南里奥格兰德联邦大学读本科时的工作。"
+    en: "The project gave its first community contribution award to Vitor Bandeira, Eder Monteiro and Isadora Oliveira for their undergraduate work at UFRGS in Brazil."
+  sources: ["fastroute-community-award-post"]
+
+- id: opendb-bsd
+  on: "2019-10-07"
+  kind: "release"
+  entity: "opendb"
+  topics: ["eda"]
+  related: ["openroad"]
+  title: {"zh":"OpenDB 采用 BSD 三条款许可开放源码","en":"OpenDB releases its source under the three-clause BSD license"}
+  summary:
+    zh: "OpenROAD 在公告中感谢 Dimitris Fotakis 对数据库开放工作的贡献。仓库保留了许可条款。"
+    en: "OpenROAD thanked Dimitris Fotakis for his contribution to the release. The repository contains the license terms."
+  sources: ["opendb-bsd-post", "opendb-terms", "opendb-repo"]
+  milestone: true
+
+- id: vsdopen-kahng
+  on: "2019-10-19"
+  kind: "release"
+  entity: "openroad"
+  topics: ["community", "education"]
+  title: {"zh":"VSDOpen 2019 面向听众征集问题","en":"VSDOpen 2019 invites questions from attendees"}
+  summary:
+    zh: "OpenROAD 邀请在线听众向 Andrew Kahng 教授提问，并分享了参会入口。"
+    en: "OpenROAD invited online attendees to send questions to Professor Andrew Kahng and shared the meeting link."
+  sources: ["vsdopen-kahng-post"]
+
+- id: openroad-korea
+  on: "2019-10-19"
+  kind: "release"
+  entity: "openroad"
+  topics: ["community", "eda"]
+  title: {"zh":"OpenROAD 在韩国招募研究人员","en":"OpenROAD recruits researchers in Korea"}
+  summary:
+    zh: "团队感谢浦项科技大学的 Seokhyeong Kang 教授帮助联系年轻的 EDA 研究人员。"
+    en: "The team thanked Seokhyeong Kang of POSTECH for helping it reach early-career EDA researchers."
+  sources: ["openroad-korea-post"]
+
+- id: xschem-ngspice
+  on: "2019-11-02"
+  kind: "release"
+  entity: "xschem"
+  topics: ["eda"]
+  title: {"zh":"Xschem 增加 ngspice 仿真支持","en":"Xschem adds ngspice simulation support"}
+  summary:
+    zh: "作者介绍了如何为 ngspice 的 XSPICE 事件驱动子系统生成网表，并用与非门展示不同输出格式。"
+    en: "The author explained netlist generation for the event-driven XSPICE subsystem in ngspice and used a NAND gate to demonstrate different output formats."
+  sources: ["xschem-spice"]
+
+- id: opendb-woset
+  on: "2019-11-17"
+  kind: "results"
+  entity: "opendb"
+  topics: ["eda"]
+  related: ["openroad"]
+  title: {"zh":"OpenROAD 报告 OpenDB 获 WOSET 最佳工具奖","en":"OpenROAD reports a WOSET best tool award for OpenDB"}
+  summary:
+    zh: "项目方在 ICCAD 2019 期间分享了获奖消息。时间采用公告日。"
+    en: "The project shared the award news during ICCAD 2019. The date is that of the announcement."
+  sources: ["opendb-woset-post"]
+
+- id: openroad-ucsd
+  on: "2019-11-18"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda"]
+  related: ["tim-ansell"]
+  title: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","en":"OpenROAD reports a gift to UC San Diego"}
+  summary:
+    zh: "OpenROAD 感谢 Google 和 Tim Ansell，称校方收到的 175,000 美元将用于支持开放芯片设计工具研究。"
+    en: "OpenROAD thanked Google and Tim Ansell, saying a $175,000 gift to the university would support open chip design research."
+  sources: ["openroad-ucsd-post"]
+
+- id: openroad-chips-alliance
+  on: "2019-12-12"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda", "community"]
+  title: {"zh":"OpenROAD 宣布加入 CHIPS Alliance","en":"OpenROAD announces it has joined CHIPS Alliance"}
+  summary:
+    zh: "项目方公布了加入联盟的消息，并表示期待与联盟社区开展合作。"
+    en: "The project announced its membership and expressed interest in working with the alliance community."
+  sources: ["openroad-chips-alliance-post"]
+
+- id: openroad-vlsid
+  on: "2019-12-13"
+  kind: "plan"
+  entity: "openroad"
+  topics: ["eda", "education"]
+  title: {"zh":"OpenROAD 预告班加罗尔的 VLSID 教程","en":"OpenROAD previews its VLSID tutorial in Bengaluru"}
+  summary:
+    zh: "团队为开源 EDA 和芯片设计机器学习教程提供了预习材料。日期为预告发布日。"
+    en: "The team shared preparation materials for a tutorial on open EDA and machine learning in chip design. The date marks the announcement."
+  sources: ["openroad-vlsid-post"]
+
+- id: openroad-gift-followup
+  on: "2020-12-24"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda"]
+  related: ["tim-ansell"]
+  title: {"zh":"OpenROAD 报告又一笔捐赠","en":"OpenROAD reports a further gift"}
+  summary:
+    zh: "项目方再次感谢 Google 和 Tim Ansell 支持加州大学圣迭戈分校的研究。此次公告没有给出金额。"
+    en: "The project again thanked Google and Tim Ansell for supporting research at UC San Diego. This announcement gave no amount."
+  sources: ["openroad-gift-followup-post"]
+
+- id: fasoc-gf12-report
+  on: "2021-07-22"
+  kind: "results"
+  entity: "openroad"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"OpenROAD 祝贺 FASoC 团队提交 GF12LP 设计","en":"OpenROAD congratulates FASoC on a GF12LP tapeout"}
+  summary:
+    zh: "据 OpenROAD 介绍，FASoC 团队在其 OpenTitan SoC 的 GF12LP 流片中使用了 OpenROAD。公告只说近期投片。"
+    en: "OpenROAD said the FASoC team used its tools for a GF12LP tapeout of the team’s OpenTitan SoC. The announcement described the tapeout as recent."
+  sources: ["fasoc-gf12-report-post"]
+
+- id: openlane-design-coverage
+  on: "2021-07-30"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda"]
+  related: ["openlane"]
+  title: {"zh":"OpenROAD 分享与 Efabless 合作的报道","en":"OpenROAD shares coverage of its work with Efabless"}
+  summary:
+    zh: "转发内容涉及商业芯片设计中使用开放工具的实践。OpenROAD 在帖中感谢了 OpenLane 团队。"
+    en: "The shared article concerned open tools in commercial chip design. OpenROAD acknowledged the OpenLane team in the post."
+  sources: ["openlane-design-coverage-post"]
+
+- id: sky130-docker-trial
+  on: "2021-10-25"
+  kind: "release"
+  entity: "openlane"
+  topics: ["eda", "pdk", "community"]
+  title: {"zh":"开发者尝试在容器里运行 OpenLane","en":"A developer tries OpenLane in a container"}
+  summary:
+    zh: "@keropiyo_ 介绍了在浏览器里启动 SKY130 环境、再尝试用 Docker 运行 OpenLane 与 SkyWater 工艺套件的经历。"
+    en: "@keropiyo_ described launching a SKY130 environment in a browser and trying OpenLane with a SkyWater process kit in Docker."
+  sources: ["sky130-docker-trial-post"]
+
+- id: fusesoc-sc-preview
+  on: "2021-12-19"
+  kind: "release"
+  entity: "siliconcompiler"
+  topics: ["eda"]
+  title: {"zh":"Olof Kindgren 演示 FuseSoC 前端方案","en":"Olof Kindgren previews FuseSoC as a front end"}
+  summary:
+    zh: "预览方案让 FuseSoC 继续管理 IP 库，再通过 SiliconCompiler 接入更多芯片实现流程。"
+    en: "The preview kept IP library management in FuseSoC and used SiliconCompiler to reach additional ASIC implementation flows."
+  sources: ["fusesoc-sc-preview-post"]

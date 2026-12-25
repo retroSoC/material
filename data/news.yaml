@@ -925,3 +925,51 @@
   summary:
     zh: "团队在征集结束一周后分享了设计列表。公开项目索引列出 39 个设计。"
     en: "The team shared the catalog a week after submissions closed. The public index lists 39 designs."
+
+- id: fastroute-community-award-news
+  source: "fastroute-community-award-post"
+  events: ["fastroute-community-award"]
+  title: {"zh":"巴西学生团队获得 OpenROAD 社区贡献奖","en":"Brazilian students receive an OpenROAD community award"}
+  summary:
+    zh: "项目方公布了首届获奖名单，三名学生凭借 FastRoute4-lefdef 获奖。"
+    en: "OpenROAD named three students as the inaugural recipients for their work on FastRoute4-lefdef."
+
+- id: opendb-bsd-news
+  source: "opendb-bsd-post"
+  events: ["opendb-bsd"]
+  title: {"zh":"OpenROAD 迎来开放的物理设计数据库","en":"OpenROAD gains an open physical design database"}
+  summary:
+    zh: "OpenDB 让工具开发者能够在同一数据库上处理芯片物理设计数据。"
+    en: "OpenDB lets tool developers work with physical design data in a common database."
+
+- id: xschem-ngspice-news
+  source: "xschem-spice"
+  events: ["xschem-ngspice"]
+  title: {"zh":"从一张原理图生成三种网表","en":"Three netlist formats from a single schematic"}
+  summary:
+    zh: "Xschem 集成文章用同一与非门电路演示了 VHDL、Verilog 和 SPICE 网表生成。"
+    en: "The Xschem article demonstrates VHDL, Verilog and SPICE netlist generation from the same NAND gate schematic."
+
+- id: openroad-ucsd-news
+  source: "openroad-ucsd-post"
+  events: ["openroad-ucsd"]
+  title: {"zh":"17.5 万美元捐赠支持 OpenROAD 研究","en":"A $175,000 gift supports OpenROAD research"}
+  summary:
+    zh: "项目方称这笔捐赠将帮助团队推进开源 RTL 到 GDS 流程。"
+    en: "The project said the gift would help the team develop the open RTL-to-GDS flow."
+
+- id: fasoc-gf12-report-news
+  source: "fasoc-gf12-report-post"
+  events: ["fasoc-gf12-report"]
+  title: {"zh":"FASoC 在 GF12LP 项目中使用 OpenROAD","en":"FASoC uses OpenROAD on a GF12LP design"}
+  summary:
+    zh: "这则消息涉及 FASoC 的系统芯片设计，未报告回片或测试结果。"
+    en: "The report concerns the FASoC team’s SoC design. It gives no results from returned silicon."
+
+- id: fusesoc-sc-preview-news
+  source: "fusesoc-sc-preview-post"
+  events: ["fusesoc-sc-preview"]
+  title: {"zh":"FuseSoC 与 SiliconCompiler 的集成预览","en":"A first look at FuseSoC integration with SiliconCompiler"}
+  summary:
+    zh: "Kindgren 展示了如何连接两套工具。这次展示属于开发预览。"
+    en: "Kindgren showed how the tools could work together in a development preview."

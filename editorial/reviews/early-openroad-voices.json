@@ -1,0 +1,183 @@
+{
+  "batch": "early-openroad-voices",
+  "base": 0,
+  "versions": {
+    "facts": "776c4b12bc64d87bed0ab4716dd51ed0f03cecd45e4cd72b73e38436bb6e7e3a",
+    "zh": "2eb6d49eeaeff9dc108ef3576bbc05c7af79e750a795c562d6a391eb6eeb61f8",
+    "en": "75ca12698943f4620919d11eee909175494dc46f8b61a1445827b87f982b751f",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T06:22:14Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "opendb-terms",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "opendb-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "xschem-spice",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/StefanSchippers/xschem"
+    },
+    {
+      "id": "openroad-greeting",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "fastroute-community-award-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "opendb-bsd-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "vsdopen-kahng-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openroad-korea-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "opendb-woset-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openroad-ucsd-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openroad-chips-alliance-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openroad-vlsid-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openroad-gift-followup-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "fasoc-gf12-report-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "openlane-design-coverage-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "sky130-docker-trial-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/keropiyo_"
+    },
+    {
+      "id": "fusesoc-sc-preview-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/olofk"
+    },
+    {
+      "id": "openroad-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-grant",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "xschem-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sc-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sc-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "zero-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D01 校样 7f567ade。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 18 行与 26 份证据，合并三组相同原帖。两次捐赠的金额与时间分开，GF12LP 仅记录 FASoC 流片报道。教程预告、工具试用和开发预览按原有进度归因。"
+}

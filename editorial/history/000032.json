@@ -1,0 +1,1232 @@
+{
+  "sequence": 32,
+  "previous": "aa84fcfd7c67b292c6c4320f7a1e3060844a137c61113df669b751ee8d456381",
+  "createdAt": "2026-12-25T06:22:23.129Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "early-openroad-voices",
+          "data": {
+            "sources": [
+              {
+                "id": "opendb-terms",
+                "name": {
+                  "zh": "OpenDB 的 BSD 三条款许可",
+                  "en": "OpenDB three-clause BSD license"
+                },
+                "author": "OpenDB",
+                "url": "https://github.com/The-OpenROAD-Project/OpenDB/blob/master/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "27",
+                  "279-281"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opendb-repo",
+                "name": {
+                  "zh": "OpenDB 项目介绍",
+                  "en": "OpenDB project overview"
+                },
+                "author": "OpenROAD",
+                "url": "https://github.com/The-OpenROAD-Project/OpenDB",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "27",
+                  "279-281"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "xschem-spice",
+                "name": {
+                  "zh": "Xschem 与 ngspice、XSPICE 的集成",
+                  "en": "Integrating Xschem with ngspice and XSPICE"
+                },
+                "author": "stefan S.",
+                "authorUrl": "https://github.com/StefanSchippers/xschem",
+                "url": "https://www.linkedin.com/pulse/xschem-schematic-editor-ngspice-xspice-integration-stefan-schippers",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-11-02",
+                "lines": [
+                  "249-251"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-greeting",
+                "name": {
+                  "zh": "OpenROAD 邀请社区关注项目进展",
+                  "en": "OpenROAD invites readers to follow its work"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1167471437042421760",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-08-31",
+                "lines": [
+                  "26",
+                  "276-278"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fastroute-community-award-post",
+                "name": {
+                  "zh": "OpenROAD 表彰 FastRoute4-lefdef 的学生开发者",
+                  "en": "OpenROAD recognizes the students behind FastRoute4-lefdef"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1169694328450686976",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-09-06",
+                "lines": [
+                  "311-313"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opendb-bsd-post",
+                "name": {
+                  "zh": "OpenDB 采用 BSD 三条款许可开放源码",
+                  "en": "OpenDB releases its source under the three-clause BSD license"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1180997221707390976",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-10-07",
+                "lines": [
+                  "27",
+                  "279-281"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "vsdopen-kahng-post",
+                "name": {
+                  "zh": "VSDOpen 2019 面向听众征集问题",
+                  "en": "VSDOpen 2019 invites questions from attendees"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1185376155253268480",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-10-19",
+                "lines": [
+                  "229-231"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-korea-post",
+                "name": {
+                  "zh": "OpenROAD 在韩国招募研究人员",
+                  "en": "OpenROAD recruits researchers in Korea"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1185473204502052864",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-10-19",
+                "lines": [
+                  "237-239"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opendb-woset-post",
+                "name": {
+                  "zh": "OpenROAD 报告 OpenDB 获 WOSET 最佳工具奖",
+                  "en": "OpenROAD reports a WOSET best tool award for OpenDB"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1195753731083644928",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-11-17",
+                "lines": [
+                  "282-284"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-ucsd-post",
+                "name": {
+                  "zh": "OpenROAD 介绍加州大学圣迭戈分校收到的捐赠",
+                  "en": "OpenROAD reports a gift to UC San Diego"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1196423316199944192",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-11-18",
+                "lines": [
+                  "29",
+                  "285-287"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-chips-alliance-post",
+                "name": {
+                  "zh": "OpenROAD 宣布加入 CHIPS Alliance",
+                  "en": "OpenROAD announces it has joined CHIPS Alliance"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1204883064150798341",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-12-12",
+                "lines": [
+                  "288-290"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-vlsid-post",
+                "name": {
+                  "zh": "OpenROAD 预告班加罗尔的 VLSID 教程",
+                  "en": "OpenROAD previews its VLSID tutorial in Bengaluru"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1205162485046824960",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2019-12-13",
+                "lines": [
+                  "232-234"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-gift-followup-post",
+                "name": {
+                  "zh": "OpenROAD 报告又一笔捐赠",
+                  "en": "OpenROAD reports a further gift"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1341889373118197762",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2020-12-24",
+                "lines": [
+                  "383-385"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fasoc-gf12-report-post",
+                "name": {
+                  "zh": "OpenROAD 祝贺 FASoC 团队提交 GF12LP 设计",
+                  "en": "OpenROAD congratulates FASoC on a GF12LP tapeout"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1418106514678550528",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2021-07-22",
+                "lines": [
+                  "485-487"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openlane-design-coverage-post",
+                "name": {
+                  "zh": "OpenROAD 分享与 Efabless 合作的报道",
+                  "en": "OpenROAD shares coverage of its work with Efabless"
+                },
+                "author": "@OpenROAD_EDA",
+                "authorUrl": "https://x.com/OpenROAD_EDA",
+                "url": "https://x.com/OpenROAD_EDA/status/1420936942913425409",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2021-07-30",
+                "lines": [
+                  "491-493"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-docker-trial-post",
+                "name": {
+                  "zh": "开发者尝试在容器里运行 OpenLane",
+                  "en": "A developer tries OpenLane in a container"
+                },
+                "author": "@keropiyo_",
+                "authorUrl": "https://x.com/keropiyo_",
+                "url": "https://x.com/keropiyo_/status/1452520362223104003",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2021-10-25",
+                "lines": [
+                  "422-424"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fusesoc-sc-preview-post",
+                "name": {
+                  "zh": "Olof Kindgren 演示 FuseSoC 前端方案",
+                  "en": "Olof Kindgren previews FuseSoC as a front end"
+                },
+                "author": "@OlofKindgren",
+                "authorUrl": "https://github.com/olofk",
+                "url": "https://x.com/OlofKindgren/status/1472545553208811523",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2021-12-19",
+                "lines": [
+                  "459-461"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "xschem-repo",
+                "name": {
+                  "zh": "Xschem 原理图编辑器与网表生成",
+                  "en": "Xschem schematic capture and netlist generation"
+                },
+                "author": "Stefan Schippers",
+                "url": "https://github.com/StefanSchippers/xschem",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2020"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sc-site",
+                "name": {
+                  "zh": "SiliconCompiler 的 Python 接口",
+                  "en": "The SiliconCompiler Python interface"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://www.siliconcompiler.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-code",
+                "name": {
+                  "zh": "SiliconCompiler 的设计流程",
+                  "en": "Design flows in SiliconCompiler"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://github.com/siliconcompiler/siliconcompiler",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-history",
+                "name": {
+                  "zh": "Zero ASIC 项目历程",
+                  "en": "Zero ASIC project history"
+                },
+                "author": "Zero ASIC",
+                "url": "https://www.zeroasic.com/history",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2058",
+                  "2060",
+                  "2062"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "opendb",
+                "name": {
+                  "zh": "OpenDB 物理设计数据库",
+                  "en": "OpenDB physical design database"
+                },
+                "intro": {
+                  "zh": "OpenDB 为芯片物理设计工具提供共享的数据结构。",
+                  "en": "OpenDB provides shared data structures for physical design tools."
+                },
+                "aliases": [
+                  "OpenDB",
+                  "OpenROAD database"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenDB physical design database",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "opendb-terms"
+                    }
+                  ]
+                },
+                "sources": [
+                  "opendb-terms",
+                  "opendb-repo",
+                  "opendb-bsd-post"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "xschem",
+                "name": {
+                  "zh": "Xschem 原理图编辑器",
+                  "en": "Xschem schematic editor"
+                },
+                "intro": {
+                  "zh": "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。",
+                  "en": "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
+                },
+                "aliases": [
+                  "Xschem",
+                  "Stefan Schippers"
+                ],
+                "kind": "project",
+                "sources": [
+                  "xschem-repo"
+                ]
+              },
+              {
+                "id": "tim-ansell",
+                "name": {
+                  "zh": "Tim Ansell",
+                  "en": "Tim Ansell"
+                },
+                "intro": {
+                  "zh": "Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。",
+                  "en": "In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit."
+                },
+                "aliases": [
+                  "mithro",
+                  "Google"
+                ],
+                "kind": "person",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs."
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              },
+              {
+                "id": "siliconcompiler",
+                "name": {
+                  "zh": "SiliconCompiler",
+                  "en": "SiliconCompiler"
+                },
+                "intro": {
+                  "zh": "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。",
+                  "en": "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
+                },
+                "aliases": [
+                  "Silicon Compiler"
+                ],
+                "kind": "project",
+                "sources": [
+                  "sc-site",
+                  "sc-code",
+                  "zero-history"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "openroad-first-post",
+                "title": {
+                  "zh": "OpenROAD 邀请社区关注项目进展",
+                  "en": "OpenROAD invites readers to follow its work"
+                },
+                "summary": {
+                  "zh": "项目账号分享官网，邀请读者关注从 RTL 到 GDS 的开放工具开发。日期按新加坡时间记录。",
+                  "en": "The project account linked to its website and invited readers to follow work on an open RTL-to-GDS flow. The date uses Singapore time."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2019-08-31",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-greeting"
+                ]
+              },
+              {
+                "id": "fastroute-community-award",
+                "title": {
+                  "zh": "OpenROAD 表彰 FastRoute4-lefdef 的学生开发者",
+                  "en": "OpenROAD recognizes the students behind FastRoute4-lefdef"
+                },
+                "summary": {
+                  "zh": "项目方将首个开源社区贡献奖授予 Vitor Bandeira、Eder Monteiro 和 Isadora Oliveira，表彰三人在巴西南里奥格兰德联邦大学读本科时的工作。",
+                  "en": "The project gave its first community contribution award to Vitor Bandeira, Eder Monteiro and Isadora Oliveira for their undergraduate work at UFRGS in Brazil."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2019-09-06",
+                "entity": "openroad",
+                "sources": [
+                  "fastroute-community-award-post"
+                ]
+              },
+              {
+                "id": "opendb-bsd",
+                "title": {
+                  "zh": "OpenDB 采用 BSD 三条款许可开放源码",
+                  "en": "OpenDB releases its source under the three-clause BSD license"
+                },
+                "summary": {
+                  "zh": "OpenROAD 在公告中感谢 Dimitris Fotakis 对数据库开放工作的贡献。仓库保留了许可条款。",
+                  "en": "OpenROAD thanked Dimitris Fotakis for his contribution to the release. The repository contains the license terms."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "milestone": true,
+                "related": [
+                  "openroad"
+                ],
+                "on": "2019-10-07",
+                "entity": "opendb",
+                "sources": [
+                  "opendb-bsd-post",
+                  "opendb-terms",
+                  "opendb-repo"
+                ]
+              },
+              {
+                "id": "vsdopen-kahng",
+                "title": {
+                  "zh": "VSDOpen 2019 面向听众征集问题",
+                  "en": "VSDOpen 2019 invites questions from attendees"
+                },
+                "summary": {
+                  "zh": "OpenROAD 邀请在线听众向 Andrew Kahng 教授提问，并分享了参会入口。",
+                  "en": "OpenROAD invited online attendees to send questions to Professor Andrew Kahng and shared the meeting link."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "education"
+                ],
+                "on": "2019-10-19",
+                "entity": "openroad",
+                "sources": [
+                  "vsdopen-kahng-post"
+                ]
+              },
+              {
+                "id": "openroad-korea",
+                "title": {
+                  "zh": "OpenROAD 在韩国招募研究人员",
+                  "en": "OpenROAD recruits researchers in Korea"
+                },
+                "summary": {
+                  "zh": "团队感谢浦项科技大学的 Seokhyeong Kang 教授帮助联系年轻的 EDA 研究人员。",
+                  "en": "The team thanked Seokhyeong Kang of POSTECH for helping it reach early-career EDA researchers."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2019-10-19",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-korea-post"
+                ]
+              },
+              {
+                "id": "xschem-ngspice",
+                "title": {
+                  "zh": "Xschem 增加 ngspice 仿真支持",
+                  "en": "Xschem adds ngspice simulation support"
+                },
+                "summary": {
+                  "zh": "作者介绍了如何为 ngspice 的 XSPICE 事件驱动子系统生成网表，并用与非门展示不同输出格式。",
+                  "en": "The author explained netlist generation for the event-driven XSPICE subsystem in ngspice and used a NAND gate to demonstrate different output formats."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2019-11-02",
+                "entity": "xschem",
+                "sources": [
+                  "xschem-spice"
+                ]
+              },
+              {
+                "id": "opendb-woset",
+                "title": {
+                  "zh": "OpenROAD 报告 OpenDB 获 WOSET 最佳工具奖",
+                  "en": "OpenROAD reports a WOSET best tool award for OpenDB"
+                },
+                "summary": {
+                  "zh": "项目方在 ICCAD 2019 期间分享了获奖消息。时间采用公告日。",
+                  "en": "The project shared the award news during ICCAD 2019. The date is that of the announcement."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "openroad"
+                ],
+                "on": "2019-11-17",
+                "entity": "opendb",
+                "sources": [
+                  "opendb-woset-post"
+                ]
+              },
+              {
+                "id": "openroad-ucsd",
+                "title": {
+                  "zh": "OpenROAD 介绍加州大学圣迭戈分校收到的捐赠",
+                  "en": "OpenROAD reports a gift to UC San Diego"
+                },
+                "summary": {
+                  "zh": "OpenROAD 感谢 Google 和 Tim Ansell，称校方收到的 175,000 美元将用于支持开放芯片设计工具研究。",
+                  "en": "OpenROAD thanked Google and Tim Ansell, saying a $175,000 gift to the university would support open chip design research."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "tim-ansell"
+                ],
+                "on": "2019-11-18",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-ucsd-post"
+                ]
+              },
+              {
+                "id": "openroad-chips-alliance",
+                "title": {
+                  "zh": "OpenROAD 宣布加入 CHIPS Alliance",
+                  "en": "OpenROAD announces it has joined CHIPS Alliance"
+                },
+                "summary": {
+                  "zh": "项目方公布了加入联盟的消息，并表示期待与联盟社区开展合作。",
+                  "en": "The project announced its membership and expressed interest in working with the alliance community."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2019-12-12",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-chips-alliance-post"
+                ]
+              },
+              {
+                "id": "openroad-vlsid",
+                "title": {
+                  "zh": "OpenROAD 预告班加罗尔的 VLSID 教程",
+                  "en": "OpenROAD previews its VLSID tutorial in Bengaluru"
+                },
+                "summary": {
+                  "zh": "团队为开源 EDA 和芯片设计机器学习教程提供了预习材料。日期为预告发布日。",
+                  "en": "The team shared preparation materials for a tutorial on open EDA and machine learning in chip design. The date marks the announcement."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2019-12-13",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-vlsid-post"
+                ]
+              },
+              {
+                "id": "openroad-gift-followup",
+                "title": {
+                  "zh": "OpenROAD 报告又一笔捐赠",
+                  "en": "OpenROAD reports a further gift"
+                },
+                "summary": {
+                  "zh": "项目方再次感谢 Google 和 Tim Ansell 支持加州大学圣迭戈分校的研究。此次公告没有给出金额。",
+                  "en": "The project again thanked Google and Tim Ansell for supporting research at UC San Diego. This announcement gave no amount."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "tim-ansell"
+                ],
+                "on": "2020-12-24",
+                "entity": "openroad",
+                "sources": [
+                  "openroad-gift-followup-post"
+                ]
+              },
+              {
+                "id": "fasoc-gf12-report",
+                "title": {
+                  "zh": "OpenROAD 祝贺 FASoC 团队提交 GF12LP 设计",
+                  "en": "OpenROAD congratulates FASoC on a GF12LP tapeout"
+                },
+                "summary": {
+                  "zh": "据 OpenROAD 介绍，FASoC 团队在其 OpenTitan SoC 的 GF12LP 流片中使用了 OpenROAD。公告只说近期投片。",
+                  "en": "OpenROAD said the FASoC team used its tools for a GF12LP tapeout of the team’s OpenTitan SoC. The announcement described the tapeout as recent."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2021-07-22",
+                "entity": "openroad",
+                "sources": [
+                  "fasoc-gf12-report-post"
+                ]
+              },
+              {
+                "id": "openlane-design-coverage",
+                "title": {
+                  "zh": "OpenROAD 分享与 Efabless 合作的报道",
+                  "en": "OpenROAD shares coverage of its work with Efabless"
+                },
+                "summary": {
+                  "zh": "转发内容涉及商业芯片设计中使用开放工具的实践。OpenROAD 在帖中感谢了 OpenLane 团队。",
+                  "en": "The shared article concerned open tools in commercial chip design. OpenROAD acknowledged the OpenLane team in the post."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "openlane"
+                ],
+                "on": "2021-07-30",
+                "entity": "openroad",
+                "sources": [
+                  "openlane-design-coverage-post"
+                ]
+              },
+              {
+                "id": "sky130-docker-trial",
+                "title": {
+                  "zh": "开发者尝试在容器里运行 OpenLane",
+                  "en": "A developer tries OpenLane in a container"
+                },
+                "summary": {
+                  "zh": "@keropiyo_ 介绍了在浏览器里启动 SKY130 环境、再尝试用 Docker 运行 OpenLane 与 SkyWater 工艺套件的经历。",
+                  "en": "@keropiyo_ described launching a SKY130 environment in a browser and trying OpenLane with a SkyWater process kit in Docker."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "pdk",
+                  "community"
+                ],
+                "on": "2021-10-25",
+                "entity": "openlane",
+                "sources": [
+                  "sky130-docker-trial-post"
+                ]
+              },
+              {
+                "id": "fusesoc-sc-preview",
+                "title": {
+                  "zh": "Olof Kindgren 演示 FuseSoC 前端方案",
+                  "en": "Olof Kindgren previews FuseSoC as a front end"
+                },
+                "summary": {
+                  "zh": "预览方案让 FuseSoC 继续管理 IP 库，再通过 SiliconCompiler 接入更多芯片实现流程。",
+                  "en": "The preview kept IP library management in FuseSoC and used SiliconCompiler to reach additional ASIC implementation flows."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2021-12-19",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "fusesoc-sc-preview-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "fastroute-community-award-news",
+                "title": {
+                  "zh": "巴西学生团队获得 OpenROAD 社区贡献奖",
+                  "en": "Brazilian students receive an OpenROAD community award"
+                },
+                "summary": {
+                  "zh": "项目方公布了首届获奖名单，三名学生凭借 FastRoute4-lefdef 获奖。",
+                  "en": "OpenROAD named three students as the inaugural recipients for their work on FastRoute4-lefdef."
+                },
+                "source": "fastroute-community-award-post",
+                "events": [
+                  "fastroute-community-award"
+                ]
+              },
+              {
+                "id": "opendb-bsd-news",
+                "title": {
+                  "zh": "OpenROAD 迎来开放的物理设计数据库",
+                  "en": "OpenROAD gains an open physical design database"
+                },
+                "summary": {
+                  "zh": "OpenDB 让工具开发者能够在同一数据库上处理芯片物理设计数据。",
+                  "en": "OpenDB lets tool developers work with physical design data in a common database."
+                },
+                "source": "opendb-bsd-post",
+                "events": [
+                  "opendb-bsd"
+                ]
+              },
+              {
+                "id": "xschem-ngspice-news",
+                "title": {
+                  "zh": "从一张原理图生成三种网表",
+                  "en": "Three netlist formats from a single schematic"
+                },
+                "summary": {
+                  "zh": "Xschem 集成文章用同一与非门电路演示了 VHDL、Verilog 和 SPICE 网表生成。",
+                  "en": "The Xschem article demonstrates VHDL, Verilog and SPICE netlist generation from the same NAND gate schematic."
+                },
+                "source": "xschem-spice",
+                "events": [
+                  "xschem-ngspice"
+                ]
+              },
+              {
+                "id": "openroad-ucsd-news",
+                "title": {
+                  "zh": "17.5 万美元捐赠支持 OpenROAD 研究",
+                  "en": "A $175,000 gift supports OpenROAD research"
+                },
+                "summary": {
+                  "zh": "项目方称这笔捐赠将帮助团队推进开源 RTL 到 GDS 流程。",
+                  "en": "The project said the gift would help the team develop the open RTL-to-GDS flow."
+                },
+                "source": "openroad-ucsd-post",
+                "events": [
+                  "openroad-ucsd"
+                ]
+              },
+              {
+                "id": "fasoc-gf12-report-news",
+                "title": {
+                  "zh": "FASoC 在 GF12LP 项目中使用 OpenROAD",
+                  "en": "FASoC uses OpenROAD on a GF12LP design"
+                },
+                "summary": {
+                  "zh": "这则消息涉及 FASoC 的系统芯片设计，未报告回片或测试结果。",
+                  "en": "The report concerns the FASoC team’s SoC design. It gives no results from returned silicon."
+                },
+                "source": "fasoc-gf12-report-post",
+                "events": [
+                  "fasoc-gf12-report"
+                ]
+              },
+              {
+                "id": "fusesoc-sc-preview-news",
+                "title": {
+                  "zh": "FuseSoC 与 SiliconCompiler 的集成预览",
+                  "en": "A first look at FuseSoC integration with SiliconCompiler"
+                },
+                "summary": {
+                  "zh": "Kindgren 展示了如何连接两套工具。这次展示属于开发预览。",
+                  "en": "Kindgren showed how the tools could work together in a development preview."
+                },
+                "source": "fusesoc-sc-preview-post",
+                "events": [
+                  "fusesoc-sc-preview"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "opendb": {
+              "zh": "OpenDB 的结构参考了 LEF 和 DEF 两种设计文件格式，也支持直接存取二进制数据。项目把数据库开放给 OpenROAD 及其他工具使用。",
+              "en": "OpenDB takes its structure from the LEF and DEF design formats. It can also save and load binary data directly. The project made the database available to OpenROAD and other tools."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "xschem": {
+              "zh": "Xschem 支持层次化和参数化设计，便于重复使用电路。它能从原理图生成 SPICE、Verilog 和 VHDL 网表。",
+              "en": "Xschem supports hierarchical and parameterized designs so circuits can be reused. It can generate SPICE, Verilog and VHDL netlists from schematics."
+            },
+            "tim-ansell": {
+              "zh": "在介绍 SkyWater 工艺资料时，Tim Ansell 也讨论了设计者如何获得制造机会。基金会的演讲记录把这两项进展联系起来。",
+              "en": "When presenting SkyWater’s process data, Tim Ansell also discussed how designers could get access to fabrication. The foundation’s account of the talk connects these two developments."
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed."
+            },
+            "siliconcompiler": {
+              "zh": "项目支持分布式执行，仓库提供了配置和运行设计流程的示例。开发者可以用 Python 描述要运行的任务。",
+              "en": "The project supports distributed execution and includes examples for configuring and running design flows. Developers can describe the tasks in Python."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "early-openroad-voices",
+          "base": 0,
+          "versions": {
+            "facts": "776c4b12bc64d87bed0ab4716dd51ed0f03cecd45e4cd72b73e38436bb6e7e3a",
+            "zh": "2eb6d49eeaeff9dc108ef3576bbc05c7af79e750a795c562d6a391eb6eeb61f8",
+            "en": "75ca12698943f4620919d11eee909175494dc46f8b61a1445827b87f982b751f",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T06:22:14Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "opendb-terms",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opendb-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "xschem-spice",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/StefanSchippers/xschem"
+            },
+            {
+              "id": "openroad-greeting",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "fastroute-community-award-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "opendb-bsd-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "vsdopen-kahng-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-korea-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "opendb-woset-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-ucsd-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-chips-alliance-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-vlsid-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openroad-gift-followup-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "fasoc-gf12-report-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "openlane-design-coverage-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/OpenROAD_EDA"
+            },
+            {
+              "id": "sky130-docker-trial-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/keropiyo_"
+            },
+            {
+              "id": "fusesoc-sc-preview-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/olofk"
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "xschem-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "D01 校样 7f567ade。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 18 行与 26 份证据，合并三组相同原帖。两次捐赠的金额与时间分开，GF12LP 仅记录 FASoC 流片报道。教程预告、工具试用和开发预览按原有进度归因。"
+        }
+      }
+    ],
+    "reason": "D01 校样 7f567ade 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "d41573dccee5510e0beb505d3f6a126d6cdb0d4f70ef54eda574ff1adeff8181"
+}

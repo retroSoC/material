@@ -6,6 +6,7 @@ import { href,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
 import { listing,location,hasPendingEvidence } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
+import Tracks from './Tracks.astro';
 import Badge from './Badge.astro';
 
 const {section,lang}=Astro.props as {section:Section;lang:Language};
@@ -36,6 +37,11 @@ const descriptions={
     </div>
   </header>
   <form class="filter-panel interactive" aria-label={zh?'筛选档案':'Filter archive'}>
+    {timeline && <fieldset class="track-mode">
+      <legend class="sr-only">{zh?'时间线视图':'Timeline view'}</legend>
+      <label><input type="radio" name="view" value="" checked/><Icon name="clock" size={16}/>{zh?'列表':'List'}</label>
+      <label><input type="radio" name="view" value="tracks"/><Icon name="layers" size={16}/>{zh?'多轨时间线':'Tracks'}</label>
+    </fieldset>}
     {wiki &&
       <fieldset class="kind-options">
         <legend class="sr-only">{zh?'条目类型':'Entry type'}</legend>
@@ -80,6 +86,7 @@ const descriptions={
       </label>}
     </div>
   </form>
+  {timeline && <Tracks {lang} {years} {topics}/>}
   <div class:list={['directory',section]}>
     {timeline&&<aside class="years interactive">
       <strong>{zh?'按年定位':'Jump to year'}</strong>

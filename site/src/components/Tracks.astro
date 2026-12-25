@@ -1,0 +1,47 @@
+---
+import type { Language } from '../../../schemas/archive';
+import '../styles/tracks.css';
+
+interface Props {
+  lang: Language;
+  years: string[];
+  topics: [string, Record<Language,string>][];
+}
+const {lang,years,topics}=Astro.props;
+const zh=lang==='zh';
+---
+<section class="tracks interactive" hidden data-pagefind-ignore aria-labelledby="tracks-title">
+  <div class="track-caption">
+    <div>
+      <h2 id="tracks-title">{zh?'技术主题与年份':'Topics by year'}</h2>
+      <p>{zh?'选择年份、主题或格子查看下方事件。跨主题事件在合计中只算一次。':
+        'Select a year, topic or cell to see events below. Totals count each event once across all tracks.'}</p>
+    </div>
+    <div class="track-pan">
+      <button type="button" data-step="-1" aria-label={zh?'向左查看年份':'Scroll years left'}>←</button>
+      <button type="button" data-step="1" aria-label={zh?'向右查看年份':'Scroll years right'}>→</button>
+    </div>
+  </div>
+  <a class="track-skip" href="#track-matches">{zh?'跳过矩阵，查看事件':'Skip to matching events'}</a>
+  <div class="track-scroll" tabindex="0" role="region" aria-labelledby="tracks-title">
+    <table>
+      <thead><tr>
+        <th scope="col">{zh?'主题':'Topic'}</th>
+        {years.map(y=><th scope="col" data-period-key={y}><button type="button" data-column={y}>{y}</button></th>)}
+      </tr></thead>
+      <tbody>
+        {[...topics,['',{zh:'不重复事件',en:'Unique events'}] as [string,Record<Language,string>]].map(([key,label])=>
+          <tr data-track={key}>
+            <th scope="row">{key?<button type="button" data-lane={key}>{label[lang]}</button>:label[lang]}</th>
+            {years.map(y=><td data-period-key={y}><button type="button" data-cell={y}></button></td>)}
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+  <div class="track-note">
+    <span>{zh?'按起始年份分组，仅列有记录的年份。深色表示事件较多。':'Start years with records only. Darker cells indicate more events.'}</span>
+    <a href="#track-matches" data-jump></a>
+  </div>
+</section>
+<span id="track-matches" tabindex="-1"></span>

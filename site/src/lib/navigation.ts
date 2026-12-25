@@ -1,3 +1,4 @@
+import { setupTracks } from './tracks';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
 import { href, nav } from './i18n';
@@ -85,10 +86,13 @@ if (view && form) {
   const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
   more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
 
+  const tracks = setupTracks(form, entries.map(entry => entry.meta), () => refresh(true));
+
   function refresh(update: boolean) {
     const values = new URLSearchParams();
     new FormData(form!).forEach((value, key) => values.set(key, String(value)));
     const params = listParams(values);
+    tracks?.(params);
     const oldest = params.get('order') === 'oldest';
     let count = 0;
     for (const { node, meta } of entries) {
@@ -128,13 +132,13 @@ if (view && form) {
     form!.querySelector('[data-count]')!.textContent = zh
       ? '共 ' + count + ' 条记录'
       : count + (count === 1 ? ' result' : ' results');
-    form!.querySelector<HTMLButtonElement>('.reset')!.hidden = !params.size;
+    form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view');
     const chips = form!.querySelector<HTMLElement>('.active-filters')!;
     chips.replaceChildren();
     for (const input of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
       '#filters select, #filters input',
     )) {
-      if (!params.has(input.name)) continue;
+      if (!params.has(input.name) || (input instanceof HTMLSelectElement && input.selectedIndex < 0)) continue;
       const chip = document.createElement('button');
       chip.type = 'button';
       const text =
@@ -169,8 +173,11 @@ if (view && form) {
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
       const value = params.get(el.name) ?? '';
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
-        el.checked = value === el.value;
-      else el.value = value;
+        el.checked = el.value === (el.name === 'view' && value !== 'tracks' ? '' : value);
+      else {
+        el.value = value;
+        if (el instanceof HTMLSelectElement && el.selectedIndex < 0) el.selectedIndex = 0;
+      }
     }
     refresh(false);
     const id = location.hash.slice(1);
@@ -181,7 +188,13 @@ if (view && form) {
     e.preventDefault();
     refresh(true);
   });
-  form.addEventListener('reset', () => queueMicrotask(() => refresh(true)));
+  form.addEventListener('reset', () => {
+    const mode = form.querySelector<HTMLInputElement>('input[name=view]:checked');
+    window.setTimeout(() => {
+      if (mode) mode.checked = true;
+      refresh(true);
+    }, 0);
+  });
   view.querySelector<HTMLButtonElement>('[data-clear]')!.onclick = () => {
     form.reset();
     form.querySelector('input[type=search]')?.scrollIntoView({ block: 'center' });

@@ -3394,3 +3394,192 @@
     zh: "Grabinski 分享了 FOSSEE 以 IHP SG13G2 工艺开展电路设计和仿真的活动信息。"
     en: "Grabinski shared information about a FOSSEE event on circuit design and simulation with IHP SG13G2."
   sources: ["esim-marathon-ihp-post"]
+
+- id: sg13-learner
+  on: "2025-03-03"
+  kind: "plan"
+  entity: "sg13g2"
+  topics: ["community", "pdk"]
+  title: {"zh":"开发者尝试学习 IHP SG13G2 工艺","en":"A developer explores the IHP SG13G2 process"}
+  summary:
+    zh: "@k1thR95 将 SG13G2 视为 SKY130 的潜在替代方案，表示想试着配置项目。这是个人计划。"
+    en: "@k1thR95 described SG13G2 as a possible alternative to SKY130 and expressed interest in setting up a project. The post described a personal plan."
+  sources: ["sg13-learner-post"]
+
+- id: winter-designs
+  on: "2025-12-24"
+  kind: "release"
+  entity: "tinywhisper"
+  topics: ["fabrication"]
+  title: {"zh":"Simon Dorrer 回顾年末的三项设计投稿","en":"Simon Dorrer reviews three year-end design submissions"}
+  summary:
+    zh: "Dorrer 报告团队在 11 月和 12 月提交了一项模拟设计和两项数字设计。当时 TinyWhisper 的 IHP 集成版仍在规划中。"
+    en: "Dorrer reported one analog and two digital submissions in November and December. An integrated IHP version of TinyWhisper was still in planning at that point."
+  sources: ["dorrer-submissions"]
+
+- id: mosbius-cim-announcement
+  on: "2026-01-27"
+  kind: "plan"
+  entity: "mosbius-readout-proposal"
+  topics: ["education", "community"]
+  title: {"zh":"参赛者分享 MOSbius 读出电路提案","en":"Entrant shares a MOSbius readout proposal"}
+  summary:
+    zh: "Emmanuel Innocent 介绍了团队为开放教学平台提出的存内计算读出电路。原帖未确认流片。"
+    en: "Emmanuel Innocent described the team’s proposed readout IC for compute-in-memory on an open teaching platform. The post did not confirm tapeout."
+  sources: ["mosbius-readout"]
+
+- id: wulff-render
+  on: "2026-04-15"
+  kind: "release"
+  entity: "carsten-wulff"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Matt Venn 分享 TT06 模数转换器渲染图","en":"Matt Venn shares a rendering of a TT06 ADC"}
+  summary:
+    zh: "Venn 分享的是 Carsten Wulff 设计的逐次逼近型模数转换器的版图图像。"
+    en: "Venn shared an image of the layout of Carsten Wulff’s successive-approximation ADC."
+  sources: ["wulff-render-post"]
+
+- id: ecos-power
+  on: "2026-05-26"
+  kind: "results"
+  entity: "ecos"
+  topics: ["processor", "pdk", "fabrication"]
+  related: ["ics55"]
+  title: {"zh":"ECOS 报告 55 nm RISC-V 处理器成功上电","en":"ECOS reports powering up a 55 nm RISC-V chip"}
+  summary:
+    zh: "团队称已完成处理器流片并上电，设计采用开放的 EDA、IP、系统芯片和 ICsprout 55 nm 工艺资料。日期为公告日。"
+    en: "The team reported tapeout and power-up of a processor built with open EDA, IP, SoC and ICsprout 55 nm process resources. The date marks the announcement."
+  sources: ["ecos-power-post"]
+  milestone: true
+
+- id: analog-mosbius-demo
+  on: "2026-06-16"
+  kind: "release"
+  entity: "mini-mosbius"
+  topics: ["eda", "education"]
+  title: {"zh":"Tiny Tapeout 介绍模拟电路动手实验","en":"Tiny Tapeout highlights hands-on analog experiments"}
+  summary:
+    zh: "团队介绍了使用晶体管和示波器学习模拟电路的方式。其教程说明 Andrew Kang 根据 Peter Kinget 的平台制作了小型版本。"
+    en: "The team described learning with transistors and an oscilloscope. Its guide credits Andrew Kang with creating a smaller version of Peter Kinget’s platform."
+  sources: ["analog-mosbius-demo-post", "mini-mosbius-guide"]
+
+- id: chipalooza-proposals
+  on: "2026-08-17"
+  kind: "opening"
+  entity: "chipalooza"
+  topics: ["pdk", "fabrication", "community"]
+  title: {"zh":"第三轮 Chipalooza 开始征集提案","en":"Third Chipalooza call opens for proposals"}
+  summary:
+    zh: "Tim Edwards 公布了基于 GF180MCU 的挑战安排，提案截止日期为 8 月 31 日。"
+    en: "Tim Edwards announced the GF180MCU challenge and set August 31 as the proposal deadline."
+  sources: ["chipalooza-three-start"]
+
+- id: factory-sram-pll
+  on: "2026-09-04"
+  kind: "release"
+  entity: "ecos-factory-ip"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"ECOS 发布 SRAM 和锁相环 IP 资料","en":"ECOS releases SRAM and PLL resources"}
+  summary:
+    zh: "公告列出的同步单端口 SRAM 容量上限为 640 Kib，只在 SoC 层级测试过，仍有流片风险。团队称锁相环经过硅验证。两者都不提供 GDS。"
+    en: "The notice lists a maximum of 640 Kib for the synchronous single-port SRAM. Testing was limited to the SoC level and tapeout risk remained. The team described the PLL as silicon-proven. Neither package included GDS."
+  sources: ["factory-sram-pll-post"]
+
+- id: factory-ip-tools
+  on: "2026-09-22"
+  kind: "release"
+  entity: "ecos-factory-ip"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"ECOS Factory 介绍存储器生成工具","en":"ECOS Factory presents memory generation tools"}
+  summary:
+    zh: "团队介绍了 SRAM 编译器、在线 ROM 编译器和锁相环等 IP，目标工艺为 ICsprout 55 nm。"
+    en: "The team highlighted its SRAM compiler, online ROM compiler and PLL for the ICsprout 55 nm process."
+  sources: ["factory-ip-tools-post", "ecos-results"]
+
+- id: boat-selection
+  on: "2026-10-28"
+  kind: "plan"
+  entity: "tiny-platform"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"Tiny Tapeout 介绍 BOAT 合集计划","en":"Tiny Tapeout outlines plans for the BOAT collection"}
+  summary:
+    zh: "团队将 Mini MOSBius 和一款小型 FPGA 列入拟汇集的设计。此时尚未到征集截止日。"
+    en: "The team named Mini MOSBius and a small FPGA among the designs it planned to bring together. The submission deadline was still ahead."
+  sources: ["boat-selection-post", "shuttle-list"]
+
+- id: power-detector-paper
+  on: "2026-10-30"
+  kind: "release"
+  entity: "wladek-grabinski"
+  topics: ["community", "pdk"]
+  title: {"zh":"社区分享 44 GHz 对数功率检测器论文","en":"Community post highlights a 44 GHz logarithmic power detector paper"}
+  summary:
+    zh: "Grabinski 分享 Patrick Fath 与 Harald Pretl 的研究，题名报告了 62 dB 动态范围和 −56 dBm 灵敏度。"
+    en: "Grabinski shared work by Patrick Fath and Harald Pretl. The paper title reports a 62 dB dynamic range and −56 dBm sensitivity."
+  sources: ["power-detector-paper-post"]
+
+- id: gds-discussion
+  on: "2026-11-26"
+  kind: "release"
+  entity: "chip-design-disclosure"
+  topics: ["community", "pdk"]
+  title: {"zh":"社区讨论芯片设计应公开到哪一步","en":"Community discussion examines how much of a chip design to publish"}
+  summary:
+    zh: "@skyvense 分享了 Vitalik Buterin 的文章。文章主张将公开范围延伸至 GDS，便于核对现有芯片。"
+    en: "@skyvense shared an essay by Vitalik Buterin arguing for disclosure down to GDS to facilitate checks against an existing chip."
+  sources: ["gds-discussion-post", "chip-openness-essay"]
+
+- id: eeg-amplifier-account
+  on: "2026-12-04"
+  kind: "release"
+  entity: "tan-eeg-design"
+  topics: ["community"]
+  title: {"zh":"Jackie Tan 介绍脑电采集板与放大器设计","en":"Jackie Tan describes an EEG board and amplifier design"}
+  summary:
+    zh: "Tan 在活动回顾中介绍了改造开放采集板和为 Tiny Tapeout 设计放大器的经历。"
+    en: "Tan’s event recap described redesigning an open acquisition board and designing an amplifier for Tiny Tapeout."
+  sources: ["tan-eeg"]
+
+- id: venn-radio
+  on: "2026-12-04"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Matt Venn 介绍 433.92 MHz 收发器","en":"Matt Venn describes a 433.92 MHz transceiver"}
+  summary:
+    zh: "Venn 称这款 FSK 设计在 GlobalFoundries 180 nm 工艺上占四个设计单元，使用五个反相器组成的环和数模转换器。"
+    en: "Venn described a four-tile FSK design on GlobalFoundries’ 180 nm process, using a ring of five inverters and a DAC."
+  sources: ["venn-radio-post"]
+
+- id: gmid-toolbox
+  on: "2026-12-05"
+  kind: "release"
+  entity: "sg13g2"
+  topics: ["community", "pdk"]
+  title: {"zh":"社区分享 SG13G2 晶体管尺寸设计工具","en":"Community post highlights an SG13G2 sizing tool"}
+  summary:
+    zh: "Grabinski 介绍了基于 ngspice 预计算查找表的 gm/ID 工具箱。"
+    en: "Grabinski described a gm/ID toolbox built on lookup tables precomputed with ngspice."
+  sources: ["gmid-toolbox-post"]
+
+- id: tool-opinion
+  on: "2026-12-03"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["community", "pdk"]
+  title: {"zh":"社区用户讨论模拟设计工具选择","en":"A community member discusses analog design tool choices"}
+  summary:
+    zh: "@hamstronics 提到了 LibreLane 和约翰内斯·开普勒大学的工具。原帖是个人评论，未提供使用率统计。"
+    en: "@hamstronics mentioned LibreLane and tools from Johannes Kepler University. This was a personal comment without adoption figures."
+  sources: ["tool-opinion-post"]
+
+- id: inverter-workflow
+  on: "2026-12-18"
+  kind: "release"
+  entity: "sky130"
+  topics: ["community", "pdk"]
+  title: {"zh":"开发者展示 SKY130A 反相器流程","en":"Developer demonstrates a SKY130A inverter flow"}
+  summary:
+    zh: "作者用 Xschem 绘制原理图、ngspice 仿真、Magic 绘制版图，介绍了如何导出网表和 GDSII。"
+    en: "The author used Xschem for schematic capture, ngspice for simulation and Magic for layout, and described exporting netlists and GDSII."
+  sources: ["inverter-workflow-post"]

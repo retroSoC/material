@@ -1,0 +1,261 @@
+{
+  "batch": "analog-and-foundry-updates",
+  "base": 0,
+  "versions": {
+    "facts": "a3bf7d88ab2c2b87dae269554cd5951705d2ba8875aa3587f1e30118ee727690",
+    "zh": "2b1aa78b79ae3bae08cfb38fc28d8edbcb85d0b77a2c9a0bc78017ce85dafa54",
+    "en": "f8b683df5de2604cff68cc2c57ef889cf0f3950505515b2aec053d6d3423b52c",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T08:32:04Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "dorrer-submissions",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/iic-jku/TinyWhisper/blob/main/README.md"
+    },
+    {
+      "id": "chipalooza-three-start",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://opencircuitdesign.com/~tim/resume.html"
+    },
+    {
+      "id": "chip-openness-essay",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sg13-learner-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/k1thR95"
+    },
+    {
+      "id": "wulff-render-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "ecos-power-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "analog-mosbius-demo-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/tinytapeout"
+    },
+    {
+      "id": "factory-sram-pll-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "factory-ip-tools-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "boat-selection-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/tinytapeout"
+    },
+    {
+      "id": "power-detector-paper-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "gds-discussion-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/skyvense"
+    },
+    {
+      "id": "venn-radio-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "gmid-toolbox-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "tool-opinion-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/hamstronics"
+    },
+    {
+      "id": "inverter-workflow-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/changwei1006"
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tinywhisper-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mosbius-readout",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/emmanuelinnocUD"
+    },
+    {
+      "id": "wulff-ntnu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-sar-adc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sdr-hackaday",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ecos-results",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ics55-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mini-mosbius-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-schedule",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "grabinski-models",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "grabinski-share",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "tan-eeg",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/jackietanyen"
+    },
+    {
+      "id": "tt-people",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "matt-venn-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-tag",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "skywater-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D07 校样 3e7c4eb5。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 18 行。保留 ECOS 公告的 640 Kib 单位、验证条件与 GDS 限制。区分 TinyWhisper 早期分立设计和后续集成版本、征集与提交，以及个人观点和项目公告。"
+}

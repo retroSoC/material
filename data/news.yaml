@@ -1149,3 +1149,43 @@
   summary:
     zh: "数字逻辑通过二分搜索逐步逼近输入电平。演示没有给出转换精度的实测数据。"
     en: "The digital logic uses a binary search to approach the input level. The demonstration provided no measured accuracy figures."
+
+- id: winter-designs-news
+  source: "dorrer-submissions"
+  events: ["winter-designs"]
+  title: {"zh":"TinyWhisper 团队回顾分开实现的设计","en":"TinyWhisper team looks back at separate implementations"}
+  summary:
+    zh: "Dorrer 区分了当时的 SkyWater 混合信号设计和计划中的 IHP 版本。"
+    en: "Dorrer distinguished the SkyWater mixed-signal design at the time from the planned IHP version."
+
+- id: ecos-power-news
+  source: "ecos-power-post"
+  events: ["ecos-power"]
+  title: {"zh":"ECOS 公布 55 nm 处理器上电进展","en":"ECOS shares progress on its 55 nm processor"}
+  summary:
+    zh: "团队表示其 RISC-V 芯片已经上电。公告未列出完整测试结果或单独的投片日期。"
+    en: "The team reported powering up its RISC-V chip. It did not include a complete set of tests or a separate tapeout date."
+
+- id: chipalooza-proposals-news
+  source: "chipalooza-three-start"
+  events: ["chipalooza-proposals"]
+  title: {"zh":"Chipalooza 第三轮将通过 wafer.space 实现设计","en":"Chipalooza plans to use wafer.space for its third round"}
+  summary:
+    zh: "Edwards 在征集公告中讨论了 GF180MCU 工艺对模拟电路设计的要求。"
+    en: "Edwards discussed analog design requirements for GF180MCU in the call for proposals."
+
+- id: factory-sram-pll-news
+  source: "factory-sram-pll-post"
+  events: ["factory-sram-pll"]
+  title: {"zh":"ECOS 说明两种宏单元的验证范围","en":"ECOS explains validation limits for two macros"}
+  summary:
+    zh: "团队列出的锁相环输入范围为 5 至 40 MHz，输出范围为 0.5 至 1.2 GHz。公告分别说明 SRAM 和锁相环的测试情况。"
+    en: "The team gave a PLL input range of 5 to 40 MHz and an output range of 0.5 to 1.2 GHz. It reported separate test status for the SRAM and PLL."
+
+- id: inverter-workflow-news
+  source: "inverter-workflow-post"
+  events: ["inverter-workflow"]
+  title: {"zh":"用开放工具完成一个反相器设计示例","en":"An inverter design example with open tools"}
+  summary:
+    zh: "开发者分享了从绘制原理图到完成版图的步骤，没有报告流片。"
+    en: "The developer shared the steps from schematic capture to layout without reporting a tapeout."

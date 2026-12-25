@@ -1,0 +1,1 @@
+The team describes packages containing LEF, Liberty and Verilog models with interface documentation. Its September 2026 notice specified that neither the SRAM nor the PLL package included GDS files. Interface data alone cannot establish which layouts are open.

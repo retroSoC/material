@@ -1445,3 +1445,27 @@
   summary:
     zh: "研究纳入 30 个电路和 270 次运行，人工参考版图共耗时 248 小时。"
     en: "The study covered 30 circuits and 270 runs. The reference layouts took 248 hours of human work."
+
+- id: wren-serial-cpu-news
+  source: "wren-serial-cpu-post"
+  events: ["wren-serial-cpu"]
+  title: {"zh":"TT02 项目 Whisk 探索串行处理器设计","en":"Whisk explores serial CPU design on TT02"}
+  summary:
+    zh: "开发者尝试通过寄存器操作节省面积，项目目录确认其作者为 Luke Wren。"
+    en: "The designer explored saving area through register operations. The project directory credits Luke Wren."
+
+- id: pulp-origins-news
+  source: "pulp-origins-post"
+  events: ["pulp-origins"]
+  title: {"zh":"从 OpenRISC 到 RISC-V 的 PULP 历程","en":"PULP’s path from OpenRISC to RISC-V"}
+  summary:
+    zh: "基金会在项目十周年回顾中介绍了指令集选择的变化。"
+    en: "The foundation’s anniversary coverage traced changes in the project’s instruction set choice."
+
+- id: serv-flexible-news
+  source: "serv-flexible-post"
+  events: ["serv-flexible"]
+  title: {"zh":"SERV 内核用于柔性电子研究","en":"SERV core features in flexible electronics research"}
+  summary:
+    zh: "合作方介绍了如何把 Kindgren 的 RISC-V 处理器内核集成到可弯曲的系统中。"
+    en: "The partners described integrating Kindgren’s RISC-V core into a bendable system."

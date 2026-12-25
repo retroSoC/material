@@ -1221,3 +1221,35 @@
   summary:
     zh: "Venn 回答了上一批的价格问题，并预告下一年将启动 TT03。费用只反映当时的安排。"
     en: "Venn discussed the previous run’s prices and plans for TT03 the following year. The prices apply to that historical offer."
+
+- id: efabless-a1-news
+  source: "efabless-a1-post"
+  events: ["efabless-a1"]
+  title: {"zh":"GlobalFoundries 加入 Efabless 投资方","en":"GlobalFoundries joins Efabless investors"}
+  summary:
+    zh: "Efabless 公布的 A-1 轮扩展融资规模为 630 万美元。"
+    en: "Efabless put the size of its Series A-1 extension at $6.3 million."
+
+- id: tt02-boot-report-news
+  source: "tt02-boot-report-post"
+  events: ["tt02-sent", "tt02-boot-report"]
+  title: {"zh":"从发货通知到 TT02 初测","en":"From the TT02 shipping notice to first tests"}
+  summary:
+    zh: "Efabless 先发出寄送通知，Venn 随后分享了芯片到手后的调试结果。"
+    en: "Efabless announced shipment and Venn subsequently shared his results after receiving the chips."
+
+- id: kianv-boot-demo-news
+  source: "kianv-boot-tt06"
+  events: ["kianv-boot-demo"]
+  title: {"zh":"外部存储器帮助 TT06 上的 KianV 启动 Linux","en":"External memory helps KianV boot Linux on TT06"}
+  summary:
+    zh: "据 Venn 介绍，Hirosh Dabui 的设计占用 16 个单元，外部存储器连接在扩展板上。"
+    en: "Venn described Hirosh Dabui’s 16-tile design and the external memory connected on an expansion board."
+
+- id: chipfoundry-review-news
+  source: "cf-roundup"
+  events: ["chipfoundry-review"]
+  title: {"zh":"ChipFoundry 年报分列流片次数和设计数","en":"ChipFoundry distinguishes tapeouts from design counts"}
+  summary:
+    zh: "公司分别公布了 57 次流片与 553 个 Tiny Tapeout 设计。年度汇总未再叠加到子批次统计。"
+    en: "The company reported 57 tapeouts and 553 Tiny Tapeout designs. The annual figure is kept separate from per-run counts."

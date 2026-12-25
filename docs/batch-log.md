@@ -38,6 +38,7 @@
 | [D06](../editorial/reviews/analog-layout-and-testing.json) | [37](../editorial/history/000037.json) | 17 | 1 | 15 | 3 | 20 | 207 |
 | [D07](../editorial/reviews/analog-and-foundry-updates.json) | [38](../editorial/history/000038.json) | 18 | 2 | 17 | 5 | 16 | 189 |
 | [D08](../editorial/reviews/early-shuttle-reports.json) | [39](../editorial/history/000039.json) | 18 | 0 | 15 | 4 | 16 | 171 |
+| [D09](../editorial/reviews/chip-delivery-reports.json) | [40](../editorial/history/000040.json) | 18 | 1 | 16 | 4 | 17 | 153 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -327,3 +328,11 @@
 - 第 110、111、488、494 行。原帖与统计行合并。7 月为接近 100 次，12 月为累计超过 140 次，MPW-3 新增 41 次。各口径不相加。
 - 第 414、429、432、437、440、443、446、454 行。按[基金会回顾](https://fossi-foundation.org/blog/2021-03-07-45-chips-in-30-days)区分 45 份投稿和 40 个入选设计。Ghazi 按团队发帖日记载，未判断首创性。MPW3 准备工作和 MPW4 工具支持分列。
 - 第 523、528、551、564、628、634 行。8 月 31 日两条介绍合并。区分投稿与交付，历史报价不作为现行价格，GF180 投稿邀请不推定为实际流片。
+
+## D09　流片与交付 · 2022–2025（2/3）
+
+校样 243e6d87 核对了 37 个出处。
+
+- 第 135、1370 行。按 ChipFoundry 年度回顾记录两批 57 次流片与 553 个 Tiny Tapeout 设计，不将汇总叠加到各批数据。
+- 第 649、665、756、813、816、819、883、917、923、928、996、1045 行。[TT02 测试报告](https://zerotoasiccourse.com/post/tt02-silicon-is-alive/)与发货公告分开，TT09 数据手册页数按作者描述，历史价格不作现行报价。
+- 第 1103 行的 LinkedIn 原帖未能直接回读。[OpenLane MPW 名录](https://github.com/The-OpenROAD-Project/OpenLane-MPW-CI/blob/main/designs/README.md)仅确认项目 1291 与负责人，未确认到货日或首创性。第 1159 行不采用未经确认的团队延续和报价推测。第 1269、1343 行分别按投稿消息和问答预告处理。

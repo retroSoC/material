@@ -1,0 +1,1553 @@
+{
+  "sequence": 40,
+  "previous": "24a430d704f2e43d8007c2b874b9ee610adabc11724a1215b82a737115fdfbfd",
+  "createdAt": "2026-12-25T09:14:29.481Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "chip-delivery-reports",
+          "data": {
+            "sources": [
+              {
+                "id": "cf-roundup",
+                "name": {
+                  "zh": "ChipFoundry 的 2025 年回顾",
+                  "en": "ChipFoundry reviews 2025"
+                },
+                "author": "ChipFoundry",
+                "authorUrl": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "url": "https://www.linkedin.com/posts/chipfoundry_semiconductors-chipdesign-asic-activity-7407107844509982720-e5vz",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-18",
+                "lines": [
+                  "135",
+                  "1370-1372"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt09-datasheet-note",
+                "name": {
+                  "zh": "Matt Venn 分享 TT09 项目资料",
+                  "en": "Matt Venn shares the TT09 catalog"
+                },
+                "author": "Matt Venn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://www.linkedin.com/posts/matt-venn_asic-opensource-tinytapeout-activity-7267224300313616384-Py53",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-11-27",
+                "lines": [
+                  "917-919"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-boot-tt06",
+                "name": {
+                  "zh": "Matt Venn 在 TT06 启动 Linux",
+                  "en": "Matt Venn boots Linux on TT06"
+                },
+                "author": "Matt Venn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://www.linkedin.com/posts/matt-venn_asic-opensource-riscv-activity-7279556029233704960-d5ZO",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-12-31",
+                "lines": [
+                  "923-925"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-working",
+                "name": {
+                  "zh": "TT02 芯片测试记录",
+                  "en": "Testing TT02 silicon"
+                },
+                "author": "Zero to ASIC",
+                "url": "https://zerotoasiccourse.com/post/tt02-silicon-is-alive/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-10-26",
+                "lines": [
+                  "756-758"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mpw-ci-list",
+                "name": {
+                  "zh": "OpenLane 多项目晶圆设计名录",
+                  "en": "OpenLane MPW design register"
+                },
+                "author": "OpenROAD",
+                "url": "https://github.com/The-OpenROAD-Project/OpenLane-MPW-CI/blob/main/designs/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1103-1105"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-video-share-post",
+                "name": {
+                  "zh": "Tim Ansell 分享 Tiny Tapeout 2 视频",
+                  "en": "Tim Ansell shares a Tiny Tapeout 2 video"
+                },
+                "author": "@mithro",
+                "authorUrl": "https://x.com/mithro",
+                "url": "https://x.com/mithro/status/1590825029843193857",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-11-11",
+                "lines": [
+                  "649-651"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-chinese-caption-post",
+                "name": {
+                  "zh": "中文资讯账号转发 Tiny Tapeout 介绍",
+                  "en": "Chinese-language feed shares a Tiny Tapeout introduction"
+                },
+                "author": "@HackerNewsZh",
+                "authorUrl": "https://x.com/HackerNewsZh",
+                "url": "https://x.com/HackerNewsZh/status/1641674202204741633",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-31",
+                "lines": [
+                  "665-667"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-a1-post",
+                "name": {
+                  "zh": "Efabless 宣布完成 630 万美元扩展融资",
+                  "en": "Efabless announces a $6.3 million funding extension"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1711755412905849228",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-10-10",
+                "lines": [
+                  "813-815"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-sent-post",
+                "name": {
+                  "zh": "Efabless 宣布已寄出 TT02 芯片",
+                  "en": "Efabless reports shipping TT02 chips"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1714764255235608861",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-10-19",
+                "lines": [
+                  "816-818"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-boot-report-post",
+                "name": {
+                  "zh": "Matt Venn 确认收到 TT02 芯片并完成初测",
+                  "en": "Matt Venn confirms TT02 chips arrived and worked"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1717546627202777295",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-10-26",
+                "lines": [
+                  "756-758"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gfmpw-one-call-post",
+                "name": {
+                  "zh": "Efabless 宣布 GFMPW-1 开放投稿",
+                  "en": "Efabless announces the GFMPW-1 call"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1719004022332686740",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-10-30",
+                "lines": [
+                  "819-821"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt06-price-story-post",
+                "name": {
+                  "zh": "媒体分享 Tiny Tapeout 6 费用报道",
+                  "en": "Media post highlights Tiny Tapeout 6 pricing"
+                },
+                "author": "@linuxdevices",
+                "authorUrl": "https://x.com/linuxdevices",
+                "url": "https://x.com/linuxdevices/status/1771950517196918849",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-03-25",
+                "lines": [
+                  "1045-1047"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt08-updates-post-post",
+                "name": {
+                  "zh": "社区介绍 TT08 功能变化",
+                  "en": "Community post highlights TT08 changes"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/1821981679411695689",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "928-930"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "near-capacity-comment-post",
+                "name": {
+                  "zh": "社区讨论 Tiny Tapeout 的可用空间",
+                  "en": "Community member comments on Tiny Tapeout capacity"
+                },
+                "author": "@kbeckmann",
+                "authorUrl": "https://github.com/kbeckmann",
+                "url": "https://x.com/kbeckmann/status/1859229319114981787",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-11-20",
+                "lines": [
+                  "996-998"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tiny-intro-share-post",
+                "name": {
+                  "zh": "开发者转发 Tiny Tapeout 项目入口",
+                  "en": "Developer shares the Tiny Tapeout project link"
+                },
+                "author": "@Maneeshsit",
+                "authorUrl": "https://x.com/Maneeshsit",
+                "url": "https://x.com/Maneeshsit/status/1859655158650765639",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-11-22",
+                "lines": [
+                  "883-885"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chip-chat-five-invite-post",
+                "name": {
+                  "zh": "Efabless 邀请用户参加第五期 Chip Chat",
+                  "en": "Efabless invites users to Chip Chat 5"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1892734347377312030",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-21",
+                "lines": [
+                  "1343-1345"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ishi-service-comment-post",
+                "name": {
+                  "zh": "ISHI 会讨论 Efabless 停业后的服务变化",
+                  "en": "ISHI-KAI discusses services after the Efabless closure"
+                },
+                "author": "@Ishi_Kai_ASIC",
+                "authorUrl": "https://x.com/Ishi_Kai_ASIC",
+                "url": "https://x.com/Ishi_Kai_ASIC/status/1914939735367410073",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-04-23",
+                "lines": [
+                  "1159-1161"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "antmicro-shuttle",
+                "name": {
+                  "zh": "用软件辅助 SkyWater 班车原型开发",
+                  "en": "Software-assisted prototyping on the SkyWater shuttle"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-12-13",
+                "lines": [
+                  "467-469"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-tt-notice",
+                "name": {
+                  "zh": "Tiny Tapeout 说明 Efabless 关停影响",
+                  "en": "Tiny Tapeout explains the impact of the Efabless closure"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/news/efabless-shutsdown/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-01",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "closure-press",
+                "name": {
+                  "zh": "媒体追踪在途设计的交付风险",
+                  "en": "Press coverage of delivery risks for designs in progress"
+                },
+                "author": "Tom’s Hardware",
+                "url": "https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tt-people",
+                "name": {
+                  "zh": "Tiny Tapeout 团队与课程",
+                  "en": "Tiny Tapeout team and courses"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "matt-venn-site",
+                "name": {
+                  "zh": "Matt Venn 的工程教育工作",
+                  "en": "Matt Venn’s engineering education work"
+                },
+                "author": "Matt Venn",
+                "url": "https://mattvenn.net/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt09-report",
+                "name": {
+                  "zh": "TT09 投稿与利用率报告",
+                  "en": "TT09 submissions and utilization"
+                },
+                "author": "Zero to ASIC",
+                "url": "https://zerotoasiccourse.com/post/tinytapeout09/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-11-15",
+                "lines": [
+                  "115",
+                  "1057-1059"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-tt06",
+                "name": {
+                  "zh": "TT06 上的 KianV 系统芯片",
+                  "en": "KianV system on chip on TT06"
+                },
+                "author": "Tiny Tapeout · Hirosh Dabui",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-boot",
+                "name": {
+                  "zh": "KianV 双启动选项",
+                  "en": "KianV dual boot options"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2060504211717005676",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-30",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-legacy",
+                "name": {
+                  "zh": "KianV Legacy 的回片报告",
+                  "en": "KianV Legacy chip arrival report"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2132567843887616196",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ishi-intro",
+                "name": {
+                  "zh": "ISHI 会社区介绍",
+                  "en": "Introduction to the ISHI-KAI community"
+                },
+                "author": "ISHI-KAI",
+                "url": "https://ishi-kai.org/assets/presentation/2025/ISHI-KAI_EN_2025.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1972"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ishi-events",
+                "name": {
+                  "zh": "ISHI 会活动和出版物",
+                  "en": "ISHI-KAI activities and publications"
+                },
+                "author": "ISHI-KAI",
+                "url": "https://ishi-kai.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1972"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-team",
+                "name": {
+                  "zh": "谢菲尔德学生硬件团队项目介绍",
+                  "en": "Sheffield student hardware team projects"
+                },
+                "author": "SHaRC",
+                "url": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-aeolus",
+                "name": {
+                  "zh": "SHaRC 介绍 Aeolus 设计投稿",
+                  "en": "SHaRC reports the Aeolus submission"
+                },
+                "author": "SHaRC",
+                "authorUrl": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "url": "https://www.linkedin.com/posts/sharc-sheffield_tinytapeout-waferspace-opensilicon-activity-7399001434886889472-2LNB",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "jaramillo-test-design",
+                "name": {
+                  "zh": "Uriel Jaramillo 的测试芯片项目",
+                  "en": "Uriel Jaramillo’s test chip project"
+                },
+                "intro": {
+                  "zh": "OpenLane 多项目晶圆名录将编号 1291 的测试设计归于 Uriel Jaramillo Toral。",
+                  "en": "The OpenLane MPW register credits Uriel Jaramillo Toral with test design 1291."
+                },
+                "aliases": [
+                  "crypto_aes128",
+                  "Project 1291"
+                ],
+                "kind": "project",
+                "sources": [
+                  "mpw-ci-list"
+                ]
+              },
+              {
+                "id": "tim-ansell",
+                "name": {
+                  "zh": "Tim Ansell",
+                  "en": "Tim Ansell"
+                },
+                "intro": {
+                  "zh": "Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。",
+                  "en": "In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit."
+                },
+                "aliases": [
+                  "mithro",
+                  "Google"
+                ],
+                "kind": "person",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "efabless",
+                "name": {
+                  "zh": "Efabless",
+                  "en": "Efabless"
+                },
+                "intro": {
+                  "zh": "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。",
+                  "en": "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
+                },
+                "aliases": [
+                  "Efabless Corporation",
+                  "eFabless"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "antmicro-shuttle",
+                  "efabless-tt-notice",
+                  "closure-press",
+                  "shuttle-list",
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "matthew-venn",
+                "name": {
+                  "zh": "Matthew Venn",
+                  "en": "Matthew Venn"
+                },
+                "intro": {
+                  "zh": "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。",
+                  "en": "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+                },
+                "aliases": [
+                  "Matt Venn",
+                  "@matthewvenn",
+                  "Zero to ASIC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-people",
+                  "matt-venn-site"
+                ]
+              },
+              {
+                "id": "kianv",
+                "name": {
+                  "zh": "KianV 系列",
+                  "en": "KianV family"
+                },
+                "intro": {
+                  "zh": "KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。",
+                  "en": "The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space."
+                },
+                "aliases": [
+                  "Hirosh Dabui",
+                  "KianV Legacy",
+                  "KianV uLinux",
+                  "@splinedrive"
+                ],
+                "kind": "project",
+                "sources": [
+                  "kianv-tt06",
+                  "kianv-boot",
+                  "kianv-legacy"
+                ]
+              },
+              {
+                "id": "ishi-kai",
+                "name": {
+                  "zh": "ISHI 会",
+                  "en": "ISHI-KAI"
+                },
+                "intro": {
+                  "zh": "日本的开放芯片社区，面向专业设计人员和希望动手做芯片的爱好者。",
+                  "en": "A Japanese open silicon community for professional designers and people learning to make their own chips."
+                },
+                "aliases": [
+                  "ISHI会",
+                  "ISHI-kai"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ishi-intro",
+                  "ishi-events"
+                ]
+              },
+              {
+                "id": "sharc-sheffield",
+                "name": {
+                  "zh": "谢菲尔德 SHaRC 团队",
+                  "en": "SHaRC at Sheffield"
+                },
+                "intro": {
+                  "zh": "谢菲尔德大学的学生硬件团队通过 FPGA 原型和开放流片项目学习芯片设计。",
+                  "en": "Students on the University of Sheffield’s hardware team learn chip design through FPGA prototyping and open fabrication projects."
+                },
+                "aliases": [
+                  "SHaRC",
+                  "Sheffield Hardware and Reconfigurable Computing",
+                  "Aeolus"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sharc-team",
+                  "sharc-aeolus"
+                ]
+              },
+              {
+                "id": "chipfoundry",
+                "name": {
+                  "zh": "ChipFoundry",
+                  "en": "ChipFoundry"
+                },
+                "intro": {
+                  "zh": "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。",
+                  "en": "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
+                },
+                "aliases": [
+                  "Umbralogic Technologies"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt02-video-share",
+                "title": {
+                  "zh": "Tim Ansell 分享 Tiny Tapeout 2 视频",
+                  "en": "Tim Ansell shares a Tiny Tapeout 2 video"
+                },
+                "summary": {
+                  "zh": "视频介绍了如何从想法开始准备芯片设计。日期为 Ansell 的分享时间。",
+                  "en": "The video introduces the path from an idea to a chip design. The date marks Ansell’s post."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2022-11-11",
+                "entity": "tim-ansell",
+                "sources": [
+                  "tt02-video-share-post"
+                ]
+              },
+              {
+                "id": "tt-chinese-caption",
+                "title": {
+                  "zh": "中文资讯账号转发 Tiny Tapeout 介绍",
+                  "en": "Chinese-language feed shares a Tiny Tapeout introduction"
+                },
+                "summary": {
+                  "zh": "Hacker News 中文精选分享了一篇从构想到芯片设计的介绍，并附原文链接。",
+                  "en": "A Chinese-language Hacker News feed linked to an introduction about going from an idea to a chip design."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2023-03-31",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-chinese-caption-post"
+                ]
+              },
+              {
+                "id": "efabless-a1",
+                "title": {
+                  "zh": "Efabless 宣布完成 630 万美元扩展融资",
+                  "en": "Efabless announces a $6.3 million funding extension"
+                },
+                "summary": {
+                  "zh": "Efabless 表示 GlobalFoundries 与 Synopsys、New North Ventures 共同投资其 A-1 轮扩展融资。",
+                  "en": "Efabless named GlobalFoundries, Synopsys and New North Ventures as investors in the Series A-1 extension."
+                },
+                "kind": "release",
+                "topics": [
+                  "community"
+                ],
+                "on": "2023-10-10",
+                "entity": "efabless",
+                "sources": [
+                  "efabless-a1-post"
+                ]
+              },
+              {
+                "id": "tt02-sent",
+                "title": {
+                  "zh": "Efabless 宣布已寄出 TT02 芯片",
+                  "en": "Efabless reports shipping TT02 chips"
+                },
+                "summary": {
+                  "zh": "Efabless 分享了 Matt Venn 调试芯片的直播入口。消息涉及芯片寄送，未确认所有参与者已收到板卡。",
+                  "en": "Efabless linked to a live bring-up session by Matt Venn. The post concerned chip shipment and did not confirm delivery of boards to every participant."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2023-10-19",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt02-sent-post"
+                ]
+              },
+              {
+                "id": "tt02-boot-report",
+                "title": {
+                  "zh": "Matt Venn 确认收到 TT02 芯片并完成初测",
+                  "en": "Matt Venn confirms TT02 chips arrived and worked"
+                },
+                "summary": {
+                  "zh": "Venn 称前一周收到 Efabless 寄来的芯片，测试时芯片可工作。日期是发布测试消息的时间。",
+                  "en": "Venn reported that the chips from Efabless had arrived the previous week and worked in testing. The date marks his report."
+                },
+                "kind": "results",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2023-10-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt02-boot-report-post",
+                  "tt02-working"
+                ]
+              },
+              {
+                "id": "gfmpw-one-call",
+                "title": {
+                  "zh": "Efabless 宣布 GFMPW-1 开放投稿",
+                  "en": "Efabless announces the GFMPW-1 call"
+                },
+                "summary": {
+                  "zh": "这轮由 Google 赞助，公告列出的投稿截止日期为 2023 年 12 月 11 日。",
+                  "en": "Google sponsored the run. The announcement set a December 11, 2023 submission deadline."
+                },
+                "kind": "opening",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2023-10-30",
+                "entity": "gf180mcu",
+                "sources": [
+                  "gfmpw-one-call-post"
+                ]
+              },
+              {
+                "id": "tt06-price-story",
+                "title": {
+                  "zh": "媒体分享 Tiny Tapeout 6 费用报道",
+                  "en": "Media post highlights Tiny Tapeout 6 pricing"
+                },
+                "summary": {
+                  "zh": "@linuxdevices 转述的标题以 300 美元为例介绍当时的定制芯片服务，未在帖中列出所有费用选项。",
+                  "en": "A headline shared by @linuxdevices cited $300 for a custom chip at the time. The post did not list all pricing options."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2024-03-25",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt06-price-story-post"
+                ]
+              },
+              {
+                "id": "tt08-updates-post",
+                "title": {
+                  "zh": "社区介绍 TT08 功能变化",
+                  "en": "Community post highlights TT08 changes"
+                },
+                "summary": {
+                  "zh": "@splinedrive 提到模拟支持、更低延迟、3.3 V 支持和 GDS 版图艺术。",
+                  "en": "@splinedrive highlighted analog support, lower latency, 3.3 V support and GDS artwork."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2024-08-10",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt08-updates-post-post"
+                ]
+              },
+              {
+                "id": "near-capacity-comment",
+                "title": {
+                  "zh": "社区讨论 Tiny Tapeout 的可用空间",
+                  "en": "Community member comments on Tiny Tapeout capacity"
+                },
+                "summary": {
+                  "zh": "Konrad Beckmann 表示很高兴看到设计空间接近分配完毕。该帖没有提供利用率数字。",
+                  "en": "Konrad Beckmann welcomed seeing a run close to full allocation. The post gave no utilization figure."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2024-11-20",
+                "entity": "tiny-platform",
+                "sources": [
+                  "near-capacity-comment-post"
+                ]
+              },
+              {
+                "id": "tiny-intro-share",
+                "title": {
+                  "zh": "开发者转发 Tiny Tapeout 项目入口",
+                  "en": "Developer shares the Tiny Tapeout project link"
+                },
+                "summary": {
+                  "zh": "Maneesh Sharma 分享了面向个人开发者的芯片制造项目介绍。",
+                  "en": "Maneesh Sharma shared an introduction to the chip fabrication project for individual designers."
+                },
+                "kind": "release",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2024-11-22",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tiny-intro-share-post"
+                ]
+              },
+              {
+                "id": "tt09-documentation",
+                "title": {
+                  "zh": "Matt Venn 介绍 TT09 的大型数据手册",
+                  "en": "Matt Venn highlights the TT09 datasheet"
+                },
+                "summary": {
+                  "zh": "Venn 将当时的手册描述为约 700 页，并分享了自己撰写的批次回顾。",
+                  "en": "Venn described a datasheet of about 700 pages at the time and linked to his account of the run."
+                },
+                "kind": "release",
+                "topics": [
+                  "community"
+                ],
+                "on": "2024-11-27",
+                "entity": "matthew-venn",
+                "sources": [
+                  "tt09-datasheet-note",
+                  "tt09-report"
+                ]
+              },
+              {
+                "id": "kianv-boot-demo",
+                "title": {
+                  "zh": "Matt Venn 在 TT06 的 KianV 上启动 Linux",
+                  "en": "Matt Venn boots Linux on the KianV design in TT06"
+                },
+                "summary": {
+                  "zh": "Venn 报告通过社区开发的 PMOD 扩展板使用外部存储器，并按照 Uri Shaked 的说明完成启动。",
+                  "en": "Venn reported using external memory on a community PMOD board and following Uri Shaked’s instructions to boot the system."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2024-12-31",
+                "entity": "kianv",
+                "sources": [
+                  "kianv-boot-tt06"
+                ]
+              },
+              {
+                "id": "chip-chat-five-invite",
+                "title": {
+                  "zh": "Efabless 邀请用户参加第五期 Chip Chat",
+                  "en": "Efabless invites users to Chip Chat 5"
+                },
+                "summary": {
+                  "zh": "团队预告了一场由听众提问的芯片设计直播。这是活动招募信息。",
+                  "en": "The team invited the audience to submit questions for a live chip design session. The post was a call for participants."
+                },
+                "kind": "plan",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2025-02-21",
+                "entity": "efabless",
+                "sources": [
+                  "chip-chat-five-invite-post"
+                ]
+              },
+              {
+                "id": "ishi-service-comment",
+                "title": {
+                  "zh": "ISHI 会讨论 Efabless 停业后的服务变化",
+                  "en": "ISHI-KAI discusses services after the Efabless closure"
+                },
+                "summary": {
+                  "zh": "发帖者认为新出现的服务与 Efabless 相似。原帖中的猜测不足以确认运营方或团队延续关系。",
+                  "en": "The account noted similarities between a new service and Efabless. Its speculation does not establish common ownership or staff continuity."
+                },
+                "kind": "release",
+                "topics": [
+                  "community"
+                ],
+                "on": "2025-04-23",
+                "entity": "ishi-kai",
+                "sources": [
+                  "ishi-service-comment-post"
+                ]
+              },
+              {
+                "id": "sharc-wafer-submission",
+                "title": {
+                  "zh": "SHaRC 报告向 GF180MCU 班车投稿",
+                  "en": "SHaRC reports a submission to a GF180MCU run"
+                },
+                "summary": {
+                  "zh": "团队称已把 Aeolus 处理器内核和 SPI 存储器项目提交给 Tiny Tapeout 与 wafer.space 的合作班车。",
+                  "en": "The team reported submitting its Aeolus CPU core and SPI RAM project to the joint Tiny Tapeout and wafer.space run."
+                },
+                "kind": "results",
+                "topics": [
+                  "community",
+                  "fabrication"
+                ],
+                "on": "2025-11-25",
+                "entity": "sharc-sheffield",
+                "sources": [
+                  "sharc-aeolus"
+                ]
+              },
+              {
+                "id": "chipfoundry-review",
+                "title": {
+                  "zh": "ChipFoundry 回顾 2025 年的两轮班车",
+                  "en": "ChipFoundry reviews two 2025 shuttles"
+                },
+                "summary": {
+                  "zh": "公司称下半年两轮班车共完成 57 次流片，另列支持的 553 个 Tiny Tapeout 设计。两项统计单位不同。",
+                  "en": "The company reported 57 tapeouts across two shuttles in the second half of the year. It separately counted 553 Tiny Tapeout designs supported. The two figures use different units."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2025-12-18",
+                "entity": "chipfoundry",
+                "sources": [
+                  "cf-roundup"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "efabless-a1-news",
+                "title": {
+                  "zh": "GlobalFoundries 加入 Efabless 投资方",
+                  "en": "GlobalFoundries joins Efabless investors"
+                },
+                "summary": {
+                  "zh": "Efabless 公布的 A-1 轮扩展融资规模为 630 万美元。",
+                  "en": "Efabless put the size of its Series A-1 extension at $6.3 million."
+                },
+                "source": "efabless-a1-post",
+                "events": [
+                  "efabless-a1"
+                ]
+              },
+              {
+                "id": "tt02-boot-report-news",
+                "title": {
+                  "zh": "从发货通知到 TT02 初测",
+                  "en": "From the TT02 shipping notice to first tests"
+                },
+                "summary": {
+                  "zh": "Efabless 先发出寄送通知，Venn 随后分享了芯片到手后的调试结果。",
+                  "en": "Efabless announced shipment and Venn subsequently shared his results after receiving the chips."
+                },
+                "source": "tt02-boot-report-post",
+                "events": [
+                  "tt02-sent",
+                  "tt02-boot-report"
+                ]
+              },
+              {
+                "id": "kianv-boot-demo-news",
+                "title": {
+                  "zh": "外部存储器帮助 TT06 上的 KianV 启动 Linux",
+                  "en": "External memory helps KianV boot Linux on TT06"
+                },
+                "summary": {
+                  "zh": "据 Venn 介绍，Hirosh Dabui 的设计占用 16 个单元，外部存储器连接在扩展板上。",
+                  "en": "Venn described Hirosh Dabui’s 16-tile design and the external memory connected on an expansion board."
+                },
+                "source": "kianv-boot-tt06",
+                "events": [
+                  "kianv-boot-demo"
+                ]
+              },
+              {
+                "id": "chipfoundry-review-news",
+                "title": {
+                  "zh": "ChipFoundry 年报分列流片次数和设计数",
+                  "en": "ChipFoundry distinguishes tapeouts from design counts"
+                },
+                "summary": {
+                  "zh": "公司分别公布了 57 次流片与 553 个 Tiny Tapeout 设计。年度汇总未再叠加到子批次统计。",
+                  "en": "The company reported 57 tapeouts and 553 Tiny Tapeout designs. The annual figure is kept separate from per-run counts."
+                },
+                "source": "cf-roundup",
+                "events": [
+                  "chipfoundry-review"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "jaramillo-test-design": {
+              "zh": "目录将该设计列为 AES-128 测试项目，提供了项目编号和负责人。仅凭名录无法确定其交付时间或在当地的先后顺序。",
+              "en": "The catalog identifies an AES-128 test project and gives its number and owner. The listing alone establishes neither the delivery date nor priority within the region."
+            },
+            "tim-ansell": {
+              "zh": "在介绍 SkyWater 工艺资料时，Tim Ansell 也讨论了设计者如何获得制造机会。基金会的演讲记录把这两项进展联系起来。",
+              "en": "When presenting SkyWater’s process data, Tim Ansell also discussed how designers could get access to fabrication. The foundation’s account of the talk connects these two developments."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "efabless": {
+              "zh": "Tiny Tapeout 在 2025 年 3 月的公告中说，TT08 还在等待封装，TT09 仍在晶圆厂。团队当时暂停了 TT10，后来的批次表将它列为取消。\n\n同年 9 月，ChipFoundry 宣布收购 Efabless 的知识产权和技术资产。公告说明了资产范围，未对每一笔在途订单作出交付承诺。",
+              "en": "In March 2025 Tiny Tapeout reported that TT08 awaited packaging while TT09 was still at the fab. The team paused TT10. The later shuttle register lists it as cancelled.\n\nThat September, ChipFoundry announced its purchase of Efabless intellectual property and technology assets. The announcement describes the assets without promising delivery for every outstanding order."
+            },
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles."
+            },
+            "matthew-venn": {
+              "zh": "Tiny Tapeout 团队介绍了 Venn 的 Zero to ASIC 课程。学员的电路设计曾通过 Google 的共享晶圆计划提交制造。",
+              "en": "Tiny Tapeout’s team page describes Venn’s Zero to ASIC course. Participants contributed designs for fabrication through Google’s multi-project wafer program."
+            },
+            "kianv": {
+              "zh": "Tiny Tapeout 将 Hirosh Dabui 列为 TT06 上 910 号设计的作者。这一设计使用 32 位内核，可从外部存储器启动 Linux。\n\n@splinedrive 还介绍了 TT05 和 TT06 版本的双启动选项，并报告收到第二轮 wafer.space 的 KianV Legacy 芯片。后一版本改用 3.3 V 标准单元。",
+              "en": "Tiny Tapeout credits Hirosh Dabui with design 910 on TT06. It uses a 32-bit core and external memory to boot Linux.\n\n@splinedrive also described dual boot options on the TT05 and TT06 versions and reported receiving KianV Legacy chips from the second wafer.space run. The latter version switched to 3.3 V standard cells."
+            },
+            "ishi-kai": {
+              "zh": "社区活动围绕开放的设计工具和工艺套件展开。成员在网站上记录共享流片实践，也通过《Open Source Silicon Magazine》介绍芯片设计。",
+              "en": "The community focuses on open design tools and process kits. Members document shared fabrication projects on the website and introduce chip design through Open Source Silicon Magazine."
+            },
+            "sharc-sheffield": {
+              "zh": "团队在 Tiny Tapeout 与 wafer.space 的合作项目中，提交了 Aeolus 处理器内核与 SPI 存储器设计。发布这份回顾时，团队仍在等待回片。",
+              "en": "The team reported submitting an Aeolus CPU core with SPI RAM through a collaboration between Tiny Tapeout and wafer.space. At the time of the report the team was still waiting for chips."
+            },
+            "chipfoundry": {
+              "zh": "ChipFoundry 的收购公告列出 15 项已授权专利和 3 项仍在申请的专利。两组数字对应不同法律状态，不能合并成已获授权的数量。",
+              "en": "ChipFoundry listed 15 issued patents and three pending applications in its acquisition announcement. Only the first group counts as issued patents."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "chip-delivery-reports",
+          "base": 0,
+          "versions": {
+            "facts": "6efb5fdcbbe2f05e88d74befeca922df87a211c639407bec3f8357d4b667b4ba",
+            "zh": "bf9defa2718c10104398635f7f15206c2f8566a751d1d7c40689ebdc5caa3b6c",
+            "en": "e6ce319f1f2f2c8ef0b1fef9507c9b7050749e7f46318e6a432b926cb70038fa",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T09:14:19Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "cf-roundup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
+            },
+            {
+              "id": "tt09-datasheet-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "kianv-boot-tt06",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "tt02-working",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-ci-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt02-video-share-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/mithro"
+            },
+            {
+              "id": "tt-chinese-caption-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/HackerNewsZh"
+            },
+            {
+              "id": "efabless-a1-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "tt02-sent-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "tt02-boot-report-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "gfmpw-one-call-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "tt06-price-story-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/linuxdevices"
+            },
+            {
+              "id": "tt08-updates-post-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "near-capacity-comment-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/kbeckmann"
+            },
+            {
+              "id": "tiny-intro-share-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Maneeshsit"
+            },
+            {
+              "id": "chip-chat-five-invite-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "ishi-service-comment-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "efabless-tt-notice",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "closure-press",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-people",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "matt-venn-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt09-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-tt06",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-boot",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "kianv-legacy",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "ishi-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ishi-events",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-aeolus",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
+            }
+          ],
+          "reason": "D09 校样 243e6d87。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 18 行。区分 57 次流片与 553 个设计，TT02 发货与初测分列。项目 1291 只采用项目名录明确的作者及项目编号，未采纳原帖无法核实的回片与首创说法。"
+        }
+      }
+    ],
+    "reason": "D09 校样 243e6d87 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "9d5874419b8c8389918bccfa530fd4bd4bdd5a4bc63ed5e96b2acba1e3a019ad"
+}

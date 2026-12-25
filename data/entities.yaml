@@ -1619,3 +1619,12 @@
     zh: "芯片设计可以公开硬件描述、物理版图等不同层次的资料。"
     en: "Chip projects can publish design information at different levels, including hardware descriptions and physical layouts."
   sources: ["chip-openness-essay"]
+
+- id: jaramillo-test-design
+  kind: "project"
+  name: {"zh":"Uriel Jaramillo 的测试芯片项目","en":"Uriel Jaramillo’s test chip project"}
+  aliases: ["crypto_aes128", "Project 1291"]
+  intro:
+    zh: "OpenLane 多项目晶圆名录将编号 1291 的测试设计归于 Uriel Jaramillo Toral。"
+    en: "The OpenLane MPW register credits Uriel Jaramillo Toral with test design 1291."
+  sources: ["mpw-ci-list"]

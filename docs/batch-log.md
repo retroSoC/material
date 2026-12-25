@@ -45,6 +45,7 @@
 | [D13](../editorial/reviews/ai-assisted-circuits.json) | [46](../editorial/history/000046.json) | 14 | 4 | 12 | 5 | 17 | 94 |
 | [D14](../editorial/reviews/model-layout-studies.json) | [47](../editorial/history/000047.json) | 14 | 6 | 13 | 5 | 19 | 80 |
 | [D15](../editorial/reviews/early-community-notes.json) | [48](../editorial/history/000048.json) | 17 | 0 | 12 | 3 | 18 | 63 |
+| [D16](../editorial/reviews/community-and-orbit.json) | [49](../editorial/history/000049.json) | 17 | 0 | 13 | 4 | 16 | 46 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -390,3 +391,11 @@
 - 第 449、569、742、774、777、987 行。区分预告与会后回顾。以 [ORConf 回顾](https://fossi-foundation.org/blog/2023-10-10-ecl67)核对 PULP 早期的 OpenRISC 与后续 RISC-V 路径。
 - 第 540、545、559、625、684、689、692、836、888、891 行。短帖按时间和主题归并，未作为投稿数量依据。[TT02 项目目录](https://tinytapeout.com/chips/tt02/)列出 Whisk。TT05 的两条测试回顾未指定具体设计。
 - 第 990 行。用 [Qamcom 项目说明](https://www.qamcom.com/news/nature-article-bendable-non-silicon-risc-v-microprocessor)核实柔性系统采用 SERV，不推断首创性。
+
+## D16　个人及社区动态 · 2024–2026（2/3）
+
+校样 285f88ed 核对了 34 个出处。
+
+- 第 72、1203 行。原帖预告的 11 月 19 日未用作实际入轨时间。[校方报告](https://www.bme.hu/en/news/251130/bme-small-satellite-hunity)确认 11 月 28 日发射并入轨，11 月 29 日首次收到信号。
+- 第 89、120、1451、1460 行共用[深圳活动回顾](https://openecos.com/en/news/20261209_szoss_2026)。11 月 11 日是举办日，超过 60 人为报名口径。第 1433 行保留 3 月的事件精度和 6 月的报道日期。
+- 第 1077、1164、1186、1192、1238、1252、1255、1275、1327、1392 行。分享日期与活动或交货日期分开。通过 [wafer.space 访谈目录](https://wafer.space/news/recent-publicity)复核讲者，个人评价只作个人观点。

@@ -4724,3 +4724,148 @@
     zh: "Kindgren 回顾了 Qamcom、哈佛大学和 Pragmatic 的合作。团队在柔性电子系统中采用了按位串行的 RISC-V 内核。"
     en: "Kindgren described a collaboration between Qamcom, Harvard and Pragmatic. The team used a bit-serial RISC-V core in a flexible electronic system."
   sources: ["serv-flexible-post", "qamcom-serv", "serv-core"]
+
+- id: tiny-vga-share
+  on: "2024-09-23"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community"]
+  title: {"zh":"Winson Tang 分享 VGA Playground","en":"Winson Tang shares VGA Playground"}
+  summary:
+    zh: "Tang 在社交平台分享了 Tiny Tapeout VGA Playground 的入口。该帖未说明作者参与开发。"
+    en: "Tang shared a link to Tiny Tapeout VGA Playground. The post did not claim a development role."
+  sources: ["tiny-vga-share-post"]
+
+- id: venn-2024-recap
+  on: "2025-01-15"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["community", "education"]
+  title: {"zh":"Matt Venn 回顾 2024 年的开源芯片项目","en":"Matt Venn reviews open silicon work from 2024"}
+  summary:
+    zh: "Venn 在视频中讨论了完成和未完成的目标，并展望了 2025 年。"
+    en: "Venn discussed goals he met and missed in a video and looked ahead to 2025."
+  sources: ["venn-year-recap"]
+
+- id: ot-chromebook-notice
+  on: "2025-02-10"
+  kind: "results"
+  entity: "lowrisc"
+  topics: ["fabrication"]
+  title: {"zh":"lowRISC 分享 Chromebook 版 OpenTitan 制造进展","en":"lowRISC reports manufacturing progress on OpenTitan for Chromebooks"}
+  summary:
+    zh: "lowRISC 转述 Google 的消息，称面向 Chromebook 的首批量产芯片已开始制造，数据中心集成仍是后续计划。"
+    en: "Citing Google, lowRISC said fabrication had started on production silicon for Chromebooks. Data center integration was still a future step."
+  sources: ["ot-chromebook-notice-post"]
+
+- id: berlin-lightning
+  on: "2025-03-25"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["community", "education"]
+  title: {"zh":"Matt Venn 分享柏林闪电演讲","en":"Matt Venn shares a Berlin lightning talk"}
+  summary:
+    zh: "Venn 将半导体与音乐结合，介绍了 Tiny Tapeout 项目的近况。"
+    en: "Venn combined semiconductors and music in an update on the Tiny Tapeout project."
+  sources: ["berlin-lightning-post"]
+
+- id: japan-ic-workshop
+  on: "2025-06-14"
+  kind: "release"
+  entity: "pulp-platform"
+  topics: ["community", "education"]
+  title: {"zh":"PULP 分享东京芯片设计活动资料","en":"PULP shares material from a Tokyo chip design event"}
+  summary:
+    zh: "团队发布了东京开放芯片工作坊相关活动的消息，并附端到端开源集成电路设计讲义。"
+    en: "The team shared an account of an event linked to the Tokyo open silicon workshop and slides on end-to-end open IC design."
+  sources: ["japan-ic-workshop-post"]
+
+- id: tropic-wafer-prague
+  on: "2025-06-19"
+  kind: "release"
+  entity: "tropic01"
+  topics: ["community"]
+  title: {"zh":"Pavol Rusnak 分享 TROPIC01 晶圆照片","en":"Pavol Rusnak shares a TROPIC01 wafer image"}
+  summary:
+    zh: "Rusnak 将照片中的晶圆标为 TROPIC01，并邀请观众到布拉格的展位与团队交流。"
+    en: "Rusnak identified the wafer as TROPIC01 and invited visitors to meet the team at its booth in Prague."
+  sources: ["tropic-wafer-prague-post"]
+
+- id: tiny-community-praise
+  on: "2025-07-05"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community"]
+  title: {"zh":"社区用户评价 Tiny Tapeout","en":"A community member comments on Tiny Tapeout"}
+  summary:
+    zh: "@anoidkiwi 发帖称赞项目和 Matt Venn。记录反映的是一位用户的评价。"
+    en: "@anoidkiwi praised the project and Matt Venn. The post reflects one user’s opinion."
+  sources: ["tiny-community-praise-post"]
+
+- id: coscup-tiny-video
+  on: "2025-08-21"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["community"]
+  title: {"zh":"社区分享 COSCUP 的 Tiny Tapeout 演讲","en":"Community member shares a Tiny Tapeout talk from COSCUP"}
+  summary:
+    zh: "@rajm2016 分享 Matt Venn 演讲的视频链接。日期为转发日。"
+    en: "@rajm2016 shared a video of Matt Venn’s talk. The date marks the post."
+  sources: ["coscup-tiny-video-post"]
+
+- id: wafer-teardown
+  on: "2025-10-03"
+  kind: "release"
+  entity: "wafer-space"
+  topics: ["community"]
+  title: {"zh":"社区分享 wafer.space 访谈","en":"Community post highlights a wafer.space interview"}
+  summary:
+    zh: "@splinedrive 分享 Teardown 第 56 期。wafer.space 的节目索引列出嘉宾 Tim Ansell 和 Leo Moser。"
+    en: "@splinedrive shared Teardown Session 56. The wafer.space directory identifies Tim Ansell and Leo Moser as guests."
+  sources: ["wafer-teardown-post", "teardown-recap"]
+
+- id: soc-nickname
+  on: "2025-10-16"
+  kind: "release"
+  entity: "kianv"
+  topics: ["community"]
+  title: {"zh":"KianV 开发者谈社交账号显示名","en":"KianV developer explains a display name"}
+  summary:
+    zh: "@splinedrive 在回复中把自己的显示名与 Linux 系统芯片设计联系起来。该帖只记录昵称来历。"
+    en: "In a reply, @splinedrive traced the display name to a Linux SoC design. The post is an account of the nickname’s origin."
+  sources: ["soc-nickname-post"]
+
+- id: spasics-launch
+  on: "2025-11-28"
+  kind: "launch"
+  entity: "hunity"
+  topics: ["community", "education"]
+  title: {"zh":"搭载 Tiny Tapeout 芯片的 HUNITY 卫星入轨","en":"HUNITY enters orbit with a Tiny Tapeout chip"}
+  summary:
+    zh: "Tiny Tapeout 曾预告 11 月 19 日发射。布达佩斯技术与经济大学确认卫星实际于 11 月 28 日发射并入轨，地面站次日收到首批信号。"
+    en: "Tiny Tapeout initially announced a November 19 launch. BME confirmed that the satellite launched and entered orbit on November 28. The ground station received its first signals the next day."
+  sources: ["spasics-launch-post", "bme-launch", "tt-orbit"]
+  milestone: true
+
+- id: ecos-pakistan-robot
+  on: "2026-03"
+  kind: "results"
+  entity: "ecos"
+  topics: ["community"]
+  title: {"zh":"ECOS 回顾在巴基斯坦展示机器人","en":"ECOS recalls a robot demonstration in Pakistan"}
+  summary:
+    zh: "团队在 6 月发布的回顾中说，3 月参加巴基斯坦半导体峰会时展示了由 55 nm 芯片驱动的 XiaoXin Mambo 机器人。"
+    en: "In a June recap, the team reported showing its XiaoXin Mambo robot powered by a 55 nm chip at the Pakistan Semiconductor Summit in March."
+  sources: ["ecos-pakistan-robot-post"]
+
+- id: shenzhen-meetup
+  on: "2026-11-11"
+  kind: "launch"
+  entity: "ecos"
+  topics: ["community"]
+  title: {"zh":"深圳举行首届开放芯片社区聚会","en":"Shenzhen holds its first Open Source Silicon Meetup"}
+  summary:
+    zh: "据 ECOS 回顾，Outerfab 在柴火创客空间举办聚会，超过 60 人报名。活动涉及共享流片、芯片设计和引线键合。"
+    en: "According to ECOS, Outerfab organized the meetup at Chaihuo Maker Space. More than 60 people registered. Topics included shared fabrication, chip design and wire bonding."
+  sources: ["shenzhen-meetup-post", "ecos-meetup", "shenzhen-invite"]
+  milestone: true

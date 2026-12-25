@@ -1,16 +1,16 @@
 {
   "batch": "reconciled-reports",
-  "base": 51,
+  "base": 53,
   "versions": {
-    "facts": "16e3c1e6ae9c4ddb0cba9df4cc33a12c45a89b3609a5da056b1b5243d8d277a2",
-    "zh": "a3fc01c01a1c33642dfd5c0992fa8698a31d1cd74d9457760ac8c8508c3c241b",
-    "en": "5e88e281dbf5add7d0b097c0f9ac345ffc40bb93ebfc6e39f7301f3d278e7c01",
+    "facts": "ab93d2d9836f7a100a238f936702d3d48a3cbc2db666689ea20949aa6e30bd44",
+    "zh": "5cac9fb1fdeda150c486e67e6b37e03b6e77a868f9879dc6cc1b24a0425bcf3b",
+    "en": "84b0ff9433bc0f0478412fa5eca455b4527b74e331b0d15eadf260b46da25034",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-25T14:42:16.631Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,24 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "wafer-run-one",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "run-three-adc-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/mosfetism"
+    },
+    {
+      "id": "mg-generator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ecos-first-recap",
       "original": true,
@@ -131,5 +149,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "E01 校样 d8d36efc。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "E01 校样 d4695f09。按本次补证与发布委托复核，保留此前各版签核。以新加坡发帖日补录 ADC 自述。工具链接不证明流片或实测性能。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
 }

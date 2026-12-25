@@ -1549,3 +1549,11 @@
   summary:
     zh: "主办方用 TT02 的 149 个设计填充剩余空间。投稿指标只计这一轮收到的 100 个项目。"
     en: "The organizers filled remaining space with 149 TT02 designs. The submission metric counts only the 100 new projects on this run."
+
+- id: run-three-adc-news
+  source: "run-three-adc-post"
+  events: ["run-three-adc-report"]
+  title: {"zh":"设计者分享 12 位 SAR ADC 所用的 MG 工具","en":"Designer shares the MG tool used for a 12-bit SAR ADC"}
+  summary:
+    zh: "@mosfetism 在介绍设计时链接了 MG 微电子模块生成器。工具仓库展示了模拟版图生成方法，无法独立确认该设计的流片日期或芯片性能。"
+    en: "@mosfetism linked to the MG Microelectronic Block Generator. The repository illustrates analog layout generation but does not independently establish the tapeout date or silicon performance."

@@ -73,6 +73,21 @@ describe('lossless intake', () => {
     expect(() => consolidate(library, copy)).toThrow('duplicate intake source: vlsi-signoff and duplicate-analysis');
   });
 
+  it('preserves every original occurrence of a matched public source, including shared milestones', () => {
+    const byId = new Map(preview.sources.map((s) => [s.id, s]));
+    const records = new Map(catalog.records.map((r) => [r.id, r]));
+    for (const source of catalog.sources) {
+      if (!source.preview) continue;
+      const published = byId.get(source.preview)!;
+      expect(sourceKey(published.url)).toBe(source.key);
+      for (const id of source.records) {
+        const { start, end } = records.get(id)!;
+        const span = start === end ? String(start) : start + '-' + end;
+        expect(published.lines, published.id).toContain(span);
+      }
+    }
+  });
+
   it('resolves every record, citation and reverse link without conflating topics and source URLs', () => {
     const sources = new Map(catalog.sources.map((s) => [s.id, s]));
     expect(sources.size).toBe(455);

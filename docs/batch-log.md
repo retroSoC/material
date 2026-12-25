@@ -466,7 +466,7 @@
 | [E01](../editorial/reviews/reconciled-reports.json) | 51 | `d8d36efc` | `genyz-recap`、`bolivia-bootcamp` |
 | [E02](../editorial/reviews/remaining-catalog-evidence.json) | 52 | `7b98dd47` | `shakti-chips`、`coriolis-lip6` |
 
-## 全量审核结果
+## 第 53 版审核结果
 
 原始 715 行已完成审核，708 行有公开关联，7 行只留编辑索引。首批 36 行与增量计划 679 行互不重复。上表队列余量和 `pnpm review:plan` 的 `remaining` 统计尚无公开关联的行，收尾时均为已审留档。原始冲突清单继续保留，关联一行不代表其中每项主张均已获证实。
 
@@ -477,3 +477,17 @@
 | C08 | 2098、2100 | 一般性讨论，以及未核实完整的团队和项目关系 |
 | D17 | 1954 | 表达一般兴趣，无法确认本地行动或项目 |
 | E01 | 1486 | 原帖换算为新加坡时间后晚于采集截止日 |
+
+## 第 54 版补证与复核
+
+[本次联合修订](../editorial/history/000054.json)覆盖 41 个批次。维护者委托补证、审核并发布这 7 条留档记录及 9 个来源的原文定位。新版由 `Codex (delegated)` 署名，旧版决定和采集截止日不变。新增 4 个来源、3 个事件、1 篇报道。首批 36 行和增量 679 行均有公开关联，合计 715 行。以下仅列采信范围，原始冲突标记继续保留。
+
+| 原文起始行 | 采信范围与限制 |
+| --- | --- |
+| 1993、2098 | 分别关联 @shinonome_tk 的仿真学习路径评论和 @hamstronics 的模拟设计工具评论。发言不能证明所在地或工具使用率。 |
+| 2055 | @winsontang 分享 VGA Playground，@k1thR95 介绍学习 SG13G2 的计划。分别关联两条已有记录，不将分享者列为开发者，也不采用共同所在地。 |
+| 2100 | [Efabless 项目表第 32 页](https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32)列有 CMOS 功率振荡器测试芯片，编号 882。未确认团队编号、两校归属或制造结果。 |
+| 1954 | [@Troysthatkid 的原帖](https://x.com/Troysthatkid/status/2134043092537737435)仅表达个人意愿。无地区归属、当地活动或特定技术方案的推论。 |
+| 1486、1997 | 两行共用[同一则 ADC 自述](https://x.com/mosfetism/status/2135770649318854829)。按新加坡时间 2026-12-24 记录发帖日，作为 12 月 23 日截止后的补录。保留 `after-collection-5-1486`。不采信学校归属，不把发帖日当流片日。帖子链接的 [MG 仓库](https://github.com/mthudaa/mg)仅作工具说明，5 MS/s 未获实测确认。 |
+
+9 个已匹配来源补齐 42 处原文定位。Tiny Tapeout 总表补 33 处，OpenROAD 时间线补 2 处，IIC-OSIC-TOOLS 仓库、RTLLM、ChatEDA、VerilogEval、TT09 报道、SSCS 2026 征集页、TT07 混频器项目页各补 1 处。第 73 行同时涉及两届竞赛，动态征集页仅用于 2026 年。另在四条既有账号来源补上对应索引行。原文定位用于追溯收录位置，外部证据仍按具体主张核对。

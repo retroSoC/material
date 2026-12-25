@@ -5103,3 +5103,36 @@
     en: "TT08 opened on June 10 and went to a chipIgnite run on SkyWater’s 130 nm process. The project page reports that chips arrived in September 2025."
   sources: ["shuttle-list", "tt08-projects-list"]
   shuttle: "tt08"
+
+- id: chipathon-oscillator-listing
+  on: "2022"
+  kind: "release"
+  entity: "sscs-pico"
+  topics: ["education", "community"]
+  title: {"zh":"CMOS 功率振荡器测试芯片列入 2022 年 Chipathon 项目表","en":"2022 Chipathon list includes a CMOS power oscillator test chip"}
+  summary:
+    zh: "Efabless 在项目表中将这款测试芯片列为第 882 号项目。表中没有列出团队成员或所属院校，也未说明芯片是否制成。"
+    en: "Efabless listed the test chip as project 882. The table gives no team roster or university affiliations and does not say whether the chip was fabricated."
+  sources: ["chipathon-projects-2022"]
+
+- id: open-silicon-request
+  on: "2026-12-19"
+  kind: "release"
+  entity: "chip-design-disclosure"
+  topics: ["community"]
+  title: {"zh":"一位读者呼吁开放芯片设计","en":"A reader calls for open silicon"}
+  summary:
+    zh: "@Troysthatkid 在一则简短评论中表达了对开源芯片的期待。作者没有提到具体项目，也没有说明希望开放哪些设计资料。"
+    en: "In a brief comment, @Troysthatkid expressed a wish for open source silicon. The author named no project and did not specify which design materials should be open."
+  sources: ["open-silicon-request-post"]
+
+- id: run-three-adc-report
+  on: "2026-12-24"
+  kind: "release"
+  entity: "wafer-space"
+  topics: ["fabrication", "community"]
+  title: {"zh":"设计者报告在 wafer.space 第三批提交了 12 位 SAR ADC","en":"Designer reports a 12-bit SAR ADC submission to wafer.space Run 3"}
+  summary:
+    zh: "@mosfetism 称这款逐次逼近型模数转换器约一周前已流片。5 MS/s 是作者给出的设计指标，帖子没有提供实测结果。时间线按新加坡时间记录发帖日，作为 12 月 23 日采集截止后的补录。"
+    en: "@mosfetism reported taping out a successive approximation ADC about a week earlier. The stated 5 MS/s is a design figure, with no measurements in the post. This addendum uses the post date in Singapore, after the December 23 collection cutoff."
+  sources: ["run-three-adc-post", "mg-generator"]

@@ -1,16 +1,16 @@
 {
   "batch": "asian-design-teams",
-  "base": 43,
+  "base": 53,
   "versions": {
-    "facts": "a1b13d2eb9fc939cade3affe7c23699e0f140c9c6e1b4e259fa3b01585cd7ce0",
-    "zh": "19ad502ad03c34f8d00b09e76f2fd0add47602e1c386c614380e3ef42b632bc5",
-    "en": "f3999a4da72f56b2195ae559965e641d4eb1015b90e58c90a611b9e71d655b27",
+    "facts": "dbe5beddad094356de068959f4baf2bb88263a6a107db6bd316df1b583985335",
+    "zh": "1061111d5bdd5f590fe7123dd32f28d45bbb52b4f3043a2641bf17c60de7d26c",
+    "en": "2725dceaad7617866fb7623a20820f42a812ea12f4ebdbdc9f382e1e246c7228",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-25T14:42:13.026Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,42 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "verilator-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilator-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "education-flow-comment-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/shinonome_tk"
+    },
+    {
+      "id": "wafer-run-one",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "run-three-adc-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/mosfetism"
+    },
+    {
+      "id": "mg-generator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "shakti-chips",
       "original": true,
@@ -155,5 +191,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C02 校样 b6e7c33c。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "C02 校样 236fdf40。按本次补证与发布委托复核，保留此前各版签核。仅关联工具评论及截止日后补录的 ADC 自述，不推定地域或学籍。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
 }

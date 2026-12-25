@@ -1,16 +1,16 @@
 {
   "batch": "community-and-prototypes",
-  "base": 50,
+  "base": 53,
   "versions": {
-    "facts": "e4c45f44570d8dcb0c82f82f27fd83dde19f3468cc52101579026986717abf40",
-    "zh": "01613cfb436ff193002b529f2193160a40b4a07ac4122063063f9532dc86cd84",
-    "en": "c30f60060b201e9ee26586af512cfc34faf30ed3a8d7c61c07fbbc07eac048af",
+    "facts": "b19b38f98fb2cc0bcb8150612f24e8bc6f3662520ef87b0d61ed4967137efebd",
+    "zh": "7c7a1564c5c1094047a9abb571d48a2f10a5a1ece064d3b1e3a0c42d2b0fd704",
+    "en": "0fe6c6a282db74571cb59864995edb72771577bfc3886325cadd1c3126290f20",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-25T14:42:16.462Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "chip-openness-essay",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "open-silicon-request-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Troysthatkid"
+    },
     {
       "id": "tokyo-2027-program",
       "original": true,
@@ -209,5 +221,5 @@
       "identityEvidence": "https://x.com/Amaar_Ali12"
     }
   ],
-  "reason": "D17 校样 8a270432。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "D17 校样 6662e0a1。按本次补证与发布委托复核，保留此前各版签核。仅记录个人呼吁，没有据此推断地区活动。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
 }

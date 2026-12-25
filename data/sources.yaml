@@ -13,7 +13,7 @@
   url: https://tinytapeout.com/chips/
   grade: S
   verification: checked
-  lines: ['91', '143', '147', '156', '179']
+  lines: ["40", "57", "60", "91", "143", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179"]
 
 - id: xiangshan-docs
   name: { zh: 香山官方文档 · 第一代流片记录, en: XiangShan documentation · First-generation silicon }
@@ -238,7 +238,7 @@
   consulted: '2026-12-24'
   grade: S
   verification: checked
-  lines: ['23', '273-275']
+  lines: ["23", "42", "273-275", "789-791"]
 
 - id: openroad-grant
   name: { zh: 加州大学圣迭戈分校牵头开发开源设计自动化工具, en: UC San Diego selected to lead open design automation effort }
@@ -424,7 +424,7 @@
   consulted: "2026-12-24"
   grade: "S"
   verification: "checked"
-  lines: ["41"]
+  lines: ["41", "1801-1803"]
 
 - id: antmicro-can
   name: {"zh":"Antmicro 在定制 ASIC 中集成 CAN 控制器","en":"Adapting a CAN core for a custom ASIC"}
@@ -690,7 +690,7 @@
   consulted: "2026-12-24"
   grade: "S"
   verification: "checked"
-  lines: ["1024-1026"]
+  lines: ["1019-1021", "1024-1026"]
 
 - id: sdr-demonstration
   name: {"zh":"Sylvain Munaut 的跨批次无线电演示","en":"Sylvain Munaut demonstrates a radio using two shuttles"}
@@ -1527,7 +1527,7 @@
   consulted: "2026-12-25"
   grade: "S"
   verification: "checked"
-  lines: ["1851-1853"]
+  lines: ["73", "1851-1853"]
 
 - id: berkeley-tapeout
   name: {"zh":"伯克利 EECS151 Tapeout 课程大纲","en":"Berkeley EECS151 Tapeout syllabus"}
@@ -1625,7 +1625,7 @@
   consulted: "2026-12-25"
   grade: "S"
   verification: "checked"
-  lines: ["676-678"]
+  lines: ["45", "676-678"]
 
 - id: chateda-study
   name: {"zh":"ChatEDA 自动化设计研究","en":"ChatEDA design automation study"}
@@ -1635,7 +1635,7 @@
   consulted: "2026-12-25"
   grade: "S"
   verification: "checked"
-  lines: ["679-681"]
+  lines: ["45", "679-681"]
 
 - id: verilogeval-study
   name: {"zh":"VerilogEval 基准论文","en":"VerilogEval benchmark paper"}
@@ -1645,7 +1645,7 @@
   consulted: "2026-12-25"
   grade: "S"
   verification: "checked"
-  lines: ["804-806"]
+  lines: ["45", "804-806"]
 
 - id: chipnemo-study
   name: {"zh":"ChipNeMo 领域适配研究","en":"ChipNeMo domain adaptation study"}
@@ -2134,7 +2134,7 @@
   consulted: "2026-12-25"
   grade: "S"
   verification: "checked"
-  lines: ["115", "1057-1059"]
+  lines: ["57", "115", "1057-1059"]
 
 - id: tt-usa-report
   name: {"zh":"美国三地的 Tiny Tapeout 工作坊","en":"Tiny Tapeout workshops at three US venues"}
@@ -4026,7 +4026,7 @@
   grade: "C"
   verification: "checked"
   authorUrl: "https://x.com/shinonome_tk"
-  lines: ["1478-1480"]
+  lines: ["1478-1480", "1993"]
 
 - id: openlatch-note-post
   name: {"zh":"开发者针对小容量存储器介绍 OpenLATCH","en":"Developer describes OpenLATCH for small memories"}
@@ -4490,7 +4490,7 @@
   grade: "C"
   verification: "checked"
   authorUrl: "https://x.com/k1thR95"
-  lines: ["1375-1377"]
+  lines: ["1375-1377", "2055"]
 
 - id: wulff-render-post
   name: {"zh":"Matt Venn 分享 TT06 模数转换器渲染图","en":"Matt Venn shares a rendering of a TT06 ADC"}
@@ -4611,7 +4611,7 @@
   grade: "C"
   verification: "checked"
   authorUrl: "https://x.com/hamstronics"
-  lines: ["1949-1951"]
+  lines: ["1949-1951", "2098"]
 
 - id: inverter-workflow-post
   name: {"zh":"开发者展示 SKY130A 反相器流程","en":"Developer demonstrates a SKY130A inverter flow"}
@@ -6049,7 +6049,7 @@
   grade: "C"
   verification: "checked"
   authorUrl: "https://x.com/winsontang"
-  lines: ["1077-1079"]
+  lines: ["1077-1079", "2055"]
 
 - id: ot-chromebook-notice-post
   name: {"zh":"lowRISC 分享 Chromebook 版 OpenTitan 制造进展","en":"lowRISC reports manufacturing progress on OpenTitan for Chromebooks"}
@@ -6450,3 +6450,44 @@
   grade: "S"
   verification: "checked"
   lines: ["1019-1021", "2032"]
+
+- id: chipathon-projects-2022
+  name: {"zh":"Efabless 2022 年开放芯片设计赛项目表（第 32 页）","en":"Efabless list of 2022 Open Source Chipathon projects (page 32)"}
+  author: "Efabless"
+  url: "https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32"
+  published: "2022"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2100"]
+
+- id: open-silicon-request-post
+  name: {"zh":"一位读者呼吁开放芯片设计","en":"A reader calls for open silicon"}
+  author: "@Troysthatkid"
+  authorUrl: "https://x.com/Troysthatkid"
+  url: "https://x.com/Troysthatkid/status/2134043092537737435"
+  published: "2026-12-19"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  lines: ["1954-1956"]
+
+- id: run-three-adc-post
+  name: {"zh":"设计者自述在 wafer.space 第三批流片的 SAR ADC","en":"Designer’s account of a SAR ADC tapeout on wafer.space Run 3"}
+  author: "@mosfetism"
+  authorUrl: "https://x.com/mosfetism"
+  url: "https://x.com/mosfetism/status/2135770649318854829"
+  published: "2026-12-24"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  lines: ["1486-1488", "1997"]
+
+- id: mg-generator
+  name: {"zh":"MG 微电子模块生成器仓库","en":"MG Microelectronic Block Generator repository"}
+  author: "mthudaa"
+  url: "https://github.com/mthudaa/mg"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1486-1488"]

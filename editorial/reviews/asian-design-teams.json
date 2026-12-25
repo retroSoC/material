@@ -1,16 +1,16 @@
 {
   "batch": "asian-design-teams",
-  "base": 0,
+  "base": 23,
   "versions": {
-    "facts": "6851ae59f36e6e1893f371f0bdbc0771488b8972869c7b70ba5be23d38c272c6",
-    "zh": "31aba1f50eca70d1cba708b31d343f7fde945f594085a37ab726d315e6444266",
-    "en": "26973662c4b90f908948531960975e49b9255255caff06004aa7e55fd64ecf3d",
+    "facts": "37e43926cf522c996bceee034c76a2a925ad8d5664793e2e51b2be3031046081",
+    "zh": "19ad502ad03c34f8d00b09e76f2fd0add47602e1c386c614380e3ef42b632bc5",
+    "en": "f3999a4da72f56b2195ae559965e641d4eb1015b90e58c90a611b9e71d655b27",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
     "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T04:02:37Z",
+  "reviewedAt": "2026-12-25T04:09:51Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -41,7 +41,7 @@
       "identityEvidence": ""
     },
     {
-      "id": "vlsi-korea-analysis",
+      "id": "vlsi-signoff",
       "original": true,
       "identity": false,
       "identityEvidence": ""
@@ -155,5 +155,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C02 校样 5355360e。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。已复核 17 行。15 行关联已核实贡献。第 1993 行缺少独立项目依据，第 1997 行依据的原帖超出采集时间，两行仅留编辑索引。RVCE 数量按设计清单说明，TT10 仍标为取消。"
+  "reason": "C02 校样 73c72def。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 17 行，保留第 1993、1997 行仅作编辑索引，15 行关联。更正本地第 23 版的重复来源，复用既有 VLSI Korea 报道 vlsi-signoff，双语百科正文不变。"
 }

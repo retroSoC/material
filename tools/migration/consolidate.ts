@@ -22,7 +22,11 @@ export function consolidate(library: Library, preview: Archive) {
   const previewSources = new Map<string, string>();
   for (const ref of preview.sources) {
     const target = sources.get(sourceKey(ref.url));
-    if (target) previewSources.set(target.id, ref.id);
+    if (!target) continue;
+    const previous = previewSources.get(target.id);
+    if (previous && previous !== ref.id)
+      throw new Error(`duplicate intake source: ${previous} and ${ref.id} point to ${target.id}`);
+    previewSources.set(target.id, ref.id);
   }
 
   function attach(id: string, type: Entry['type'], label: string, lines: number[], date?: string) {

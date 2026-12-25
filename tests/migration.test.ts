@@ -66,6 +66,13 @@ describe('lossless intake', () => {
     expect(() => parseLibrary(raw.replace('  - **要点**', '  - **摘要**'))).toThrow(/info.md:215/);
   });
 
+  it('rejects competing IDs for a single intake source instead of overwriting the reviewed link', () => {
+    const copy = structuredClone(preview);
+    const article = copy.sources.find((s) => s.id === 'vlsi-signoff')!;
+    copy.sources.push({ ...article, id: 'duplicate-analysis', url: article.url + '?utm_source=test' });
+    expect(() => consolidate(library, copy)).toThrow('duplicate intake source: vlsi-signoff and duplicate-analysis');
+  });
+
   it('resolves every record, citation and reverse link without conflating topics and source URLs', () => {
     const sources = new Map(catalog.sources.map((s) => [s.id, s]));
     expect(sources.size).toBe(455);

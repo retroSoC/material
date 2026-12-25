@@ -1,0 +1,891 @@
+{
+  "sequence": 24,
+  "previous": "bc46a4d6d6a22752aa43b4e65c3e1e1640def1521727dcc3cb021f83a478030c",
+  "createdAt": "2026-12-25T04:10:08.133Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "asian-design-teams",
+          "data": {
+            "sources": [
+              {
+                "id": "shakti-chips",
+                "name": {
+                  "zh": "SHAKTI 芯片与工艺信息",
+                  "en": "SHAKTI chip and process records"
+                },
+                "author": "IIT Madras",
+                "url": "https://shakti.org.in/tapeout.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1983"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uri-counter",
+                "name": {
+                  "zh": "TT05 上的环形振荡器与计数器",
+                  "en": "Ring oscillator and counter on TT05"
+                },
+                "author": "Tiny Tapeout · Uri Shaked",
+                "url": "https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1984",
+                  "2054"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uit-merl",
+                "name": {
+                  "zh": "UIT 大学介绍 Ibtida 和 Ghazi 的设计团队",
+                  "en": "UIT University credits the Ibtida and Ghazi design team"
+                },
+                "author": "UIT University",
+                "url": "https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1985"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "vlsi-signoff",
+                "name": {
+                  "zh": "VLSI Korea 分析流片与量产签核",
+                  "en": "VLSI Korea examines tapeout and production sign-off"
+                },
+                "author": "VLSI Korea Research",
+                "url": "https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2026-11-17",
+                "lines": [
+                  "1581-1583"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "itb-team",
+                "name": {
+                  "zh": "万隆理工学院介绍模拟电路设计团队",
+                  "en": "ITB profiles its analog design team"
+                },
+                "author": "Institut Teknologi Bandung",
+                "url": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1989"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "genyz-recap",
+                "name": {
+                  "zh": "Abdillah Aziz 回顾 PICO Chipathon",
+                  "en": "Abdillah Aziz looks back on the PICO Chipathon"
+                },
+                "author": "Abdillah Aziz",
+                "authorUrl": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/",
+                "url": "https://www.linkedin.com/posts/abdillahaziz_ieee-sscs-pico-chipathon-2025-personal-activity-7410239597269454848-mx_w",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "1989"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "rvce-mbist",
+                "name": {
+                  "zh": "RVCE 的 SRAM 内建自测试设计",
+                  "en": "RVCE’s SRAM built-in self-test design"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1996"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "rvce-recap",
+                "name": {
+                  "zh": "COE-ICAS 的 Tiny Tapeout 教学实践",
+                  "en": "Tiny Tapeout teaching projects at COE-ICAS"
+                },
+                "author": "Shylashree N",
+                "authorUrl": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist",
+                "url": "https://www.linkedin.com/posts/dr-shylashree-n-1a9504148_tinytapeout-semiconductors-vlsi-activity-7375564492128071680-gBsZ",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "1996"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "urish-test",
+                "name": {
+                  "zh": "Uri Shaked 报告测试结果",
+                  "en": "Uri Shaked reports a test result"
+                },
+                "author": "@UriShaked",
+                "authorUrl": "https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt",
+                "url": "https://x.com/UriShaked/status/1807089506161398175",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-30",
+                "lines": [
+                  "1984"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "merl-ghazi",
+                "name": {
+                  "zh": "MERL 介绍 Ghazi SoC",
+                  "en": "MERL describes the Ghazi SoC"
+                },
+                "author": "@MERLUIT",
+                "authorUrl": "https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/",
+                "url": "https://x.com/MERLUIT/status/1344680539236741120",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2021-01-01",
+                "lines": [
+                  "1985"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "regymm-layout",
+                "name": {
+                  "zh": "设计者介绍面向 ICSprout 的版图",
+                  "en": "A designer describes a layout targeting ICSprout"
+                },
+                "author": "@regymm0",
+                "authorUrl": "https://x.com/regymm0",
+                "url": "https://x.com/regymm0/status/2117154301617537267",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-11-02",
+                "lines": [
+                  "1990"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "amaar-tools",
+                "name": {
+                  "zh": "设计者列出开源实现工具",
+                  "en": "A designer lists open implementation tools"
+                },
+                "author": "@Amaar_Ali12",
+                "authorUrl": "https://x.com/Amaar_Ali12",
+                "url": "https://x.com/Amaar_Ali12/status/2135659217025466406",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-23",
+                "lines": [
+                  "1998"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "xiangshan-docs",
+                "name": {
+                  "zh": "香山官方文档 · 第一代流片记录",
+                  "en": "XiangShan documentation · First-generation silicon"
+                },
+                "author": "XiangShan",
+                "url": "https://docs.xiangshan.cc/zh-cn/latest/tapeout/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "409-411"
+                ]
+              },
+              {
+                "id": "dreamplace-pdf",
+                "name": {
+                  "zh": "DREAMPlace 的 DAC 2019 论文",
+                  "en": "DREAMPlace paper at DAC 2019"
+                },
+                "author": "Yibo Lin et al.",
+                "url": "https://research.nvidia.com/sites/default/files/pubs/2019-06_DREAMPlace%3A-Deep-Learning/54_1_Lin_DREAMPLACE.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2019-06",
+                "lines": [
+                  "215-217"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dreamplace-page",
+                "name": {
+                  "zh": "NVIDIA 研究页面的 DREAMPlace 摘要",
+                  "en": "DREAMPlace abstract on NVIDIA Research"
+                },
+                "author": "NVIDIA Research",
+                "url": "https://research.nvidia.com/publication/2019-06_dreamplace-deep-learning-toolkit-enabled-gpu-acceleration-modern-vlsi-placement",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2019-06-03",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "dreamplace-repo",
+                "name": {
+                  "zh": "DREAMPlace 源码与许可",
+                  "en": "DREAMPlace source and license"
+                },
+                "author": "DREAMPlace",
+                "url": "https://github.com/limbo018/DREAMPlace",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "analogcoder-study",
+                "name": {
+                  "zh": "AnalogCoder 模拟电路生成论文",
+                  "en": "AnalogCoder study on analog circuit generation"
+                },
+                "author": "Yao Lai et al.",
+                "url": "https://arxiv.org/abs/2405.14918",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-23",
+                "lines": [
+                  "901-903"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analogcoder-pro-study",
+                "name": {
+                  "zh": "AnalogCoder-Pro 多模态电路优化",
+                  "en": "Multimodal circuit optimization with AnalogCoder-Pro"
+                },
+                "author": "Yao Lai et al.",
+                "url": "https://arxiv.org/abs/2508.02518",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-08-04",
+                "lines": [
+                  "1145-1147"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openllm-rtl-study",
+                "name": {
+                  "zh": "OpenLLM-RTL 数据集和评测",
+                  "en": "OpenLLM-RTL dataset and evaluation"
+                },
+                "author": "Shang Liu et al.",
+                "url": "https://arxiv.org/abs/2503.15112",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-19",
+                "lines": [
+                  "1142-1144"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pll-paper",
+                "name": {
+                  "zh": "2.4 GHz 分数分频锁相环设计",
+                  "en": "A 2.4 GHz fractional-N PLL design"
+                },
+                "author": "Manimohan Thiriloganathan et al.",
+                "url": "https://arxiv.org/abs/2607.08852",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-09",
+                "lines": [
+                  "1591-1593"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iitd-chips",
+                "name": {
+                  "zh": "印度理工学院德里分校神经形态芯片画廊",
+                  "en": "IIT Delhi neuromorphic chip gallery"
+                },
+                "author": "INTRINSIC Lab · IIT Delhi",
+                "url": "https://web.iitd.ac.in/~ssivasub/chip-design.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1550-1552"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "shakti-iris",
+                "name": {
+                  "zh": "SHAKTI IRIS-LV",
+                  "en": "SHAKTI IRIS-LV"
+                },
+                "intro": {
+                  "zh": "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。",
+                  "en": "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
+                },
+                "aliases": [
+                  "IRIS-LV",
+                  "IIT Madras",
+                  "SHAKTI C-Class"
+                ],
+                "kind": "project",
+                "sources": [
+                  "shakti-chips"
+                ]
+              },
+              {
+                "id": "uri-shaked",
+                "name": {
+                  "zh": "Uri Shaked",
+                  "en": "Uri Shaked"
+                },
+                "intro": {
+                  "zh": "Uri Shaked 在 Tiny Tapeout 5 上设计了带计数器的环形振荡器。",
+                  "en": "Uri Shaked designed a ring oscillator with a counter for Tiny Tapeout 5."
+                },
+                "aliases": [
+                  "@UriShaked"
+                ],
+                "kind": "person",
+                "sources": [
+                  "uri-counter",
+                  "urish-test"
+                ]
+              },
+              {
+                "id": "merl-uit",
+                "name": {
+                  "zh": "UIT 大学微电子研究实验室",
+                  "en": "Micro Electronics Research Lab at UIT University"
+                },
+                "intro": {
+                  "zh": "巴基斯坦 UIT 大学的 MERL 团队参与设计了 Ibtida 和 Ghazi 两款 RISC-V 系统芯片。",
+                  "en": "The MERL team at UIT University in Pakistan helped design the Ibtida and Ghazi RISC-V systems on chip."
+                },
+                "aliases": [
+                  "MERL",
+                  "Ghazi SoC",
+                  "Ibtida",
+                  "@MERLUIT"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "uit-merl",
+                  "merl-ghazi"
+                ]
+              },
+              {
+                "id": "vlsi-korea",
+                "name": {
+                  "zh": "VLSI Korea",
+                  "en": "VLSI Korea"
+                },
+                "intro": {
+                  "zh": "VLSI Korea 的技术分析讨论了开源设计工具在流片和签核阶段分别能做什么。",
+                  "en": "VLSI Korea examined how open design tools are used for tapeout and sign-off."
+                },
+                "aliases": [
+                  "VLSI Korea Research"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "vlsi-signoff"
+                ]
+              },
+              {
+                "id": "abdillah-aziz",
+                "name": {
+                  "zh": "Abdillah Aziz",
+                  "en": "Abdillah Aziz"
+                },
+                "intro": {
+                  "zh": "Abdillah Aziz 记录了印度尼西亚团队参加 2025 年 IEEE SSCS PICO Chipathon 的过程。",
+                  "en": "Abdillah Aziz documented Indonesian teams’ participation in the 2025 IEEE SSCS PICO Chipathon."
+                },
+                "aliases": [
+                  "GenYZ",
+                  "ITB"
+                ],
+                "kind": "person",
+                "sources": [
+                  "itb-team",
+                  "genyz-recap"
+                ]
+              },
+              {
+                "id": "icsprout-layout",
+                "name": {
+                  "zh": "面向 ICSprout 的存储器与锁相环版图",
+                  "en": "Memory and PLL layout targeting ICSprout"
+                },
+                "intro": {
+                  "zh": "设计者展示了一份面向 ICSprout 55 nm 工艺的 GDS 版图。",
+                  "en": "A designer showed a GDS layout targeting the ICSprout 55 nm process."
+                },
+                "aliases": [
+                  "@regymm0",
+                  "OpenRAM"
+                ],
+                "kind": "project",
+                "sources": [
+                  "regymm-layout"
+                ]
+              },
+              {
+                "id": "manimohan-thiriloganathan",
+                "name": {
+                  "zh": "Manimohan Thiriloganathan",
+                  "en": "Manimohan Thiriloganathan"
+                },
+                "intro": {
+                  "zh": "Manimohan Thiriloganathan 是一篇 2.4 GHz 分数分频锁相环设计论文的第一作者。",
+                  "en": "Manimohan Thiriloganathan is the first author of a paper on a 2.4 GHz fractional-N phase-locked loop."
+                },
+                "aliases": [
+                  "UNIC-CASS PLL"
+                ],
+                "kind": "person",
+                "sources": [
+                  "pll-paper"
+                ]
+              },
+              {
+                "id": "rvce-icas",
+                "name": {
+                  "zh": "RV 工程学院集成电路与系统卓越中心",
+                  "en": "RV College of Engineering’s Center of Excellence in Integrated Circuits and Systems"
+                },
+                "intro": {
+                  "zh": "班加罗尔 RV 工程学院的 COE-ICAS 团队通过 Tiny Tapeout 开展芯片设计实践。",
+                  "en": "The COE-ICAS team at RV College of Engineering in Bengaluru uses Tiny Tapeout for hands-on chip design."
+                },
+                "aliases": [
+                  "RVCE",
+                  "COE-ICAS"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "rvce-recap",
+                  "rvce-mbist",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "amaar-sky-flow",
+                "name": {
+                  "zh": "一条基于 OpenLane 2 的 SKY130 设计流程",
+                  "en": "A SKY130 design flow using OpenLane 2"
+                },
+                "intro": {
+                  "zh": "一名开发者介绍了从 SystemVerilog 源码到 GDSII 版图所用的开源工具。",
+                  "en": "A developer described the open tools used to take SystemVerilog source to a GDSII layout."
+                },
+                "aliases": [
+                  "@Amaar_Ali12"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "amaar-tools"
+                ]
+              },
+              {
+                "id": "xiangshan",
+                "name": {
+                  "zh": "香山 · 雁栖湖",
+                  "en": "XiangShan Yanqihu"
+                },
+                "intro": {
+                  "zh": "雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。",
+                  "en": "Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon."
+                },
+                "aliases": [
+                  "香山",
+                  "XiangShan",
+                  "YQH",
+                  "雁栖湖",
+                  "Yanqihu"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "YQH / Gen 1",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "xiangshan-docs"
+                  }
+                },
+                "silicon": {
+                  "processNm": 28,
+                  "frequencyGHz": 1.3,
+                  "source": "xiangshan-docs"
+                },
+                "sources": [
+                  "xiangshan-docs"
+                ]
+              },
+              {
+                "id": "dreamplace",
+                "name": {
+                  "zh": "DREAMPlace 布局器",
+                  "en": "DREAMPlace placer"
+                },
+                "intro": {
+                  "zh": "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。",
+                  "en": "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
+                },
+                "aliases": [
+                  "DREAMPlace",
+                  "GPU placement"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "DREAMPlace placer",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "dreamplace-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "dreamplace-pdf",
+                  "dreamplace-page",
+                  "dreamplace-repo"
+                ]
+              },
+              {
+                "id": "analogcoder",
+                "name": {
+                  "zh": "AnalogCoder 模拟电路生成",
+                  "en": "AnalogCoder for analog circuits"
+                },
+                "intro": {
+                  "zh": "AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。",
+                  "en": "AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions."
+                },
+                "aliases": [
+                  "AnalogCoder",
+                  "AnalogCoder-Pro"
+                ],
+                "kind": "project",
+                "sources": [
+                  "analogcoder-study",
+                  "analogcoder-pro-study"
+                ]
+              },
+              {
+                "id": "openllm-rtl",
+                "name": {
+                  "zh": "OpenLLM-RTL 数据与评测",
+                  "en": "OpenLLM-RTL datasets and benchmarks"
+                },
+                "intro": {
+                  "zh": "OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。",
+                  "en": "OpenLLM-RTL brings together work on RTL generation, verification assertions and training data."
+                },
+                "aliases": [
+                  "OpenLLM-RTL",
+                  "AssertEval",
+                  "RTLCoder-Data"
+                ],
+                "kind": "project",
+                "sources": [
+                  "openllm-rtl-study"
+                ]
+              },
+              {
+                "id": "iitd-neuro",
+                "name": {
+                  "zh": "德里神经形态芯片项目",
+                  "en": "IIT Delhi neuromorphic silicon"
+                },
+                "intro": {
+                  "zh": "实验室展示了在 SKY130 上制造的神经形态电路模块和集成设计。",
+                  "en": "The lab exhibits neuromorphic blocks and an integrated design fabricated on SKY130."
+                },
+                "aliases": [
+                  "INTRINSIC Lab",
+                  "IIT Delhi"
+                ],
+                "kind": "project",
+                "sources": [
+                  "iitd-chips"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "shakti-iris": {
+              "zh": "项目记录将内核列为五级顺序执行设计，采用 RV64IMAFC 指令集。芯片由 SCL 使用 180 nm CMOS 工艺制造。",
+              "en": "The project documents a five-stage, in-order core implementing RV64IMAFC. SCL manufactured the chip on a 180 nm CMOS process."
+            },
+            "uri-shaked": {
+              "zh": "项目目录中的 655 号设计用 64 位计数器记录振荡次数，外部输入可控制停止、复位和输出移位。Shaked 也曾发帖报告自己在 TT05 上的项目可以运行。",
+              "en": "Design 655 counts oscillations with a 64-bit counter. External inputs control stopping, resetting and shifting the output. Shaked also reported that his project on TT05 worked."
+            },
+            "merl-uit": {
+              "zh": "学校的活动记录列出了两款芯片的设计者。MERL 在发布 Ghazi 的投片消息时介绍了 Verilog 实现和 SkyWater 130 nm 工艺。",
+              "en": "The university’s event record credits the designers of both chips. In its tapeout announcement for Ghazi, MERL described the Verilog implementation and SkyWater’s 130 nm process."
+            },
+            "vlsi-korea": {
+              "zh": "文章以 SKY130 和 GF180MCU 为例，分析开源流程的实践。作者认为，评估签核能力还需考虑晶圆厂认可、硅片实测结果的一致性与责任划分。",
+              "en": "The article looks at open flows for SKY130 and GF180MCU. Its authors argue that assessing sign-off also requires considering foundry qualification, correlation with silicon measurements and responsibility for the results."
+            },
+            "abdillah-aziz": {
+              "zh": "据 Aziz 回顾，GenYZ 团队为脑电信号设计了使用斩波开关的仪表放大器，并以四通道为目标。他还区分了报名、提交提案与取得流片资格三个阶段。",
+              "en": "In his retrospective, Aziz described the GenYZ team’s work on an instrumentation amplifier with chopper switches for EEG signals. The team targeted four channels. He distinguished registration, proposal submission and eligibility for fabrication."
+            },
+            "icsprout-layout": {
+              "zh": "@regymm0 说明版图中包含 OpenRAM 存储器和全数字锁相环两个硬宏，并提到使用了 Cadence 工具。该帖没有报告回片。",
+              "en": "@regymm0 identified two hard macros in the layout, an OpenRAM memory and an all-digital PLL, and reported using Cadence tools. The post gave no report of returned silicon."
+            },
+            "manimohan-thiriloganathan": {
+              "zh": "论文介绍了在 130 nm BiCMOS 工艺上设计锁相环的开放流程。作者将带有定制螺旋电感的压控振荡器集成到环路中。",
+              "en": "The paper describes an open design flow for a PLL on a 130 nm BiCMOS process. The authors integrated a voltage-controlled oscillator with a custom spiral inductor into the loop."
+            },
+            "rvce-icas": {
+              "zh": "Shylashree N 的回顾列出 17 个设计，其中两项列在已取消的 TT10 下。Tiny Tapeout 官方目录可查到 TTSKY25a 的 37 号设计，团队为片上静态存储器实现了内建自测试。",
+              "en": "Shylashree N listed 17 designs, including two under the canceled TT10 run. Tiny Tapeout’s directory documents design 37 on TTSKY25a, where the team implemented built-in self-test for static RAM."
+            },
+            "amaar-sky-flow": {
+              "zh": "@Amaar_Ali12 列出 Icarus Verilog 和 GTKWave 用于仿真与波形查看，再由 Yosys 综合，交给 OpenLane 2 完成后续实现。",
+              "en": "@Amaar_Ali12 listed Icarus Verilog and GTKWave for simulation and waveform inspection, followed by Yosys synthesis and implementation with OpenLane 2."
+            },
+            "xiangshan": {
+              "zh": "雁栖湖是香山开源 RISC-V 处理器的第一代实现，代号 YQH。香山团队与微核芯、鹏城实验室合作完成设计和流片。\n\n交付流片标志着设计进入制造环节。拿到晶圆厂返回的芯片后，团队才能在实物上验证处理器。项目文档分别记录了这两个节点，日期精确到月。",
+              "en": "Yanqihu, or YQH, is the first implementation of the open XiangShan RISC-V processor. The team collaborated with VCORE and Peng Cheng Laboratory on the design and tapeout.\n\nTapeout sends the design to manufacturing. Receiving the chips allows the team to test physical hardware. The project records both milestones with month-level precision."
+            },
+            "dreamplace": {
+              "zh": "布局要同时考虑连线长度和单元密度。团队为这两项计算编写了专用算子。2019 年的论文首页列出得克萨斯大学奥斯汀分校和 NVIDIA，第一作者 Yibo Lin 当时署名为该校。",
+              "en": "Placement involves both wire length and cell density. The team wrote custom operators for these calculations. The 2019 paper lists the University of Texas at Austin and NVIDIA, with first author Yibo Lin affiliated with UT Austin."
+            },
+            "analogcoder": {
+              "zh": "初版研究用面向电路任务的提示和反馈改进设计，把成功的子电路保存在可复用的工具库中。\n\n后续的 AnalogCoder-Pro 同时读取波形图像和错误信息，并用贝叶斯优化调整器件尺寸。",
+              "en": "The initial study used circuit-specific prompts and feedback to refine designs and kept successful subcircuits in a reusable library.\n\nAnalogCoder-Pro later combined waveform images with error messages and used Bayesian optimization to tune device sizes."
+            },
+            "openllm-rtl": {
+              "zh": "RTLLM 2.0 包含 50 个手工设计的例题，每个例题有说明、测试和参考代码。AssertEval 用另外 18 个设计考察断言生成能力。\n\n论文还介绍了包含 8 万条指令与代码样本的训练数据。这些样本与评测题目的用途不同。",
+              "en": "RTLLM 2.0 includes 50 handcrafted designs with descriptions, tests and reference code. AssertEval uses 18 designs to evaluate assertion generation.\n\nThe paper also describes 80,000 instruction and code samples for training. These samples serve a different purpose from evaluation tasks."
+            },
+            "iitd-neuro": {
+              "zh": "项目画廊将工艺、电压与温度检测、神经元推理、片上学习和交叉阵列编程列为四项功能。另列的 GlobalFoundries 设计仍处于预告阶段。",
+              "en": "The gallery describes four functions covering process, voltage and temperature sensing, neuron inference, on-chip learning and crossbar programming. It labels the separate GlobalFoundries designs as upcoming."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "asian-design-teams",
+          "base": 23,
+          "versions": {
+            "facts": "37e43926cf522c996bceee034c76a2a925ad8d5664793e2e51b2be3031046081",
+            "zh": "19ad502ad03c34f8d00b09e76f2fd0add47602e1c386c614380e3ef42b632bc5",
+            "en": "f3999a4da72f56b2195ae559965e641d4eb1015b90e58c90a611b9e71d655b27",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T04:09:51Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "shakti-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uri-counter",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uit-merl",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "vlsi-signoff",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "itb-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "genyz-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/"
+            },
+            {
+              "id": "rvce-mbist",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "rvce-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist"
+            },
+            {
+              "id": "urish-test",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt"
+            },
+            {
+              "id": "merl-ghazi",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/"
+            },
+            {
+              "id": "regymm-layout",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/regymm0"
+            },
+            {
+              "id": "amaar-tools",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Amaar_Ali12"
+            },
+            {
+              "id": "xiangshan-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-pdf",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-page",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dreamplace-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "analogcoder-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "analogcoder-pro-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openllm-rtl-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pll-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iitd-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C02 校样 73c72def。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 17 行，保留第 1993、1997 行仅作编辑索引，15 行关联。更正本地第 23 版的重复来源，复用既有 VLSI Korea 报道 vlsi-signoff，双语百科正文不变。"
+        }
+      }
+    ],
+    "reason": "C02 校样 73c72def 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "211a2766bfb4ba25c9d25d45577f6cf089ae24b2febb3d77e3b9ef8a59976887"
+}

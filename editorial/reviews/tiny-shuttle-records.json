@@ -1,0 +1,111 @@
+{
+  "batch": "tiny-shuttle-records",
+  "base": 0,
+  "versions": {
+    "facts": "fc1b005b1b5b5eb7e7fa21dc3c121fb4400b84e151d5820769f2af15d4f25bcd",
+    "zh": "54f087a26d522c406445b914af140f9c1fe90d24f0ff2925b5489cbd70674042",
+    "en": "51e248e3081e5fce9eecfedc47247b81d1c6e4e91b36eeee7ae0704a5ec597e0",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T02:37:44Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "tt06-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/matthewvenn"
+    },
+    {
+      "id": "tt02-mention",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/bovensiepen"
+    },
+    {
+      "id": "tt02-extension",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/matthewvenn"
+    },
+    {
+      "id": "tt02-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt04-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt05-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt07-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt09-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt02-manufacture",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt09-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt-usa-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "B01 校样 a41f1e58。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。逐批核对六份目录、班车和投稿数。TT02 的 165 个投稿与 164 个纳入流片的设计分别归因，TT06 发帖日期与征集日分开，TT09 工作坊参加人数不计入设计数。"
+}

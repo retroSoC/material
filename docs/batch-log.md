@@ -19,6 +19,7 @@
 | [A13](../editorial/reviews/design-agent-studies.json) | [16](../editorial/history/000016.json) | 11 | 6 | 9 | 8 | 12 | 487 |
 | [A14](../editorial/reviews/open-silicon-systems.json) | [17](../editorial/history/000017.json) | 10 | 3 | 9 | 5 | 11 | 477 |
 | [A15](../editorial/reviews/silicon-in-use.json) | [18](../editorial/history/000018.json) | 11 | 3 | 9 | 5 | 13 | 466 |
+| [B01](../editorial/reviews/tiny-shuttle-records.json) | [19](../editorial/history/000019.json) | 15 | 0 | 10 | 5 | 12 | 451 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -156,3 +157,12 @@
 - 第 71、1330、1333 行。核对 GitHub 创建时间，[主仓库](https://api.github.com/repos/tropicsquare/tropic01)为 2020-10-27，[RTL 仓库](https://api.github.com/repos/tropicsquare/tropic01-rtl)为 2025-10-17。与量产公告分开。按[硬件说明](https://github.com/tropicsquare/tropic01-rtl)注明专有模块使用行为模型。
 - 第 1317、1403 行。[HUNITY 访谈](https://tinytapeout.com/news/interview-hunity/)记录实验方案。[AS2650 专访](https://wafer.space/news/tholin-feature)区分已上板的芯片和当轮提交。
 - 第 64、77、82、1913、1916、1934 行。复用 FSiC 与 FOSSi 条目。IHP 的场次数合计报告、讨论和工作坊。[Latch-Up](https://fossi-foundation.org/latch-up/2026) 采用基金会会后记录，开幕日到场信息归于账号本人。[Down Underflow](https://fossi-foundation.org/downunderflow/2026) 按官方两天日程与工作坊承办方回顾交叉确认，沿用 A11 记录的工作坊成果，不重复计数。
+
+## B01　Tiny Tapeout 批次与统计（1/3）
+
+校样 a41f1e58 核对了 14 个出处。
+
+- 第 40、148、518、548 行。按 [TT02 项目目录](https://tinytapeout.com/chips/tt02/)记 165 个投稿，[制造报告](https://zerotoasiccourse.com/post/tinytapeout02/)记 164 个纳入流片的设计。收费仅指 ChipIgnite 班车。11 月 23 日的公告确认延长征集至 12 月 2 日。
+- 第 50、150–153、908 行。对照[批次表](https://tinytapeout.com/chips/)与六份项目目录，分别记录承载班车、截止日和设计数。[TT06](https://tinytapeout.com/chips/tt06/) 于 1 月 30 日开放，2 月 2 日为发帖日。
+- 第 115、134、155、1057、1072 行。[美国工作坊](https://tinytapeout.com/news/usa-events/)约 250 人，[TT09 回顾](https://zerotoasiccourse.com/post/tinytapeout09/)称超过 250 人。参加者数与 369 个投稿分开，95% 为利用率。
+- 统计观察日为 2026-12-25。本批核对 6 个子批次与 6 个承载班车。设计数按子批次记录，承载班车不另计。

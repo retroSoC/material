@@ -3,3 +3,39 @@
   shuttle: tt01
   value: 152
   sources: [tt01-report, shuttle-list]
+
+- id: tt02-projects
+  measure: "submitted-projects"
+  shuttle: "tt02"
+  value: 165
+  sources: ["shuttle-list", "tt02-index"]
+
+- id: tt04-projects
+  measure: "submitted-projects"
+  shuttle: "tt04"
+  value: 143
+  sources: ["shuttle-list", "tt04-index"]
+
+- id: tt05-projects
+  measure: "submitted-projects"
+  shuttle: "tt05"
+  value: 174
+  sources: ["shuttle-list"]
+
+- id: tt06-projects
+  measure: "submitted-projects"
+  shuttle: "tt06"
+  value: 238
+  sources: ["shuttle-list"]
+
+- id: tt07-projects
+  measure: "submitted-projects"
+  shuttle: "tt07"
+  value: 120
+  sources: ["shuttle-list"]
+
+- id: tt09-projects
+  measure: "submitted-projects"
+  shuttle: "tt09"
+  value: 369
+  sources: ["shuttle-list", "tt09-report"]

@@ -333,4 +333,14 @@ export const previewLinks: Record<string, string[]> = {
   'item-be28a582fa58327a': ['tropic01', 'tropic-main-repo', 'tropic-rtl-repo'],
   'item-d2bcd6ff7a20ab2c': ['as2650', 'as2650-profile', 'as2650-news'],
   'item-41daff75287f22a3': ['down-underflow-sydney'],
+  // B01 · tiny-shuttle-records
+  'tt02-opens': ['tt02-opens'],
+  'tt06-opens': ['tt06-opens', 'tt06-call-news'],
+  'tt-usa-2024': ['tt-usa-2024', 'tt-usa-news'],
+  'tt02': ['tt02', 'ci-2211q', 'tt02-projects', 'tt02-closes', 'tt02-extended', 'tt02-delay-news', 'tt02-fab-news'],
+  'tt04': ['tt04', 'ci-2309', 'tt04-projects', 'tt04-closes'],
+  'tt05': ['tt05', 'ci-2311', 'tt05-projects', 'tt05-closes'],
+  'tt06': ['tt06', 'ci-2404', 'tt06-projects', 'tt06-closes'],
+  'tt07': ['tt07', 'ci-2406', 'tt07-projects', 'tt07-closes'],
+  'tt09': ['tt09', 'ci-2411', 'tt09-projects', 'tt09-closes', 'tt09-design-news'],
 };

@@ -1,0 +1,900 @@
+{
+  "sequence": 19,
+  "previous": "a2712ec39e68eb25cea9ada0d53e110e512840f607dc41f19f65eb8b23f0c812",
+  "createdAt": "2026-12-25T02:37:53.747Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tiny-shuttle-records",
+          "data": {
+            "sources": [
+              {
+                "id": "tt06-note",
+                "name": {
+                  "zh": "Matthew Venn 介绍 TT06 新接口",
+                  "en": "Matthew Venn introduces the new TT06 interfaces"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://x.com/matthewvenn",
+                "url": "https://x.com/matthewvenn/status/1753403960537309393",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-02-02",
+                "lines": [
+                  "50",
+                  "908-910"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-mention",
+                "name": {
+                  "zh": "社区转发 TT02 征集消息",
+                  "en": "Community notice of the TT02 call"
+                },
+                "author": "@bovensiepen",
+                "authorUrl": "https://x.com/bovensiepen",
+                "url": "https://x.com/bovensiepen/status/1590499458466226176",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2022-11-10",
+                "lines": [
+                  "518-520"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-extension",
+                "name": {
+                  "zh": "TT02 延长投稿期",
+                  "en": "Extended deadline for TT02"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://x.com/matthewvenn",
+                "url": "https://x.com/matthewvenn/status/1595379472802398213",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2022-11-23",
+                "lines": [
+                  "548-550"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-index",
+                "name": {
+                  "zh": "TT02 项目目录与批次资料",
+                  "en": "TT02 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt02/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "40",
+                  "148"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt04-index",
+                "name": {
+                  "zh": "TT04 项目目录与批次资料",
+                  "en": "TT04 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt04/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "150"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt05-index",
+                "name": {
+                  "zh": "TT05 项目目录与批次资料",
+                  "en": "TT05 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt05/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "151"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt06-index",
+                "name": {
+                  "zh": "TT06 项目目录与批次资料",
+                  "en": "TT06 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt06/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "50",
+                  "152"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt07-index",
+                "name": {
+                  "zh": "TT07 项目目录与批次资料",
+                  "en": "TT07 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt07/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "153"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt09-index",
+                "name": {
+                  "zh": "TT09 项目目录与批次资料",
+                  "en": "TT09 project directory and shuttle details"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt09/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "115",
+                  "155",
+                  "1057-1059"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt02-manufacture",
+                "name": {
+                  "zh": "TT02 提交制造记录",
+                  "en": "TT02 manufacturing submission report"
+                },
+                "author": "Zero to ASIC",
+                "url": "https://zerotoasiccourse.com/post/tinytapeout02/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-01-02",
+                "lines": [
+                  "40",
+                  "148"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt09-report",
+                "name": {
+                  "zh": "TT09 投稿与利用率报告",
+                  "en": "TT09 submissions and utilization"
+                },
+                "author": "Zero to ASIC",
+                "url": "https://zerotoasiccourse.com/post/tinytapeout09/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-11-15",
+                "lines": [
+                  "115",
+                  "1057-1059"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-usa-report",
+                "name": {
+                  "zh": "美国三地的 Tiny Tapeout 工作坊",
+                  "en": "Tiny Tapeout workshops at three US venues"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/usa-events/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-11-10",
+                "lines": [
+                  "134",
+                  "1072-1074"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt02-opens",
+                "title": {
+                  "zh": "Tiny Tapeout 第二批开放投稿",
+                  "en": "Tiny Tapeout opens its second call"
+                },
+                "summary": {
+                  "zh": "官方批次表把开放日列为 11 月 9 日。次日，Daniel Bovensiepen 在社区分享了征集消息。",
+                  "en": "The official register gives November 9 as the opening date. Daniel Bovensiepen shared the call with the community the next day."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2022-11-09",
+                "entity": "tiny-platform",
+                "shuttle": "tt02",
+                "sources": [
+                  "shuttle-list",
+                  "tt02-index",
+                  "tt02-mention"
+                ]
+              },
+              {
+                "id": "tt02-extended",
+                "title": {
+                  "zh": "Matthew Venn 宣布延长 TT02 投稿期",
+                  "en": "Matthew Venn announces a TT02 extension"
+                },
+                "summary": {
+                  "zh": "新截止日期为 12 月 2 日。公告中的剩余名额是当时的快照。",
+                  "en": "The new deadline was December 2. The remaining capacity in the announcement reflected availability at the time."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2022-11-23",
+                "entity": "tiny-platform",
+                "shuttle": "tt02",
+                "sources": [
+                  "tt02-extension",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt02-closes",
+                "title": {
+                  "zh": "TT02 截止投稿，目录记录 165 个项目",
+                  "en": "TT02 closes with 165 projects in the register"
+                },
+                "summary": {
+                  "zh": "项目目录统计了 165 个投稿。制造报告另称，团队在 12 月通过付费的 ChipIgnite 班车提交了 164 个设计。",
+                  "en": "The directory counts 165 submitted projects. A separate report says the team sent 164 designs for fabrication in December through the paid ChipIgnite shuttle."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2022-12-02",
+                "entity": "tiny-platform",
+                "shuttle": "tt02",
+                "sources": [
+                  "shuttle-list",
+                  "tt02-index",
+                  "tt02-manufacture"
+                ]
+              },
+              {
+                "id": "tt04-closes",
+                "title": {
+                  "zh": "TT04 收到来自 30 多个国家的投稿",
+                  "en": "TT04 receives projects from more than 30 countries"
+                },
+                "summary": {
+                  "zh": "项目页列出 143 个项目，所有项目合计构建时间为 8.6 小时。",
+                  "en": "The project page lists 143 projects and reports a combined build time of 8.6 hours."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2023-09-08",
+                "entity": "tiny-platform",
+                "shuttle": "tt04",
+                "sources": [
+                  "shuttle-list",
+                  "tt04-index"
+                ]
+              },
+              {
+                "id": "tt05-closes",
+                "title": {
+                  "zh": "TT05 投稿截止",
+                  "en": "Submissions close for TT05"
+                },
+                "summary": {
+                  "zh": "这一批于 9 月 11 日启动，批次表列出 174 个设计，采用 SkyWater 130 nm 工艺。",
+                  "en": "The run opened on September 11. The register lists 174 designs for this run on SkyWater’s 130 nm process."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2023-11-04",
+                "entity": "tiny-platform",
+                "shuttle": "tt05",
+                "sources": [
+                  "shuttle-list",
+                  "tt05-index"
+                ]
+              },
+              {
+                "id": "tt06-opens",
+                "title": {
+                  "zh": "TT06 开放数字与混合信号设计投稿",
+                  "en": "TT06 opens to digital and mixed-signal designs"
+                },
+                "summary": {
+                  "zh": "项目页记录的开放日是 1 月 30 日。Matthew Venn 于 2 月 2 日发帖介绍了电源门控、混合信号支持和模拟引脚。",
+                  "en": "The project page gives January 30 as the opening date. On February 2, Matthew Venn described power gating, mixed-signal support and analog pins."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2024-01-30",
+                "entity": "tiny-platform",
+                "shuttle": "tt06",
+                "sources": [
+                  "shuttle-list",
+                  "tt06-index",
+                  "tt06-note"
+                ]
+              },
+              {
+                "id": "tt06-closes",
+                "title": {
+                  "zh": "TT06 截止投稿，收录 238 个设计",
+                  "en": "TT06 closes with 238 designs"
+                },
+                "summary": {
+                  "zh": "批次表列出 238 个设计。项目页还记载团队在同年 11 月收到了芯片。",
+                  "en": "The register lists 238 designs. The project page also records receipt of the chips in November of that year."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2024-04-19",
+                "entity": "tiny-platform",
+                "shuttle": "tt06",
+                "sources": [
+                  "shuttle-list",
+                  "tt06-index"
+                ]
+              },
+              {
+                "id": "tt07-closes",
+                "title": {
+                  "zh": "TT07 截止投稿，收录 120 个设计",
+                  "en": "TT07 closes with 120 designs"
+                },
+                "summary": {
+                  "zh": "这一批从 4 月 22 日开始征集，团队在同年 11 月收到芯片。",
+                  "en": "The call opened on April 22. The team received the chips that November."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2024-06-01",
+                "entity": "tiny-platform",
+                "shuttle": "tt07",
+                "sources": [
+                  "shuttle-list",
+                  "tt07-index"
+                ]
+              },
+              {
+                "id": "tt-usa-2024",
+                "title": {
+                  "zh": "Tiny Tapeout 回顾美国三地工作坊",
+                  "en": "Tiny Tapeout reviews workshops at three US venues"
+                },
+                "summary": {
+                  "zh": "团队报告约 250 人参加了 Hackaday Supercon、加州大学圣迭戈分校和斯坦福大学的活动。另一篇回顾称参加者超过 250 人。",
+                  "en": "The team reported about 250 participants across Hackaday Supercon, UC San Diego and Stanford. Another account put attendance at over 250."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2024-11-10",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-usa-report",
+                  "tt09-report"
+                ]
+              },
+              {
+                "id": "tt09-closes",
+                "title": {
+                  "zh": "TT09 收到来自 21 个国家的 369 个设计",
+                  "en": "TT09 receives 369 designs from 21 countries"
+                },
+                "summary": {
+                  "zh": "11 月 15 日的回顾给出 95% 的利用率。投稿项目数与美国工作坊的参加人数分别统计。",
+                  "en": "A November 15 report put utilization at 95%. It counted design submissions separately from US workshop attendees."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2024-11-10",
+                "entity": "tiny-platform",
+                "shuttle": "tt09",
+                "sources": [
+                  "shuttle-list",
+                  "tt09-index",
+                  "tt09-report"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt02-delay-news",
+                "title": {
+                  "zh": "TT02 将投稿截止日推迟到 12 月 2 日",
+                  "en": "TT02 moves its deadline to December 2"
+                },
+                "summary": {
+                  "zh": "Matthew Venn 在征集期间公布了新的截止日期，后来的官方批次表也采用这个日期。",
+                  "en": "Matthew Venn announced the new date during the call. The official register later recorded the same deadline."
+                },
+                "source": "tt02-extension",
+                "events": [
+                  "tt02-extended"
+                ]
+              },
+              {
+                "id": "tt02-fab-news",
+                "title": {
+                  "zh": "TT02 报告送交制造的设计数量",
+                  "en": "TT02 reports how many designs went to fabrication"
+                },
+                "summary": {
+                  "zh": "制造报告列出 164 个纳入流片的设计。Tiny Tapeout 目录的 165 个项目按投稿口径统计。",
+                  "en": "The report lists 164 designs included in the tapeout. The 165 projects in the Tiny Tapeout directory count submissions."
+                },
+                "source": "tt02-manufacture",
+                "events": [
+                  "tt02-closes"
+                ]
+              },
+              {
+                "id": "tt06-call-news",
+                "title": {
+                  "zh": "Tiny Tapeout 为 TT06 增加模拟引脚",
+                  "en": "Tiny Tapeout adds analog pins for TT06"
+                },
+                "summary": {
+                  "zh": "Matthew Venn 介绍了这一批新增的混合信号支持和面向所有设计的电源门控。",
+                  "en": "Matthew Venn outlined new mixed-signal support and power gating for every design on the run."
+                },
+                "source": "tt06-note",
+                "events": [
+                  "tt06-opens"
+                ]
+              },
+              {
+                "id": "tt-usa-news",
+                "title": {
+                  "zh": "三地工作坊让参与者亲手提交芯片设计",
+                  "en": "Workshops at three US venues let participants submit chip designs"
+                },
+                "summary": {
+                  "zh": "团队称约有 250 人参加活动。仅帕萨迪纳一站的 40 名参加者就提交了超过 60 项设计。",
+                  "en": "The team estimated total attendance at about 250. In Pasadena alone, 40 attendees submitted over 60 designs."
+                },
+                "source": "tt-usa-report",
+                "events": [
+                  "tt-usa-2024"
+                ]
+              },
+              {
+                "id": "tt09-design-news",
+                "title": {
+                  "zh": "TT09 的利用率达到 95%",
+                  "en": "TT09 reaches 95% utilization"
+                },
+                "summary": {
+                  "zh": "Zero to ASIC 统计了来自 21 个国家的 369 个设计，并介绍美国工作坊对征集活动的帮助。",
+                  "en": "Zero to ASIC counted 369 designs from 21 countries and described how workshops in the US helped bring in submissions."
+                },
+                "source": "tt09-report",
+                "events": [
+                  "tt09-closes",
+                  "tt-usa-2024"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ci-2211q",
+                "name": "CI-2211Q",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt02-index"
+                ]
+              },
+              {
+                "id": "tt02",
+                "name": "TT02",
+                "parent": "ci-2211q",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt02-index"
+                ]
+              },
+              {
+                "id": "ci-2309",
+                "name": "CI-2309",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt04-index"
+                ]
+              },
+              {
+                "id": "tt04",
+                "name": "TT04",
+                "parent": "ci-2309",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt04-index"
+                ]
+              },
+              {
+                "id": "ci-2311",
+                "name": "CI-2311",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt05-index"
+                ]
+              },
+              {
+                "id": "tt05",
+                "name": "TT05",
+                "parent": "ci-2311",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt05-index"
+                ]
+              },
+              {
+                "id": "ci-2404",
+                "name": "CI-2404",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt06-index"
+                ]
+              },
+              {
+                "id": "tt06",
+                "name": "TT06",
+                "parent": "ci-2404",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt06-index"
+                ]
+              },
+              {
+                "id": "ci-2406",
+                "name": "CI-2406",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt07-index"
+                ]
+              },
+              {
+                "id": "tt07",
+                "name": "TT07",
+                "parent": "ci-2406",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt07-index"
+                ]
+              },
+              {
+                "id": "ci-2411",
+                "name": "CI-2411",
+                "status": "host",
+                "sources": [
+                  "shuttle-list",
+                  "tt09-index"
+                ]
+              },
+              {
+                "id": "tt09",
+                "name": "TT09",
+                "parent": "ci-2411",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt09-index"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt02-projects",
+                "shuttle": "tt02",
+                "measure": "submitted-projects",
+                "value": 165,
+                "sources": [
+                  "shuttle-list",
+                  "tt02-index"
+                ]
+              },
+              {
+                "id": "tt04-projects",
+                "shuttle": "tt04",
+                "measure": "submitted-projects",
+                "value": 143,
+                "sources": [
+                  "shuttle-list",
+                  "tt04-index"
+                ]
+              },
+              {
+                "id": "tt05-projects",
+                "shuttle": "tt05",
+                "measure": "submitted-projects",
+                "value": 174,
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt06-projects",
+                "shuttle": "tt06",
+                "measure": "submitted-projects",
+                "value": 238,
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt07-projects",
+                "shuttle": "tt07",
+                "measure": "submitted-projects",
+                "value": 120,
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt09-projects",
+                "shuttle": "tt09",
+                "measure": "submitted-projects",
+                "value": 369,
+                "sources": [
+                  "shuttle-list",
+                  "tt09-report"
+                ]
+              }
+            ],
+            "geography": []
+          },
+          "wiki": {
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "tiny-shuttle-records",
+          "base": 0,
+          "versions": {
+            "facts": "fc1b005b1b5b5eb7e7fa21dc3c121fb4400b84e151d5820769f2af15d4f25bcd",
+            "zh": "54f087a26d522c406445b914af140f9c1fe90d24f0ff2925b5489cbd70674042",
+            "en": "51e248e3081e5fce9eecfedc47247b81d1c6e4e91b36eeee7ae0704a5ec597e0",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T02:37:44Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt06-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/matthewvenn"
+            },
+            {
+              "id": "tt02-mention",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/bovensiepen"
+            },
+            {
+              "id": "tt02-extension",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/matthewvenn"
+            },
+            {
+              "id": "tt02-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt04-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt05-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt07-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt09-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt02-manufacture",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt09-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-usa-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "B01 校样 a41f1e58。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。逐批核对六份目录、班车和投稿数。TT02 的 165 个投稿与 164 个纳入流片的设计分别归因，TT06 发帖日期与征集日分开，TT09 工作坊参加人数不计入设计数。"
+        }
+      }
+    ],
+    "reason": "B01 校样 a41f1e58 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "e7cc9a09fbf4782b90759ae0c34b6b4197833f5d82bf7e45212fec490cfbc849"
+}

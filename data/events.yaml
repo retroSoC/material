@@ -1924,3 +1924,124 @@
   sources: ["fsic-ljubljana"]
   end: "2026-07-08"
   milestone: true
+
+- id: tt02-opens
+  on: "2022-11-09"
+  kind: "opening"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"Tiny Tapeout 第二批开放投稿","en":"Tiny Tapeout opens its second call"}
+  summary:
+    zh: "官方批次表把开放日列为 11 月 9 日。次日，Daniel Bovensiepen 在社区分享了征集消息。"
+    en: "The official register gives November 9 as the opening date. Daniel Bovensiepen shared the call with the community the next day."
+  sources: ["shuttle-list", "tt02-index", "tt02-mention"]
+  milestone: true
+  shuttle: "tt02"
+
+- id: tt02-extended
+  on: "2022-11-23"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"Matthew Venn 宣布延长 TT02 投稿期","en":"Matthew Venn announces a TT02 extension"}
+  summary:
+    zh: "新截止日期为 12 月 2 日。公告中的剩余名额是当时的快照。"
+    en: "The new deadline was December 2. The remaining capacity in the announcement reflected availability at the time."
+  sources: ["tt02-extension", "shuttle-list"]
+  shuttle: "tt02"
+
+- id: tt02-closes
+  on: "2022-12-02"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT02 截止投稿，目录记录 165 个项目","en":"TT02 closes with 165 projects in the register"}
+  summary:
+    zh: "项目目录统计了 165 个投稿。制造报告另称，团队在 12 月通过付费的 ChipIgnite 班车提交了 164 个设计。"
+    en: "The directory counts 165 submitted projects. A separate report says the team sent 164 designs for fabrication in December through the paid ChipIgnite shuttle."
+  sources: ["shuttle-list", "tt02-index", "tt02-manufacture"]
+  shuttle: "tt02"
+
+- id: tt04-closes
+  on: "2023-09-08"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT04 收到来自 30 多个国家的投稿","en":"TT04 receives projects from more than 30 countries"}
+  summary:
+    zh: "项目页列出 143 个项目，所有项目合计构建时间为 8.6 小时。"
+    en: "The project page lists 143 projects and reports a combined build time of 8.6 hours."
+  sources: ["shuttle-list", "tt04-index"]
+  shuttle: "tt04"
+
+- id: tt05-closes
+  on: "2023-11-04"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT05 投稿截止","en":"Submissions close for TT05"}
+  summary:
+    zh: "这一批于 9 月 11 日启动，批次表列出 174 个设计，采用 SkyWater 130 nm 工艺。"
+    en: "The run opened on September 11. The register lists 174 designs for this run on SkyWater’s 130 nm process."
+  sources: ["shuttle-list", "tt05-index"]
+  shuttle: "tt05"
+
+- id: tt06-opens
+  on: "2024-01-30"
+  kind: "opening"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT06 开放数字与混合信号设计投稿","en":"TT06 opens to digital and mixed-signal designs"}
+  summary:
+    zh: "项目页记录的开放日是 1 月 30 日。Matthew Venn 于 2 月 2 日发帖介绍了电源门控、混合信号支持和模拟引脚。"
+    en: "The project page gives January 30 as the opening date. On February 2, Matthew Venn described power gating, mixed-signal support and analog pins."
+  sources: ["shuttle-list", "tt06-index", "tt06-note"]
+  milestone: true
+  shuttle: "tt06"
+
+- id: tt06-closes
+  on: "2024-04-19"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT06 截止投稿，收录 238 个设计","en":"TT06 closes with 238 designs"}
+  summary:
+    zh: "批次表列出 238 个设计。项目页还记载团队在同年 11 月收到了芯片。"
+    en: "The register lists 238 designs. The project page also records receipt of the chips in November of that year."
+  sources: ["shuttle-list", "tt06-index"]
+  shuttle: "tt06"
+
+- id: tt07-closes
+  on: "2024-06-01"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT07 截止投稿，收录 120 个设计","en":"TT07 closes with 120 designs"}
+  summary:
+    zh: "这一批从 4 月 22 日开始征集，团队在同年 11 月收到芯片。"
+    en: "The call opened on April 22. The team received the chips that November."
+  sources: ["shuttle-list", "tt07-index"]
+  shuttle: "tt07"
+
+- id: tt-usa-2024
+  on: "2024-11-10"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"Tiny Tapeout 回顾美国三地工作坊","en":"Tiny Tapeout reviews workshops at three US venues"}
+  summary:
+    zh: "团队报告约 250 人参加了 Hackaday Supercon、加州大学圣迭戈分校和斯坦福大学的活动。另一篇回顾称参加者超过 250 人。"
+    en: "The team reported about 250 participants across Hackaday Supercon, UC San Diego and Stanford. Another account put attendance at over 250."
+  sources: ["tt-usa-report", "tt09-report"]
+
+- id: tt09-closes
+  on: "2024-11-10"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT09 收到来自 21 个国家的 369 个设计","en":"TT09 receives 369 designs from 21 countries"}
+  summary:
+    zh: "11 月 15 日的回顾给出 95% 的利用率。投稿项目数与美国工作坊的参加人数分别统计。"
+    en: "A November 15 report put utilization at 95%. It counted design submissions separately from US workshop attendees."
+  sources: ["shuttle-list", "tt09-index", "tt09-report"]
+  shuttle: "tt09"

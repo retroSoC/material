@@ -4103,3 +4103,114 @@
     zh: "Baragona 称约 30 名高中生将设计送交制造，DeepAI 为部分开放芯片提供名额。人数是估计值，未据此推算芯片数量。"
     en: "Baragona said about 30 high school students sent designs for fabrication and DeepAI sponsored slots for open chips. The figure estimates participants and is not a chip count."
   sources: ["ws3-students-post"]
+
+- id: rafique-internship
+  on: "2021-05-19"
+  kind: "release"
+  entity: "fossi"
+  topics: ["education", "community"]
+  title: {"zh":"UIT 大学祝贺 Zeeshan Rafique 入选暑期编程项目","en":"UIT University congratulates Zeeshan Rafique on his summer project"}
+  summary:
+    zh: "校方公布 Rafique 入选 2021 年 Google Summer of Code 并将与 FOSSi 基金会合作。后续文章介绍了 SERV 乘除法扩展项目。"
+    en: "The university announced Rafique’s selection for Google Summer of Code 2021 with the FOSSi Foundation. A later article described his project on multiplication and division support for SERV."
+  sources: ["rafique-internship-post", "rafique-serv"]
+
+- id: chipathon-call-2022
+  on: "2022-03-20"
+  kind: "opening"
+  entity: "ieee-sscs"
+  topics: ["education", "community"]
+  title: {"zh":"IEEE SSCS 征集 2022 年 PICO Chipathon 提案","en":"IEEE SSCS calls for 2022 PICO Chipathon proposals"}
+  summary:
+    zh: "学会邀请初学者、爱好者和有经验的导师参与，表示将根据设计提案的质量遴选参加者。"
+    en: "The society invited beginners, enthusiasts and experienced mentors and said selection would depend on the quality of design proposals."
+  sources: ["chipathon-call-2022-post", "pico-timeline"]
+
+- id: ac3e-code-chip
+  on: "2023-05-09"
+  kind: "results"
+  entity: "ac3e"
+  topics: ["education", "community"]
+  title: {"zh":"智利团队公布 Code-a-Chip 获奖消息","en":"Chilean team reports a Code-a-Chip award"}
+  summary:
+    zh: "校方介绍了 AC3E 团队面向集成功率电子电路的设计自动化方案。日期为分享消息的时间。"
+    en: "The university highlighted AC3E’s work on automating integrated power electronics design. The date marks the announcement."
+  sources: ["ac3e-code-chip-post", "ac3e-award"]
+
+- id: fsic-2023
+  on: "2023-07-10"
+  kind: "launch"
+  entity: "fsic"
+  topics: ["education", "community"]
+  title: {"zh":"巴黎索邦大学举行 2023 年自由硅会议","en":"Sorbonne University hosts the 2023 Free Silicon Conference"}
+  summary:
+    zh: "7 月 10 日至 12 日的会议讨论开放的数字和模拟芯片工具。Thomas Benz 在首日介绍了 Iguana 的综合流程。"
+    en: "The July 10 to 12 meeting covered open digital and analog design tools. Thomas Benz presented the Iguana synthesis flow on the first day."
+  sources: ["fsic-2023-post", "fsic-paris-2023", "fsic-paris-notice"]
+  end: "2023-07-12"
+
+- id: chipignite-university
+  on: "2023-09-02"
+  kind: "release"
+  entity: "efabless"
+  topics: ["education", "community"]
+  title: {"zh":"Efabless 介绍面向高校的 chipIgnite 计划","en":"Efabless presents its chipIgnite University Program"}
+  summary:
+    zh: "团队分享计划介绍视频，邀请高校教师了解芯片制造实践机会。"
+    en: "The team shared a program video inviting university faculty to explore hands-on chip fabrication."
+  sources: ["chipignite-university-post"]
+
+- id: copenhagen-outreach
+  on: "2023-11-10"
+  kind: "release"
+  entity: "martin-schoeberl"
+  topics: ["education", "community"]
+  title: {"zh":"Martin Schoeberl 在哥本哈根推广 Tiny Tapeout","en":"Martin Schoeberl promotes Tiny Tapeout in Copenhagen"}
+  summary:
+    zh: "Schoeberl 回顾了自己在 Digital Tech Summit 期间介绍 Tiny Tapeout 的经历。"
+    en: "Schoeberl reported promoting Tiny Tapeout at the Digital Tech Summit."
+  sources: ["copenhagen-outreach-post"]
+
+- id: basilisk-ssh
+  on: "2024-06-25"
+  kind: "results"
+  entity: "basilisk"
+  topics: ["education", "processor"]
+  title: {"zh":"Basilisk 报告获得 SSH-SoC 听众投票认可","en":"Basilisk presentation wins an SSH-SoC audience vote"}
+  summary:
+    zh: "据 PULP 团队介绍，DAC 2024 期间的 SSH-SoC 活动听众将介绍 Basilisk 的报告选为最佳研究报告。"
+    en: "PULP reported that attendees of the SSH-SoC event at DAC 2024 voted the Basilisk talk best research presentation."
+  sources: ["basilisk-ssh-post"]
+
+- id: first-chip-webinar
+  on: "2024-08-07"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"社区分享 Tiny Tapeout 入门讲座视频","en":"Community member shares a Tiny Tapeout introductory webinar"}
+  summary:
+    zh: "@goufpeera2 转发了面向首个芯片设计的线上讲座。日期为分享视频的时间。"
+    en: "@goufpeera2 linked to a webinar about building a first chip. The date is when the video was shared."
+  sources: ["first-chip-webinar-post"]
+
+- id: rvce-course
+  on: "2025-09-22"
+  kind: "release"
+  entity: "rvce-icas"
+  topics: ["education", "fabrication"]
+  title: {"zh":"COE-ICAS 回顾 17 项学生设计","en":"COE-ICAS reviews 17 student designs"}
+  summary:
+    zh: "协调人列出 17 项设计，其中两项归在已取消的 TT10。清单不能证明 17 次流片都已完成。"
+    en: "The coordinator listed 17 designs, including two under the canceled TT10 run. The list does not establish 17 completed tapeouts."
+  sources: ["rvce-recap", "shuttle-list", "rvce-mbist"]
+
+- id: chiffre-class
+  on: "2025-11-24"
+  kind: "release"
+  entity: "pulp-platform"
+  topics: ["education", "processor"]
+  title: {"zh":"PULP 展示学生芯片 Chiffre","en":"PULP presents the Chiffre student chip"}
+  summary:
+    zh: "团队称学生以 Croc 为基础增加了透明 SPI 外设。项目得到 FMD-QNC 支持。"
+    en: "The team said the students added a transparent SPI peripheral to Croc with support from FMD-QNC."
+  sources: ["chiffre-class-post", "croc-source"]

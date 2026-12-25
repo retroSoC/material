@@ -27,6 +27,8 @@ describe('bilingual browsing', () => {
     expect(find('timeline', 'year=2024')).not.toContain('riscv-start');
     expect(source(reports.at(-1)!.source).published).toBeUndefined();
     expect(find('news', 'year=undated')).toEqual(['yanqihu-silicon', 'ics55-news']);
+    expect(source('rvce-recap').published).toBe('2025-09-22');
+    expect(find('news', 'year=2025')).toContain('rvce-course-news');
     expect(find('timeline', 'year=2025')).toContain('ics55-release');
     expect(find('news', 'year=2025')).not.toContain('ics55-news');
   });

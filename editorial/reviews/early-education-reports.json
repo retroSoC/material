@@ -1,0 +1,213 @@
+{
+  "batch": "early-education-reports",
+  "base": 42,
+  "versions": {
+    "facts": "ba301c8a93d3b3f2628c370241784358cfc64763ffd29005a202ecfdadf86881",
+    "zh": "88b46883d8baad83c8cfff50a8d000a271f316c161822f52933df449408333c8",
+    "en": "b55543588bb8a03f9c5943a797f8bcd6a24d0f5353354141e85cdbb9fa54d74c",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T10:05:58Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "rafique-serv",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-paris-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-paris-notice",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "rafique-internship-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/UITUniversity"
+    },
+    {
+      "id": "chipathon-call-2022-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/SSCSociety"
+    },
+    {
+      "id": "ac3e-code-chip-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://ac3e.usm.cl/equipo-ac3e-gana-competencia-de-circuitos-integrados-ieee-sscs-code-a-chip-y-asistira-a-reconocida-conferencia-de-microelectronica-en-japon/"
+    },
+    {
+      "id": "fsic-2023-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "chipignite-university-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "copenhagen-outreach-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop"
+    },
+    {
+      "id": "basilisk-ssh-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "first-chip-webinar-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/goufpeera2"
+    },
+    {
+      "id": "chiffre-class-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/pulp_platform"
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pico-timeline",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ac3e-award",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-2022-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "antmicro-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "efabless-tt-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "closure-press",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipfoundry-release",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dtu-workshop-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "schoeberl-chisel",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop"
+    },
+    {
+      "id": "basilisk-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+    },
+    {
+      "id": "basilisk-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rvce-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist"
+    },
+    {
+      "id": "rvce-mbist",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pulp-background",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "croc-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D11 校样 892db7a0。按维护者授权复核并自动批准。仅补齐 RVCE 回顾出处的第 136、1174–1176 行，保留第 1996 行身份索引。发布日期依据原记录和活动编号按新加坡时间核为 2025 年 9 月 22 日。第 42 版未单独上线。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+}

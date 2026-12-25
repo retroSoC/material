@@ -662,4 +662,15 @@ export const previewLinks: Record<string, string[]> = {
   'item-fbe63ab38be127f4': ['kianv-linux-ws02', 'kianv-linux-ws02-news'],
   'ws3-students': ['ws3-students', 'ws3-students-news'],
   'item-0a39fee4bdf570e2': ['stealthv-ws03'],
+  // D11 · early-education-reports
+  'item-0ea473f29d2bd0df': ['rafique-internship'],
+  'chipathon-call-2022': ['chipathon-call-2022', 'chipathon-call-2022-news'],
+  'item-06c9ed3d58ec4277': ['ac3e-code-chip'],
+  'fsic-2023': ['fsic-2023', 'fsic-2023-news'],
+  'item-5fd7d389f1c1ac20': ['chipignite-university'],
+  'item-5a1eba07074eef8a': ['copenhagen-outreach'],
+  'item-b39d8c6c11764617': ['basilisk-ssh', 'basilisk-ssh-news'],
+  'item-5b60db0686e7f478': ['first-chip-webinar'],
+  'rvce-course': ['rvce-course', 'rvce-course-news'],
+  'item-8327834abc0ef5a5': ['chiffre-class'],
 };

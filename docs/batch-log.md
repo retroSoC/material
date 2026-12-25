@@ -9,7 +9,7 @@
 | [A03](../editorial/reviews/flows-silicon.json) | [5](../editorial/history/000005.json) | 15 | 6 | 9 | 8 | 15 | 636 |
 | [A04](../editorial/reviews/open-processes.json) | [6](../editorial/history/000006.json) | 13 | 4 | 7 | 6 | 13 | 623 |
 | [A05](../editorial/reviews/measured-silicon.json) | [7](../editorial/history/000007.json) | 14 | 5 | 12 | 7 | 13 | 609 |
-| [A06](../editorial/reviews/shuttle-transitions.json) | [8](../editorial/history/000008.json) | 19 | 4 | 7 | 5 | 15 | 590 |
+| [A06](../editorial/reviews/shuttle-transitions.json) | [9](../editorial/history/000009.json) | 19 | 4 | 12 | 5 | 15 | 590 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -66,7 +66,7 @@
 
 ## A06　流片服务与平台变动 · 2021–2025（1/2）
 
-校样 949107ad 核对了 18 个出处。
+校样 9d5d3943 核对了 18 个出处。[版本 8](../editorial/history/000008.json) 在提交 PR 前经独立审查发现收件表跨年筛选问题。版本 9 将后六次收件逐条建档，两种语言均按实际年份显示。版本 8 未单独部署。
 
 - 第 53、127、934 行。[IHP 的收件表](https://ihp-open-ip.readthedocs.io/)列出七个收件日。它们是设计提交节点，不能据此认定已制造或回片。第 467 行按 [Antmicro 原文](https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle)记录软件工具支持。
 - 第 59、1346 行及九条社区动态。按 [Tiny Tapeout 当时的公告](https://www.tinytapeout.com/news/efabless-shutsdown/)与[后续登记表](https://tinytapeout.com/chips/)区分暂停和取消。核对八个 X 帖子的公开作者链接与原文，以及一条 LinkedIn 原帖。账号仅按公开署名归因，不推断作者的地理位置，不把转发视为独立的关停证明。

@@ -70,3 +70,19 @@ it('does not accept a duplicate access assessment or a source with no provenance
   disclosure.layers.push(disclosure.layers[0]);
   expect(() => validateArchive(data)).toThrow('duplicate layer');
 });
+
+it('lists each IHP intake once in its actual year in both languages', () => {
+  for (const lang of ['zh', 'en'] as const) {
+    for (const [year, expected] of [
+      ['2024', ['2024-05-10', '2024-11-11', '2024-11-22']],
+      ['2025', ['2025-04-07', '2025-05-09', '2025-07-18', '2025-09-14']],
+    ] as const) {
+      const filter = new URLSearchParams({ year, project: 'ihp-free-mpw' });
+      const dates = listing('timeline', lang)
+        .filter((row) => matches(row.meta, filter) && 'on' in row.item && row.item.sources.includes('ihp-mpw-intake'))
+        .map((row) => row.date)
+        .sort();
+      expect(dates).toEqual(expected);
+    }
+  }
+});

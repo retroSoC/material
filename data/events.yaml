@@ -814,12 +814,66 @@
   kind: "deadline"
   entity: "ihp-free-mpw"
   topics: ["fabrication", "education"]
-  title: {"zh":"IHP 后续六个收件节点","en":"Six further IHP intake dates"}
+  title: {"zh":"IHP SG13CMOS 免费班车收件","en":"IHP SG13CMOS free shuttle intake"}
   summary:
-    zh: "表中随后列出 2024 年 11 月 11 日、11 月 22 日和 2025 年 4 月 7 日、5 月 9 日、7 月 18 日、9 月 14 日。各日期分别对应一次收件。"
-    en: "The table lists separate intakes on November 11 and 22, 2024 and April 7, May 9, July 18 and September 14, 2025."
+    zh: "IHP 列出的本轮可用面积为 220 mm²。"
+    en: "IHP listed 220 mm² of available space for this intake."
   sources: ["ihp-mpw-intake"]
-  end: "2025-09-14"
+
+- id: ihp-intake-2024-11-22
+  on: "2024-11-22"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP SG13G2 免费班车收件","en":"IHP SG13G2 free shuttle intake"}
+  summary:
+    zh: "IHP 列出的本轮可用面积为 20 mm²。"
+    en: "IHP listed 20 mm² of available space for this intake."
+  sources: ["ihp-mpw-intake"]
+
+- id: ihp-intake-2025-04-07
+  on: "2025-04-07"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP SG13G2 免费班车收件","en":"IHP SG13G2 free shuttle intake"}
+  summary:
+    zh: "IHP 列出的本轮可用面积为 140 mm²。"
+    en: "IHP listed 140 mm² of available space for this intake."
+  sources: ["ihp-mpw-intake"]
+
+- id: ihp-intake-2025-05-09
+  on: "2025-05-09"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP SG13G2 免费班车收件","en":"IHP SG13G2 free shuttle intake"}
+  summary:
+    zh: "IHP 列出的本轮可用面积为 30 mm²。"
+    en: "IHP listed 30 mm² of available space for this intake."
+  sources: ["ihp-mpw-intake"]
+
+- id: ihp-intake-2025-07-18
+  on: "2025-07-18"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP SG13G2 免费班车收件","en":"IHP SG13G2 free shuttle intake"}
+  summary:
+    zh: "IHP 列出的本轮可用面积为 30 mm²。"
+    en: "IHP listed 30 mm² of available space for this intake."
+  sources: ["ihp-mpw-intake"]
+
+- id: ihp-intake-2025-09-14
+  on: "2025-09-14"
+  kind: "deadline"
+  entity: "ihp-free-mpw"
+  topics: ["fabrication", "education"]
+  title: {"zh":"IHP SG13CMOS 免费班车收件","en":"IHP SG13CMOS free shuttle intake"}
+  summary:
+    zh: "IHP 列出的本轮可用面积为 220 mm²。最终版图和设计文件在本日截止，初始申请须在 9 月 1 日之前提交。"
+    en: "IHP listed 220 mm² of available space for this intake. Final layouts and design files were due on this date, with initial requests required before September 1."
+  sources: ["ihp-mpw-intake"]
 
 - id: efabless-closure
   on: "2025-03"

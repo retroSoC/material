@@ -236,7 +236,7 @@ export const previewLinks: Record<string, string[]> = {
   'item-aec687f7e6075cd7': ['layout-code-study', 'layout-code-news'],
   // A06 · shuttle-transitions
   'ihp-first-tapein': ['ihp-free-mpw', 'ihp-first-tapein'],
-  'ihp-tapein-schedule': ['ihp-free-mpw', 'ihp-tapein-schedule'],
+  'ihp-tapein-schedule': ['ihp-free-mpw', 'ihp-tapein-schedule', 'ihp-intake-2024-11-22', 'ihp-intake-2025-04-07', 'ihp-intake-2025-05-09', 'ihp-intake-2025-07-18', 'ihp-intake-2025-09-14'],
   'item-9ffef59417f5be3e': ['software-shuttle', 'software-shuttle-report'],
   'efabless-closure': ['efabless', 'efabless-closure', 'shutdown-response', 'closure-report', 'closure-coverage'],
   'chipfoundry-acquisition': ['chipfoundry', 'chipfoundry-acquisition', 'acquisition-report'],

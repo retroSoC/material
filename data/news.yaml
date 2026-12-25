@@ -485,3 +485,51 @@
   summary:
     zh: "学生从本科一年级到博士阶段都有。校方报道，他们在学期末提交了自己的电路设计。"
     en: "Students ranged from first-year undergraduates to doctoral candidates. The university reported that they submitted their circuits at the end of the semester."
+
+- id: cornell-c2s2-news
+  source: "cornell-report"
+  events: ["cornell-chip-project"]
+  title: {"zh":"学生把芯片设计用于鸟类研究","en":"Students bring chip design to bird research"}
+  summary:
+    zh: "康奈尔校报介绍了本科生芯片团队与鸟类学研究者合作开发记录器的过程。"
+    en: "Cornell Chronicle described work by undergraduate chip designers and an ornithology researcher on a recording device."
+
+- id: chile-rv-news
+  source: "utfsm-report"
+  events: ["chile-riscv"]
+  title: {"zh":"智利的 RISC-V 项目从课堂走向芯片","en":"A Chilean RISC-V project connects coursework with silicon"}
+  summary:
+    zh: "文章介绍了处理器的指令集、制造流程和学校的体系结构课程。"
+    en: "The article covers the processor’s instruction set, the fabrication flow and the university’s architecture course."
+
+- id: croc-paper-news
+  source: "croc-paper"
+  events: ["croc-release", "mlem-tapeout"]
+  title: {"zh":"Croc 论文介绍教学芯片的可扩展设计","en":"Croc paper presents an extensible teaching platform"}
+  summary:
+    zh: "PULP 团队介绍了一个供学生理解和扩展的微控制器，以及相关的芯片实现工作。"
+    en: "The PULP team presented a microcontroller that students can study and extend, together with work on its physical implementation."
+
+- id: dtu-workshop-news
+  source: "dtu-workshop-report"
+  events: ["dtu-workshop"]
+  title: {"zh":"DTU 回顾首场 Tiny Tapeout 工作坊","en":"DTU looks back at its first Tiny Tapeout workshop"}
+  summary:
+    zh: "校方在活动四天后发布报道，介绍参与者如何在短时间内体验芯片设计。"
+    en: "Four days after the event, the university described how participants tried chip design in a short session."
+
+- id: ladib-news
+  source: "galileo-ladib"
+  events: ["ladib-2025"]
+  title: {"zh":"伽利略大学预告区域集成电路训练营","en":"Universidad Galileo announces a regional IC bootcamp"}
+  summary:
+    zh: "主办方描述了最终设计练习，以及未来参加 Tiny Tapeout 的可能性。"
+    en: "The organizers described the final design exercise and the possibility of a future Tiny Tapeout submission."
+
+- id: dtu-fsic-news
+  source: "dtu-course-slides"
+  events: ["dtu-soc"]
+  title: {"zh":"DTU 在 FSiC 介绍学生流片资源","en":"DTU shares resources for student tapeouts at FSiC"}
+  summary:
+    zh: "报告列出的方案包括 10 mm² 的设计面积和 100 颗封装芯片，费用为 15,000 美元，另列测试板。"
+    en: "The presentation lists 10 mm² of design space and 100 packaged chips for US$15,000, with a test board listed separately."

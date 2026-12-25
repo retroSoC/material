@@ -264,4 +264,14 @@ export const previewLinks: Record<string, string[]> = {
   'cmu-course': ['cmu-course', 'cmu-18224', 'cmu-spring-news'],
   'item-f7a20b59372a5692': ['stanford-vlsi', 'stanford-ee272b'],
   'item-55baa5c2514bf099': ['stanford-vlsi', 'stanford-ee372'],
+  // A09 · campus-silicon
+  'croc-release': ['croc', 'croc-release', 'croc-paper-news'],
+  'croc-course': ['croc-course', 'vlsi2-notice'],
+  'dtu-soc': ['dtu-soc', 'dtu-teaching', 'dtu-fsic-news'],
+  'dtu-workshop': ['dtu-workshop', 'dtu-workshop-news'],
+  'item-5585f78e2aff4bca': ['mlem-tapeout'],
+  'item-47259599b6d2305d': ['cornell-c2s2', 'cornell-chip-project', 'cornell-c2s2-news'],
+  'chile-riscv': ['utfsm-rv', 'chile-riscv', 'chile-rv-news', 'chile-repost'],
+  'item-eed75f50f868a191': ['hanyang-tiny-thesis'],
+  'item-bc41e8ea9bc85e07': ['ladib', 'ladib-2025', 'ladib-news'],
 };

@@ -1,0 +1,1 @@
+The team worked with Cornell’s ornithology lab to explore lightweight, low-power recording of bird calls. The university described how students used shared fabrication resources to send their designs to a foundry.

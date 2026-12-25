@@ -1,0 +1,984 @@
+{
+  "sequence": 12,
+  "previous": "fc4cf2914483b8e54682c55a7a20f407afac38d4ca6b31ad3a168786188564a3",
+  "createdAt": "2026-12-25T00:42:21.384Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "campus-silicon",
+          "data": {
+            "sources": [
+              {
+                "id": "croc-paper",
+                "name": {
+                  "zh": "Croc 微控制器平台论文",
+                  "en": "Croc microcontroller platform paper"
+                },
+                "author": "PULP Platform",
+                "url": "https://arxiv.org/abs/2502.05090",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-02-07",
+                "lines": [
+                  "58",
+                  "1217-1219"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "croc-source",
+                "name": {
+                  "zh": "Croc 项目与 MLEM 实现",
+                  "en": "Croc project and MLEM implementation"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/croc",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "968-970"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chile-repost",
+                "name": {
+                  "zh": "RISC-V International 分享智利项目",
+                  "en": "RISC-V International shares the Chilean project"
+                },
+                "author": "@risc_v",
+                "authorUrl": "https://riscv.org/",
+                "url": "https://x.com/risc_v/status/1847026300189397123",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-10-18",
+                "lines": [
+                  "1093-1095"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "croc-team-post",
+                "name": {
+                  "zh": "PULP 分享 Croc 论文",
+                  "en": "PULP shares the Croc paper"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1888849043662491929",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-10",
+                "lines": [
+                  "1220-1222"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "vlsi2-notice",
+                "name": {
+                  "zh": "PULP 公布 VLSI2 课程调整",
+                  "en": "PULP announces changes to VLSI2"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1892951137407438861",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-21",
+                "lines": [
+                  "1223-1225"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cornell-report",
+                "name": {
+                  "zh": "康奈尔大学报道学生芯片项目",
+                  "en": "Cornell reports on student silicon projects"
+                },
+                "author": "Cornell Chronicle",
+                "url": "https://news.cornell.edu/stories/2024/05/students-revive-classic-microchip-fabrication-open-source-tools",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-06",
+                "lines": [
+                  "1066-1068"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "utfsm-report",
+                "name": {
+                  "zh": "RISC-V International 介绍智利高校实践",
+                  "en": "RISC-V International on university projects in Chile"
+                },
+                "author": "RISC-V International",
+                "url": "https://riscv.org/blog/chiles-first-steps-with-risc-v-paving-the-way-for-technological-innovation/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2024-10-11",
+                "lines": [
+                  "1090-1092"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "dtu-course-slides",
+                "name": {
+                  "zh": "DTU 学生流片报告",
+                  "en": "Student tapeout at DTU"
+                },
+                "author": "Martin Schoeberl · DTU",
+                "url": "https://wiki.f-si.org/images/6/65/Student-tapeout-fsic2026.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-06",
+                "lines": [
+                  "78",
+                  "124",
+                  "1814-1816"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "dtu-project",
+                "name": {
+                  "zh": "DTU 教学芯片代码库",
+                  "en": "DTU course SoC repository"
+                },
+                "author": "DTU",
+                "url": "https://github.com/os-chip-design/dtu-soc-2026",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "dtu-workshop-report",
+                "name": {
+                  "zh": "DTU 芯片设计工作坊报道",
+                  "en": "DTU chip design workshop report"
+                },
+                "author": "DTU Compute",
+                "url": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-02-19",
+                "lines": [
+                  "121",
+                  "1322-1324"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "galileo-ladib",
+                "name": {
+                  "zh": "伽利略大学公布数字芯片训练营安排",
+                  "en": "Universidad Galileo announces the digital IC bootcamp"
+                },
+                "author": "Universidad Galileo",
+                "url": "https://www.galileo.edu/fisicc/historias-de-exito/ladib-ugalileo-co-organiza-bootcamp-internacional-acerca-de-diseno-circuitos-integrados/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-06-27",
+                "lines": [
+                  "1385-1387"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "hanyang-catalog",
+                "name": {
+                  "zh": "汉阳大学 Tiny Tapeout 学位论文目录",
+                  "en": "Hanyang University Tiny Tapeout thesis record"
+                },
+                "author": "韩国国会图书馆 · National Assembly Library",
+                "url": "https://dlps.nanet.go.kr/search/searchInnerList.do?bestMeterialSearchQuery=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90+%EA%B3%B5%ED%95%99%EB%8C%80%ED%95%99%EC%9B%90%3AALL_NI_TOC%3AAND&branchCode=ALL&dpBranch=ALL&hanjaYn=Y&navigationSize=5&nopMenu=REFD&orderBy=WEIGHT&pageNum=7&pageSize=10&queryText=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90+%EA%B3%B5%ED%95%99%EB%8C%80%ED%95%99%EC%9B%90%3APUB_WS%5EDP_PUB_WS%3AAND&refineSearchYn=N&resultType=INNER_SEARCH_LIST&rspTime=1.092&searchClass=S&searchQuery=%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90+%EA%B3%B5%ED%95%99%EB%8C%80%ED%95%99%EC%9B%90&searchType=INNER_SEARCH&seqNo=0&totalSize=4400&totalSizeByMenu=4400&userClass=0&zone=PUB_WS%5EDP_PUB_WS",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-08",
+                "lines": [
+                  "1179-1181"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "croc",
+                "name": {
+                  "zh": "Croc 教学系统芯片",
+                  "en": "Croc teaching SoC"
+                },
+                "intro": {
+                  "zh": "Croc 是 PULP 团队开发的可扩展微控制器平台，用于教授 RISC-V 芯片设计与实现。",
+                  "en": "Croc is an extensible microcontroller platform from the PULP team for teaching RISC-V chip design and implementation."
+                },
+                "aliases": [
+                  "Croc",
+                  "MLEM",
+                  "VLSI2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "MLEM",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "vlsi2-notice"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "croc-source"
+                  }
+                },
+                "sources": [
+                  "croc-paper",
+                  "croc-source",
+                  "croc-team-post",
+                  "vlsi2-notice"
+                ]
+              },
+              {
+                "id": "dtu-teaching",
+                "name": {
+                  "zh": "丹麦技术大学教学芯片",
+                  "en": "DTU teaching SoC"
+                },
+                "intro": {
+                  "zh": "丹麦技术大学把芯片设计引入本科教学，学生使用个人电脑完成数字设计和物理实现。",
+                  "en": "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
+                },
+                "aliases": [
+                  "dtu-soc-2026",
+                  "DTU Compute"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "dtu-soc-2026",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "dtu-course-slides"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "dtu-course-slides"
+                  }
+                },
+                "sources": [
+                  "dtu-course-slides",
+                  "dtu-project",
+                  "dtu-workshop-report"
+                ]
+              },
+              {
+                "id": "cornell-c2s2",
+                "name": {
+                  "zh": "康奈尔学生芯片团队",
+                  "en": "Cornell Custom Silicon Systems"
+                },
+                "intro": {
+                  "zh": "C2S2 是康奈尔大学本科生团队，使用开源工具设计和测试定制芯片。",
+                  "en": "C2S2 is a Cornell undergraduate team that designs and tests custom chips with open tools."
+                },
+                "aliases": [
+                  "C2S2"
+                ],
+                "kind": "project",
+                "sources": [
+                  "cornell-report"
+                ]
+              },
+              {
+                "id": "utfsm-rv",
+                "name": {
+                  "zh": "智利 UTFSM 的 RISC-V 教学项目",
+                  "en": "RISC-V education at UTFSM in Chile"
+                },
+                "intro": {
+                  "zh": "智利费德里科圣玛丽亚理工大学的团队把单周期处理器扩展到 RV32I，并使用开放工艺资料完成设计。",
+                  "en": "A team at Universidad Técnica Federico Santa María in Chile extended a single-cycle processor to RV32I and used open process data for implementation."
+                },
+                "aliases": [
+                  "UTFSM",
+                  "Universidad Técnica Federico Santa María"
+                ],
+                "kind": "project",
+                "sources": [
+                  "utfsm-report",
+                  "chile-repost"
+                ]
+              },
+              {
+                "id": "ladib",
+                "name": {
+                  "zh": "拉丁美洲数字集成电路设计训练营",
+                  "en": "Latin American Digital IC Design Bootcamp"
+                },
+                "intro": {
+                  "zh": "LADIB 通过短期密集课程教授数字集成电路的设计和实现。",
+                  "en": "LADIB is an intensive program on digital integrated circuit design and implementation."
+                },
+                "aliases": [
+                  "LADIB",
+                  "LATAM Digital IC Design Bootcamp"
+                ],
+                "kind": "project",
+                "sources": [
+                  "galileo-ladib"
+                ]
+              },
+              {
+                "id": "sky130",
+                "name": {
+                  "zh": "SKY130 开放 PDK",
+                  "en": "SKY130 open PDK"
+                },
+                "intro": {
+                  "zh": "SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。",
+                  "en": "SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication."
+                },
+                "aliases": [
+                  "SkyWater",
+                  "130 nm",
+                  "Process Design Kit",
+                  "工艺设计套件"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SKY130 / 2020",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "sky130-talk"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sky130-talk",
+                  "skywater-shuttle"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs."
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "cornell-chip-project",
+                "title": {
+                  "zh": "康奈尔报道学生团队设计低功耗录音芯片",
+                  "en": "Cornell describes student work on a low-power recording chip"
+                },
+                "summary": {
+                  "zh": "团队希望为鸟类研究提供轻便的声音记录设备。事件时间采用报道日期。",
+                  "en": "The project aimed to provide a lightweight sound recorder for bird research. The date marks the university report."
+                },
+                "kind": "results",
+                "topics": [
+                  "education"
+                ],
+                "on": "2024-05-06",
+                "entity": "cornell-c2s2",
+                "sources": [
+                  "cornell-report"
+                ]
+              },
+              {
+                "id": "chile-riscv",
+                "title": {
+                  "zh": "RISC-V International 报道智利大学团队流片",
+                  "en": "RISC-V International reports a Chilean university tapeout"
+                },
+                "summary": {
+                  "zh": "报道将这项工作称为智利首次 RISC-V 流片。团队使用开源工具完成了 RV32I 处理器的实现。",
+                  "en": "The account describes this as Chile’s first RISC-V tapeout. The team used open tools to implement its RV32I processor."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "education"
+                ],
+                "related": [
+                  "sky130",
+                  "openlane"
+                ],
+                "on": "2024-10-11",
+                "entity": "utfsm-rv",
+                "sources": [
+                  "utfsm-report",
+                  "chile-repost"
+                ]
+              },
+              {
+                "id": "mlem-tapeout",
+                "title": {
+                  "zh": "苏黎世联邦理工学院本科生完成 MLEM 流片",
+                  "en": "ETH Zurich undergraduates tape out MLEM"
+                },
+                "summary": {
+                  "zh": "项目仓库保留了流片时使用的代码和脚本。维护者另记载芯片的核心功能于 2026 年初得到实物验证。",
+                  "en": "The project preserves the tapeout code and scripts. The maintainers separately report verification of core functions on silicon in early 2026."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-11",
+                "entity": "croc",
+                "sources": [
+                  "croc-source"
+                ]
+              },
+              {
+                "id": "croc-release",
+                "title": {
+                  "zh": "PULP 发布 Croc 教学平台论文",
+                  "en": "PULP publishes the Croc teaching platform paper"
+                },
+                "summary": {
+                  "zh": "团队介绍了可扩展的 RISC-V 微控制器平台，并在项目账号上分享论文。",
+                  "en": "The team presented its extensible RISC-V microcontroller platform and shared the paper through the project account."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "education"
+                ],
+                "on": "2025-02",
+                "entity": "croc",
+                "sources": [
+                  "croc-paper",
+                  "croc-team-post"
+                ]
+              },
+              {
+                "id": "dtu-workshop",
+                "title": {
+                  "zh": "丹麦技术大学举办四小时芯片设计工作坊",
+                  "en": "DTU hosts a four-hour chip design workshop"
+                },
+                "summary": {
+                  "zh": "DTU Compute 和 Tiny Tapeout 在周六组织了动手设计活动，参加者超过 80 人。",
+                  "en": "More than 80 people attended the Saturday workshop organized by DTU Compute and Tiny Tapeout."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "related": [
+                  "tiny-platform"
+                ],
+                "on": "2025-02-15",
+                "entity": "dtu-teaching",
+                "sources": [
+                  "dtu-workshop-report"
+                ]
+              },
+              {
+                "id": "croc-course",
+                "title": {
+                  "zh": "PULP 公布 VLSI2 课程采用 Croc",
+                  "en": "PULP announces Croc for the VLSI2 course"
+                },
+                "summary": {
+                  "zh": "公告把工具描述为以开源为主，并列出 Croc 和 IHP 的开放工艺资料。",
+                  "en": "The team described the tools as mostly open source and named Croc and the IHP open process kit."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2025-02-21",
+                "entity": "croc",
+                "sources": [
+                  "vlsi2-notice"
+                ]
+              },
+              {
+                "id": "ladib-2025",
+                "title": {
+                  "zh": "危地马拉数字芯片训练营公布的举办时段",
+                  "en": "Scheduled dates for the digital chip bootcamp in Guatemala"
+                },
+                "summary": {
+                  "zh": "校方预告在伽利略大学举办五天的线下课程。日期范围取自该预告。",
+                  "en": "The announcement scheduled five days of in-person instruction at Universidad Galileo. The dates follow that announcement."
+                },
+                "kind": "plan",
+                "topics": [
+                  "education"
+                ],
+                "on": "2025-07-07",
+                "end": "2025-07-11",
+                "entity": "ladib",
+                "sources": [
+                  "galileo-ladib"
+                ]
+              },
+              {
+                "id": "hanyang-tiny-thesis",
+                "title": {
+                  "zh": "汉阳大学硕士论文研究 Tiny Tapeout 数字电路设计",
+                  "en": "Hanyang thesis examines digital design using Tiny Tapeout"
+                },
+                "summary": {
+                  "zh": "韩国国会图书馆目录收录了 이동준 关于数字电路设计和适用性验证的论文。此条只记录论文，未据此推断已流片。",
+                  "en": "The Korean National Assembly Library catalogs a thesis by 이동준 on digital circuit design and suitability evaluation. The record establishes a thesis without confirming fabrication."
+                },
+                "kind": "release",
+                "topics": [
+                  "education"
+                ],
+                "on": "2025-08",
+                "entity": "tiny-platform",
+                "sources": [
+                  "hanyang-catalog"
+                ]
+              },
+              {
+                "id": "dtu-soc",
+                "title": {
+                  "zh": "丹麦技术大学学生完成课程芯片流片",
+                  "en": "DTU students tape out a course chip"
+                },
+                "summary": {
+                  "zh": "据 Martin Schoeberl 在 FSiC 的报告，学生用 LibreLane 和 SKY130 在 13 周的课程内完成了从 RTL 到 GDSII 的流程。",
+                  "en": "Martin Schoeberl reported at FSiC that students used LibreLane and SKY130 to complete an RTL-to-GDSII flow in a 13-week course."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "sky130"
+                ],
+                "on": "2026-05",
+                "entity": "dtu-teaching",
+                "sources": [
+                  "dtu-course-slides",
+                  "dtu-project"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "cornell-c2s2-news",
+                "title": {
+                  "zh": "学生把芯片设计用于鸟类研究",
+                  "en": "Students bring chip design to bird research"
+                },
+                "summary": {
+                  "zh": "康奈尔校报介绍了本科生芯片团队与鸟类学研究者合作开发记录器的过程。",
+                  "en": "Cornell Chronicle described work by undergraduate chip designers and an ornithology researcher on a recording device."
+                },
+                "source": "cornell-report",
+                "events": [
+                  "cornell-chip-project"
+                ]
+              },
+              {
+                "id": "chile-rv-news",
+                "title": {
+                  "zh": "智利的 RISC-V 项目从课堂走向芯片",
+                  "en": "A Chilean RISC-V project connects coursework with silicon"
+                },
+                "summary": {
+                  "zh": "文章介绍了处理器的指令集、制造流程和学校的体系结构课程。",
+                  "en": "The article covers the processor’s instruction set, the fabrication flow and the university’s architecture course."
+                },
+                "source": "utfsm-report",
+                "events": [
+                  "chile-riscv"
+                ]
+              },
+              {
+                "id": "croc-paper-news",
+                "title": {
+                  "zh": "Croc 论文介绍教学芯片的可扩展设计",
+                  "en": "Croc paper presents an extensible teaching platform"
+                },
+                "summary": {
+                  "zh": "PULP 团队介绍了一个供学生理解和扩展的微控制器，以及相关的芯片实现工作。",
+                  "en": "The PULP team presented a microcontroller that students can study and extend, together with work on its physical implementation."
+                },
+                "source": "croc-paper",
+                "events": [
+                  "croc-release",
+                  "mlem-tapeout"
+                ]
+              },
+              {
+                "id": "dtu-workshop-news",
+                "title": {
+                  "zh": "DTU 回顾首场 Tiny Tapeout 工作坊",
+                  "en": "DTU looks back at its first Tiny Tapeout workshop"
+                },
+                "summary": {
+                  "zh": "校方在活动四天后发布报道，介绍参与者如何在短时间内体验芯片设计。",
+                  "en": "Four days after the event, the university described how participants tried chip design in a short session."
+                },
+                "source": "dtu-workshop-report",
+                "events": [
+                  "dtu-workshop"
+                ]
+              },
+              {
+                "id": "ladib-news",
+                "title": {
+                  "zh": "伽利略大学预告区域集成电路训练营",
+                  "en": "Universidad Galileo announces a regional IC bootcamp"
+                },
+                "summary": {
+                  "zh": "主办方描述了最终设计练习，以及未来参加 Tiny Tapeout 的可能性。",
+                  "en": "The organizers described the final design exercise and the possibility of a future Tiny Tapeout submission."
+                },
+                "source": "galileo-ladib",
+                "events": [
+                  "ladib-2025"
+                ]
+              },
+              {
+                "id": "dtu-fsic-news",
+                "title": {
+                  "zh": "DTU 在 FSiC 介绍学生流片资源",
+                  "en": "DTU shares resources for student tapeouts at FSiC"
+                },
+                "summary": {
+                  "zh": "报告列出的方案包括 10 mm² 的设计面积和 100 颗封装芯片，费用为 15,000 美元，另列测试板。",
+                  "en": "The presentation lists 10 mm² of design space and 100 packaged chips for US$15,000, with a test board listed separately."
+                },
+                "source": "dtu-course-slides",
+                "events": [
+                  "dtu-soc"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "croc": {
+              "zh": "为了便于学生阅读 RTL 和脚本，团队减少了部分配置选项。苏黎世联邦理工学院的本科生用 Croc 开发了 MLEM，并在 2024 年 11 月提交制造。\n\n2025 年的课程公告强调采用开源 IP、开放工艺套件和以开源工具为主的设计流程。",
+              "en": "The team reduced configuration options to make the RTL and scripts easier for students to follow. ETH Zurich undergraduates used Croc for MLEM and submitted it for fabrication in November 2024.\n\nThe 2025 course announcement describes open IP, an open process kit and a flow using mostly open tools."
+            },
+            "dtu-teaching": {
+              "zh": "2025 年，DTU Compute 与 Tiny Tapeout 合作开设了四小时工作坊。后续本科课程则安排学生在 13 周内完成从 RTL 到 GDSII 的工作。\n\n2026 年的教学芯片采用 SKY130，通过 ChipFoundry 提交流片。课程团队公开了设计仓库。",
+              "en": "DTU Compute and Tiny Tapeout held a four-hour workshop in 2025. A later undergraduate course gave students 13 weeks to go from RTL to GDSII.\n\nThe 2026 teaching chip used SKY130 and went to tapeout through ChipFoundry. The course team published a design repository."
+            },
+            "cornell-c2s2": {
+              "zh": "团队与校内鸟类学实验室合作，探索用轻量、低功耗的芯片记录鸟类叫声。校方介绍了学生如何借助共享制造资源，把设计送交晶圆厂。",
+              "en": "The team worked with Cornell’s ornithology lab to explore lightweight, low-power recording of bird calls. The university described how students used shared fabrication resources to send their designs to a foundry."
+            },
+            "utfsm-rv": {
+              "zh": "RISC-V International 报道，团队使用 SKY130 和 OpenLane 完成流片。报道把芯片抵达测试的月份写作 8 月，没有明确年份。档案按报道日期索引这项工作。\n\n学校也将 RISC-V 纳入电子工程本科的计算机体系结构教学。",
+              "en": "RISC-V International reports a tapeout using SKY130 and OpenLane. Its account says the chip arrived for testing in August without specifying the year. The archive indexes the work by report date.\n\nThe university also incorporated RISC-V into undergraduate computer architecture teaching in electronic engineering."
+            },
+            "ladib": {
+              "zh": "伽利略大学和危地马拉圣卡洛斯大学共同筹办 2025 年课程。公告介绍了设计练习，也提到未来可能通过 Tiny Tapeout 制造学员作品。实际提交和回片需要进一步证据。",
+              "en": "Universidad Galileo and Universidad de San Carlos de Guatemala jointly organized the 2025 program. Its announcement outlined design exercises and possible future fabrication through Tiny Tapeout. Submission and delivery require further evidence."
+            },
+            "sky130": {
+              "zh": "设计套件把制造工艺的约束带入设计环境。工程师利用工艺资料设计电路，并检查版图是否符合制造要求。\n\n开放套件解决了获取设计资料的问题。实际加工还需要制造名额和经费，共享班车为这一步提供了途径。",
+              "en": "A design kit makes fabrication constraints available to circuit designers. Engineers use process information to create circuits and check layouts against manufacturing rules.\n\nAccess to the kit is one part of the process. Building a chip also takes a fabrication slot and funding, which a shared shuttle can provide."
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "campus-silicon",
+          "base": 0,
+          "versions": {
+            "facts": "4ec98e7e6c87e86b2aa9dc7cdcf45f49c6d6d9dc7f764c42baeddb8c6e853303",
+            "zh": "1b271f7b6cb477f73b52c9f52a6c5e57c89f119e0eef8382da0a8bbac7b0b628",
+            "en": "2610afb09be71aef07a26a76b829590e66357d85112a2ef1cb0e8eaa6e98838a",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T00:42:13Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "croc-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "croc-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chile-repost",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://riscv.org/"
+            },
+            {
+              "id": "croc-team-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "vlsi2-notice",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "cornell-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "utfsm-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dtu-course-slides",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dtu-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dtu-workshop-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "galileo-ladib",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "hanyang-catalog",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A09 校样 3f92f1ba。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。原帖与公开署名已核对，韩国论文只采用馆藏目录可证事实。"
+        }
+      }
+    ],
+    "reason": "A09 校样 3f92f1ba 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "0c2406be6d849dad1e660c47375583f0da6d4bea23bdc0de1875b6c36ea327cb"
+}

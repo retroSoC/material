@@ -1347,3 +1347,111 @@
     zh: "AION 项目的四位论文作者均署名洛桑联邦理工学院嵌入式系统实验室。"
     en: "All four authors of the AION paper list the Embedded Systems Laboratory at EPFL as their affiliation."
   sources: ["aion-paper"]
+
+- id: ieee-sscs
+  kind: "organization"
+  name: {"zh":"IEEE 固态电路学会","en":"IEEE Solid-State Circuits Society"}
+  aliases: ["SSCS", "@SSCSociety"]
+  intro:
+    zh: "IEEE 固态电路学会通过 PICO 项目提供开放芯片设计实践机会。"
+    en: "The IEEE Solid-State Circuits Society supports open chip design through its PICO program."
+  sources: ["pico-timeline"]
+
+- id: pat-deegan
+  kind: "person"
+  name: {"zh":"Pat Deegan","en":"Pat Deegan"}
+  aliases: ["SpASICs", "@PsychogenicTech"]
+  intro:
+    zh: "Pat Deegan 牵头开展 SpASICs 项目，将 Tiny Tapeout 芯片接入 HUNITY 卫星载荷。"
+    en: "Pat Deegan led SpASICs, a project integrating a Tiny Tapeout chip into the HUNITY satellite payload."
+  sources: ["tt-orbit", "spasics-results"]
+
+- id: tiny-tpot
+  kind: "project"
+  name: {"zh":"tiny tpot 投稿赞助","en":"tiny tpot submission sponsorships"}
+  aliases: ["American Embedded", "@i2cjak"]
+  intro:
+    zh: "一份社区公告介绍了为难以承担 Tiny Tapeout 投稿费用的设计者提供支持的计划。"
+    en: "A community announcement described support for designers who could not afford a Tiny Tapeout submission."
+  sources: ["tiny-tpot-note"]
+
+- id: ac3e
+  kind: "organization"
+  name: {"zh":"智利 AC3E 研究中心","en":"AC3E research center in Chile"}
+  aliases: ["AC3E", "Universidad Técnica Federico Santa María"]
+  intro:
+    zh: "AC3E 记录了中心研究人员与学生共同参加 IEEE SSCS Code-a-Chip 的经历。"
+    en: "AC3E documented its researchers and students taking part in IEEE SSCS Code-a-Chip."
+  sources: ["ac3e-award"]
+
+- id: zero-asic
+  kind: "organization"
+  name: {"zh":"Zero ASIC","en":"Zero ASIC"}
+  aliases: ["ZeroASIC"]
+  intro:
+    zh: "Zero ASIC 的项目历程记录了 SiliconCompiler 工具和配套服务的演进。"
+    en: "Zero ASIC’s project history traces the evolution of SiliconCompiler and related services."
+  sources: ["zero-team", "zero-history", "zero-sc-note"]
+
+- id: openfasoc
+  kind: "project"
+  name: {"zh":"OpenFASoC","en":"OpenFASoC"}
+  aliases: ["Mehdi Saligane", "University of Michigan"]
+  intro:
+    zh: "OpenFASoC 提供基于可综合单元的模拟电路生成器。"
+    en: "OpenFASoC provides generators for analog circuits built from synthesizable cells."
+  sources: ["openfasoc-upstream"]
+
+- id: siliconcompiler
+  kind: "project"
+  name: {"zh":"SiliconCompiler","en":"SiliconCompiler"}
+  aliases: ["Silicon Compiler"]
+  intro:
+    zh: "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。"
+    en: "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
+  sources: ["sc-site", "sc-code", "zero-history"]
+
+- id: andreas-olofsson
+  kind: "person"
+  name: {"zh":"Andreas Olofsson","en":"Andreas Olofsson"}
+  aliases: ["@zeroasic"]
+  intro:
+    zh: "Andreas Olofsson 是 Zero ASIC 团队成员，曾介绍 SiliconCompiler 的使用方法。"
+    en: "Andreas Olofsson is a member of the Zero ASIC team who has described using SiliconCompiler."
+  sources: ["zero-sc-note", "zero-team", "ec-olofsson"]
+
+- id: fidel-makatia
+  kind: "person"
+  name: {"zh":"Fidel Makatia Omusilibwa","en":"Fidel Makatia Omusilibwa"}
+  aliases: ["Fidel Makatia", "Fidel Omusilibwa"]
+  intro:
+    zh: "Fidel Makatia 介绍了自己参与组织数字集成电路设计训练营的经历。"
+    en: "Fidel Makatia described his role in organizing a digital IC design bootcamp."
+  sources: ["fidel-ieee", "fidel-bootcamp"]
+
+- id: uriel-jaramillo
+  kind: "person"
+  name: {"zh":"Uriel Jaramillo Toral","en":"Uriel Jaramillo Toral"}
+  aliases: ["CINVESTAV Guadalajara", "Silicluster"]
+  intro:
+    zh: "Uriel Jaramillo Toral 撰文介绍了如何用开源工具设计 Silicluster。"
+    en: "Uriel Jaramillo Toral wrote about designing Silicluster with open tools."
+  sources: ["uriel-profile", "silicluster-design"]
+
+- id: matthew-guthaus
+  kind: "person"
+  name: {"zh":"Matthew R. Guthaus","en":"Matthew R. Guthaus"}
+  aliases: ["Matt Guthaus", "UC Santa Cruz"]
+  intro:
+    zh: "Matthew Guthaus 是开源存储器编译器 OpenRAM 论文的第一作者。"
+    en: "Matthew Guthaus is the first author of the paper on the OpenRAM memory compiler."
+  sources: ["openram-project", "openram-paper"]
+
+- id: james-stine
+  kind: "person"
+  name: {"zh":"James E. Stine Jr.","en":"James E. Stine Jr."}
+  aliases: ["@JamesStineJr", "James Stine"]
+  intro:
+    zh: "James Stine 与 Matthew Guthaus 等人共同撰写了 OpenRAM 论文。"
+    en: "James Stine coauthored the OpenRAM paper with Matthew Guthaus and other researchers."
+  sources: ["openram-paper", "stine-memory"]

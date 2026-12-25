@@ -27,6 +27,7 @@
 | [C03](../editorial/reviews/european-chip-builders.json) | [25](../editorial/history/000025.json) | 14 | 9 | 0 | 0 | 18 | 379 |
 | [C04](../editorial/reviews/european-design-labs.json) | [27](../editorial/history/000027.json) | 14 | 11 | 0 | 0 | 8 | 365 |
 | [C05](../editorial/reviews/european-tools-education.json) | [28](../editorial/history/000028.json) | 15 | 10 | 0 | 0 | 10 | 350 |
+| [C06](../editorial/reviews/american-silicon-projects.json) | [29](../editorial/history/000029.json) | 15 | 12 | 0 | 0 | 15 | 336 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -228,3 +229,11 @@
 - 第 2031、2033–2040 行。核对[语言论文](https://spade-lang.org/fpl2022.pdf)、[巴塞罗那活动](https://tinytapeout.com/news/bsc-workshop/)和高校课程。64 人指参加者。MOSbius 读出电路仅为提案。TROPIC01 的审计边界沿用原条目。
 - 第 2041、2097、2099 行。三处索引共用一个 Mohamed Gaber 条目。[FOSSi 团队页](https://fossi-foundation.org/about-us/core-team)、[Ciel 包配置](https://github.com/fossi-foundation/ciel/blob/main/pyproject.toml)与 [AUC 实验室](https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html)分别支持其维护工作、软件作者身份和项目贡献。AUC 保持独立条目。
 - 第 2042–2044 行。核实 Hazard3 作者。谢菲尔德、[KIT](https://www.kch.kit.edu/131.php) 与慕尼黑的教学活动分别关联。EPFL 以 [AION 全文](https://arxiv.org/pdf/2612.07261)的单位署名为据。
+
+## C06　美洲人物与组织（1/2）
+
+校样 c1c1a27d 核对了 27 个出处。
+
+- 第 2049–2053 行。复用 Efabless 与 OpenROAD。与 [Tiny Tapeout 载荷介绍](https://tinytapeout.com/news/tt06-orbit/)对照，首批温度数据来自控制实验的 RP2040。tiny tpot 的八个名额按公告记录，不推断发帖者实名或实际获资助数。
+- 第 2055 行分别核对了两个账号，一个分享链接，另一个记录学习工艺套件的经历。未据此认定文章作者或项目贡献，两条身份线索只留编辑索引。本批复核 15 行，14 行关联，1 行留档。
+- 第 2056、2058–2060、2062–2066 行。按 [AC3E 记录](https://ac3e.usm.cl/equipo-ac3e-gana-competencia-de-circuitos-integrados-ieee-sscs-code-a-chip-y-asistira-a-reconocida-conferencia-de-microelectronica-en-japon/)、[OpenFASoC 仓库](https://github.com/idea-fasoc/OpenFASOC)、训练营主持人说明与 [OpenRAM 论文索引](https://openram.org/)核对贡献。Uriel Jaramillo Toral 采用[本人署名文章](https://www.electronicdesign.com/technologies/analog/article/55302523/designing-a-chip-with-open-source-tools-the-development-of-silicluster)，未据此认定其他项目的回片或国内首创。

@@ -1,0 +1,1 @@
+Tiny Tapeout credits the team with making the carrier board. @PsychogenicTech later reported receiving data and identified the RP2040 controlling the experiments as the source of the first temperature readings.

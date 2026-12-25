@@ -1063,3 +1063,108 @@
     zh: "申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。"
     en: "Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika."
   sources: ["opensusi-call"]
+
+- id: pico-workshop
+  on: "2021-04"
+  kind: "results"
+  entity: "sscs-pico"
+  topics: ["education"]
+  title: {"zh":"线上工作坊吸引超过 970 人","en":"Online workshop draws more than 970 participants"}
+  summary:
+    zh: "SSCS 记录了这场免费工作坊的参加人数。主题是如何让更多人参与集成电路设计。"
+    en: "SSCS reported attendance at the free workshop on widening participation in integrated circuit design."
+  sources: ["pico-timeline"]
+
+- id: pico-sponsorship
+  on: "2021-06"
+  kind: "launch"
+  entity: "sscs-pico"
+  topics: ["education", "fabrication"]
+  title: {"zh":"SSCS 资助四项开放设计制造","en":"SSCS sponsors fabrication for four open designs"}
+  summary:
+    zh: "学会通过 Efabless 的 chipIgnite 项目提供资助，关注本科生和参与较少的地区。"
+    en: "The society used the Efabless chipIgnite program to support undergraduates and underrepresented regions."
+  sources: ["pico-timeline"]
+
+- id: chipathon-2021
+  on: "2021-07"
+  kind: "launch"
+  entity: "sscs-pico"
+  topics: ["education", "community"]
+  title: {"zh":"SSCS 举办首届开放芯片设计竞赛","en":"SSCS starts its first open chip design contest"}
+  summary:
+    zh: "61 份投稿中有来自 9 个国家的 18 支队伍入选，团队合并设计，共用 6 个制造名额。"
+    en: "From 61 submissions, 18 teams in nine countries were selected. They combined designs to share six fabrication slots."
+  sources: ["pico-timeline"]
+  milestone: true
+
+- id: stanford-ee272b
+  on: "2021"
+  kind: "launch"
+  entity: "stanford-vlsi"
+  topics: ["education", "eda"]
+  related: ["sky130"]
+  title: {"zh":"斯坦福春季 EE272B 安排学生设计芯片","en":"Stanford sets chip projects for spring EE272B"}
+  summary:
+    zh: "学生两人一组，准备设计、验证方案和版图。课程安排使用 SKY130 和 chipIgnite 班车。"
+    en: "Pairs of students prepared designs, verification plans and layouts. The syllabus specified SKY130 and the chipIgnite shuttle."
+  sources: ["ee272b-spring"]
+
+- id: stanford-ee372
+  on: "2022"
+  kind: "launch"
+  entity: "stanford-vlsi"
+  topics: ["education", "eda"]
+  related: ["sky130"]
+  title: {"zh":"斯坦福公布春季 EE372 设计流程","en":"Stanford outlines the spring EE372 design flow"}
+  summary:
+    zh: "课程要求团队完成物理验证，并介绍了多种可用于芯片的存储器宏。"
+    en: "Teams were expected to complete physical verification. The course also described memory macro options for their chips."
+  sources: ["ee372-spring"]
+
+- id: chipathon-2022
+  on: "2022-03"
+  kind: "launch"
+  entity: "sscs-pico"
+  topics: ["education", "community"]
+  title: {"zh":"第二届 Chipathon 启动","en":"Second Chipathon begins"}
+  summary:
+    zh: "据 SSCS 年表，评委从 54 份投稿中选出 10 个国家的 22 支队伍。后续使用 8 个制造名额。"
+    en: "According to the SSCS timeline, judges selected 22 teams in ten countries from 54 submissions. The teams later shared eight fabrication slots."
+  sources: ["pico-timeline", "pico-slides", "pico-2022-column"]
+
+- id: fsic-2022
+  on: "2022-07-07"
+  kind: "launch"
+  entity: "fsic"
+  topics: ["community", "eda"]
+  title: {"zh":"巴黎索邦大学举办自由硅会议","en":"Sorbonne University hosts the Free Silicon Conference in Paris"}
+  summary:
+    zh: "为期三天的会议讨论了模拟和数字集成电路的自由设计工具。"
+    en: "The three-day conference covered free design tools for analog and digital integrated circuits."
+  sources: ["fsic-2022-program"]
+  end: "2022-07-09"
+
+- id: chipathon-2023
+  on: "2023-03"
+  kind: "launch"
+  entity: "sscs-pico"
+  topics: ["education", "community"]
+  related: ["gf180mcu"]
+  title: {"zh":"第三届 Chipathon 转向协作设计","en":"Third Chipathon turns to collaborative design"}
+  summary:
+    zh: "SSCS 将启动时间记在 3 月。来自 7 个国家的 12 个小组围绕 GF180MCU 工艺设计片上实验台。"
+    en: "SSCS dates the launch to March. Twelve groups from seven countries worked on a laboratory bench on a chip using GF180MCU."
+  sources: ["pico-timeline", "pico-2023-column", "pico-slides"]
+
+- id: cmu-course
+  on: "2023"
+  kind: "launch"
+  entity: "cmu-18224"
+  topics: ["education", "eda"]
+  related: ["sky130"]
+  title: {"zh":"卡内基梅隆大学春季开设 18-224 课程","en":"Carnegie Mellon offers 18-224 in spring"}
+  summary:
+    zh: "首期课程共有 27 名学生参与。课程仓库另列了 2022 年秋季的试验工作坊。"
+    en: "The first class enrolled 27 students. The course repository separately records an experimental workshop in fall 2022."
+  sources: ["cmu-ece-story", "cmu-labs"]

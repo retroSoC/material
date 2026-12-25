@@ -254,4 +254,14 @@ export const previewLinks: Record<string, string[]> = {
   'item-f85459af86f82040': ['tt-wafer-partnership', 'tt-wafer-news'],
   'item-39e65d39285f0886': ['tinyqv', 'tinyqv-gf02'],
   'item-9da72bd78f8b2b52': ['tt-wafer-test', 'tt-wafer-vga-news'],
+  // A08 · open-ic-education
+  'pico-workshop': ['pico-workshop', 'sscs-pico'],
+  'pico-sponsorship': ['pico-sponsorship'],
+  'chipathon-2021': ['chipathon-2021'],
+  'chipathon-2022': ['chipathon-2022', 'pico-2022-news'],
+  'chipathon-2023': ['chipathon-2023', 'pico-2023-news'],
+  'fsic-2022': ['fsic', 'fsic-2022'],
+  'cmu-course': ['cmu-course', 'cmu-18224', 'cmu-spring-news'],
+  'item-f7a20b59372a5692': ['stanford-vlsi', 'stanford-ee272b'],
+  'item-55baa5c2514bf099': ['stanford-vlsi', 'stanford-ee372'],
 };

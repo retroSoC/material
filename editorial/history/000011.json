@@ -1,0 +1,801 @@
+{
+  "sequence": 11,
+  "previous": "e3d45d058068338ac59494e2c1993a432ee0355cb2d40e90c636cfc5dc9cb16b",
+  "createdAt": "2026-12-25T00:27:45.732Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "open-ic-education",
+          "data": {
+            "sources": [
+              {
+                "id": "pico-timeline",
+                "name": {
+                  "zh": "IEEE SSCS 的 PICO 活动时间线",
+                  "en": "IEEE SSCS timeline of PICO activities"
+                },
+                "author": "IEEE Solid-State Circuits Society",
+                "url": "https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "36",
+                  "479-481",
+                  "125",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-slides",
+                "name": {
+                  "zh": "IEEE 开源芯片项目报告",
+                  "en": "IEEE report on open silicon projects"
+                },
+                "author": "IEEE SSCS",
+                "url": "https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024",
+                "lines": [
+                  "125",
+                  "642-644",
+                  "656-658",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-2022-column",
+                "name": {
+                  "zh": "SSCS 专栏介绍 2022 年参赛团队",
+                  "en": "SSCS profiles the 2022 Chipathon teams"
+                },
+                "author": "IEEE Solid-State Circuits Magazine",
+                "url": "https://ieeexplore.ieee.org/document/9950763/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022",
+                "lines": [
+                  "125",
+                  "642-644",
+                  "656-658"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-2023-column",
+                "name": {
+                  "zh": "SSCS 专栏记录跨国芯片协作",
+                  "en": "SSCS reports on international chip design teams"
+                },
+                "author": "IEEE Solid-State Circuits Magazine",
+                "url": "https://ieeexplore.ieee.org/document/10320410/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023",
+                "lines": [
+                  "126",
+                  "711-713",
+                  "844-846",
+                  "849-851",
+                  "871-873"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-2022-program",
+                "name": {
+                  "zh": "巴黎自由硅会议议程",
+                  "en": "Paris Free Silicon Conference program"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2022",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "37",
+                  "572-574"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ee272b-spring",
+                "name": {
+                  "zh": "斯坦福 EE272B 春季课程说明",
+                  "en": "Stanford EE272B spring syllabus"
+                },
+                "author": "Priyanka Raina · Stanford University",
+                "url": "https://priyanka-raina.github.io/ee272b-spring2021/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "503-505"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ee372-spring",
+                "name": {
+                  "zh": "斯坦福 EE372 春季课程说明",
+                  "en": "Stanford EE372 spring syllabus"
+                },
+                "author": "Priyanka Raina · Stanford University",
+                "url": "https://priyanka-raina.github.io/ee372-spring2022/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "637-639"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cmu-ece-story",
+                "name": {
+                  "zh": "卡内基梅隆大学介绍开源芯片课程",
+                  "en": "Carnegie Mellon introduces open chip design to students"
+                },
+                "author": "Krista Burns · Carnegie Mellon University",
+                "url": "https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-09",
+                "lines": [
+                  "133",
+                  "831-833"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cmu-labs",
+                "name": {
+                  "zh": "18-224 课程与芯片集成记录",
+                  "en": "Course 18-224 and its chip integration notes"
+                },
+                "author": "Anish Singhani · Carnegie Mellon University",
+                "url": "https://github.com/asinghani/open-eda-course",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "831-833"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "skywater-shuttle",
+                "name": {
+                  "zh": "SkyWater 首轮 Google 赞助班车公告",
+                  "en": "SkyWater’s first Google-sponsored shuttle"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/first-google-sponsored-mpw-shuttle-launched-at-skywater-with-40-open-source-community-submitted-designs/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-04-06",
+                "lines": [
+                  "35",
+                  "109",
+                  "482-484"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "sscs-pico",
+                "name": {
+                  "zh": "IEEE SSCS PICO 计划",
+                  "en": "IEEE SSCS PICO"
+                },
+                "intro": {
+                  "zh": "PICO 通过线上工作坊、制造资助和团队竞赛，让参与者接触集成电路设计。",
+                  "en": "PICO combines online workshops, fabrication sponsorship and team challenges to introduce participants to integrated circuit design."
+                },
+                "aliases": [
+                  "Chipathon",
+                  "Platform for Integrated Circuit Design Outreach"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pico-timeline",
+                  "pico-slides",
+                  "pico-2022-column",
+                  "pico-2023-column"
+                ]
+              },
+              {
+                "id": "fsic",
+                "name": {
+                  "zh": "自由硅会议",
+                  "en": "Free Silicon Conference"
+                },
+                "intro": {
+                  "zh": "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。",
+                  "en": "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
+                },
+                "aliases": [
+                  "FSiC",
+                  "Free Silicon"
+                ],
+                "kind": "project",
+                "sources": [
+                  "fsic-2022-program"
+                ]
+              },
+              {
+                "id": "stanford-vlsi",
+                "name": {
+                  "zh": "斯坦福 VLSI 项目课",
+                  "en": "Stanford VLSI design projects"
+                },
+                "intro": {
+                  "zh": "课程以两人小组为单位，引导学生从设计提案走到物理验证和流片准备。",
+                  "en": "Students work in pairs, taking a proposal through physical verification and tapeout preparation."
+                },
+                "aliases": [
+                  "EE272B",
+                  "EE372",
+                  "Design Projects in VLSI Systems II"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ee272b-spring",
+                  "ee372-spring"
+                ]
+              },
+              {
+                "id": "cmu-18224",
+                "name": {
+                  "zh": "卡内基梅隆大学开源芯片设计课",
+                  "en": "Carnegie Mellon open chip design course"
+                },
+                "intro": {
+                  "zh": "18-224 课程让不同学习阶段的学生用开源工具设计和验证数字电路。",
+                  "en": "Course 18-224 brings students at different stages of study together to design and verify digital circuits with open tools."
+                },
+                "aliases": [
+                  "CMU 18-224",
+                  "18-224"
+                ],
+                "kind": "project",
+                "sources": [
+                  "cmu-ece-story",
+                  "cmu-labs"
+                ]
+              },
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "sky130",
+                "name": {
+                  "zh": "SKY130 开放 PDK",
+                  "en": "SKY130 open PDK"
+                },
+                "intro": {
+                  "zh": "SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。",
+                  "en": "SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication."
+                },
+                "aliases": [
+                  "SkyWater",
+                  "130 nm",
+                  "Process Design Kit",
+                  "工艺设计套件"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SKY130 / 2020",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "sky130-talk"
+                    }
+                  ]
+                },
+                "sources": [
+                  "sky130-talk",
+                  "skywater-shuttle"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "pico-workshop",
+                "title": {
+                  "zh": "线上工作坊吸引超过 970 人",
+                  "en": "Online workshop draws more than 970 participants"
+                },
+                "summary": {
+                  "zh": "SSCS 记录了这场免费工作坊的参加人数。主题是如何让更多人参与集成电路设计。",
+                  "en": "SSCS reported attendance at the free workshop on widening participation in integrated circuit design."
+                },
+                "kind": "results",
+                "topics": [
+                  "education"
+                ],
+                "on": "2021-04",
+                "entity": "sscs-pico",
+                "sources": [
+                  "pico-timeline"
+                ]
+              },
+              {
+                "id": "pico-sponsorship",
+                "title": {
+                  "zh": "SSCS 资助四项开放设计制造",
+                  "en": "SSCS sponsors fabrication for four open designs"
+                },
+                "summary": {
+                  "zh": "学会通过 Efabless 的 chipIgnite 项目提供资助，关注本科生和参与较少的地区。",
+                  "en": "The society used the Efabless chipIgnite program to support undergraduates and underrepresented regions."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "on": "2021-06",
+                "entity": "sscs-pico",
+                "sources": [
+                  "pico-timeline"
+                ]
+              },
+              {
+                "id": "chipathon-2021",
+                "title": {
+                  "zh": "SSCS 举办首届开放芯片设计竞赛",
+                  "en": "SSCS starts its first open chip design contest"
+                },
+                "summary": {
+                  "zh": "61 份投稿中有来自 9 个国家的 18 支队伍入选，团队合并设计，共用 6 个制造名额。",
+                  "en": "From 61 submissions, 18 teams in nine countries were selected. They combined designs to share six fabrication slots."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2021-07",
+                "entity": "sscs-pico",
+                "sources": [
+                  "pico-timeline"
+                ]
+              },
+              {
+                "id": "stanford-ee272b",
+                "title": {
+                  "zh": "斯坦福春季 EE272B 安排学生设计芯片",
+                  "en": "Stanford sets chip projects for spring EE272B"
+                },
+                "summary": {
+                  "zh": "学生两人一组，准备设计、验证方案和版图。课程安排使用 SKY130 和 chipIgnite 班车。",
+                  "en": "Pairs of students prepared designs, verification plans and layouts. The syllabus specified SKY130 and the chipIgnite shuttle."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "related": [
+                  "sky130"
+                ],
+                "on": "2021",
+                "entity": "stanford-vlsi",
+                "sources": [
+                  "ee272b-spring"
+                ]
+              },
+              {
+                "id": "stanford-ee372",
+                "title": {
+                  "zh": "斯坦福公布春季 EE372 设计流程",
+                  "en": "Stanford outlines the spring EE372 design flow"
+                },
+                "summary": {
+                  "zh": "课程要求团队完成物理验证，并介绍了多种可用于芯片的存储器宏。",
+                  "en": "Teams were expected to complete physical verification. The course also described memory macro options for their chips."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "related": [
+                  "sky130"
+                ],
+                "on": "2022",
+                "entity": "stanford-vlsi",
+                "sources": [
+                  "ee372-spring"
+                ]
+              },
+              {
+                "id": "chipathon-2022",
+                "title": {
+                  "zh": "第二届 Chipathon 启动",
+                  "en": "Second Chipathon begins"
+                },
+                "summary": {
+                  "zh": "据 SSCS 年表，评委从 54 份投稿中选出 10 个国家的 22 支队伍。后续使用 8 个制造名额。",
+                  "en": "According to the SSCS timeline, judges selected 22 teams in ten countries from 54 submissions. The teams later shared eight fabrication slots."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2022-03",
+                "entity": "sscs-pico",
+                "sources": [
+                  "pico-timeline",
+                  "pico-slides",
+                  "pico-2022-column"
+                ]
+              },
+              {
+                "id": "fsic-2022",
+                "title": {
+                  "zh": "巴黎索邦大学举办自由硅会议",
+                  "en": "Sorbonne University hosts the Free Silicon Conference in Paris"
+                },
+                "summary": {
+                  "zh": "为期三天的会议讨论了模拟和数字集成电路的自由设计工具。",
+                  "en": "The three-day conference covered free design tools for analog and digital integrated circuits."
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "on": "2022-07-07",
+                "end": "2022-07-09",
+                "entity": "fsic",
+                "sources": [
+                  "fsic-2022-program"
+                ]
+              },
+              {
+                "id": "chipathon-2023",
+                "title": {
+                  "zh": "第三届 Chipathon 转向协作设计",
+                  "en": "Third Chipathon turns to collaborative design"
+                },
+                "summary": {
+                  "zh": "SSCS 将启动时间记在 3 月。来自 7 个国家的 12 个小组围绕 GF180MCU 工艺设计片上实验台。",
+                  "en": "SSCS dates the launch to March. Twelve groups from seven countries worked on a laboratory bench on a chip using GF180MCU."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2023-03",
+                "entity": "sscs-pico",
+                "sources": [
+                  "pico-timeline",
+                  "pico-2023-column",
+                  "pico-slides"
+                ]
+              },
+              {
+                "id": "cmu-course",
+                "title": {
+                  "zh": "卡内基梅隆大学春季开设 18-224 课程",
+                  "en": "Carnegie Mellon offers 18-224 in spring"
+                },
+                "summary": {
+                  "zh": "首期课程共有 27 名学生参与。课程仓库另列了 2022 年秋季的试验工作坊。",
+                  "en": "The first class enrolled 27 students. The course repository separately records an experimental workshop in fall 2022."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "related": [
+                  "sky130"
+                ],
+                "on": "2023",
+                "entity": "cmu-18224",
+                "sources": [
+                  "cmu-ece-story",
+                  "cmu-labs"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "pico-2022-news",
+                "title": {
+                  "zh": "SSCS 专栏介绍跨校团队设计",
+                  "en": "SSCS profiles multi-university designs"
+                },
+                "summary": {
+                  "zh": "参赛团队包括来自智利、阿根廷与乌拉圭的联合队，以及埃及第二队。它们都参加了同一届竞赛。",
+                  "en": "Participants included a joint team from Chile, Argentina and Uruguay and a second Egyptian team. Both entries belonged to the same competition."
+                },
+                "source": "pico-2022-column",
+                "events": [
+                  "chipathon-2022"
+                ]
+              },
+              {
+                "id": "pico-2023-news",
+                "title": {
+                  "zh": "跨国小组合作设计片上实验台",
+                  "en": "Teams across seven countries design a lab on a chip"
+                },
+                "summary": {
+                  "zh": "专栏列出了来自埃及、日本、哥伦比亚、巴基斯坦、韩国、巴西和智利的参赛小组。",
+                  "en": "The column identifies groups from Egypt, Japan, Colombia, Pakistan, South Korea, Brazil and Chile."
+                },
+                "source": "pico-2023-column",
+                "events": [
+                  "chipathon-2023"
+                ]
+              },
+              {
+                "id": "cmu-spring-news",
+                "title": {
+                  "zh": "卡内基梅隆大学学生向 SkyWater 提交设计",
+                  "en": "Carnegie Mellon students submit designs to SkyWater"
+                },
+                "summary": {
+                  "zh": "学生从本科一年级到博士阶段都有。校方报道，他们在学期末提交了自己的电路设计。",
+                  "en": "Students ranged from first-year undergraduates to doctoral candidates. The university reported that they submitted their circuits at the end of the semester."
+                },
+                "source": "cmu-ece-story",
+                "events": [
+                  "cmu-course"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "sscs-pico": {
+              "zh": "Chipathon 的团队可以把多项电路合并到一个制造名额中。2021 年入选的 18 支队伍共用 6 个名额。2022 年的 22 支队伍共用 8 个名额。\n\n2023 年，团队围绕片上实验台协作，把各自设计的模块组合成更大的系统。",
+              "en": "Chipathon teams can combine several circuits in one fabrication slot. The 18 teams selected in 2021 shared six slots. In 2022, 22 teams shared eight slots.\n\nIn 2023 participants worked together on a laboratory bench on a chip, combining their blocks into larger systems."
+            },
+            "fsic": {
+              "zh": "巴黎的 2022 年会议延续了 2019 年的活动。议程从系统架构延伸到版图和验证，同时覆盖模拟与数字电路设计。",
+              "en": "The 2022 Paris conference built on the 2019 edition. Its program ranged from system architecture to layout and verification for both analog and digital designs."
+            },
+            "stanford-vlsi": {
+              "zh": "课程采用开放的 SkyWater 130 nm 工艺设计套件。2021 年大纲列出了 OpenLane 路径，也提供了使用商业工具的选择。\n\n2022 年的课程资料介绍了两种存储器选择，即预生成的 OpenRAM 宏和使用触发器的 DFFRAM 编译器。",
+              "en": "The course uses the open SkyWater 130 nm process kit. The 2021 syllabus describes both an OpenLane flow and an option using commercial tools.\n\nThe 2022 materials offer a choice of pregenerated OpenRAM macros or a DFFRAM compiler that uses flip-flops."
+            },
+            "cmu-18224": {
+              "zh": "学生可以选择处理器、算术单元或控制器等项目。课程把 Yosys、cocotb、Verilator 和 OpenLane 纳入设计与验证工作。\n\n授课团队通过多路复用把不同项目集成到同一颗芯片，再通过 chipIgnite 送交制造。学生人数、项目数和芯片数分别统计。",
+              "en": "Students can choose projects such as processors, arithmetic units or controllers. The course uses Yosys, cocotb, Verilator and OpenLane for design and verification.\n\nThe instructors multiplexed student projects onto one die and submitted it through chipIgnite. Student, project and die counts describe different things."
+            },
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles."
+            },
+            "sky130": {
+              "zh": "设计套件把制造工艺的约束带入设计环境。工程师利用工艺资料设计电路，并检查版图是否符合制造要求。\n\n开放套件解决了获取设计资料的问题。实际加工还需要制造名额和经费，共享班车为这一步提供了途径。",
+              "en": "A design kit makes fabrication constraints available to circuit designers. Engineers use process information to create circuits and check layouts against manufacturing rules.\n\nAccess to the kit is one part of the process. Building a chip also takes a fabrication slot and funding, which a shared shuttle can provide."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "open-ic-education",
+          "base": 0,
+          "versions": {
+            "facts": "bd5175e84d0a3f93cd3cc71623012c1d518a3cfbe558ba95d315b2de1a035765",
+            "zh": "1d104b7c5154c15c2fd65e9c393aac841795c40289ecbfef44958dae3bfb8235",
+            "en": "2d9623790e237a5e9b066d9de5c686810f6129654095947b2000c63a64763c29",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T00:27:38Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "pico-timeline",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-slides",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-2022-column",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-2023-column",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-2022-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ee272b-spring",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ee372-spring",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cmu-ece-story",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cmu-labs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skywater-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A08 校样 5f4550d8。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。IEEE 两篇专栏按出版登记、学会公开年表及报告交叉核对，未采用未经证实的具体发布日期。"
+        }
+      }
+    ],
+    "reason": "A08 校样 5f4550d8 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "fc4cf2914483b8e54682c55a7a20f407afac38d4ca6b31ad3a168786188564a3"
+}

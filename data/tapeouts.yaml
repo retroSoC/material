@@ -219,3 +219,83 @@
   status: "submitted"
   process: "GF180MCU D"
   sources: ["shuttle-list", "ttgf0p3-directory"]
+
+- id: ci-2609
+  name: "CI-2609"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: ttsky26c
+  name: "TTSKY26c"
+  parent: "ci-2609"
+  status: "submitted"
+  sources: ["shuttle-list", "ttsky26c-directory", "ttsky26c-json"]
+
+- id: ihp-2609
+  name: "IHP-2609"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: ttihp26b
+  name: "TTIHP26b"
+  parent: "ihp-2609"
+  status: "submitted"
+  sources: ["shuttle-list", "ttihp26b-directory", "ttihp26b-json"]
+
+- id: ci-2612
+  name: "CI-2612"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: ttsky26d
+  name: "TTSKY26d"
+  parent: "ci-2612"
+  status: "submitted"
+  sources: ["shuttle-list", "ttsky26d-directory", "ttsky26d-json"]
+
+- id: ttsky26e
+  name: "TTSKY26e"
+  parent: "ci-2612"
+  status: "submitted"
+  sources: ["shuttle-list", "ttsky26e-directory", "ttsky26e-json"]
+
+- id: ws-run-3
+  name: "w.s Run #3"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: ttgf26c
+  name: "TTGF26c"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttgf26c-directory", "ttgf26c-json"]
+
+- id: ttgf26d
+  name: "TTGF26d"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttgf26d-directory", "ttgf26d-json"]
+
+- id: ttgf26e
+  name: "TTGF26e"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttgf26e-directory", "ttgf26e-json"]
+
+- id: ttgf26f
+  name: "TTGF26f"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttgf26f-directory", "ttgf26f-json"]
+
+- id: ttboat26
+  name: "TTBOAT26"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttboat26-directory", "ttboat26-json"]
+
+- id: ttgf26g
+  name: "TTGF26g"
+  parent: "ws-run-3"
+  status: "submitted"
+  sources: ["shuttle-list", "ttgf26g-directory", "ttgf26g-json"]

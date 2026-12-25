@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { batches, digest, groups, read } from '../editorial/batch';
-import { batchStatus } from '../editorial/review';
+import { batchStatuses } from '../editorial/review';
 import { latestReview, type Edition } from '../editorial/history';
 
 type IntakeEntry = { id: string; preview: string[]; records: string[]; holds: string[] };
@@ -34,7 +34,7 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
     .map((line) => JSON.parse(line));
   const issues: Issue[] = JSON.parse(file('review.json')).issues;
   const active = new Set(groups.flatMap((group) => edition.data[group].map((row) => row.id)));
-  const states = batches(root).map((b) => batchStatus(root, edition, b));
+  const states = batchStatuses(root, edition, batches(root));
   const live = [...edition.active].map(([name, { snapshot, review }]) => {
     if (requireCurrent)
       assert.equal(

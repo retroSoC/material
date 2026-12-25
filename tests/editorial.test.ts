@@ -4,7 +4,7 @@ import { parse, stringify } from 'yaml';
 import { fixture } from './editorial-fixture';
 import { read } from '../tools/editorial/batch';
 import { issue, replay, checkDecision, reviewForm } from '../tools/editorial/history';
-import { candidates, batchStatus, prepareReview, recordReview } from '../tools/editorial/review';
+import { candidates, batchStatus, batchStatuses, prepareReview, recordReview } from '../tools/editorial/review';
 import { applyTranslation, translation } from '../tools/editorial/translation';
 
 let f: ReturnType<typeof fixture>;
@@ -121,6 +121,18 @@ describe('independent versioned releases', () => {
     f.change(file, old, value);
     expect(() => candidates(f.root, f.state(), ['tt01'], 'update')).toThrow('stale review (' + key + ')');
     expect(batchStatus(f.root, f.state(), f.select('tt01')).status).toBe('outdated');
+  });
+
+  it('isolates invalid batches and rereads YAML after each status scan', () => {
+    const state = replay([first('tt01', 'yanqihu')]);
+    const list = [f.select('tt01'), f.select('yanqihu')];
+    const scan = () => batchStatuses(f.root, state, list).map((row) => row.status);
+    expect(scan()).toEqual(['published', 'published']);
+    f.change('data/metrics.yaml', 'value: 152', 'value: 153');
+    expect(scan()).toEqual(['outdated', 'published']);
+    f.change('data/events.yaml', 'entity: tiny-tapeout', 'entity: retrosoc');
+    expect(scan()).toEqual(['incomplete', 'published']);
+    expect(() => f.snapshot('tt01')).toThrow('unknown entities ID');
   });
 
   it('rejects links to pending entities, without blocking a separate approved batch', () => {

@@ -2190,3 +2190,123 @@
     en: "The WS-2606 shuttle at wafer.space also carried this GF180MCU test run. It closed after the two regular calls."
   sources: ["shuttle-list", "ttgf0p3-directory"]
   shuttle: "ttgf0p3"
+
+- id: ttsky26c-closes
+  on: "2026-09-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY26c 截止投稿，收录 242 个设计","en":"TTSKY26c closes with 242 designs"}
+  summary:
+    zh: "这一批从 5 月 26 日开始征集。CI-2609 批次表中的 242 个设计与公开项目索引相符。"
+    en: "The call opened on May 26. The public project index matches the register’s count of 242 designs for this run on CI-2609."
+  sources: ["shuttle-list", "ttsky26c-directory", "ttsky26c-json"]
+  shuttle: "ttsky26c"
+
+- id: ttihp26b-closes
+  on: "2026-09-21"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTIHP26b 截止投稿，收录 123 个设计","en":"TTIHP26b closes with 123 designs"}
+  summary:
+    zh: "这一批于 7 月 27 日开放。Tiny Tapeout 在 10 月 5 日的回顾中确认，123 个项目提交到 IHP-2609。"
+    en: "The call opened on July 27. In an October 5 update, Tiny Tapeout confirmed that 123 projects went to IHP-2609."
+  sources: ["shuttle-list", "ttihp26b-directory", "ttihp26b-json", "ttihp26b-post"]
+  shuttle: "ttihp26b"
+
+- id: ttsky26d-closes
+  on: "2026-11-30"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY26d 截止投稿，收录 286 个设计","en":"TTSKY26d closes with 286 designs"}
+  summary:
+    zh: "这一批从 9 月 22 日开始征集，与 11 月才开放的 TTSKY26e 同日截止。两批共用 CI-2612。"
+    en: "Submissions opened on September 22 and closed on the same day as TTSKY26e, which opened in November. Both used CI-2612."
+  sources: ["shuttle-list", "ttsky26d-directory", "ttsky26d-json", "ttsky26de-post"]
+  shuttle: "ttsky26d"
+
+- id: ttsky26e-closes
+  on: "2026-11-30"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTSKY26e 截止投稿，收录 211 个设计","en":"TTSKY26e closes with 211 designs"}
+  summary:
+    zh: "11 月 5 日开放的这次征集有独立的设计索引。Tiny Tapeout 在 12 月 2 日发帖确认两批征集都已结束。"
+    en: "This call opened on November 5 and has its own design index. On December 2, Tiny Tapeout confirmed the close of both calls on the shuttle."
+  sources: ["shuttle-list", "ttsky26e-directory", "ttsky26e-json", "ttsky26de-post"]
+  shuttle: "ttsky26e"
+
+- id: ttgf26c-closes
+  on: "2026-12-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26c 截止投稿，收录 76 个设计","en":"TTGF26c closes with 76 designs"}
+  summary:
+    zh: "这一批于 9 月 22 日开放。官方目录将它和同日截止的另外四批分别列在 w.s Run #3 下。"
+    en: "The call opened on September 22. The register lists it separately from four other runs with the same deadline on w.s Run #3."
+  sources: ["shuttle-list", "ttgf26c-directory", "ttgf26c-json"]
+  shuttle: "ttgf26c"
+
+- id: ttgf26d-closes
+  on: "2026-12-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26d 截止投稿，收录 156 个设计","en":"TTGF26d closes with 156 designs"}
+  summary:
+    zh: "TTGF26d 比 TTGF26c 晚一天开放，均在 12 月 7 日截止。两个目录分别列出 156 个和 76 个设计。"
+    en: "TTGF26d opened a day after TTGF26c. Both closed on December 7, with 156 and 76 designs in their respective indexes."
+  sources: ["shuttle-list", "ttgf26d-directory", "ttgf26d-json"]
+  shuttle: "ttgf26d"
+
+- id: ttgf26e-closes
+  on: "2026-12-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26e 截止投稿，收录 140 个设计","en":"TTGF26e closes with 140 designs"}
+  summary:
+    zh: "这次征集与 TTGF26f 都在 11 月 27 日开放。两个项目索引中，TTGF26e 单独列出 140 个设计。"
+    en: "This call and TTGF26f both opened on November 27. The separate index for TTGF26e lists 140 designs."
+  sources: ["shuttle-list", "ttgf26e-directory", "ttgf26e-json"]
+  shuttle: "ttgf26e"
+
+- id: ttgf26f-closes
+  on: "2026-12-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26f 截止投稿，收录 174 个设计","en":"TTGF26f closes with 174 designs"}
+  summary:
+    zh: "这一批与 TTGF26e 的征集窗口相同，均为 11 月 27 日至 12 月 7 日。两个批次分别统计。"
+    en: "This run shared the November 27 to December 7 submission window with TTGF26e. The two counts are separate."
+  sources: ["shuttle-list", "ttgf26f-directory", "ttgf26f-json"]
+  shuttle: "ttgf26f"
+
+- id: ttboat26-closes
+  on: "2026-12-07"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTBOAT26 截止投稿，收录 39 个设计","en":"TTBOAT26 closes with 39 designs"}
+  summary:
+    zh: "BOAT 从 11 月 2 日开始征集，列入 w.s Run #3。Tiny Tapeout 于 12 月 14 日分享了项目目录。"
+    en: "The BOAT call opened on November 2 as part of w.s Run #3. Tiny Tapeout shared the project directory on December 14."
+  sources: ["shuttle-list", "ttboat26-directory", "ttboat26-json", "ttboat26-post"]
+  shuttle: "ttboat26"
+
+- id: ttgf26g-closes
+  on: "2026-12-11"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  title: {"zh":"TTGF26g 截止投稿，收录 135 个设计","en":"TTGF26g closes with 135 designs"}
+  summary:
+    zh: "TTGF26g 在同一班车上另外五批截止的当天开放，征集窗口为 12 月 7 日至 11 日。"
+    en: "TTGF26g opened on the day five other calls on the shuttle closed. Its submission window ran from December 7 to 11."
+  sources: ["shuttle-list", "ttgf26g-directory", "ttgf26g-json"]
+  shuttle: "ttgf26g"

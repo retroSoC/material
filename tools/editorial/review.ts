@@ -2,7 +2,7 @@ import { existsSync, renameSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { parse, stringify } from 'yaml';
-import { batches, digest, glossary, prepare, read, slug, type Batch } from './batch';
+import { batches, digest, draftInspector, glossary, prepare, read, slug, type Batch } from './batch';
 import { checkDecision, latestReview, reviewBase, reviewForm, type Edition, type Action } from './history';
 import { save } from './translation';
 import { readingCopy } from './reading-copy';
@@ -74,13 +74,22 @@ export function candidates(root: string, state: Edition, names: string[], reason
 }
 
 export function batchStatus(root: string, state: Edition, batch: Batch) {
+  return batchStatuses(root, state, [batch])[0]!;
+}
+
+export function batchStatuses(root: string, state: Edition, list: Batch[]) {
+  const inspect = draftInspector(root);
+  return list.map((batch) => statusOf(root, state, batch, inspect));
+}
+
+function statusOf(root: string, state: Edition, batch: Batch, inspect: ReturnType<typeof draftInspector>) {
   const name = batch.name;
   const current = state.active.get(name);
   const base = state.bases.get(name) ?? 0;
   const live = current ? 'v' + base : base ? 'withdrawn' : 'unpublished';
   let candidate;
   try {
-    candidate = prepare(root, batch, false);
+    candidate = inspect(batch);
   } catch (e) {
     return { name, live, status: 'incomplete', detail: (e as Error).message };
   }

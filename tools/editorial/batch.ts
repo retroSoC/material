@@ -107,7 +107,25 @@ export function checkSnapshot(snapshot: Snapshot, requireChecked = true) {
 // Select before validating. A missing translation outside the requested batch
 // cannot contaminate this batch. References are never auto-promoted.
 export function prepare(root: string, selection: Batch, requireChecked = true): Snapshot {
-  const rows = drafts(root);
+  return selectDraft(root, selection, requireChecked, drafts(root));
+}
+
+// Reuse only the parsed YAML within one synchronous status scan. A later scan
+// and every review or publication must observe the files on disk again.
+export function draftInspector(root: string) {
+  let rows: ReadonlyMap<string, Draft> | undefined;
+  return (selection: Batch) => {
+    rows ??= drafts(root);
+    return selectDraft(root, selection, false, rows);
+  };
+}
+
+function selectDraft(
+  root: string,
+  selection: Batch,
+  requireChecked: boolean,
+  rows: ReadonlyMap<string, Draft>,
+): Snapshot {
   const selected = selection.records.map((id) => {
     const item = rows.get(id);
     if (!item) throw new Error(selection.name + ': missing record ' + id);

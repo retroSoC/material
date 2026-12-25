@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { batches, glossary, slug } from './batch';
 import { history, replay, latestReview } from './history';
 import { applyTranslation, translation } from './translation';
-import { batchStatus, candidates, prepareReview, recordReview } from './review';
+import { batchStatuses, candidates, prepareReview, recordReview } from './review';
 import { materialize } from './output';
 
 const usage = `pnpm editorial <command>
@@ -55,7 +55,7 @@ async function run([cmd = 'status', ...args]: string[]) {
         if (!batch || latestReview(root, batch.name)?.batch !== batch.name)
           throw new Error('Unexpected receipt: ' + file);
       }
-    const rows = list.map((b) => batchStatus(root, state, b));
+    const rows = batchStatuses(root, state, list);
     console.table(rows);
     console.log('Active public batches:', state.active.size, '· Revision:', state.last?.sequence ?? 0);
     if (cmd === 'validate' && rows.some((r) => r.status === 'incomplete'))

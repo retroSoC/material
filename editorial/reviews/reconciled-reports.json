@@ -1,0 +1,135 @@
+{
+  "batch": "reconciled-reports",
+  "base": 0,
+  "versions": {
+    "facts": "7d05bce950c8a87bbc88d9c936bbfe2dec2fbc8b463e81b8f34f3a486063f4a8",
+    "zh": "a3fc01c01a1c33642dfd5c0992fa8698a31d1cd74d9457760ac8c8508c3c241b",
+    "en": "5e88e281dbf5add7d0b097c0f9ac345ffc40bb93ebfc6e39f7301f3d278e7c01",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T12:54:11Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "ecos-first-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
+    {
+      "id": "chipathon-2025-files",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ufjf-semic",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf"
+    },
+    {
+      "id": "scl-faq",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "scl-sharing",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+    },
+    {
+      "id": "r2g-community-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/elvismei627"
+    },
+    {
+      "id": "r2g-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ecos-results",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pico-timeline",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "itb-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "genyz-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/"
+    },
+    {
+      "id": "echiphub-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ufjf-pixel",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-grant",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r2g-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "bolivia-bootcamp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "E01 校样 d2b9f2c3。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 15 行，14 行有效关联。第 1486 行的新加坡日期超出原采集范围，仅留档。未采纳 ECOS 核数合计、eChipHub 确切启动日、未证实的训练营年份及两条有争议的 LinkedIn 发布日期。保留原始冲突。"
+}

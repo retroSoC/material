@@ -5001,3 +5001,81 @@
     zh: "@Amaar_Ali12 介绍了如何组合 Icarus Verilog、GTKWave、Yosys 和 OpenLane 2，目标输出为 GDSII 版图。"
     en: "@Amaar_Ali12 described using Icarus Verilog, GTKWave, Yosys and OpenLane 2 together to produce GDSII layouts."
   sources: ["amaar-tools"]
+
+- id: ufjf-pixel-semic
+  on: "2024"
+  kind: "results"
+  entity: "ufjf-pixel-study"
+  topics: ["pdk", "education"]
+  title: {"zh":"UFJF 像素研究入选研讨会现场报告","en":"UFJF pixel study selected for an in-person presentation"}
+  summary:
+    zh: "Teixeira 回顾，团队研究了不同 SKY130 器件模型下三晶体管有源像素的输出线性度，获选在 2024 年 SEMIC 研讨会上报告。"
+    en: "Teixeira reported that a study of three-transistor active pixel output linearity with different SKY130 device models was selected for presentation at SEMIC 2024."
+  sources: ["ufjf-semic", "ufjf-pixel"]
+
+- id: chipathon-2025
+  on: "2025"
+  kind: "launch"
+  entity: "ieee-sscs"
+  topics: ["education", "eda"]
+  title: {"zh":"Chipathon 以 Blocks & Bots 为年度主题","en":"Chipathon adopts Blocks & Bots as its theme"}
+  summary:
+    zh: "IEEE SSCS 竞赛将语言模型引入芯片设计实践。仓库收录 MOSbius、数字模块和 GLayout 模拟自动化等方向的资料。"
+    en: "The IEEE SSCS contest brought language models into chip design exercises. Its repository includes resources on MOSbius, digital building blocks and analog automation with GLayout."
+  sources: ["chipathon-2025-files"]
+
+- id: indonesia-eligibility
+  on: "2025"
+  kind: "results"
+  entity: "abdillah-aziz"
+  topics: ["education", "community"]
+  related: ["ieee-sscs"]
+  title: {"zh":"Abdillah Aziz 回顾印度尼西亚队伍的流片资格","en":"Abdillah Aziz recounts eligibility for Indonesian teams"}
+  summary:
+    zh: "据 Aziz 估计，约 300 名参加者中约有 50 人来自印度尼西亚。他称最终有 8 支队伍的 26 名印度尼西亚参加者取得流片资格。"
+    en: "Aziz estimated that about 50 of roughly 300 participants were from Indonesia. He reported that 26 Indonesian participants across eight teams qualified for tapeout."
+  sources: ["genyz-recap", "chipathon-2025-files"]
+
+- id: ecos-first-opens
+  on: "2025-09"
+  kind: "opening"
+  entity: "ecos"
+  topics: ["fabrication"]
+  title: {"zh":"ECOS 开放首批流片申请","en":"ECOS opens its first call for designs"}
+  summary:
+    zh: "团队在后续回顾中将开放申请的时间记为 2025 年 9 月，未给出具体日期。"
+    en: "In a later account the team dated the call to September 2025 without specifying a day."
+  sources: ["ecos-first-recap"]
+
+- id: ecos-first-gds
+  on: "2026-01"
+  kind: "tapeout"
+  entity: "ecos"
+  topics: ["fabrication", "pdk"]
+  title: {"zh":"ECOS 向 ICsprout 提交首批 GDSII 版图","en":"ECOS submits first GDSII layouts to ICsprout"}
+  summary:
+    zh: "团队称这一批包括四款数字芯片、两款模拟芯片和若干锁相环与存储器测试芯片。提交回顾和后续测试报告的处理器核统计口径不同，独立设计总数尚未确认。"
+    en: "The team reported four digital chips, two analog chips and several PLL and memory test chips. The submission recap and later test report count processor cores differently. The number of distinct core designs remains unresolved."
+  sources: ["ecos-first-recap", "ecos-results"]
+
+- id: scl-shuttle-report
+  on: "2026-12-06"
+  kind: "release"
+  entity: "echiphub-scl"
+  topics: ["fabrication", "pdk"]
+  title: {"zh":"ISHI 会介绍印度 eChipHub 与 SCL 的共享流片计划","en":"ISHI-KAI highlights India’s eChipHub–SCL shuttle"}
+  summary:
+    zh: "官方问答列出 1.2 µm 和 0.8 µm 工艺，接受数字与模拟设计。这一天是社区介绍日期，计划的确切启动日仍待确认。"
+    en: "The official FAQ lists 1.2 µm and 0.8 µm processes and accepts digital and analog designs. This date marks the community post. The program’s exact launch date remains unconfirmed."
+  sources: ["scl-faq", "scl-sharing", "echiphub-report"]
+
+- id: r2g-license-note
+  on: "2026-12-21"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda", "community"]
+  title: {"zh":"社区介绍 R2G 的物理设计流程","en":"Community member describes the R2G physical design flow"}
+  summary:
+    zh: "发帖者介绍了结合 OpenROAD 等工具的设计流程。仓库的 MIT 标记表示软件许可。帖子按新加坡时间记为 12 月 21 日，UTC 日期为 12 月 20 日。"
+    en: "The post describes a flow using OpenROAD and other tools. MIT denotes the repository’s software license. The post dates to December 21 in Singapore and December 20 in UTC."
+  sources: ["r2g-community-note", "r2g-repo", "r2g-license"]

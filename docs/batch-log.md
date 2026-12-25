@@ -47,6 +47,7 @@
 | [D15](../editorial/reviews/early-community-notes.json) | [48](../editorial/history/000048.json) | 17 | 0 | 12 | 3 | 18 | 63 |
 | [D16](../editorial/reviews/community-and-orbit.json) | [49](../editorial/history/000049.json) | 17 | 0 | 13 | 4 | 16 | 46 |
 | [D17](../editorial/reviews/community-and-prototypes.json) | [50](../editorial/history/000050.json) | 17 | 0 | 12 | 3 | 16 | 30 |
+| [E01](../editorial/reviews/reconciled-reports.json) | [51](../editorial/history/000051.json) | 15 | 0 | 7 | 2 | 7 | 16 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -408,3 +409,12 @@
 - 第 1463、1497、1500、1524、1781 行。深圳展览按预告记载，[日文报道](https://spap.jst.go.jp/china/experiences/science/st_26089.html)与原作者分享交叉核对。三条东京工作坊消息共用[主办方日程](https://www.rise-a.jp/event/detail/20270129.html)，预定日期为 2027 年 1 月 29 日。
 - 第 1586、1650、1653、1656、1659、1665、1754、1759、1924 行。KianV 软件移植与双启动合并，改版数据不作回片实测。SpASICs 首批数据来自 RP2040。
 - 第 1838、1841 行按项目仓库标明专有模块例外。第 1954 行只有一般性意愿，不能确认本地项目或具体行动，留在编辑索引。17 行已审，16 行关联，1 行留档。
+
+## E01　冲突字段与关联资料
+
+校样 d2b9f2c3 核对了 18 个出处。
+
+- 第 67、75、119、1421 行。按 [ECOS 回顾](https://x.com/openecos/status/2059598128500920524)记录征集与交版月份。[测试报告](https://openecos.com/en/news/20260922_1st_55nm_tapeout_results)的集成位置与提交时的处理器核数口径不同，暂停独立核数汇总。
+- 第 73、128、1169、1340 行。采用 [2025 年竞赛仓库](https://github.com/sscs-ose/sscs-chipathon-2025)的主题，按作者回顾区分初期参与者、获得资格的队伍和实际制造。第 1098、1169 行的平台时间与素材日期有差异，原帖未提供可确认的绝对日期，正文只采用有依据的活动年份。
+- 第 87、1541、1547 行。[官方问答](https://verify.echiphub.in/faq)支持两种工艺与设计类别，未确定精确启动日期。第 1908 行复用玻利维亚训练营百科，[活动正文](https://events.vtools.ieee.org/m/573960)没有明确年份，不使用地址字段补年。
+- 第 1762 行的公开嵌入页显示 UTC 12 月 20 日，帖子 ID 对应的新加坡时间为 12 月 21 日 00:03。MIT 为项目许可。第 1486 行虽已回读，按新加坡时间为 12 月 24 日 00:12，晚于原采集日，未回填。15 行已审，14 行关联，1 行留档。原始冲突及其行号继续保留。

@@ -1,0 +1,350 @@
+{
+  "sequence": 31,
+  "previous": "697b3ec933649f8030bb4ee247ac6d7e8380624fb3968b930ee9df940541722a",
+  "createdAt": "2026-12-25T06:04:46.333Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "australia-africa-contributors",
+          "data": {
+            "sources": [
+              {
+                "id": "pearce-unsw",
+                "name": {
+                  "zh": "新南威尔士大学的 Hammond Pearce 简介",
+                  "en": "UNSW profile of Hammond Pearce"
+                },
+                "author": "UNSW Sydney",
+                "url": "https://www.unsw.edu.au/staff/hammond-pearce",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2090"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-authors",
+                "name": {
+                  "zh": "LibreLane 与 OpenLane 开发者名单",
+                  "en": "LibreLane and OpenLane developer credits"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane/blob/main/Authors.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2096"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "underflow-schedule",
+                "name": {
+                  "zh": "首届 Down Underflow 日程",
+                  "en": "Schedule for the inaugural Down Underflow"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/downunderflow/2026",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1934-1936"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "australia-tt",
+                "name": {
+                  "zh": "澳大利亚 Tiny Tapeout 工作坊",
+                  "en": "Australian Tiny Tapeout workshop"
+                },
+                "author": "IQonIC Works",
+                "url": "https://iqonicworks.com/from-ideas-to-chips-iqonic-works-backs-tiny-tapeout-workshop-debut-in-australia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1937-1939"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipchat-preprint",
+                "name": {
+                  "zh": "Chip-Chat 对话式硬件设计论文",
+                  "en": "Chip-Chat study of conversational hardware design"
+                },
+                "author": "Jason Blocklove et al.",
+                "url": "https://arxiv.org/abs/2305.13243",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-05-22",
+                "lines": [
+                  "44",
+                  "795-797"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-run-one",
+                "name": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务上线",
+                  "en": "wafer.space opens its first GF180MCU run"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/gf180mcu-run1-live",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-02",
+                "lines": [
+                  "68",
+                  "1400-1402"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "down-underflow-conference",
+                "name": {
+                  "zh": "Down Underflow 会议",
+                  "en": "Down Underflow conference"
+                },
+                "intro": {
+                  "zh": "Down Underflow 是 FOSSi 基金会在南半球组织的开源芯片会议。",
+                  "en": "Down Underflow is an open silicon conference organized by the FOSSi Foundation in the Southern Hemisphere."
+                },
+                "aliases": [
+                  "Down Underflow",
+                  "FOSSi Sydney"
+                ],
+                "kind": "project",
+                "sources": [
+                  "underflow-schedule",
+                  "australia-tt"
+                ]
+              },
+              {
+                "id": "hammond-pearce",
+                "name": {
+                  "zh": "Hammond Pearce",
+                  "en": "Hammond Pearce"
+                },
+                "intro": {
+                  "zh": "Hammond Pearce 是 Chip-Chat 论文的共同作者，研究对话模型在硬件设计中的应用。",
+                  "en": "Hammond Pearce coauthored Chip-Chat, a study of conversational models in hardware design."
+                },
+                "aliases": [
+                  "UNSW Sydney",
+                  "Chip-Chat"
+                ],
+                "kind": "person",
+                "sources": [
+                  "pearce-unsw",
+                  "chipchat-preprint"
+                ]
+              },
+              {
+                "id": "mohamed-shalan",
+                "name": {
+                  "zh": "Mohamed Shalan",
+                  "en": "Mohamed Shalan"
+                },
+                "intro": {
+                  "zh": "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。",
+                  "en": "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
+                },
+                "aliases": [
+                  "OpenLane 2.0",
+                  "AUC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "librelane-authors",
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "tim-ansell",
+                "name": {
+                  "zh": "Tim Ansell",
+                  "en": "Tim Ansell"
+                },
+                "intro": {
+                  "zh": "Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。",
+                  "en": "In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit."
+                },
+                "aliases": [
+                  "mithro",
+                  "Google"
+                ],
+                "kind": "person",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "wafer-space",
+                "name": {
+                  "zh": "wafer.space",
+                  "en": "wafer.space"
+                },
+                "intro": {
+                  "zh": "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。",
+                  "en": "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
+                },
+                "aliases": [
+                  "Wafer Space",
+                  "wafer.space Run 1"
+                ],
+                "kind": "project",
+                "sources": [
+                  "wafer-run-one"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "down-underflow-conference": {
+              "zh": "首届会议选址澳大利亚悉尼，周六安排技术报告和交流，周日开展 Tiny Tapeout 工作坊。工作坊承办方 IQonIC Works 记录了学员从电路设计到投稿的实践。",
+              "en": "The inaugural Sydney program paired Saturday talks and networking with a Sunday Tiny Tapeout workshop. Workshop host IQonIC Works documented participants’ progress from circuit design to submission."
+            },
+            "hammond-pearce": {
+              "zh": "新南威尔士大学悉尼校区将 Pearce 列为计算机科学与工程学院的高级讲师。Chip-Chat 论文记录了研究人员与语言模型协作设计处理器的过程。",
+              "en": "UNSW Sydney lists Pearce as a senior lecturer in its School of Computer Science and Engineering. The Chip-Chat paper documents how researchers worked with a language model to design a processor."
+            },
+            "mohamed-shalan": {
+              "zh": "项目的贡献者名单区分了 OpenLane 和后续的 LibreLane。开罗美国大学开源硬件实验室还将 Shalan 列为开源可测试性设计工具 Fault 论文的作者之一。",
+              "en": "The contributor list distinguishes OpenLane and its successor LibreLane. The AUC Open Source Hardware Lab also credits Shalan as a coauthor of a paper on Fault, an open design-for-test tool."
+            },
+            "tim-ansell": {
+              "zh": "在介绍 SkyWater 工艺资料时，Tim Ansell 也讨论了设计者如何获得制造机会。基金会的演讲记录把这两项进展联系起来。",
+              "en": "When presenting SkyWater’s process data, Tim Ansell also discussed how designers could get access to fabrication. The foundation’s account of the talk connects these two developments."
+            },
+            "wafer-space": {
+              "zh": "首轮招募方案为一个完整名额提供约 20 mm² 的设计面积，报价为 7,000 美元，计划制造 1,000 颗裸片。\n\n购买名额和提交最终版图有两个截止日。招募时给出的交货日期是当时的目标，实际进度需要查看后续制造记录。",
+              "en": "The first campaign priced a full slot of about 20 mm² at US$7,000 for a planned 1,000 bare dies.\n\nSlot purchases and final layout submissions had separate deadlines. The initial shipping date was a target, with actual progress documented separately."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "australia-africa-contributors",
+          "base": 0,
+          "versions": {
+            "facts": "0d2437e72bd7f9a372a3c320e1cb07e9bd259604ab7111791a1e7a65d41da457",
+            "zh": "eb6f6a839ca363a87ce4d98ffcb2831d6644a073bb1266987ee0e733f2538ec4",
+            "en": "81145bf5a84481565b09d2828420247d9fb68583dbc20958ef4b5aeb2ebe748a",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T06:04:38Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "pearce-unsw",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "underflow-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "australia-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipchat-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-run-one",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C08 校样 271f7355。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 7 行，5 行有公开依据。第 2098 行为普通评论，第 2100 行未能独立确认对应的院校与项目，两行仅留编辑索引。未采用身份冲突账号。"
+        }
+      }
+    ],
+    "reason": "C08 校样 271f7355 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "aa84fcfd7c67b292c6c4320f7a1e3060844a137c61113df669b751ee8d456381"
+}

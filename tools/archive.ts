@@ -65,6 +65,12 @@ export function validateArchive(input: unknown): Archive {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     if (event.location) checkRefs(at('events', i, 'location'), 'geography', [event.location]);
     if (event.shuttle) checkRefs(at('events', i, 'shuttle'), 'tapeouts', [event.shuttle]);
+    if (event.shuttle && (event.kind === 'tapeout' || event.kind === 'return')) {
+      const run = data.tapeouts.find(item => item.id === event.shuttle);
+      if (run?.status === 'cancelled' || run?.status === 'open') {
+        errors.push(at('events', i, 'shuttle') + ': hardware result conflicts with ' + run.status + ' run');
+      }
+    }
     if (event.end && (event.end.length !== event.on.length || event.end < event.on)) {
       errors.push(`${at('events', i, 'end')}: invalid interval or mixed precision`);
     }
@@ -79,9 +85,26 @@ export function validateArchive(input: unknown): Archive {
     if ((row.status==='open') !== !!call || (call && (call.opens > call.asOf || call.deadline < call.asOf || !row.sources.includes(call.source)))) {
       errors.push(at('tapeouts',i,'call')+': an open submission must have a cited schedule valid at the observation date');
     }
+    // Only reject contradictory endpoint dates at the precision both sources give.
+    const dates = data.events.filter(event => event.shuttle === row.id);
+    const openings = dates.filter(e => e.kind === 'opening').map(e => e.on);
+    const deadlines = dates.filter(e => e.kind === 'deadline').map(e => e.on);
+    if (call) {
+      openings.push(call.opens);
+      deadlines.push(call.deadline);
+    }
+    const inverted = openings.length && deadlines.length && openings.every(first =>
+      deadlines.every(last => {
+        const precision = Math.min(first.length, last.length);
+        return first.slice(0, precision) > last.slice(0, precision);
+      }),
+    );
+    if (inverted) errors.push(at('tapeouts', i, 'id') + ': opening after final deadline for ' + row.id);
     if (!row.parent) return;
     const path = at('tapeouts', i, 'parent');
     checkRefs(path, 'tapeouts', [row.parent]);
+    const host = shuttles.get(row.parent);
+    if (host && host.status !== 'host') errors.push(path + ': parent must be a host run');
     const visited = new Set([row.id]);
     let parent: string | undefined = row.parent;
     while (parent) {

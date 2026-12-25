@@ -25,6 +25,7 @@
 | [C01](../editorial/reviews/asian-contributors.json) | [22](../editorial/history/000022.json) | 17 | 13 | 0 | 0 | 15 | 408 |
 | [C02](../editorial/reviews/asian-design-teams.json) | [24](../editorial/history/000024.json) | 17 | 9 | 0 | 0 | 11 | 393 |
 | [C03](../editorial/reviews/european-chip-builders.json) | [25](../editorial/history/000025.json) | 14 | 9 | 0 | 0 | 18 | 379 |
+| [C04](../editorial/reviews/european-design-labs.json) | [26](../editorial/history/000026.json) | 14 | 11 | 0 | 0 | 8 | 365 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -210,3 +211,11 @@
 
 - 第 2003–2009、2015 行。复用已有项目和基金会条目。[KianV 项目页](https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC)与 WS02 回片自述分别归因。[PULP 官网](https://pulp-platform.org/projectinfo.html)确认两所大学共同发起项目的时间。YosysHQ 的用户组预告按预告记录。
 - 第 2010–2014、2030 行。两处 Sylvain Lefebvre 索引归入同一 [Silice 模板](https://github.com/sylefeb/tt09-silice-template)条目。FSiC 预告未用于认定发帖者是组委会成员。[Flame 目录](https://tinytapeout.com/chips/ttihp0p2/tt_um_kbeckmann_flame)保留共同署名。Greek Inventors 的原帖只支持仿真测试与版图进度。
+
+## C04　欧洲人物与组织（2/3）
+
+校样 204d4cc9 核对了 19 个出处。
+
+- 第 2016–2021 行。沿用 PULP 和 JKU 画廊条目。根据 [DTU 报道](https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop)列明两位组织者。[TinyWhisper](https://github.com/iic-jku/TinyWhisper/blob/main/README.md)采用项目仓库的四人署名和 SG13CMOS 工艺名称。
+- 第 2022–2026 行。[LibreLane 项目配置](https://github.com/librelane/librelane/blob/main/pyproject.toml)确认维护者。[SHaRC](https://sheffield-chip-design-team.github.io/SHaRC/) 的项目进度以团队当时的投稿记录为限。TinyQV、FABulous 和 SDR 复用既有项目证据，不新增流片数量。
+- 第 2027–2029 行。[Coriolis 仓库](https://github.com/lip6/coriolis)说明数据库、布局与布线功能。lowRISC 采用 Google 项目公告与联盟报告，IHP 免费班车沿用已有条目。

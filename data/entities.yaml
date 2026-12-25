@@ -1158,3 +1158,102 @@
     zh: "Greek Inventors 记录了第一次尝试芯片设计时完成的二选一多路选择器。"
     en: "Greek Inventors documented a two-input multiplexer as a first exercise in chip design."
   sources: ["greek-mux-post"]
+
+- id: martin-schoeberl
+  kind: "person"
+  name: {"zh":"Martin Schoeberl","en":"Martin Schoeberl"}
+  aliases: ["@MartinSchoeberl", "DTU Compute"]
+  intro:
+    zh: "Martin Schoeberl 在丹麦技术大学参与组织 Tiny Tapeout 芯片设计工作坊。"
+    en: "Martin Schoeberl helped organize a Tiny Tapeout workshop at the Technical University of Denmark."
+  sources: ["dtu-workshop-report", "schoeberl-chisel"]
+
+- id: carsten-wulff
+  kind: "person"
+  name: {"zh":"Carsten Wulff","en":"Carsten Wulff"}
+  aliases: ["NTNU"]
+  intro:
+    zh: "Carsten Wulff 从事模拟集成电路研究，为 Tiny Tapeout 6 设计了模数转换器。"
+    en: "Carsten Wulff works on analog integrated circuits and designed an analog-to-digital converter for Tiny Tapeout 6."
+  sources: ["wulff-ntnu", "tt06-sar-adc", "sdr-hackaday"]
+
+- id: xschem
+  kind: "project"
+  name: {"zh":"Xschem 原理图编辑器","en":"Xschem schematic editor"}
+  aliases: ["Xschem", "Stefan Schippers"]
+  intro:
+    zh: "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。"
+    en: "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
+  sources: ["xschem-repo"]
+
+- id: tinywhisper
+  kind: "project"
+  name: {"zh":"TinyWhisper 短波发射机","en":"TinyWhisper shortwave transmitter"}
+  aliases: ["WSPR", "Simon Dorrer", "Harald Pretl"]
+  intro:
+    zh: "TinyWhisper 是一款用于业余无线电的开源发射机，支持弱信号传播报告协议。"
+    en: "TinyWhisper is an open transmitter for amateur radio that supports the Weak Signal Propagation Reporter protocol."
+  sources: ["tinywhisper-repo"]
+
+- id: leo-moser
+  kind: "person"
+  name: {"zh":"Leo Moser","en":"Leo Moser"}
+  aliases: ["Greyhound", "LibreLane maintainer"]
+  intro:
+    zh: "Leo Moser 维护 LibreLane，也在自由硅会议上介绍了 Greyhound 芯片。"
+    en: "Leo Moser maintains LibreLane and presented the Greyhound chip at the Free Silicon Conference."
+  sources: ["librelane-maintainers", "greyhound-fsic"]
+
+- id: sharc-sheffield
+  kind: "organization"
+  name: {"zh":"谢菲尔德 SHaRC 团队","en":"SHaRC at Sheffield"}
+  aliases: ["SHaRC", "Sheffield Hardware and Reconfigurable Computing", "Aeolus"]
+  intro:
+    zh: "谢菲尔德大学的学生硬件团队通过 FPGA 原型和开放流片项目学习芯片设计。"
+    en: "A student hardware team at the University of Sheffield teaches chip design through FPGA prototypes and open fabrication projects."
+  sources: ["sharc-team", "sharc-aeolus"]
+
+- id: michael-bell
+  kind: "person"
+  name: {"zh":"Michael Bell","en":"Michael Bell"}
+  aliases: ["Mike Bell", "TinyQV"]
+  intro:
+    zh: "Michael Bell 为 Tiny Tapeout 设计了 TinyQV RISC-V 系统芯片。"
+    en: "Michael Bell designed the TinyQV RISC-V system on chip for Tiny Tapeout."
+  sources: ["tinyqv-layout"]
+
+- id: dirk-koch
+  kind: "person"
+  name: {"zh":"Dirk Koch","en":"Dirk Koch"}
+  aliases: ["FABulous"]
+  intro:
+    zh: "Dirk Koch 是介绍 FABulous 嵌入式 FPGA 框架的论文第一作者。"
+    en: "Dirk Koch is the first author of the paper introducing the FABulous embedded FPGA framework."
+  sources: ["fabulous-project"]
+
+- id: sylvain-munaut
+  kind: "person"
+  name: {"zh":"Sylvain Munaut","en":"Sylvain Munaut"}
+  aliases: ["Tiny Tapeout SDR"]
+  intro:
+    zh: "Sylvain Munaut 将两批共享芯片上的电路组合成软件定义无线电接收机。"
+    en: "Sylvain Munaut combined circuits from two shared chip runs into a software-defined radio receiver."
+  sources: ["sdr-hackaday"]
+
+- id: coriolis
+  kind: "project"
+  name: {"zh":"Coriolis 物理设计工具","en":"Coriolis physical design tools"}
+  aliases: ["LIP6", "Coriolis"]
+  intro:
+    zh: "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。"
+    en: "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
+  sources: ["coriolis-lip6"]
+
+- id: lowrisc
+  kind: "organization"
+  name: {"zh":"lowRISC","en":"lowRISC"}
+  aliases: ["lowRISC CIC", "OpenTitan coalition"]
+  intro:
+    zh: "lowRISC 是与 Google 等合作伙伴共同推动 OpenTitan 项目的非营利组织。"
+    en: "lowRISC is a nonprofit working with Google and other partners on OpenTitan."
+  sources: ["ot-intro", "ot-commercial"]

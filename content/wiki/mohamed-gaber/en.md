@@ -1,0 +1,1 @@
+The AUC Open Source Hardware Lab credits Gaber with contributions to CloudV, Fault and DFFRAM. The FOSSi Foundation’s team profile documents his subsequent work on design automation tools. Ciel’s package metadata also lists him among its authors.

@@ -1257,3 +1257,93 @@
     zh: "lowRISC 是与 Google 等合作伙伴共同推动 OpenTitan 项目的非营利组织。"
     en: "lowRISC is a nonprofit working with Google and other partners on OpenTitan."
   sources: ["ot-intro", "ot-commercial"]
+
+- id: frans-skarman
+  kind: "person"
+  name: {"zh":"Frans Skarman","en":"Frans Skarman"}
+  aliases: ["TheZoq2", "Spade HDL"]
+  intro:
+    zh: "Frans Skarman 与 Oscar Gustafsson 撰写了介绍 Spade 硬件描述语言的论文。"
+    en: "Frans Skarman coauthored a paper on the Spade hardware description language with Oscar Gustafsson."
+  sources: ["spade-fpl", "skarman-profile"]
+
+- id: bsc-chip-workshop
+  kind: "project"
+  name: {"zh":"巴塞罗那芯片设计工作坊","en":"Barcelona chip design workshop"}
+  aliases: ["BSC", "UPC", "Barcelona Supercomputing Center"]
+  intro:
+    zh: "巴塞罗那超级计算中心与市政府把芯片设计工作坊带到加泰罗尼亚理工大学。"
+    en: "The Barcelona Supercomputing Center and the city council brought a chip design workshop to the Polytechnic University of Catalonia."
+  sources: ["bsc-report"]
+
+- id: tampere-implementation
+  kind: "project"
+  name: {"zh":"坦佩雷大学芯片实现课程","en":"Chip implementation at Tampere University"}
+  aliases: ["SocHub", "Edu4Chip", "Tampere University"]
+  intro:
+    zh: "坦佩雷大学在欧洲 Edu4Chip 项目中开设芯片实现课程。"
+    en: "Tampere University offers a chip implementation course through the European Edu4Chip project."
+  sources: ["tampere-course"]
+
+- id: mosbius-readout-proposal
+  kind: "project"
+  name: {"zh":"面向存内计算的 MOSbius 读出电路提案","en":"A MOSbius readout proposal for compute-in-memory"}
+  aliases: ["ROIC-CIM", "Emmanuel Innocent"]
+  intro:
+    zh: "Emmanuel Innocent 介绍了团队在 MOSbius 赛道提出的存内计算读出电路。"
+    en: "Emmanuel Innocent described a team proposal for a compute-in-memory readout circuit in the MOSbius track."
+  sources: ["mosbius-readout"]
+
+- id: antmicro
+  kind: "organization"
+  name: {"zh":"Antmicro","en":"Antmicro"}
+  aliases: ["Topwrap"]
+  intro:
+    zh: "Antmicro 为 FPGA 和专用芯片设计开发开放工具，也参与 OpenTitan 原型验证。"
+    en: "Antmicro develops open tools for FPGA and ASIC design and works on OpenTitan prototyping."
+  sources: ["topwrap-libraries", "antmicro-tiny"]
+
+- id: tristan-gingold
+  kind: "person"
+  name: {"zh":"Tristan Gingold","en":"Tristan Gingold"}
+  aliases: ["GHDL"]
+  intro:
+    zh: "Tristan Gingold 是 VHDL 工具 GHDL 的作者。"
+    en: "Tristan Gingold is the author of GHDL, a VHDL tool."
+  sources: ["ghdl-index", "ghdl-credit"]
+
+- id: mohamed-gaber
+  kind: "person"
+  name: {"zh":"Mohamed Gaber","en":"Mohamed Gaber"}
+  aliases: ["Donn", "LibreLane", "OpenLane"]
+  intro:
+    zh: "Mohamed Gaber 参与维护 OpenLane，也是后来演变为 LibreLane 的重写版本的主要作者。"
+    en: "Mohamed Gaber has maintained OpenLane and was the principal author of the rewrite that became LibreLane."
+  sources: ["fossi-maintainers", "auc-lab", "ciel-authors"]
+
+- id: luke-wren
+  kind: "person"
+  name: {"zh":"Luke Wren","en":"Luke Wren"}
+  aliases: ["Wren6991", "Hazard3"]
+  intro:
+    zh: "Luke Wren 设计了用于 RP2350 的 Hazard3 RISC-V 内核。"
+    en: "Luke Wren designed the Hazard3 RISC-V core used in the RP2350."
+  sources: ["hazard3-pico", "hazard3-source"]
+
+- id: kit-chipdesign
+  kind: "project"
+  name: {"zh":"KIT 芯片设计工作坊","en":"KIT chip design workshop"}
+  aliases: ["KIT Chipdesign House", "Karlsruhe Institute of Technology"]
+  intro:
+    zh: "卡尔斯鲁厄理工学院的 KIT Chipdesign House 为初学者安排 Tiny Tapeout 工作坊。"
+    en: "KIT Chipdesign House at Karlsruhe Institute of Technology scheduled a Tiny Tapeout workshop for beginners."
+  sources: ["kit-intro"]
+
+- id: epfl-esl
+  kind: "organization"
+  name: {"zh":"洛桑联邦理工学院嵌入式系统实验室","en":"Embedded Systems Laboratory at EPFL"}
+  aliases: ["EPFL ESL", "AION"]
+  intro:
+    zh: "AION 项目的四位论文作者均署名洛桑联邦理工学院嵌入式系统实验室。"
+    en: "All four authors of the AION paper list the Embedded Systems Laboratory at EPFL as their affiliation."
+  sources: ["aion-paper"]

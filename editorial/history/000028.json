@@ -1,0 +1,1000 @@
+{
+  "sequence": 28,
+  "previous": "2d89f28961478dbafdf4d262239f625938b705e4bd94d6564c45fe385fd276a0",
+  "createdAt": "2026-12-25T05:12:59.860Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "european-tools-education",
+          "data": {
+            "sources": [
+              {
+                "id": "spade-fpl",
+                "name": {
+                  "zh": "Spade 硬件描述语言论文",
+                  "en": "The Spade hardware description language paper"
+                },
+                "author": "Frans Skarman · Oscar Gustafsson",
+                "url": "https://spade-lang.org/fpl2022.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022",
+                "lines": [
+                  "2031"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tampere-course",
+                "name": {
+                  "zh": "坦佩雷大学的芯片实现课程",
+                  "en": "Chip implementation at Tampere University"
+                },
+                "author": "Tampere University",
+                "url": "https://www.tuni.fi/en/tau/news-and-events/tampere-university-trains-future-system-chip-experts-through-new-chip",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2035"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "topwrap-libraries",
+                "name": {
+                  "zh": "Topwrap 的共享组件库与插件",
+                  "en": "Shared libraries and plugins for Topwrap"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2026/12/topwraps-library-support-and-initial-plugin-system",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2037"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ghdl-credit",
+                "name": {
+                  "zh": "GHDL 许可与作者说明",
+                  "en": "GHDL license and authorship notes"
+                },
+                "author": "GHDL",
+                "url": "https://ghdl.github.io/ghdl/licenses.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2039"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fossi-maintainers",
+                "name": {
+                  "zh": "FOSSi 核心团队介绍",
+                  "en": "FOSSi core team profiles"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/about-us/core-team",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041",
+                  "2097",
+                  "2099"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kit-intro",
+                "name": {
+                  "zh": "卡尔斯鲁厄的 Tiny Tapeout 工作坊",
+                  "en": "Tiny Tapeout workshop in Karlsruhe"
+                },
+                "author": "KIT Chipdesign House",
+                "url": "https://www.kch.kit.edu/131.php",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2043"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "aion-paper",
+                "name": {
+                  "zh": "AION 论文全文与实验室署名",
+                  "en": "AION full paper and laboratory affiliation"
+                },
+                "author": "Filippo Quadri et al.",
+                "url": "https://arxiv.org/pdf/2612.07261",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2044"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mosbius-readout",
+                "name": {
+                  "zh": "Emmanuel Innocent 介绍读出电路提案",
+                  "en": "Emmanuel Innocent describes a readout proposal"
+                },
+                "author": "@emmanuelinnocUD",
+                "authorUrl": "https://x.com/emmanuelinnocUD",
+                "url": "https://x.com/emmanuelinnocUD/status/2015857342609314226",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-01-27",
+                "lines": [
+                  "2036"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ciel-authors",
+                "name": {
+                  "zh": "Ciel 软件包作者信息",
+                  "en": "Ciel package authorship"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://github.com/fossi-foundation/ciel/blob/main/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "skarman-profile",
+                "name": {
+                  "zh": "Frans Skarman 的公开开发者资料",
+                  "en": "Frans Skarman’s public developer profile"
+                },
+                "author": "Frans Skarman",
+                "url": "https://github.com/TheZoq2",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2031"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "hunity-interview",
+                "name": {
+                  "zh": "HUNITY 卫星的芯片实验平台",
+                  "en": "A chip experiment platform for HUNITY"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/interview-hunity/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-05-02",
+                "lines": [
+                  "1317-1319"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "bsc-report",
+                "name": {
+                  "zh": "巴塞罗那芯片设计工作坊回顾",
+                  "en": "Barcelona chip design workshop report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/bsc-workshop/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-11-04",
+                "lines": [
+                  "129",
+                  "1607-1609"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "antmicro-tiny",
+                "name": {
+                  "zh": "为 FPGA 原型裁剪 OpenTitan",
+                  "en": "Scaling down OpenTitan for FPGA prototyping"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2023/03/adapting-opentitan-for-fpga-prototyping-and-tooling-development",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-03-24",
+                "lines": [
+                  "782-784"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tropic-guide",
+                "name": {
+                  "zh": "TROPIC01 主仓库与资料索引",
+                  "en": "TROPIC01 main repository and resources"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "71",
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-hw",
+                "name": {
+                  "zh": "TROPIC01 可审计的 RTL 与模型",
+                  "en": "Auditable RTL and models for TROPIC01"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01-rtl",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-shipping",
+                "name": {
+                  "zh": "Tropic Square 宣布 TROPIC01 量产",
+                  "en": "Tropic Square announces full production of TROPIC01"
+                },
+                "author": "Tropic Square",
+                "url": "https://tropicsquare.com/news-and-events/tropic01-the-future-proof-secure-element-now-in-full-production-and-available-worldwide",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-06",
+                "lines": [
+                  "71",
+                  "1330-1332"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ghdl-index",
+                "name": {
+                  "zh": "Awesome HDL 的 GHDL 条目",
+                  "en": "GHDL in Awesome HDL"
+                },
+                "author": "Awesome HDL",
+                "url": "https://hdl.github.io/awesome/items/ghdl/",
+                "grade": "B",
+                "verification": "checked",
+                "lines": [
+                  "257-259"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "rptu-paper",
+                "name": {
+                  "zh": "浏览器辅助芯片设计教学实验",
+                  "en": "Study of browser-assisted chip design education"
+                },
+                "author": "Lukas Krupp, Matthew Venn & Norbert Wehn",
+                "url": "https://arxiv.org/abs/2601.13815",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-01-20",
+                "lines": [
+                  "131",
+                  "1683-1685"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "rptu-vga-paper",
+                "name": {
+                  "zh": "RPTU 教学实验的设计与评估方法",
+                  "en": "Design and evaluation of the RPTU teaching study"
+                },
+                "author": "Lukas Krupp, Matthew Venn & Norbert Wehn",
+                "url": "https://arxiv.org/pdf/2601.13815",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-01-20",
+                "lines": [
+                  "1683-1685"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "hazard3-pico",
+                "name": {
+                  "zh": "Pico 2 上的 RISC-V 内核",
+                  "en": "RISC-V cores on the Pico 2"
+                },
+                "author": "Luke Wren · Raspberry Pi",
+                "url": "https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-25",
+                "lines": [
+                  "945-947"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "hazard3-source",
+                "name": {
+                  "zh": "Hazard3 处理器与调试组件",
+                  "en": "Hazard3 processor and debug components"
+                },
+                "author": "Luke Wren",
+                "url": "https://github.com/Wren6991/Hazard3",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "472-474"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "aemy-report",
+                "name": {
+                  "zh": "慕尼黑芯片设计课程报告",
+                  "en": "Munich chip design course report"
+                },
+                "author": "Daniel Arevalos · AEMY",
+                "url": "https://aemy.cs.hm.edu/2026/04/20/design-your-chip-2026.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-04-20",
+                "lines": [
+                  "137",
+                  "1689-1691"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-team",
+                "name": {
+                  "zh": "谢菲尔德学生硬件团队项目介绍",
+                  "en": "Sheffield student hardware team projects"
+                },
+                "author": "SHaRC",
+                "url": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-aeolus",
+                "name": {
+                  "zh": "SHaRC 介绍 Aeolus 设计投稿",
+                  "en": "SHaRC reports the Aeolus submission"
+                },
+                "author": "SHaRC",
+                "authorUrl": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "url": "https://www.linkedin.com/posts/sharc-sheffield_tinytapeout-waferspace-opensilicon-activity-7399001434886889472-2LNB",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "frans-skarman",
+                "name": {
+                  "zh": "Frans Skarman",
+                  "en": "Frans Skarman"
+                },
+                "intro": {
+                  "zh": "Frans Skarman 与 Oscar Gustafsson 撰写了介绍 Spade 硬件描述语言的论文。",
+                  "en": "Frans Skarman coauthored a paper on the Spade hardware description language with Oscar Gustafsson."
+                },
+                "aliases": [
+                  "TheZoq2",
+                  "Spade HDL"
+                ],
+                "kind": "person",
+                "sources": [
+                  "spade-fpl",
+                  "skarman-profile"
+                ]
+              },
+              {
+                "id": "bsc-chip-workshop",
+                "name": {
+                  "zh": "巴塞罗那芯片设计工作坊",
+                  "en": "Barcelona chip design workshop"
+                },
+                "intro": {
+                  "zh": "巴塞罗那超级计算中心与市政府把芯片设计工作坊带到加泰罗尼亚理工大学。",
+                  "en": "The Barcelona Supercomputing Center and the city council brought a chip design workshop to the Polytechnic University of Catalonia."
+                },
+                "aliases": [
+                  "BSC",
+                  "UPC",
+                  "Barcelona Supercomputing Center"
+                ],
+                "kind": "project",
+                "sources": [
+                  "bsc-report"
+                ]
+              },
+              {
+                "id": "tampere-implementation",
+                "name": {
+                  "zh": "坦佩雷大学芯片实现课程",
+                  "en": "Chip implementation at Tampere University"
+                },
+                "intro": {
+                  "zh": "坦佩雷大学在欧洲 Edu4Chip 项目中开设芯片实现课程。",
+                  "en": "Tampere University offers a chip implementation course through the European Edu4Chip project."
+                },
+                "aliases": [
+                  "SocHub",
+                  "Edu4Chip",
+                  "Tampere University"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tampere-course"
+                ]
+              },
+              {
+                "id": "mosbius-readout-proposal",
+                "name": {
+                  "zh": "面向存内计算的 MOSbius 读出电路提案",
+                  "en": "A MOSbius readout proposal for compute-in-memory"
+                },
+                "intro": {
+                  "zh": "Emmanuel Innocent 介绍了团队在 MOSbius 赛道提出的存内计算读出电路。",
+                  "en": "Emmanuel Innocent described a team proposal for a compute-in-memory readout circuit in the MOSbius track."
+                },
+                "aliases": [
+                  "ROIC-CIM",
+                  "Emmanuel Innocent"
+                ],
+                "kind": "project",
+                "sources": [
+                  "mosbius-readout"
+                ]
+              },
+              {
+                "id": "antmicro",
+                "name": {
+                  "zh": "Antmicro",
+                  "en": "Antmicro"
+                },
+                "intro": {
+                  "zh": "Antmicro 为 FPGA 和专用芯片设计开发开放工具，也参与 OpenTitan 原型验证。",
+                  "en": "Antmicro develops open tools for FPGA and ASIC design and works on OpenTitan prototyping."
+                },
+                "aliases": [
+                  "Topwrap"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "topwrap-libraries",
+                  "antmicro-tiny"
+                ]
+              },
+              {
+                "id": "tristan-gingold",
+                "name": {
+                  "zh": "Tristan Gingold",
+                  "en": "Tristan Gingold"
+                },
+                "intro": {
+                  "zh": "Tristan Gingold 是 VHDL 工具 GHDL 的作者。",
+                  "en": "Tristan Gingold is the author of GHDL, a VHDL tool."
+                },
+                "aliases": [
+                  "GHDL"
+                ],
+                "kind": "person",
+                "sources": [
+                  "ghdl-index",
+                  "ghdl-credit"
+                ]
+              },
+              {
+                "id": "mohamed-gaber",
+                "name": {
+                  "zh": "Mohamed Gaber",
+                  "en": "Mohamed Gaber"
+                },
+                "intro": {
+                  "zh": "Mohamed Gaber 参与维护 OpenLane，也是后来演变为 LibreLane 的重写版本的主要作者。",
+                  "en": "Mohamed Gaber has maintained OpenLane and was the principal author of the rewrite that became LibreLane."
+                },
+                "aliases": [
+                  "Donn",
+                  "LibreLane",
+                  "OpenLane"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fossi-maintainers",
+                  "auc-lab",
+                  "ciel-authors"
+                ]
+              },
+              {
+                "id": "luke-wren",
+                "name": {
+                  "zh": "Luke Wren",
+                  "en": "Luke Wren"
+                },
+                "intro": {
+                  "zh": "Luke Wren 设计了用于 RP2350 的 Hazard3 RISC-V 内核。",
+                  "en": "Luke Wren designed the Hazard3 RISC-V core used in the RP2350."
+                },
+                "aliases": [
+                  "Wren6991",
+                  "Hazard3"
+                ],
+                "kind": "person",
+                "sources": [
+                  "hazard3-pico",
+                  "hazard3-source"
+                ]
+              },
+              {
+                "id": "kit-chipdesign",
+                "name": {
+                  "zh": "KIT 芯片设计工作坊",
+                  "en": "KIT chip design workshop"
+                },
+                "intro": {
+                  "zh": "卡尔斯鲁厄理工学院的 KIT Chipdesign House 为初学者安排 Tiny Tapeout 工作坊。",
+                  "en": "KIT Chipdesign House at Karlsruhe Institute of Technology scheduled a Tiny Tapeout workshop for beginners."
+                },
+                "aliases": [
+                  "KIT Chipdesign House",
+                  "Karlsruhe Institute of Technology"
+                ],
+                "kind": "project",
+                "sources": [
+                  "kit-intro"
+                ]
+              },
+              {
+                "id": "epfl-esl",
+                "name": {
+                  "zh": "洛桑联邦理工学院嵌入式系统实验室",
+                  "en": "Embedded Systems Laboratory at EPFL"
+                },
+                "intro": {
+                  "zh": "AION 项目的四位论文作者均署名洛桑联邦理工学院嵌入式系统实验室。",
+                  "en": "All four authors of the AION paper list the Embedded Systems Laboratory at EPFL as their affiliation."
+                },
+                "aliases": [
+                  "EPFL ESL",
+                  "AION"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "aion-paper"
+                ]
+              },
+              {
+                "id": "hunity",
+                "name": {
+                  "zh": "HUNITY 卫星",
+                  "en": "HUNITY satellite"
+                },
+                "intro": {
+                  "zh": "布达佩斯技术与经济大学建造的三单元 PocketQube 卫星，载荷包括 Tiny Tapeout 芯片实验平台。",
+                  "en": "A three-unit PocketQube satellite built at Budapest University of Technology and Economics, with a Tiny Tapeout experiment platform among its payloads."
+                },
+                "aliases": [
+                  "HUNITY",
+                  "Hungarian University and Unity",
+                  "PocketQube"
+                ],
+                "kind": "project",
+                "sources": [
+                  "hunity-interview"
+                ]
+              },
+              {
+                "id": "tropic01",
+                "name": {
+                  "zh": "TROPIC01",
+                  "en": "TROPIC01"
+                },
+                "intro": {
+                  "zh": "Tropic Square 的安全芯片集成 RISC-V 内核和 SPECT 协处理器。厂商公开了部分设计供审查。",
+                  "en": "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review."
+                },
+                "aliases": [
+                  "Tropic Square",
+                  "SPECT"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TROPIC01",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "partial",
+                      "source": "tropic-hw"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "fabricated",
+                    "source": "tropic-shipping"
+                  }
+                },
+                "sources": [
+                  "tropic-guide",
+                  "tropic-hw",
+                  "tropic-shipping"
+                ]
+              },
+              {
+                "id": "browser-vga-lab",
+                "name": {
+                  "zh": "浏览器端 VGA 芯片设计实验",
+                  "en": "Browser-based VGA chip design lab"
+                },
+                "intro": {
+                  "zh": "RPTU 与 Tiny Tapeout 的研究者把对话助手接入浏览器，帮助初学者把想法转成可验证的硬件描述。",
+                  "en": "Researchers at RPTU and Tiny Tapeout added a conversational assistant to a browser workflow to help beginners turn ideas into hardware descriptions."
+                },
+                "aliases": [
+                  "Prompt coding",
+                  "VGA lab",
+                  "RPTU"
+                ],
+                "kind": "project",
+                "sources": [
+                  "rptu-paper",
+                  "rptu-vga-paper"
+                ]
+              },
+              {
+                "id": "auc-oshw",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室",
+                  "en": "AUC Open Source Hardware Lab"
+                },
+                "intro": {
+                  "zh": "实验室的项目涵盖存储器生成、可测试性设计和云端数字电路设计。",
+                  "en": "The lab’s projects span memory generation, design for test and cloud-based digital design."
+                },
+                "aliases": [
+                  "AUC",
+                  "American University in Cairo"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "design-your-chip",
+                "name": {
+                  "zh": "慕尼黑芯片设计实践课",
+                  "en": "Design Your Chip in Munich"
+                },
+                "intro": {
+                  "zh": "慕尼黑应用科技大学的 AEMY 团队开设集中课程，学生在两周内完成电路设计、测试与物理实现。",
+                  "en": "The AEMY group at Hochschule München ran a two-week intensive course covering design, testing and physical implementation."
+                },
+                "aliases": [
+                  "Design Your Chip",
+                  "AEMY",
+                  "Hochschule München"
+                ],
+                "kind": "project",
+                "sources": [
+                  "aemy-report"
+                ]
+              },
+              {
+                "id": "sharc-sheffield",
+                "name": {
+                  "zh": "谢菲尔德 SHaRC 团队",
+                  "en": "SHaRC at Sheffield"
+                },
+                "intro": {
+                  "zh": "谢菲尔德大学的学生硬件团队通过 FPGA 原型和开放流片项目学习芯片设计。",
+                  "en": "Students on the University of Sheffield’s hardware team learn chip design through FPGA prototyping and open fabrication projects."
+                },
+                "aliases": [
+                  "SHaRC",
+                  "Sheffield Hardware and Reconfigurable Computing",
+                  "Aeolus"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sharc-team",
+                  "sharc-aeolus"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "frans-skarman": {
+              "zh": "论文介绍如何把现代软件语言的设计思路用于硬件描述。作者讨论了不可变变量和直接表达流水线结构的语法。",
+              "en": "The paper applies ideas from modern software languages to hardware description. The authors discuss immutable variables and syntax that expresses pipeline structure directly."
+            },
+            "bsc-chip-workshop": {
+              "zh": "Tiny Tapeout 的回顾记载，10 月 30 日的活动有 64 名参加者。这个数字统计的是到场人数，不能据此推算提交了多少个设计。",
+              "en": "Tiny Tapeout reported 64 participants at the October 30 event. This figure measures attendance and gives no count of submitted designs."
+            },
+            "tampere-implementation": {
+              "zh": "学生在先修课程中设计系统芯片的子系统，再把设计推进到准备提交制造的阶段。据校方介绍，首轮实现课程约有 40 名学生参加。",
+              "en": "Students design subsystems for an SoC in an earlier course and then prepare their designs for fabrication. The university reported about 40 students in the first implementation class."
+            },
+            "mosbius-readout-proposal": {
+              "zh": "设计目标是为开放的 MOSbius 教学芯片平台提供读出功能。作者的说明停留在提案阶段，未提供投片或实测结果。",
+              "en": "The proposal aimed to add readout capability to the open MOSbius teaching platform. The author described a proposal and provided no fabrication or test results."
+            },
+            "antmicro": {
+              "zh": "Topwrap 帮助设计者连接硬件描述语言模块，组装成系统芯片。团队还为它加入了共享组件库和初步的插件支持。",
+              "en": "Topwrap helps designers connect hardware description language modules to assemble an SoC. The team also added component libraries for reuse and initial plugin support."
+            },
+            "tristan-gingold": {
+              "zh": "GHDL 的文档列出了 Gingold 对整个程序的作者贡献。HDL 工具索引也将他列为项目维护者。",
+              "en": "The GHDL documentation credits Gingold with authorship of the overall program. The HDL tools index also lists him as maintainer."
+            },
+            "mohamed-gaber": {
+              "zh": "开罗美国大学开源硬件实验室把 CloudV、Fault 和 DFFRAM 列在 Gaber 的贡献中。FOSSi 基金会的团队介绍记录了他在芯片设计自动化工具方面的后续工作。Ciel 的软件包配置还将他列为作者之一。",
+              "en": "The AUC Open Source Hardware Lab credits Gaber with contributions to CloudV, Fault and DFFRAM. The FOSSi Foundation’s team profile documents his subsequent work on design automation tools. Ciel’s package metadata also lists him among its authors."
+            },
+            "luke-wren": {
+              "zh": "Wren 在树莓派网站上介绍了这一业余项目。公开仓库提供三级流水线处理器内核、调试组件和系统集成示例。",
+              "en": "Wren described the spare-time project on Raspberry Pi’s website. Its public repository includes the three-stage processor core, debug components and an example of system integration."
+            },
+            "kit-chipdesign": {
+              "zh": "课程介绍将 Matt Venn 列为讲师。学员可以学习芯片设计与制造流程，并自行决定是否订购芯片和开发套件。",
+              "en": "The course listing names Matt Venn as instructor. It describes learning about design and manufacturing, with an optional order for a chip and development kit."
+            },
+            "epfl-esl": {
+              "zh": "团队研究如何扩展 IHP SG13G2 工艺的标准单元库，并用支持两种精度的 posit 运算单元评估定制单元。",
+              "en": "The team studied how to extend the standard cell library for IHP SG13G2 and evaluated custom cells on a posit arithmetic unit supporting two precisions."
+            },
+            "hunity": {
+              "zh": "Pat Deegan 为实验载荷设计了电路板，板上的 RP2040 负责选择芯片设计，通过 I²C 与星载计算机通信。团队介绍的方案允许用户提交 MicroPython 实验，并通过无线电接收结果。",
+              "en": "Pat Deegan designed the payload board. An RP2040 selects a design on the chip and communicates with the satellite computer over I²C. The team described a way to submit experiments in MicroPython and receive the results by radio."
+            },
+            "tropic01": {
+              "zh": "主仓库索引了硬件设计、固件和安全架构资料，并注明引导程序暂未公开。单独的 RTL 仓库提供可审查部分的 SystemVerilog 源码，以行为模型代替若干专有模块。",
+              "en": "The main repository catalogs hardware, firmware and security architecture resources. It says the bootloader remains unpublished. A separate RTL repository provides SystemVerilog for the auditable portion and uses behavioral models for several proprietary blocks."
+            },
+            "browser-vga-lab": {
+              "zh": "论文报告了一场 90 分钟的教学实验，18 名高中生完成了 8 个 VGA 电路设计。研究者将这些项目描述为具备流片条件。\n\n实验统计的是设计成果，论文摘要没有据此确认制造或回片。",
+              "en": "The authors describe a 90-minute session in which 18 high school students developed eight VGA designs. They describe the projects as ready for tapeout.\n\nThe count covers design results. The abstract does not establish fabrication or receipt of physical chips."
+            },
+            "auc-oshw": {
+              "zh": "实验室列出的 DFFRAM 用标准单元库里的触发器构建存储器。Fault 提供测试向量生成和扫描链连接等功能，CloudV 则把设计与仿真工具放到云端。\n\n实验室的论文清单还收录了 Mohamed Shalan 和 Tim Edwards 在 2020 年介绍 OpenLane 的工作。",
+              "en": "The lab lists DFFRAM, which builds memories from flip-flops in standard cell libraries. Fault provides test pattern generation and scan chain stitching. CloudV brings design and simulation tools to the cloud.\n\nThe lab’s bibliography also lists the 2020 work by Mohamed Shalan and Tim Edwards on OpenLane."
+            },
+            "design-your-chip": {
+              "zh": "课程用中期报告和期末展示跟踪进度。76 名学生分为 15 个小组，其中 14 组生成了可供制造的 GDS 文件。\n\n到 3 月底，5 个项目进一步提交给 IHP 流片。完成版图、提交流片和拿到芯片是三个不同的进度节点。",
+              "en": "An interim presentation and a final demonstration tracked progress. The 76 students formed 15 groups, and 14 groups produced fabrication-ready GDS files.\n\nBy the end of March five projects had advanced to submission for fabrication at IHP. Completing a layout, submitting it and receiving silicon are separate milestones."
+            },
+            "sharc-sheffield": {
+              "zh": "团队在 Tiny Tapeout 与 wafer.space 的合作项目中，提交了 Aeolus 处理器内核与 SPI 存储器设计。发布这份回顾时，团队仍在等待回片。",
+              "en": "The team reported submitting an Aeolus CPU core with SPI RAM through a collaboration between Tiny Tapeout and wafer.space. At the time of the report the team was still waiting for chips."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "european-tools-education",
+          "base": 0,
+          "versions": {
+            "facts": "4fd4b181b956a01065236ec2331b53a9da53808eeebe2408277f3f5a35a6e3fd",
+            "zh": "4feb586fd44674efe1659f6f5b2fd78fecda79cbc27abb4a3890a857eb8db075",
+            "en": "2e1ffa8ee7ad3cecd1a00eac2665763f7eba9bdd71b969df08377f1539409033",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T05:12:51Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "spade-fpl",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tampere-course",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "topwrap-libraries",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ghdl-credit",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fossi-maintainers",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kit-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "aion-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mosbius-readout",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/emmanuelinnocUD"
+            },
+            {
+              "id": "ciel-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "skarman-profile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "hunity-interview",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "bsc-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "antmicro-tiny",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-hw",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-shipping",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ghdl-index",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "rptu-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "rptu-vga-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "hazard3-pico",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "hazard3-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "aemy-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-aeolus",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
+            }
+          ],
+          "reason": "C05 校样 d5ffcafc。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。对照论文、作者与软件包署名，合并 Mohamed Gaber 对应记录，保留 AUC 的独立机构条目。MOSbius 读出电路只记录提案，工作坊的参与者数与设计数分别表述。"
+        }
+      }
+    ],
+    "reason": "C05 校样 d5ffcafc 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "8b4d48036afdb5238021f05ccab31c53d9aa33f4146e7a8d990707ef9472573c"
+}

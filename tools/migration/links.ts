@@ -401,4 +401,18 @@ export const previewLinks: Record<string, string[]> = {
   'profile-aa9e56022f183e79': ['iitd-neuro'],
   'profile-d95f052aff6da03a': ['rvce-icas'],
   'x-amaar_ali12': ['amaar-sky-flow'],
+  // C03 · european-chip-builders
+  'x-tinytapeout': ['tiny-platform'],
+  'x-matthewvenn': ['matthew-venn'],
+  'x-fossifoundation': ['fossi'],
+  'x-splinedrive': ['kianv'],
+  'x-pulp_platform': ['pulp-platform'],
+  'x-wladek60': ['wladek-grabinski'],
+  'x-yosyshq': ['yosyshq'],
+  'x-sylefeb': ['silice'],
+  'x-mmu_man': ['fsic'],
+  'x-kbeckmann': ['konrad-beckmann'],
+  'x-olofkindgren': ['olof-kindgren'],
+  'x-greekinventors': ['greek-inventors-mux'],
+  'profile-ca73f5321a855b00': ['sg13g2'],
 };

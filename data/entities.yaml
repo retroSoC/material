@@ -1077,3 +1077,84 @@
     zh: "一名开发者介绍了从 SystemVerilog 源码到 GDSII 版图所用的开源工具。"
     en: "A developer described the open tools used to take SystemVerilog source to a GDSII layout."
   sources: ["amaar-tools"]
+
+- id: matthew-venn
+  kind: "person"
+  name: {"zh":"Matthew Venn","en":"Matthew Venn"}
+  aliases: ["Matt Venn", "@matthewvenn", "Zero to ASIC"]
+  intro:
+    zh: "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。"
+    en: "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+  sources: ["tt-people", "matt-venn-site"]
+
+- id: kianv
+  kind: "project"
+  name: {"zh":"KianV 系列","en":"KianV family"}
+  aliases: ["Hirosh Dabui", "KianV Legacy", "KianV uLinux", "@splinedrive"]
+  intro:
+    zh: "KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。"
+    en: "The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space."
+  sources: ["kianv-tt06", "kianv-boot", "kianv-legacy"]
+
+- id: pulp-platform
+  kind: "project"
+  name: {"zh":"PULP 平台","en":"PULP Platform"}
+  aliases: ["Parallel Ultra Low Power", "PULP"]
+  intro:
+    zh: "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。"
+    en: "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
+  sources: ["pulp-background"]
+
+- id: wladek-grabinski
+  kind: "person"
+  name: {"zh":"Wladek Grabinski","en":"Wladek Grabinski"}
+  aliases: ["@wladek60"]
+  intro:
+    zh: "Wladek Grabinski 参与研究如何用开源仿真工具建立射频器件模型。"
+    en: "Wladek Grabinski has studied how open simulation tools can support RF device modeling."
+  sources: ["grabinski-models", "grabinski-share"]
+
+- id: yosyshq
+  kind: "organization"
+  name: {"zh":"YosysHQ","en":"YosysHQ"}
+  aliases: ["YosysHQ GmbH", "@YosysHQ", "OSS CAD Suite"]
+  intro:
+    zh: "YosysHQ 维护开放的数字设计工具，覆盖逻辑综合和形式验证。"
+    en: "YosysHQ maintains open digital design tools for logic synthesis and formal verification."
+  sources: ["yosys-org", "yosys-meetup"]
+
+- id: silice
+  kind: "technology"
+  name: {"zh":"Silice 硬件描述语言","en":"Silice hardware description language"}
+  aliases: ["Silice", "Sylvain Lefebvre", "@sylefeb"]
+  intro:
+    zh: "Silice 用于描述具有并行执行和流水线结构的硬件算法。"
+    en: "Silice describes hardware algorithms that use parallel execution and pipelines."
+  sources: ["silice-repo", "silice-tt09", "silice-announcement"]
+
+- id: konrad-beckmann
+  kind: "person"
+  name: {"zh":"Konrad Beckmann","en":"Konrad Beckmann"}
+  aliases: ["@kbeckmann", "Flame demo"]
+  intro:
+    zh: "Konrad Beckmann 与 Linus Mårtensson 共同设计了 Flame 演示。"
+    en: "Konrad Beckmann designed the Flame demo with Linus Mårtensson."
+  sources: ["flame-demo"]
+
+- id: olof-kindgren
+  kind: "person"
+  name: {"zh":"Olof Kindgren","en":"Olof Kindgren"}
+  aliases: ["@OlofKindgren", "FuseSoC", "SERV"]
+  intro:
+    zh: "Olof Kindgren 参与开发 FuseSoC 工具和按位串行执行的 SERV 处理器。"
+    en: "Olof Kindgren works on FuseSoC and the SERV bit-serial processor."
+  sources: ["olof-profile", "serv-core", "olof-fusesoc"]
+
+- id: greek-inventors-mux
+  kind: "project"
+  name: {"zh":"Greek Inventors 的二选一多路选择器","en":"A two-input multiplexer from Greek Inventors"}
+  aliases: ["@GreekInventors", "MUX"]
+  intro:
+    zh: "Greek Inventors 记录了第一次尝试芯片设计时完成的二选一多路选择器。"
+    en: "Greek Inventors documented a two-input multiplexer as a first exercise in chip design."
+  sources: ["greek-mux-post"]

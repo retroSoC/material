@@ -2748,3 +2748,180 @@
   verification: "checked"
   authorUrl: "https://x.com/Amaar_Ali12"
   lines: ["1998"]
+
+- id: tt-people
+  name: {"zh":"Tiny Tapeout 团队与课程","en":"Tiny Tapeout team and courses"}
+  author: "Tiny Tapeout"
+  url: "https://tinytapeout.com/contact/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2004"]
+
+- id: matt-venn-site
+  name: {"zh":"Matt Venn 的工程教育工作","en":"Matt Venn’s engineering education work"}
+  author: "Matt Venn"
+  url: "https://mattvenn.net/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2004"]
+
+- id: kianv-tt06
+  name: {"zh":"TT06 上的 KianV 系统芯片","en":"KianV system on chip on TT06"}
+  author: "Tiny Tapeout · Hirosh Dabui"
+  url: "https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2006"]
+
+- id: pulp-background
+  name: {"zh":"PULP 的合作团队与研究方向","en":"PULP partners and research goals"}
+  author: "PULP Platform"
+  url: "https://pulp-platform.org/projectinfo.html"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2007"]
+
+- id: grabinski-models
+  name: {"zh":"射频器件紧凑模型与开源电路仿真","en":"Open circuit simulation for RF device models"}
+  author: "Wladek Grabinski et al."
+  url: "https://repository.londonmet.ac.uk/3978/"
+  published: "2014"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2008"]
+
+- id: yosys-org
+  name: {"zh":"YosysHQ 的开放工具项目","en":"Open tools from YosysHQ"}
+  author: "YosysHQ"
+  url: "https://github.com/YosysHQ"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2009"]
+
+- id: silice-repo
+  name: {"zh":"Silice 硬件描述语言","en":"The Silice hardware description language"}
+  author: "sylefeb"
+  url: "https://github.com/sylefeb/Silice"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2010", "2030"]
+
+- id: silice-tt09
+  name: {"zh":"使用 Silice 的 TT09 投稿模板","en":"A TT09 submission template for Silice"}
+  author: "sylefeb"
+  url: "https://github.com/sylefeb/tt09-silice-template"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2010", "2030"]
+
+- id: flame-demo
+  name: {"zh":"IHP 试验批次上的 Flame 演示","en":"Flame demo on the IHP test run"}
+  author: "Konrad Beckmann · Linus Mårtensson"
+  url: "https://tinytapeout.com/chips/ttihp0p2/tt_um_kbeckmann_flame"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2012"]
+
+- id: olof-profile
+  name: {"zh":"Olof Kindgren 的开发者资料","en":"Olof Kindgren’s public projects"}
+  author: "Olof Kindgren"
+  url: "https://github.com/olofk"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2013"]
+
+- id: serv-core
+  name: {"zh":"SERV 串行处理器","en":"The SERV bit-serial processor"}
+  author: "olofk"
+  url: "https://github.com/olofk/serv"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2013"]
+
+- id: kianv-boot
+  name: {"zh":"KianV 双启动选项","en":"KianV dual boot options"}
+  author: "@splinedrive"
+  url: "https://x.com/splinedrive/status/2060504211717005676"
+  published: "2026-05-30"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/splinedrive"
+  lines: ["2006"]
+
+- id: kianv-legacy
+  name: {"zh":"KianV Legacy 的回片报告","en":"KianV Legacy chip arrival report"}
+  author: "@splinedrive"
+  url: "https://x.com/splinedrive/status/2132567843887616196"
+  published: "2026-12-15"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/splinedrive"
+  lines: ["2006"]
+
+- id: grabinski-share
+  name: {"zh":"Wladek Grabinski 分享 IHP 工艺资料","en":"Wladek Grabinski shares IHP process resources"}
+  author: "@wladek60"
+  url: "https://x.com/wladek60/status/1636625294432796673"
+  published: "2023-03-17"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/wladek60"
+  lines: ["2008"]
+
+- id: yosys-meetup
+  name: {"zh":"Yosys 用户组的等价性检查演示预告","en":"Yosys user group plans an equivalence checking demo"}
+  author: "@YosysHQ"
+  url: "https://x.com/YosysHQ/status/1692491559965466794"
+  published: "2023-08-18"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/YosysHQ"
+  lines: ["2009"]
+
+- id: silice-announcement
+  name: {"zh":"Sylvain Lefebvre 分享 Silice 模板","en":"Sylvain Lefebvre shares a Silice template"}
+  author: "@sylefeb"
+  url: "https://x.com/sylefeb/status/1833568032406573148"
+  published: "2024-09-11"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/sylefeb/tt09-silice-template"
+  lines: ["2010"]
+
+- id: olof-fusesoc
+  name: {"zh":"Olof Kindgren 宣布 FuseSoC 2.4","en":"Olof Kindgren announces FuseSoC 2.4"}
+  author: "@OlofKindgren"
+  url: "https://x.com/OlofKindgren/status/1843045005281399134"
+  published: "2024-10-07"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/olofk"
+  lines: ["2013"]
+
+- id: greek-mux-post
+  name: {"zh":"Greek Inventors 记录多路选择器的设计实践","en":"Greek Inventors documents a multiplexer design"}
+  author: "@GreekInventors"
+  url: "https://x.com/GreekInventors/status/2132569808851861644"
+  published: "2026-12-15"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/GreekInventors"
+  lines: ["2014"]

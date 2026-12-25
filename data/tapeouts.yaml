@@ -26,3 +26,75 @@
   name: IHP-2703
   status: host
   sources: [shuttle-list]
+
+- id: ci-2211q
+  name: "CI-2211Q"
+  status: "host"
+  sources: ["shuttle-list", "tt02-index"]
+
+- id: tt02
+  name: "TT02"
+  status: "submitted"
+  parent: "ci-2211q"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt02-index"]
+
+- id: ci-2309
+  name: "CI-2309"
+  status: "host"
+  sources: ["shuttle-list", "tt04-index"]
+
+- id: tt04
+  name: "TT04"
+  status: "submitted"
+  parent: "ci-2309"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt04-index"]
+
+- id: ci-2311
+  name: "CI-2311"
+  status: "host"
+  sources: ["shuttle-list", "tt05-index"]
+
+- id: tt05
+  name: "TT05"
+  status: "submitted"
+  parent: "ci-2311"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt05-index"]
+
+- id: ci-2404
+  name: "CI-2404"
+  status: "host"
+  sources: ["shuttle-list", "tt06-index"]
+
+- id: tt06
+  name: "TT06"
+  status: "submitted"
+  parent: "ci-2404"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt06-index"]
+
+- id: ci-2406
+  name: "CI-2406"
+  status: "host"
+  sources: ["shuttle-list", "tt07-index"]
+
+- id: tt07
+  name: "TT07"
+  status: "submitted"
+  parent: "ci-2406"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt07-index"]
+
+- id: ci-2411
+  name: "CI-2411"
+  status: "host"
+  sources: ["shuttle-list", "tt09-index"]
+
+- id: tt09
+  name: "TT09"
+  status: "submitted"
+  parent: "ci-2411"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt09-index"]

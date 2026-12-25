@@ -164,7 +164,17 @@ describe('deduplication and conflict decisions', () => {
     const r = altered.records.find((r) => r.start === 155);
     if (r?.kind !== 'tapeout') throw new Error('missing fixture');
     r.designs = 400;
-    expect(audit(library, altered, preview).issues.filter((i) => i.code === 'designs')).toHaveLength(3);
+    expect(() => audit(library, altered, preview)).toThrow('preview measurement mismatch: tt09-projects');
+
+    // Even if the published count were changed too, the three independent intake rows must disagree.
+    const edited = structuredClone(preview);
+    const metric = edited.metrics.find((m) => m.id === 'tt09-projects');
+    if (!metric) throw new Error('missing TT09 metric');
+    expect(metric.value).toBe(369);
+    metric.value = r.designs;
+    const conflicts = audit(library, altered, edited).issues.filter((i) => i.code === 'designs');
+    expect(conflicts.map((issue) => issue.lines)).toEqual([[57, 155], [115, 155], [1057, 155]]);
+    expect(conflicts.every((issue) => issue.status === 'hold')).toBe(true);
   });
 });
 

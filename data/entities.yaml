@@ -1592,3 +1592,12 @@
     en: "ASAP7 provides predictive process models for research on 7 nm FinFET circuits and physical design flows."
   disclosure: {"version":"ASAP7","layers":[{"layer":"pdk","access":"open","source":"asap7-code"}]}
   sources: ["asap7-code", "asap7-bsd-post"]
+
+- id: analog-layout-text
+  kind: "technology"
+  name: {"zh":"模拟版图自动生成","en":"Automated analog layout"}
+  aliases: ["From Code to Chip", "Open-Source Automated Analog Layout Design"]
+  intro:
+    zh: "模拟版图自动化工具可以从 SPICE 网表生成电路版图。"
+    en: "Analog layout automation tools can turn a SPICE netlist into a circuit layout."
+  sources: ["springer-layout"]

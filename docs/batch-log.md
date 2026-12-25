@@ -35,6 +35,7 @@
 | [D03](../editorial/reviews/design-workflow-updates.json) | [34](../editorial/history/000034.json) | 18 | 0 | 17 | 5 | 15 | 260 |
 | [D04](../editorial/reviews/tool-releases-2026.json) | [35](../editorial/history/000035.json) | 18 | 2 | 17 | 5 | 18 | 242 |
 | [D05](../editorial/reviews/open-pdk-discussions.json) | [36](../editorial/history/000036.json) | 18 | 1 | 15 | 4 | 18 | 224 |
+| [D06](../editorial/reviews/analog-layout-and-testing.json) | [37](../editorial/history/000037.json) | 17 | 1 | 15 | 3 | 20 | 207 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -300,3 +301,11 @@
 - 第 34、380 行。按[项目仓库](https://github.com/The-OpenROAD-Project/asap7)记录 ASAP7 的预测性模型及 BSD 三条款，不推定具备生产条件。
 - 第 331、338、347、350、353、356、359、364、374 行。按 [FOSSi 回顾](https://fossi-foundation.org/blog/2020-12-31-year-recap)与讲座通知核对主讲人。首场活动和 OpenRAM 演讲的重复提醒分别合并。用户的验证疑问只作为个人问题。
 - 第 497、585、697、745、748、753、792 行。密歇根大学的两工艺案例按回顾记载，不重复增加流片批次。另核对简报、参赛者自述、岗位消息和采访出处。
+
+## D06　工艺与模拟设计 · 2023–2025（2/3）
+
+校样 2a16e5f3 核对了 39 个出处。
+
+- 第 801、931、950、1042、1048、1082、1241 行。区分 GF180 调试访谈、IHP 版图展示、讲座和活动通知，以 [Latch-Up 日程](https://fossi-foundation.org/latch-up/2024)核实议题。
+- 第 911、914、920、1004、1014、1085、1189、1195 行。两份 TT05 测试消息合并，模拟与混合信号支持的两次传播合并。依据 [TT07 目录](https://tinytapeout.com/chips/tt07/tt_um_rnunes2311_12bit_sar_adc)确认 12 位转换器的设计者。演示不代替精度测量。
+- 第 1289、1294 行。分别记录 GLayout 说明和专著。按[出版页](https://link.springer.com/book/10.1007/978-3-031-68562-0)区分电子版 1 月 10 日、精装版 1 月 11 日与书讯 1 月 21 日。

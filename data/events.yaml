@@ -3229,3 +3229,168 @@
     zh: "访谈围绕 Tiny Tapeout 3 上的设计，讨论如何只用数字标准单元实现混合信号功能。"
     en: "The interview concerned a Tiny Tapeout 3 design and explored implementing mixed-signal functions with digital standard cells alone."
   sources: ["pretl-mixed-signal-post"]
+
+- id: gf180-bringup-interview
+  on: "2023-08-24"
+  kind: "release"
+  entity: "gf180mcu"
+  topics: ["fabrication", "pdk"]
+  title: {"zh":"Efabless 分享 GF180 芯片调试访谈","en":"Efabless shares a GF180 chip bring-up interview"}
+  summary:
+    zh: "访谈由 Matt Venn 和 Luca Horn 讨论芯片上电后的初步调试。"
+    en: "Matt Venn and Luca Horn discussed initial testing and debugging after power-up."
+  sources: ["gf180-bringup-interview-post"]
+
+- id: chipalooza-analog-workshop
+  on: "2024-03-04"
+  kind: "plan"
+  entity: "chipalooza"
+  topics: ["eda", "education"]
+  title: {"zh":"Chipalooza 开放模拟电路工作坊报名","en":"Chipalooza opens registration for an analog workshop"}
+  summary:
+    zh: "Efabless 预告使用 Xschem 和 ngspice 等工具讲解模拟与混合信号设计。"
+    en: "Efabless announced plans to cover analog and mixed-signal design with tools including Xschem and ngspice."
+  sources: ["chipalooza-analog-workshop-post"]
+
+- id: cace-event-notice
+  on: "2024-04-18"
+  kind: "plan"
+  entity: "tim-edwards"
+  topics: ["eda", "education"]
+  title: {"zh":"Efabless 预告 Tim Edwards 的 CACE 报告","en":"Efabless previews Tim Edwards’ talk on CACE"}
+  summary:
+    zh: "团队邀请听众于 4 月 20 日参加 Latch-Up 的模拟与混合信号设计流程报告。"
+    en: "The team invited attendees to an April 20 Latch-Up session on analog and mixed-signal design flows."
+  sources: ["cace-event-notice-post", "latchup-program-2024"]
+
+- id: pat-latchup-review
+  on: "2024-04-30"
+  kind: "release"
+  entity: "pat-deegan"
+  topics: ["eda", "education"]
+  title: {"zh":"Pat Deegan 分享 Latch-Up 报告","en":"Pat Deegan shares his Latch-Up presentation"}
+  summary:
+    zh: "Deegan 回顾了个人 ASIC 项目和 Tiny Tapeout 电路板开发，内容包括混合信号设计和演示板。"
+    en: "Deegan reviewed his ASIC projects and circuit board work for Tiny Tapeout, including mixed-signal designs and demonstration boards."
+  sources: ["pat-latchup-review-post", "latchup-program-2024"]
+
+- id: ihp-latchup-resources
+  on: "2024-05-06"
+  kind: "release"
+  entity: "sg13g2"
+  topics: ["pdk", "community"]
+  title: {"zh":"社区分享 Frank Vater 的 IHP 工艺报告","en":"Community post highlights Frank Vater’s IHP talk"}
+  summary:
+    zh: "Grabinski 分享的 Latch-Up 资料涉及开放工艺套件的安装、现状和使用经验。"
+    en: "The Latch-Up material shared by Grabinski covered setup, current status and practical experience with the open kit."
+  sources: ["ihp-latchup-resources-post", "latchup-program-2024"]
+
+- id: tt05-secret-analog
+  on: "2024-06-15"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"Matt Venn 介绍 TT05 上的模拟设计","en":"Matt Venn introduces an analog design on TT05"}
+  summary:
+    zh: "据 Venn 介绍，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自动生成了包含环形振荡器和数模转换器的模拟版图。"
+    en: "Venn credited Harald Pretl and Jakob Ratschenberger with using RALF to automate the layout of an analog design containing a ring oscillator and DAC."
+  sources: ["tt05-secret-analog-post"]
+
+- id: tt05-analog-test
+  on: "2024-06-16"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["fabrication", "education"]
+  title: {"zh":"TT05 模拟电路测试视频发布","en":"TT05 analog test video is released"}
+  summary:
+    zh: "Matt Venn 分享了测试视频，@PsychogenicTech 报告电路运行成功。两条消息描述的是同一次测试。"
+    en: "Matt Venn shared a test video and @PsychogenicTech reported that the circuit worked. The two posts refer to the same test."
+  sources: ["tt05-analog-test-post", "tt05-test-feedback"]
+
+- id: mixed-support-reminder
+  on: "2024-10-10"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Tiny Tapeout 提醒用户可提交混合信号设计","en":"Tiny Tapeout reminds users of mixed-signal support"}
+  summary:
+    zh: "9 月已有社区用户分享相关消息。Matt Venn 于 10 月再次介绍模拟与混合信号支持。"
+    en: "A community member had already shared the news in September. Matt Venn highlighted analog and mixed-signal support again in October."
+  sources: ["mixed-support-reminder-post", "mixed-share"]
+
+- id: ihp-metal-layers
+  on: "2024-11-04"
+  kind: "release"
+  entity: "sg13g2"
+  topics: ["pdk", "community"]
+  title: {"zh":"开发者展示 Z80 设计的两层金属互连","en":"Developer shows two metal layers in a Z80 design"}
+  summary:
+    zh: "作者分享了使用 IHP 130 nm BiCMOS 开放工艺套件的设计，标注了第三、第四金属层的连线。"
+    en: "The author showed a design using IHP’s open 130 nm BiCMOS kit and highlighted connections on metal layers three and four."
+  sources: ["ihp-metal-layers-post"]
+
+- id: sawtooth-dac-view
+  on: "2024-11-29"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Matt Venn 标出锯齿波发生器与数模转换器的位置","en":"Matt Venn locates a sawtooth generator and DAC"}
+  summary:
+    zh: "Venn 介绍自己早期的混合信号设计，说明图中左上方是锯齿波发生器，右下方是数模转换器。"
+    en: "Venn revisited an early mixed-signal design, identifying a sawtooth generator at the upper left of the image and a DAC at the lower right."
+  sources: ["sawtooth-dac-view-post"]
+
+- id: analog-layout-book
+  on: "2025-01-10"
+  kind: "release"
+  entity: "analog-layout-text"
+  topics: ["eda", "education"]
+  title: {"zh":"Springer 出版开源模拟版图自动化专著电子版","en":"Springer publishes an e-book on open analog layout automation"}
+  summary:
+    zh: "出版社列出的电子版日期为 1 月 10 日，精装版为 1 月 11 日。Grabinski 于 1 月 21 日分享书讯。"
+    en: "The publisher dates the e-book to January 10 and the hardcover to January 11. Grabinski shared the book on January 21."
+  sources: ["analog-layout-book-post", "springer-layout"]
+
+- id: nunes-test
+  on: "2025-03-12"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Matt Venn 测试 TT07 上的 12 位模数转换器","en":"Matt Venn tests a 12-bit ADC on TT07"}
+  summary:
+    zh: "Venn 报告 Ricardo Nunes 的逐次逼近转换器能够运行。他解释了数字逻辑如何控制内部数模转换器。"
+    en: "Venn reported a working successive-approximation converter by Ricardo Nunes and explained how digital logic controls its internal DAC."
+  sources: ["nunes-test-post", "tt07-nunes"]
+
+- id: glayout-tech-comment
+  on: "2025-05-22"
+  kind: "release"
+  entity: "glayout"
+  topics: ["eda"]
+  title: {"zh":"Grabinski 介绍 GLayout 的紧凑版图表示","en":"Grabinski highlights GLayout’s compact layout representation"}
+  summary:
+    zh: "他介绍了紧凑的文本描述和基于 GDSFactory 的 Python 接口，以及跨工艺复用设计的思路。"
+    en: "He discussed a compact text format and a GDSFactory-based Python interface for reusing designs across process kits."
+  sources: ["grabinski-glayout"]
+
+- id: mosbius-interview
+  on: "2025-06-25"
+  kind: "release"
+  entity: "peter-kinget"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Matt Venn 分享 Peter Kinget 的 MOSbius 访谈","en":"Matt Venn shares a MOSbius interview with Peter Kinget"}
+  summary:
+    zh: "访谈介绍了学生如何在可编程模拟硬件上尝试不同电路，减少每次迭代等待流片的时间。"
+    en: "The interview describes trying different circuits on programmable analog hardware to reduce the time spent waiting for fabrication between iterations."
+  sources: ["mosbius-interview-post"]
+
+- id: esim-marathon-ihp
+  on: "2025-09-12"
+  kind: "release"
+  entity: "sg13g2"
+  topics: ["pdk", "community"]
+  title: {"zh":"社区转发 eSim 电路设计活动信息","en":"Community member shares the eSim Marathon notice"}
+  summary:
+    zh: "Grabinski 分享了 FOSSEE 以 IHP SG13G2 工艺开展电路设计和仿真的活动信息。"
+    en: "Grabinski shared information about a FOSSEE event on circuit design and simulation with IHP SG13G2."
+  sources: ["esim-marathon-ihp-post"]

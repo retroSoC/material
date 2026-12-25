@@ -1,0 +1,1569 @@
+{
+  "sequence": 37,
+  "previous": "db60757716ff9fb473fcb4a42fd300f273d15ed3c69c5a310359efd32172ed01",
+  "createdAt": "2026-12-25T08:10:37.707Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "analog-layout-and-testing",
+          "data": {
+            "sources": [
+              {
+                "id": "tt07-nunes",
+                "name": {
+                  "zh": "TT07 的 12 位逐次逼近转换器",
+                  "en": "12-bit successive-approximation converter on TT07"
+                },
+                "author": "Ricardo Nunes · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt07/tt_um_rnunes2311_12bit_sar_adc",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1189-1191"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "springer-layout",
+                "name": {
+                  "zh": "自动化模拟版图专著电子版",
+                  "en": "Electronic edition of From Code to Chip"
+                },
+                "author": "Springer",
+                "url": "https://link.springer.com/book/10.1007/978-3-031-68562-0",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-01-10",
+                "lines": [
+                  "1294-1296"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "latchup-program-2024",
+                "name": {
+                  "zh": "Latch-Up 2024 会议日程",
+                  "en": "Latch-Up 2024 conference program"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/latch-up/2024",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "950-952",
+                  "1048-1050",
+                  "1082-1084"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "grabinski-glayout",
+                "name": {
+                  "zh": "Wladek Grabinski 讨论 GLayout 的技术特点",
+                  "en": "Wladek Grabinski discusses GLayout’s design"
+                },
+                "author": "Wladek Grabinski",
+                "authorUrl": "https://repository.londonmet.ac.uk/3978/",
+                "url": "https://www.linkedin.com/posts/wladekgrabinski_36704743685971-activity-7331286248688402432-D_vw",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-05-22",
+                "lines": [
+                  "1289-1291"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt05-test-feedback",
+                "name": {
+                  "zh": "社区确认 TT05 模拟测试运行成功",
+                  "en": "Community report of a successful TT05 analog test"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://x.com/PsychogenicTech",
+                "url": "https://x.com/PsychogenicTech/status/1802073556970250557",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-16",
+                "lines": [
+                  "1085-1087"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mixed-share",
+                "name": {
+                  "zh": "社区转发 Tiny Tapeout 的混合信号支持说明",
+                  "en": "Community post on Tiny Tapeout mixed-signal support"
+                },
+                "author": "@obr2021",
+                "authorUrl": "https://x.com/obr2021",
+                "url": "https://x.com/obr2021/status/1834150223133687850",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-09-12",
+                "lines": [
+                  "1004-1006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gf180-bringup-interview-post",
+                "name": {
+                  "zh": "Efabless 分享 GF180 芯片调试访谈",
+                  "en": "Efabless shares a GF180 chip bring-up interview"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1694569121424560182",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-08-24",
+                "lines": [
+                  "801-803"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipalooza-analog-workshop-post",
+                "name": {
+                  "zh": "Chipalooza 开放模拟电路工作坊报名",
+                  "en": "Chipalooza opens registration for an analog workshop"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1764414571635216632",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-03-04",
+                "lines": [
+                  "1042-1044"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cace-event-notice-post",
+                "name": {
+                  "zh": "Efabless 预告 Tim Edwards 的 CACE 报告",
+                  "en": "Efabless previews Tim Edwards’ talk on CACE"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1780720981855838257",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-18",
+                "lines": [
+                  "1048-1050"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pat-latchup-review-post",
+                "name": {
+                  "zh": "Pat Deegan 分享 Latch-Up 报告",
+                  "en": "Pat Deegan shares his Latch-Up presentation"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://tinytapeout.com/news/tt06-orbit/",
+                "url": "https://x.com/PsychogenicTech/status/1785193068662022154",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-30",
+                "lines": [
+                  "1082-1084"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-latchup-resources-post",
+                "name": {
+                  "zh": "社区分享 Frank Vater 的 IHP 工艺报告",
+                  "en": "Community post highlights Frank Vater’s IHP talk"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/1787510996921168190",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-05-06",
+                "lines": [
+                  "950-952"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt05-secret-analog-post",
+                "name": {
+                  "zh": "Matt Venn 介绍 TT05 上的模拟设计",
+                  "en": "Matt Venn introduces an analog design on TT05"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1801655798642160100",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-15",
+                "lines": [
+                  "1014-1016"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt05-analog-test-post",
+                "name": {
+                  "zh": "TT05 模拟电路测试视频发布",
+                  "en": "TT05 analog test video is released"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1802057561924837861",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-16",
+                "lines": [
+                  "911-913"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mixed-support-reminder-post",
+                "name": {
+                  "zh": "Tiny Tapeout 提醒用户可提交混合信号设计",
+                  "en": "Tiny Tapeout reminds users of mixed-signal support"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1844079947150979218",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-10-10",
+                "lines": [
+                  "914-916"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-metal-layers-post",
+                "name": {
+                  "zh": "开发者展示 Z80 设计的两层金属互连",
+                  "en": "Developer shows two metal layers in a Z80 design"
+                },
+                "author": "@__ReJ__",
+                "authorUrl": "https://x.com/__ReJ__",
+                "url": "https://x.com/__ReJ__/status/1853154078018167038",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2024-11-04",
+                "lines": [
+                  "931-933"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sawtooth-dac-view-post",
+                "name": {
+                  "zh": "Matt Venn 标出锯齿波发生器与数模转换器的位置",
+                  "en": "Matt Venn locates a sawtooth generator and DAC"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1862474055032406124",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-11-29",
+                "lines": [
+                  "920-922"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analog-layout-book-post",
+                "name": {
+                  "zh": "Springer 出版开源模拟版图自动化专著电子版",
+                  "en": "Springer publishes an e-book on open analog layout automation"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/1881390149444993366",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-01-21",
+                "lines": [
+                  "1294-1296"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "nunes-test-post",
+                "name": {
+                  "zh": "Matt Venn 测试 TT07 上的 12 位模数转换器",
+                  "en": "Matt Venn tests a 12-bit ADC on TT07"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1899850938275570113",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-03-12",
+                "lines": [
+                  "1189-1191"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mosbius-interview-post",
+                "name": {
+                  "zh": "Matt Venn 分享 Peter Kinget 的 MOSbius 访谈",
+                  "en": "Matt Venn shares a MOSbius interview with Peter Kinget"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/1937854004433694804",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-06-25",
+                "lines": [
+                  "1195-1197"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "esim-marathon-ihp-post",
+                "name": {
+                  "zh": "社区转发 eSim 电路设计活动信息",
+                  "en": "Community member shares the eSim Marathon notice"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/1966531069328457786",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-09-12",
+                "lines": [
+                  "1241-1243"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-site",
+                "name": {
+                  "zh": "Chipalooza 挑战赛官方记录",
+                  "en": "Chipalooza challenge records"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "92",
+                  "141",
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-schedule",
+                "name": {
+                  "zh": "第三轮 Chipalooza 进度与计划",
+                  "en": "Chipalooza third challenge schedule"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/schedule-3.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "edwards-bio",
+                "name": {
+                  "zh": "Tim Edwards 介绍开源设计工具维护工作",
+                  "en": "Tim Edwards on maintaining open design tools"
+                },
+                "author": "R. Timothy Edwards",
+                "url": "https://opencircuitdesign.com/~tim/resume.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2067"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ocd-tools",
+                "name": {
+                  "zh": "Open Circuit Design 工具目录",
+                  "en": "Open Circuit Design tool catalog"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/welcome.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2067",
+                  "2083"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-orbit",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍 SpASICs 卫星载荷",
+                  "en": "Tiny Tapeout introduces the SpASICs payload"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt06-orbit/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-11-17",
+                "lines": [
+                  "2052"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "spasics-results",
+                "name": {
+                  "zh": "SpASICs 收到温度传感器数据",
+                  "en": "SpASICs receives temperature sensor data"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://tinytapeout.com/news/tt06-orbit/",
+                "url": "https://x.com/PsychogenicTech/status/2009996192193659050",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-01-10",
+                "lines": [
+                  "2052"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-repo",
+                "name": {
+                  "zh": "IHP 开放工艺与使用状态",
+                  "en": "IHP open process kits and release status"
+                },
+                "author": "IHP",
+                "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "43",
+                  "731-733"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-discussion",
+                "name": {
+                  "zh": "Hacker News 上的 IHP 工艺讨论",
+                  "en": "IHP process discussion on Hacker News"
+                },
+                "author": "henrikf · Hacker News",
+                "url": "https://news.ycombinator.com/item?id=35107810",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-11",
+                "lines": [
+                  "734-736"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "tt-people",
+                "name": {
+                  "zh": "Tiny Tapeout 团队与课程",
+                  "en": "Tiny Tapeout team and courses"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "matt-venn-site",
+                "name": {
+                  "zh": "Matt Venn 的工程教育工作",
+                  "en": "Matt Venn’s engineering education work"
+                },
+                "author": "Matt Venn",
+                "url": "https://mattvenn.net/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "glayout-paper",
+                "name": {
+                  "zh": "GLayout 自然语言生成模拟版图论文",
+                  "en": "Human language to analog layout with GLayout"
+                },
+                "author": "Ali Hammoud et al.",
+                "url": "https://openreview.net/pdf?id=4ZzkZkequO",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "lines": [
+                  "56",
+                  "1063-1065"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-proceedings",
+                "name": {
+                  "zh": "MLCAD 2024 的 GLayout 论文出版记录",
+                  "en": "GLayout publication record from MLCAD 2024"
+                },
+                "author": "ACM · IEEE",
+                "url": "https://doi.org/10.1145/3670474.3685971",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-repo",
+                "name": {
+                  "zh": "OpenFASOC 中的 GLayout 设计工具",
+                  "en": "GLayout tools in OpenFASOC"
+                },
+                "author": "OpenFASOC",
+                "url": "https://github.com/idea-fasoc/OpenFASOC/tree/main/openfasoc/generators/glayout",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "kinget-columbia",
+                "name": {
+                  "zh": "Peter Kinget 介绍 MOSbius 教学平台",
+                  "en": "Peter Kinget introduces the MOSbius teaching platform"
+                },
+                "author": "Columbia University",
+                "url": "https://www.ee.columbia.edu/news/learning-analog-system-design-mosbius",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2070"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "analog-layout-text",
+                "name": {
+                  "zh": "模拟版图自动生成",
+                  "en": "Automated analog layout"
+                },
+                "intro": {
+                  "zh": "模拟版图自动化工具可以从 SPICE 网表生成电路版图。",
+                  "en": "Analog layout automation tools can turn a SPICE netlist into a circuit layout."
+                },
+                "aliases": [
+                  "From Code to Chip",
+                  "Open-Source Automated Analog Layout Design"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "springer-layout"
+                ]
+              },
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "chipalooza",
+                "name": {
+                  "zh": "Chipalooza 模拟设计挑战赛",
+                  "en": "Chipalooza analog design challenge"
+                },
+                "intro": {
+                  "zh": "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。",
+                  "en": "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
+                },
+                "aliases": [
+                  "Chipalooza",
+                  "Chipalooza Challenge"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chipalooza-site",
+                  "chipalooza-schedule"
+                ]
+              },
+              {
+                "id": "tim-edwards",
+                "name": {
+                  "zh": "Tim Edwards",
+                  "en": "Tim Edwards"
+                },
+                "intro": {
+                  "zh": "Tim Edwards 维护 Open Circuit Design 的多种开源电子设计工具。",
+                  "en": "Tim Edwards maintains open electronic design tools at Open Circuit Design."
+                },
+                "aliases": [
+                  "R. Timothy Edwards",
+                  "RTimothyEdwards"
+                ],
+                "kind": "person",
+                "sources": [
+                  "edwards-bio",
+                  "ocd-tools"
+                ]
+              },
+              {
+                "id": "pat-deegan",
+                "name": {
+                  "zh": "Pat Deegan",
+                  "en": "Pat Deegan"
+                },
+                "intro": {
+                  "zh": "Pat Deegan 牵头开展 SpASICs 项目，将 Tiny Tapeout 芯片接入 HUNITY 卫星载荷。",
+                  "en": "Pat Deegan led SpASICs, a project integrating a Tiny Tapeout chip into the HUNITY satellite payload."
+                },
+                "aliases": [
+                  "SpASICs",
+                  "@PsychogenicTech"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-orbit",
+                  "spasics-results"
+                ]
+              },
+              {
+                "id": "sg13g2",
+                "name": {
+                  "zh": "IHP SG13G2 开放工艺套件",
+                  "en": "IHP SG13G2 open process kit"
+                },
+                "intro": {
+                  "zh": "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。",
+                  "en": "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
+                },
+                "aliases": [
+                  "IHP SG13G2",
+                  "SG13G2",
+                  "IHP-Open-PDK"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SG13G2 / Early access",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ihp-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "matthew-venn",
+                "name": {
+                  "zh": "Matthew Venn",
+                  "en": "Matthew Venn"
+                },
+                "intro": {
+                  "zh": "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。",
+                  "en": "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+                },
+                "aliases": [
+                  "Matt Venn",
+                  "@matthewvenn",
+                  "Zero to ASIC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-people",
+                  "matt-venn-site"
+                ]
+              },
+              {
+                "id": "glayout",
+                "name": {
+                  "zh": "GLayout 模拟版图框架",
+                  "en": "GLayout analog layout framework"
+                },
+                "intro": {
+                  "zh": "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。",
+                  "en": "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
+                },
+                "aliases": [
+                  "GLayout",
+                  "OpenFASOC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "glayout-paper",
+                  "glayout-proceedings",
+                  "glayout-repo"
+                ]
+              },
+              {
+                "id": "peter-kinget",
+                "name": {
+                  "zh": "Peter Kinget",
+                  "en": "Peter Kinget"
+                },
+                "intro": {
+                  "zh": "哥伦比亚大学教授 Peter Kinget 介绍了如何使用可编程芯片教授模拟系统设计。",
+                  "en": "Columbia University professor Peter Kinget described teaching analog system design with a programmable chip."
+                },
+                "aliases": [
+                  "Columbia University",
+                  "MOSbius"
+                ],
+                "kind": "person",
+                "sources": [
+                  "kinget-columbia"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "gf180-bringup-interview",
+                "title": {
+                  "zh": "Efabless 分享 GF180 芯片调试访谈",
+                  "en": "Efabless shares a GF180 chip bring-up interview"
+                },
+                "summary": {
+                  "zh": "访谈由 Matt Venn 和 Luca Horn 讨论芯片上电后的初步调试。",
+                  "en": "Matt Venn and Luca Horn discussed initial testing and debugging after power-up."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2023-08-24",
+                "entity": "gf180mcu",
+                "sources": [
+                  "gf180-bringup-interview-post"
+                ]
+              },
+              {
+                "id": "chipalooza-analog-workshop",
+                "title": {
+                  "zh": "Chipalooza 开放模拟电路工作坊报名",
+                  "en": "Chipalooza opens registration for an analog workshop"
+                },
+                "summary": {
+                  "zh": "Efabless 预告使用 Xschem 和 ngspice 等工具讲解模拟与混合信号设计。",
+                  "en": "Efabless announced plans to cover analog and mixed-signal design with tools including Xschem and ngspice."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2024-03-04",
+                "entity": "chipalooza",
+                "sources": [
+                  "chipalooza-analog-workshop-post"
+                ]
+              },
+              {
+                "id": "cace-event-notice",
+                "title": {
+                  "zh": "Efabless 预告 Tim Edwards 的 CACE 报告",
+                  "en": "Efabless previews Tim Edwards’ talk on CACE"
+                },
+                "summary": {
+                  "zh": "团队邀请听众于 4 月 20 日参加 Latch-Up 的模拟与混合信号设计流程报告。",
+                  "en": "The team invited attendees to an April 20 Latch-Up session on analog and mixed-signal design flows."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2024-04-18",
+                "entity": "tim-edwards",
+                "sources": [
+                  "cace-event-notice-post",
+                  "latchup-program-2024"
+                ]
+              },
+              {
+                "id": "pat-latchup-review",
+                "title": {
+                  "zh": "Pat Deegan 分享 Latch-Up 报告",
+                  "en": "Pat Deegan shares his Latch-Up presentation"
+                },
+                "summary": {
+                  "zh": "Deegan 回顾了个人 ASIC 项目和 Tiny Tapeout 电路板开发，内容包括混合信号设计和演示板。",
+                  "en": "Deegan reviewed his ASIC projects and circuit board work for Tiny Tapeout, including mixed-signal designs and demonstration boards."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2024-04-30",
+                "entity": "pat-deegan",
+                "sources": [
+                  "pat-latchup-review-post",
+                  "latchup-program-2024"
+                ]
+              },
+              {
+                "id": "ihp-latchup-resources",
+                "title": {
+                  "zh": "社区分享 Frank Vater 的 IHP 工艺报告",
+                  "en": "Community post highlights Frank Vater’s IHP talk"
+                },
+                "summary": {
+                  "zh": "Grabinski 分享的 Latch-Up 资料涉及开放工艺套件的安装、现状和使用经验。",
+                  "en": "The Latch-Up material shared by Grabinski covered setup, current status and practical experience with the open kit."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "community"
+                ],
+                "on": "2024-05-06",
+                "entity": "sg13g2",
+                "sources": [
+                  "ihp-latchup-resources-post",
+                  "latchup-program-2024"
+                ]
+              },
+              {
+                "id": "tt05-secret-analog",
+                "title": {
+                  "zh": "Matt Venn 介绍 TT05 上的模拟设计",
+                  "en": "Matt Venn introduces an analog design on TT05"
+                },
+                "summary": {
+                  "zh": "据 Venn 介绍，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自动生成了包含环形振荡器和数模转换器的模拟版图。",
+                  "en": "Venn credited Harald Pretl and Jakob Ratschenberger with using RALF to automate the layout of an analog design containing a ring oscillator and DAC."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2024-06-15",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt05-secret-analog-post"
+                ]
+              },
+              {
+                "id": "tt05-analog-test",
+                "title": {
+                  "zh": "TT05 模拟电路测试视频发布",
+                  "en": "TT05 analog test video is released"
+                },
+                "summary": {
+                  "zh": "Matt Venn 分享了测试视频，@PsychogenicTech 报告电路运行成功。两条消息描述的是同一次测试。",
+                  "en": "Matt Venn shared a test video and @PsychogenicTech reported that the circuit worked. The two posts refer to the same test."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-06-16",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt05-analog-test-post",
+                  "tt05-test-feedback"
+                ]
+              },
+              {
+                "id": "mixed-support-reminder",
+                "title": {
+                  "zh": "Tiny Tapeout 提醒用户可提交混合信号设计",
+                  "en": "Tiny Tapeout reminds users of mixed-signal support"
+                },
+                "summary": {
+                  "zh": "9 月已有社区用户分享相关消息。Matt Venn 于 10 月再次介绍模拟与混合信号支持。",
+                  "en": "A community member had already shared the news in September. Matt Venn highlighted analog and mixed-signal support again in October."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-10-10",
+                "entity": "tiny-platform",
+                "sources": [
+                  "mixed-support-reminder-post",
+                  "mixed-share"
+                ]
+              },
+              {
+                "id": "ihp-metal-layers",
+                "title": {
+                  "zh": "开发者展示 Z80 设计的两层金属互连",
+                  "en": "Developer shows two metal layers in a Z80 design"
+                },
+                "summary": {
+                  "zh": "作者分享了使用 IHP 130 nm BiCMOS 开放工艺套件的设计，标注了第三、第四金属层的连线。",
+                  "en": "The author showed a design using IHP’s open 130 nm BiCMOS kit and highlighted connections on metal layers three and four."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "community"
+                ],
+                "on": "2024-11-04",
+                "entity": "sg13g2",
+                "sources": [
+                  "ihp-metal-layers-post"
+                ]
+              },
+              {
+                "id": "sawtooth-dac-view",
+                "title": {
+                  "zh": "Matt Venn 标出锯齿波发生器与数模转换器的位置",
+                  "en": "Matt Venn locates a sawtooth generator and DAC"
+                },
+                "summary": {
+                  "zh": "Venn 介绍自己早期的混合信号设计，说明图中左上方是锯齿波发生器，右下方是数模转换器。",
+                  "en": "Venn revisited an early mixed-signal design, identifying a sawtooth generator at the upper left of the image and a DAC at the lower right."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2024-11-29",
+                "entity": "matthew-venn",
+                "sources": [
+                  "sawtooth-dac-view-post"
+                ]
+              },
+              {
+                "id": "analog-layout-book",
+                "title": {
+                  "zh": "Springer 出版开源模拟版图自动化专著电子版",
+                  "en": "Springer publishes an e-book on open analog layout automation"
+                },
+                "summary": {
+                  "zh": "出版社列出的电子版日期为 1 月 10 日，精装版为 1 月 11 日。Grabinski 于 1 月 21 日分享书讯。",
+                  "en": "The publisher dates the e-book to January 10 and the hardcover to January 11. Grabinski shared the book on January 21."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2025-01-10",
+                "entity": "analog-layout-text",
+                "sources": [
+                  "analog-layout-book-post",
+                  "springer-layout"
+                ]
+              },
+              {
+                "id": "nunes-test",
+                "title": {
+                  "zh": "Matt Venn 测试 TT07 上的 12 位模数转换器",
+                  "en": "Matt Venn tests a 12-bit ADC on TT07"
+                },
+                "summary": {
+                  "zh": "Venn 报告 Ricardo Nunes 的逐次逼近转换器能够运行。他解释了数字逻辑如何控制内部数模转换器。",
+                  "en": "Venn reported a working successive-approximation converter by Ricardo Nunes and explained how digital logic controls its internal DAC."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2025-03-12",
+                "entity": "tiny-platform",
+                "sources": [
+                  "nunes-test-post",
+                  "tt07-nunes"
+                ]
+              },
+              {
+                "id": "glayout-tech-comment",
+                "title": {
+                  "zh": "Grabinski 介绍 GLayout 的紧凑版图表示",
+                  "en": "Grabinski highlights GLayout’s compact layout representation"
+                },
+                "summary": {
+                  "zh": "他介绍了紧凑的文本描述和基于 GDSFactory 的 Python 接口，以及跨工艺复用设计的思路。",
+                  "en": "He discussed a compact text format and a GDSFactory-based Python interface for reusing designs across process kits."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-05-22",
+                "entity": "glayout",
+                "sources": [
+                  "grabinski-glayout"
+                ]
+              },
+              {
+                "id": "mosbius-interview",
+                "title": {
+                  "zh": "Matt Venn 分享 Peter Kinget 的 MOSbius 访谈",
+                  "en": "Matt Venn shares a MOSbius interview with Peter Kinget"
+                },
+                "summary": {
+                  "zh": "访谈介绍了学生如何在可编程模拟硬件上尝试不同电路，减少每次迭代等待流片的时间。",
+                  "en": "The interview describes trying different circuits on programmable analog hardware to reduce the time spent waiting for fabrication between iterations."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2025-06-25",
+                "entity": "peter-kinget",
+                "sources": [
+                  "mosbius-interview-post"
+                ]
+              },
+              {
+                "id": "esim-marathon-ihp",
+                "title": {
+                  "zh": "社区转发 eSim 电路设计活动信息",
+                  "en": "Community member shares the eSim Marathon notice"
+                },
+                "summary": {
+                  "zh": "Grabinski 分享了 FOSSEE 以 IHP SG13G2 工艺开展电路设计和仿真的活动信息。",
+                  "en": "Grabinski shared information about a FOSSEE event on circuit design and simulation with IHP SG13G2."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk",
+                  "community"
+                ],
+                "on": "2025-09-12",
+                "entity": "sg13g2",
+                "sources": [
+                  "esim-marathon-ihp-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt05-analog-test-news",
+                "title": {
+                  "zh": "从 RALF 版图到 TT05 模拟测试",
+                  "en": "From a RALF layout to analog testing on TT05"
+                },
+                "summary": {
+                  "zh": "Venn 先介绍了两位设计者的模拟电路，随后分享实际测试视频。",
+                  "en": "Venn introduced the two designers’ analog circuit and then shared a video of the test."
+                },
+                "source": "tt05-analog-test-post",
+                "events": [
+                  "tt05-secret-analog",
+                  "tt05-analog-test"
+                ]
+              },
+              {
+                "id": "analog-layout-book-news",
+                "title": {
+                  "zh": "从代码生成模拟版图的专著获得社区推荐",
+                  "en": "Community post highlights a book on generating analog layouts from code"
+                },
+                "summary": {
+                  "zh": "Grabinski 分享了 Jakob Ratschenberger 与 Harald Pretl 合著的《From Code to Chip》。",
+                  "en": "Grabinski shared From Code to Chip by Jakob Ratschenberger and Harald Pretl."
+                },
+                "source": "analog-layout-book-post",
+                "events": [
+                  "analog-layout-book"
+                ]
+              },
+              {
+                "id": "nunes-test-news",
+                "title": {
+                  "zh": "TT07 转换器演示模拟与数字电路如何配合",
+                  "en": "A TT07 converter illustrates mixed-signal operation"
+                },
+                "summary": {
+                  "zh": "数字逻辑通过二分搜索逐步逼近输入电平。演示没有给出转换精度的实测数据。",
+                  "en": "The digital logic uses a binary search to approach the input level. The demonstration provided no measured accuracy figures."
+                },
+                "source": "nunes-test-post",
+                "events": [
+                  "nunes-test"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "analog-layout-text": {
+              "zh": "Jakob Ratschenberger 和 Harald Pretl 在《From Code to Chip》中介绍了一条开源实现路径。示例采用 SKY130 工艺套件，生成的版图可以用 Magic 查看。",
+              "en": "In From Code to Chip, Jakob Ratschenberger and Harald Pretl describe an open implementation. Their example uses the SKY130 process kit and produces a layout that designers can inspect with Magic."
+            },
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles."
+            },
+            "chipalooza": {
+              "zh": "第二轮使用 IHP SG13CMOS5L 工艺，第三轮改用 GF180MCU。每轮公布的模块数只对应本轮测试芯片。\n\n第四轮接受了 44 份提案，主办方计划在 2027 年 5 月 19 日流片。提案数与实际集成的模块数分开记录。",
+              "en": "The second challenge used IHP SG13CMOS5L and the third used GF180MCU. Each reported block count belongs to a specific test chip.\n\nThe fourth challenge accepted 44 proposals and targeted May 19, 2027 for tapeout. Proposal counts are kept separate from the number of integrated blocks."
+            },
+            "tim-edwards": {
+              "zh": "Edwards 在个人资料中介绍了这些工具的分工。Magic 用于版图设计，Netgen 用于版图与原理图一致性检查，qflow 负责组织数字综合流程。",
+              "en": "Edwards describes how the tools work together. Magic handles layout, Netgen checks layout against schematics and qflow coordinates digital synthesis."
+            },
+            "pat-deegan": {
+              "zh": "据 Tiny Tapeout 介绍，团队为芯片制作了载板。@PsychogenicTech 后来报告收到了首批数据，说明其中的温度读数来自控制实验的 RP2040。",
+              "en": "Tiny Tapeout credits the team with making the carrier board. @PsychogenicTech later reported receiving data and identified the RP2040 controlling the experiments as the source of the first temperature readings."
+            },
+            "sg13g2": {
+              "zh": "IHP 的仓库说明将 SG13G2 列为 2023 年 3 月时已支持的工艺。同期的社区讨论也留下了公众查阅这些资料的记录。\n\nIHP 将开放版套件标为早期访问。底层工艺已有制造经验，开放版设计文件是否适合量产仍须按发布方说明判断。",
+              "en": "IHP documents support for SG13G2 as of March 2023. A community discussion that month also records public access to the design files.\n\nIHP classifies the open kit as early access. The underlying process has a manufacturing history, but the release notes caution against using the open kit for production."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "matthew-venn": {
+              "zh": "Tiny Tapeout 团队介绍了 Venn 的 Zero to ASIC 课程。学员的电路设计曾通过 Google 的共享晶圆计划提交制造。",
+              "en": "Tiny Tapeout’s team page describes Venn’s Zero to ASIC course. Participants contributed designs for fabrication through Google’s multi-project wafer program."
+            },
+            "glayout": {
+              "zh": "研究者把版图表示与具体工艺分离，再用电路样例训练模型。生成结果还要经过设计规则检查（DRC）和版图与原理图一致性检查（LVS）。\n\n论文分别统计了任务完成率和通过两项检查的比例。团队验证正确的模块最多含四个晶体管，不能据此推断更大电路的通过率。",
+              "en": "The researchers separated the layout representation from process details and trained models with example circuits. Generated layouts still needed design rule checking (DRC) and layout versus schematic (LVS) checks.\n\nThe paper reports task completion and passing both checks separately. Verified blocks contained at most four transistors, limiting what can be inferred about larger circuits."
+            },
+            "peter-kinget": {
+              "zh": "Kinget 以 MOSbius 为例，介绍了用可编程硬件开展模拟电路教学的思路。学生可以在实际芯片上尝试电路设计。",
+              "en": "Kinget used MOSbius to illustrate how programmable hardware can support analog circuit education. Students can try circuit designs on a physical chip."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "analog-layout-and-testing",
+          "base": 0,
+          "versions": {
+            "facts": "de8e16aaf3fd62cc5019972e74e69bdccd894027dfeb9f731a44d2fedc5abf61",
+            "zh": "f55824c59ff750f88378c0d4d328c5ec86bc8149fcb5dd7e6e0c73e763d94314",
+            "en": "8cfd403f3bbfd0e8c9f7fe024d7a12c66601175ec3a574c44eebd25a5ef0bac8",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T08:10:28Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt07-nunes",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "springer-layout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "latchup-program-2024",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "grabinski-glayout",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://repository.londonmet.ac.uk/3978/"
+            },
+            {
+              "id": "tt05-test-feedback",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/PsychogenicTech"
+            },
+            {
+              "id": "mixed-share",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/obr2021"
+            },
+            {
+              "id": "gf180-bringup-interview-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "chipalooza-analog-workshop-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "cace-event-notice-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "pat-latchup-review-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/news/tt06-orbit/"
+            },
+            {
+              "id": "ihp-latchup-resources-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "tt05-secret-analog-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "tt05-analog-test-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "mixed-support-reminder-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "ihp-metal-layers-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/__ReJ__"
+            },
+            {
+              "id": "sawtooth-dac-view-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "analog-layout-book-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "nunes-test-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "mosbius-interview-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "esim-marathon-ihp-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "edwards-bio",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ocd-tools",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-orbit",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "spasics-results",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/news/tt06-orbit/"
+            },
+            {
+              "id": "ihp-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-discussion",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-people",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "matt-venn-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-proceedings",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kinget-columbia",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "D06 校样 2a16e5f3。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 17 行，合并 TT05 测试与支持说明的重复报道。区分电子版和精装版的出版日期及社区分享日期，TT07 仅报告功能测试。"
+        }
+      }
+    ],
+    "reason": "D06 校样 2a16e5f3 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "21cc0a27c066c445d1709d63526a777472a3a612c3581f3442206bb841aba215"
+}

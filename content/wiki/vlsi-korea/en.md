@@ -1,0 +1,1 @@
+The article looks at open flows for SKY130 and GF180MCU. Its authors argue that assessing sign-off also requires considering foundry qualification, correlation with silicon measurements and responsibility for the results.

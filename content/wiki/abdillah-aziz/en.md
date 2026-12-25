@@ -1,0 +1,1 @@
+In his retrospective, Aziz described the GenYZ team’s work on an instrumentation amplifier with chopper switches for EEG signals. The team targeted four channels. He distinguished registration, proposal submission and eligibility for fabrication.

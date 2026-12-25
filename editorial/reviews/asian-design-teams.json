@@ -1,0 +1,159 @@
+{
+  "batch": "asian-design-teams",
+  "base": 0,
+  "versions": {
+    "facts": "6851ae59f36e6e1893f371f0bdbc0771488b8972869c7b70ba5be23d38c272c6",
+    "zh": "31aba1f50eca70d1cba708b31d343f7fde945f594085a37ab726d315e6444266",
+    "en": "26973662c4b90f908948531960975e49b9255255caff06004aa7e55fd64ecf3d",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T04:02:37Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "shakti-chips",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "uri-counter",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "uit-merl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "vlsi-korea-analysis",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "itb-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "genyz-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/"
+    },
+    {
+      "id": "rvce-mbist",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rvce-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist"
+    },
+    {
+      "id": "urish-test",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt"
+    },
+    {
+      "id": "merl-ghazi",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/"
+    },
+    {
+      "id": "regymm-layout",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/regymm0"
+    },
+    {
+      "id": "amaar-tools",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Amaar_Ali12"
+    },
+    {
+      "id": "xiangshan-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-pdf",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-page",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-pro-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openllm-rtl-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pll-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iitd-chips",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "C02 校样 5355360e。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。已复核 17 行。15 行关联已核实贡献。第 1993 行缺少独立项目依据，第 1997 行依据的原帖超出采集时间，两行仅留编辑索引。RVCE 数量按设计清单说明，TT10 仍标为取消。"
+}

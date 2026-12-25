@@ -1,0 +1,130 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, source } from '../lib/catalog';
+import { href, layerNames, stageNames, accessNames, topicNames } from '../lib/i18n';
+import { landscape } from '../lib/landscape';
+import Icon from './Icon';
+import '../styles/landscape.css';
+
+const {lang}=Astro.props as {lang: Language};
+const zh=lang==='zh';
+const items=landscape(archive);
+const categories = [
+  ['',zh?'全部项目':'All projects'],
+  ...Object.entries(topicNames).map(([id,label])=>[id,label[lang]]),
+  ['unclassified',zh?'暂无主题':'Unclassified'],
+];
+const unknown=zh?'未记录':'Not documented';
+---
+<div class="landscape">
+  <header class="land-head">
+    <div>
+      <div class="eyebrow"><Icon name="layers" size={18}/>{zh?'开源芯片生态':'Open silicon ecosystem'}</div>
+      <h1>{zh?'项目全景':'Project landscape'}</h1>
+      <p>{zh?'按关联事件的技术主题探索项目，核对开放范围和硅验证进展。':
+      'Explore projects by the topics of their events. Check what is open and how far the silicon has progressed.'}</p>
+    </div>
+    <dl>
+      {[[zh?'项目':'Projects',items.length],[zh?'有事件记录':'With events',items.filter(i=>i.events.length).length],
+      [zh?'有版本说明':'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
+        <div><dt>{label}</dt><dd>{n}</dd></div>)}
+    </dl>
+  </header>
+  <div class="land-body">
+    <form class="land-filters interactive" aria-label={zh?'筛选项目':'Filter projects'}>
+      <fieldset class="land-topics">
+        <legend>{zh?'关联主题':'Event topics'}</legend>
+        {categories.map(([key,label])=><label>
+          <input type="radio" name="topic" value={key} checked={!key}/>
+          <span>{label}</span>
+          <small>{items.filter(i=>!key||i.meta.topics.includes(key)).length}</small>
+        </label>)}
+      </fieldset>
+      <div class="land-actions">
+        <div class="land-inputs">
+          <label class="land-query"><Icon name="search" size={17}/>
+            <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'搜索名称、别名或简介':'Search names, aliases or summaries'} placeholder={zh?'搜索项目或别名':'Find a project or alias'}/>
+          </label>
+          <label><span class="sr-only">{zh?'开放范围记录':'Layer with evidence'}</span>
+            <select name="layer">
+              <option value="">{zh?'全部技术层':'All layers'}</option>
+              {Object.entries(layerNames).filter(([key])=>items.some(i=>i.meta.layers.some(l=>l===key))).map(([key,label])=><option value={key}>{label[lang]}</option>)}
+              <option value="unknown">{zh?'无分层记录':'No layer data'}</option>
+            </select>
+          </label>
+          <label><span class="sr-only">{zh?'硅验证进展':'Silicon stage'}</span>
+            <select name="stage"><option value="">{zh?'全部验证阶段':'All stages'}</option>
+              {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
+              <option value="unknown">{unknown}</option>
+            </select>
+          </label>
+          <button type="reset">{zh?'重置':'Reset'}</button>
+        </div>
+        <div class="land-bar">
+          <span aria-live="polite" data-land-count>{items.length}</span>
+          <label><input type="checkbox" name="linked" value="1"/>{zh?'有共同事件':'Shared events'}</label>
+          <fieldset class="land-switch">
+            <legend class="sr-only">{zh?'显示方式':'Display'}</legend>
+            <label><input type="radio" name="layout" value="" checked/>{zh?'卡片':'Cards'}</label>
+            <label><input type="radio" name="layout" value="list"/>{zh?'列表':'List'}</label>
+          </fieldset>
+          <button class="land-share" type="button" data-share><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+        </div>
+      </div>
+    </form>
+    <section class="land-results" aria-label={zh?'项目目录':'Directory'}>
+      <p class="land-note">{zh?'同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。':
+        'A project can span topics. Shared events show co-occurrence. Check the cited evidence before inferring a technical dependency.'}</p>
+      <div class="land-grid">
+        {items.map(({project:p,events,topics,meta,relations})=>{
+          const url=href(lang,'wiki/'+p.id);
+          const evidence=p.disclosure;
+          const stage=evidence?.silicon;
+          const flags=new Set(events.flatMap(e=>e.shuttle?[e.shuttle]:[]));
+          const runs=archive.tapeouts.filter(r=>flags.has(r.id));
+          return <article class="land-card" data-land-item={JSON.stringify(meta)} data-project-id={p.id}>
+            <div class="land-main">
+              <a href={url} class="land-name" data-land-link id={'project-'+p.id}>
+                <span aria-hidden="true" data-tint={topics[0]}>{p.name.en.replace(/[^a-zA-Z0-9]/g,'').slice(0,2).toUpperCase()}</span>
+                <h2>{p.name[lang]}</h2><Icon name="arrow" size={16}/>
+              </a>
+              <p>{p.intro[lang]}</p>
+            </div>
+            <div class="land-meta">
+              <div class="land-tags">
+                {topics.length?topics.map(t=><span data-tint={t}>{topicNames[t][lang]}</span>):<span>{zh?'暂无主题':'Unclassified'}</span>}
+              </div>
+              {stage&&<a class="land-stage" data-land-link href={url+'#'+stage.source}>{stageNames[stage.stage][lang]} · {evidence?.version} ↗</a>}
+              {events.length>0?<a href={href(lang,'timeline')+'?project='+p.id+'&view=tracks'} class="land-time">
+                <Icon name="clock" size={15}/>{events.length}{zh?' 个事件':events.length===1?' event':' events'}
+              </a>:<span>{zh?'暂无关联事件':'No linked events'}</span>}
+            </div>
+            <details>
+              <summary>{zh?'证据与关联':'Evidence & links'}{relations.length>0 && <span>{zh?relations.length+' 个相关项目':relations.length+' related'}</span>}</summary>
+              <div class="land-proof">
+                <h3>{zh?'开放范围':'Layer access'}{evidence && ' · '+evidence.version}</h3>
+                {evidence?.layers.length ? evidence.layers.map(l=>
+                  <a href={url+'#'+l.source} data-land-link>{layerNames[l.layer][lang]} · {accessNames[l.access][lang]} ↗</a>
+                ):<p>{unknown}</p>}
+                {runs.length>0 && <>
+                  <h3>{zh?'事件涉及批次':'Runs in linked events'}</h3>
+                  {runs.map(r=><a href={href(lang,'tapeouts/'+r.id)}>{r.name} ↗</a>)}
+                </>}
+                {relations.length>0 && <>
+                  <h3>{zh?'共同事件':'Shared events'}</h3>
+                  {relations.map(({peer,shared})=><div class="land-peer">
+                    <a data-land-link href={href(lang,'wiki/'+peer.id)}>{peer.name[lang]} ↗</a>
+                    {shared.map(e=><a data-land-link href={href(lang,'events/'+e.id)}>{e.on} · {e.title[lang]}</a>)}
+                  </div>)}
+                </>}
+                <h3>{zh?'项目来源':'Project sources'}</h3>
+                {p.sources.map(id=><a href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).grade} · {source(id).name[lang]} ↗</a>)}
+              </div>
+            </details>
+          </article>
+        })}
+      </div>
+      <p class="land-empty" hidden>{zh?'未找到符合条件的项目。':'No matching projects.'}<button type="button">{zh?'清除筛选':'Clear filters'}</button></p>
+    </section>
+  </div>
+</div>

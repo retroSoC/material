@@ -8,6 +8,7 @@ export const nav = {
   news: { zh: '新闻', en: 'News' },
   timeline: { zh: '时间线', en: 'Timeline' },
   wiki: { zh: '百科', en: 'Wiki' },
+  landscape: { zh: '全景', en: 'Landscape' },
   tapeouts: { zh: '流片', en: 'Tapeouts' },
   sources: { zh: '来源', en: 'Sources' },
 };

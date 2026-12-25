@@ -4,6 +4,7 @@ import { archive, events, reports } from '../../lib/catalog';
 import { nav, grades } from '../../lib/i18n';
 import Frame from '../../components/Frame.astro';
 import { published } from '../../lib/edition';
+import Landscape from '../../components/Landscape.astro';
 import Tapeouts from '../../components/Tapeouts.astro';
 import TapeoutDetail from '../../components/TapeoutDetail.astro';
 import Resources from '../../components/Resources.astro';
@@ -34,7 +35,7 @@ const zh=lang==='zh';
 ---
 <Frame {lang} {path} {title}>
   {!path ? <Home {lang}/> : path==='resources' ? <Resources {lang}/> :
-    path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
+    path==='landscape' ? <Landscape {lang}/> : path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
       <h1>{zh?'资料来源':'Sources'}</h1>
       <p class="lead">{zh?'等级表示资料来自哪里，查阅状态表示编辑是否已打开原文核对。':'Grades describe where the evidence comes from. The check mark indicates that the source was consulted.'}

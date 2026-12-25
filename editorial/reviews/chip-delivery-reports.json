@@ -1,8 +1,8 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 0,
+  "base": 40,
   "versions": {
-    "facts": "6efb5fdcbbe2f05e88d74befeca922df87a211c639407bec3f8357d4b667b4ba",
+    "facts": "67d679bf1897b979085459e2d394ec3bc58ddfe9d909254f933548f9b6bf9fac",
     "zh": "bf9defa2718c10104398635f7f15206c2f8566a751d1d7c40689ebdc5caa3b6c",
     "en": "e6ce319f1f2f2c8ef0b1fef9507c9b7050749e7f46318e6a432b926cb70038fa",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
@@ -10,7 +10,7 @@
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T09:14:19Z",
+  "reviewedAt": "2026-12-25T13:47:17Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -245,5 +245,5 @@
       "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
     }
   ],
-  "reason": "D09 校样 243e6d87。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 18 行。区分 57 次流片与 553 个设计，TT02 发货与初测分列。项目 1291 只采用项目名录明确的作者及项目编号，未采纳原帖无法核实的回片与首创说法。"
+  "reason": "D09 校样 6d71501a。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
 }

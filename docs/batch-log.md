@@ -427,3 +427,53 @@
 - 第 149、154 行。[TT03 结项报告](https://tinytapeout.com/news/tt03-closes/)说明总表星号对应的 100 为新投稿，另有 149 个复用设计，不计入新增量。总表截止日为 4 月 23 日，[项目页](https://tinytapeout.com/chips/tt03/)写 24 日，按月发布。[TT08 项目页](https://tinytapeout.com/chips/tt08/)与批次总表交叉确认 2024 年 9 月 6 日截止及 CI-2409 班车。观察日为 2026 年 12 月 25 日，原始缺失字段保留不改。
 - 第 226、254、397 行。复核 [SHAKTI](https://shakti.org.in/tapeout.html)、[Coriolis](https://github.com/lip6/coriolis) 和 [AUC 教师页](https://www.aucegypt.edu/fac/mohamed-shalan)，仅关联已有条目，不补造流片、创立和任职日期。
 - 第 1019、2032 行共用[项目作者记录](https://tinytapeout.com/chips/tt07/tt_um_KolosKoblasz_mixer)，不推断国籍。第 2057、2061 行指向 ChipFoundry 机构与班车调整计划，不将候选账号标记为官方。
+
+## 复用来源的联合修订
+
+第 53 版给 31 个复用来源补入 33 处原始记录位置。SHaRC 投稿回顾与数字芯片训练营说明按原文和 LinkedIn 活动编号核对，来源日期分别为 2025 年 11 月 25 日和 2026 年 3 月 5 日。早期教学项目 RVCE 的来源修订已在第 43 版完成。
+
+本次逐份复核了 29 份校样，所有引用同一修订来源的批次在[同一版本](../editorial/history/000053.json)生效。上表版本列保留各批交付时的快照，审核决定链接显示最新复核结果。中英文正文、事件、投稿指标和历史快照均未改动。
+
+| 批次 | 复核前版本 | 新校样指纹前八位 | 补充原文的来源 |
+| --- | ---: | --- | --- |
+| [A09](../editorial/reviews/campus-silicon.json) | 12 | `64576af6` | `vlsi2-notice` |
+| [A11](../editorial/reviews/university-labs.json) | 14 | `cd17f439` | `vlsi2-notice` |
+| [A12](../editorial/reviews/llm-hardware-studies.json) | 15 | `d28ed4b7` | `efabless-prize-note` |
+| [A14](../editorial/reviews/open-silicon-systems.json) | 17 | `1664206a` | `ot-coverage` |
+| [C01](../editorial/reviews/asian-contributors.json) | 22 | `f62fc5aa` | `tr-ternary`、`blueqat-design`、`uart-sky-post`、`tapeloop-post`、`tan-eeg` |
+| [C02](../editorial/reviews/asian-design-teams.json) | 43 | `b6e7c33c` | `shakti-chips`、`genyz-recap`、`urish-test`、`merl-ghazi`、`regymm-layout`、`amaar-tools` |
+| [C03](../editorial/reviews/european-chip-builders.json) | 25 | `db7c5252` | `kianv-boot`、`kianv-legacy`、`grabinski-share`、`yosys-meetup`、`silice-announcement`、`olof-fusesoc`、`greek-mux-post` |
+| [C04](../editorial/reviews/european-design-labs.json) | 27 | `351661b9` | `sharc-aeolus`、`coriolis-lip6`、`schoeberl-chisel` |
+| [C05](../editorial/reviews/european-tools-education.json) | 28 | `3991fb82` | `mosbius-readout`、`sharc-aeolus` |
+| [C06](../editorial/reviews/american-silicon-projects.json) | 29 | `cb15db2d` | `fidel-bootcamp`、`spasics-results`、`tiny-tpot-note`、`zero-sc-note`、`stine-memory` |
+| [C07](../editorial/reviews/university-chip-tools.json) | 30 | `36098907` | `bolivia-bootcamp` |
+| [D02](../editorial/reviews/design-flow-reports.json) | 33 | `fca5cd3a` | `schoeberl-chisel`、`yosys-meetup` |
+| [D03](../editorial/reviews/design-workflow-updates.json) | 34 | `a35b2ee7` | `olof-fusesoc`、`silice-announcement`、`zero-sc-note`、`kianv-boot`、`kianv-legacy` |
+| [D04](../editorial/reviews/tool-releases-2026.json) | 35 | `93bb675d` | `uart-sky-post`、`regymm-layout`、`tr-ternary`、`stine-memory` |
+| [D05](../editorial/reviews/open-pdk-discussions.json) | 36 | `2e8ca1c6` | `grabinski-share` |
+| [D06](../editorial/reviews/analog-layout-and-testing.json) | 37 | `51d94fcd` | `spasics-results` |
+| [D07](../editorial/reviews/analog-and-foundry-updates.json) | 38 | `ff3c08e0` | `mosbius-readout`、`grabinski-share`、`tan-eeg` |
+| [D08](../editorial/reviews/early-shuttle-reports.json) | 39 | `bdfe5342` | `merl-ghazi` |
+| [D09](../editorial/reviews/chip-delivery-reports.json) | 40 | `6d71501a` | `kianv-boot`、`kianv-legacy`、`sharc-aeolus` |
+| [D10](../editorial/reviews/shuttle-plans-and-tests.json) | 41 | `2f1242f5` | `tiny-tpot-note`、`kianv-boot`、`kianv-legacy` |
+| [D11](../editorial/reviews/early-education-reports.json) | 43 | `79003078` | `schoeberl-chisel` |
+| [D12](../editorial/reviews/workshops-and-awards.json) | 44 | `dd744ec4` | `fidel-bootcamp`、`tr-ternary` |
+| [D13](../editorial/reviews/ai-assisted-circuits.json) | 46 | `84d313d7` | `tapeloop-post` |
+| [D14](../editorial/reviews/model-layout-studies.json) | 47 | `58f2794d` | `blueqat-design` |
+| [D15](../editorial/reviews/early-community-notes.json) | 48 | `79542396` | `urish-test`、`olof-fusesoc` |
+| [D16](../editorial/reviews/community-and-orbit.json) | 49 | `e13be17c` | `kianv-boot`、`kianv-legacy` |
+| [D17](../editorial/reviews/community-and-prototypes.json) | 50 | `8a270432` | `spasics-results`、`kianv-boot`、`kianv-legacy`、`greek-mux-post`、`amaar-tools` |
+| [E01](../editorial/reviews/reconciled-reports.json) | 51 | `d8d36efc` | `genyz-recap`、`bolivia-bootcamp` |
+| [E02](../editorial/reviews/remaining-catalog-evidence.json) | 52 | `7b98dd47` | `shakti-chips`、`coriolis-lip6` |
+
+## 全量审核结果
+
+原始 715 行已完成审核，708 行有公开关联，7 行只留编辑索引。首批 36 行与增量计划 679 行互不重复。上表队列余量和 `pnpm review:plan` 的 `remaining` 统计尚无公开关联的行，收尾时均为已审留档。原始冲突清单继续保留，关联一行不代表其中每项主张均已获证实。
+
+| 批次 | 留档行号 | 未采用的原因 |
+| --- | --- | --- |
+| C02 | 1993、1997 | 一条为一般性评论，另一条所依据的设计消息晚于采集截止日 |
+| C06 | 2055 | 一条原始记录涉及两个独立账号，现有证据只支持转发和学习经历 |
+| C08 | 2098、2100 | 一般性讨论，以及未核实完整的团队和项目关系 |
+| D17 | 1954 | 表达一般兴趣，无法确认本地行动或项目 |
+| E01 | 1486 | 原帖换算为新加坡时间后晚于采集截止日 |

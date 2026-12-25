@@ -1,8 +1,8 @@
 {
   "batch": "model-layout-studies",
-  "base": 0,
+  "base": 47,
   "versions": {
-    "facts": "c913d13d821b06b1e87dd41dc987f001a6e5858c66c03954db8e43e4d2998142",
+    "facts": "7eee8cc558b170d75cfd29498bb24dd7a91bdb90a7d335ff2bf3578cb7eddb43",
     "zh": "686044e4b0adc9f864433d18ea3fb1ddb5364c0524b790e7b876e42c48a602d9",
     "en": "c2b1b3fd4b213ae51cb3677e42e1f3f99c87c882853865135227bc7a662cecfe",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
@@ -10,7 +10,7 @@
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T11:19:18Z",
+  "reviewedAt": "2026-12-25T13:47:17Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -203,5 +203,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "D14 校样 c5ea9ca0。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行和 30 个出处。INT8 平台分别记载 FPGA 板上结果和 ASIC 版图。确认 BeyondDRC 通过基础验证的样本范围，保留转换器仿真与调制器功耗口径。"
+  "reason": "D14 校样 58f2794d。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
 }

@@ -40,6 +40,7 @@
 | [D08](../editorial/reviews/early-shuttle-reports.json) | [39](../editorial/history/000039.json) | 18 | 0 | 15 | 4 | 16 | 171 |
 | [D09](../editorial/reviews/chip-delivery-reports.json) | [40](../editorial/history/000040.json) | 18 | 1 | 16 | 4 | 17 | 153 |
 | [D10](../editorial/reviews/shuttle-plans-and-tests.json) | [41](../editorial/history/000041.json) | 18 | 0 | 16 | 6 | 16 | 135 |
+| [D11](../editorial/reviews/early-education-reports.json) | [42](../editorial/history/000042.json) | 13 | 0 | 10 | 4 | 12 | 122 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -345,3 +346,11 @@
 - 第 132、1358、1361、1406、1427、1439、1494、1822、1866 行。赞助名额、预定班车、评审、生产和交付分别表述。约 30 指学生人数，未据此增加流片次数。
 - 第 1533、1647、1668、1671、1674、1677、1680 行。WS03 的 48 MHz 是时序结果，名额致谢与计划共用一项记录。两位参与者的 WS02 到货分别归因，Linux 软件运行按后续报告核实。
 - 第 1715、1721 行。[竞赛日程](https://tinytapeout.com/competitions/jane-street-tt-protocol-emulator/)以 2027 年 1 月 18 日为投稿截止，3 月班车视晶圆厂排期而定。TT08 展示日期与原比赛区分。
+
+## D11　教育与竞赛 · 2021–2025（1/2）
+
+校样 527f25db 核对了 31 个出处。
+
+- 第 136、1174 行沿用 C02 的设计清单与取消记录。第 417 行结合[开发者文章](https://riscv.org/blog/google-summer-of-code21-at-fossi-foundation-m-extension-support-for-serv-zeeshan-rafique-risc-v-ambassador/)介绍 SERV 扩展项目。
+- 第 582 行的 LinkedIn 转述无法直接回读，与第 613 行同一征集。只采用学会原帖可确认的遴选方式，未采用转述中的截止日期。第 718、721 行按[官方程序](https://wiki.f-si.org/index.php/FSiC2023)合并，会议日期与会后分享分开。
+- 第 769、807、854、896、959、1244 行。区分课程介绍、作品展示、视频转发和获奖消息。Basilisk 的投票范围只涉及 SSH-SoC。

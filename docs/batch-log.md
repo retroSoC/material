@@ -37,6 +37,7 @@
 | [D05](../editorial/reviews/open-pdk-discussions.json) | [36](../editorial/history/000036.json) | 18 | 1 | 15 | 4 | 18 | 224 |
 | [D06](../editorial/reviews/analog-layout-and-testing.json) | [37](../editorial/history/000037.json) | 17 | 1 | 15 | 3 | 20 | 207 |
 | [D07](../editorial/reviews/analog-and-foundry-updates.json) | [38](../editorial/history/000038.json) | 18 | 2 | 17 | 5 | 16 | 189 |
+| [D08](../editorial/reviews/early-shuttle-reports.json) | [39](../editorial/history/000039.json) | 18 | 0 | 15 | 4 | 16 | 171 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -318,3 +319,11 @@
 - 第 79、1418、1436、1445 行。ECOS 上电公告只计一次，不据此重算后续测试报告的内核总数。[9 月的 IP 说明](https://x.com/openecos/status/2095892765959934045)区分两种验证范围，SRAM 容量按 Kib 记录，均未提供 GDS。
 - 第 1312、1375、1483、1564、1598、1604、1627、1792 行。按 Simon Dorrer 的原帖区分 2025 年底已投稿的设计与当时尚在计划中的 IHP 版本。论文题名中的检测器数字保留单位，渲染、仿真和回片分开。
 - 第 1712、1727、1744、1770、1881、1949 行。BOAT 计划与批次关闭分列。Chipalooza 提案截止与已记录的 12 月流片分列。[公开范围的观点](https://vitalik.eth.limo/general/2026/11/26/a_shallow_dive_into_open-source_chip_design.html)按原文归因，不作通用标准。
+
+## D08　流片与交付 · 2021–2022（1/3）
+
+校样 730658a9 核对了 32 个出处。
+
+- 第 110、111、488、494 行。原帖与统计行合并。7 月为接近 100 次，12 月为累计超过 140 次，MPW-3 新增 41 次。各口径不相加。
+- 第 414、429、432、437、440、443、446、454 行。按[基金会回顾](https://fossi-foundation.org/blog/2021-03-07-45-chips-in-30-days)区分 45 份投稿和 40 个入选设计。Ghazi 按团队发帖日记载，未判断首创性。MPW3 准备工作和 MPW4 工具支持分列。
+- 第 523、528、551、564、628、634 行。8 月 31 日两条介绍合并。区分投稿与交付，历史报价不作为现行价格，GF180 投稿邀请不推定为实际流片。

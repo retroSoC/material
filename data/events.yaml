@@ -3583,3 +3583,169 @@
     zh: "作者用 Xschem 绘制原理图、ngspice 仿真、Magic 绘制版图，介绍了如何导出网表和 GDSII。"
     en: "The author used Xschem for schematic capture, ngspice for simulation and Magic for layout, and described exporting netlists and GDSII."
   sources: ["inverter-workflow-post"]
+
+- id: ghazi-announcement
+  on: "2021-01-01"
+  kind: "results"
+  entity: "merl-uit"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"MERL 公布 Ghazi 系统芯片流片消息","en":"MERL reports the Ghazi SoC tapeout"}
+  summary:
+    zh: "团队介绍了用 Verilog 设计的 RISC-V 系统芯片和 SkyWater 130 nm 工艺。日期为新加坡时间的发帖日。"
+    en: "The team described its Verilog RISC-V SoC and the SkyWater 130 nm process. The date marks the post in Singapore time."
+  sources: ["merl-ghazi", "uit-merl"]
+
+- id: first-mpw-session
+  on: "2021-03-02"
+  kind: "plan"
+  entity: "fossi"
+  topics: ["community", "fabrication"]
+  title: {"zh":"FOSSi 预告首轮 SkyWater 班车分享","en":"FOSSi announces a session on the first SkyWater run"}
+  summary:
+    zh: "基金会邀请听众了解 Mohamed Kassem 对首轮入选项目的介绍，共有 40 个设计入选。"
+    en: "The foundation invited listeners to hear Mohamed Kassem describe the first run. The organizers selected 40 designs."
+  sources: ["first-mpw-session-post", "dialup-mpw-selection"]
+
+- id: mpw-dialup-recap
+  on: "2021-03-08"
+  kind: "release"
+  entity: "open-mpw"
+  topics: ["community", "fabrication"]
+  title: {"zh":"FOSSi 回顾首轮征集与筛选","en":"FOSSi reviews the first call and selection"}
+  summary:
+    zh: "基金会回顾了参与者提交设计的情况。3 月 7 日发布的文章与次日的社交帖指向同一场演讲。"
+    en: "The foundation reviewed the response to the call. The March 7 article and the next day’s social post covered the same talk."
+  sources: ["mpw-dialup-recap-post", "dialup-mpw-selection"]
+
+- id: free-shuttle-community
+  on: "2021-05-10"
+  kind: "release"
+  entity: "open-mpw"
+  topics: ["fabrication", "community"]
+  title: {"zh":"社区介绍 SkyWater 共享流片资助安排","en":"A community post describes SkyWater shuttle funding"}
+  summary:
+    zh: "Erik van Zijst 介绍了由 Google 承担制造费用的开放设计班车。说明针对当时的征集条件。"
+    en: "Erik van Zijst described the Google-funded fabrication opportunity for open designs under the terms available at the time."
+  sources: ["free-shuttle-community-post", "skywater-shuttle"]
+
+- id: fossi-access-notice
+  on: "2021-05-21"
+  kind: "release"
+  entity: "fossi"
+  topics: ["community", "fabrication"]
+  title: {"zh":"FOSSi 分享 Efabless 消息与演讲资料","en":"FOSSi highlights an Efabless update and talk"}
+  summary:
+    zh: "基金会分享了有关降低芯片设计门槛的消息，并引导读者查看 Dial-Up 资料。"
+    en: "The foundation shared news about broadening access to chip design and directed readers to a Dial-Up session."
+  sources: ["fossi-access-notice-post"]
+
+- id: designer-mpw-panel
+  on: "2021-06-13"
+  kind: "plan"
+  entity: "fossi"
+  topics: ["community", "fabrication"]
+  title: {"zh":"首轮班车设计者受邀分享经验","en":"Designers from the first shuttle are invited to share lessons"}
+  summary:
+    zh: "基金会预告 6 月 15 日举行特别节目，由参与者介绍设计流程和经验。"
+    en: "The foundation announced a June 15 special featuring participants’ experiences with the design process."
+  sources: ["designer-mpw-panel-post"]
+
+- id: mpw-2021-july
+  on: "2021-07-24"
+  kind: "results"
+  entity: "open-mpw"
+  topics: ["community", "fabrication"]
+  title: {"zh":"OpenROAD 报告 SKY130 计划流片接近 100 次","en":"OpenROAD reports nearly 100 SKY130 tapeouts"}
+  summary:
+    zh: "这一数字来自 OpenROAD 对 Efabless 与 Google 计划的阶段性统计，原帖使用约数。"
+    en: "This interim count came from OpenROAD’s report on the Efabless and Google initiative. The original post gave an approximation."
+  sources: ["mpw-2021-july-post"]
+
+- id: mpw3-preparation
+  on: "2021-11-12"
+  kind: "plan"
+  entity: "matthew-venn"
+  topics: ["fabrication", "eda"]
+  related: ["openram"]
+  title: {"zh":"Matt Venn 介绍 MPW3 提交前的准备","en":"Matt Venn discusses preparations for MPW3"}
+  summary:
+    zh: "Venn 表示团队已经加入一个 OpenRAM 宏单元，还有设计正在送达。原帖描述的是提交前的状态。"
+    en: "Venn reported including an OpenRAM macro while more designs were still coming in. The post described preparations before submission."
+  sources: ["mpw3-preparation-post"]
+
+- id: mpw4-ram-support
+  on: "2021-12-18"
+  kind: "release"
+  entity: "openram"
+  topics: ["fabrication", "eda"]
+  title: {"zh":"面向 MPW4 的工具增加 OpenRAM 支持","en":"MPW4 tooling adds support for OpenRAM"}
+  summary:
+    zh: "Matt Venn 介绍了多项目芯片工具的更新，并感谢 Paweł 和 Uri Shaked 的协助。"
+    en: "Matt Venn announced an update to the multi-project tools and credited Paweł and Uri Shaked."
+  sources: ["mpw4-ram-support-post"]
+
+- id: mpw-3
+  on: "2021-12-22"
+  kind: "results"
+  entity: "openroad"
+  topics: ["community", "fabrication"]
+  title: {"zh":"OpenROAD 报告 MPW-3 新增 41 次流片","en":"OpenROAD reports 41 additional tapeouts on MPW-3"}
+  summary:
+    zh: "项目方称其支持的流片累计超过 140 次。41 次是这一轮的增量，两项数字不能相加。"
+    en: "The project reported a cumulative total above 140 tapeouts. The 41 on this run are an increment included in that total."
+  sources: ["mpw-3-post"]
+
+- id: tiny-community-intros
+  on: "2022-08-31"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"Adafruit 和社区用户分享 Tiny Tapeout 介绍","en":"Adafruit and community members introduce Tiny Tapeout"}
+  summary:
+    zh: "Adafruit 与 Angsuman Chakraborty 分别分享了降低芯片制造门槛的项目介绍。"
+    en: "Adafruit and Angsuman Chakraborty each shared an introduction to the effort to make chip fabrication more accessible."
+  sources: ["tiny-community-intros-post", "tt-first-mention"]
+
+- id: encoder-submission
+  on: "2022-09-01"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"开发者报告提交编码器与译码器设计","en":"A developer reports submitting an encoder and decoder"}
+  summary:
+    zh: "Mohammad Shahzaib 表示通过 Tiny Tapeout 提交了4 线至 2 线编码器和 2 线至 4 线译码器设计。原帖未报告回片。"
+    en: "Mohammad Shahzaib reported submitting a four-to-two encoder and a two-to-four decoder to Tiny Tapeout. The post did not report returned chips."
+  sources: ["encoder-submission-post"]
+
+- id: pooling-explained
+  on: "2022-10-26"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"社区用户介绍芯片拼片方式","en":"A community member describes shared fabrication"}
+  summary:
+    zh: "@krekr 介绍了 Tiny Tapeout 通过汇集多个设计来分摊制造资源的方式。"
+    en: "@krekr described how Tiny Tapeout pools designs to share fabrication resources."
+  sources: ["pooling-explained-post"]
+
+- id: tiny-gf-call
+  on: "2022-12-03"
+  kind: "plan"
+  entity: "gf180mcu"
+  topics: ["pdk", "fabrication"]
+  title: {"zh":"Efabless 邀请通过 Tiny Tapeout 提交 GF180 设计","en":"Efabless invites Tiny Tapeout designs for GF180"}
+  summary:
+    zh: "Efabless 介绍了投稿机会，并提供 GF180 社区答疑渠道。公告没有列出已提交的项目数量。"
+    en: "Efabless highlighted a submission opportunity and pointed to a GF180 community support channel. The notice gave no submission count."
+  sources: ["tiny-gf-call-post"]
+
+- id: tiny-historical-price
+  on: "2022-12-07"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["fabrication", "eda"]
+  title: {"zh":"Matt Venn 回顾第二批 Tiny Tapeout 的费用","en":"Matt Venn recalls pricing for the second Tiny Tapeout run"}
+  summary:
+    zh: "Venn 称包含芯片、板卡和设计的选项为 100 美元，只提交设计为 25 美元。回复时征集已经结束。"
+    en: "Venn quoted $100 for a chip, board and design or $25 for design only. Submissions had closed by the time he replied."
+  sources: ["tiny-historical-price-post"]

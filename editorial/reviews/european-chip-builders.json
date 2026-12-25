@@ -1,0 +1,171 @@
+{
+  "batch": "european-chip-builders",
+  "base": 0,
+  "versions": {
+    "facts": "5b987da7c64eba06d91d10499cf4f81d10755563457c8cefec306de885928c01",
+    "zh": "5e138f76d97ef275eeaf69c71cf63c1b6fb2da2524975f321d9ff6719281f7f0",
+    "en": "939dd097d91d5109919b67d97ba5b83c14b2dfbcb9697198283873c0238fe86a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T04:27:32Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "tt-people",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "matt-venn-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-tt06",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pulp-background",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "grabinski-models",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-org",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "silice-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "silice-tt09",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "flame-demo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "olof-profile",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "serv-core",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "kianv-legacy",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "grabinski-share",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "yosys-meetup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/YosysHQ"
+    },
+    {
+      "id": "silice-announcement",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/sylefeb/tt09-silice-template"
+    },
+    {
+      "id": "olof-fusesoc",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/olofk"
+    },
+    {
+      "id": "greek-mux-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/GreekInventors"
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-2022-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "C03 校样 4e97d92c。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行与七条社交帖。Silice 两条索引合并，Flame 保留共同作者；KianV 的两批设计、双启动和后续回片按各自证据记录。"
+}

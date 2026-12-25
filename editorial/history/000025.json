@@ -1,0 +1,925 @@
+{
+  "sequence": 25,
+  "previous": "211a2766bfb4ba25c9d25d45577f6cf089ae24b2febb3d77e3b9ef8a59976887",
+  "createdAt": "2026-12-25T04:27:40.986Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "european-chip-builders",
+          "data": {
+            "sources": [
+              {
+                "id": "tt-people",
+                "name": {
+                  "zh": "Tiny Tapeout 团队与课程",
+                  "en": "Tiny Tapeout team and courses"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "matt-venn-site",
+                "name": {
+                  "zh": "Matt Venn 的工程教育工作",
+                  "en": "Matt Venn’s engineering education work"
+                },
+                "author": "Matt Venn",
+                "url": "https://mattvenn.net/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-tt06",
+                "name": {
+                  "zh": "TT06 上的 KianV 系统芯片",
+                  "en": "KianV system on chip on TT06"
+                },
+                "author": "Tiny Tapeout · Hirosh Dabui",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pulp-background",
+                "name": {
+                  "zh": "PULP 的合作团队与研究方向",
+                  "en": "PULP partners and research goals"
+                },
+                "author": "PULP Platform",
+                "url": "https://pulp-platform.org/projectinfo.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2007"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "grabinski-models",
+                "name": {
+                  "zh": "射频器件紧凑模型与开源电路仿真",
+                  "en": "Open circuit simulation for RF device models"
+                },
+                "author": "Wladek Grabinski et al.",
+                "url": "https://repository.londonmet.ac.uk/3978/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2014",
+                "lines": [
+                  "2008"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "yosys-org",
+                "name": {
+                  "zh": "YosysHQ 的开放工具项目",
+                  "en": "Open tools from YosysHQ"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2009"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-repo",
+                "name": {
+                  "zh": "Silice 硬件描述语言",
+                  "en": "The Silice hardware description language"
+                },
+                "author": "sylefeb",
+                "url": "https://github.com/sylefeb/Silice",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2010",
+                  "2030"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-tt09",
+                "name": {
+                  "zh": "使用 Silice 的 TT09 投稿模板",
+                  "en": "A TT09 submission template for Silice"
+                },
+                "author": "sylefeb",
+                "url": "https://github.com/sylefeb/tt09-silice-template",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2010",
+                  "2030"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "flame-demo",
+                "name": {
+                  "zh": "IHP 试验批次上的 Flame 演示",
+                  "en": "Flame demo on the IHP test run"
+                },
+                "author": "Konrad Beckmann · Linus Mårtensson",
+                "url": "https://tinytapeout.com/chips/ttihp0p2/tt_um_kbeckmann_flame",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2012"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "olof-profile",
+                "name": {
+                  "zh": "Olof Kindgren 的开发者资料",
+                  "en": "Olof Kindgren’s public projects"
+                },
+                "author": "Olof Kindgren",
+                "url": "https://github.com/olofk",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "serv-core",
+                "name": {
+                  "zh": "SERV 串行处理器",
+                  "en": "The SERV bit-serial processor"
+                },
+                "author": "olofk",
+                "url": "https://github.com/olofk/serv",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-boot",
+                "name": {
+                  "zh": "KianV 双启动选项",
+                  "en": "KianV dual boot options"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2060504211717005676",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-30",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-legacy",
+                "name": {
+                  "zh": "KianV Legacy 的回片报告",
+                  "en": "KianV Legacy chip arrival report"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2132567843887616196",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "grabinski-share",
+                "name": {
+                  "zh": "Wladek Grabinski 分享 IHP 工艺资料",
+                  "en": "Wladek Grabinski shares IHP process resources"
+                },
+                "author": "@wladek60",
+                "authorUrl": "https://x.com/wladek60",
+                "url": "https://x.com/wladek60/status/1636625294432796673",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-17",
+                "lines": [
+                  "2008"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "yosys-meetup",
+                "name": {
+                  "zh": "Yosys 用户组的等价性检查演示预告",
+                  "en": "Yosys user group plans an equivalence checking demo"
+                },
+                "author": "@YosysHQ",
+                "authorUrl": "https://github.com/YosysHQ",
+                "url": "https://x.com/YosysHQ/status/1692491559965466794",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-08-18",
+                "lines": [
+                  "2009"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-announcement",
+                "name": {
+                  "zh": "Sylvain Lefebvre 分享 Silice 模板",
+                  "en": "Sylvain Lefebvre shares a Silice template"
+                },
+                "author": "@sylefeb",
+                "authorUrl": "https://github.com/sylefeb/tt09-silice-template",
+                "url": "https://x.com/sylefeb/status/1833568032406573148",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-11",
+                "lines": [
+                  "2010"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "olof-fusesoc",
+                "name": {
+                  "zh": "Olof Kindgren 宣布 FuseSoC 2.4",
+                  "en": "Olof Kindgren announces FuseSoC 2.4"
+                },
+                "author": "@OlofKindgren",
+                "authorUrl": "https://github.com/olofk",
+                "url": "https://x.com/OlofKindgren/status/1843045005281399134",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-10-07",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "greek-mux-post",
+                "name": {
+                  "zh": "Greek Inventors 记录多路选择器的设计实践",
+                  "en": "Greek Inventors documents a multiplexer design"
+                },
+                "author": "@GreekInventors",
+                "authorUrl": "https://x.com/GreekInventors",
+                "url": "https://x.com/GreekInventors/status/2132569808851861644",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "2014"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "fsic-2022-program",
+                "name": {
+                  "zh": "巴黎自由硅会议议程",
+                  "en": "Paris Free Silicon Conference program"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2022",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "37",
+                  "572-574"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-repo",
+                "name": {
+                  "zh": "IHP 开放工艺与使用状态",
+                  "en": "IHP open process kits and release status"
+                },
+                "author": "IHP",
+                "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "43",
+                  "731-733"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-discussion",
+                "name": {
+                  "zh": "Hacker News 上的 IHP 工艺讨论",
+                  "en": "IHP process discussion on Hacker News"
+                },
+                "author": "henrikf · Hacker News",
+                "url": "https://news.ycombinator.com/item?id=35107810",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-11",
+                "lines": [
+                  "734-736"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "matthew-venn",
+                "name": {
+                  "zh": "Matthew Venn",
+                  "en": "Matthew Venn"
+                },
+                "intro": {
+                  "zh": "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。",
+                  "en": "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+                },
+                "aliases": [
+                  "Matt Venn",
+                  "@matthewvenn",
+                  "Zero to ASIC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-people",
+                  "matt-venn-site"
+                ]
+              },
+              {
+                "id": "kianv",
+                "name": {
+                  "zh": "KianV 系列",
+                  "en": "KianV family"
+                },
+                "intro": {
+                  "zh": "KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。",
+                  "en": "The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space."
+                },
+                "aliases": [
+                  "Hirosh Dabui",
+                  "KianV Legacy",
+                  "KianV uLinux",
+                  "@splinedrive"
+                ],
+                "kind": "project",
+                "sources": [
+                  "kianv-tt06",
+                  "kianv-boot",
+                  "kianv-legacy"
+                ]
+              },
+              {
+                "id": "pulp-platform",
+                "name": {
+                  "zh": "PULP 平台",
+                  "en": "PULP Platform"
+                },
+                "intro": {
+                  "zh": "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。",
+                  "en": "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
+                },
+                "aliases": [
+                  "Parallel Ultra Low Power",
+                  "PULP"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pulp-background"
+                ]
+              },
+              {
+                "id": "wladek-grabinski",
+                "name": {
+                  "zh": "Wladek Grabinski",
+                  "en": "Wladek Grabinski"
+                },
+                "intro": {
+                  "zh": "Wladek Grabinski 参与研究如何用开源仿真工具建立射频器件模型。",
+                  "en": "Wladek Grabinski has studied how open simulation tools can support RF device modeling."
+                },
+                "aliases": [
+                  "@wladek60"
+                ],
+                "kind": "person",
+                "sources": [
+                  "grabinski-models",
+                  "grabinski-share"
+                ]
+              },
+              {
+                "id": "yosyshq",
+                "name": {
+                  "zh": "YosysHQ",
+                  "en": "YosysHQ"
+                },
+                "intro": {
+                  "zh": "YosysHQ 维护开放的数字设计工具，覆盖逻辑综合和形式验证。",
+                  "en": "YosysHQ maintains open digital design tools for logic synthesis and formal verification."
+                },
+                "aliases": [
+                  "YosysHQ GmbH",
+                  "@YosysHQ",
+                  "OSS CAD Suite"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "yosys-org",
+                  "yosys-meetup"
+                ]
+              },
+              {
+                "id": "silice",
+                "name": {
+                  "zh": "Silice 硬件描述语言",
+                  "en": "Silice hardware description language"
+                },
+                "intro": {
+                  "zh": "Silice 用于描述具有并行执行和流水线结构的硬件算法。",
+                  "en": "Silice describes hardware algorithms that use parallel execution and pipelines."
+                },
+                "aliases": [
+                  "Silice",
+                  "Sylvain Lefebvre",
+                  "@sylefeb"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "silice-repo",
+                  "silice-tt09",
+                  "silice-announcement"
+                ]
+              },
+              {
+                "id": "konrad-beckmann",
+                "name": {
+                  "zh": "Konrad Beckmann",
+                  "en": "Konrad Beckmann"
+                },
+                "intro": {
+                  "zh": "Konrad Beckmann 与 Linus Mårtensson 共同设计了 Flame 演示。",
+                  "en": "Konrad Beckmann designed the Flame demo with Linus Mårtensson."
+                },
+                "aliases": [
+                  "@kbeckmann",
+                  "Flame demo"
+                ],
+                "kind": "person",
+                "sources": [
+                  "flame-demo"
+                ]
+              },
+              {
+                "id": "olof-kindgren",
+                "name": {
+                  "zh": "Olof Kindgren",
+                  "en": "Olof Kindgren"
+                },
+                "intro": {
+                  "zh": "Olof Kindgren 参与开发 FuseSoC 工具和按位串行执行的 SERV 处理器。",
+                  "en": "Olof Kindgren works on FuseSoC and the SERV bit-serial processor."
+                },
+                "aliases": [
+                  "@OlofKindgren",
+                  "FuseSoC",
+                  "SERV"
+                ],
+                "kind": "person",
+                "sources": [
+                  "olof-profile",
+                  "serv-core",
+                  "olof-fusesoc"
+                ]
+              },
+              {
+                "id": "greek-inventors-mux",
+                "name": {
+                  "zh": "Greek Inventors 的二选一多路选择器",
+                  "en": "A two-input multiplexer from Greek Inventors"
+                },
+                "intro": {
+                  "zh": "Greek Inventors 记录了第一次尝试芯片设计时完成的二选一多路选择器。",
+                  "en": "Greek Inventors documented a two-input multiplexer as a first exercise in chip design."
+                },
+                "aliases": [
+                  "@GreekInventors",
+                  "MUX"
+                ],
+                "kind": "project",
+                "sources": [
+                  "greek-mux-post"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "fossi",
+                "name": {
+                  "zh": "FOSSi 基金会",
+                  "en": "FOSSi Foundation"
+                },
+                "intro": {
+                  "zh": "FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。",
+                  "en": "The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication."
+                },
+                "aliases": [
+                  "Free and Open Source Silicon",
+                  "FOSSi Dial-Up",
+                  "FOSSi Foundation"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "fsic",
+                "name": {
+                  "zh": "自由硅会议",
+                  "en": "Free Silicon Conference"
+                },
+                "intro": {
+                  "zh": "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。",
+                  "en": "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
+                },
+                "aliases": [
+                  "FSiC",
+                  "Free Silicon"
+                ],
+                "kind": "project",
+                "sources": [
+                  "fsic-2022-program"
+                ]
+              },
+              {
+                "id": "sg13g2",
+                "name": {
+                  "zh": "IHP SG13G2 开放工艺套件",
+                  "en": "IHP SG13G2 open process kit"
+                },
+                "intro": {
+                  "zh": "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。",
+                  "en": "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
+                },
+                "aliases": [
+                  "IHP SG13G2",
+                  "SG13G2",
+                  "IHP-Open-PDK"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SG13G2 / Early access",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ihp-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "matthew-venn": {
+              "zh": "Tiny Tapeout 团队介绍了 Venn 的 Zero to ASIC 课程。学员的电路设计曾通过 Google 的共享晶圆计划提交制造。",
+              "en": "Tiny Tapeout’s team page describes Venn’s Zero to ASIC course. Participants contributed designs for fabrication through Google’s multi-project wafer program."
+            },
+            "kianv": {
+              "zh": "Tiny Tapeout 将 Hirosh Dabui 列为 TT06 上 910 号设计的作者。这一设计使用 32 位内核，可从外部存储器启动 Linux。\n\n@splinedrive 还介绍了 TT05 和 TT06 版本的双启动选项，并报告收到第二轮 wafer.space 的 KianV Legacy 芯片。后一版本改用 3.3 V 标准单元。",
+              "en": "Tiny Tapeout credits Hirosh Dabui with design 910 on TT06. It uses a 32-bit core and external memory to boot Linux.\n\n@splinedrive also described dual boot options on the TT05 and TT06 versions and reported receiving KianV Legacy chips from the second wafer.space run. The latter version switched to 3.3 V standard cells."
+            },
+            "pulp-platform": {
+              "zh": "两个研究组在 2013 年发起 PULP 计划。团队利用开放的 RISC-V 指令集和协作式硬件设计，研究如何提高计算效率。",
+              "en": "The two research groups began PULP in 2013. They use the open RISC-V instruction set and collaborative hardware design to explore more efficient computing."
+            },
+            "wladek-grabinski": {
+              "zh": "Grabinski 与合作者在 2014 年的论文中讨论射频半导体器件的紧凑建模。2023 年，他还分享了包含 IHP 130 nm BiCMOS 工艺资料的设计环境。",
+              "en": "Grabinski and coauthors discussed compact modeling of RF semiconductor devices in a 2014 paper. In 2023 he also shared a design environment featuring IHP’s 130 nm BiCMOS process resources."
+            },
+            "yosyshq": {
+              "zh": "团队的公开项目包括用于形式验证的 SBY。Yosys 用户组还曾预告一场演示，介绍面向 OpenLane 流程的等价性检查工具。",
+              "en": "Its public projects include SBY for formal verification. The Yosys user group also announced a demonstration of an equivalence checker for OpenLane flows."
+            },
+            "silice": {
+              "zh": "Sylvain Lefebvre 为 Tiny Tapeout 9 准备了 Silice 投稿模板。仓库提供了参加该批次的项目起点，使用者可以据此组织自己的设计文件。",
+              "en": "Sylvain Lefebvre prepared a Silice submission template for Tiny Tapeout 9. The repository gives participants a starting point for organizing their design files."
+            },
+            "konrad-beckmann": {
+              "zh": "Tiny Tapeout 的 IHP 试验批次 TTIHP0p2 把 Flame 列为 107 号项目。目录保留了两位设计者的署名。",
+              "en": "The TTIHP0p2 directory lists Flame as project 107 on the experimental IHP run. Tiny Tapeout credits both designers."
+            },
+            "olof-kindgren": {
+              "zh": "Kindgren 在 FuseSoC 2.4 发布说明中介绍了 EDAM 过滤函数。他的另一个项目 SERV 使用按位串行的结构实现 RISC-V 内核。",
+              "en": "Kindgren highlighted EDAM filter functions when announcing FuseSoC 2.4. Another of his projects, SERV, implements a RISC-V core using a bit-serial architecture."
+            },
+            "greek-inventors-mux": {
+              "zh": "作者称八种输入组合均通过测试，随后生成了 GDSII 版图，并用 KLayout 查看。该记录只涉及测试和版图实现。",
+              "en": "The author reported that all eight input combinations passed testing, then generated a GDSII layout and viewed it in KLayout. The account covers testing and layout implementation."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "fossi": {
+              "zh": "FOSSi 是 Free and Open Source Silicon 的缩写。基金会的 Dial-Up 系列让设计者直接介绍技术进展。其官网报道也为后续读者保留了当时的背景和链接。",
+              "en": "FOSSi stands for Free and Open Source Silicon. The foundation’s Dial-Up series gives designers a place to present their work. Its reporting preserves context and links for later readers."
+            },
+            "fsic": {
+              "zh": "巴黎的 2022 年会议延续了 2019 年的活动。议程从系统架构延伸到版图和验证，同时覆盖模拟与数字电路设计。",
+              "en": "The 2022 Paris conference built on the 2019 edition. Its program ranged from system architecture to layout and verification for both analog and digital designs."
+            },
+            "sg13g2": {
+              "zh": "IHP 的仓库说明将 SG13G2 列为 2023 年 3 月时已支持的工艺。同期的社区讨论也留下了公众查阅这些资料的记录。\n\nIHP 将开放版套件标为早期访问。底层工艺已有制造经验，开放版设计文件是否适合量产仍须按发布方说明判断。",
+              "en": "IHP documents support for SG13G2 as of March 2023. A community discussion that month also records public access to the design files.\n\nIHP classifies the open kit as early access. The underlying process has a manufacturing history, but the release notes caution against using the open kit for production."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "european-chip-builders",
+          "base": 0,
+          "versions": {
+            "facts": "5b987da7c64eba06d91d10499cf4f81d10755563457c8cefec306de885928c01",
+            "zh": "5e138f76d97ef275eeaf69c71cf63c1b6fb2da2524975f321d9ff6719281f7f0",
+            "en": "939dd097d91d5109919b67d97ba5b83c14b2dfbcb9697198283873c0238fe86a",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T04:27:32Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt-people",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "matt-venn-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-tt06",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pulp-background",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "grabinski-models",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-org",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "silice-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "silice-tt09",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "flame-demo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "olof-profile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "serv-core",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-boot",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "kianv-legacy",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "grabinski-share",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/wladek60"
+            },
+            {
+              "id": "yosys-meetup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/YosysHQ"
+            },
+            {
+              "id": "silice-announcement",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/sylefeb/tt09-silice-template"
+            },
+            {
+              "id": "olof-fusesoc",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/olofk"
+            },
+            {
+              "id": "greek-mux-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/GreekInventors"
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-2022-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-discussion",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C03 校样 4e97d92c。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行与七条社交帖。Silice 两条索引合并，Flame 保留共同作者；KianV 的两批设计、双启动和后续回片按各自证据记录。"
+        }
+      }
+    ],
+    "reason": "C03 校样 4e97d92c 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "bdb77dc0ffcc32c850b073d996fc3fa3d874a284000a2e106a9c8f532e99cd72"
+}

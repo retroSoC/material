@@ -44,6 +44,7 @@
 | [D12](../editorial/reviews/workshops-and-awards.json) | [44](../editorial/history/000044.json) | 14 | 0 | 9 | 4 | 13 | 108 |
 | [D13](../editorial/reviews/ai-assisted-circuits.json) | [46](../editorial/history/000046.json) | 14 | 4 | 12 | 5 | 17 | 94 |
 | [D14](../editorial/reviews/model-layout-studies.json) | [47](../editorial/history/000047.json) | 14 | 6 | 13 | 5 | 19 | 80 |
+| [D15](../editorial/reviews/early-community-notes.json) | [48](../editorial/history/000048.json) | 17 | 0 | 12 | 3 | 18 | 63 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -381,3 +382,11 @@
 - 第 1518、1521、1527、1567、1795、1798、1804、1854、1857 行。合并访谈预告和回顾，区分准备、投稿、开发试验和实物。smolcpu 另以[项目目录](https://www.tinytapeout.com/chips/ttgf26g/tt_um_starhopp3r_smolcpu)核对。
 - 第 1624、1636、1639、1863 行。核对 [MonteBianco](https://arxiv.org/abs/2612.04389)、[VCO 转换器](https://arxiv.org/abs/2612.18739)、[BeyondDRC](https://arxiv.org/abs/2612.35410) 和 [L2P](https://arxiv.org/abs/2611.38565) 的版本、范围和分母。79.5 dB 为仿真结果，301 µW 限于调制器。94.5% 的分母为通过基础验证的智能体版图。
 - 第 1833 行的两条原帖共同说明 FPGA 板上结果与 ASIC 布局布线进度，不据此推断 ASIC 已回片。
+
+## D15　个人及社区动态 · 2021–2024（1/3）
+
+校样 b5d454a2 核对了 31 个出处。
+
+- 第 449、569、742、774、777、987 行。区分预告与会后回顾。以 [ORConf 回顾](https://fossi-foundation.org/blog/2023-10-10-ecl67)核对 PULP 早期的 OpenRISC 与后续 RISC-V 路径。
+- 第 540、545、559、625、684、689、692、836、888、891 行。短帖按时间和主题归并，未作为投稿数量依据。[TT02 项目目录](https://tinytapeout.com/chips/tt02/)列出 Whisk。TT05 的两条测试回顾未指定具体设计。
+- 第 990 行。用 [Qamcom 项目说明](https://www.qamcom.com/news/nature-article-bendable-non-silicon-risc-v-microprocessor)核实柔性系统采用 SERV，不推断首创性。

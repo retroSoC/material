@@ -4592,3 +4592,135 @@
     zh: "团队评估了九个智能体。论文称，在通过基础验证的智能体版图中，94.5% 在至少一项应力测试上落后于人工参考版图。"
     en: "The team evaluated nine agents. The paper reports that 94.5% of agent layouts passing basic verification trailed the human reference on at least one stress test."
   sources: ["beyonddrc-study-post", "beyonddrc-paper"]
+
+- id: ecl-november-2021
+  on: "2021-11-09"
+  kind: "release"
+  entity: "fossi"
+  topics: ["community", "education"]
+  title: {"zh":"FOSSi 介绍 11 月社区简报","en":"FOSSi highlights the November newsletter"}
+  summary:
+    zh: "基金会介绍了 cocotb、Matt Venn 的芯片报告和 RISC-V 相关动态。"
+    en: "The foundation highlighted cocotb, a chip report by Matt Venn and news about RISC-V."
+  sources: ["ecl-november-2021-post"]
+
+- id: fsic-2022-invite
+  on: "2022-02-07"
+  kind: "plan"
+  entity: "fsic"
+  topics: ["community"]
+  title: {"zh":"社区预告巴黎自由硅会议","en":"Community member previews the Paris Free Silicon Conference"}
+  summary:
+    zh: "François Revol 分享了计划于 7 月 7 日至 9 日举行的会议，提醒听众当时的日程仍取决于疫情情况。"
+    en: "François Revol shared plans for a July 7 to 9 conference and noted that the schedule was contingent on pandemic conditions."
+  sources: ["fsic-2022-invite-post", "fsic-2022-program"]
+
+- id: tiny-early-submission
+  on: "2022-08-30"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["community"]
+  title: {"zh":"Adam Zeloof 分享首次征集期间的投稿消息","en":"Adam Zeloof reports a submission during the early call"}
+  summary:
+    zh: "Zeloof 表示提交了自己的设计，仍在等待运行结果。"
+    en: "Zeloof said he had submitted a design and was waiting to find out whether it worked."
+  sources: ["tiny-early-submission-post"]
+
+- id: tiny-tag-exchange
+  on: "2022-08-31"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community"]
+  title: {"zh":"社区在早期投稿期讨论 Tiny Tapeout","en":"Community posts highlight Tiny Tapeout during its early call"}
+  summary:
+    zh: "@splinedrive 表达了对项目的支持。Matt Venn 在一则短帖中也使用了 Tiny Tapeout 标签。两帖都未给出投稿数字。"
+    en: "@splinedrive expressed support and Matt Venn used the Tiny Tapeout tag in a short post. Neither post gave a submission count."
+  sources: ["tiny-tag-exchange-post", "venn-tag"]
+
+- id: wren-serial-cpu
+  on: "2022-11-27"
+  kind: "release"
+  entity: "luke-wren"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"Luke Wren 介绍为 TT02 设计的串行处理器","en":"Luke Wren describes a serial processor for TT02"}
+  summary:
+    zh: "Wren 分享了节省面积的 16 位串行处理器设计。TT02 的目录将其列为 93 号项目 Whisk。"
+    en: "Wren shared an area-saving 16-bit serial processor design. The TT02 directory lists Whisk as project 93."
+  sources: ["wren-serial-cpu-post", "tt02-index"]
+
+- id: fossi-dates-2023
+  on: "2023-01-20"
+  kind: "plan"
+  entity: "fossi"
+  topics: ["community", "education"]
+  title: {"zh":"PULP 分享 2023 年 FOSSi 活动安排","en":"PULP shares the 2023 FOSSi calendar"}
+  summary:
+    zh: "预告将圣巴巴拉 Latch-Up 安排在 3 月 31 日至 4 月 2 日，慕尼黑 ORConf 安排在 9 月 15 日至 17 日。"
+    en: "The notice listed Latch-Up in Santa Barbara for March 31 to April 2 and ORConf in Munich for September 15 to 17."
+  sources: ["fossi-dates-2023-post"]
+
+- id: tiny-links-2023
+  on: "2023-01-26"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community"]
+  title: {"zh":"读者分享 Tiny Tapeout 设计实践资料","en":"Readers share accounts of designing with Tiny Tapeout"}
+  summary:
+    zh: "1 月 26 日和 29 日有读者分享同名的 ASIC 设计文章。另有用户转发相关资料，并在 5 月分享项目链接。"
+    en: "Readers shared an ASIC design article under the same title on January 26 and 29. Other posts circulated related material and linked to the project in May."
+  sources: ["tiny-links-2023-post", "asic-second-share", "asic-third-share", "tiny-link-may"]
+
+- id: pulp-origins
+  on: "2023-07-12"
+  kind: "release"
+  entity: "pulp-platform"
+  topics: ["community", "education"]
+  title: {"zh":"FOSSi 回顾 PULP 早期的 OpenRISC 设计","en":"FOSSi recalls the OpenRISC roots of PULP"}
+  summary:
+    zh: "基金会介绍，Davide Rossi 在 2013 年 ORConf 上展示了早期项目。当时采用 OpenRISC，后来转向 RISC-V。"
+    en: "The foundation recalled Davide Rossi presenting the early project at ORConf in 2013. It used OpenRISC before switching to RISC-V."
+  sources: ["pulp-origins-post", "orconf-2023-review"]
+
+- id: orconf-2023-speakers
+  on: "2023-08-14"
+  kind: "plan"
+  entity: "fossi"
+  topics: ["community", "education"]
+  title: {"zh":"FOSSi 预告 ORConf 2023 报告主题","en":"FOSSi previews talks at ORConf 2023"}
+  summary:
+    zh: "预告包括 Davide Rossi 回顾 PULP 十年历程、Andrew Kahng 介绍 OpenROAD 以及 Michael Gielda 介绍 Caliptra。"
+    en: "The preview listed a decade of PULP with Davide Rossi, OpenROAD with Andrew Kahng and Caliptra with Michael Gielda."
+  sources: ["orconf-2023-speakers-post"]
+
+- id: uri-tt05-result
+  on: "2024-06-30"
+  kind: "results"
+  entity: "uri-shaked"
+  topics: ["community"]
+  title: {"zh":"Uri Shaked 报告 TT05 项目运行成功","en":"Uri Shaked reports a working project on TT05"}
+  summary:
+    zh: "Shaked 于 6 月 30 日分享测试消息，7 月 11 日再次回顾。原帖未指明测试的是哪个项目。"
+    en: "Shaked shared the result on June 30 and revisited TT05 on July 11. The posts did not identify which project he tested."
+  sources: ["urish-test", "uri-tt05-recap"]
+
+- id: orconf-gothenburg
+  on: "2024-07-18"
+  kind: "release"
+  entity: "fossi"
+  topics: ["community", "education"]
+  title: {"zh":"ORConf 2024 公布首批讲者","en":"ORConf 2024 names its first speakers"}
+  summary:
+    zh: "基金会公布首批讲者，并邀请社区参加 9 月在哥德堡举行的会议。"
+    en: "The foundation announced its first group of speakers and invited the community to the September meeting in Gothenburg."
+  sources: ["orconf-gothenburg-post"]
+
+- id: serv-flexible
+  on: "2024-09-28"
+  kind: "release"
+  entity: "olof-kindgren"
+  topics: ["processor", "community"]
+  title: {"zh":"Olof Kindgren 介绍采用 SERV 的柔性系统芯片","en":"Olof Kindgren presents a flexible SoC using SERV"}
+  summary:
+    zh: "Kindgren 回顾了 Qamcom、哈佛大学和 Pragmatic 的合作。团队在柔性电子系统中采用了按位串行的 RISC-V 内核。"
+    en: "Kindgren described a collaboration between Qamcom, Harvard and Pragmatic. The team used a bit-serial RISC-V core in a flexible electronic system."
+  sources: ["serv-flexible-post", "qamcom-serv", "serv-core"]

@@ -1,0 +1,996 @@
+{
+  "sequence": 29,
+  "previous": "8b4d48036afdb5238021f05ccab31c53d9aa33f4146e7a8d990707ef9472573c",
+  "createdAt": "2026-12-25T05:30:26.993Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "american-silicon-projects",
+          "data": {
+            "sources": [
+              {
+                "id": "tt-orbit",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍 SpASICs 卫星载荷",
+                  "en": "Tiny Tapeout introduces the SpASICs payload"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt06-orbit/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-11-17",
+                "lines": [
+                  "2052"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ac3e-award",
+                "name": {
+                  "zh": "AC3E 团队的 Code-a-Chip 获奖记录",
+                  "en": "AC3E reports a Code-a-Chip award"
+                },
+                "author": "AC3E",
+                "url": "https://ac3e.usm.cl/equipo-ac3e-gana-competencia-de-circuitos-integrados-ieee-sscs-code-a-chip-y-asistira-a-reconocida-conferencia-de-microelectronica-en-japon/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2056"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-history",
+                "name": {
+                  "zh": "Zero ASIC 项目历程",
+                  "en": "Zero ASIC project history"
+                },
+                "author": "Zero ASIC",
+                "url": "https://www.zeroasic.com/history",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2058",
+                  "2060",
+                  "2062"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-team",
+                "name": {
+                  "zh": "Zero ASIC 团队",
+                  "en": "The team at Zero ASIC"
+                },
+                "author": "Zero ASIC",
+                "url": "https://www.zeroasic.com/about",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2058",
+                  "2062"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openfasoc-upstream",
+                "name": {
+                  "zh": "OpenFASoC 的模拟电路生成器",
+                  "en": "Analog generators in OpenFASoC"
+                },
+                "author": "OpenFASoC",
+                "url": "https://github.com/idea-fasoc/OpenFASOC",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2059"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-site",
+                "name": {
+                  "zh": "SiliconCompiler 的 Python 接口",
+                  "en": "The SiliconCompiler Python interface"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://www.siliconcompiler.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-code",
+                "name": {
+                  "zh": "SiliconCompiler 的设计流程",
+                  "en": "Design flows in SiliconCompiler"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://github.com/siliconcompiler/siliconcompiler",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fidel-ieee",
+                "name": {
+                  "zh": "IEEE 介绍 Fidel Makatia Omusilibwa",
+                  "en": "IEEE profile of Fidel Makatia Omusilibwa"
+                },
+                "author": "IEEE",
+                "url": "https://transmitter.ieee.org/young-creator/fidel-makatia-omusilibwa/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2063"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fidel-bootcamp",
+                "name": {
+                  "zh": "Fidel Makatia 回顾数字芯片训练营",
+                  "en": "Fidel Makatia describes a digital chip bootcamp"
+                },
+                "author": "Fidel Makatia",
+                "authorUrl": "https://transmitter.ieee.org/young-creator/fidel-makatia-omusilibwa/",
+                "url": "https://www.linkedin.com/posts/fidel-makatia-hsc-mieee_ieee-opensilicon-chipdesign-activity-7435190451336404992-ZpmF",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "2063"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uriel-profile",
+                "name": {
+                  "zh": "Uriel Jaramillo Toral 的作者简介",
+                  "en": "Author profile for Uriel Jaramillo Toral"
+                },
+                "author": "Electronic Design",
+                "url": "https://www.electronicdesign.com/home/contact/55302503/uriel-jaramillo-toral",
+                "grade": "B",
+                "verification": "checked",
+                "lines": [
+                  "2064"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silicluster-design",
+                "name": {
+                  "zh": "用开源工具设计 Silicluster",
+                  "en": "Designing Silicluster with open tools"
+                },
+                "author": "Uriel Jaramillo Toral",
+                "url": "https://www.electronicdesign.com/technologies/analog/article/55302523/designing-a-chip-with-open-source-tools-the-development-of-silicluster",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-10",
+                "lines": [
+                  "2064"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "spasics-results",
+                "name": {
+                  "zh": "SpASICs 收到温度传感器数据",
+                  "en": "SpASICs receives temperature sensor data"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://tinytapeout.com/news/tt06-orbit/",
+                "url": "https://x.com/PsychogenicTech/status/2009996192193659050",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-01-10",
+                "lines": [
+                  "2052"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tiny-tpot-note",
+                "name": {
+                  "zh": "tiny tpot 赞助公告",
+                  "en": "The tiny tpot sponsorship announcement"
+                },
+                "author": "@i2cjak",
+                "authorUrl": "https://x.com/i2cjak",
+                "url": "https://x.com/i2cjak/status/1972387050952552608",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-09-29",
+                "lines": [
+                  "2053"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-sc-note",
+                "name": {
+                  "zh": "Andreas Olofsson 介绍 SiliconCompiler 更新",
+                  "en": "Andreas Olofsson highlights a SiliconCompiler update"
+                },
+                "author": "@zeroasic",
+                "authorUrl": "https://www.zeroasic.com/about",
+                "url": "https://x.com/zeroasic/status/1836441753538204157",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-19",
+                "lines": [
+                  "2058"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "stine-memory",
+                "name": {
+                  "zh": "James Stine 回顾与 Matthew Guthaus 合作开发 OpenRAM",
+                  "en": "James Stine recalls working with Matthew Guthaus on OpenRAM"
+                },
+                "author": "@JamesStineJr",
+                "authorUrl": "https://openram.org/",
+                "url": "https://x.com/JamesStineJr/status/2135379925754671596",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "2066"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "antmicro-shuttle",
+                "name": {
+                  "zh": "用软件辅助 SkyWater 班车原型开发",
+                  "en": "Software-assisted prototyping on the SkyWater shuttle"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-12-13",
+                "lines": [
+                  "467-469"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-tt-notice",
+                "name": {
+                  "zh": "Tiny Tapeout 说明 Efabless 关停影响",
+                  "en": "Tiny Tapeout explains the impact of the Efabless closure"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/news/efabless-shutsdown/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-01",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "closure-press",
+                "name": {
+                  "zh": "媒体追踪在途设计的交付风险",
+                  "en": "Press coverage of delivery risks for designs in progress"
+                },
+                "author": "Tom’s Hardware",
+                "url": "https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-timeline",
+                "name": {
+                  "zh": "IEEE SSCS 的 PICO 活动时间线",
+                  "en": "IEEE SSCS timeline of PICO activities"
+                },
+                "author": "IEEE Solid-State Circuits Society",
+                "url": "https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "36",
+                  "479-481",
+                  "125",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ec-olofsson",
+                "name": {
+                  "zh": "Andreas Olofsson 向工具开发者致谢",
+                  "en": "Andreas Olofsson thanks tool developers"
+                },
+                "author": "Andreas Olofsson",
+                "authorUrl": "https://www.linkedin.com/in/andreasolofsson/",
+                "url": "https://www.linkedin.com/posts/andreasolofsson_chipignite-tinytapeout-activity-7301634865857269761-pg_a",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "1352-1354"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openram-project",
+                "name": {
+                  "zh": "OpenRAM 生成的设计文件与项目论文",
+                  "en": "OpenRAM design views and publications"
+                },
+                "author": "OpenRAM",
+                "url": "https://openram.org/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "22",
+                  "294-296"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openram-paper",
+                "name": {
+                  "zh": "ICCAD 论文介绍开源存储器编译器 OpenRAM",
+                  "en": "OpenRAM memory compiler paper at ICCAD"
+                },
+                "author": "Matthew R. Guthaus et al.",
+                "url": "https://escholarship.org/content/qt8x19c778/qt8x19c778_noSplash_b2b3fbbb57f1269f86d0de77865b0691.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2016",
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ieee-sscs",
+                "name": {
+                  "zh": "IEEE 固态电路学会",
+                  "en": "IEEE Solid-State Circuits Society"
+                },
+                "intro": {
+                  "zh": "IEEE 固态电路学会通过 PICO 项目提供开放芯片设计实践机会。",
+                  "en": "The IEEE Solid-State Circuits Society supports open chip design through its PICO program."
+                },
+                "aliases": [
+                  "SSCS",
+                  "@SSCSociety"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "pico-timeline"
+                ]
+              },
+              {
+                "id": "pat-deegan",
+                "name": {
+                  "zh": "Pat Deegan",
+                  "en": "Pat Deegan"
+                },
+                "intro": {
+                  "zh": "Pat Deegan 牵头开展 SpASICs 项目，将 Tiny Tapeout 芯片接入 HUNITY 卫星载荷。",
+                  "en": "Pat Deegan led SpASICs, a project integrating a Tiny Tapeout chip into the HUNITY satellite payload."
+                },
+                "aliases": [
+                  "SpASICs",
+                  "@PsychogenicTech"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-orbit",
+                  "spasics-results"
+                ]
+              },
+              {
+                "id": "tiny-tpot",
+                "name": {
+                  "zh": "tiny tpot 投稿赞助",
+                  "en": "tiny tpot submission sponsorships"
+                },
+                "intro": {
+                  "zh": "一份社区公告介绍了为难以承担 Tiny Tapeout 投稿费用的设计者提供支持的计划。",
+                  "en": "A community announcement described support for designers who could not afford a Tiny Tapeout submission."
+                },
+                "aliases": [
+                  "American Embedded",
+                  "@i2cjak"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tiny-tpot-note"
+                ]
+              },
+              {
+                "id": "ac3e",
+                "name": {
+                  "zh": "智利 AC3E 研究中心",
+                  "en": "AC3E research center in Chile"
+                },
+                "intro": {
+                  "zh": "AC3E 记录了中心研究人员与学生共同参加 IEEE SSCS Code-a-Chip 的经历。",
+                  "en": "AC3E documented its researchers and students taking part in IEEE SSCS Code-a-Chip."
+                },
+                "aliases": [
+                  "AC3E",
+                  "Universidad Técnica Federico Santa María"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ac3e-award"
+                ]
+              },
+              {
+                "id": "zero-asic",
+                "name": {
+                  "zh": "Zero ASIC",
+                  "en": "Zero ASIC"
+                },
+                "intro": {
+                  "zh": "Zero ASIC 的项目历程记录了 SiliconCompiler 工具和配套服务的演进。",
+                  "en": "Zero ASIC’s project history traces the evolution of SiliconCompiler and related services."
+                },
+                "aliases": [
+                  "ZeroASIC"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "zero-team",
+                  "zero-history",
+                  "zero-sc-note"
+                ]
+              },
+              {
+                "id": "openfasoc",
+                "name": {
+                  "zh": "OpenFASoC",
+                  "en": "OpenFASoC"
+                },
+                "intro": {
+                  "zh": "OpenFASoC 提供基于可综合单元的模拟电路生成器。",
+                  "en": "OpenFASoC provides generators for analog circuits built from synthesizable cells."
+                },
+                "aliases": [
+                  "Mehdi Saligane",
+                  "University of Michigan"
+                ],
+                "kind": "project",
+                "sources": [
+                  "openfasoc-upstream"
+                ]
+              },
+              {
+                "id": "siliconcompiler",
+                "name": {
+                  "zh": "SiliconCompiler",
+                  "en": "SiliconCompiler"
+                },
+                "intro": {
+                  "zh": "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。",
+                  "en": "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
+                },
+                "aliases": [
+                  "Silicon Compiler"
+                ],
+                "kind": "project",
+                "sources": [
+                  "sc-site",
+                  "sc-code",
+                  "zero-history"
+                ]
+              },
+              {
+                "id": "andreas-olofsson",
+                "name": {
+                  "zh": "Andreas Olofsson",
+                  "en": "Andreas Olofsson"
+                },
+                "intro": {
+                  "zh": "Andreas Olofsson 是 Zero ASIC 团队成员，曾介绍 SiliconCompiler 的使用方法。",
+                  "en": "Andreas Olofsson is a member of the Zero ASIC team who has described using SiliconCompiler."
+                },
+                "aliases": [
+                  "@zeroasic"
+                ],
+                "kind": "person",
+                "sources": [
+                  "zero-sc-note",
+                  "zero-team",
+                  "ec-olofsson"
+                ]
+              },
+              {
+                "id": "fidel-makatia",
+                "name": {
+                  "zh": "Fidel Makatia Omusilibwa",
+                  "en": "Fidel Makatia Omusilibwa"
+                },
+                "intro": {
+                  "zh": "Fidel Makatia 介绍了自己参与组织数字集成电路设计训练营的经历。",
+                  "en": "Fidel Makatia described his role in organizing a digital IC design bootcamp."
+                },
+                "aliases": [
+                  "Fidel Makatia",
+                  "Fidel Omusilibwa"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fidel-ieee",
+                  "fidel-bootcamp"
+                ]
+              },
+              {
+                "id": "uriel-jaramillo",
+                "name": {
+                  "zh": "Uriel Jaramillo Toral",
+                  "en": "Uriel Jaramillo Toral"
+                },
+                "intro": {
+                  "zh": "Uriel Jaramillo Toral 撰文介绍了如何用开源工具设计 Silicluster。",
+                  "en": "Uriel Jaramillo Toral wrote about designing Silicluster with open tools."
+                },
+                "aliases": [
+                  "CINVESTAV Guadalajara",
+                  "Silicluster"
+                ],
+                "kind": "person",
+                "sources": [
+                  "uriel-profile",
+                  "silicluster-design"
+                ]
+              },
+              {
+                "id": "matthew-guthaus",
+                "name": {
+                  "zh": "Matthew R. Guthaus",
+                  "en": "Matthew R. Guthaus"
+                },
+                "intro": {
+                  "zh": "Matthew Guthaus 是开源存储器编译器 OpenRAM 论文的第一作者。",
+                  "en": "Matthew Guthaus is the first author of the paper on the OpenRAM memory compiler."
+                },
+                "aliases": [
+                  "Matt Guthaus",
+                  "UC Santa Cruz"
+                ],
+                "kind": "person",
+                "sources": [
+                  "openram-project",
+                  "openram-paper"
+                ]
+              },
+              {
+                "id": "james-stine",
+                "name": {
+                  "zh": "James E. Stine Jr.",
+                  "en": "James E. Stine Jr."
+                },
+                "intro": {
+                  "zh": "James Stine 与 Matthew Guthaus 等人共同撰写了 OpenRAM 论文。",
+                  "en": "James Stine coauthored the OpenRAM paper with Matthew Guthaus and other researchers."
+                },
+                "aliases": [
+                  "@JamesStineJr",
+                  "James Stine"
+                ],
+                "kind": "person",
+                "sources": [
+                  "openram-paper",
+                  "stine-memory"
+                ]
+              },
+              {
+                "id": "efabless",
+                "name": {
+                  "zh": "Efabless",
+                  "en": "Efabless"
+                },
+                "intro": {
+                  "zh": "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。",
+                  "en": "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
+                },
+                "aliases": [
+                  "Efabless Corporation",
+                  "eFabless"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "antmicro-shuttle",
+                  "efabless-tt-notice",
+                  "closure-press",
+                  "shuttle-list",
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ieee-sscs": {
+              "zh": "PICO 的活动包括 Chipathon 设计挑战和 Code-a-Chip 差旅资助。学会为两类活动分别提供项目资料和申请入口。",
+              "en": "PICO activities include the Chipathon design challenge and Code-a-Chip travel grants. The society provides separate resources and application channels for the two programs."
+            },
+            "pat-deegan": {
+              "zh": "据 Tiny Tapeout 介绍，团队为芯片制作了载板。@PsychogenicTech 后来报告收到了首批数据，说明其中的温度读数来自控制实验的 RP2040。",
+              "en": "Tiny Tapeout credits the team with making the carrier board. @PsychogenicTech later reported receiving data and identified the RP2040 controlling the experiments as the source of the first temperature readings."
+            },
+            "tiny-tpot": {
+              "zh": "据 @i2cjak 发布的公告，American Embedded 与合作者为 11 月班车提供八个全额赞助名额，模拟和数字项目均可参加。这是公布的名额数。",
+              "en": "According to @i2cjak, American Embedded and collaborators offered eight fully funded places on the November run for analog or digital projects. The figure counts places offered."
+            },
+            "ac3e": {
+              "zh": "据中心介绍，Christian Rojas 带领 Jorge Marín、Vicente Osorio 和 Alfonso Cortés 组成的团队获奖。评选从 14 份投稿中选出三项设计。",
+              "en": "According to the center, Christian Rojas led the winning team of Jorge Marín, Vicente Osorio and Alfonso Cortés. The selection recognized three designs from 14 submissions."
+            },
+            "zero-asic": {
+              "zh": "公司将工具发布和后续推出的仪表板分别列入时间线。团队成员 Andreas Olofsson 也曾公开介绍如何通过 Python 使用这些工具。",
+              "en": "The company lists the tool release and subsequent dashboard launch separately. Team member Andreas Olofsson also described how to use the tools from Python."
+            },
+            "openfasoc": {
+              "zh": "项目仓库以温度传感器为例说明生成流程，并列出 Mehdi Saligane 等研究人员参与的模拟版图自动化工作。",
+              "en": "The repository illustrates the flow with a temperature sensor and lists work on analog layout automation by Mehdi Saligane and collaborators."
+            },
+            "siliconcompiler": {
+              "zh": "项目支持分布式执行，仓库提供了配置和运行设计流程的示例。开发者可以用 Python 描述要运行的任务。",
+              "en": "The project supports distributed execution and includes examples for configuring and running design flows. Developers can describe the tasks in Python."
+            },
+            "andreas-olofsson": {
+              "zh": "Olofsson 在讨论 Efabless 的近况时向工具和共享流片项目的贡献者致谢。Tim Edwards 在回复中回顾了自己在 Efabless 的工作。",
+              "en": "Discussing developments at Efabless, Olofsson thanked contributors to design tools and shared fabrication projects. Tim Edwards recalled his work at Efabless in a reply."
+            },
+            "fidel-makatia": {
+              "zh": "他在活动回顾中提到，得克萨斯农工大学的学生参与了实践课程，学习如何把数字设计推进到 Tiny Tapeout 投稿阶段。",
+              "en": "In his account, students at Texas A&M University joined hands-on sessions to learn how to prepare a digital design for Tiny Tapeout submission."
+            },
+            "uriel-jaramillo": {
+              "zh": "作者介绍了如何将小型模拟和数字电路整合到一颗更大的芯片中，借助多项目晶圆服务降低原型制作成本。",
+              "en": "The article explains how smaller analog and digital circuits fit into a larger chip and how shared wafer runs help lower prototyping costs."
+            },
+            "matthew-guthaus": {
+              "zh": "2016 年的 ICCAD 论文介绍了 OpenRAM 的设计。团队用可配置的生成流程，为静态存储器生成版图和配套文件。",
+              "en": "The 2016 ICCAD paper describes the design of OpenRAM. The team used a configurable flow to generate SRAM layouts and related files."
+            },
+            "james-stine": {
+              "zh": "Stine 在一则回顾中提到自己曾与加州大学圣克鲁兹分校的 Guthaus 合作开发 OpenRAM。2016 年论文保留了团队署名。",
+              "en": "Stine recalled working on OpenRAM with Guthaus at UC Santa Cruz. The 2016 paper records the team’s authorship."
+            },
+            "efabless": {
+              "zh": "Tiny Tapeout 在 2025 年 3 月的公告中说，TT08 还在等待封装，TT09 仍在晶圆厂。团队当时暂停了 TT10，后来的批次表将它列为取消。\n\n同年 9 月，ChipFoundry 宣布收购 Efabless 的知识产权和技术资产。公告说明了资产范围，未对每一笔在途订单作出交付承诺。",
+              "en": "In March 2025 Tiny Tapeout reported that TT08 awaited packaging while TT09 was still at the fab. The team paused TT10. The later shuttle register lists it as cancelled.\n\nThat September, ChipFoundry announced its purchase of Efabless intellectual property and technology assets. The announcement describes the assets without promising delivery for every outstanding order."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "american-silicon-projects",
+          "base": 0,
+          "versions": {
+            "facts": "3875280c1e388480b280f1fa84f5775e74f525130a1eb6392c5eecb747cbd501",
+            "zh": "4c128ddfd38e4b947986a835ffafe08a0fc03d0de66276ce8756ad62c811428a",
+            "en": "a7ea426618d9c778435af9526e8fea67d0804c7360de94f4eb88edb718c1c54c",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T05:30:19Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt-orbit",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ac3e-award",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openfasoc-upstream",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fidel-ieee",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fidel-bootcamp",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://transmitter.ieee.org/young-creator/fidel-makatia-omusilibwa/"
+            },
+            {
+              "id": "uriel-profile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "silicluster-design",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "spasics-results",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/news/tt06-orbit/"
+            },
+            {
+              "id": "tiny-tpot-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/i2cjak"
+            },
+            {
+              "id": "zero-sc-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.zeroasic.com/about"
+            },
+            {
+              "id": "stine-memory",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://openram.org/"
+            },
+            {
+              "id": "antmicro-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "efabless-tt-notice",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "closure-press",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-timeline",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ec-olofsson",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.linkedin.com/in/andreasolofsson/"
+            },
+            {
+              "id": "openram-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openram-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C06 校样 c1c1a27d。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。已核对 15 行，关联 14 行。第 2055 行两账号分别分享链接与个人学习经验，保留为编辑索引，不认定独立项目贡献。区分资助名额、实际投稿、载荷控制器和待测芯片。"
+        }
+      }
+    ],
+    "reason": "C06 校样 c1c1a27d 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "5f21c2170af63167746a2ba2c817c86294102eb1563aa380d2103565737e007d"
+}

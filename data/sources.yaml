@@ -3093,3 +3093,149 @@
   grade: "S"
   verification: "checked"
   lines: ["2031"]
+
+- id: tt-orbit
+  name: {"zh":"Tiny Tapeout 介绍 SpASICs 卫星载荷","en":"Tiny Tapeout introduces the SpASICs payload"}
+  author: "Tiny Tapeout"
+  url: "https://tinytapeout.com/news/tt06-orbit/"
+  published: "2025-11-17"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2052"]
+
+- id: ac3e-award
+  name: {"zh":"AC3E 团队的 Code-a-Chip 获奖记录","en":"AC3E reports a Code-a-Chip award"}
+  author: "AC3E"
+  url: "https://ac3e.usm.cl/equipo-ac3e-gana-competencia-de-circuitos-integrados-ieee-sscs-code-a-chip-y-asistira-a-reconocida-conferencia-de-microelectronica-en-japon/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2056"]
+
+- id: zero-history
+  name: {"zh":"Zero ASIC 项目历程","en":"Zero ASIC project history"}
+  author: "Zero ASIC"
+  url: "https://www.zeroasic.com/history"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2058", "2060", "2062"]
+
+- id: zero-team
+  name: {"zh":"Zero ASIC 团队","en":"The team at Zero ASIC"}
+  author: "Zero ASIC"
+  url: "https://www.zeroasic.com/about"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2058", "2062"]
+
+- id: openfasoc-upstream
+  name: {"zh":"OpenFASoC 的模拟电路生成器","en":"Analog generators in OpenFASoC"}
+  author: "OpenFASoC"
+  url: "https://github.com/idea-fasoc/OpenFASOC"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2059"]
+
+- id: sc-site
+  name: {"zh":"SiliconCompiler 的 Python 接口","en":"The SiliconCompiler Python interface"}
+  author: "SiliconCompiler"
+  url: "https://www.siliconcompiler.com/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2060"]
+
+- id: sc-code
+  name: {"zh":"SiliconCompiler 的设计流程","en":"Design flows in SiliconCompiler"}
+  author: "SiliconCompiler"
+  url: "https://github.com/siliconcompiler/siliconcompiler"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2060"]
+
+- id: fidel-ieee
+  name: {"zh":"IEEE 介绍 Fidel Makatia Omusilibwa","en":"IEEE profile of Fidel Makatia Omusilibwa"}
+  author: "IEEE"
+  url: "https://transmitter.ieee.org/young-creator/fidel-makatia-omusilibwa/"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2063"]
+
+- id: fidel-bootcamp
+  name: {"zh":"Fidel Makatia 回顾数字芯片训练营","en":"Fidel Makatia describes a digital chip bootcamp"}
+  author: "Fidel Makatia"
+  url: "https://www.linkedin.com/posts/fidel-makatia-hsc-mieee_ieee-opensilicon-chipdesign-activity-7435190451336404992-ZpmF"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://transmitter.ieee.org/young-creator/fidel-makatia-omusilibwa/"
+  lines: ["2063"]
+
+- id: uriel-profile
+  name: {"zh":"Uriel Jaramillo Toral 的作者简介","en":"Author profile for Uriel Jaramillo Toral"}
+  author: "Electronic Design"
+  url: "https://www.electronicdesign.com/home/contact/55302503/uriel-jaramillo-toral"
+  consulted: "2026-12-25"
+  grade: "B"
+  verification: "checked"
+  lines: ["2064"]
+
+- id: silicluster-design
+  name: {"zh":"用开源工具设计 Silicluster","en":"Designing Silicluster with open tools"}
+  author: "Uriel Jaramillo Toral"
+  url: "https://www.electronicdesign.com/technologies/analog/article/55302523/designing-a-chip-with-open-source-tools-the-development-of-silicluster"
+  published: "2025-07-10"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["2064"]
+
+- id: spasics-results
+  name: {"zh":"SpASICs 收到温度传感器数据","en":"SpASICs receives temperature sensor data"}
+  author: "@PsychogenicTech"
+  url: "https://x.com/PsychogenicTech/status/2009996192193659050"
+  published: "2026-01-10"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://tinytapeout.com/news/tt06-orbit/"
+  lines: ["2052"]
+
+- id: tiny-tpot-note
+  name: {"zh":"tiny tpot 赞助公告","en":"The tiny tpot sponsorship announcement"}
+  author: "@i2cjak"
+  url: "https://x.com/i2cjak/status/1972387050952552608"
+  published: "2025-09-29"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/i2cjak"
+  lines: ["2053"]
+
+- id: zero-sc-note
+  name: {"zh":"Andreas Olofsson 介绍 SiliconCompiler 更新","en":"Andreas Olofsson highlights a SiliconCompiler update"}
+  author: "@zeroasic"
+  url: "https://x.com/zeroasic/status/1836441753538204157"
+  published: "2024-09-19"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://www.zeroasic.com/about"
+  lines: ["2058"]
+
+- id: stine-memory
+  name: {"zh":"James Stine 回顾与 Matthew Guthaus 合作开发 OpenRAM","en":"James Stine recalls working with Matthew Guthaus on OpenRAM"}
+  author: "@JamesStineJr"
+  url: "https://x.com/JamesStineJr/status/2135379925754671596"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://openram.org/"
+  lines: ["2066"]

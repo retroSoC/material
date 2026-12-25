@@ -676,3 +676,39 @@
     zh: "Pat Deegan 在巴拿马城主持为期两天的 Tiny Tapeout 工作坊，参与者来自八个拉丁美洲国家。"
     en: "Pat Deegan led a two-day Tiny Tapeout workshop in Panama City for participants from eight Latin American countries."
   sources: ["lacss-report", "lacss-day-one", "lacss-followup"]
+
+- id: edu4chip
+  kind: "project"
+  name: {"zh":"Edu4Chip 高校合作计划","en":"Edu4Chip"}
+  aliases: ["Edu4Chip", "European chip design education"]
+  intro:
+    zh: "五所欧洲高校通过 Edu4Chip 协调培养目标，并在各自的硕士课程中开展芯片设计实践。"
+    en: "Five European universities use Edu4Chip to align learning outcomes and bring chip design into local master’s programs."
+  sources: ["edu4chip-preprint", "edu4chip-share"]
+
+- id: uoft-asic
+  kind: "project"
+  name: {"zh":"多伦多大学 ASIC 团队","en":"UofT ASIC"}
+  aliases: ["UofT ASIC", "SimProc", "tinyCGRA", "PCS Lite"]
+  intro:
+    zh: "多伦多大学本科生团队用开源流程设计、验证和提交集成电路。"
+    en: "An undergraduate team at the University of Toronto uses an open flow to design, verify and submit integrated circuits."
+  sources: ["uoft-chips", "uoft-pair", "uoft-simproc"]
+
+- id: iitd-neuro
+  kind: "project"
+  name: {"zh":"德里神经形态芯片项目","en":"IIT Delhi neuromorphic silicon"}
+  aliases: ["INTRINSIC Lab", "IIT Delhi"]
+  intro:
+    zh: "实验室展示了在 SKY130 上制造的神经形态电路模块和集成设计。"
+    en: "The lab exhibits neuromorphic blocks and an integrated design fabricated on SKY130."
+  sources: ["iitd-chips"]
+
+- id: eecs151-tapeout
+  kind: "project"
+  name: {"zh":"伯克利 EECS151 流片课","en":"Berkeley EECS151 Tapeout"}
+  aliases: ["EECS151", "DeCal"]
+  intro:
+    zh: "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。"
+    en: "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
+  sources: ["berkeley-tapeout"]

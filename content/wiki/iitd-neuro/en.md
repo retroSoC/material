@@ -1,0 +1,1 @@
+The gallery describes four functions covering process, voltage and temperature sensing, neuron inference, on-chip learning and crossbar programming. It labels the separate GlobalFoundries designs as upcoming.

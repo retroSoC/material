@@ -1,0 +1,1348 @@
+{
+  "sequence": 14,
+  "previous": "7c0dca550a4d338e883667c4854bf28a789c385556c361c942a5be14498e1402",
+  "createdAt": "2026-12-25T01:12:08.585Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "university-labs",
+          "data": {
+            "sources": [
+              {
+                "id": "riga-tt",
+                "name": {
+                  "zh": "Tiny Tapeout 里加工作坊",
+                  "en": "Tiny Tapeout workshop in Riga"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/chipathon-rtu/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-10-21",
+                "lines": [
+                  "139"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "supercon-tt",
+                "name": {
+                  "zh": "Tiny Tapeout 的 Supercon 现场报告",
+                  "en": "Tiny Tapeout at Supercon"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/news/hackaday-supercon-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-11-15",
+                "lines": [
+                  "140",
+                  "1739-1741"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iitd-chips",
+                "name": {
+                  "zh": "印度理工学院德里分校神经形态芯片画廊",
+                  "en": "IIT Delhi neuromorphic chip gallery"
+                },
+                "author": "INTRINSIC Lab · IIT Delhi",
+                "url": "https://web.iitd.ac.in/~ssivasub/chip-design.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1550-1552"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "croc-class",
+                "name": {
+                  "zh": "Croc 课程流片研究",
+                  "en": "Croc course tapeout study"
+                },
+                "author": "Enrico Zelioli et al.",
+                "url": "https://arxiv.org/abs/2606.25673",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-06-24",
+                "lines": [
+                  "1615-1617"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kit-tt",
+                "name": {
+                  "zh": "卡尔斯鲁厄理工学院芯片设计工作坊",
+                  "en": "Tiny Tapeout workshop at KIT"
+                },
+                "author": "KIT · ITIV",
+                "url": "https://www.itiv.kit.edu/11302.php",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1686-1688"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "oshcamp-tt",
+                "name": {
+                  "zh": "Tiny Tapeout 在 OSHCamp 的演讲",
+                  "en": "Tiny Tapeout talks at OSHCamp"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/oshcamp-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-08-29",
+                "lines": [
+                  "1697-1699"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "swiss-tt",
+                "name": {
+                  "zh": "SwissChips 支持的免费参与机会",
+                  "en": "Free places supported by SwissChips"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/free-silicon/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-02-27",
+                "lines": [
+                  "1733-1735"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "portugal-tt",
+                "name": {
+                  "zh": "里斯本与波尔图工作坊回顾",
+                  "en": "Lisbon and Porto workshop report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/portugal-workshop-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-01",
+                "lines": [
+                  "1765-1767"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "isel-workshop",
+                "name": {
+                  "zh": "里斯本工程学院的参会记录",
+                  "en": "Lisbon engineering school workshop report"
+                },
+                "author": "ISEL",
+                "url": "https://isel.pt/en/news/isel-faculty-and-students-participate-tiny-tapeout-workshop",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-11-25",
+                "lines": [
+                  "1765-1767"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "edu4chip-preprint",
+                "name": {
+                  "zh": "Edu4Chip 联合教学研究",
+                  "en": "Edu4Chip study on teaching tapeout"
+                },
+                "author": "Luca Pezzarossa et al.",
+                "url": "https://arxiv.org/abs/2609.26970",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1809-1811"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "riga-recap",
+                "name": {
+                  "zh": "Tiny Tapeout 回顾里加活动",
+                  "en": "Tiny Tapeout recalls the Riga event"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://tinytapeout.com/news/chipathon-rtu/",
+                "url": "https://x.com/tinytapeout/status/2118035295178571916",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-11-05",
+                "lines": [
+                  "1749-1751"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "edu4chip-share",
+                "name": {
+                  "zh": "论文分享账号转发 Edu4Chip 研究",
+                  "en": "Paper feed shares the Edu4Chip study"
+                },
+                "author": "@WGOV",
+                "authorUrl": "https://x.com/WGOV",
+                "url": "https://x.com/WGOV/status/2103240369915765166",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-09-25",
+                "lines": [
+                  "1817-1819"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sscs-2026-call",
+                "name": {
+                  "zh": "IEEE SSCS PICO 2026 竞赛征集",
+                  "en": "IEEE SSCS PICO 2026 call for participation"
+                },
+                "author": "IEEE SSCS",
+                "url": "https://sscs.ieee.org/about/tc-ose/sscs-pico-design-contest",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1851-1853"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "berkeley-tapeout",
+                "name": {
+                  "zh": "伯克利 EECS151 Tapeout 课程大纲",
+                  "en": "Berkeley EECS151 Tapeout syllabus"
+                },
+                "author": "EECS151 Tapeout",
+                "url": "https://151tapeout.berkie.ee/course-info/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1875-1877"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-chips",
+                "name": {
+                  "zh": "多伦多大学学生芯片项目记录",
+                  "en": "University of Toronto student chip projects"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-pair",
+                "name": {
+                  "zh": "两项学生设计进入制造",
+                  "en": "Two student designs enter fabrication"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/blog/ttsky26b-tapeouts/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-05-19",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-simproc",
+                "name": {
+                  "zh": "SimProc 芯片回片",
+                  "en": "SimProc silicon returns"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/blog/simproc-silicon-back/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-04",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "australia-tt",
+                "name": {
+                  "zh": "澳大利亚 Tiny Tapeout 工作坊",
+                  "en": "Australian Tiny Tapeout workshop"
+                },
+                "author": "IQonIC Works",
+                "url": "https://iqonicworks.com/from-ideas-to-chips-iqonic-works-backs-tiny-tapeout-workshop-debut-in-australia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1937-1939"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "croc-paper",
+                "name": {
+                  "zh": "Croc 微控制器平台论文",
+                  "en": "Croc microcontroller platform paper"
+                },
+                "author": "PULP Platform",
+                "url": "https://arxiv.org/abs/2502.05090",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-02-07",
+                "lines": [
+                  "58",
+                  "1217-1219"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "croc-source",
+                "name": {
+                  "zh": "Croc 项目与 MLEM 实现",
+                  "en": "Croc project and MLEM implementation"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/croc",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "968-970"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "croc-team-post",
+                "name": {
+                  "zh": "PULP 分享 Croc 论文",
+                  "en": "PULP shares the Croc paper"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1888849043662491929",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-10",
+                "lines": [
+                  "1220-1222"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "vlsi2-notice",
+                "name": {
+                  "zh": "PULP 公布 VLSI2 课程调整",
+                  "en": "PULP announces changes to VLSI2"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1892951137407438861",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-21",
+                "lines": [
+                  "1223-1225"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-timeline",
+                "name": {
+                  "zh": "IEEE SSCS 的 PICO 活动时间线",
+                  "en": "IEEE SSCS timeline of PICO activities"
+                },
+                "author": "IEEE Solid-State Circuits Society",
+                "url": "https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "36",
+                  "479-481",
+                  "125",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-slides",
+                "name": {
+                  "zh": "IEEE 开源芯片项目报告",
+                  "en": "IEEE report on open silicon projects"
+                },
+                "author": "IEEE SSCS",
+                "url": "https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024",
+                "lines": [
+                  "125",
+                  "642-644",
+                  "656-658",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-2022-column",
+                "name": {
+                  "zh": "SSCS 专栏介绍 2022 年参赛团队",
+                  "en": "SSCS profiles the 2022 Chipathon teams"
+                },
+                "author": "IEEE Solid-State Circuits Magazine",
+                "url": "https://ieeexplore.ieee.org/document/9950763/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022",
+                "lines": [
+                  "125",
+                  "642-644",
+                  "656-658"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pico-2023-column",
+                "name": {
+                  "zh": "SSCS 专栏记录跨国芯片协作",
+                  "en": "SSCS reports on international chip design teams"
+                },
+                "author": "IEEE Solid-State Circuits Magazine",
+                "url": "https://ieeexplore.ieee.org/document/10320410/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023",
+                "lines": [
+                  "126",
+                  "711-713",
+                  "844-846",
+                  "849-851",
+                  "871-873"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "edu4chip",
+                "name": {
+                  "zh": "Edu4Chip 高校合作计划",
+                  "en": "Edu4Chip"
+                },
+                "intro": {
+                  "zh": "五所欧洲高校通过 Edu4Chip 协调培养目标，并在各自的硕士课程中开展芯片设计实践。",
+                  "en": "Five European universities use Edu4Chip to align learning outcomes and bring chip design into local master’s programs."
+                },
+                "aliases": [
+                  "Edu4Chip",
+                  "European chip design education"
+                ],
+                "kind": "project",
+                "sources": [
+                  "edu4chip-preprint",
+                  "edu4chip-share"
+                ]
+              },
+              {
+                "id": "uoft-asic",
+                "name": {
+                  "zh": "多伦多大学 ASIC 团队",
+                  "en": "UofT ASIC"
+                },
+                "intro": {
+                  "zh": "多伦多大学本科生团队用开源流程设计、验证和提交集成电路。",
+                  "en": "An undergraduate team at the University of Toronto uses an open flow to design, verify and submit integrated circuits."
+                },
+                "aliases": [
+                  "UofT ASIC",
+                  "SimProc",
+                  "tinyCGRA",
+                  "PCS Lite"
+                ],
+                "kind": "project",
+                "sources": [
+                  "uoft-chips",
+                  "uoft-pair",
+                  "uoft-simproc"
+                ]
+              },
+              {
+                "id": "iitd-neuro",
+                "name": {
+                  "zh": "德里神经形态芯片项目",
+                  "en": "IIT Delhi neuromorphic silicon"
+                },
+                "intro": {
+                  "zh": "实验室展示了在 SKY130 上制造的神经形态电路模块和集成设计。",
+                  "en": "The lab exhibits neuromorphic blocks and an integrated design fabricated on SKY130."
+                },
+                "aliases": [
+                  "INTRINSIC Lab",
+                  "IIT Delhi"
+                ],
+                "kind": "project",
+                "sources": [
+                  "iitd-chips"
+                ]
+              },
+              {
+                "id": "eecs151-tapeout",
+                "name": {
+                  "zh": "伯克利 EECS151 流片课",
+                  "en": "Berkeley EECS151 Tapeout"
+                },
+                "intro": {
+                  "zh": "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。",
+                  "en": "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
+                },
+                "aliases": [
+                  "EECS151",
+                  "DeCal"
+                ],
+                "kind": "project",
+                "sources": [
+                  "berkeley-tapeout"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "croc",
+                "name": {
+                  "zh": "Croc 教学系统芯片",
+                  "en": "Croc teaching SoC"
+                },
+                "intro": {
+                  "zh": "Croc 是 PULP 团队开发的可扩展微控制器平台，用于教授 RISC-V 芯片设计与实现。",
+                  "en": "Croc is an extensible microcontroller platform from the PULP team for teaching RISC-V chip design and implementation."
+                },
+                "aliases": [
+                  "Croc",
+                  "MLEM",
+                  "VLSI2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "MLEM",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "vlsi2-notice"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "croc-source"
+                  }
+                },
+                "sources": [
+                  "croc-paper",
+                  "croc-source",
+                  "croc-team-post",
+                  "vlsi2-notice"
+                ]
+              },
+              {
+                "id": "sscs-pico",
+                "name": {
+                  "zh": "IEEE SSCS PICO 计划",
+                  "en": "IEEE SSCS PICO"
+                },
+                "intro": {
+                  "zh": "PICO 通过线上工作坊、制造资助和团队竞赛，让参与者接触集成电路设计。",
+                  "en": "PICO combines online workshops, fabrication sponsorship and team challenges to introduce participants to integrated circuit design."
+                },
+                "aliases": [
+                  "Chipathon",
+                  "Platform for Integrated Circuit Design Outreach"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pico-timeline",
+                  "pico-slides",
+                  "pico-2022-column",
+                  "pico-2023-column"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "iitd-sky130",
+                "title": {
+                  "zh": "德里团队的神经形态模块参加 SKY130 流片",
+                  "en": "IIT Delhi tapes out neuromorphic blocks on SKY130"
+                },
+                "summary": {
+                  "zh": "实验室画廊将四个模块和集成设计列入已制造一栏，时间精度为年。",
+                  "en": "The lab gallery lists four blocks and the integrated design as fabricated, with dates given to the year."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "related": [
+                  "tiny-platform"
+                ],
+                "on": "2026",
+                "entity": "iitd-neuro",
+                "sources": [
+                  "iitd-chips"
+                ]
+              },
+              {
+                "id": "eecs151-class",
+                "title": {
+                  "zh": "伯克利春季流片课公布集成计划",
+                  "en": "Berkeley spring course outlines its integration plan"
+                },
+                "summary": {
+                  "zh": "课程计划把学生的处理器核或自定义模块整合成班级芯片。",
+                  "en": "The course planned to integrate student processor cores or custom blocks into class chips."
+                },
+                "kind": "plan",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2026",
+                "entity": "eecs151-tapeout",
+                "sources": [
+                  "berkeley-tapeout"
+                ]
+              },
+              {
+                "id": "kit-workshop",
+                "title": {
+                  "zh": "卡尔斯鲁厄理工学院开设芯片设计工作坊",
+                  "en": "KIT hosts a chip design workshop"
+                },
+                "summary": {
+                  "zh": "KIT Chipdesign House 组织活动，Matt Venn 现场指导学生设计电路。",
+                  "en": "KIT Chipdesign House organized the event and Matt Venn guided students through circuit design."
+                },
+                "kind": "results",
+                "topics": [
+                  "education"
+                ],
+                "on": "2026-02-07",
+                "entity": "tiny-platform",
+                "sources": [
+                  "kit-tt"
+                ]
+              },
+              {
+                "id": "swisschips-tt",
+                "title": {
+                  "zh": "SwissChips 支持瑞士居民参加流片",
+                  "en": "SwissChips supports shuttle access for Swiss residents"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 为符合条件的参与者提供限量免费 TTIHP26a 投稿券和开发套件。",
+                  "en": "Tiny Tapeout offered eligible participants a limited supply of free TTIHP26a submission vouchers and development kits."
+                },
+                "kind": "opening",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "on": "2026-02-27",
+                "entity": "tiny-platform",
+                "sources": [
+                  "swiss-tt"
+                ]
+              },
+              {
+                "id": "down-underflow",
+                "title": {
+                  "zh": "澳大利亚举行开放芯片工作坊",
+                  "en": "Open chip workshop held in Australia"
+                },
+                "summary": {
+                  "zh": "IQonIC Works 报告，31 名参与者完成了 21 个不同设计。主办方资助了其中部分项目的制造。",
+                  "en": "IQonIC Works reports that 31 participants completed 21 distinct designs. The organizer sponsored fabrication for a subset of the projects."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2026-03-01",
+                "entity": "tiny-platform",
+                "sources": [
+                  "australia-tt"
+                ]
+              },
+              {
+                "id": "sscs-2026-deadline",
+                "title": {
+                  "zh": "SSCS PICO 公布的 2026 年报名截止日",
+                  "en": "Published registration deadline for SSCS PICO 2026"
+                },
+                "summary": {
+                  "zh": "报名入口列出的截止日为 5 月 1 日，目标工艺是 GF180MCUD。",
+                  "en": "The registration link lists a May 1 deadline and GF180MCUD as the target process."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "education",
+                  "pdk"
+                ],
+                "on": "2026-05-01",
+                "entity": "sscs-pico",
+                "sources": [
+                  "sscs-2026-call"
+                ]
+              },
+              {
+                "id": "uoft-two-designs",
+                "title": {
+                  "zh": "多伦多学生团队提交两个单格设计",
+                  "en": "Toronto students submit two single-tile designs"
+                },
+                "summary": {
+                  "zh": "tinyCGRA 和 PCS Lite 通过 TTSKY26b 进入制造，均采用 SKY130。",
+                  "en": "Both tinyCGRA and PCS Lite entered fabrication on TTSKY26b using SKY130."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "related": [
+                  "tiny-platform"
+                ],
+                "on": "2026-05",
+                "entity": "uoft-asic",
+                "sources": [
+                  "uoft-pair"
+                ]
+              },
+              {
+                "id": "croc-teaching-study",
+                "title": {
+                  "zh": "Croc 教学论文披露项目筛选结果",
+                  "en": "Croc teaching study reports project selection results"
+                },
+                "summary": {
+                  "zh": "65 名学生完成 33 个项目，其中 30 个形成可制造版图，18 个进入候选名单，5 个完成制造。",
+                  "en": "The authors report 33 projects by 65 students, with 30 manufacturable layouts, 18 tapeout candidates and five fabricated designs."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "on": "2026-06-24",
+                "entity": "croc",
+                "sources": [
+                  "croc-class"
+                ]
+              },
+              {
+                "id": "oshcamp-talks",
+                "title": {
+                  "zh": "OSHCamp 演示裸片连接和芯片设计",
+                  "en": "OSHCamp features die connections and chip design"
+                },
+                "summary": {
+                  "zh": "约 80 人参加英国 Hebden Bridge 的 OSHCamp，Tiny Tapeout 团队作了两场报告。",
+                  "en": "About 80 people attended OSHCamp in Hebden Bridge, UK. The Tiny Tapeout team gave two talks."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2026-08",
+                "entity": "tiny-platform",
+                "sources": [
+                  "oshcamp-tt"
+                ]
+              },
+              {
+                "id": "edu4chip-paper",
+                "title": {
+                  "zh": "Edu4Chip 团队提交跨校教学研究",
+                  "en": "Edu4Chip team submits a study of teaching across universities"
+                },
+                "summary": {
+                  "zh": "论文介绍了五所欧洲高校如何协调芯片设计、实现与制造教学。日期采用预印本提交日。",
+                  "en": "The paper describes coordinating design, implementation and fabrication teaching across five European universities. The date marks preprint submission."
+                },
+                "kind": "release",
+                "topics": [
+                  "education"
+                ],
+                "on": "2026-09-22",
+                "entity": "edu4chip",
+                "sources": [
+                  "edu4chip-preprint",
+                  "edu4chip-share"
+                ]
+              },
+              {
+                "id": "riga-workshop",
+                "title": {
+                  "zh": "里加工业大学举办芯片设计活动",
+                  "en": "Riga Technical University hosts a chip design event"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 报告，90 名参与者提交了 75 个设计，计划随 TTSKY26d 制造。",
+                  "en": "Tiny Tapeout reported 75 submissions from 90 participants, with fabrication planned on TTSKY26d."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2026-10-16",
+                "end": "2026-10-18",
+                "entity": "tiny-platform",
+                "sources": [
+                  "riga-tt",
+                  "riga-recap"
+                ]
+              },
+              {
+                "id": "supercon-workshop",
+                "title": {
+                  "zh": "Supercon 期间开设芯片设计工作坊",
+                  "en": "Chip design workshop at Supercon"
+                },
+                "summary": {
+                  "zh": "日期范围对应帕萨迪纳大会。29 名参与者参加了工作坊，可自行决定是否提交设计。",
+                  "en": "The dates cover the Pasadena conference. The workshop drew 29 participants, who could choose whether to submit a design."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2026-11-06",
+                "end": "2026-11-08",
+                "entity": "tiny-platform",
+                "sources": [
+                  "supercon-tt"
+                ]
+              },
+              {
+                "id": "lisbon-workshop",
+                "title": {
+                  "zh": "里斯本举办 Tiny Tapeout 工作坊",
+                  "en": "Lisbon hosts a Tiny Tapeout workshop"
+                },
+                "summary": {
+                  "zh": "里斯本工程学院等高校的代表参加了五小时实践。",
+                  "en": "Representatives from several institutions including ISEL joined the five-hour session."
+                },
+                "kind": "results",
+                "topics": [
+                  "education"
+                ],
+                "on": "2026-11-24",
+                "entity": "tiny-platform",
+                "sources": [
+                  "portugal-tt",
+                  "isel-workshop"
+                ]
+              },
+              {
+                "id": "porto-workshop",
+                "title": {
+                  "zh": "Tiny Tapeout 工作坊来到波尔图",
+                  "en": "Tiny Tapeout workshop comes to Porto"
+                },
+                "summary": {
+                  "zh": "葡萄牙系列活动的第二场同样安排了五小时，目标是让学生能够准备自己的设计提交。",
+                  "en": "The second Portuguese session also lasted five hours and aimed to help students prepare their own submissions."
+                },
+                "kind": "results",
+                "topics": [
+                  "education"
+                ],
+                "on": "2026-11-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "portugal-tt"
+                ]
+              },
+              {
+                "id": "simproc-received",
+                "title": {
+                  "zh": "多伦多团队收到 SimProc 演示板",
+                  "en": "Toronto team receives the SimProc demonstration board"
+                },
+                "summary": {
+                  "zh": "团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。",
+                  "en": "The team reported the return and start of bring-up on December 4 without specifying the exact delivery day."
+                },
+                "kind": "return",
+                "topics": [
+                  "education",
+                  "fabrication"
+                ],
+                "related": [
+                  "tiny-platform"
+                ],
+                "on": "2026-12",
+                "entity": "uoft-asic",
+                "sources": [
+                  "uoft-simproc"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "swiss-tt-news",
+                "title": {
+                  "zh": "瑞士居民可申请免费参与名额",
+                  "en": "Free places offered to Swiss residents"
+                },
+                "summary": {
+                  "zh": "主办方公布了领取投稿券和开发板的方式，并说明了名额限制。",
+                  "en": "The organizers described how to claim submission vouchers and boards and explained the limits on availability."
+                },
+                "source": "swiss-tt",
+                "events": [
+                  "swisschips-tt"
+                ]
+              },
+              {
+                "id": "uoft-pair-news",
+                "title": {
+                  "zh": "多伦多团队介绍可重配置阵列与串行接口",
+                  "en": "Toronto team describes its reconfigurable array and serial interface"
+                },
+                "summary": {
+                  "zh": "团队介绍了如何在各一个单元的空间内实现两种不同的数字电路。",
+                  "en": "The team described fitting two different digital circuits into one tile each."
+                },
+                "source": "uoft-pair",
+                "events": [
+                  "uoft-two-designs"
+                ]
+              },
+              {
+                "id": "croc-class-news",
+                "title": {
+                  "zh": "从课程项目到芯片制造的四个阶段",
+                  "en": "From class project to fabricated chip in four stages"
+                },
+                "summary": {
+                  "zh": "研究者分别统计课程项目、可制造版图、流片候选和完成制造的设计。",
+                  "en": "The researchers counted course projects, manufacturable layouts, candidates and fabricated designs separately."
+                },
+                "source": "croc-class",
+                "events": [
+                  "croc-teaching-study"
+                ]
+              },
+              {
+                "id": "oshcamp-news",
+                "title": {
+                  "zh": "如何将裸片连接到电路板",
+                  "en": "How to connect a bare die to a circuit board"
+                },
+                "summary": {
+                  "zh": "团队介绍了板上芯片的引线键合方法，并结合设计实例讨论定制芯片的实现。",
+                  "en": "The team explained chip-on-board wire bonding and discussed custom silicon using concrete examples."
+                },
+                "source": "oshcamp-tt",
+                "events": [
+                  "oshcamp-talks"
+                ]
+              },
+              {
+                "id": "edu4chip-news",
+                "title": {
+                  "zh": "五所高校探索共同的芯片设计课程框架",
+                  "en": "Five universities explore a shared framework for chip design courses"
+                },
+                "summary": {
+                  "zh": "Edu4Chip 论文梳理了各校在学制、课程安排和技术基础设施上的差异。",
+                  "en": "The Edu4Chip paper examines differences in academic programs, schedules and technical infrastructure."
+                },
+                "source": "edu4chip-preprint",
+                "events": [
+                  "edu4chip-paper"
+                ]
+              },
+              {
+                "id": "riga-news",
+                "title": {
+                  "zh": "里加工作坊收到 75 份设计",
+                  "en": "Riga workshop receives 75 designs"
+                },
+                "summary": {
+                  "zh": "参与者使用浏览器工具练习数字电路和晶体管级设计。",
+                  "en": "Participants practiced digital and transistor-level design using browser tools."
+                },
+                "source": "riga-tt",
+                "events": [
+                  "riga-workshop"
+                ]
+              },
+              {
+                "id": "supercon-news",
+                "title": {
+                  "zh": "Supercon 工作坊介绍设计与提交流程",
+                  "en": "Supercon workshop covers design and submission"
+                },
+                "summary": {
+                  "zh": "Pat Deegan 带领参与者学习数字逻辑，介绍了可选的 TTSky26d 投稿机会。",
+                  "en": "Pat Deegan introduced digital logic and an optional opportunity to submit designs to TTSky26d."
+                },
+                "source": "supercon-tt",
+                "events": [
+                  "supercon-workshop"
+                ]
+              },
+              {
+                "id": "portugal-news",
+                "title": {
+                  "zh": "葡萄牙两座城市分别举办芯片工作坊",
+                  "en": "Two Portuguese cities host chip workshops"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 回顾了里斯本和波尔图的两场活动，大学生是主要参与者。",
+                  "en": "Tiny Tapeout recounted two workshops in Lisbon and Porto attended primarily by university students."
+                },
+                "source": "portugal-tt",
+                "events": [
+                  "lisbon-workshop",
+                  "porto-workshop"
+                ]
+              },
+              {
+                "id": "uoft-bringup",
+                "title": {
+                  "zh": "SimProc 返回后进入硅后调试",
+                  "en": "SimProc enters post-silicon bring-up"
+                },
+                "summary": {
+                  "zh": "团队收到搭载 SimProc 的演示板，并介绍下一步验证工作的安排。",
+                  "en": "The team received the board carrying SimProc and outlined plans for verification."
+                },
+                "source": "uoft-simproc",
+                "events": [
+                  "simproc-received"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "edu4chip": {
+              "zh": "不同学校的课程表、教学要求和技术设施各不相同。项目采用共同的设计与制造框架，同时允许各校按本地条件组织课程。",
+              "en": "Academic calendars, program requirements and facilities vary across institutions. The project shares a design-to-silicon framework while letting each university organize its own teaching."
+            },
+            "uoft-asic": {
+              "zh": "团队的 SimProc 通过 TTSKY25b 提交。随后两个单格项目使用 TTSKY26b，分别是可重配置阵列 tinyCGRA 和异步串行接口 PCS Lite。\n\nSimProc 随演示板返回后，团队开始进行硅后调试。这个进度只适用于 SimProc。",
+              "en": "The team submitted SimProc on TTSKY25b. Two subsequent single-tile projects used TTSKY26b, the tinyCGRA reconfigurable array and the PCS Lite asynchronous serial interface.\n\nAfter SimProc arrived on its demonstration board, the team began silicon bring-up. This status applies only to SimProc."
+            },
+            "iitd-neuro": {
+              "zh": "项目画廊将工艺、电压与温度检测、神经元推理、片上学习和交叉阵列编程列为四项功能。另列的 GlobalFoundries 设计仍处于预告阶段。",
+              "en": "The gallery describes four functions covering process, voltage and temperature sensing, neuron inference, on-chip learning and crossbar programming. It labels the separate GlobalFoundries designs as upcoming."
+            },
+            "eecs151-tapeout": {
+              "zh": "课程计划采用开放的 SkyWater 130 nm 工艺，物理设计环节则通过 Hammer 调用商业工具。课程大纲描述了计划中的流片，未据此记录制造完成。",
+              "en": "The course targets an open SkyWater 130 nm process and uses Hammer to invoke commercial physical design tools. The syllabus describes a planned tapeout and does not establish completed fabrication."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "croc": {
+              "zh": "为了便于学生阅读 RTL 和脚本，团队减少了部分配置选项。苏黎世联邦理工学院的本科生用 Croc 开发了 MLEM，并在 2024 年 11 月提交制造。\n\n2025 年的课程公告强调采用开源 IP、开放工艺套件和以开源工具为主的设计流程。",
+              "en": "The team reduced configuration options to make the RTL and scripts easier for students to follow. ETH Zurich undergraduates used Croc for MLEM and submitted it for fabrication in November 2024.\n\nThe 2025 course announcement describes open IP, an open process kit and a flow using mostly open tools."
+            },
+            "sscs-pico": {
+              "zh": "Chipathon 的团队可以把多项电路合并到一个制造名额中。2021 年入选的 18 支队伍共用 6 个名额。2022 年的 22 支队伍共用 8 个名额。\n\n2023 年，团队围绕片上实验台协作，把各自设计的模块组合成更大的系统。",
+              "en": "Chipathon teams can combine several circuits in one fabrication slot. The 18 teams selected in 2021 shared six slots. In 2022, 22 teams shared eight slots.\n\nIn 2023 participants worked together on a laboratory bench on a chip, combining their blocks into larger systems."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "university-labs",
+          "base": 0,
+          "versions": {
+            "facts": "e9388eba9a220ca22651b333b55600e950e70b372bf4b25435b616690b9b543e",
+            "zh": "6d139f5c413200250a447e02c02c3895251fede74277e9b73400424efc1b5107",
+            "en": "36fa1d9e542f0c53ee2c242437c4ec0316eebc59cd1d782d0c95ff8a4c215a70",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T01:11:59Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "riga-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "supercon-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iitd-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "croc-class",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kit-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "oshcamp-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "swiss-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "portugal-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "isel-workshop",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "edu4chip-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "riga-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/news/chipathon-rtu/"
+            },
+            {
+              "id": "edu4chip-share",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/WGOV"
+            },
+            {
+              "id": "sscs-2026-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "berkeley-tapeout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-pair",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-simproc",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "australia-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "croc-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "croc-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "croc-team-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "vlsi2-notice",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "pico-timeline",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-slides",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-2022-column",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-2023-column",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A11 校样 2ccde439。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核实四个社交出处及作者账号，转发与论文不重复计数。"
+        }
+      }
+    ],
+    "reason": "A11 校样 2ccde439 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "cb68b7349ef5a131b95e41def912625f271877717f2ef3713b2ae38ee3d3cd07"
+}

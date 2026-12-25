@@ -1,0 +1,1154 @@
+{
+  "sequence": 21,
+  "previous": "eec84125bf04c0dfeac7d0196f46d56217668495ed1077bd67cdb906a58a81f1",
+  "createdAt": "2026-12-25T03:19:22.241Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tiny-fall-shuttles",
+          "data": {
+            "sources": [
+              {
+                "id": "ttsky26c-directory",
+                "name": {
+                  "zh": "TTSKY26c 项目目录",
+                  "en": "TTSKY26c design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttsky26c/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "169"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26c-json",
+                "name": {
+                  "zh": "TTSKY26c 设计索引",
+                  "en": "TTSKY26c shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-sky-26c/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "169"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttihp26b-directory",
+                "name": {
+                  "zh": "TTIHP26b 项目目录",
+                  "en": "TTIHP26b design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttihp26b/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "170"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttihp26b-json",
+                "name": {
+                  "zh": "TTIHP26b 设计索引",
+                  "en": "TTIHP26b shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-ihp-26b/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "170"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26d-directory",
+                "name": {
+                  "zh": "TTSKY26d 项目目录",
+                  "en": "TTSKY26d design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttsky26d/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "171"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26d-json",
+                "name": {
+                  "zh": "TTSKY26d 设计索引",
+                  "en": "TTSKY26d shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-sky-26d/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "171"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26e-directory",
+                "name": {
+                  "zh": "TTSKY26e 项目目录",
+                  "en": "TTSKY26e design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttsky26e/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "172"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26e-json",
+                "name": {
+                  "zh": "TTSKY26e 设计索引",
+                  "en": "TTSKY26e shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-sky-26e/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "172"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26c-directory",
+                "name": {
+                  "zh": "TTGF26c 项目目录",
+                  "en": "TTGF26c design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf26c/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "173"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26c-json",
+                "name": {
+                  "zh": "TTGF26c 设计索引",
+                  "en": "TTGF26c shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-gf-26c/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "173"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26d-directory",
+                "name": {
+                  "zh": "TTGF26d 项目目录",
+                  "en": "TTGF26d design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf26d/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "174"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26d-json",
+                "name": {
+                  "zh": "TTGF26d 设计索引",
+                  "en": "TTGF26d shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-gf-26d/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "174"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26e-directory",
+                "name": {
+                  "zh": "TTGF26e 项目目录",
+                  "en": "TTGF26e design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf26e/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "175"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26e-json",
+                "name": {
+                  "zh": "TTGF26e 设计索引",
+                  "en": "TTGF26e shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-gf-26e/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "175"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26f-directory",
+                "name": {
+                  "zh": "TTGF26f 项目目录",
+                  "en": "TTGF26f design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf26f/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "176"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26f-json",
+                "name": {
+                  "zh": "TTGF26f 设计索引",
+                  "en": "TTGF26f shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-gf-26f/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "176"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttboat26-directory",
+                "name": {
+                  "zh": "TTBOAT26 项目目录",
+                  "en": "TTBOAT26 design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttboat26/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "177"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttboat26-json",
+                "name": {
+                  "zh": "TTBOAT26 设计索引",
+                  "en": "TTBOAT26 shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-boat-26/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "177"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26g-directory",
+                "name": {
+                  "zh": "TTGF26g 项目目录",
+                  "en": "TTGF26g design directory"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf26g/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "178"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttgf26g-json",
+                "name": {
+                  "zh": "TTGF26g 设计索引",
+                  "en": "TTGF26g shuttle index"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.github.io/tinytapeout-gf-26g/shuttle_index.json",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "178"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttihp26b-post",
+                "name": {
+                  "zh": "TTIHP26b 投稿统计",
+                  "en": "TTIHP26b submission figures"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://x.com/tinytapeout",
+                "url": "https://x.com/tinytapeout/status/2107126875021574213",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-10-05",
+                "lines": [
+                  "1709-1711"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttsky26de-post",
+                "name": {
+                  "zh": "TTSKY26d 和 TTSKY26e 截止公告",
+                  "en": "Closure of TTSKY26d and TTSKY26e"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://x.com/tinytapeout",
+                "url": "https://x.com/tinytapeout/status/2128144156652396687",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-02",
+                "lines": [
+                  "1718-1720"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ttboat26-post",
+                "name": {
+                  "zh": "TTBOAT26 项目目录公告",
+                  "en": "TTBOAT26 project catalog announcement"
+                },
+                "author": "@tinytapeout",
+                "authorUrl": "https://x.com/tinytapeout",
+                "url": "https://x.com/tinytapeout/status/2132489789597192262",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-12-14",
+                "lines": [
+                  "1724-1726"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ttsky26c-closes",
+                "title": {
+                  "zh": "TTSKY26c 截止投稿，收录 242 个设计",
+                  "en": "TTSKY26c closes with 242 designs"
+                },
+                "summary": {
+                  "zh": "这一批从 5 月 26 日开始征集。CI-2609 批次表中的 242 个设计与公开项目索引相符。",
+                  "en": "The call opened on May 26. The public project index matches the register’s count of 242 designs for this run on CI-2609."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-09-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttsky26c",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26c-directory",
+                  "ttsky26c-json"
+                ]
+              },
+              {
+                "id": "ttihp26b-closes",
+                "title": {
+                  "zh": "TTIHP26b 截止投稿，收录 123 个设计",
+                  "en": "TTIHP26b closes with 123 designs"
+                },
+                "summary": {
+                  "zh": "这一批于 7 月 27 日开放。Tiny Tapeout 在 10 月 5 日的回顾中确认，123 个项目提交到 IHP-2609。",
+                  "en": "The call opened on July 27. In an October 5 update, Tiny Tapeout confirmed that 123 projects went to IHP-2609."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-09-21",
+                "entity": "tiny-platform",
+                "shuttle": "ttihp26b",
+                "sources": [
+                  "shuttle-list",
+                  "ttihp26b-directory",
+                  "ttihp26b-json",
+                  "ttihp26b-post"
+                ]
+              },
+              {
+                "id": "ttsky26d-closes",
+                "title": {
+                  "zh": "TTSKY26d 截止投稿，收录 286 个设计",
+                  "en": "TTSKY26d closes with 286 designs"
+                },
+                "summary": {
+                  "zh": "这一批从 9 月 22 日开始征集，与 11 月才开放的 TTSKY26e 同日截止。两批共用 CI-2612。",
+                  "en": "Submissions opened on September 22 and closed on the same day as TTSKY26e, which opened in November. Both used CI-2612."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-11-30",
+                "entity": "tiny-platform",
+                "shuttle": "ttsky26d",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26d-directory",
+                  "ttsky26d-json",
+                  "ttsky26de-post"
+                ]
+              },
+              {
+                "id": "ttsky26e-closes",
+                "title": {
+                  "zh": "TTSKY26e 截止投稿，收录 211 个设计",
+                  "en": "TTSKY26e closes with 211 designs"
+                },
+                "summary": {
+                  "zh": "11 月 5 日开放的这次征集有独立的设计索引。Tiny Tapeout 在 12 月 2 日发帖确认两批征集都已结束。",
+                  "en": "This call opened on November 5 and has its own design index. On December 2, Tiny Tapeout confirmed the close of both calls on the shuttle."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-11-30",
+                "entity": "tiny-platform",
+                "shuttle": "ttsky26e",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26e-directory",
+                  "ttsky26e-json",
+                  "ttsky26de-post"
+                ]
+              },
+              {
+                "id": "ttgf26c-closes",
+                "title": {
+                  "zh": "TTGF26c 截止投稿，收录 76 个设计",
+                  "en": "TTGF26c closes with 76 designs"
+                },
+                "summary": {
+                  "zh": "这一批于 9 月 22 日开放。官方目录将它和同日截止的另外四批分别列在 w.s Run #3 下。",
+                  "en": "The call opened on September 22. The register lists it separately from four other runs with the same deadline on w.s Run #3."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttgf26c",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26c-directory",
+                  "ttgf26c-json"
+                ]
+              },
+              {
+                "id": "ttgf26d-closes",
+                "title": {
+                  "zh": "TTGF26d 截止投稿，收录 156 个设计",
+                  "en": "TTGF26d closes with 156 designs"
+                },
+                "summary": {
+                  "zh": "TTGF26d 比 TTGF26c 晚一天开放，均在 12 月 7 日截止。两个目录分别列出 156 个和 76 个设计。",
+                  "en": "TTGF26d opened a day after TTGF26c. Both closed on December 7, with 156 and 76 designs in their respective indexes."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttgf26d",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26d-directory",
+                  "ttgf26d-json"
+                ]
+              },
+              {
+                "id": "ttgf26e-closes",
+                "title": {
+                  "zh": "TTGF26e 截止投稿，收录 140 个设计",
+                  "en": "TTGF26e closes with 140 designs"
+                },
+                "summary": {
+                  "zh": "这次征集与 TTGF26f 都在 11 月 27 日开放。两个项目索引中，TTGF26e 单独列出 140 个设计。",
+                  "en": "This call and TTGF26f both opened on November 27. The separate index for TTGF26e lists 140 designs."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttgf26e",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26e-directory",
+                  "ttgf26e-json"
+                ]
+              },
+              {
+                "id": "ttgf26f-closes",
+                "title": {
+                  "zh": "TTGF26f 截止投稿，收录 174 个设计",
+                  "en": "TTGF26f closes with 174 designs"
+                },
+                "summary": {
+                  "zh": "这一批与 TTGF26e 的征集窗口相同，均为 11 月 27 日至 12 月 7 日。两个批次分别统计。",
+                  "en": "This run shared the November 27 to December 7 submission window with TTGF26e. The two counts are separate."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttgf26f",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26f-directory",
+                  "ttgf26f-json"
+                ]
+              },
+              {
+                "id": "ttboat26-closes",
+                "title": {
+                  "zh": "TTBOAT26 截止投稿，收录 39 个设计",
+                  "en": "TTBOAT26 closes with 39 designs"
+                },
+                "summary": {
+                  "zh": "BOAT 从 11 月 2 日开始征集，列入 w.s Run #3。Tiny Tapeout 于 12 月 14 日分享了项目目录。",
+                  "en": "The BOAT call opened on November 2 as part of w.s Run #3. Tiny Tapeout shared the project directory on December 14."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-07",
+                "entity": "tiny-platform",
+                "shuttle": "ttboat26",
+                "sources": [
+                  "shuttle-list",
+                  "ttboat26-directory",
+                  "ttboat26-json",
+                  "ttboat26-post"
+                ]
+              },
+              {
+                "id": "ttgf26g-closes",
+                "title": {
+                  "zh": "TTGF26g 截止投稿，收录 135 个设计",
+                  "en": "TTGF26g closes with 135 designs"
+                },
+                "summary": {
+                  "zh": "TTGF26g 在同一班车上另外五批截止的当天开放，征集窗口为 12 月 7 日至 11 日。",
+                  "en": "TTGF26g opened on the day five other calls on the shuttle closed. Its submission window ran from December 7 to 11."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2026-12-11",
+                "entity": "tiny-platform",
+                "shuttle": "ttgf26g",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26g-directory",
+                  "ttgf26g-json"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "ttihp26b-update",
+                "title": {
+                  "zh": "Tiny Tapeout 确认 IHP-2609 收到 123 个项目",
+                  "en": "Tiny Tapeout confirms 123 submissions to IHP-2609"
+                },
+                "summary": {
+                  "zh": "团队在征集结束两周后公布投稿数量，并确认截止日为 9 月 21 日。",
+                  "en": "Two weeks after the call closed, the team reported the submission count and confirmed the September 21 deadline."
+                },
+                "source": "ttihp26b-post",
+                "events": [
+                  "ttihp26b-closes"
+                ]
+              },
+              {
+                "id": "ttsky26de-update",
+                "title": {
+                  "zh": "两批 SkyWater 投稿在同一天截止",
+                  "en": "Two SkyWater calls close on the same day"
+                },
+                "summary": {
+                  "zh": "团队称 TTSKY26d 与 TTSKY26e 是当年采用 SkyWater 工艺的第四批和第五批。",
+                  "en": "The team described TTSKY26d and TTSKY26e as its fourth and fifth SkyWater runs of the year."
+                },
+                "source": "ttsky26de-post",
+                "events": [
+                  "ttsky26d-closes",
+                  "ttsky26e-closes"
+                ]
+              },
+              {
+                "id": "ttboat26-update",
+                "title": {
+                  "zh": "Tiny Tapeout 分享 BOAT 设计目录",
+                  "en": "Tiny Tapeout shares the BOAT design directory"
+                },
+                "summary": {
+                  "zh": "团队在征集结束一周后分享了设计列表。公开项目索引列出 39 个设计。",
+                  "en": "The team shared the catalog a week after submissions closed. The public index lists 39 designs."
+                },
+                "source": "ttboat26-post",
+                "events": [
+                  "ttboat26-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ci-2609",
+                "name": "CI-2609",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "ttsky26c",
+                "name": "TTSKY26c",
+                "parent": "ci-2609",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26c-directory",
+                  "ttsky26c-json"
+                ]
+              },
+              {
+                "id": "ihp-2609",
+                "name": "IHP-2609",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "ttihp26b",
+                "name": "TTIHP26b",
+                "parent": "ihp-2609",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttihp26b-directory",
+                  "ttihp26b-json"
+                ]
+              },
+              {
+                "id": "ci-2612",
+                "name": "CI-2612",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "ttsky26d",
+                "name": "TTSKY26d",
+                "parent": "ci-2612",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26d-directory",
+                  "ttsky26d-json"
+                ]
+              },
+              {
+                "id": "ttsky26e",
+                "name": "TTSKY26e",
+                "parent": "ci-2612",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26e-directory",
+                  "ttsky26e-json"
+                ]
+              },
+              {
+                "id": "ws-run-3",
+                "name": "w.s Run #3",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "ttgf26c",
+                "name": "TTGF26c",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26c-directory",
+                  "ttgf26c-json"
+                ]
+              },
+              {
+                "id": "ttgf26d",
+                "name": "TTGF26d",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26d-directory",
+                  "ttgf26d-json"
+                ]
+              },
+              {
+                "id": "ttgf26e",
+                "name": "TTGF26e",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26e-directory",
+                  "ttgf26e-json"
+                ]
+              },
+              {
+                "id": "ttgf26f",
+                "name": "TTGF26f",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26f-directory",
+                  "ttgf26f-json"
+                ]
+              },
+              {
+                "id": "ttboat26",
+                "name": "TTBOAT26",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttboat26-directory",
+                  "ttboat26-json"
+                ]
+              },
+              {
+                "id": "ttgf26g",
+                "name": "TTGF26g",
+                "parent": "ws-run-3",
+                "status": "submitted",
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26g-directory",
+                  "ttgf26g-json"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "ttsky26c-projects",
+                "shuttle": "ttsky26c",
+                "measure": "submitted-projects",
+                "value": 242,
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26c-json"
+                ]
+              },
+              {
+                "id": "ttihp26b-projects",
+                "shuttle": "ttihp26b",
+                "measure": "submitted-projects",
+                "value": 123,
+                "sources": [
+                  "shuttle-list",
+                  "ttihp26b-json"
+                ]
+              },
+              {
+                "id": "ttsky26d-projects",
+                "shuttle": "ttsky26d",
+                "measure": "submitted-projects",
+                "value": 286,
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26d-json"
+                ]
+              },
+              {
+                "id": "ttsky26e-projects",
+                "shuttle": "ttsky26e",
+                "measure": "submitted-projects",
+                "value": 211,
+                "sources": [
+                  "shuttle-list",
+                  "ttsky26e-json"
+                ]
+              },
+              {
+                "id": "ttgf26c-projects",
+                "shuttle": "ttgf26c",
+                "measure": "submitted-projects",
+                "value": 76,
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26c-json"
+                ]
+              },
+              {
+                "id": "ttgf26d-projects",
+                "shuttle": "ttgf26d",
+                "measure": "submitted-projects",
+                "value": 156,
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26d-json"
+                ]
+              },
+              {
+                "id": "ttgf26e-projects",
+                "shuttle": "ttgf26e",
+                "measure": "submitted-projects",
+                "value": 140,
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26e-json"
+                ]
+              },
+              {
+                "id": "ttgf26f-projects",
+                "shuttle": "ttgf26f",
+                "measure": "submitted-projects",
+                "value": 174,
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26f-json"
+                ]
+              },
+              {
+                "id": "ttboat26-projects",
+                "shuttle": "ttboat26",
+                "measure": "submitted-projects",
+                "value": 39,
+                "sources": [
+                  "shuttle-list",
+                  "ttboat26-json"
+                ]
+              },
+              {
+                "id": "ttgf26g-projects",
+                "shuttle": "ttgf26g",
+                "measure": "submitted-projects",
+                "value": 135,
+                "sources": [
+                  "shuttle-list",
+                  "ttgf26g-json"
+                ]
+              }
+            ],
+            "geography": []
+          },
+          "wiki": {
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "tiny-fall-shuttles",
+          "base": 0,
+          "versions": {
+            "facts": "8e544eba09431319f41287e865523ce77486562358a8d6c92d8aa3f38c80e69a",
+            "zh": "6cc78ea8a62329336728d472f46b2503202e6ed2ba10c1486b3b5c12b146c30e",
+            "en": "0073175f2b1bc094fecfbd4bd4e0b686b288407ea5d4b658e75f49af0522a2eb",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T03:19:11Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ttsky26c-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttsky26c-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttihp26b-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttihp26b-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttsky26d-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttsky26d-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttsky26e-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttsky26e-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26c-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26c-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26d-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26d-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26e-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26e-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26f-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26f-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttboat26-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttboat26-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26g-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf26g-json",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttihp26b-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/tinytapeout"
+            },
+            {
+              "id": "ttsky26de-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/tinytapeout"
+            },
+            {
+              "id": "ttboat26-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/tinytapeout"
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "B03 校样 e6b9bf00。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。对照 10 份项目索引、官方批次表和 3 条原帖，核实 1582 个设计，区分征集窗口、公告日、预计交付和实际制造。"
+        }
+      }
+    ],
+    "reason": "B03 校样 e6b9bf00 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "eaaa2f54872a174d066516c294b466c6f122b2c0bbf7064a7852a5d67a683278"
+}

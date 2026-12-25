@@ -356,4 +356,15 @@ export const previewLinks: Record<string, string[]> = {
   'ttgf26a': ['ttgf26a', 'ws-2606', 'ttgf26a-projects', 'ttgf26a-closes'],
   'ttgf26b': ['ttgf26b', 'ws-2606', 'ttgf26b-projects', 'ttgf26b-closes'],
   'ttgf0p3': ['ttgf0p3', 'ws-2606', 'ttgf0p3-projects', 'ttgf0p3-closes'],
+  // B03 · tiny-fall-shuttles
+  'ttsky26c': ['ttsky26c', 'ci-2609', 'ttsky26c-projects', 'ttsky26c-closes'],
+  'ttihp26b': ['ttihp26b', 'ihp-2609', 'ttihp26b-projects', 'ttihp26b-closes', 'ttihp26b-update'],
+  'ttsky26d': ['ttsky26d', 'ci-2612', 'ttsky26d-projects', 'ttsky26d-closes', 'ttsky26de-update'],
+  'ttsky26e': ['ttsky26e', 'ci-2612', 'ttsky26e-projects', 'ttsky26e-closes', 'ttsky26de-update'],
+  'ttgf26c': ['ttgf26c', 'ws-run-3', 'ttgf26c-projects', 'ttgf26c-closes'],
+  'ttgf26d': ['ttgf26d', 'ws-run-3', 'ttgf26d-projects', 'ttgf26d-closes'],
+  'ttgf26e': ['ttgf26e', 'ws-run-3', 'ttgf26e-projects', 'ttgf26e-closes'],
+  'ttgf26f': ['ttgf26f', 'ws-run-3', 'ttgf26f-projects', 'ttgf26f-closes'],
+  'ttboat26': ['ttboat26', 'ws-run-3', 'ttboat26-projects', 'ttboat26-closes', 'ttboat26-update'],
+  'ttgf26g': ['ttgf26g', 'ws-run-3', 'ttgf26g-projects', 'ttgf26g-closes'],
 };

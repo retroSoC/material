@@ -21,6 +21,7 @@
 | [A15](../editorial/reviews/silicon-in-use.json) | [18](../editorial/history/000018.json) | 11 | 3 | 9 | 5 | 13 | 466 |
 | [B01](../editorial/reviews/tiny-shuttle-records.json) | [19](../editorial/history/000019.json) | 15 | 0 | 10 | 5 | 12 | 451 |
 | [B02](../editorial/reviews/tiny-multi-process.json) | [20](../editorial/history/000020.json) | 13 | 0 | 12 | 0 | 15 | 438 |
+| [B03](../editorial/reviews/tiny-fall-shuttles.json) | [21](../editorial/history/000021.json) | 13 | 0 | 10 | 3 | 23 | 425 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -175,3 +176,11 @@
 - 第 60、157–159、163 行。[TTIHP0p2](https://tinytapeout.com/chips/ttihp0p2/) 与 [TTIHP25a](https://tinytapeout.com/chips/ttihp25a/) 共用 IHP-2504。前者是试验批次，后者的 547 个设计只计一次。
 - 第 160–162、164–168 行。按[官方批次表](https://tinytapeout.com/chips/)和各项目目录核对 12 批的征集日期、承载班车及设计数。TTSKY26b、TTGF26a、TTGF26b 另以项目索引复算。WS-2606 承载两个常规批次和一个试验批次。仅在分批资料明确工艺时写入工艺字段，预计交付时间未作回片依据。
 - 统计观察日为 2026-12-25。本批核对 12 个子批次与 8 个承载班车。设计数按子批次记录，承载班车不另计。
+
+## B03　Tiny Tapeout 批次与统计（3/3）
+
+校样 e6b9bf00 核对了 25 个出处。
+
+- 第 169–178 行。按[官方批次表](https://tinytapeout.com/chips/)逐一核对十个项目目录及对应的 JSON 索引。CI-2612 的两批分开计数。w.s Run #3 下六批中，五批于 12 月 7 日截止，TTGF26g 当天开放，12 月 11 日截止。
+- 第 1709、1718、1724 行。区分 IHP、SkyWater 和 BOAT 三条项目方公告与实际征集日期。TTIHP26b 原帖与当前总表的交付预估有变动，只采信一致的 9 月 21 日截止与 123 个项目。[BOAT 目录](https://tinytapeout.com/chips/ttboat26/)记录 39 个设计。
+- 统计观察日为 2026-12-25。本批核对 10 个子批次与 4 个承载班车。设计数按子批次记录，承载班车不另计。

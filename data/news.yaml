@@ -1125,3 +1125,27 @@
   summary:
     zh: "密歇根大学电气与计算机工程系介绍了本科生参加这项国际竞赛的成果。"
     en: "Michigan’s electrical and computer engineering department reported its undergraduate’s award in the inaugural international competition."
+
+- id: tt05-analog-test-news
+  source: "tt05-analog-test-post"
+  events: ["tt05-secret-analog", "tt05-analog-test"]
+  title: {"zh":"从 RALF 版图到 TT05 模拟测试","en":"From a RALF layout to analog testing on TT05"}
+  summary:
+    zh: "Venn 先介绍了两位设计者的模拟电路，随后分享实际测试视频。"
+    en: "Venn introduced the two designers’ analog circuit and then shared a video of the test."
+
+- id: analog-layout-book-news
+  source: "analog-layout-book-post"
+  events: ["analog-layout-book"]
+  title: {"zh":"从代码生成模拟版图的专著获得社区推荐","en":"Community post highlights a book on generating analog layouts from code"}
+  summary:
+    zh: "Grabinski 分享了 Jakob Ratschenberger 与 Harald Pretl 合著的《From Code to Chip》。"
+    en: "Grabinski shared From Code to Chip by Jakob Ratschenberger and Harald Pretl."
+
+- id: nunes-test-news
+  source: "nunes-test-post"
+  events: ["nunes-test"]
+  title: {"zh":"TT07 转换器演示模拟与数字电路如何配合","en":"A TT07 converter illustrates mixed-signal operation"}
+  summary:
+    zh: "数字逻辑通过二分搜索逐步逼近输入电平。演示没有给出转换精度的实测数据。"
+    en: "The digital logic uses a binary search to approach the input level. The demonstration provided no measured accuracy figures."

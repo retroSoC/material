@@ -26,6 +26,7 @@
 | [C02](../editorial/reviews/asian-design-teams.json) | [24](../editorial/history/000024.json) | 17 | 9 | 0 | 0 | 11 | 393 |
 | [C03](../editorial/reviews/european-chip-builders.json) | [25](../editorial/history/000025.json) | 14 | 9 | 0 | 0 | 18 | 379 |
 | [C04](../editorial/reviews/european-design-labs.json) | [27](../editorial/history/000027.json) | 14 | 11 | 0 | 0 | 8 | 365 |
+| [C05](../editorial/reviews/european-tools-education.json) | [28](../editorial/history/000028.json) | 15 | 10 | 0 | 0 | 10 | 350 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -219,3 +220,11 @@
 - 第 2016–2021 行。沿用 PULP 和 JKU 画廊条目。根据 [DTU 报道](https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop)列明两位组织者。[TinyWhisper](https://github.com/iic-jku/TinyWhisper/blob/main/README.md)采用项目仓库的四人署名和 SG13CMOS 工艺名称。
 - 第 2022–2026 行。[LibreLane 项目配置](https://github.com/librelane/librelane/blob/main/pyproject.toml)确认维护者。[SHaRC](https://sheffield-chip-design-team.github.io/SHaRC/) 的项目进度以团队当时的投稿记录为限。TinyQV、FABulous 和 SDR 复用既有项目证据，不新增流片数量。
 - 第 2027–2029 行。[Coriolis 仓库](https://github.com/lip6/coriolis)说明数据库、布局与布线功能。lowRISC 采用 Google 项目公告与联盟报告，IHP 免费班车沿用已有条目。
+
+## C05　欧洲人物与组织（3/3）
+
+校样 d5ffcafc 核对了 25 个出处。
+
+- 第 2031、2033–2040 行。核对[语言论文](https://spade-lang.org/fpl2022.pdf)、[巴塞罗那活动](https://tinytapeout.com/news/bsc-workshop/)和高校课程。64 人指参加者。MOSbius 读出电路仅为提案。TROPIC01 的审计边界沿用原条目。
+- 第 2041、2097、2099 行。三处索引共用一个 Mohamed Gaber 条目。[FOSSi 团队页](https://fossi-foundation.org/about-us/core-team)、[Ciel 包配置](https://github.com/fossi-foundation/ciel/blob/main/pyproject.toml)与 [AUC 实验室](https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html)分别支持其维护工作、软件作者身份和项目贡献。AUC 保持独立条目。
+- 第 2042–2044 行。核实 Hazard3 作者。谢菲尔德、[KIT](https://www.kch.kit.edu/131.php) 与慕尼黑的教学活动分别关联。EPFL 以 [AION 全文](https://arxiv.org/pdf/2612.07261)的单位署名为据。

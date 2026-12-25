@@ -1,0 +1,660 @@
+{
+  "sequence": 52,
+  "previous": "0b70993f00ba7c725bd4d59d699e941480291dc4ea6e591dc6bbc19955f8afb4",
+  "createdAt": "2026-12-25T13:19:44.218Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "remaining-catalog-evidence",
+          "data": {
+            "sources": [
+              {
+                "id": "tt03-projects-list",
+                "name": {
+                  "zh": "TT03 项目与新增投稿",
+                  "en": "TT03 catalog and new submissions"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt03/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "149"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt03-recap",
+                "name": {
+                  "zh": "TT03 截止与复用设计回顾",
+                  "en": "TT03 close and reuse report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt03-closes/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-04-25",
+                "lines": [
+                  "149"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt08-projects-list",
+                "name": {
+                  "zh": "TT08 批次与项目资料",
+                  "en": "TT08 run and project catalog"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt08/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "154"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "gilbert-design",
+                "name": {
+                  "zh": "TT07 吉尔伯特混频器设计仓库",
+                  "en": "TT07 Gilbert mixer design repository"
+                },
+                "author": "Kolos Koblasz",
+                "url": "https://github.com/KolosKoblasz/tt07-mixer",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1019-1021",
+                  "2032"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "tt07-gilbert",
+                "name": {
+                  "zh": "TT07 项目 233 的吉尔伯特混频器",
+                  "en": "Gilbert mixer in TT07 project 233"
+                },
+                "author": "Kolos Koblasz · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt07/tt_um_KolosKoblasz_mixer",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sdr-hackaday",
+                "name": {
+                  "zh": "Hackaday 报道两颗 Tiny Tapeout 芯片组成的接收机",
+                  "en": "Hackaday covers a receiver built from two Tiny Tapeout chips"
+                },
+                "author": "Jenny List · Hackaday",
+                "url": "https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-02-11",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "shakti-chips",
+                "name": {
+                  "zh": "SHAKTI 芯片与工艺信息",
+                  "en": "SHAKTI chip and process records"
+                },
+                "author": "IIT Madras",
+                "url": "https://shakti.org.in/tapeout.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1983"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "coriolis-lip6",
+                "name": {
+                  "zh": "LIP6 的 Coriolis 设计工具",
+                  "en": "The Coriolis design tool at LIP6"
+                },
+                "author": "LIP6",
+                "url": "https://github.com/lip6/coriolis",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2027"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-authors",
+                "name": {
+                  "zh": "LibreLane 与 OpenLane 开发者名单",
+                  "en": "LibreLane and OpenLane developer credits"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane/blob/main/Authors.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2096"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cf-merge-dates",
+                "name": {
+                  "zh": "ChipFoundry 更新 2026 年班车安排",
+                  "en": "ChipFoundry updates its 2026 shuttle schedule"
+                },
+                "author": "ChipFoundry",
+                "authorUrl": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "url": "https://www.linkedin.com/posts/chipfoundry_chipignite-semiconductor-tapeout-activity-7401491798948536320-pngS",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-02",
+                "lines": [
+                  "1361-1363"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "kolos-koblasz",
+                "name": {
+                  "zh": "Kolos Koblasz",
+                  "en": "Kolos Koblasz"
+                },
+                "intro": {
+                  "zh": "Kolos Koblasz 为 Tiny Tapeout 7 设计了一款用于上变频与下变频的吉尔伯特混频器。",
+                  "en": "Kolos Koblasz designed a Gilbert mixer for upconversion and downconversion on Tiny Tapeout 7."
+                },
+                "aliases": [
+                  "Gilbert Mixer",
+                  "TT07 233"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt07-gilbert",
+                  "sdr-hackaday",
+                  "gilbert-design"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "shakti-iris",
+                "name": {
+                  "zh": "SHAKTI IRIS-LV",
+                  "en": "SHAKTI IRIS-LV"
+                },
+                "intro": {
+                  "zh": "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。",
+                  "en": "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
+                },
+                "aliases": [
+                  "IRIS-LV",
+                  "IIT Madras",
+                  "SHAKTI C-Class"
+                ],
+                "kind": "project",
+                "sources": [
+                  "shakti-chips"
+                ]
+              },
+              {
+                "id": "coriolis",
+                "name": {
+                  "zh": "Coriolis 物理设计工具",
+                  "en": "Coriolis physical design tools"
+                },
+                "intro": {
+                  "zh": "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。",
+                  "en": "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
+                },
+                "aliases": [
+                  "LIP6",
+                  "Coriolis"
+                ],
+                "kind": "project",
+                "sources": [
+                  "coriolis-lip6"
+                ]
+              },
+              {
+                "id": "mohamed-shalan",
+                "name": {
+                  "zh": "Mohamed Shalan",
+                  "en": "Mohamed Shalan"
+                },
+                "intro": {
+                  "zh": "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。",
+                  "en": "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
+                },
+                "aliases": [
+                  "OpenLane 2.0",
+                  "AUC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "librelane-authors",
+                  "auc-lab"
+                ]
+              },
+              {
+                "id": "chipfoundry",
+                "name": {
+                  "zh": "ChipFoundry",
+                  "en": "ChipFoundry"
+                },
+                "intro": {
+                  "zh": "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。",
+                  "en": "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
+                },
+                "aliases": [
+                  "Umbralogic Technologies"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt03-closes",
+                "title": {
+                  "zh": "TT03 截止投稿，收到 100 个新项目",
+                  "en": "TT03 closes with 100 new submissions"
+                },
+                "summary": {
+                  "zh": "项目方另从 TT02 复用 149 个设计，合计 249 个。总表把截止日列为 4 月 23 日，项目页则列为 4 月 24 日，时间线只记到月。",
+                  "en": "The team reused 149 designs from TT02 for a total of 249. The register gives April 23 as the closing date and the project page gives April 24. The timeline records only the month."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2023-04",
+                "entity": "tiny-platform",
+                "shuttle": "tt03",
+                "sources": [
+                  "shuttle-list",
+                  "tt03-projects-list",
+                  "tt03-recap"
+                ]
+              },
+              {
+                "id": "tt08-closes",
+                "title": {
+                  "zh": "TT08 截止投稿，批次表列出 135 个设计",
+                  "en": "TT08 closes with 135 designs in the register"
+                },
+                "summary": {
+                  "zh": "TT08 于 6 月 10 日开放，通过 SkyWater 130 nm 的 chipIgnite 班车提交。项目页记录芯片于 2025 年 9 月到货。",
+                  "en": "TT08 opened on June 10 and went to a chipIgnite run on SkyWater’s 130 nm process. The project page reports that chips arrived in September 2025."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2024-09-06",
+                "entity": "tiny-platform",
+                "shuttle": "tt08",
+                "sources": [
+                  "shuttle-list",
+                  "tt08-projects-list"
+                ]
+              },
+              {
+                "id": "chipignite-q2-update",
+                "title": {
+                  "zh": "ChipFoundry 计划合并两个 chipIgnite 班次",
+                  "en": "ChipFoundry plans to consolidate two chipIgnite runs"
+                },
+                "summary": {
+                  "zh": "团队当时计划将 2026 年 4 月 7 日和 6 月 6 日的两个班次合并为 5 月 13 日一班。",
+                  "en": "The team proposed replacing the April 7 and June 6 slots in 2026 with a single run on May 13."
+                },
+                "kind": "plan",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2025-12-02",
+                "entity": "chipfoundry",
+                "sources": [
+                  "cf-merge-dates"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt03-selection-news",
+                "title": {
+                  "zh": "TT03 如何将 100 份新投稿扩展到 249 个设计",
+                  "en": "How TT03 combined 100 submissions with earlier designs"
+                },
+                "summary": {
+                  "zh": "主办方用 TT02 的 149 个设计填充剩余空间。投稿指标只计这一轮收到的 100 个项目。",
+                  "en": "The organizers filled remaining space with 149 TT02 designs. The submission metric counts only the 100 new projects on this run."
+                },
+                "source": "tt03-recap",
+                "events": [
+                  "tt03-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ci-2304c",
+                "name": "CI-2304C",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt03",
+                "name": "TT03",
+                "parent": "ci-2304c",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt03-projects-list"
+                ]
+              },
+              {
+                "id": "ci-2409",
+                "name": "CI-2409",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt08",
+                "name": "TT08",
+                "parent": "ci-2409",
+                "status": "submitted",
+                "process": "SKY130",
+                "sources": [
+                  "shuttle-list",
+                  "tt08-projects-list"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt03-projects",
+                "shuttle": "tt03",
+                "measure": "submitted-projects",
+                "value": 100,
+                "sources": [
+                  "shuttle-list",
+                  "tt03-recap"
+                ]
+              },
+              {
+                "id": "tt08-projects",
+                "shuttle": "tt08",
+                "measure": "submitted-projects",
+                "value": 135,
+                "sources": [
+                  "shuttle-list",
+                  "tt08-projects-list"
+                ]
+              }
+            ],
+            "geography": []
+          },
+          "wiki": {
+            "kolos-koblasz": {
+              "zh": "项目 233 的混频器后来用于软件定义无线电演示。Sylvain Munaut 把它与另一批芯片上的模数转换器连接起来，使用计算机处理信号。",
+              "en": "The mixer in project 233 later featured in a software-defined radio demonstration. Sylvain Munaut paired it with an ADC on a different chip run and processed the signal on a computer."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "shakti-iris": {
+              "zh": "项目记录将内核列为五级顺序执行设计，采用 RV64IMAFC 指令集。芯片由 SCL 使用 180 nm CMOS 工艺制造。",
+              "en": "The project documents a five-stage, in-order core implementing RV64IMAFC. SCL manufactured the chip on a 180 nm CMOS process."
+            },
+            "coriolis": {
+              "zh": "布局负责确定电路单元的位置，布线负责连接它们。Coriolis 将这两个阶段所需的工具与底层设计数据库放在同一个项目中。",
+              "en": "Placement determines where circuit cells go and routing connects them. Coriolis brings tools for both stages together with the underlying design database."
+            },
+            "mohamed-shalan": {
+              "zh": "项目的贡献者名单区分了 OpenLane 和后续的 LibreLane。开罗美国大学开源硬件实验室还将 Shalan 列为开源可测试性设计工具 Fault 论文的作者之一。",
+              "en": "The contributor list distinguishes OpenLane and its successor LibreLane. The AUC Open Source Hardware Lab also credits Shalan as a coauthor of a paper on Fault, an open design-for-test tool."
+            },
+            "chipfoundry": {
+              "zh": "ChipFoundry 的收购公告列出 15 项已授权专利和 3 项仍在申请的专利。两组数字对应不同法律状态，不能合并成已获授权的数量。",
+              "en": "ChipFoundry listed 15 issued patents and three pending applications in its acquisition announcement. Only the first group counts as issued patents."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "remaining-catalog-evidence",
+          "base": 0,
+          "versions": {
+            "facts": "c171c6e0b2a8c86df19a1645df7c854ef7fa0be4918a10fa856baa7fee3b5268",
+            "zh": "e4151eb77972be08dec035bed620a3944b728d34308f2411fc6a3057e4cf6985",
+            "en": "20414aefee1c6ce03daaa95e7edeebfa145a786a898882c65582191a57063d4d",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T13:19:34Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt03-projects-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt03-recap",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt08-projects-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gilbert-design",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt07-gilbert",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sdr-hackaday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shakti-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "coriolis-lip6",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cf-merge-dates",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
+            }
+          ],
+          "reason": "E02 校样 a56b1545。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 9 行。TT03 只计新投稿，截止日保留到月份，TT08 采用官方目录和总表印证的日期。未推断国籍、账号归属或无资料支持的年份，原始空缺与标记保留。"
+        }
+      }
+    ],
+    "reason": "E02 校样 a56b1545 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "9ee7316c943a6634cc085d1dc60fad1c40bfa7b4d80e7624054015072214a9e7"
+}

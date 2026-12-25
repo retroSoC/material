@@ -769,4 +769,13 @@ export const previewLinks: Record<string, string[]> = {
   'item-7dc1186bcc50efe0': ['ufjf-pixel-semic'],
   'item-49b9bf273c4fbbec': ['r2g-license-note'],
   'item-742b7dbc596e3063': ['umsa-bootcamp'],
+  // E02 · remaining-catalog-evidence
+  'tt03': ['tt03', 'tt03-projects', 'ci-2304c', 'tt03-closes', 'tt03-selection-news'],
+  'tt08': ['tt08', 'tt08-projects', 'ci-2409', 'tt08-closes'],
+  'item-ae42adbb6a398589': ['shakti-iris'],
+  'item-bbe60a467692f78c': ['coriolis'],
+  'item-41030738dc525fac': ['mohamed-shalan'],
+  'item-5c846bad3e727ba7': ['kolos-koblasz'],
+  'profile-e14d76bffd9d0ee4': ['kolos-koblasz'],
+  'org-chipfoundry': ['chipfoundry', 'chipignite-q2-update'],
 };

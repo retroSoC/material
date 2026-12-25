@@ -171,3 +171,15 @@
   shuttle: "ttgf26g"
   value: 135
   sources: ["shuttle-list", "ttgf26g-json"]
+
+- id: tt03-projects
+  shuttle: "tt03"
+  measure: "submitted-projects"
+  value: 100
+  sources: ["shuttle-list", "tt03-recap"]
+
+- id: tt08-projects
+  shuttle: "tt08"
+  measure: "submitted-projects"
+  value: 135
+  sources: ["shuttle-list", "tt08-projects-list"]

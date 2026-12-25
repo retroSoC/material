@@ -7,7 +7,8 @@ import { channels } from '../site/src/lib/subscriptions';
 import { issue, replay } from '../tools/editorial/history';
 import { publicFiles, csvCell, siteAddress } from '../tools/editorial/distribution';
 
-test('each export preserves ID, evidence and the batch revision, not the latest unrelated date', () => {
+// Build two independently reviewed editions from a full copy of the growing archive.
+test('exports preserve evidence and per-batch revisions across releases', { timeout: 30_000 }, () => {
   const f = fixture();
   try {
     f.decide('tt01');

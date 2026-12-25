@@ -1,0 +1,818 @@
+{
+  "sequence": 51,
+  "previous": "87f8dec0e5df95ed0e990b3a2c9c5b59862dfb9aa81471d12494ce66bcc458a5",
+  "createdAt": "2026-12-25T12:54:21.535Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "reconciled-reports",
+          "data": {
+            "sources": [
+              {
+                "id": "ecos-first-recap",
+                "name": {
+                  "zh": "ECOS 回顾首批征集与版图提交",
+                  "en": "ECOS recalls its first call and layout submission"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2059598128500920524",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-05-27",
+                "lines": [
+                  "67",
+                  "75",
+                  "119",
+                  "1421-1423"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipathon-2025-files",
+                "name": {
+                  "zh": "2025 年 Chipathon 竞赛资料",
+                  "en": "Resources for the 2025 Chipathon"
+                },
+                "author": "IEEE SSCS",
+                "url": "https://github.com/sscs-ose/sscs-chipathon-2025",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025",
+                "lines": [
+                  "73",
+                  "1340-1342"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ufjf-semic",
+                "name": {
+                  "zh": "Teixeira 回顾 UFJF 的像素研究",
+                  "en": "Teixeira on the UFJF pixel study"
+                },
+                "author": "Estevao Teixeira",
+                "authorUrl": "https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf",
+                "url": "https://pt.linkedin.com/posts/estevao-teixeira-87797972_sky130-opensource-integratedcircuits-activity-7272243311443128320-r4Ru",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "1098-1100"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "scl-faq",
+                "name": {
+                  "zh": "eChipHub 与 SCL 多项目晶圆常见问题",
+                  "en": "FAQ for the eChipHub–SCL multi-project wafer program"
+                },
+                "author": "eChipHub",
+                "url": "https://verify.echiphub.in/faq",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "87",
+                  "1541-1543"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "scl-sharing",
+                "name": {
+                  "zh": "ISHI 会分享 SCL 班车资料",
+                  "en": "ISHI-KAI shares the SCL program"
+                },
+                "author": "@Ishi_Kai_ASIC",
+                "authorUrl": "https://x.com/Ishi_Kai_ASIC",
+                "url": "https://x.com/Ishi_Kai_ASIC/status/2129573768880402722",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-06",
+                "lines": [
+                  "1547-1549"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "r2g-community-note",
+                "name": {
+                  "zh": "社区介绍 R2G 工具链",
+                  "en": "Community overview of R2G tooling"
+                },
+                "author": "@elvismei627",
+                "authorUrl": "https://x.com/elvismei627",
+                "url": "https://x.com/elvismei627/status/2134681063548981305",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-21",
+                "lines": [
+                  "1762-1764"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "r2g-license",
+                "name": {
+                  "zh": "R2G 项目与许可证元数据",
+                  "en": "R2G repository and licensing metadata"
+                },
+                "author": "GitHub",
+                "url": "https://api.github.com/repos/ShenShan123/r2g-skills",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1762-1764"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ecos-results",
+                "name": {
+                  "zh": "ECOS 首轮 55 nm 流片测试结果",
+                  "en": "ECOS reports results from its first 55 nm run"
+                },
+                "author": "ECOS Open Silicon",
+                "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1448-1450"
+                ]
+              },
+              {
+                "id": "pico-timeline",
+                "name": {
+                  "zh": "IEEE SSCS 的 PICO 活动时间线",
+                  "en": "IEEE SSCS timeline of PICO activities"
+                },
+                "author": "IEEE Solid-State Circuits Society",
+                "url": "https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "36",
+                  "479-481",
+                  "125",
+                  "126"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "itb-team",
+                "name": {
+                  "zh": "万隆理工学院介绍模拟电路设计团队",
+                  "en": "ITB profiles its analog design team"
+                },
+                "author": "Institut Teknologi Bandung",
+                "url": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1989"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "genyz-recap",
+                "name": {
+                  "zh": "Abdillah Aziz 回顾 PICO Chipathon",
+                  "en": "Abdillah Aziz looks back on the PICO Chipathon"
+                },
+                "author": "Abdillah Aziz",
+                "authorUrl": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/",
+                "url": "https://www.linkedin.com/posts/abdillahaziz_ieee-sscs-pico-chipathon-2025-personal-activity-7410239597269454848-mx_w",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "1989"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "echiphub-report",
+                "name": {
+                  "zh": "印度电子与信息技术部年度回顾中的 eChipHub",
+                  "en": "eChipHub in India’s electronics and IT year-end review"
+                },
+                "author": "Press Information Bureau · India",
+                "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353332&lang=1&reg=3",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1979"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ufjf-pixel",
+                "name": {
+                  "zh": "利用开放 SKY130 工艺研究三晶体管像素",
+                  "en": "Studying three-transistor pixels with open SKY130 models"
+                },
+                "author": "Estêvão Coelho Teixeira et al.",
+                "url": "https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024",
+                "lines": [
+                  "2071"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "r2g-repo",
+                "name": {
+                  "zh": "R2GSkills 项目的 OpenROAD 支持",
+                  "en": "OpenROAD support in the R2GSkills project"
+                },
+                "author": "ShenShan123",
+                "url": "https://github.com/ShenShan123/r2g-skills",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1454-1456"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "bolivia-bootcamp",
+                "name": {
+                  "zh": "IEEE 玻利维亚芯片设计训练营记录",
+                  "en": "IEEE record of the chip design bootcamp in Bolivia"
+                },
+                "author": "IEEE CASS UMSA",
+                "url": "https://events.vtools.ieee.org/m/573960",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2073"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ecos",
+                "name": {
+                  "zh": "ECOS 开源芯片社区",
+                  "en": "ECOS Open Silicon"
+                },
+                "intro": {
+                  "zh": "ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。",
+                  "en": "ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests."
+                },
+                "aliases": [
+                  "ECOS",
+                  "ECOS Open Silicon"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "ieee-sscs",
+                "name": {
+                  "zh": "IEEE 固态电路学会",
+                  "en": "IEEE Solid-State Circuits Society"
+                },
+                "intro": {
+                  "zh": "IEEE 固态电路学会通过 PICO 项目提供开放芯片设计实践机会。",
+                  "en": "The IEEE Solid-State Circuits Society supports open chip design through its PICO program."
+                },
+                "aliases": [
+                  "SSCS",
+                  "@SSCSociety"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "pico-timeline"
+                ]
+              },
+              {
+                "id": "abdillah-aziz",
+                "name": {
+                  "zh": "Abdillah Aziz",
+                  "en": "Abdillah Aziz"
+                },
+                "intro": {
+                  "zh": "Abdillah Aziz 记录了印度尼西亚团队参加 2025 年 IEEE SSCS PICO Chipathon 的过程。",
+                  "en": "Abdillah Aziz documented Indonesian teams’ participation in the 2025 IEEE SSCS PICO Chipathon."
+                },
+                "aliases": [
+                  "GenYZ",
+                  "ITB"
+                ],
+                "kind": "person",
+                "sources": [
+                  "itb-team",
+                  "genyz-recap"
+                ]
+              },
+              {
+                "id": "echiphub-scl",
+                "name": {
+                  "zh": "eChipHub 与 SCL",
+                  "en": "eChipHub and SCL"
+                },
+                "intro": {
+                  "zh": "印度 SCL 通过 NIELIT 的 eChipHub 平台提供两套开放工艺设计套件。",
+                  "en": "India’s SCL distributes two open process design kits through NIELIT’s eChipHub platform."
+                },
+                "aliases": [
+                  "eChipHub",
+                  "NIELIT",
+                  "Semi-Conductor Laboratory"
+                ],
+                "kind": "project",
+                "sources": [
+                  "echiphub-report"
+                ]
+              },
+              {
+                "id": "ufjf-pixel-study",
+                "name": {
+                  "zh": "UFJF 三晶体管像素研究",
+                  "en": "Three-transistor pixel research at UFJF"
+                },
+                "intro": {
+                  "zh": "Estêvão Coelho Teixeira 等人使用开放的 SKY130 工艺资料研究有源像素的读出电路。",
+                  "en": "Estêvão Coelho Teixeira and colleagues used open SKY130 process data to study active pixel readout circuits."
+                },
+                "aliases": [
+                  "Estêvão Coelho Teixeira",
+                  "3T-APS",
+                  "Estevao Teixeira"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ufjf-pixel"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "umsa-bootcamp",
+                "name": {
+                  "zh": "玻利维亚芯片设计训练营",
+                  "en": "Chip design bootcamp in Bolivia"
+                },
+                "intro": {
+                  "zh": "IEEE CASS 和 IEEE NANO 的 UMSA 学生分会与 K-Lab Bolivia 合作组织了 Tiny Tapeout 训练营。",
+                  "en": "The IEEE CASS and IEEE NANO student chapters at UMSA worked with K-Lab Bolivia on a Tiny Tapeout bootcamp."
+                },
+                "aliases": [
+                  "UMSA",
+                  "K-Lab Bolivia",
+                  "IEEE CASS UMSA"
+                ],
+                "kind": "project",
+                "sources": [
+                  "bolivia-bootcamp"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ufjf-pixel-semic",
+                "title": {
+                  "zh": "UFJF 像素研究入选研讨会现场报告",
+                  "en": "UFJF pixel study selected for an in-person presentation"
+                },
+                "summary": {
+                  "zh": "Teixeira 回顾，团队研究了不同 SKY130 器件模型下三晶体管有源像素的输出线性度，获选在 2024 年 SEMIC 研讨会上报告。",
+                  "en": "Teixeira reported that a study of three-transistor active pixel output linearity with different SKY130 device models was selected for presentation at SEMIC 2024."
+                },
+                "kind": "results",
+                "topics": [
+                  "pdk",
+                  "education"
+                ],
+                "on": "2024",
+                "entity": "ufjf-pixel-study",
+                "sources": [
+                  "ufjf-semic",
+                  "ufjf-pixel"
+                ]
+              },
+              {
+                "id": "chipathon-2025",
+                "title": {
+                  "zh": "Chipathon 以 Blocks & Bots 为年度主题",
+                  "en": "Chipathon adopts Blocks & Bots as its theme"
+                },
+                "summary": {
+                  "zh": "IEEE SSCS 竞赛将语言模型引入芯片设计实践。仓库收录 MOSbius、数字模块和 GLayout 模拟自动化等方向的资料。",
+                  "en": "The IEEE SSCS contest brought language models into chip design exercises. Its repository includes resources on MOSbius, digital building blocks and analog automation with GLayout."
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2025",
+                "entity": "ieee-sscs",
+                "sources": [
+                  "chipathon-2025-files"
+                ]
+              },
+              {
+                "id": "indonesia-eligibility",
+                "title": {
+                  "zh": "Abdillah Aziz 回顾印度尼西亚队伍的流片资格",
+                  "en": "Abdillah Aziz recounts eligibility for Indonesian teams"
+                },
+                "summary": {
+                  "zh": "据 Aziz 估计，约 300 名参加者中约有 50 人来自印度尼西亚。他称最终有 8 支队伍的 26 名印度尼西亚参加者取得流片资格。",
+                  "en": "Aziz estimated that about 50 of roughly 300 participants were from Indonesia. He reported that 26 Indonesian participants across eight teams qualified for tapeout."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "related": [
+                  "ieee-sscs"
+                ],
+                "on": "2025",
+                "entity": "abdillah-aziz",
+                "sources": [
+                  "genyz-recap",
+                  "chipathon-2025-files"
+                ]
+              },
+              {
+                "id": "ecos-first-opens",
+                "title": {
+                  "zh": "ECOS 开放首批流片申请",
+                  "en": "ECOS opens its first call for designs"
+                },
+                "summary": {
+                  "zh": "团队在后续回顾中将开放申请的时间记为 2025 年 9 月，未给出具体日期。",
+                  "en": "In a later account the team dated the call to September 2025 without specifying a day."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication"
+                ],
+                "on": "2025-09",
+                "entity": "ecos",
+                "sources": [
+                  "ecos-first-recap"
+                ]
+              },
+              {
+                "id": "ecos-first-gds",
+                "title": {
+                  "zh": "ECOS 向 ICsprout 提交首批 GDSII 版图",
+                  "en": "ECOS submits first GDSII layouts to ICsprout"
+                },
+                "summary": {
+                  "zh": "团队称这一批包括四款数字芯片、两款模拟芯片和若干锁相环与存储器测试芯片。提交回顾和后续测试报告的处理器核统计口径不同，独立设计总数尚未确认。",
+                  "en": "The team reported four digital chips, two analog chips and several PLL and memory test chips. The submission recap and later test report count processor cores differently. The number of distinct core designs remains unresolved."
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2026-01",
+                "entity": "ecos",
+                "sources": [
+                  "ecos-first-recap",
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "scl-shuttle-report",
+                "title": {
+                  "zh": "ISHI 会介绍印度 eChipHub 与 SCL 的共享流片计划",
+                  "en": "ISHI-KAI highlights India’s eChipHub–SCL shuttle"
+                },
+                "summary": {
+                  "zh": "官方问答列出 1.2 µm 和 0.8 µm 工艺，接受数字与模拟设计。这一天是社区介绍日期，计划的确切启动日仍待确认。",
+                  "en": "The official FAQ lists 1.2 µm and 0.8 µm processes and accepts digital and analog designs. This date marks the community post. The program’s exact launch date remains unconfirmed."
+                },
+                "kind": "release",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2026-12-06",
+                "entity": "echiphub-scl",
+                "sources": [
+                  "scl-faq",
+                  "scl-sharing",
+                  "echiphub-report"
+                ]
+              },
+              {
+                "id": "r2g-license-note",
+                "title": {
+                  "zh": "社区介绍 R2G 的物理设计流程",
+                  "en": "Community member describes the R2G physical design flow"
+                },
+                "summary": {
+                  "zh": "发帖者介绍了结合 OpenROAD 等工具的设计流程。仓库的 MIT 标记表示软件许可。帖子按新加坡时间记为 12 月 21 日，UTC 日期为 12 月 20 日。",
+                  "en": "The post describes a flow using OpenROAD and other tools. MIT denotes the repository’s software license. The post dates to December 21 in Singapore and December 20 in UTC."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-21",
+                "entity": "openroad",
+                "sources": [
+                  "r2g-community-note",
+                  "r2g-repo",
+                  "r2g-license"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "ecos-first-recap-news",
+                "title": {
+                  "zh": "ECOS 回顾首轮从征集到交付版图的进度",
+                  "en": "ECOS traces its first run from call to layout submission"
+                },
+                "summary": {
+                  "zh": "团队将 2025 年 9 月开放申请和 2026 年 1 月提交制造分开记录，后续测试资料另列。",
+                  "en": "The team distinguished the September 2025 call from the January 2026 submission for manufacture. Test reports followed separately."
+                },
+                "source": "ecos-first-recap",
+                "events": [
+                  "ecos-first-opens",
+                  "ecos-first-gds"
+                ]
+              },
+              {
+                "id": "scl-overview-news",
+                "title": {
+                  "zh": "数字与模拟设计均可申请 SCL 班车",
+                  "en": "SCL shuttle accepts both digital and analog designs"
+                },
+                "summary": {
+                  "zh": "社区分享了两种工艺的申请信息。官方问答列出的制造地点是莫哈利。",
+                  "en": "The community post highlighted two process options. The program FAQ identifies Mohali as the fabrication site."
+                },
+                "source": "scl-sharing",
+                "events": [
+                  "scl-shuttle-report"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "ecos": {
+              "zh": "在首轮社区流片中，ECOS 除了组织芯片设计和制造，还进行了封装后的测试与交付。报告对处理器、存储器和不同接口分别给出了实测情况。\n\n板级测试可以发现仿真阶段未暴露的问题。报告中披露的 UART 和 I²C 异常也保留在事件记录中。",
+              "en": "ECOS coordinated chip design and fabrication, then tested and distributed devices after packaging. Its first report describes separate results for processors, memory and interfaces.\n\nBoard testing can reveal issues that simulation misses. The event record preserves the UART and I²C issues noted in the report."
+            },
+            "ieee-sscs": {
+              "zh": "PICO 的活动包括 Chipathon 设计挑战和 Code-a-Chip 差旅资助。学会为两类活动分别提供项目资料和申请入口。",
+              "en": "PICO activities include the Chipathon design challenge and Code-a-Chip travel grants. The society provides separate resources and application channels for the two programs."
+            },
+            "abdillah-aziz": {
+              "zh": "据 Aziz 回顾，GenYZ 团队为脑电信号设计了使用斩波开关的仪表放大器，并以四通道为目标。他还区分了报名、提交提案与取得流片资格三个阶段。",
+              "en": "In his retrospective, Aziz described the GenYZ team’s work on an instrumentation amplifier with chopper switches for EEG signals. The team targeted four channels. He distinguished registration, proposal submission and eligibility for fabrication."
+            },
+            "echiphub-scl": {
+              "zh": "印度政府的年度回顾列出 1.2 µm 和 0.8 µm 两种工艺。报告称首轮多项目晶圆班车在三个月内收到 362 份设计投稿。该数字描述投稿量。",
+              "en": "India’s year-end review lists 1.2 µm and 0.8 µm processes. It reports 362 design submissions in three months for the first multi-project wafer run. This figure counts submissions."
+            },
+            "ufjf-pixel-study": {
+              "zh": "这项工作比较了三晶体管有源像素的不同配置。研究者从 SKY130 工艺提供的器件中选择不同的 MOS 晶体管模型，分析读出特性。",
+              "en": "The study compared configurations of three-transistor active pixels. The researchers selected different MOS transistor models available in SKY130 to examine readout behavior."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "umsa-bootcamp": {
+              "zh": "训练营以微芯片设计为主题。活动记录列出了课程安排，但没有明确标出举办年份。",
+              "en": "The bootcamp introduced microchip design. The event record lists a session schedule without specifying the year."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "reconciled-reports",
+          "base": 0,
+          "versions": {
+            "facts": "7d05bce950c8a87bbc88d9c936bbfe2dec2fbc8b463e81b8f34f3a486063f4a8",
+            "zh": "a3fc01c01a1c33642dfd5c0992fa8698a31d1cd74d9457760ac8c8508c3c241b",
+            "en": "5e88e281dbf5add7d0b097c0f9ac345ffc40bb93ebfc6e39f7301f3d278e7c01",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T12:54:11Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ecos-first-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            },
+            {
+              "id": "chipathon-2025-files",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ufjf-semic",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf"
+            },
+            {
+              "id": "scl-faq",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "scl-sharing",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+            },
+            {
+              "id": "r2g-community-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/elvismei627"
+            },
+            {
+              "id": "r2g-license",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-results",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pico-timeline",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "itb-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "genyz-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/"
+            },
+            {
+              "id": "echiphub-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ufjf-pixel",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "r2g-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "bolivia-bootcamp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "E01 校样 d2b9f2c3。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 15 行，14 行有效关联。第 1486 行的新加坡日期超出原采集范围，仅留档。未采纳 ECOS 核数合计、eChipHub 确切启动日、未证实的训练营年份及两条有争议的 LinkedIn 发布日期。保留原始冲突。"
+        }
+      }
+    ],
+    "reason": "E01 校样 d2b9f2c3 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "0b70993f00ba7c725bd4d59d699e941480291dc4ea6e591dc6bbc19955f8afb4"
+}

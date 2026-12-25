@@ -761,4 +761,12 @@ export const previewLinks: Record<string, string[]> = {
   'item-f215447b71c3f3c6': ['tokyo-workshop-announcement', 'tokyo-workshop-announcement-news'],
   'item-2787a15ee8ee5a10': ['kianv-dual-boot'],
   'item-16d8cef3e8f8004f': ['tropic-disclosure-discussion'],
+  // E01 · reconciled-reports
+  'ecos-first-opens': ['ecos-first-opens', 'ecos-first-recap-news'],
+  'ecos-first-gds': ['ecos-first-gds', 'ecos-first-recap-news'],
+  'chipathon-2025': ['chipathon-2025', 'indonesia-eligibility'],
+  'echiphub-scl': ['scl-shuttle-report', 'scl-overview-news'],
+  'item-7dc1186bcc50efe0': ['ufjf-pixel-semic'],
+  'item-49b9bf273c4fbbec': ['r2g-license-note'],
+  'item-742b7dbc596e3063': ['umsa-bootcamp'],
 };

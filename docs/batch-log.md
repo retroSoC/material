@@ -10,6 +10,7 @@
 | [A04](../editorial/reviews/open-processes.json) | [6](../editorial/history/000006.json) | 13 | 4 | 7 | 6 | 13 | 623 |
 | [A05](../editorial/reviews/measured-silicon.json) | [7](../editorial/history/000007.json) | 14 | 5 | 12 | 7 | 13 | 609 |
 | [A06](../editorial/reviews/shuttle-transitions.json) | [9](../editorial/history/000009.json) | 19 | 4 | 12 | 5 | 15 | 590 |
+| [A07](../editorial/reviews/shuttle-expansion.json) | [10](../editorial/history/000010.json) | 18 | 3 | 12 | 8 | 11 | 572 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -72,3 +73,12 @@
 - 第 59、1346 行及九条社区动态。按 [Tiny Tapeout 当时的公告](https://www.tinytapeout.com/news/efabless-shutsdown/)与[后续登记表](https://tinytapeout.com/chips/)区分暂停和取消。核对八个 X 帖子的公开作者链接与原文，以及一条 LinkedIn 原帖。账号仅按公开署名归因，不推断作者的地理位置，不把转发视为独立的关停证明。
 - 第 66、1355 行。按[收购方公告](https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html)分别列出 15 项授权专利与 3 项申请。第 68、1400 行采用[首轮招募时的条款](https://wafer.space/news/gf180mcu-run1-live)，不推断实际交货时间。
 - 本批起，维护者已预先授权剩余清单逐批自动批准。审核单标明执行者为 Codex，人工逐批阅稿只在实际发生时记录。
+
+## A07　流片服务与平台变动 · 2025–2026（2/2）
+
+校样 fe40f0d7 核对了 18 个出处。
+
+- 第 70、81、84、116、1491 行。[OpenSUSI 公告](https://prtimes.jp/main/html/rd/p/000000014.000182004.html)将工艺信息开放、首轮募集和募集截止分开。49 是申请名额数，2027 年 2 月为预计交付时间。
+- 第 74、80、83、1397、1558、1942 行。[wafer.space 首轮回片](https://wafer.space/news/run1-wafers-arrived)与[第三轮招募](https://wafer.space/news/run3-announcement)分别记载晶圆返回、开始发货和下一轮的计划节点。
+- 第 123、1206、1209、1212、1703、1736 行。[年度回顾](https://tinytapeout.com/news/2025-review/)统计的是芯片数，不能代替投稿项目数。功能测试消息采用[团队披露日期](https://tinytapeout.com/news/wafer-space-gf180/)，与制造服务商通报晶圆返回的日期各自保留。
+- 第 1272 行。[设计档案](https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/039.html)将 3 × 4 格的 GF 0.2 版本列在 2025 年 11 月，12 月另列独立名额。24 MHz 取自项目参数，未标为实测上限。

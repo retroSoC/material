@@ -1,0 +1,1062 @@
+{
+  "sequence": 10,
+  "previous": "ff6b2926304d2a0355051256d33210742742a72ce706918cd6c35d6fd48173eb",
+  "createdAt": "2026-12-25T00:15:04.661Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "shuttle-expansion",
+          "data": {
+            "sources": [
+              {
+                "id": "opensusi-call",
+                "name": {
+                  "zh": "OpenSUSI 首轮募集结果",
+                  "en": "OpenSUSI reports on its first call"
+                },
+                "author": "OpenSUSI · PR TIMES",
+                "url": "https://prtimes.jp/main/html/rd/p/000000014.000182004.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-10-16",
+                "lines": [
+                  "70",
+                  "81",
+                  "84",
+                  "116",
+                  "1491-1493"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opensusi-service",
+                "name": {
+                  "zh": "OpenSUSI 多项目晶圆服务",
+                  "en": "OpenSUSI multi-project wafer service"
+                },
+                "author": "OpenSUSI",
+                "url": "https://www.opensusi.org/mpw-application",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-origins",
+                "name": {
+                  "zh": "wafer.space 创办背景",
+                  "en": "Origins of wafer.space"
+                },
+                "author": "wafer.space",
+                "url": "https://wafer.space/about",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "74",
+                  "1397-1399"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-first-return",
+                "name": {
+                  "zh": "首轮晶圆返回与切割安排",
+                  "en": "First-run wafer return and dicing"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/run1-wafers-arrived",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-05-27",
+                "lines": [
+                  "80",
+                  "1942-1944"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-third-offer",
+                "name": {
+                  "zh": "wafer.space 第三轮名额和日程",
+                  "en": "wafer.space Run 3 slots and schedule"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/run3-announcement",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-08-01",
+                "lines": [
+                  "83",
+                  "1558-1560"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-recap-2025",
+                "name": {
+                  "zh": "Tiny Tapeout 2025 年回顾",
+                  "en": "Tiny Tapeout 2025 year in review"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/2025-review/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-01-08",
+                "lines": [
+                  "123",
+                  "1703-1705"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-cc2509",
+                "name": {
+                  "zh": "Tiny Tapeout 确认 SkyWater 班车计划",
+                  "en": "Tiny Tapeout confirms a SkyWater shuttle plan"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/sky130-confirmed/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-06-26",
+                "lines": [
+                  "1206-1208"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-tillitis",
+                "name": {
+                  "zh": "Tillitis 资助移植 GF180MCU",
+                  "en": "Tillitis sponsors work on GF180MCU"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tillitis-globalfoundries/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-08-01",
+                "lines": [
+                  "1209-1211"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-wafer-partners",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍制造伙伴 wafer.space",
+                  "en": "Tiny Tapeout introduces wafer.space"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/wafer-space-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-26",
+                "lines": [
+                  "1212-1214"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyqv-layout",
+                "name": {
+                  "zh": "TinyQV 在 GF 0.2 上的版图记录",
+                  "en": "TinyQV layout on GF 0.2"
+                },
+                "author": "wafer.space · Michael Bell",
+                "url": "https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/039.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1272-1274"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-wafer-vga",
+                "name": {
+                  "zh": "Tiny Tapeout 报告 GF180 功能测试",
+                  "en": "Tiny Tapeout reports a GF180 functional test"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/wafer-space-gf180/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-04-30",
+                "lines": [
+                  "1736-1738"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-run-one",
+                "name": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务上线",
+                  "en": "wafer.space opens its first GF180MCU run"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/gf180mcu-run1-live",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-02",
+                "lines": [
+                  "68",
+                  "1400-1402"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "opensusi",
+                "name": {
+                  "zh": "OpenSUSI-MPW 共享流片",
+                  "en": "OpenSUSI-MPW shared wafer service"
+                },
+                "intro": {
+                  "zh": "OpenSUSI 将不同参与者的芯片版图集中交给东海理化制造，首轮采用 1 µm CMOS 工艺。",
+                  "en": "OpenSUSI collects layouts from several participants for fabrication by Tokai Rika. The first run used a 1 µm CMOS process."
+                },
+                "aliases": [
+                  "OpenSUSI",
+                  "OpenSUSI-MPW"
+                ],
+                "kind": "project",
+                "sources": [
+                  "opensusi-call",
+                  "opensusi-service"
+                ]
+              },
+              {
+                "id": "tr-one",
+                "name": {
+                  "zh": "TR-1um 开放工艺套件",
+                  "en": "TR-1um open process kit"
+                },
+                "intro": {
+                  "zh": "OpenSUSI 与东海理化推动公开 1 µm CMOS 工艺设计资料。",
+                  "en": "OpenSUSI and Tokai Rika worked together to open design information for a 1 µm CMOS process."
+                },
+                "aliases": [
+                  "TR-1um",
+                  "TR-1µm",
+                  "东海理化",
+                  "Tokai Rika"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "TR-1um",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "opensusi-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "opensusi-call",
+                  "opensusi-service"
+                ]
+              },
+              {
+                "id": "tinyqv",
+                "name": {
+                  "zh": "TinyQV RISC-V 系统芯片",
+                  "en": "TinyQV RISC-V SoC"
+                },
+                "intro": {
+                  "zh": "Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。",
+                  "en": "Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run."
+                },
+                "aliases": [
+                  "TinyQV",
+                  "tt_um_MichaelBell_tinyQV"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tinyqv-layout"
+                ]
+              },
+              {
+                "id": "wafer-space",
+                "name": {
+                  "zh": "wafer.space",
+                  "en": "wafer.space"
+                },
+                "intro": {
+                  "zh": "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。",
+                  "en": "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
+                },
+                "aliases": [
+                  "Wafer Space",
+                  "wafer.space Run 1"
+                ],
+                "kind": "project",
+                "sources": [
+                  "wafer-run-one"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status."
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "chipfoundry",
+                "name": {
+                  "zh": "ChipFoundry",
+                  "en": "ChipFoundry"
+                },
+                "intro": {
+                  "zh": "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。",
+                  "en": "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
+                },
+                "aliases": [
+                  "Umbralogic Technologies"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "wafer-space-founding",
+                "title": {
+                  "zh": "Tim Ansell 创办 wafer.space",
+                  "en": "Tim Ansell founds wafer.space"
+                },
+                "summary": {
+                  "zh": "Efabless 关停后，Ansell 在新加坡筹建共享晶圆服务。现有资料只将创办时间定位到年。",
+                  "en": "After Efabless closed, Ansell set up a Singapore-based wafer sharing service. The available accounts establish the year of founding."
+                },
+                "kind": "launch",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2025",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-origins",
+                  "tt-wafer-partners"
+                ]
+              },
+              {
+                "id": "tt-cc2509-confirmed",
+                "title": {
+                  "zh": "Tiny Tapeout 确认 9 月 SKY130 班车计划",
+                  "en": "Tiny Tapeout confirms plans for a September SKY130 run"
+                },
+                "summary": {
+                  "zh": "ChipFoundry 获得了足够的项目承诺。Tiny Tapeout 同时公布了允许四格高设计的计划。",
+                  "en": "ChipFoundry had enough project commitments to proceed. Tiny Tapeout also announced plans to allow designs four tiles high."
+                },
+                "kind": "plan",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "chipfoundry"
+                ],
+                "on": "2025-06-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-cc2509"
+                ]
+              },
+              {
+                "id": "tt-gf-port",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍移植 GF180MCU 的资助安排",
+                  "en": "Tiny Tapeout outlines funding for GF180MCU support"
+                },
+                "summary": {
+                  "zh": "Tillitis 资助了四个工作包。公告发布时，前两个工作包已经启动。",
+                  "en": "Tillitis sponsored four work packages. The announcement reported the first two underway."
+                },
+                "kind": "plan",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2025-08-01",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-tillitis"
+                ]
+              },
+              {
+                "id": "tt-wafer-partnership",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍 wafer.space 合作计划",
+                  "en": "Tiny Tapeout outlines its wafer.space partnership"
+                },
+                "summary": {
+                  "zh": "团队介绍了低数量制造的合作选项，以及移植 GF180MCU 的进展。",
+                  "en": "The team described a new route to low-volume fabrication and progress on its GF180MCU port."
+                },
+                "kind": "launch",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "wafer-space"
+                ],
+                "on": "2025-09-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-wafer-partners"
+                ]
+              },
+              {
+                "id": "tr1-pdk",
+                "title": {
+                  "zh": "东海理化与 OpenSUSI 宣布开放工艺资料",
+                  "en": "Tokai Rika and OpenSUSI announce open process information"
+                },
+                "summary": {
+                  "zh": "两家机构宣布开放 1 µm CMOS 工艺设计套件的相关信息。",
+                  "en": "The partners announced plans to open information for the 1 µm CMOS process design kit."
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk"
+                ],
+                "related": [
+                  "opensusi"
+                ],
+                "on": "2025-10",
+                "entity": "tr-one",
+                "sources": [
+                  "opensusi-call"
+                ]
+              },
+              {
+                "id": "tinyqv-gf02",
+                "title": {
+                  "zh": "TinyQV 列入 Tiny Tapeout GF 0.2",
+                  "en": "TinyQV listed on Tiny Tapeout GF 0.2"
+                },
+                "summary": {
+                  "zh": "wafer.space 的版图档案将这项设计列在 11 月，使用 12 个单元。",
+                  "en": "The wafer.space layout archive dates this 12-tile design entry to November."
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "related": [
+                  "tiny-platform",
+                  "wafer-space"
+                ],
+                "on": "2025-11",
+                "entity": "tinyqv",
+                "sources": [
+                  "tinyqv-layout"
+                ]
+              },
+              {
+                "id": "tt-review-2025",
+                "title": {
+                  "zh": "Tiny Tapeout 全年向三家晶圆厂提交 12 颗芯片",
+                  "en": "Tiny Tapeout sends 12 chips to three fabs in a year"
+                },
+                "summary": {
+                  "zh": "团队在年度回顾中汇总了 2025 年的制造活动。这里的 12 颗指提交的芯片数量，每颗可以包含多个项目。",
+                  "en": "The team summarized its 2025 manufacturing activity in an annual review. The count of 12 refers to submitted chips, each of which can contain multiple projects."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2025",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-recap-2025"
+                ]
+              },
+              {
+                "id": "tt-wafer-test",
+                "title": {
+                  "zh": "Tiny Tapeout 展示 GF180 功能测试结果",
+                  "en": "Tiny Tapeout reports a working GF180 design"
+                },
+                "summary": {
+                  "zh": "团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。",
+                  "en": "The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space."
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "wafer-space"
+                ],
+                "on": "2026-04-30",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-wafer-vga"
+                ]
+              },
+              {
+                "id": "wafer-space-return",
+                "title": {
+                  "zh": "wafer.space 报告首轮晶圆返回",
+                  "en": "wafer.space reports the return of its first wafers"
+                },
+                "summary": {
+                  "zh": "晶圆在格芯经过 12 周制造后返回。团队介绍了切割和分拣过程，并确认裸片和板上芯片组件已开始发货。",
+                  "en": "The wafers returned after 12 weeks at GlobalFoundries. The team described dicing and sorting and confirmed initial shipments of bare dies and chip-on-board parts."
+                },
+                "kind": "return",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2026-05-27",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-first-return"
+                ]
+              },
+              {
+                "id": "opensusi-first-open",
+                "title": {
+                  "zh": "OpenSUSI 启动首轮设计征集",
+                  "en": "OpenSUSI opens its first call for designs"
+                },
+                "summary": {
+                  "zh": "首轮多项目晶圆服务开始接受企业、学校和个人的设计申请。",
+                  "en": "The first multi-project wafer call accepted applications from businesses, schools and individuals."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "related": [
+                  "tr-one"
+                ],
+                "on": "2026-06",
+                "entity": "opensusi",
+                "sources": [
+                  "opensusi-call"
+                ]
+              },
+              {
+                "id": "wafer-space-third",
+                "title": {
+                  "zh": "wafer.space 第三轮推出四分之一名额",
+                  "en": "wafer.space introduces quarter slots for Run 3"
+                },
+                "summary": {
+                  "zh": "四分之一名额提供 4.9 mm² 面积，1,000 颗裸片的起价为 2,000 美元。",
+                  "en": "A quarter slot offered 4.9 mm² of space starting at US$2,000 for 1,000 bare dies."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2026-08-01",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-third-offer"
+                ]
+              },
+              {
+                "id": "opensusi-first-close",
+                "title": {
+                  "zh": "OpenSUSI 首轮收到 49 个名额的申请",
+                  "en": "OpenSUSI closes its first call with 49 slots requested"
+                },
+                "summary": {
+                  "zh": "申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。",
+                  "en": "Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "related": [
+                  "tr-one"
+                ],
+                "on": "2026-09-18",
+                "entity": "opensusi",
+                "sources": [
+                  "opensusi-call"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt-cc2509-announced",
+                "title": {
+                  "zh": "Tiny Tapeout 计划同时开放两轮班车",
+                  "en": "Tiny Tapeout plans two concurrent shuttles"
+                },
+                "summary": {
+                  "zh": "团队表示，首次同时开放两轮班车的条件已经具备，并公布了新的版图高度选项。",
+                  "en": "The team announced plans for its first pair of concurrent calls and an additional layout height option."
+                },
+                "source": "tt-cc2509",
+                "events": [
+                  "tt-cc2509-confirmed"
+                ]
+              },
+              {
+                "id": "tt-gf-sponsor",
+                "title": {
+                  "zh": "Tillitis 资助 Tiny Tapeout 扩展工艺支持",
+                  "en": "Tillitis backs Tiny Tapeout process expansion"
+                },
+                "summary": {
+                  "zh": "计划先用小型测试设计走通提交环节，再验证只含数字逻辑的实现。",
+                  "en": "The plan called for testing the submission process with a small design before moving to a digital-only implementation."
+                },
+                "source": "tt-tillitis",
+                "events": [
+                  "tt-gf-port"
+                ]
+              },
+              {
+                "id": "tt-wafer-news",
+                "title": {
+                  "zh": "Tiny Tapeout 公布新的制造伙伴",
+                  "en": "Tiny Tapeout announces a new fabrication partner"
+                },
+                "summary": {
+                  "zh": "团队介绍了位于新加坡的 wafer.space，以及在低数量芯片制造上的合作方向。",
+                  "en": "The team introduced Singapore-based wafer.space and described plans to collaborate on low-volume chip production."
+                },
+                "source": "tt-wafer-partners",
+                "events": [
+                  "wafer-space-founding",
+                  "tt-wafer-partnership"
+                ]
+              },
+              {
+                "id": "tt-review-news",
+                "title": {
+                  "zh": "Tiny Tapeout 回顾 2025 年的制造和教学活动",
+                  "en": "Tiny Tapeout looks back on fabrication and teaching in 2025"
+                },
+                "summary": {
+                  "zh": "团队在 2026 年 1 月公布年度回顾，记录八场工作坊、500 名参与者，以及 TT06 随火箭进入近地轨道的经历。",
+                  "en": "The January 2026 review describes eight workshops for 500 participants and a rocket flight that carried TT06 into low Earth orbit."
+                },
+                "source": "tt-recap-2025",
+                "events": [
+                  "tt-review-2025"
+                ]
+              },
+              {
+                "id": "tt-wafer-vga-news",
+                "title": {
+                  "zh": "VGA 屏保在 GF180 芯片上运行",
+                  "en": "VGA screensaver runs on GF180 silicon"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 把这次功能测试视为合作成果。测试结果针对演示的电路。",
+                  "en": "Tiny Tapeout presented this test as a result of the partnership. The result applies to the demonstrated circuit."
+                },
+                "source": "tt-wafer-vga",
+                "events": [
+                  "tt-wafer-test"
+                ]
+              },
+              {
+                "id": "wafer-shipping",
+                "title": {
+                  "zh": "wafer.space 介绍首轮芯片的分拣和交付",
+                  "en": "wafer.space describes sorting and shipping the first run"
+                },
+                "summary": {
+                  "zh": "团队表示，晶圆切成裸片后由机器人分拣，再按客户选择的交付方式包装。",
+                  "en": "The team described robotic sorting after dicing and packaging according to the delivery option selected by each customer."
+                },
+                "source": "wafer-first-return",
+                "events": [
+                  "wafer-space-return"
+                ]
+              },
+              {
+                "id": "wafer-offer-news",
+                "title": {
+                  "zh": "第三轮班车公布购买和版图截止日",
+                  "en": "Run 3 lists separate order and layout deadlines"
+                },
+                "summary": {
+                  "zh": "招募公告列出 12 月 9 日购买截止和 12 月 16 日 GDS 提交截止，发货目标为 2027 年第二季度。",
+                  "en": "The call set December 9 for purchases and December 16 for GDS submissions, targeting shipments in the second quarter of 2027."
+                },
+                "source": "wafer-third-offer",
+                "events": [
+                  "wafer-space-third"
+                ]
+              },
+              {
+                "id": "opensusi-results",
+                "title": {
+                  "zh": "OpenSUSI 公布首轮设计征集结果",
+                  "en": "OpenSUSI reports on its first design call"
+                },
+                "summary": {
+                  "zh": "主办方说明了工艺资料开放、设计征集和汇总交付的过程，并披露了预计的芯片交付时间。",
+                  "en": "The organizers described opening the process information, collecting designs and sending the combined data to the fab. They also gave an estimated delivery window."
+                },
+                "source": "opensusi-call",
+                "events": [
+                  "tr1-pdk",
+                  "opensusi-first-open",
+                  "opensusi-first-close"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "opensusi": {
+              "zh": "首轮面向企业、学校和个人征集设计。主办方公布的 49 指申请名额，一个参与者可以申请多个名额。\n\n主办方预计在 2027 年 2 月左右交付芯片。这个日期来自首轮结束时的计划，实际回片时间需另行核对。",
+              "en": "The first call attracted companies, schools and individuals. The reported 49 slots count applications for space. A participant could apply for more than one slot.\n\nAt the end of the call, the organizers expected delivery around February 2027. Actual receipt requires separate confirmation."
+            },
+            "tr-one": {
+              "zh": "首轮班车使用两层金属的 CMOS 工艺。服务说明列出的单颗芯片尺寸为 2.5 mm × 2.5 mm。\n\n工艺资料开放和设计征集分属两个阶段。两家机构于 2025 年宣布开放工艺资料，随后在 2026 年启动首轮募集。",
+              "en": "The first shuttle used a CMOS process with two metal layers. The service lists a die size of 2.5 mm × 2.5 mm.\n\nThe organizations announced the opening of process information in 2025. The first call for designs followed in 2026."
+            },
+            "tinyqv": {
+              "zh": "GF 0.2 的 039 号项目使用 3 × 4 个单元，版图尺寸为 1076 × 737 µm，面积约 0.793 mm²。项目页列出的时钟为 24 MHz，工具版本为 LibreLane 3.0.0.dev45。\n\n该页把 GF 0.2 上的设计列在 2025 年 11 月。它所在的 TTP2 芯片参加了 wafer.space 第一轮。项目页列出的 12 月独立名额另有记录。",
+              "en": "Project 039 on GF 0.2 occupies 3 × 4 tiles and measures 1076 × 737 µm, or about 0.793 mm². Its page lists a 24 MHz clock and LibreLane 3.0.0.dev45.\n\nThe page dates the GF 0.2 entry to November 2025. Its TTP2 die participated in wafer.space Run 1. The separate December entries refer to other slots."
+            },
+            "wafer-space": {
+              "zh": "首轮招募方案为一个完整名额提供约 20 mm² 的设计面积，报价为 7,000 美元，计划制造 1,000 颗裸片。\n\n购买名额和提交最终版图有两个截止日。招募时给出的交货日期是当时的目标，实际进度需要查看后续制造记录。",
+              "en": "The first campaign priced a full slot of about 20 mm² at US$7,000 for a planned 1,000 bare dies.\n\nSlot purchases and final layout submissions had separate deadlines. The initial shipping date was a target, with actual progress documented separately."
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "en": "Designers submit their circuits to a run. The team integrates many designs on a single chip so participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle register lists individual submission windows. Check the official listing for current deadlines and availability."
+            },
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles."
+            },
+            "chipfoundry": {
+              "zh": "ChipFoundry 的收购公告列出 15 项已授权专利和 3 项仍在申请的专利。两组数字对应不同法律状态，不能合并成已获授权的数量。",
+              "en": "ChipFoundry listed 15 issued patents and three pending applications in its acquisition announcement. Only the first group counts as issued patents."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "shuttle-expansion",
+          "base": 0,
+          "versions": {
+            "facts": "3f29af7acf972e9547a486c1f4d2722fe96c0c52f37478133c0cf6db698288d9",
+            "zh": "bf36ce47140359af91b74b70522aa23e8276b03deb2b0d492cf3d9ee3d4a7ec3",
+            "en": "afae8fac478a63fe3b1f87ad5d56ffea257abfe4ccfdc9a847475b53a0271e9d",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T00:14:56Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "opensusi-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensusi-service",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-origins",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-first-return",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-third-offer",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-recap-2025",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-cc2509",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-tillitis",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-wafer-partners",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-layout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-wafer-vga",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-run-one",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A07 校样 fe40f0d7。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。申请名额、已送制造和预计交付分别列示。"
+        }
+      }
+    ],
+    "reason": "A07 校样 fe40f0d7 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "e3d45d058068338ac59494e2c1993a432ee0355cb2d40e90c636cfc5dc9cb16b"
+}

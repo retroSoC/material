@@ -241,4 +241,17 @@ export const previewLinks: Record<string, string[]> = {
   'efabless-closure': ['efabless', 'efabless-closure', 'shutdown-response', 'closure-report', 'closure-coverage'],
   'chipfoundry-acquisition': ['chipfoundry', 'chipfoundry-acquisition', 'acquisition-report'],
   'wafer-space-first': ['wafer-space', 'wafer-space-first', 'wafer-first-news'],
+  // A07 · shuttle-expansion
+  'tr1-pdk': ['tr1-pdk', 'tr-one'],
+  'wafer-space-founding': ['wafer-space-founding', 'wafer-origins'],
+  'wafer-space-return': ['wafer-space-return', 'wafer-shipping'],
+  'opensusi-first-open': ['opensusi-first-open', 'opensusi'],
+  'wafer-space-third': ['wafer-space-third', 'wafer-offer-news'],
+  'opensusi-first-close': ['opensusi-first-close', 'opensusi-results'],
+  'tt-review-2025': ['tt-review-2025', 'tt-review-news'],
+  'item-2eb8392528e2f8c7': ['tt-cc2509-confirmed', 'tt-cc2509-announced'],
+  'item-3ef99f6c19e983c2': ['tt-gf-port', 'tt-gf-sponsor'],
+  'item-f85459af86f82040': ['tt-wafer-partnership', 'tt-wafer-news'],
+  'item-39e65d39285f0886': ['tinyqv', 'tinyqv-gf02'],
+  'item-9da72bd78f8b2b52': ['tt-wafer-test', 'tt-wafer-vga-news'],
 };

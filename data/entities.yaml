@@ -538,3 +538,31 @@
     zh: "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。"
     en: "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
   sources: ["wafer-run-one"]
+
+- id: opensusi
+  kind: "project"
+  name: {"zh":"OpenSUSI-MPW 共享流片","en":"OpenSUSI-MPW shared wafer service"}
+  aliases: ["OpenSUSI", "OpenSUSI-MPW"]
+  intro:
+    zh: "OpenSUSI 将不同参与者的芯片版图集中交给东海理化制造，首轮采用 1 µm CMOS 工艺。"
+    en: "OpenSUSI collects layouts from several participants for fabrication by Tokai Rika. The first run used a 1 µm CMOS process."
+  sources: ["opensusi-call", "opensusi-service"]
+
+- id: tr-one
+  kind: "technology"
+  name: {"zh":"TR-1um 开放工艺套件","en":"TR-1um open process kit"}
+  aliases: ["TR-1um", "TR-1µm", "东海理化", "Tokai Rika"]
+  intro:
+    zh: "OpenSUSI 与东海理化推动公开 1 µm CMOS 工艺设计资料。"
+    en: "OpenSUSI and Tokai Rika worked together to open design information for a 1 µm CMOS process."
+  disclosure: {"version":"TR-1um","layers":[{"layer":"pdk","access":"open","source":"opensusi-call"}]}
+  sources: ["opensusi-call", "opensusi-service"]
+
+- id: tinyqv
+  kind: "project"
+  name: {"zh":"TinyQV RISC-V 系统芯片","en":"TinyQV RISC-V SoC"}
+  aliases: ["TinyQV", "tt_um_MichaelBell_tinyQV"]
+  intro:
+    zh: "Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。"
+    en: "Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run."
+  sources: ["tinyqv-layout"]

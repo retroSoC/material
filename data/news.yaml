@@ -397,3 +397,67 @@
   summary:
     zh: "Tim Ansell 公布了名额价格、版图提交窗口和当时的发货目标。每个完整名额预计提供 1,000 颗裸片。"
     en: "Tim Ansell outlined pricing, the layout submission window and the initial shipping target. Each full slot was intended to yield 1,000 bare dies."
+
+- id: tt-cc2509-announced
+  source: "tt-cc2509"
+  events: ["tt-cc2509-confirmed"]
+  title: {"zh":"Tiny Tapeout 计划同时开放两轮班车","en":"Tiny Tapeout plans two concurrent shuttles"}
+  summary:
+    zh: "团队表示，首次同时开放两轮班车的条件已经具备，并公布了新的版图高度选项。"
+    en: "The team announced plans for its first pair of concurrent calls and an additional layout height option."
+
+- id: tt-gf-sponsor
+  source: "tt-tillitis"
+  events: ["tt-gf-port"]
+  title: {"zh":"Tillitis 资助 Tiny Tapeout 扩展工艺支持","en":"Tillitis backs Tiny Tapeout process expansion"}
+  summary:
+    zh: "计划先用小型测试设计走通提交环节，再验证只含数字逻辑的实现。"
+    en: "The plan called for testing the submission process with a small design before moving to a digital-only implementation."
+
+- id: tt-wafer-news
+  source: "tt-wafer-partners"
+  events: ["wafer-space-founding", "tt-wafer-partnership"]
+  title: {"zh":"Tiny Tapeout 公布新的制造伙伴","en":"Tiny Tapeout announces a new fabrication partner"}
+  summary:
+    zh: "团队介绍了位于新加坡的 wafer.space，以及在低数量芯片制造上的合作方向。"
+    en: "The team introduced Singapore-based wafer.space and described plans to collaborate on low-volume chip production."
+
+- id: tt-review-news
+  source: "tt-recap-2025"
+  events: ["tt-review-2025"]
+  title: {"zh":"Tiny Tapeout 回顾 2025 年的制造和教学活动","en":"Tiny Tapeout looks back on fabrication and teaching in 2025"}
+  summary:
+    zh: "团队在 2026 年 1 月公布年度回顾，记录八场工作坊、500 名参与者，以及 TT06 随火箭进入近地轨道的经历。"
+    en: "The January 2026 review describes eight workshops for 500 participants and a rocket flight that carried TT06 into low Earth orbit."
+
+- id: tt-wafer-vga-news
+  source: "tt-wafer-vga"
+  events: ["tt-wafer-test"]
+  title: {"zh":"VGA 屏保在 GF180 芯片上运行","en":"VGA screensaver runs on GF180 silicon"}
+  summary:
+    zh: "Tiny Tapeout 把这次功能测试视为合作成果。测试结果针对演示的电路。"
+    en: "Tiny Tapeout presented this test as a result of the partnership. The result applies to the demonstrated circuit."
+
+- id: wafer-shipping
+  source: "wafer-first-return"
+  events: ["wafer-space-return"]
+  title: {"zh":"wafer.space 介绍首轮芯片的分拣和交付","en":"wafer.space describes sorting and shipping the first run"}
+  summary:
+    zh: "团队表示，晶圆切成裸片后由机器人分拣，再按客户选择的交付方式包装。"
+    en: "The team described robotic sorting after dicing and packaging according to the delivery option selected by each customer."
+
+- id: wafer-offer-news
+  source: "wafer-third-offer"
+  events: ["wafer-space-third"]
+  title: {"zh":"第三轮班车公布购买和版图截止日","en":"Run 3 lists separate order and layout deadlines"}
+  summary:
+    zh: "招募公告列出 12 月 9 日购买截止和 12 月 16 日 GDS 提交截止，发货目标为 2027 年第二季度。"
+    en: "The call set December 9 for purchases and December 16 for GDS submissions, targeting shipments in the second quarter of 2027."
+
+- id: opensusi-results
+  source: "opensusi-call"
+  events: ["tr1-pdk", "opensusi-first-open", "opensusi-first-close"]
+  title: {"zh":"OpenSUSI 公布首轮设计征集结果","en":"OpenSUSI reports on its first design call"}
+  summary:
+    zh: "主办方说明了工艺资料开放、设计征集和汇总交付的过程，并披露了预计的芯片交付时间。"
+    en: "The organizers described opening the process information, collecting designs and sending the combined data to the fab. They also gave an estimated delivery window."

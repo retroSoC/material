@@ -1455,3 +1455,75 @@
     zh: "James Stine 与 Matthew Guthaus 等人共同撰写了 OpenRAM 论文。"
     en: "James Stine coauthored the OpenRAM paper with Matthew Guthaus and other researchers."
   sources: ["openram-paper", "stine-memory"]
+
+- id: open-circuit-design
+  kind: "organization"
+  name: {"zh":"Open Circuit Design","en":"Open Circuit Design"}
+  aliases: ["OCD", "Open Circuit Design LLC"]
+  intro:
+    zh: "Open Circuit Design 汇集用于模拟与数字芯片设计的开源工具。"
+    en: "Open Circuit Design brings together open tools for analog and digital chip design."
+  sources: ["ocd-tools", "chipalooza-site"]
+
+- id: tim-edwards
+  kind: "person"
+  name: {"zh":"Tim Edwards","en":"Tim Edwards"}
+  aliases: ["R. Timothy Edwards", "RTimothyEdwards"]
+  intro:
+    zh: "Tim Edwards 维护 Open Circuit Design 的多种开源电子设计工具。"
+    en: "Tim Edwards maintains open electronic design tools at Open Circuit Design."
+  sources: ["edwards-bio", "ocd-tools"]
+
+- id: parallax-software
+  kind: "organization"
+  name: {"zh":"Parallax Software","en":"Parallax Software"}
+  aliases: ["James Cherry", "OpenSTA"]
+  intro:
+    zh: "Parallax Software 的 OpenSTA 项目提供数字电路静态时序分析工具。"
+    en: "OpenSTA from Parallax Software provides static timing analysis for digital circuits."
+  sources: ["opensta-guide"]
+
+- id: peter-kinget
+  kind: "person"
+  name: {"zh":"Peter Kinget","en":"Peter Kinget"}
+  aliases: ["Columbia University", "MOSbius"]
+  intro:
+    zh: "哥伦比亚大学教授 Peter Kinget 介绍了如何使用可编程芯片教授模拟系统设计。"
+    en: "Columbia University professor Peter Kinget described teaching analog system design with a programmable chip."
+  sources: ["kinget-columbia"]
+
+- id: ufjf-pixel-study
+  kind: "project"
+  name: {"zh":"UFJF 三晶体管像素研究","en":"Three-transistor pixel research at UFJF"}
+  aliases: ["Estêvão Coelho Teixeira", "3T-APS", "Estevao Teixeira"]
+  intro:
+    zh: "Estêvão Coelho Teixeira 等人使用开放的 SKY130 工艺资料研究有源像素的读出电路。"
+    en: "Estêvão Coelho Teixeira and colleagues used open SKY130 process data to study active pixel readout circuits."
+  sources: ["ufjf-pixel"]
+
+- id: umsa-bootcamp
+  kind: "project"
+  name: {"zh":"玻利维亚芯片设计训练营","en":"Chip design bootcamp in Bolivia"}
+  aliases: ["UMSA", "K-Lab Bolivia", "IEEE CASS UMSA"]
+  intro:
+    zh: "IEEE CASS 和 IEEE NANO 的 UMSA 学生分会与 K-Lab Bolivia 合作组织了 Tiny Tapeout 训练营。"
+    en: "The IEEE CASS and IEEE NANO student chapters at UMSA worked with K-Lab Bolivia on a Tiny Tapeout bootcamp."
+  sources: ["bolivia-bootcamp"]
+
+- id: cubesat-team
+  kind: "organization"
+  name: {"zh":"南美 CubeSat 电源设计团队","en":"South American CubeSat power design team"}
+  aliases: ["UCU", "UNS", "AC3E"]
+  intro:
+    zh: "来自智利、乌拉圭和阿根廷的团队在 2022 年 Chipathon 中研究了立方星供电电路。"
+    en: "A team from Chile, Uruguay and Argentina worked on power conversion for CubeSats in the 2022 Chipathon."
+  sources: ["cubesat-slides"]
+
+- id: verilogeval-researchers
+  kind: "organization"
+  name: {"zh":"VerilogEval 后续研究团队","en":"VerilogEval follow-up researchers"}
+  aliases: ["NVIDIA", "Cornell University", "Christopher Batten"]
+  intro:
+    zh: "2024 年的后续论文重新评估了语言模型生成硬件代码的能力。"
+    en: "A 2024 follow-up study reassessed the ability of language models to generate hardware code."
+  sources: ["verilogeval-team", "verilogeval-update"]

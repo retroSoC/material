@@ -1,0 +1,1 @@
+An Arizona State University team helped develop the research kit. Its repository distributes the kit and libraries under a three-clause BSD license. Layout results from predictive models do not establish that a chip was fabricated.

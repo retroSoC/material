@@ -1582,3 +1582,13 @@
     zh: "TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。"
     en: "TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist."
   sources: ["tmrx-paper", "tmrx-demo-post"]
+
+- id: asap7
+  kind: "project"
+  name: {"zh":"ASAP7 预测性工艺套件","en":"ASAP7 predictive process kit"}
+  aliases: ["ASAP7", "ASU", "7 nm FinFET"]
+  intro:
+    zh: "ASAP7 为研究 7 nm FinFET 电路和物理设计流程提供预测性的工艺模型。"
+    en: "ASAP7 provides predictive process models for research on 7 nm FinFET circuits and physical design flows."
+  disclosure: {"version":"ASAP7","layers":[{"layer":"pdk","access":"open","source":"asap7-code"}]}
+  sources: ["asap7-code", "asap7-bsd-post"]

@@ -1,0 +1,225 @@
+{
+  "batch": "open-pdk-discussions",
+  "base": 0,
+  "versions": {
+    "facts": "1ed483bf7618f3d3c23a9b6d9b65ffad115c8dafa95f4824de9a6ab40e884c25",
+    "zh": "7fbe05ef8eb617e083de631fb8d0977fb5904a5a2684815a823183da6fc8bf8f",
+    "en": "4c1f1c8d99d0984e2f7c3d5222ab6059b8ac3d10f139e09848f3340b0e608cbb",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T07:51:31Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "asap7-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dialup-2020",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openram-reminder",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "dialup-support",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "pdk-dialup-date-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "strive-session-plan-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "skywater-hack-chat-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/hackaday"
+    },
+    {
+      "id": "sky-cells-session-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "openram-session-plan-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "sky-verification-question-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/snishizawa"
+    },
+    {
+      "id": "sky-drc-session-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "asap7-bsd-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "fasoc-dual-process-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/OpenROAD_EDA"
+    },
+    {
+      "id": "ecl-pdk-roundup-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/FossiFoundation"
+    },
+    {
+      "id": "ihp-opening-post-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "hammoud-code-chip-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/UMichECE"
+    },
+    {
+      "id": "japan-chipathon-roster-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/keropiyo_"
+    },
+    {
+      "id": "pretl-mixed-signal-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "skywater-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openram-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openram-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "edwards-bio",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ocd-tools",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openfasoc-upstream",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-tag",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-tools-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "grabinski-share",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/wladek60"
+    },
+    {
+      "id": "pico-timeline",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt-people",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "matt-venn-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "D05 校样 0f0d0247。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 18 行，演讲通知与提醒去重。ASAP7 按预测性套件描述。用户的疑问与工具能力分列，密歇根大学的案例不重复计入流片统计。"
+}

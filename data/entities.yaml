@@ -996,3 +996,84 @@
     zh: "南京大学研究人员参与了由智能体编写专用布局布线工具的对照研究。"
     en: "Nanjing University researchers contributed to a comparison of placement and routing tools written by AI agents."
   sources: ["ppa-full"]
+
+- id: shakti-iris
+  kind: "project"
+  name: {"zh":"SHAKTI IRIS-LV","en":"SHAKTI IRIS-LV"}
+  aliases: ["IRIS-LV", "IIT Madras", "SHAKTI C-Class"]
+  intro:
+    zh: "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。"
+    en: "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
+  sources: ["shakti-chips"]
+
+- id: uri-shaked
+  kind: "person"
+  name: {"zh":"Uri Shaked","en":"Uri Shaked"}
+  aliases: ["@UriShaked"]
+  intro:
+    zh: "Uri Shaked 在 Tiny Tapeout 5 上设计了带计数器的环形振荡器。"
+    en: "Uri Shaked designed a ring oscillator with a counter for Tiny Tapeout 5."
+  sources: ["uri-counter", "urish-test"]
+
+- id: merl-uit
+  kind: "organization"
+  name: {"zh":"UIT 大学微电子研究实验室","en":"Micro Electronics Research Lab at UIT University"}
+  aliases: ["MERL", "Ghazi SoC", "Ibtida", "@MERLUIT"]
+  intro:
+    zh: "巴基斯坦 UIT 大学的 MERL 团队参与设计了 Ibtida 和 Ghazi 两款 RISC-V 系统芯片。"
+    en: "The MERL team at UIT University in Pakistan helped design the Ibtida and Ghazi RISC-V systems on chip."
+  sources: ["uit-merl", "merl-ghazi"]
+
+- id: vlsi-korea
+  kind: "organization"
+  name: {"zh":"VLSI Korea","en":"VLSI Korea"}
+  aliases: ["VLSI Korea Research"]
+  intro:
+    zh: "VLSI Korea 的技术分析讨论了开源设计工具在流片和签核阶段分别能做什么。"
+    en: "VLSI Korea examined how open design tools are used for tapeout and sign-off."
+  sources: ["vlsi-signoff"]
+
+- id: abdillah-aziz
+  kind: "person"
+  name: {"zh":"Abdillah Aziz","en":"Abdillah Aziz"}
+  aliases: ["GenYZ", "ITB"]
+  intro:
+    zh: "Abdillah Aziz 记录了印度尼西亚团队参加 2025 年 IEEE SSCS PICO Chipathon 的过程。"
+    en: "Abdillah Aziz documented Indonesian teams’ participation in the 2025 IEEE SSCS PICO Chipathon."
+  sources: ["itb-team", "genyz-recap"]
+
+- id: icsprout-layout
+  kind: "project"
+  name: {"zh":"面向 ICSprout 的存储器与锁相环版图","en":"Memory and PLL layout targeting ICSprout"}
+  aliases: ["@regymm0", "OpenRAM"]
+  intro:
+    zh: "设计者展示了一份面向 ICSprout 55 nm 工艺的 GDS 版图。"
+    en: "A designer showed a GDS layout targeting the ICSprout 55 nm process."
+  sources: ["regymm-layout"]
+
+- id: manimohan-thiriloganathan
+  kind: "person"
+  name: {"zh":"Manimohan Thiriloganathan","en":"Manimohan Thiriloganathan"}
+  aliases: ["UNIC-CASS PLL"]
+  intro:
+    zh: "Manimohan Thiriloganathan 是一篇 2.4 GHz 分数分频锁相环设计论文的第一作者。"
+    en: "Manimohan Thiriloganathan is the first author of a paper on a 2.4 GHz fractional-N phase-locked loop."
+  sources: ["pll-paper"]
+
+- id: rvce-icas
+  kind: "organization"
+  name: {"zh":"RV 工程学院集成电路与系统卓越中心","en":"RV College of Engineering’s Center of Excellence in Integrated Circuits and Systems"}
+  aliases: ["RVCE", "COE-ICAS"]
+  intro:
+    zh: "班加罗尔 RV 工程学院的 COE-ICAS 团队通过 Tiny Tapeout 开展芯片设计实践。"
+    en: "The COE-ICAS team at RV College of Engineering in Bengaluru uses Tiny Tapeout for hands-on chip design."
+  sources: ["rvce-recap", "rvce-mbist", "shuttle-list"]
+
+- id: amaar-sky-flow
+  kind: "technology"
+  name: {"zh":"一条基于 OpenLane 2 的 SKY130 设计流程","en":"A SKY130 design flow using OpenLane 2"}
+  aliases: ["@Amaar_Ali12"]
+  intro:
+    zh: "一名开发者介绍了从 SystemVerilog 源码到 GDSII 版图所用的开源工具。"
+    en: "A developer described the open tools used to take SystemVerilog source to a GDSII layout."
+  sources: ["amaar-tools"]

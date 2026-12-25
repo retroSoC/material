@@ -23,6 +23,7 @@
 | [B02](../editorial/reviews/tiny-multi-process.json) | [20](../editorial/history/000020.json) | 13 | 0 | 12 | 0 | 15 | 438 |
 | [B03](../editorial/reviews/tiny-fall-shuttles.json) | [21](../editorial/history/000021.json) | 13 | 0 | 10 | 3 | 23 | 425 |
 | [C01](../editorial/reviews/asian-contributors.json) | [22](../editorial/history/000022.json) | 17 | 13 | 0 | 0 | 15 | 408 |
+| [C02](../editorial/reviews/asian-design-teams.json) | [24](../editorial/history/000024.json) | 17 | 9 | 0 | 0 | 11 | 393 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -193,3 +194,11 @@
 - 第 1966–1970 行。核对 [ECOS 测试报告](https://openecos.com/en/news/20260922_1st_55nm_tapeout_results)、[FSiC 议程](https://wiki.f-si.org/index.php?title=FSiC2025)与论文。ECOS、一生一芯、iEDA、ChatEDA 和 RTLLM 复用既有条目，后两项按各自论文分开。未把同名 GitHub 账号当作 ECOS 官方组织。
 - 第 1971–1979 行。核对机构官网与讲者资料。[F-Si 讲者页](https://wiki.f-si.org/index.php?title=Porting_software_to_hardware_using_XLS_and_open_source_PDKs)交叉链接了 Johan Euphrosine 的公开账号。[印度政府报告](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353332&lang=1&reg=3)中的 362 份设计是投稿量。仅能确认机构贡献的条目不附未经核实的账号别名。
 - 第 1980–1982 行。TapeLoop 与脑电放大器按作者说明归因。南京大学与合作单位依据[论文署名](https://arxiv.org/html/2612.35488v1)。本批只发布可追溯的贡献，三值逻辑展示计划、低温控制芯片准备投片和 UART 版图结果各自保留原有进度。
+
+## C02　亚洲人物与组织（2/2）
+
+校样 73c72def 核对了 22 个出处。[本地第 23 版](../editorial/history/000023.json)曾为 VLSI Korea 的同一篇分析重复建档，未单独上线。第 24 版复用 `vlsi-signoff`，恢复原来源关联，保留双语正文。
+
+- 第 1983–1988 行及第 2054 行。两处 Uri Shaked 索引共用一个人物条目。[环形振荡器项目](https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt)核实署名，作者原帖未指定测试项目编号。[UIT 校方资料](https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/)证实 MERL 参与设计，不采用优先权主张。
+- 第 1989–1992、1994–1996 行。复用 AnalogCoder、OpenLLM-RTL 和 IIT Delhi 已有项目。[COE-ICAS 回顾](https://www.linkedin.com/posts/dr-shylashree-n-1a9504148_tinytapeout-semiconductors-vlsi-activity-7375564492128071680-gBsZ)列出的是 17 项设计，且包含已取消的 TT10，未累计为 17 次流片。用 [TTSKY25a 目录](https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist)核对 SRAM 自测试项目。
+- 第 1998 行的设计工具按原作者自述。第 1997 行的转换器线索所依赖的帖子在新加坡时间为 12 月 24 日，晚于本轮采集截止日，保留第 1486 行的暂停结论。第 1993 行只讨论通用工具组合，无法据此推断作者所在地或独立贡献，复核后仅留编辑索引。本批 17 行已审，15 行关联，2 行留档。表中余量按尚未关联的原始记录统计，包含已审留档。

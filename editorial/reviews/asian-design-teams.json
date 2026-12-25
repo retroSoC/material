@@ -1,0 +1,159 @@
+{
+  "batch": "asian-design-teams",
+  "base": 23,
+  "versions": {
+    "facts": "37e43926cf522c996bceee034c76a2a925ad8d5664793e2e51b2be3031046081",
+    "zh": "19ad502ad03c34f8d00b09e76f2fd0add47602e1c386c614380e3ef42b632bc5",
+    "en": "f3999a4da72f56b2195ae559965e641d4eb1015b90e58c90a611b9e71d655b27",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T04:09:51Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "shakti-chips",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "uri-counter",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "uit-merl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "vlsi-signoff",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "itb-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "genyz-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://stei.itb.ac.id/raih-penghargaan-di-isscc-2026-inovasi-analog-chip-berorientasi-kesehatan-tembus-panggung-dunia/"
+    },
+    {
+      "id": "rvce-mbist",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rvce-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.tinytapeout.com/chips/ttsky25a/tt_um_mbist"
+    },
+    {
+      "id": "urish-test",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.tinytapeout.com/chips/tt05/tt_um_urish_ringosc_cnt"
+    },
+    {
+      "id": "merl-ghazi",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://uitu.edu.pk/events/celebrating-pakistans-first-open-source-risc-v-based-system-on-chip/"
+    },
+    {
+      "id": "regymm-layout",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/regymm0"
+    },
+    {
+      "id": "amaar-tools",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Amaar_Ali12"
+    },
+    {
+      "id": "xiangshan-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-pdf",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-page",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "dreamplace-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-pro-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openllm-rtl-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pll-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iitd-chips",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "C02 校样 73c72def。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 17 行，保留第 1993、1997 行仅作编辑索引，15 行关联。更正本地第 23 版的重复来源，复用既有 VLSI Korea 报道 vlsi-signoff，双语百科正文不变。"
+}

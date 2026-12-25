@@ -30,6 +30,7 @@
 | [C06](../editorial/reviews/american-silicon-projects.json) | [29](../editorial/history/000029.json) | 15 | 12 | 0 | 0 | 15 | 336 |
 | [C07](../editorial/reviews/university-chip-tools.json) | [30](../editorial/history/000030.json) | 17 | 8 | 0 | 0 | 7 | 319 |
 | [C08](../editorial/reviews/australia-africa-contributors.json) | [31](../editorial/history/000031.json) | 7 | 3 | 0 | 0 | 2 | 314 |
+| [D01](../editorial/reviews/early-openroad-voices.json) | [32](../editorial/history/000032.json) | 18 | 1 | 15 | 6 | 17 | 296 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -255,3 +256,11 @@
 - 第 2088–2091 行。复用 Tim Ansell 与 wafer.space 条目。Down Underflow 的组织与活动资料相互印证。Hammond Pearce 根据 [UNSW 主页](https://www.unsw.edu.au/staff/hammond-pearce)与 Chip-Chat 作者名单确认。
 - 第 2096 行。按[开发者名单](https://github.com/librelane/librelane/blob/main/Authors.md)与[开罗美国大学实验室](https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html)确认 Mohamed Shalan 的工作，未采用身份冲突的社交账号。
 - 第 2098 行为一般性讨论。[IEEE 报告第 8 页](https://semiconductors.ieee.org/wp-content/uploads/2025/09/IEEE-SSCS_OS_Silicon_20240629-compressed.pdf#page=8)出现 Egypt 2 字样，但无法独立确认第 2100 行的两校组合和 2022 年项目归属，原专栏正文也未能回读。7 行复核完毕，5 行关联，2 行留档。
+
+## D01　设计与验证工具 · 2019–2021（1/4）
+
+校样 7f567ade 核对了 26 个出处。
+
+- 第 26、27、29、276、279、285 行。里程碑与详细记录复用各自对应的原帖。问候帖只证明当时已在分享项目进展。[OpenDB 仓库](https://github.com/The-OpenROAD-Project/OpenDB)与[许可](https://github.com/The-OpenROAD-Project/OpenDB/blob/master/LICENSE)核实数据库功能与 BSD 三条款。第 383 行后续捐赠未附金额。
+- 第 229、232、237、249、282、288、311 行。社交帖日期保留新加坡时区。区分预告与已发生的活动。[Xschem 文章](https://www.linkedin.com/pulse/xschem-schematic-editor-ngspice-xspice-integration-stefan-schippers)使用页面日期和原文署名。
+- 第 422、459、485、491 行。分别记录开发者试用、集成预览、FASoC 项目的 GF12LP 投片消息与合作报道。公告日未用作精确投片日。

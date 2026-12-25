@@ -3321,3 +3321,186 @@
   grade: "S"
   verification: "checked"
   lines: ["2096"]
+
+- id: opendb-terms
+  name: {"zh":"OpenDB 的 BSD 三条款许可","en":"OpenDB three-clause BSD license"}
+  author: "OpenDB"
+  url: "https://github.com/The-OpenROAD-Project/OpenDB/blob/master/LICENSE"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["27", "279-281"]
+
+- id: opendb-repo
+  name: {"zh":"OpenDB 项目介绍","en":"OpenDB project overview"}
+  author: "OpenROAD"
+  url: "https://github.com/The-OpenROAD-Project/OpenDB"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["27", "279-281"]
+
+- id: xschem-spice
+  name: {"zh":"Xschem 与 ngspice、XSPICE 的集成","en":"Integrating Xschem with ngspice and XSPICE"}
+  author: "stefan S."
+  url: "https://www.linkedin.com/pulse/xschem-schematic-editor-ngspice-xspice-integration-stefan-schippers"
+  published: "2019-11-02"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/StefanSchippers/xschem"
+  lines: ["249-251"]
+
+- id: openroad-greeting
+  name: {"zh":"OpenROAD 邀请社区关注项目进展","en":"OpenROAD invites readers to follow its work"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1167471437042421760"
+  published: "2019-08-31"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["26", "276-278"]
+
+- id: fastroute-community-award-post
+  name: {"zh":"OpenROAD 表彰 FastRoute4-lefdef 的学生开发者","en":"OpenROAD recognizes the students behind FastRoute4-lefdef"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1169694328450686976"
+  published: "2019-09-06"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["311-313"]
+
+- id: opendb-bsd-post
+  name: {"zh":"OpenDB 采用 BSD 三条款许可开放源码","en":"OpenDB releases its source under the three-clause BSD license"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1180997221707390976"
+  published: "2019-10-07"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["27", "279-281"]
+
+- id: vsdopen-kahng-post
+  name: {"zh":"VSDOpen 2019 面向听众征集问题","en":"VSDOpen 2019 invites questions from attendees"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1185376155253268480"
+  published: "2019-10-19"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["229-231"]
+
+- id: openroad-korea-post
+  name: {"zh":"OpenROAD 在韩国招募研究人员","en":"OpenROAD recruits researchers in Korea"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1185473204502052864"
+  published: "2019-10-19"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["237-239"]
+
+- id: opendb-woset-post
+  name: {"zh":"OpenROAD 报告 OpenDB 获 WOSET 最佳工具奖","en":"OpenROAD reports a WOSET best tool award for OpenDB"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1195753731083644928"
+  published: "2019-11-17"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["282-284"]
+
+- id: openroad-ucsd-post
+  name: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","en":"OpenROAD reports a gift to UC San Diego"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1196423316199944192"
+  published: "2019-11-18"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["29", "285-287"]
+
+- id: openroad-chips-alliance-post
+  name: {"zh":"OpenROAD 宣布加入 CHIPS Alliance","en":"OpenROAD announces it has joined CHIPS Alliance"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1204883064150798341"
+  published: "2019-12-12"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["288-290"]
+
+- id: openroad-vlsid-post
+  name: {"zh":"OpenROAD 预告班加罗尔的 VLSID 教程","en":"OpenROAD previews its VLSID tutorial in Bengaluru"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1205162485046824960"
+  published: "2019-12-13"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["232-234"]
+
+- id: openroad-gift-followup-post
+  name: {"zh":"OpenROAD 报告又一笔捐赠","en":"OpenROAD reports a further gift"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1341889373118197762"
+  published: "2020-12-24"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["383-385"]
+
+- id: fasoc-gf12-report-post
+  name: {"zh":"OpenROAD 祝贺 FASoC 团队提交 GF12LP 设计","en":"OpenROAD congratulates FASoC on a GF12LP tapeout"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1418106514678550528"
+  published: "2021-07-22"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["485-487"]
+
+- id: openlane-design-coverage-post
+  name: {"zh":"OpenROAD 分享与 Efabless 合作的报道","en":"OpenROAD shares coverage of its work with Efabless"}
+  author: "@OpenROAD_EDA"
+  url: "https://x.com/OpenROAD_EDA/status/1420936942913425409"
+  published: "2021-07-30"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/OpenROAD_EDA"
+  lines: ["491-493"]
+
+- id: sky130-docker-trial-post
+  name: {"zh":"开发者尝试在容器里运行 OpenLane","en":"A developer tries OpenLane in a container"}
+  author: "@keropiyo_"
+  url: "https://x.com/keropiyo_/status/1452520362223104003"
+  published: "2021-10-25"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/keropiyo_"
+  lines: ["422-424"]
+
+- id: fusesoc-sc-preview-post
+  name: {"zh":"Olof Kindgren 演示 FuseSoC 前端方案","en":"Olof Kindgren previews FuseSoC as a front end"}
+  author: "@OlofKindgren"
+  url: "https://x.com/OlofKindgren/status/1472545553208811523"
+  published: "2021-12-19"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://github.com/olofk"
+  lines: ["459-461"]

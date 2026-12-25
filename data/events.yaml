@@ -921,3 +921,145 @@
     en: "Some contributors relayed the news while others worried about future access to Tiny Tapeout. Speculation about financing and business models reflected personal views."
   sources: ["ec-cnx", "ec-kanta", "ec-olofsson", "ec-union", "ec-arutema", "ec-comment", "ec-dj", "ec-blip", "ec-dsp"]
   end: "2025-03-15"
+
+- id: wafer-space-founding
+  on: "2025"
+  kind: "launch"
+  entity: "wafer-space"
+  topics: ["fabrication", "community"]
+  title: {"zh":"Tim Ansell 创办 wafer.space","en":"Tim Ansell founds wafer.space"}
+  summary:
+    zh: "Efabless 关停后，Ansell 在新加坡筹建共享晶圆服务。现有资料只将创办时间定位到年。"
+    en: "After Efabless closed, Ansell set up a Singapore-based wafer sharing service. The available accounts establish the year of founding."
+  sources: ["wafer-origins", "tt-wafer-partners"]
+
+- id: tt-cc2509-confirmed
+  on: "2025-06-26"
+  kind: "plan"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  related: ["chipfoundry"]
+  title: {"zh":"Tiny Tapeout 确认 9 月 SKY130 班车计划","en":"Tiny Tapeout confirms plans for a September SKY130 run"}
+  summary:
+    zh: "ChipFoundry 获得了足够的项目承诺。Tiny Tapeout 同时公布了允许四格高设计的计划。"
+    en: "ChipFoundry had enough project commitments to proceed. Tiny Tapeout also announced plans to allow designs four tiles high."
+  sources: ["tt-cc2509"]
+
+- id: tt-gf-port
+  on: "2025-08-01"
+  kind: "plan"
+  entity: "tiny-platform"
+  topics: ["fabrication", "pdk"]
+  related: ["gf180mcu"]
+  title: {"zh":"Tiny Tapeout 介绍移植 GF180MCU 的资助安排","en":"Tiny Tapeout outlines funding for GF180MCU support"}
+  summary:
+    zh: "Tillitis 资助了四个工作包。公告发布时，前两个工作包已经启动。"
+    en: "Tillitis sponsored four work packages. The announcement reported the first two underway."
+  sources: ["tt-tillitis"]
+
+- id: tt-wafer-partnership
+  on: "2025-09-26"
+  kind: "launch"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  related: ["wafer-space"]
+  title: {"zh":"Tiny Tapeout 介绍 wafer.space 合作计划","en":"Tiny Tapeout outlines its wafer.space partnership"}
+  summary:
+    zh: "团队介绍了低数量制造的合作选项，以及移植 GF180MCU 的进展。"
+    en: "The team described a new route to low-volume fabrication and progress on its GF180MCU port."
+  sources: ["tt-wafer-partners"]
+
+- id: tr1-pdk
+  on: "2025-10"
+  kind: "release"
+  entity: "tr-one"
+  topics: ["pdk"]
+  related: ["opensusi"]
+  title: {"zh":"东海理化与 OpenSUSI 宣布开放工艺资料","en":"Tokai Rika and OpenSUSI announce open process information"}
+  summary:
+    zh: "两家机构宣布开放 1 µm CMOS 工艺设计套件的相关信息。"
+    en: "The partners announced plans to open information for the 1 µm CMOS process design kit."
+  sources: ["opensusi-call"]
+
+- id: tinyqv-gf02
+  on: "2025-11"
+  kind: "results"
+  entity: "tinyqv"
+  topics: ["processor", "fabrication"]
+  related: ["tiny-platform", "wafer-space"]
+  title: {"zh":"TinyQV 列入 Tiny Tapeout GF 0.2","en":"TinyQV listed on Tiny Tapeout GF 0.2"}
+  summary:
+    zh: "wafer.space 的版图档案将这项设计列在 11 月，使用 12 个单元。"
+    en: "The wafer.space layout archive dates this 12-tile design entry to November."
+  sources: ["tinyqv-layout"]
+
+- id: tt-review-2025
+  on: "2025"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["fabrication", "education"]
+  title: {"zh":"Tiny Tapeout 全年向三家晶圆厂提交 12 颗芯片","en":"Tiny Tapeout sends 12 chips to three fabs in a year"}
+  summary:
+    zh: "团队在年度回顾中汇总了 2025 年的制造活动。这里的 12 颗指提交的芯片数量，每颗可以包含多个项目。"
+    en: "The team summarized its 2025 manufacturing activity in an annual review. The count of 12 refers to submitted chips, each of which can contain multiple projects."
+  sources: ["tt-recap-2025"]
+
+- id: tt-wafer-test
+  on: "2026-04-30"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["fabrication"]
+  related: ["wafer-space"]
+  title: {"zh":"Tiny Tapeout 展示 GF180 功能测试结果","en":"Tiny Tapeout reports a working GF180 design"}
+  summary:
+    zh: "团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。"
+    en: "The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space."
+  sources: ["tt-wafer-vga"]
+
+- id: wafer-space-return
+  on: "2026-05-27"
+  kind: "return"
+  entity: "wafer-space"
+  topics: ["fabrication"]
+  related: ["gf180mcu"]
+  title: {"zh":"wafer.space 报告首轮晶圆返回","en":"wafer.space reports the return of its first wafers"}
+  summary:
+    zh: "晶圆在格芯经过 12 周制造后返回。团队介绍了切割和分拣过程，并确认裸片和板上芯片组件已开始发货。"
+    en: "The wafers returned after 12 weeks at GlobalFoundries. The team described dicing and sorting and confirmed initial shipments of bare dies and chip-on-board parts."
+  sources: ["wafer-first-return"]
+
+- id: opensusi-first-open
+  on: "2026-06"
+  kind: "opening"
+  entity: "opensusi"
+  topics: ["fabrication", "education"]
+  related: ["tr-one"]
+  title: {"zh":"OpenSUSI 启动首轮设计征集","en":"OpenSUSI opens its first call for designs"}
+  summary:
+    zh: "首轮多项目晶圆服务开始接受企业、学校和个人的设计申请。"
+    en: "The first multi-project wafer call accepted applications from businesses, schools and individuals."
+  sources: ["opensusi-call"]
+
+- id: wafer-space-third
+  on: "2026-08-01"
+  kind: "opening"
+  entity: "wafer-space"
+  topics: ["fabrication"]
+  related: ["gf180mcu"]
+  title: {"zh":"wafer.space 第三轮推出四分之一名额","en":"wafer.space introduces quarter slots for Run 3"}
+  summary:
+    zh: "四分之一名额提供 4.9 mm² 面积，1,000 颗裸片的起价为 2,000 美元。"
+    en: "A quarter slot offered 4.9 mm² of space starting at US$2,000 for 1,000 bare dies."
+  sources: ["wafer-third-offer"]
+
+- id: opensusi-first-close
+  on: "2026-09-18"
+  kind: "deadline"
+  entity: "opensusi"
+  topics: ["fabrication", "education"]
+  related: ["tr-one"]
+  title: {"zh":"OpenSUSI 首轮收到 49 个名额的申请","en":"OpenSUSI closes its first call with 49 slots requested"}
+  summary:
+    zh: "申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。"
+    en: "Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika."
+  sources: ["opensusi-call"]

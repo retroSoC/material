@@ -1,0 +1,249 @@
+{
+  "batch": "chip-delivery-reports",
+  "base": 0,
+  "versions": {
+    "facts": "6efb5fdcbbe2f05e88d74befeca922df87a211c639407bec3f8357d4b667b4ba",
+    "zh": "bf9defa2718c10104398635f7f15206c2f8566a751d1d7c40689ebdc5caa3b6c",
+    "en": "e6ce319f1f2f2c8ef0b1fef9507c9b7050749e7f46318e6a432b926cb70038fa",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T09:14:19Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "cf-roundup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
+    },
+    {
+      "id": "tt09-datasheet-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "kianv-boot-tt06",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "tt02-working",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-ci-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt02-video-share-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/mithro"
+    },
+    {
+      "id": "tt-chinese-caption-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/HackerNewsZh"
+    },
+    {
+      "id": "efabless-a1-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "tt02-sent-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "tt02-boot-report-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "gfmpw-one-call-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "tt06-price-story-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/linuxdevices"
+    },
+    {
+      "id": "tt08-updates-post-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "near-capacity-comment-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/kbeckmann"
+    },
+    {
+      "id": "tiny-intro-share-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Maneeshsit"
+    },
+    {
+      "id": "chip-chat-five-invite-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/efabless"
+    },
+    {
+      "id": "ishi-service-comment-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/Ishi_Kai_ASIC"
+    },
+    {
+      "id": "sky130-talk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-pilot-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "antmicro-shuttle",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "efabless-tt-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "closure-press",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipfoundry-release",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "gf180-announcement",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "gf180-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-report-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt-people",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "matt-venn-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt09-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-tt06",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "kianv-legacy",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/splinedrive"
+    },
+    {
+      "id": "ishi-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ishi-events",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sharc-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sharc-aeolus",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
+    }
+  ],
+  "reason": "D09 校样 243e6d87。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 18 行。区分 57 次流片与 553 个设计，TT02 发货与初测分列。项目 1291 只采用项目名录明确的作者及项目编号，未采纳原帖无法核实的回片与首创说法。"
+}

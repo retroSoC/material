@@ -3749,3 +3749,179 @@
     zh: "Venn 称包含芯片、板卡和设计的选项为 100 美元，只提交设计为 25 美元。回复时征集已经结束。"
     en: "Venn quoted $100 for a chip, board and design or $25 for design only. Submissions had closed by the time he replied."
   sources: ["tiny-historical-price-post"]
+
+- id: tt02-video-share
+  on: "2022-11-11"
+  kind: "release"
+  entity: "tim-ansell"
+  topics: ["education", "community"]
+  title: {"zh":"Tim Ansell 分享 Tiny Tapeout 2 视频","en":"Tim Ansell shares a Tiny Tapeout 2 video"}
+  summary:
+    zh: "视频介绍了如何从想法开始准备芯片设计。日期为 Ansell 的分享时间。"
+    en: "The video introduces the path from an idea to a chip design. The date marks Ansell’s post."
+  sources: ["tt02-video-share-post"]
+
+- id: tt-chinese-caption
+  on: "2023-03-31"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"中文资讯账号转发 Tiny Tapeout 介绍","en":"Chinese-language feed shares a Tiny Tapeout introduction"}
+  summary:
+    zh: "Hacker News 中文精选分享了一篇从构想到芯片设计的介绍，并附原文链接。"
+    en: "A Chinese-language Hacker News feed linked to an introduction about going from an idea to a chip design."
+  sources: ["tt-chinese-caption-post"]
+
+- id: efabless-a1
+  on: "2023-10-10"
+  kind: "release"
+  entity: "efabless"
+  topics: ["community"]
+  title: {"zh":"Efabless 宣布完成 630 万美元扩展融资","en":"Efabless announces a $6.3 million funding extension"}
+  summary:
+    zh: "Efabless 表示 GlobalFoundries 与 Synopsys、New North Ventures 共同投资其 A-1 轮扩展融资。"
+    en: "Efabless named GlobalFoundries, Synopsys and New North Ventures as investors in the Series A-1 extension."
+  sources: ["efabless-a1-post"]
+
+- id: tt02-sent
+  on: "2023-10-19"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"Efabless 宣布已寄出 TT02 芯片","en":"Efabless reports shipping TT02 chips"}
+  summary:
+    zh: "Efabless 分享了 Matt Venn 调试芯片的直播入口。消息涉及芯片寄送，未确认所有参与者已收到板卡。"
+    en: "Efabless linked to a live bring-up session by Matt Venn. The post concerned chip shipment and did not confirm delivery of boards to every participant."
+  sources: ["tt02-sent-post"]
+
+- id: tt02-boot-report
+  on: "2023-10-26"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"Matt Venn 确认收到 TT02 芯片并完成初测","en":"Matt Venn confirms TT02 chips arrived and worked"}
+  summary:
+    zh: "Venn 称前一周收到 Efabless 寄来的芯片，测试时芯片可工作。日期是发布测试消息的时间。"
+    en: "Venn reported that the chips from Efabless had arrived the previous week and worked in testing. The date marks his report."
+  sources: ["tt02-boot-report-post", "tt02-working"]
+
+- id: gfmpw-one-call
+  on: "2023-10-30"
+  kind: "opening"
+  entity: "gf180mcu"
+  topics: ["community", "fabrication"]
+  title: {"zh":"Efabless 宣布 GFMPW-1 开放投稿","en":"Efabless announces the GFMPW-1 call"}
+  summary:
+    zh: "这轮由 Google 赞助，公告列出的投稿截止日期为 2023 年 12 月 11 日。"
+    en: "Google sponsored the run. The announcement set a December 11, 2023 submission deadline."
+  sources: ["gfmpw-one-call-post"]
+
+- id: tt06-price-story
+  on: "2024-03-25"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"媒体分享 Tiny Tapeout 6 费用报道","en":"Media post highlights Tiny Tapeout 6 pricing"}
+  summary:
+    zh: "@linuxdevices 转述的标题以 300 美元为例介绍当时的定制芯片服务，未在帖中列出所有费用选项。"
+    en: "A headline shared by @linuxdevices cited $300 for a custom chip at the time. The post did not list all pricing options."
+  sources: ["tt06-price-story-post"]
+
+- id: tt08-updates-post
+  on: "2024-08-10"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"社区介绍 TT08 功能变化","en":"Community post highlights TT08 changes"}
+  summary:
+    zh: "@splinedrive 提到模拟支持、更低延迟、3.3 V 支持和 GDS 版图艺术。"
+    en: "@splinedrive highlighted analog support, lower latency, 3.3 V support and GDS artwork."
+  sources: ["tt08-updates-post-post"]
+
+- id: near-capacity-comment
+  on: "2024-11-20"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"社区讨论 Tiny Tapeout 的可用空间","en":"Community member comments on Tiny Tapeout capacity"}
+  summary:
+    zh: "Konrad Beckmann 表示很高兴看到设计空间接近分配完毕。该帖没有提供利用率数字。"
+    en: "Konrad Beckmann welcomed seeing a run close to full allocation. The post gave no utilization figure."
+  sources: ["near-capacity-comment-post"]
+
+- id: tiny-intro-share
+  on: "2024-11-22"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["community", "fabrication"]
+  title: {"zh":"开发者转发 Tiny Tapeout 项目入口","en":"Developer shares the Tiny Tapeout project link"}
+  summary:
+    zh: "Maneesh Sharma 分享了面向个人开发者的芯片制造项目介绍。"
+    en: "Maneesh Sharma shared an introduction to the chip fabrication project for individual designers."
+  sources: ["tiny-intro-share-post"]
+
+- id: tt09-documentation
+  on: "2024-11-27"
+  kind: "release"
+  entity: "matthew-venn"
+  topics: ["community"]
+  title: {"zh":"Matt Venn 介绍 TT09 的大型数据手册","en":"Matt Venn highlights the TT09 datasheet"}
+  summary:
+    zh: "Venn 将当时的手册描述为约 700 页，并分享了自己撰写的批次回顾。"
+    en: "Venn described a datasheet of about 700 pages at the time and linked to his account of the run."
+  sources: ["tt09-datasheet-note", "tt09-report"]
+
+- id: kianv-boot-demo
+  on: "2024-12-31"
+  kind: "results"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"Matt Venn 在 TT06 的 KianV 上启动 Linux","en":"Matt Venn boots Linux on the KianV design in TT06"}
+  summary:
+    zh: "Venn 报告通过社区开发的 PMOD 扩展板使用外部存储器，并按照 Uri Shaked 的说明完成启动。"
+    en: "Venn reported using external memory on a community PMOD board and following Uri Shaked’s instructions to boot the system."
+  sources: ["kianv-boot-tt06"]
+
+- id: chip-chat-five-invite
+  on: "2025-02-21"
+  kind: "plan"
+  entity: "efabless"
+  topics: ["community", "fabrication"]
+  title: {"zh":"Efabless 邀请用户参加第五期 Chip Chat","en":"Efabless invites users to Chip Chat 5"}
+  summary:
+    zh: "团队预告了一场由听众提问的芯片设计直播。这是活动招募信息。"
+    en: "The team invited the audience to submit questions for a live chip design session. The post was a call for participants."
+  sources: ["chip-chat-five-invite-post"]
+
+- id: ishi-service-comment
+  on: "2025-04-23"
+  kind: "release"
+  entity: "ishi-kai"
+  topics: ["community"]
+  title: {"zh":"ISHI 会讨论 Efabless 停业后的服务变化","en":"ISHI-KAI discusses services after the Efabless closure"}
+  summary:
+    zh: "发帖者认为新出现的服务与 Efabless 相似。原帖中的猜测不足以确认运营方或团队延续关系。"
+    en: "The account noted similarities between a new service and Efabless. Its speculation does not establish common ownership or staff continuity."
+  sources: ["ishi-service-comment-post"]
+
+- id: sharc-wafer-submission
+  on: "2025-11-25"
+  kind: "results"
+  entity: "sharc-sheffield"
+  topics: ["community", "fabrication"]
+  title: {"zh":"SHaRC 报告向 GF180MCU 班车投稿","en":"SHaRC reports a submission to a GF180MCU run"}
+  summary:
+    zh: "团队称已把 Aeolus 处理器内核和 SPI 存储器项目提交给 Tiny Tapeout 与 wafer.space 的合作班车。"
+    en: "The team reported submitting its Aeolus CPU core and SPI RAM project to the joint Tiny Tapeout and wafer.space run."
+  sources: ["sharc-aeolus"]
+
+- id: chipfoundry-review
+  on: "2025-12-18"
+  kind: "results"
+  entity: "chipfoundry"
+  topics: ["fabrication"]
+  title: {"zh":"ChipFoundry 回顾 2025 年的两轮班车","en":"ChipFoundry reviews two 2025 shuttles"}
+  summary:
+    zh: "公司称下半年两轮班车共完成 57 次流片，另列支持的 553 个 Tiny Tapeout 设计。两项统计单位不同。"
+    en: "The company reported 57 tapeouts across two shuttles in the second half of the year. It separately counted 553 Tiny Tapeout designs supported. The two figures use different units."
+  sources: ["cf-roundup"]

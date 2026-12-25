@@ -15,6 +15,7 @@
 | [A09](../editorial/reviews/campus-silicon.json) | [12](../editorial/history/000012.json) | 15 | 5 | 9 | 6 | 12 | 541 |
 | [A10](../editorial/reviews/design-workshops.json) | [13](../editorial/history/000013.json) | 15 | 3 | 7 | 6 | 9 | 526 |
 | [A11](../editorial/reviews/university-labs.json) | [14](../editorial/history/000014.json) | 16 | 4 | 15 | 9 | 18 | 510 |
+| [A12](../editorial/reviews/llm-hardware-studies.json) | [15](../editorial/history/000015.json) | 12 | 6 | 8 | 8 | 10 | 498 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -120,3 +121,11 @@
 - 第 139、140、1686、1697、1733、1739、1749、1765、1937 行。里加的 90 名参与者与 75 份提交分别统计。Supercon 的三天是会议时段，工作坊有 29 名参与者，可选提交。葡萄牙两场活动按 11 月 24 日与 26 日分别建档。卡尔斯鲁厄采用活动日期，保留网页修改日与实际举办日期的区别。
 - 第 1550、1615、1809、1817 行。按[德里项目画廊](https://web.iitd.ac.in/~ssivasub/chip-design.html)区分已制造与预告。[Croc 论文](https://arxiv.org/abs/2606.25673)的 33 个项目、30 个版图、18 个候选和 5 项制造成果分别记录。[Edu4Chip 研究](https://arxiv.org/abs/2609.26970)沿用预印本日期。
 - 第 1851、1875、1919 行。SSCS 采用报名入口明确列出的 5 月 1 日。伯克利记录流片计划，[多伦多团队](https://uoftasic.com/blog/simproc-silicon-back/)记录已经收到的实物。
+
+## A12　AI 辅助设计论文与评估 · 2023–2024（1/2）
+
+校样 ee64aacc 核对了 10 个出处。
+
+- 第 44、49、795、798、1036 行。[Chip-Chat 论文](https://arxiv.org/abs/2305.13243)、[获奖公告](https://engineering.nyu.edu/news/chip-chat-conversations-ai-models-can-help-create-microprocessing-chips-nyu-tandon-researchers)及制造报道分列。Efabless 原帖把名字倒写，采用论文与校方一致的 Hammond Pearce。首创性判断保留校方归因。
+- 第 676、679、804 行。[RTLLM](https://arxiv.org/abs/2308.05345)、[ChatEDA](https://arxiv.org/abs/2308.10204) 和 [VerilogEval](https://arxiv.org/abs/2309.07544) 各自建档，也补齐第 45 行此前未关联的三个目标。原始记录不重复累计。
+- 第 46、47、822、828 行。[ChipNeMo](https://arxiv.org/abs/2311.00176) 的结果按应用场景描述。[AutoChip 修订版](https://arxiv.org/pdf/2311.04887v2)中 89.19% 的通过率与论文所称的 24.2% 改善分别保留。

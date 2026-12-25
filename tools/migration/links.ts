@@ -296,4 +296,13 @@ export const previewLinks: Record<string, string[]> = {
   'item-c5bbc24a0f011c1c': ['eecs151-tapeout', 'eecs151-class'],
   'item-2cb48e1b43d2f757': ['uoft-asic', 'uoft-two-designs', 'simproc-received', 'uoft-pair-news', 'uoft-bringup'],
   'item-7e2af95854cb4f35': ['down-underflow'],
+  // A12 · llm-hardware-studies
+  'chip-chat-paper': ['chip-chat-paper', 'chip-chat', 'chip-chat-study-news'],
+  'chip-chat-prize': ['chip-chat-prize', 'chip-chat', 'chip-chat-win'],
+  'rtllm-paper': ['rtllm-paper', 'rtllm', 'rtllm-news'],
+  'chateda-paper': ['chateda-paper', 'chateda', 'chateda-news'],
+  'verilogeval-paper': ['verilogeval-paper', 'verilogeval', 'verilogeval-news'],
+  'chipnemo': ['chipnemo', 'chipnemo-models', 'chipnemo-news'],
+  'autochip': ['autochip', 'autochip-flow', 'autochip-news'],
+  'qtcore-announcement': ['qtcore-announcement', 'chip-chat', 'qtcore-news'],
 };

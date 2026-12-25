@@ -1,0 +1,1 @@
+The evaluation starts with syntax, then checks functionality and finally design quality. Several implementations can perform the same function, so there is still room for comparison after functional tests pass.

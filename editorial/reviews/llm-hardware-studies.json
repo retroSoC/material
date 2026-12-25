@@ -1,0 +1,87 @@
+{
+  "batch": "llm-hardware-studies",
+  "base": 0,
+  "versions": {
+    "facts": "b339cfe095ae39ee8d562b12b30bc7dca7cb9718bfd09a7bb63bd40fb13aba46",
+    "zh": "0028672317804ed4b3ac565917c79572fc5a2a59c1045f6afadadeb55d5221c1",
+    "en": "88e98be379fb10406ef50da808ece5dca552fd42ae4962534c31ddc3f33b5c7a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T01:26:27Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "chipchat-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipchat-prize-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "efabless-prize-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "qtcore-nyu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rtllm-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chateda-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilogeval-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipnemo-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "autochip-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "autochip-results",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A12 校样 ee64aacc。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。姓名按论文和校方出处交叉核对，论文指标限定适用条件。"
+}

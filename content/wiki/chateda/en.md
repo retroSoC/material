@@ -1,0 +1,1 @@
+The researchers use AutoMage to interpret requirements and break goals into operations that design tools can perform. The paper examines the flow from a register-transfer level description to a GDSII layout.

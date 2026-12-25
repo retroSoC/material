@@ -1,0 +1,1 @@
+The paper gives a layout area of 0.036 mm² and modulator power of 301 µW. The author reports a signal-to-noise-and-distortion ratio of 77.2 to 79.5 dB in post-layout simulation and separately reports results across process and supply corners.

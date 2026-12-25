@@ -5598,3 +5598,206 @@
   verification: "checked"
   authorUrl: "https://x.com/thePandaily"
   lines: ["1472-1474"]
+
+- id: montebianco-paper
+  name: {"zh":"MonteBianco 处理器代码转换论文","en":"The MonteBianco CPU translation paper"}
+  author: "Pasquale Davide Schiavone et al."
+  url: "https://arxiv.org/abs/2612.04389"
+  published: "2026-11-30"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1624-1626"]
+
+- id: beyonddrc-paper
+  name: {"zh":"BeyondDRC 模拟版图评测论文","en":"BeyondDRC analog layout evaluation paper"}
+  author: "Xintian Li et al."
+  url: "https://arxiv.org/abs/2612.35410"
+  published: "2026-12-21"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1639-1641"]
+
+- id: l2p-paper
+  name: {"zh":"从版图出发的模拟电路建模研究","en":"A layout-first model for analog circuits"}
+  author: "Minxing Chu et al."
+  url: "https://arxiv.org/abs/2611.38565"
+  published: "2026-11-28"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1863-1865"]
+
+- id: vco-adc-paper
+  name: {"zh":"130 nm 压控振荡器模数转换器研究","en":"Study of a 130 nm VCO-based ADC"}
+  author: "Zhishuai Zhang"
+  url: "https://arxiv.org/abs/2612.18739"
+  published: "2026-12-11"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1636-1638"]
+
+- id: smolcpu-list
+  name: {"zh":"smolcpu 项目目录","en":"smolcpu project directory"}
+  author: "Tiny Tapeout · Nikhil Raghavendra"
+  url: "https://www.tinytapeout.com/chips/ttgf26g/tt_um_starhopp3r_smolcpu"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1567-1569"]
+
+- id: int8-second-note
+  name: {"zh":"INT8 引擎的第二条项目说明","en":"Second post about the INT8 implementation"}
+  author: "@notquantyet"
+  url: "https://x.com/notquantyet/status/2134225197192384833"
+  published: "2026-12-19"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/notquantyet"
+  lines: ["1833-1835"]
+
+- id: interview-questions
+  name: {"zh":"Matt Venn 向读者征集问题","en":"Matt Venn invites questions"}
+  author: "@matthewvenn"
+  url: "https://x.com/matthewvenn/status/2119768751679705315"
+  published: "2026-11-09"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/matthewvenn"
+  lines: ["1795-1797"]
+
+- id: analog-learning-post
+  name: {"zh":"Matt Venn 讨论 AI 辅助设计中的学习过程","en":"Matt Venn discusses learning in AI-assisted design"}
+  author: "@matthewvenn"
+  url: "https://x.com/matthewvenn/status/2123471836566700151"
+  published: "2026-11-20"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://tinytapeout.com/contact/"
+  lines: ["1798-1800"]
+
+- id: neon-slot-plan-post
+  name: {"zh":"社区用户介绍开放式设计试验","en":"Community member describes an open-ended design experiment"}
+  author: "@i2cjak"
+  url: "https://x.com/i2cjak/status/2124764326997393528"
+  published: "2026-11-23"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/i2cjak"
+  lines: ["1854-1856"]
+
+- id: rv328-preview-post
+  name: {"zh":"Jonathan Bobrow 分享 RV328 设计尝试","en":"Jonathan Bobrow shares an RV328 design experiment"}
+  author: "@JonathanBobrow"
+  url: "https://x.com/JonathanBobrow/status/2124912598722162878"
+  published: "2026-11-24"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/JonathanBobrow"
+  lines: ["1857-1859"]
+
+- id: l2p-share-post
+  name: {"zh":"论文资讯账号分享 L2P 研究","en":"Research feed shares the L2P study"}
+  author: "@WWVY"
+  url: "https://x.com/WWVY/status/2127659481379090785"
+  published: "2026-12-01"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/WWVY"
+  lines: ["1863-1865"]
+
+- id: montebianco-share-post
+  name: {"zh":"PULP 介绍香山处理器源码转换研究","en":"PULP presents research on translating XiangShan source code"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/2128830473065418974"
+  published: "2026-12-04"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1624-1626"]
+
+- id: smolcpu-report-post
+  name: {"zh":"设计者报告已提交 smolcpu","en":"Designer reports a smolcpu submission"}
+  author: "@nikhilrdev"
+  url: "https://x.com/nikhilrdev/status/2130621418941579751"
+  published: "2026-12-09"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/nikhilrdev"
+  lines: ["1567-1569"]
+
+- id: iic-mcp-note-post
+  name: {"zh":"社区用户介绍 IIC 工具环境的配套接口","en":"Community member describes an interface for the IIC environment"}
+  author: "@Tanatonium"
+  url: "https://x.com/Tanatonium/status/2132400399881507023"
+  published: "2026-12-14"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/Tanatonium"
+  lines: ["1804-1806"]
+
+- id: vibe-article-post
+  name: {"zh":"ISHI 会分享 AI 辅助芯片设计实践文章","en":"ISHI-KAI shares an account of AI-assisted chip design"}
+  author: "@Ishi_Kai_ASIC"
+  url: "https://x.com/Ishi_Kai_ASIC/status/2133675649890230689"
+  published: "2026-12-18"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/Ishi_Kai_ASIC"
+  lines: ["1521-1523"]
+
+- id: int8-lanes-post
+  name: {"zh":"项目方区分 INT8 引擎的 FPGA 与 ASIC 进度","en":"Project reports distinguish FPGA and ASIC progress on an INT8 engine"}
+  author: "@pryzmat_tech"
+  url: "https://x.com/pryzmat_tech/status/2134225103495868669"
+  published: "2026-12-19"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/pryzmat_tech"
+  lines: ["1833-1835"]
+
+- id: agent-adc-report-post
+  name: {"zh":"Zhishuai Zhang 报告已提交模拟芯片设计","en":"Zhishuai Zhang reports submitting an analog chip design"}
+  author: "@Zhishuai_Zhang"
+  url: "https://x.com/Zhishuai_Zhang/status/2134445529400836097"
+  published: "2026-12-20"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://arxiv.org/abs/2612.18739"
+  lines: ["1636-1638"]
+
+- id: opensusi-ai-plan-post
+  name: {"zh":"社区预告 OpenSUSI-MPW 的设计平台计划","en":"Community post previews a planned platform for OpenSUSI-MPW"}
+  author: "@jun1okamura"
+  url: "https://x.com/jun1okamura/status/2135153724259700973"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/jun1okamura"
+  lines: ["1527-1529"]
+
+- id: beyonddrc-study-post
+  name: {"zh":"研究者发布 BeyondDRC 评测介绍","en":"Researchers present the BeyondDRC evaluation"}
+  author: "@Zhishuai_Zhang"
+  url: "https://x.com/Zhishuai_Zhang/status/2135395538493141295"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://arxiv.org/abs/2612.35410"
+  lines: ["1639-1641"]

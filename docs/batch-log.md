@@ -43,6 +43,7 @@
 | [D11](../editorial/reviews/early-education-reports.json) | [43](../editorial/history/000043.json) | 13 | 0 | 10 | 4 | 12 | 122 |
 | [D12](../editorial/reviews/workshops-and-awards.json) | [44](../editorial/history/000044.json) | 14 | 0 | 9 | 4 | 13 | 108 |
 | [D13](../editorial/reviews/ai-assisted-circuits.json) | [46](../editorial/history/000046.json) | 14 | 4 | 12 | 5 | 17 | 94 |
+| [D14](../editorial/reviews/model-layout-studies.json) | [47](../editorial/history/000047.json) | 14 | 6 | 13 | 5 | 19 | 80 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -372,3 +373,11 @@
 - 第 668、761、810、861、1110 行。分清设计比赛的征集、获奖、评审和讲座消息。第 88、1601 行共用射频芯片提交报告，未推断回片。
 - 第 94、1454、1457、1466、1573 行。TapeLoop 的目标是准备投稿，[R2GSkills](https://github.com/ShenShan123/r2g-skills)、[KlayoutClaw](https://github.com/caidish/KlayoutClaw) 与 [IC 设计指南](https://github.com/TwilightXQY/agent-based-ic-flow)按项目文档核对功能。
 - 第 1472、1503 行。[TSUMIKI](https://arxiv.org/abs/2612.03056) 的 155/164 限于最多四轮验证反馈。[Analog Design Bench](https://github.com/MiniMax-AI/Chip-First-Exam) 按 50 道题记录，不把转述的首试成绩当作永久排名。
+
+## D14　AI 辅助设计 · 2026（2/2）
+
+校样 c5ea9ca0 核对了 30 个出处。
+
+- 第 1518、1521、1527、1567、1795、1798、1804、1854、1857 行。合并访谈预告和回顾，区分准备、投稿、开发试验和实物。smolcpu 另以[项目目录](https://www.tinytapeout.com/chips/ttgf26g/tt_um_starhopp3r_smolcpu)核对。
+- 第 1624、1636、1639、1863 行。核对 [MonteBianco](https://arxiv.org/abs/2612.04389)、[VCO 转换器](https://arxiv.org/abs/2612.18739)、[BeyondDRC](https://arxiv.org/abs/2612.35410) 和 [L2P](https://arxiv.org/abs/2611.38565) 的版本、范围和分母。79.5 dB 为仿真结果，301 µW 限于调制器。94.5% 的分母为通过基础验证的智能体版图。
+- 第 1833 行的两条原帖共同说明 FPGA 板上结果与 ASIC 布局布线进度，不据此推断 ASIC 已回片。

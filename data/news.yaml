@@ -1405,3 +1405,43 @@
   summary:
     zh: "评测团队使用独立环境检查 SPICE 网表，媒体随后分享了模型比较结果。"
     en: "The team used a separate environment to evaluate SPICE netlists. A media post later shared model comparisons."
+
+- id: analog-learning-news
+  source: "analog-learning-post"
+  events: ["analog-learning"]
+  title: {"zh":"使用设计助手时怎样保留学习机会","en":"How to keep learning while using design assistants"}
+  summary:
+    zh: "Venn 请两位模拟设计教师讨论如何平衡自动化效率和手工练习。"
+    en: "Venn asked two analog design educators how to balance automation with manual practice."
+
+- id: montebianco-share-news
+  source: "montebianco-share-post"
+  events: ["montebianco-share"]
+  title: {"zh":"把 Chisel 转成可读的 SystemVerilog","en":"Translating Chisel into readable SystemVerilog"}
+  summary:
+    zh: "研究人员将源码转换与等价性检查结合，用于验证转换是否保留原设计行为。"
+    en: "The researchers paired translation with equivalence checks to test whether it preserved the original design’s behavior."
+
+- id: int8-lanes-news
+  source: "int8-lanes-post"
+  events: ["int8-lanes"]
+  title: {"zh":"同一 INT8 引擎，两种验证阶段","en":"One INT8 engine at two verification stages"}
+  summary:
+    zh: "FPGA 版本已经在板上运行，ASIC 版本提供 IHP SG13G2 的布局布线结果。"
+    en: "The FPGA version ran on a board. The ASIC version produced a placed and routed layout for IHP SG13G2."
+
+- id: agent-adc-report-news
+  source: "agent-adc-report-post"
+  events: ["agent-adc-report"]
+  title: {"zh":"模拟芯片论文披露仿真条件和调制器功耗","en":"Analog chip study details simulation conditions and modulator power"}
+  summary:
+    zh: "作者在 130 nm 工艺上的设计占 0.036 mm²，报告的 301 µW 针对调制器。"
+    en: "The author’s 130 nm design occupies 0.036 mm². The reported 301 µW applies to the modulator."
+
+- id: beyonddrc-study-news
+  source: "beyonddrc-study-post"
+  events: ["beyonddrc-study"]
+  title: {"zh":"BeyondDRC 在常规检查外加入应力测试","en":"BeyondDRC adds stress tests to routine verification"}
+  summary:
+    zh: "研究纳入 30 个电路和 270 次运行，人工参考版图共耗时 248 小时。"
+    en: "The study covered 30 circuits and 270 runs. The reference layouts took 248 hours of human work."

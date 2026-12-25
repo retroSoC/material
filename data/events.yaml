@@ -1355,3 +1355,173 @@
     en: "Forty students attended the two-day event. The organizers counted 39 tapeout submissions and reported no delivery count."
   sources: ["guatemala-report"]
   end: "2026-11-11"
+
+- id: iitd-sky130
+  on: "2026"
+  kind: "tapeout"
+  entity: "iitd-neuro"
+  topics: ["fabrication", "education"]
+  related: ["tiny-platform"]
+  title: {"zh":"德里团队的神经形态模块参加 SKY130 流片","en":"IIT Delhi tapes out neuromorphic blocks on SKY130"}
+  summary:
+    zh: "实验室画廊将四个模块和集成设计列入已制造一栏，时间精度为年。"
+    en: "The lab gallery lists four blocks and the integrated design as fabricated, with dates given to the year."
+  sources: ["iitd-chips"]
+
+- id: eecs151-class
+  on: "2026"
+  kind: "plan"
+  entity: "eecs151-tapeout"
+  topics: ["education", "eda"]
+  title: {"zh":"伯克利春季流片课公布集成计划","en":"Berkeley spring course outlines its integration plan"}
+  summary:
+    zh: "课程计划把学生的处理器核或自定义模块整合成班级芯片。"
+    en: "The course planned to integrate student processor cores or custom blocks into class chips."
+  sources: ["berkeley-tapeout"]
+
+- id: kit-workshop
+  on: "2026-02-07"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"卡尔斯鲁厄理工学院开设芯片设计工作坊","en":"KIT hosts a chip design workshop"}
+  summary:
+    zh: "KIT Chipdesign House 组织活动，Matt Venn 现场指导学生设计电路。"
+    en: "KIT Chipdesign House organized the event and Matt Venn guided students through circuit design."
+  sources: ["kit-tt"]
+
+- id: swisschips-tt
+  on: "2026-02-27"
+  kind: "opening"
+  entity: "tiny-platform"
+  topics: ["education", "fabrication"]
+  title: {"zh":"SwissChips 支持瑞士居民参加流片","en":"SwissChips supports shuttle access for Swiss residents"}
+  summary:
+    zh: "Tiny Tapeout 为符合条件的参与者提供限量免费 TTIHP26a 投稿券和开发套件。"
+    en: "Tiny Tapeout offered eligible participants a limited supply of free TTIHP26a submission vouchers and development kits."
+  sources: ["swiss-tt"]
+
+- id: down-underflow
+  on: "2026-03-01"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"澳大利亚举行开放芯片工作坊","en":"Open chip workshop held in Australia"}
+  summary:
+    zh: "IQonIC Works 报告，31 名参与者完成了 21 个不同设计。主办方资助了其中部分项目的制造。"
+    en: "IQonIC Works reports that 31 participants completed 21 distinct designs. The organizer sponsored fabrication for a subset of the projects."
+  sources: ["australia-tt"]
+
+- id: sscs-2026-deadline
+  on: "2026-05-01"
+  kind: "deadline"
+  entity: "sscs-pico"
+  topics: ["education", "pdk"]
+  title: {"zh":"SSCS PICO 公布的 2026 年报名截止日","en":"Published registration deadline for SSCS PICO 2026"}
+  summary:
+    zh: "报名入口列出的截止日为 5 月 1 日，目标工艺是 GF180MCUD。"
+    en: "The registration link lists a May 1 deadline and GF180MCUD as the target process."
+  sources: ["sscs-2026-call"]
+
+- id: uoft-two-designs
+  on: "2026-05"
+  kind: "tapeout"
+  entity: "uoft-asic"
+  topics: ["education", "fabrication"]
+  related: ["tiny-platform"]
+  title: {"zh":"多伦多学生团队提交两个单格设计","en":"Toronto students submit two single-tile designs"}
+  summary:
+    zh: "tinyCGRA 和 PCS Lite 通过 TTSKY26b 进入制造，均采用 SKY130。"
+    en: "Both tinyCGRA and PCS Lite entered fabrication on TTSKY26b using SKY130."
+  sources: ["uoft-pair"]
+
+- id: croc-teaching-study
+  on: "2026-06-24"
+  kind: "release"
+  entity: "croc"
+  topics: ["education", "fabrication"]
+  title: {"zh":"Croc 教学论文披露项目筛选结果","en":"Croc teaching study reports project selection results"}
+  summary:
+    zh: "65 名学生完成 33 个项目，其中 30 个形成可制造版图，18 个进入候选名单，5 个完成制造。"
+    en: "The authors report 33 projects by 65 students, with 30 manufacturable layouts, 18 tapeout candidates and five fabricated designs."
+  sources: ["croc-class"]
+
+- id: oshcamp-talks
+  on: "2026-08"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"OSHCamp 演示裸片连接和芯片设计","en":"OSHCamp features die connections and chip design"}
+  summary:
+    zh: "约 80 人参加英国 Hebden Bridge 的 OSHCamp，Tiny Tapeout 团队作了两场报告。"
+    en: "About 80 people attended OSHCamp in Hebden Bridge, UK. The Tiny Tapeout team gave two talks."
+  sources: ["oshcamp-tt"]
+
+- id: edu4chip-paper
+  on: "2026-09-22"
+  kind: "release"
+  entity: "edu4chip"
+  topics: ["education"]
+  title: {"zh":"Edu4Chip 团队提交跨校教学研究","en":"Edu4Chip team submits a study of teaching across universities"}
+  summary:
+    zh: "论文介绍了五所欧洲高校如何协调芯片设计、实现与制造教学。日期采用预印本提交日。"
+    en: "The paper describes coordinating design, implementation and fabrication teaching across five European universities. The date marks preprint submission."
+  sources: ["edu4chip-preprint", "edu4chip-share"]
+
+- id: riga-workshop
+  on: "2026-10-16"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"里加工业大学举办芯片设计活动","en":"Riga Technical University hosts a chip design event"}
+  summary:
+    zh: "Tiny Tapeout 报告，90 名参与者提交了 75 个设计，计划随 TTSKY26d 制造。"
+    en: "Tiny Tapeout reported 75 submissions from 90 participants, with fabrication planned on TTSKY26d."
+  sources: ["riga-tt", "riga-recap"]
+  end: "2026-10-18"
+
+- id: supercon-workshop
+  on: "2026-11-06"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"Supercon 期间开设芯片设计工作坊","en":"Chip design workshop at Supercon"}
+  summary:
+    zh: "日期范围对应帕萨迪纳大会。29 名参与者参加了工作坊，可自行决定是否提交设计。"
+    en: "The dates cover the Pasadena conference. The workshop drew 29 participants, who could choose whether to submit a design."
+  sources: ["supercon-tt"]
+  end: "2026-11-08"
+
+- id: lisbon-workshop
+  on: "2026-11-24"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"里斯本举办 Tiny Tapeout 工作坊","en":"Lisbon hosts a Tiny Tapeout workshop"}
+  summary:
+    zh: "里斯本工程学院等高校的代表参加了五小时实践。"
+    en: "Representatives from several institutions including ISEL joined the five-hour session."
+  sources: ["portugal-tt", "isel-workshop"]
+
+- id: porto-workshop
+  on: "2026-11-26"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"Tiny Tapeout 工作坊来到波尔图","en":"Tiny Tapeout workshop comes to Porto"}
+  summary:
+    zh: "葡萄牙系列活动的第二场同样安排了五小时，目标是让学生能够准备自己的设计提交。"
+    en: "The second Portuguese session also lasted five hours and aimed to help students prepare their own submissions."
+  sources: ["portugal-tt"]
+
+- id: simproc-received
+  on: "2026-12"
+  kind: "return"
+  entity: "uoft-asic"
+  topics: ["education", "fabrication"]
+  related: ["tiny-platform"]
+  title: {"zh":"多伦多团队收到 SimProc 演示板","en":"Toronto team receives the SimProc demonstration board"}
+  summary:
+    zh: "团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。"
+    en: "The team reported the return and start of bring-up on December 4 without specifying the exact delivery day."
+  sources: ["uoft-simproc"]

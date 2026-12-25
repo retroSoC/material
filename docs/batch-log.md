@@ -14,6 +14,7 @@
 | [A08](../editorial/reviews/open-ic-education.json) | [11](../editorial/history/000011.json) | 16 | 4 | 9 | 3 | 9 | 556 |
 | [A09](../editorial/reviews/campus-silicon.json) | [12](../editorial/history/000012.json) | 15 | 5 | 9 | 6 | 12 | 541 |
 | [A10](../editorial/reviews/design-workshops.json) | [13](../editorial/history/000013.json) | 15 | 3 | 7 | 6 | 9 | 526 |
+| [A11](../editorial/reviews/university-labs.json) | [14](../editorial/history/000014.json) | 16 | 4 | 15 | 9 | 18 | 510 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -111,3 +112,11 @@
 - 第 86、117、1892、1895、1898 行依据 [LACSS 报告](https://www.tinytapeout.com/news/ieee-lacss-2026/)和两个署名账号的公开原帖合并为同一场活动。41 人完成设计，未推断制造交付数量。
 - 第 129、130、1607、1903 行。[巴塞罗那活动](https://tinytapeout.com/news/bsc-workshop/)发生在 10 月，报道刊于 11 月。[危地马拉活动](https://tinytapeout.com/news/ieee-guatemala/)区分 40 名学生与 39 份提交。
 - 第 131、137、138、1683、1689、1694 行。[VGA 论文](https://arxiv.org/abs/2601.13815)的 8 个设计属于流片准备成果。[慕尼黑课程](https://aemy.cs.hm.edu/2026/04/20/design-your-chip-2026.html)分列 15 个小组、14 组版图和 5 份流片提交。[谢菲尔德报道](https://sheffield.ac.uk/eee/news/largest-uk-tiny-tapeout-workshop-university-sheffield-brings-hands-chip-design-120-students)采用发文日期。
+
+## A11　课程、竞赛与教学芯片 · 2026（4/4）
+
+校样 2ccde439 核对了 28 个出处。
+
+- 第 139、140、1686、1697、1733、1739、1749、1765、1937 行。里加的 90 名参与者与 75 份提交分别统计。Supercon 的三天是会议时段，工作坊有 29 名参与者，可选提交。葡萄牙两场活动按 11 月 24 日与 26 日分别建档。卡尔斯鲁厄采用活动日期，保留网页修改日与实际举办日期的区别。
+- 第 1550、1615、1809、1817 行。按[德里项目画廊](https://web.iitd.ac.in/~ssivasub/chip-design.html)区分已制造与预告。[Croc 论文](https://arxiv.org/abs/2606.25673)的 33 个项目、30 个版图、18 个候选和 5 项制造成果分别记录。[Edu4Chip 研究](https://arxiv.org/abs/2609.26970)沿用预印本日期。
+- 第 1851、1875、1919 行。SSCS 采用报名入口明确列出的 5 月 1 日。伯克利记录流片计划，[多伦多团队](https://uoftasic.com/blog/simproc-silicon-back/)记录已经收到的实物。

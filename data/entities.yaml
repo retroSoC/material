@@ -1564,3 +1564,21 @@
     en: "OpenDB provides shared data structures for physical design tools."
   disclosure: {"version":"OpenDB physical design database","layers":[{"layer":"tools","access":"open","source":"opendb-terms"}]}
   sources: ["opendb-terms", "opendb-repo", "opendb-bsd-post"]
+
+- id: ecos-studio
+  kind: "project"
+  name: {"zh":"ECOS Studio","en":"ECOS Studio"}
+  aliases: ["ICsprout 55nm"]
+  intro:
+    zh: "ECOS Studio 将芯片设计工具、IP 和工艺资料整合在同一个开发环境中。"
+    en: "ECOS Studio brings chip design tools, IP and process data into one development environment."
+  sources: ["ecos-studio-intro-post", "ecos-meetup"]
+
+- id: tmrx
+  kind: "project"
+  name: {"zh":"TMRX","en":"TMRX"}
+  aliases: ["Triple Modular Redundancy", "三模冗余"]
+  intro:
+    zh: "TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。"
+    en: "TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist."
+  sources: ["tmrx-paper", "tmrx-demo-post"]

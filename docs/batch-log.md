@@ -33,6 +33,7 @@
 | [D01](../editorial/reviews/early-openroad-voices.json) | [32](../editorial/history/000032.json) | 18 | 1 | 15 | 6 | 17 | 296 |
 | [D02](../editorial/reviews/design-flow-reports.json) | [33](../editorial/history/000033.json) | 18 | 0 | 18 | 5 | 16 | 278 |
 | [D03](../editorial/reviews/design-workflow-updates.json) | [34](../editorial/history/000034.json) | 18 | 0 | 17 | 5 | 15 | 260 |
+| [D04](../editorial/reviews/tool-releases-2026.json) | [35](../editorial/history/000035.json) | 18 | 2 | 17 | 5 | 18 | 242 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -282,3 +283,11 @@
 - 第 63、1128、1131 行。对照[会议日程](https://fossi-foundation.org/latch-up/2025)与[作者分享](https://x.com/maksyuki/status/1917860954454573253)，区分 5 月 1 日发帖、5 月 2 日报告安排与实际投片。原帖未给出具体 Tiny Tapeout 批次，未关联已取消的 TT10。FSiC 资料另列。
 - 第 973、976、979、984、993、1009、1039、1054 行。核对工具作者、模板和命令示例。自动综合只到准备投稿，开发计划与已发布版本分开。
 - 第 1226、1249、1258、1300、1303、1364、1367 行。MLEM 的 275 Gpx 指渲染图像规模。以[工具仓库](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/2025.07/README.md)与 Harald Pretl 的发布说明核对工具切换。
+
+## D04　设计与验证工具 · 2026（4/4）
+
+校样 e211ca4b 核对了 43 个出处。
+
+- 第 76、1612、1789 行。[LibreLane 3.0 项目公告](https://fossi-foundation.org/librelane/blog/2026-03-25-website_release_3-0)发表于 3 月 25 日，社区分享日为 3 月 31 日。[IIC 更新记录](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/main/RELEASE_NOTES.md)保留工艺套件仍在开发的说明。
+- 第 1424、1478、1509、1515、1530、1544 行。ECOS Studio 补入[应用案例](https://openecos.com/en/news/20261209_szoss_2026)。版图数据、工具选择、预告和个人意见分别归因，不根据语言推断发帖人所在地。
+- 第 1618、1621、1630、1633、1827、1830、1860、1869、1872 行。个人检索不用于确定芯片规模排名。分别记录 [TMRX 论文](https://arxiv.org/abs/2612.24570)、[Verilator 文章](https://www.chipsalliance.org/news/improving-constrained-randomization-in-verilator/)与各自分享日期。

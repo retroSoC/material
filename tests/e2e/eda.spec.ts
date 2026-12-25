@@ -3,10 +3,17 @@ import { test, expect } from '@playwright/test';
 test('EDA project histories and later reporting retain their own dates in both languages', async ({ page }) => {
   for (const lang of ['zh', 'en']) {
     await page.goto(lang + '/wiki/verilator/');
-    const dates = await page
-      .locator('time')
-      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('datetime')));
-    expect(dates.sort()).toEqual(['1994', '1998', '2001']);
+    for (const [id, date] of [
+      ['verilator-start', '1994'],
+      ['verilator-open', '1998'],
+      ['verilator-package', '2001'],
+      ['verilator-sampling', '2026-12-16'],
+      ['education-flow-comment', '2026-12-17'],
+    ]) {
+      const occurrence = page.locator(`main a[href$="/events/${id}/"] time`);
+      await expect(occurrence).toHaveCount(1);
+      await expect(occurrence).toHaveAttribute('datetime', date);
+    }
     await page.goto(lang + '/news/cocotb-anniversary/');
     await expect(page.locator('.eyebrow')).toContainText('2023');
     await page.locator('main a[href$="/events/cocotb-commit/"]').first().click();

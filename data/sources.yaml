@@ -3843,3 +3843,195 @@
   verification: "checked"
   authorUrl: "https://x.com/nanoHUBnews"
   lines: ["1367-1369"]
+
+- id: librelane-3-blog
+  name: {"zh":"LibreLane 3.0 正式发布公告","en":"LibreLane 3.0 release announcement"}
+  author: "Leo Moser · Mohamed Gaber"
+  url: "https://fossi-foundation.org/librelane/blog/2026-03-25-website_release_3-0"
+  published: "2026-03-25"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["76", "1612-1614"]
+
+- id: iic-april-notes
+  name: {"zh":"IIC-OSIC-TOOLS 镜像更新记录","en":"IIC-OSIC-TOOLS release notes"}
+  author: "IIC · JKU"
+  url: "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/main/RELEASE_NOTES.md"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1789-1791"]
+
+- id: ecos-meetup
+  name: {"zh":"深圳开放芯片聚会中的 ECOS Studio 案例","en":"An ECOS Studio example at the Shenzhen open silicon meetup"}
+  author: "ECOS Open Silicon"
+  url: "https://openecos.com/en/news/20261209_szoss_2026"
+  published: "2026-12-09"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1424-1426"]
+
+- id: tmrx-paper
+  name: {"zh":"TMRX 网表冗余研究","en":"TMRX study of netlist redundancy"}
+  author: "Felix Niederer et al."
+  url: "https://arxiv.org/abs/2612.24570"
+  published: "2026-12-15"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1633-1635"]
+
+- id: chips-verilator
+  name: {"zh":"Verilator 约束随机化改进","en":"Improved constrained randomization for Verilator"}
+  author: "CHIPS Alliance"
+  url: "https://www.chipsalliance.org/news/improving-constrained-randomization-in-verilator/"
+  published: "2026-12-14"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1830-1832"]
+
+- id: librelane-3-post
+  name: {"zh":"LibreLane 团队宣布发布 3.0 版","en":"LibreLane team announces version 3.0"}
+  author: "@wladek60"
+  url: "https://x.com/wladek60/status/2038899628943266246"
+  published: "2026-03-31"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/wladek60"
+  lines: ["76", "1612-1614"]
+
+- id: iic-april-update-post
+  name: {"zh":"社区介绍 IIC-OSIC-TOOLS 2026.04 版","en":"Community update covers IIC-OSIC-TOOLS 2026.04"}
+  author: "@wladek60"
+  url: "https://x.com/wladek60/status/2052288438393544739"
+  published: "2026-05-07"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/wladek60"
+  lines: ["1789-1791"]
+
+- id: ecos-studio-intro-post
+  name: {"zh":"ECOS 介绍面向 55 nm 的芯片设计环境","en":"ECOS presents a design environment for 55 nm chips"}
+  author: "@openecos"
+  url: "https://x.com/openecos/status/2059817712399073536"
+  published: "2026-05-28"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/openecos"
+  lines: ["1424-1426"]
+
+- id: pulp-benchmarks-post
+  name: {"zh":"PULP 发布 SystemVerilog 基准设计集","en":"PULP releases a SystemVerilog benchmark suite"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/2115461922812272868"
+  published: "2026-10-28"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1618-1620"]
+
+- id: pulp-eth-plan-post
+  name: {"zh":"PULP 预告在苏黎世的端到端设计讲座","en":"PULP announces an end-to-end design talk in Zürich"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/2125877372985520415"
+  published: "2026-11-26"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1621-1623"]
+
+- id: tiny-fabric-mention-post
+  name: {"zh":"社区推荐小型 FABulous 阵列","en":"Community member highlights a small FABulous fabric"}
+  author: "@gojimmypi"
+  url: "https://x.com/gojimmypi/status/2127536343077302553"
+  published: "2026-12-01"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/gojimmypi"
+  lines: ["1860-1862"]
+
+- id: topwrap-library-update-post
+  name: {"zh":"Antmicro 介绍 Topwrap 组件库和插件机制","en":"Antmicro details Topwrap libraries and plugins"}
+  author: "@antmicro"
+  url: "https://x.com/antmicro/status/2131021472256643520"
+  published: "2026-12-10"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/antmicro"
+  lines: ["1827-1829"]
+
+- id: ishi-photonics-post
+  name: {"zh":"ISHI 会分享 KLayout 硅光设计文章","en":"ISHI-KAI shares an article on silicon photonics in KLayout"}
+  author: "@Ishi_Kai_ASIC"
+  url: "https://x.com/Ishi_Kai_ASIC/status/2131059903049683272"
+  published: "2026-12-11"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/Ishi_Kai_ASIC"
+  lines: ["1515-1517"]
+
+- id: basilisk-size-comment-post
+  name: {"zh":"社区讨论 Basilisk 的设计规模","en":"A community discussion examines the size of Basilisk"}
+  author: "@jdmurray21"
+  url: "https://x.com/jdmurray21/status/2132681822396207240"
+  published: "2026-12-15"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/jdmurray21"
+  lines: ["1630-1632"]
+
+- id: tmrx-demo-post
+  name: {"zh":"PULP 展示 TMRX 在 Croc 上的应用","en":"PULP demonstrates TMRX on Croc"}
+  author: "@pulp_platform"
+  url: "https://x.com/pulp_platform/status/2133113672373325839"
+  published: "2026-12-16"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/pulp_platform"
+  lines: ["1633-1635"]
+
+- id: verilator-sampling-post
+  name: {"zh":"CHIPS Alliance 分享 Verilator 约束随机化进展","en":"CHIPS Alliance shares progress on Verilator constrained randomization"}
+  author: "@CHIPSAlliance"
+  url: "https://x.com/CHIPSAlliance/status/2132942998191083840"
+  published: "2026-12-16"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://x.com/CHIPSAlliance"
+  lines: ["1830-1832"]
+
+- id: education-flow-comment-post
+  name: {"zh":"社区讨论从仿真到 FPGA 验证的学习路径","en":"A community comment describes a path from simulation to FPGA testing"}
+  author: "@shinonome_tk"
+  url: "https://x.com/shinonome_tk/status/2133438839343468791"
+  published: "2026-12-17"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/shinonome_tk"
+  lines: ["1478-1480"]
+
+- id: openlatch-note-post
+  name: {"zh":"开发者针对小容量存储器介绍 OpenLATCH","en":"Developer describes OpenLATCH for small memories"}
+  author: "@TheMalcore"
+  url: "https://x.com/TheMalcore/status/2135214471589359663"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/TheMalcore"
+  lines: ["1872-1874"]

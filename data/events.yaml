@@ -2872,3 +2872,191 @@
     zh: "平台介绍了通过云端访问模块化 RTL 到 GDS 设计流程的方式。"
     en: "The platform described cloud access to a modular RTL-to-GDS flow."
   sources: ["chipshub-librelane-post"]
+
+- id: librelane-3
+  on: "2026-03-25"
+  kind: "release"
+  entity: "librelane"
+  topics: ["eda", "pdk"]
+  title: {"zh":"LibreLane 团队宣布发布 3.0 版","en":"LibreLane team announces version 3.0"}
+  summary:
+    zh: "项目公告列出 IHP 的 SG13G2 和 SG13CMOS5L 模板，并介绍了面向 wafer.space 的 GF180MCU 支持。Wladek Grabinski 于 3 月 31 日转发。"
+    en: "The announcement lists IHP templates for SG13G2 and SG13CMOS5L and describes GF180MCU support for wafer.space. Wladek Grabinski shared it on March 31."
+  sources: ["librelane-3-post", "librelane-3-blog"]
+  milestone: true
+
+- id: uart-gds
+  on: "2026-04-03"
+  kind: "release"
+  entity: "uart-sky-layout"
+  topics: ["community", "eda"]
+  title: {"zh":"开发者报告 SKY130 串口版图结果","en":"Designer reports SKY130 UART layout results"}
+  summary:
+    zh: "作者称设计包含 515 个标准单元，利用率为 49.3%。在 50 MHz 约束下，报告的时序裕量为 13.99 ns。"
+    en: "The author reported 515 standard cells and 49.3% utilization, with 13.99 ns of timing slack under a 50 MHz constraint."
+  sources: ["uart-sky-post"]
+
+- id: iic-april-update
+  on: "2026-05-07"
+  kind: "release"
+  entity: "iic-osic-tools"
+  topics: ["eda", "pdk"]
+  title: {"zh":"社区介绍 IIC-OSIC-TOOLS 2026.04 版","en":"Community update covers IIC-OSIC-TOOLS 2026.04"}
+  summary:
+    zh: "版本记录列出 kepler-formal 等价性检查和 IHP SG13CMOS5L 支持，注明该工艺套件仍在开发。"
+    en: "The release notes list kepler-formal for equivalence checking and support for IHP SG13CMOS5L. They flag the process kit as a work in progress."
+  sources: ["iic-april-update-post", "iic-april-notes"]
+
+- id: ecos-studio-intro
+  on: "2026-05-28"
+  kind: "release"
+  entity: "ecos-studio"
+  topics: ["eda", "pdk"]
+  title: {"zh":"ECOS 介绍面向 55 nm 的芯片设计环境","en":"ECOS presents a design environment for 55 nm chips"}
+  summary:
+    zh: "团队称 ECOS Studio 支持从 RTL 描述到 GDS 版图的流程，使用 ICsprout 55 nm 工艺资料。"
+    en: "The team said ECOS Studio supported a flow from RTL descriptions to GDS layouts using the ICsprout 55 nm process kit."
+  sources: ["ecos-studio-intro-post"]
+
+- id: pulp-benchmarks
+  on: "2026-10-28"
+  kind: "release"
+  entity: "pulp-platform"
+  topics: ["processor", "eda"]
+  title: {"zh":"PULP 发布 SystemVerilog 基准设计集","en":"PULP releases a SystemVerilog benchmark suite"}
+  summary:
+    zh: "团队为设计配备 Yosys 综合脚本、文件清单、Verilator 支持和面向 ASAP7 的时序约束。"
+    en: "The team provided Yosys synthesis scripts, file lists, Verilator support and timing constraints for ASAP7."
+  sources: ["pulp-benchmarks-post"]
+
+- id: icsprout-macros
+  on: "2026-11-02"
+  kind: "release"
+  entity: "icsprout-layout"
+  topics: ["community", "eda"]
+  title: {"zh":"开发者展示面向 ICsprout 的两个硬宏","en":"Designer shows two hard macros targeting ICsprout"}
+  summary:
+    zh: "版图包含 OpenRAM 存储器和全数字锁相环。作者明确说明使用了 Cadence 工具。"
+    en: "The layout includes OpenRAM memory and an all-digital PLL. The author identified Cadence as the tool provider."
+  sources: ["regymm-layout"]
+
+- id: pulp-eth-plan
+  on: "2026-11-26"
+  kind: "plan"
+  entity: "pulp-platform"
+  topics: ["education", "eda"]
+  title: {"zh":"PULP 预告在苏黎世的端到端设计讲座","en":"PULP announces an end-to-end design talk in Zürich"}
+  summary:
+    zh: "公告预告了基于 IHP 130 nm 工艺的设计流程，以及 Croc、Basilisk 和 Ristretto 等案例。"
+    en: "The announcement outlined a flow using IHP’s 130 nm process and examples including Croc, Basilisk and Ristretto."
+  sources: ["pulp-eth-plan-post"]
+
+- id: tiny-fabric-mention
+  on: "2026-12-01"
+  kind: "release"
+  entity: "fabulous"
+  topics: ["community", "eda"]
+  title: {"zh":"社区推荐小型 FABulous 阵列","en":"Community member highlights a small FABulous fabric"}
+  summary:
+    zh: "@gojimmypi 分享了 Leo Moser 的 FPGA 阵列设计，提到配套的 Yosys 和 nextpnr 工具。"
+    en: "@gojimmypi shared a fabric design by Leo Moser and mentioned Yosys and nextpnr support."
+  sources: ["tiny-fabric-mention-post"]
+
+- id: ternary-poster-plan
+  on: "2026-12-06"
+  kind: "plan"
+  entity: "ternary-flow"
+  topics: ["community", "eda"]
+  title: {"zh":"三值逻辑流程作者预告海报展示","en":"Ternary flow designer announces a poster presentation"}
+  summary:
+    zh: "作者称项目入选 Code-a-Chip，计划在 ISSCC 2027 展示使用 OpenSUSI TR-1um 工艺套件的流程。"
+    en: "The author reported selection for Code-a-Chip and planned to present the OpenSUSI TR-1um flow at ISSCC 2027."
+  sources: ["tr-ternary"]
+
+- id: topwrap-library-update
+  on: "2026-12-10"
+  kind: "release"
+  entity: "antmicro"
+  topics: ["eda"]
+  title: {"zh":"Antmicro 介绍 Topwrap 组件库和插件机制","en":"Antmicro details Topwrap libraries and plugins"}
+  summary:
+    zh: "团队介绍了如何在项目之间共享本地或远端组件，并通过插件扩展设计工具。"
+    en: "The team described sharing local or remote components across projects and extending the tool with plugins."
+  sources: ["topwrap-library-update-post", "topwrap-libraries"]
+
+- id: ishi-photonics
+  on: "2026-12-11"
+  kind: "release"
+  entity: "ishi-kai"
+  topics: ["community", "eda"]
+  title: {"zh":"ISHI 会分享 KLayout 硅光设计文章","en":"ISHI-KAI shares an article on silicon photonics in KLayout"}
+  summary:
+    zh: "社区专题介绍了用参数化单元和光波导布线工具搭建设计环境的尝试。"
+    en: "The community series highlighted an experiment building a design environment with parameterized cells and an optical waveguide router."
+  sources: ["ishi-photonics-post"]
+
+- id: basilisk-size-comment
+  on: "2026-12-15"
+  kind: "release"
+  entity: "basilisk"
+  topics: ["community", "eda"]
+  title: {"zh":"社区讨论 Basilisk 的设计规模","en":"A community discussion examines the size of Basilisk"}
+  summary:
+    zh: "Jackson Murray 在个人检索中提到约 270 万门的 Basilisk。该帖描述个人查找范围，不能用于确定全球排名。"
+    en: "Jackson Murray cited Basilisk at about 2.7 million gates in a personal survey. The search was limited in scope and does not establish a global ranking."
+  sources: ["basilisk-size-comment-post"]
+
+- id: tmrx-demo
+  on: "2026-12-16"
+  kind: "release"
+  entity: "tmrx"
+  topics: ["processor", "eda"]
+  title: {"zh":"PULP 展示 TMRX 在 Croc 上的应用","en":"PULP demonstrates TMRX on Croc"}
+  summary:
+    zh: "团队发布了选择性三模冗余插入的演示。论文在前一天提交至 arXiv。"
+    en: "The team presented a demonstration of selective triple modular redundancy insertion. The paper was submitted to arXiv the previous day."
+  sources: ["tmrx-demo-post", "tmrx-paper"]
+
+- id: verilator-sampling
+  on: "2026-12-16"
+  kind: "release"
+  entity: "verilator"
+  topics: ["eda"]
+  title: {"zh":"CHIPS Alliance 分享 Verilator 约束随机化进展","en":"CHIPS Alliance shares progress on Verilator constrained randomization"}
+  summary:
+    zh: "12 月 14 日的技术文章介绍了 Antmicro 为改善结果分布均匀性所做的工作。联盟随后分享文章。"
+    en: "A December 14 article describes Antmicro’s work toward a more uniform distribution of results. The alliance shared the article later."
+  sources: ["verilator-sampling-post", "chips-verilator"]
+
+- id: education-flow-comment
+  on: "2026-12-17"
+  kind: "release"
+  entity: "verilator"
+  topics: ["community", "eda"]
+  title: {"zh":"社区讨论从仿真到 FPGA 验证的学习路径","en":"A community comment describes a path from simulation to FPGA testing"}
+  summary:
+    zh: "一位用户在讨论中提到 LibreLane、Verilator 和 cocotb，随后用 FPGA 做原型。这是个人观察。"
+    en: "A user described a learning path involving LibreLane, Verilator and cocotb followed by FPGA prototyping. The comment reflects one person’s observations."
+  sources: ["education-flow-comment-post"]
+
+- id: stine-openram-recall
+  on: "2026-12-22"
+  kind: "release"
+  entity: "james-stine"
+  topics: ["community", "eda"]
+  title: {"zh":"James Stine 回顾 OpenRAM 合作","en":"James Stine recalls the OpenRAM collaboration"}
+  summary:
+    zh: "Stine 提到与 Matthew Guthaus 共同开发工具的经历，并称项目仍在维护。"
+    en: "Stine recalled developing the tool with Matthew Guthaus and said the project was still maintained."
+  sources: ["stine-memory"]
+
+- id: openlatch-note
+  on: "2026-12-22"
+  kind: "release"
+  entity: "openram"
+  topics: ["community", "eda"]
+  title: {"zh":"开发者针对小容量存储器介绍 OpenLATCH","en":"Developer describes OpenLATCH for small memories"}
+  summary:
+    zh: "Evan Stenger 讨论了小容量 SRAM 的面积效率，并称自己为 SKY130 编写了锁存器阵列生成器。"
+    en: "Evan Stenger discussed area efficiency in small SRAMs and reported writing a latch-array generator for SKY130."
+  sources: ["openlatch-note-post"]

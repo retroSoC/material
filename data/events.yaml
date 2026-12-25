@@ -4315,3 +4315,137 @@
     en: "Tiny Tapeout estimated about 400 participants at the ArtScience Museum. The museum listed six public dates while the project counted sessions. The date marks the recap."
   sources: ["singapore-museum-post", "singapore-schedule", "singapore-attendee", "singapore-organizer"]
   milestone: true
+
+- id: wevolver-ai-challenge
+  on: "2023-05-23"
+  kind: "opening"
+  entity: "efabless"
+  topics: ["education", "eda"]
+  title: {"zh":"Wevolver 分享 AI 辅助芯片设计竞赛","en":"Wevolver highlights an AI-assisted chip design challenge"}
+  summary:
+    zh: "Wevolver 介绍了与 Efabless 合作的竞赛，要求参赛者借助生成式 AI 为数字设计编写完整的 Verilog 模型。"
+    en: "Wevolver described a challenge with Efabless that asked entrants to use generative AI to write a complete Verilog model of a digital design."
+  sources: ["wevolver-ai-challenge-post"]
+
+- id: tbsi-contest
+  on: "2023-07-22"
+  kind: "results"
+  entity: "efabless"
+  topics: ["education", "eda"]
+  title: {"zh":"清华-伯克利深圳学院团队获设计竞赛第二名","en":"Tsinghua-Berkeley Shenzhen Institute team takes second place"}
+  summary:
+    zh: "Efabless 公布 Xinze Wang、Guohua Yin 和 Yifei Zhu 的获奖消息，分享了团队介绍 RISC-V 处理器设计的问答。"
+    en: "Efabless announced the result for Xinze Wang, Guohua Yin and Yifei Zhu and shared a discussion of their RISC-V CPU design."
+  sources: ["tbsi-contest-post"]
+
+- id: pearce-judge
+  on: "2023-08-31"
+  kind: "release"
+  entity: "hammond-pearce"
+  topics: ["education", "eda"]
+  title: {"zh":"Hammond Pearce 加入第二届设计挑战评审团","en":"Hammond Pearce joins the second design challenge jury"}
+  summary:
+    zh: "Efabless 宣布 Pearce 参与评审第二届 AI 辅助开源芯片设计挑战。"
+    en: "Efabless announced Pearce’s role as a judge for the second AI-assisted open silicon challenge."
+  sources: ["pearce-judge-post"]
+
+- id: caravel-peripherals
+  on: "2023-09-26"
+  kind: "release"
+  entity: "efabless"
+  topics: ["education", "eda"]
+  title: {"zh":"Efabless 公布第三届 AI 设计竞赛主题","en":"Efabless announces the theme of its third AI design contest"}
+  summary:
+    zh: "活动邀请参赛者利用 AI 为 Caravel 系统芯片平台设计外设。"
+    en: "The contest invited entrants to use AI to design peripherals for the Caravel SoC platform."
+  sources: ["caravel-peripherals-post"]
+
+- id: pearce-webinar
+  on: "2024-04-19"
+  kind: "plan"
+  entity: "hammond-pearce"
+  topics: ["education", "eda"]
+  title: {"zh":"Efabless 预告语言模型与硬件设计讲座","en":"Efabless announces a webinar on language models for hardware design"}
+  summary:
+    zh: "主办方将 Hammond Pearce 列为特邀报告人，并邀请听众报名。"
+    en: "The organizer named Hammond Pearce as guest presenter and invited registrations."
+  sources: ["pearce-webinar-post"]
+
+- id: venn-rf
+  on: "2026-10-23"
+  kind: "results"
+  entity: "matthew-venn"
+  topics: ["eda", "fabrication"]
+  title: {"zh":"Matt Venn 报告提交 AI 辅助设计的射频芯片","en":"Matt Venn reports submitting an AI-assisted radio chip"}
+  summary:
+    zh: "Venn 称一周内向智能体发送约 700 条提示，并说明自己如何发现设计错误。他报告已提交流片，未公布回片测试。"
+    en: "Venn described using about 700 prompts in a week and explained how he caught design errors. He reported submitting the design for fabrication without presenting silicon tests."
+  sources: ["venn-rf-post"]
+  milestone: true
+
+- id: tsumiki-sharing
+  on: "2026-12-03"
+  kind: "release"
+  entity: "tsumiki"
+  topics: ["eda", "community"]
+  title: {"zh":"社区分享 TSUMIKI 模拟版图预印本","en":"Community post shares the TSUMIKI analog layout preprint"}
+  summary:
+    zh: "作者将版图生成分为意图描述、编译布线和独立验证。预印本提交日期为 12 月 2 日，社区分享在次日。"
+    en: "The author separates layout intent, compilation and routing, and independent verification. The preprint was submitted December 2 and shared the following day."
+  sources: ["tsumiki-sharing-post", "tsumiki-study"]
+
+- id: r2g-skills-post
+  on: "2026-12-06"
+  kind: "release"
+  entity: "openroad"
+  topics: ["eda", "community"]
+  title: {"zh":"社区介绍面向物理设计的 R2GSkills","en":"Community post describes R2GSkills for physical design"}
+  summary:
+    zh: "@CommunismHaruh1 分享了用于辅助 RTL 到 GDSII 流程的项目，讨论生成 Verilog 后的物理设计与验证工作。"
+    en: "@CommunismHaruh1 shared a project for RTL-to-GDSII workflows and discussed physical design and verification after Verilog generation."
+  sources: ["r2g-skills-post-post", "r2g-repo"]
+
+- id: klayout-community
+  on: "2026-12-07"
+  kind: "release"
+  entity: "klayoutclaw"
+  topics: ["eda", "community"]
+  title: {"zh":"社区展示通过助手操作 KLayout 的方式","en":"Community post highlights assistant-driven KLayout design"}
+  summary:
+    zh: "发帖者介绍了绘制图形和自动布线等功能。项目文档说明它通过 MCP 接入 KLayout。"
+    en: "The post described drawing shapes and routing. Project documentation explains how the tool connects to KLayout through MCP."
+  sources: ["klayout-community-post", "klayoutclaw-code"]
+
+- id: ic-agent-community
+  on: "2026-12-19"
+  kind: "release"
+  entity: "agent-ic-flow"
+  topics: ["eda", "community"]
+  title: {"zh":"社区分享面向芯片设计的 Codex 指南","en":"Community post shares IC design guides for Codex"}
+  summary:
+    zh: "发帖者介绍了模拟仿真、行为级建模和器件尺寸设计等专题，仓库还列出硬件验证和物理实现。"
+    en: "The post highlighted simulation, behavioral modeling and sizing. The repository also covers hardware verification and physical implementation."
+  sources: ["ic-agent-community-post", "codex-ic-flow"]
+
+- id: tapeloop-intro
+  on: "2026-12-22"
+  kind: "release"
+  entity: "tapeloop"
+  topics: ["eda", "community"]
+  title: {"zh":"开发者发布 TapeLoop 介绍","en":"Developer introduces TapeLoop"}
+  summary:
+    zh: "@nikhilrdev 介绍了一款运行在终端的设计助手，目标是为 Tiny Tapeout 准备投稿。原帖没有给出已制造芯片的结果。"
+    en: "@nikhilrdev described a terminal-based assistant for preparing Tiny Tapeout submissions. The post did not report results from fabricated chips."
+  sources: ["tapeloop-post"]
+  milestone: true
+
+- id: analog-bench-reporting
+  on: "2026-12-22"
+  kind: "release"
+  entity: "analog-design-bench"
+  topics: ["eda", "community"]
+  title: {"zh":"媒体分享 Analog Design Bench 跨模型比较","en":"Media post highlights an Analog Design Bench comparison"}
+  summary:
+    zh: "Pandaily 介绍了不同模型的首试通过率。评测包含 50 项 SKY130 与 ngspice 任务，成绩取决于模型版本和运行配置。"
+    en: "Pandaily discussed first-attempt pass rates for several models. The benchmark has 50 SKY130 and ngspice tasks. Results depend on model versions and run settings."
+  sources: ["analog-bench-reporting-post", "analog-bench-docs", "analog-bench-report"]

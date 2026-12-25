@@ -42,6 +42,7 @@
 | [D10](../editorial/reviews/shuttle-plans-and-tests.json) | [41](../editorial/history/000041.json) | 18 | 0 | 16 | 6 | 16 | 135 |
 | [D11](../editorial/reviews/early-education-reports.json) | [43](../editorial/history/000043.json) | 13 | 0 | 10 | 4 | 12 | 122 |
 | [D12](../editorial/reviews/workshops-and-awards.json) | [44](../editorial/history/000044.json) | 14 | 0 | 9 | 4 | 13 | 108 |
+| [D13](../editorial/reviews/ai-assisted-circuits.json) | [46](../editorial/history/000046.json) | 14 | 4 | 12 | 5 | 17 | 94 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -363,3 +364,11 @@
 - 第 90、118、1561、1570、1576 行共用新加坡工作坊总结。[馆方日程](https://www.marinabaysands.com/museum/programmes/in-the-ether.html)列六个日期，主办方报告九场、约 400 人，按各自口径记录。
 - 第 1430、1506、1512、1536、1553、1662 行。保留消息发布日，获奖、赞助与投稿分别处理。两处日本获奖消息合并，家庭经历不扩展为个人档案。
 - 第 1706、1778、1848 行。区分线上预告、[2027 年暑校日程](https://efcl.ethz.ch/events/efcl-summer-winter-schools/efcl-summer-school-2027.html)与课程回顾。
+
+## D13　AI 辅助设计 · 2023–2026（1/2）
+
+校样 cd897829 核对了 30 个出处。第 46 版统一 TSUMIKI 的双语标题，明确独立验证器仅读取生成的 GDS。[本地第 45 版](../editorial/history/000045.json)未单独上线。
+
+- 第 668、761、810、861、1110 行。分清设计比赛的征集、获奖、评审和讲座消息。第 88、1601 行共用射频芯片提交报告，未推断回片。
+- 第 94、1454、1457、1466、1573 行。TapeLoop 的目标是准备投稿，[R2GSkills](https://github.com/ShenShan123/r2g-skills)、[KlayoutClaw](https://github.com/caidish/KlayoutClaw) 与 [IC 设计指南](https://github.com/TwilightXQY/agent-based-ic-flow)按项目文档核对功能。
+- 第 1472、1503 行。[TSUMIKI](https://arxiv.org/abs/2612.03056) 的 155/164 限于最多四轮验证反馈。[Analog Design Bench](https://github.com/MiniMax-AI/Chip-First-Exam) 按 50 道题记录，不把转述的首试成绩当作永久排名。

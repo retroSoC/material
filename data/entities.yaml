@@ -1628,3 +1628,39 @@
     zh: "OpenLane 多项目晶圆名录将编号 1291 的测试设计归于 Uriel Jaramillo Toral。"
     en: "The OpenLane MPW register credits Uriel Jaramillo Toral with test design 1291."
   sources: ["mpw-ci-list"]
+
+- id: klayoutclaw
+  kind: "project"
+  name: {"zh":"KlayoutClaw","en":"KlayoutClaw"}
+  aliases: ["KLayout MCP"]
+  intro:
+    zh: "KlayoutClaw 通过 MCP 接口把设计助手连接到 KLayout 的图形环境。"
+    en: "KlayoutClaw connects design assistants to the KLayout graphical environment through MCP."
+  sources: ["klayoutclaw-code"]
+
+- id: tsumiki
+  kind: "project"
+  name: {"zh":"TSUMIKI","en":"TSUMIKI"}
+  aliases: ["Kentaro Yoshioka"]
+  intro:
+    zh: "TSUMIKI 用语言模型描述模拟版图意图，再由确定性的编译器和布线工具生成 GDS。"
+    en: "TSUMIKI uses a language model to describe analog layout intent and a deterministic compiler and router to produce GDS."
+  sources: ["tsumiki-study"]
+
+- id: analog-design-bench
+  kind: "project"
+  name: {"zh":"Analog Design Bench","en":"Analog Design Bench"}
+  aliases: ["Chip First Exam"]
+  intro:
+    zh: "Analog Design Bench 用 50 道模拟与混合信号电路设计题评估自动化设计能力。"
+    en: "Analog Design Bench evaluates automated design on 50 analog and mixed-signal circuit problems."
+  sources: ["analog-bench-docs", "analog-bench-report"]
+
+- id: agent-ic-flow
+  kind: "project"
+  name: {"zh":"Agent-Based IC Flow","en":"Agent-Based IC Flow"}
+  aliases: ["ic-eda-flow"]
+  intro:
+    zh: "这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。"
+    en: "These guides for Codex cover analog design, digital verification and physical implementation."
+  sources: ["codex-ic-flow"]

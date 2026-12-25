@@ -1,0 +1,1282 @@
+{
+  "sequence": 45,
+  "previous": "b0cbec7c36443301381c0ff253f84357cb297fd3103844ced9aa5a79b87a8d4b",
+  "createdAt": "2026-12-25T10:52:44.296Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "ai-assisted-circuits",
+          "data": {
+            "sources": [
+              {
+                "id": "klayoutclaw-code",
+                "name": {
+                  "zh": "KlayoutClaw 项目说明",
+                  "en": "KlayoutClaw project documentation"
+                },
+                "author": "caidish",
+                "url": "https://github.com/caidish/KlayoutClaw",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1457-1459"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "codex-ic-flow",
+                "name": {
+                  "zh": "Agent-Based IC Flow 设计指南",
+                  "en": "Agent-Based IC Flow design guides"
+                },
+                "author": "TwilightXQY",
+                "url": "https://github.com/TwilightXQY/agent-based-ic-flow",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1466-1468"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tsumiki-study",
+                "name": {
+                  "zh": "TSUMIKI 模拟电路版图预印本",
+                  "en": "TSUMIKI analog layout preprint"
+                },
+                "author": "Kentaro Yoshioka",
+                "url": "https://arxiv.org/abs/2612.03056",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-02",
+                "lines": [
+                  "1503-1505"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analog-bench-docs",
+                "name": {
+                  "zh": "Analog Design Bench 任务说明",
+                  "en": "Analog Design Bench tasks"
+                },
+                "author": "MiniMax",
+                "url": "https://github.com/MiniMax-AI/Chip-First-Exam",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1472-1474"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analog-bench-report",
+                "name": {
+                  "zh": "MiniMax 介绍模拟电路评测方法",
+                  "en": "MiniMax explains its analog design evaluation"
+                },
+                "author": "MiniMax",
+                "url": "https://www.minimax.io/blog/eda-chip-design",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1472-1474"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "r2g-repo",
+                "name": {
+                  "zh": "R2GSkills 项目的 OpenROAD 支持",
+                  "en": "OpenROAD support in the R2GSkills project"
+                },
+                "author": "ShenShan123",
+                "url": "https://github.com/ShenShan123/r2g-skills",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1454-1456"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wevolver-ai-challenge-post",
+                "name": {
+                  "zh": "Wevolver 分享 AI 辅助芯片设计竞赛",
+                  "en": "Wevolver highlights an AI-assisted chip design challenge"
+                },
+                "author": "@WevolverApp",
+                "authorUrl": "https://x.com/WevolverApp",
+                "url": "https://x.com/WevolverApp/status/1660967166290669568",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-05-23",
+                "lines": [
+                  "761-763"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tbsi-contest-post",
+                "name": {
+                  "zh": "清华-伯克利深圳学院团队获设计竞赛第二名",
+                  "en": "Tsinghua-Berkeley Shenzhen Institute team takes second place"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1682439509151981596",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-07-22",
+                "lines": [
+                  "668-670"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pearce-judge-post",
+                "name": {
+                  "zh": "Hammond Pearce 加入第二届设计挑战评审团",
+                  "en": "Hammond Pearce joins the second design challenge jury"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1697265561661759551",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-08-31",
+                "lines": [
+                  "861-863"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "caravel-peripherals-post",
+                "name": {
+                  "zh": "Efabless 公布第三届 AI 设计竞赛主题",
+                  "en": "Efabless announces the theme of its third AI design contest"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1706344483393294720",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-09-26",
+                "lines": [
+                  "810-812"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pearce-webinar-post",
+                "name": {
+                  "zh": "Efabless 预告语言模型与硬件设计讲座",
+                  "en": "Efabless announces a webinar on language models for hardware design"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://x.com/efabless",
+                "url": "https://x.com/efabless/status/1781095652979810344",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "1110-1112"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "venn-rf-post",
+                "name": {
+                  "zh": "Matt Venn 报告提交 AI 辅助设计的射频芯片",
+                  "en": "Matt Venn reports submitting an AI-assisted radio chip"
+                },
+                "author": "@matthewvenn",
+                "authorUrl": "https://tinytapeout.com/contact/",
+                "url": "https://x.com/matthewvenn/status/2113603474156110086",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-10-23",
+                "lines": [
+                  "88",
+                  "1601-1603"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tsumiki-sharing-post",
+                "name": {
+                  "zh": "社区分享 TSUMIKI 模拟版图预印本",
+                  "en": "Community post shares the TSUMIKI analog layout preprint"
+                },
+                "author": "@arutema47",
+                "authorUrl": "https://x.com/arutema47",
+                "url": "https://x.com/arutema47/status/2128351791255581022",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-03",
+                "lines": [
+                  "1503-1505"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "r2g-skills-post-post",
+                "name": {
+                  "zh": "社区介绍面向物理设计的 R2GSkills",
+                  "en": "Community post describes R2GSkills for physical design"
+                },
+                "author": "@CommunismHaruh1",
+                "authorUrl": "https://x.com/CommunismHaruh1",
+                "url": "https://x.com/CommunismHaruh1/status/2129253636798894195",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-06",
+                "lines": [
+                  "1454-1456"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "klayout-community-post",
+                "name": {
+                  "zh": "社区展示通过助手操作 KLayout 的方式",
+                  "en": "Community post highlights assistant-driven KLayout design"
+                },
+                "author": "@TommyLin777",
+                "authorUrl": "https://x.com/TommyLin777",
+                "url": "https://x.com/TommyLin777/status/2129844610033647948",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-07",
+                "lines": [
+                  "1457-1459"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ic-agent-community-post",
+                "name": {
+                  "zh": "社区分享面向芯片设计的 Codex 指南",
+                  "en": "Community post shares IC design guides for Codex"
+                },
+                "author": "@CommunismHaruh1",
+                "authorUrl": "https://x.com/CommunismHaruh1",
+                "url": "https://x.com/CommunismHaruh1/status/2133962903946776609",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-19",
+                "lines": [
+                  "1466-1468"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "analog-bench-reporting-post",
+                "name": {
+                  "zh": "媒体分享 Analog Design Bench 跨模型比较",
+                  "en": "Media post highlights an Analog Design Bench comparison"
+                },
+                "author": "@thePandaily",
+                "authorUrl": "https://x.com/thePandaily",
+                "url": "https://x.com/thePandaily/status/2135275892742255041",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1472-1474"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "antmicro-shuttle",
+                "name": {
+                  "zh": "用软件辅助 SkyWater 班车原型开发",
+                  "en": "Software-assisted prototyping on the SkyWater shuttle"
+                },
+                "author": "Antmicro",
+                "url": "https://antmicro.com/blog/2021/12/sw-driven-asics-with-skywater-shuttle",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2021-12-13",
+                "lines": [
+                  "467-469"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-tt-notice",
+                "name": {
+                  "zh": "Tiny Tapeout 说明 Efabless 关停影响",
+                  "en": "Tiny Tapeout explains the impact of the Efabless closure"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://www.tinytapeout.com/news/efabless-shutsdown/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-03-01",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "closure-press",
+                "name": {
+                  "zh": "媒体追踪在途设计的交付风险",
+                  "en": "Press coverage of delivery risks for designs in progress"
+                },
+                "author": "Tom’s Hardware",
+                "url": "https://www.tomshardware.com/tech-industry/semiconductors/efabless-shuts-down-fate-of-tiny-tapeout-chip-production-projects-unclear",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-03-02",
+                "lines": [
+                  "59",
+                  "1346-1348"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pearce-unsw",
+                "name": {
+                  "zh": "新南威尔士大学的 Hammond Pearce 简介",
+                  "en": "UNSW profile of Hammond Pearce"
+                },
+                "author": "UNSW Sydney",
+                "url": "https://www.unsw.edu.au/staff/hammond-pearce",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2090"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipchat-preprint",
+                "name": {
+                  "zh": "Chip-Chat 对话式硬件设计论文",
+                  "en": "Chip-Chat study of conversational hardware design"
+                },
+                "author": "Jason Blocklove et al.",
+                "url": "https://arxiv.org/abs/2305.13243",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-05-22",
+                "lines": [
+                  "44",
+                  "795-797"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-people",
+                "name": {
+                  "zh": "Tiny Tapeout 团队与课程",
+                  "en": "Tiny Tapeout team and courses"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "matt-venn-site",
+                "name": {
+                  "zh": "Matt Venn 的工程教育工作",
+                  "en": "Matt Venn’s engineering education work"
+                },
+                "author": "Matt Venn",
+                "url": "https://mattvenn.net/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2004"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "273-275"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tapeloop-post",
+                "name": {
+                  "zh": "开发者介绍 TapeLoop",
+                  "en": "A developer introduces TapeLoop"
+                },
+                "author": "@nikhilrdev",
+                "authorUrl": "https://x.com/nikhilrdev",
+                "url": "https://x.com/nikhilrdev/status/2135371316794724615",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-22",
+                "lines": [
+                  "1980"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "klayoutclaw",
+                "name": {
+                  "zh": "KlayoutClaw",
+                  "en": "KlayoutClaw"
+                },
+                "intro": {
+                  "zh": "KlayoutClaw 通过 MCP 接口把设计助手连接到 KLayout 的图形环境。",
+                  "en": "KlayoutClaw connects design assistants to the KLayout graphical environment through MCP."
+                },
+                "aliases": [
+                  "KLayout MCP"
+                ],
+                "kind": "project",
+                "sources": [
+                  "klayoutclaw-code"
+                ]
+              },
+              {
+                "id": "tsumiki",
+                "name": {
+                  "zh": "TSUMIKI",
+                  "en": "TSUMIKI"
+                },
+                "intro": {
+                  "zh": "TSUMIKI 用语言模型描述模拟版图意图，再由确定性的编译器和布线工具生成 GDS。",
+                  "en": "TSUMIKI uses a language model to describe analog layout intent and a deterministic compiler and router to produce GDS."
+                },
+                "aliases": [
+                  "Kentaro Yoshioka"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tsumiki-study"
+                ]
+              },
+              {
+                "id": "analog-design-bench",
+                "name": {
+                  "zh": "Analog Design Bench",
+                  "en": "Analog Design Bench"
+                },
+                "intro": {
+                  "zh": "Analog Design Bench 用 50 道模拟与混合信号电路设计题评估自动化设计能力。",
+                  "en": "Analog Design Bench evaluates automated design on 50 analog and mixed-signal circuit problems."
+                },
+                "aliases": [
+                  "Chip First Exam"
+                ],
+                "kind": "project",
+                "sources": [
+                  "analog-bench-docs",
+                  "analog-bench-report"
+                ]
+              },
+              {
+                "id": "agent-ic-flow",
+                "name": {
+                  "zh": "Agent-Based IC Flow",
+                  "en": "Agent-Based IC Flow"
+                },
+                "intro": {
+                  "zh": "这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。",
+                  "en": "These guides for Codex cover analog design, digital verification and physical implementation."
+                },
+                "aliases": [
+                  "ic-eda-flow"
+                ],
+                "kind": "project",
+                "sources": [
+                  "codex-ic-flow"
+                ]
+              },
+              {
+                "id": "efabless",
+                "name": {
+                  "zh": "Efabless",
+                  "en": "Efabless"
+                },
+                "intro": {
+                  "zh": "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。",
+                  "en": "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
+                },
+                "aliases": [
+                  "Efabless Corporation",
+                  "eFabless"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "antmicro-shuttle",
+                  "efabless-tt-notice",
+                  "closure-press",
+                  "shuttle-list",
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "hammond-pearce",
+                "name": {
+                  "zh": "Hammond Pearce",
+                  "en": "Hammond Pearce"
+                },
+                "intro": {
+                  "zh": "Hammond Pearce 是 Chip-Chat 论文的共同作者，研究对话模型在硬件设计中的应用。",
+                  "en": "Hammond Pearce coauthored Chip-Chat, a study of conversational models in hardware design."
+                },
+                "aliases": [
+                  "UNSW Sydney",
+                  "Chip-Chat"
+                ],
+                "kind": "person",
+                "sources": [
+                  "pearce-unsw",
+                  "chipchat-preprint"
+                ]
+              },
+              {
+                "id": "matthew-venn",
+                "name": {
+                  "zh": "Matthew Venn",
+                  "en": "Matthew Venn"
+                },
+                "intro": {
+                  "zh": "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。",
+                  "en": "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
+                },
+                "aliases": [
+                  "Matt Venn",
+                  "@matthewvenn",
+                  "Zero to ASIC"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tt-people",
+                  "matt-venn-site"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team."
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant"
+                ]
+              },
+              {
+                "id": "tapeloop",
+                "name": {
+                  "zh": "TapeLoop",
+                  "en": "TapeLoop"
+                },
+                "intro": {
+                  "zh": "TapeLoop 的开发者将它描述为面向 Tiny Tapeout 的终端设计助手。",
+                  "en": "TapeLoop’s developer describes it as a terminal-based design assistant for Tiny Tapeout."
+                },
+                "aliases": [
+                  "@nikhilrdev"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tapeloop-post"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "wevolver-ai-challenge",
+                "title": {
+                  "zh": "Wevolver 分享 AI 辅助芯片设计竞赛",
+                  "en": "Wevolver highlights an AI-assisted chip design challenge"
+                },
+                "summary": {
+                  "zh": "Wevolver 介绍了与 Efabless 合作的竞赛，要求参赛者借助生成式 AI 为数字设计编写完整的 Verilog 模型。",
+                  "en": "Wevolver described a challenge with Efabless that asked entrants to use generative AI to write a complete Verilog model of a digital design."
+                },
+                "kind": "opening",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2023-05-23",
+                "entity": "efabless",
+                "sources": [
+                  "wevolver-ai-challenge-post"
+                ]
+              },
+              {
+                "id": "tbsi-contest",
+                "title": {
+                  "zh": "清华-伯克利深圳学院团队获设计竞赛第二名",
+                  "en": "Tsinghua-Berkeley Shenzhen Institute team takes second place"
+                },
+                "summary": {
+                  "zh": "Efabless 公布 Xinze Wang、Guohua Yin 和 Yifei Zhu 的获奖消息，分享了团队介绍 RISC-V 处理器设计的问答。",
+                  "en": "Efabless announced the result for Xinze Wang, Guohua Yin and Yifei Zhu and shared a discussion of their RISC-V CPU design."
+                },
+                "kind": "results",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2023-07-22",
+                "entity": "efabless",
+                "sources": [
+                  "tbsi-contest-post"
+                ]
+              },
+              {
+                "id": "pearce-judge",
+                "title": {
+                  "zh": "Hammond Pearce 加入第二届设计挑战评审团",
+                  "en": "Hammond Pearce joins the second design challenge jury"
+                },
+                "summary": {
+                  "zh": "Efabless 宣布 Pearce 参与评审第二届 AI 辅助开源芯片设计挑战。",
+                  "en": "Efabless announced Pearce’s role as a judge for the second AI-assisted open silicon challenge."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2023-08-31",
+                "entity": "hammond-pearce",
+                "sources": [
+                  "pearce-judge-post"
+                ]
+              },
+              {
+                "id": "caravel-peripherals",
+                "title": {
+                  "zh": "Efabless 公布第三届 AI 设计竞赛主题",
+                  "en": "Efabless announces the theme of its third AI design contest"
+                },
+                "summary": {
+                  "zh": "活动邀请参赛者利用 AI 为 Caravel 系统芯片平台设计外设。",
+                  "en": "The contest invited entrants to use AI to design peripherals for the Caravel SoC platform."
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2023-09-26",
+                "entity": "efabless",
+                "sources": [
+                  "caravel-peripherals-post"
+                ]
+              },
+              {
+                "id": "pearce-webinar",
+                "title": {
+                  "zh": "Efabless 预告语言模型与硬件设计讲座",
+                  "en": "Efabless announces a webinar on language models for hardware design"
+                },
+                "summary": {
+                  "zh": "主办方将 Hammond Pearce 列为特邀报告人，并邀请听众报名。",
+                  "en": "The organizer named Hammond Pearce as guest presenter and invited registrations."
+                },
+                "kind": "plan",
+                "topics": [
+                  "education",
+                  "eda"
+                ],
+                "on": "2024-04-19",
+                "entity": "hammond-pearce",
+                "sources": [
+                  "pearce-webinar-post"
+                ]
+              },
+              {
+                "id": "venn-rf",
+                "title": {
+                  "zh": "Matt Venn 报告提交 AI 辅助设计的射频芯片",
+                  "en": "Matt Venn reports submitting an AI-assisted radio chip"
+                },
+                "summary": {
+                  "zh": "Venn 称一周内向智能体发送约 700 条提示，并说明自己如何发现设计错误。他报告已提交流片，未公布回片测试。",
+                  "en": "Venn described using about 700 prompts in a week and explained how he caught design errors. He reported submitting the design for fabrication without presenting silicon tests."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2026-10-23",
+                "entity": "matthew-venn",
+                "sources": [
+                  "venn-rf-post"
+                ]
+              },
+              {
+                "id": "tsumiki-sharing",
+                "title": {
+                  "zh": "社区分享 TSUMIKI 模拟版图预印本",
+                  "en": "Community post shares the TSUMIKI analog layout preprint"
+                },
+                "summary": {
+                  "zh": "作者将版图生成分为意图描述、编译布线和独立验证。预印本提交日期为 12 月 2 日，社区分享在次日。",
+                  "en": "The author separates layout intent, compilation and routing, and independent verification. The preprint was submitted December 2 and shared the following day."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-03",
+                "entity": "tsumiki",
+                "sources": [
+                  "tsumiki-sharing-post",
+                  "tsumiki-study"
+                ]
+              },
+              {
+                "id": "r2g-skills-post",
+                "title": {
+                  "zh": "社区介绍面向物理设计的 R2GSkills",
+                  "en": "Community post describes R2GSkills for physical design"
+                },
+                "summary": {
+                  "zh": "@CommunismHaruh1 分享了用于辅助 RTL 到 GDSII 流程的项目，讨论生成 Verilog 后的物理设计与验证工作。",
+                  "en": "@CommunismHaruh1 shared a project for RTL-to-GDSII workflows and discussed physical design and verification after Verilog generation."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-06",
+                "entity": "openroad",
+                "sources": [
+                  "r2g-skills-post-post",
+                  "r2g-repo"
+                ]
+              },
+              {
+                "id": "klayout-community",
+                "title": {
+                  "zh": "社区展示通过助手操作 KLayout 的方式",
+                  "en": "Community post highlights assistant-driven KLayout design"
+                },
+                "summary": {
+                  "zh": "发帖者介绍了绘制图形和自动布线等功能。项目文档说明它通过 MCP 接入 KLayout。",
+                  "en": "The post described drawing shapes and routing. Project documentation explains how the tool connects to KLayout through MCP."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-07",
+                "entity": "klayoutclaw",
+                "sources": [
+                  "klayout-community-post",
+                  "klayoutclaw-code"
+                ]
+              },
+              {
+                "id": "ic-agent-community",
+                "title": {
+                  "zh": "社区分享面向芯片设计的 Codex 指南",
+                  "en": "Community post shares IC design guides for Codex"
+                },
+                "summary": {
+                  "zh": "发帖者介绍了模拟仿真、行为级建模和器件尺寸设计等专题，仓库还列出硬件验证和物理实现。",
+                  "en": "The post highlighted simulation, behavioral modeling and sizing. The repository also covers hardware verification and physical implementation."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-19",
+                "entity": "agent-ic-flow",
+                "sources": [
+                  "ic-agent-community-post",
+                  "codex-ic-flow"
+                ]
+              },
+              {
+                "id": "tapeloop-intro",
+                "title": {
+                  "zh": "开发者发布 TapeLoop 介绍",
+                  "en": "Developer introduces TapeLoop"
+                },
+                "summary": {
+                  "zh": "@nikhilrdev 介绍了一款运行在终端的设计助手，目标是为 Tiny Tapeout 准备投稿。原帖没有给出已制造芯片的结果。",
+                  "en": "@nikhilrdev described a terminal-based assistant for preparing Tiny Tapeout submissions. The post did not report results from fabricated chips."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2026-12-22",
+                "entity": "tapeloop",
+                "sources": [
+                  "tapeloop-post"
+                ]
+              },
+              {
+                "id": "analog-bench-reporting",
+                "title": {
+                  "zh": "媒体分享 Analog Design Bench 跨模型比较",
+                  "en": "Media post highlights an Analog Design Bench comparison"
+                },
+                "summary": {
+                  "zh": "Pandaily 介绍了不同模型的首试通过率。评测包含 50 项 SKY130 与 ngspice 任务，成绩取决于模型版本和运行配置。",
+                  "en": "Pandaily discussed first-attempt pass rates for several models. The benchmark has 50 SKY130 and ngspice tasks. Results depend on model versions and run settings."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2026-12-22",
+                "entity": "analog-design-bench",
+                "sources": [
+                  "analog-bench-reporting-post",
+                  "analog-bench-docs",
+                  "analog-bench-report"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tbsi-contest-news",
+                "title": {
+                  "zh": "RISC-V 处理器设计获得 Efabless 竞赛第二名",
+                  "en": "RISC-V CPU design takes second place in an Efabless contest"
+                },
+                "summary": {
+                  "zh": "主办方分享了三位参赛者介绍处理器设计的视频与问答。",
+                  "en": "The organizer shared a video and questions and answers with the three designers."
+                },
+                "source": "tbsi-contest-post",
+                "events": [
+                  "tbsi-contest"
+                ]
+              },
+              {
+                "id": "venn-rf-news",
+                "title": {
+                  "zh": "一周约 700 条提示，Matt Venn 回顾射频设计过程",
+                  "en": "Matt Venn recalls about 700 prompts in a week of radio chip design"
+                },
+                "summary": {
+                  "zh": "Venn 介绍了如何检查智能体给出的答案，并报告提交了混合信号设计。",
+                  "en": "Venn discussed checking the agent’s answers and reported submitting the mixed-signal design."
+                },
+                "source": "venn-rf-post",
+                "events": [
+                  "venn-rf"
+                ]
+              },
+              {
+                "id": "tsumiki-sharing-news",
+                "title": {
+                  "zh": "TSUMIKI 用 GDS 独立检查版图",
+                  "en": "TSUMIKI checks layouts independently from GDS"
+                },
+                "summary": {
+                  "zh": "论文报告本地模型在最多四轮验证反馈后通过了 164 个留出模块中的 155 个。",
+                  "en": "The paper reports that the local model solved 155 of 164 held-out blocks in up to four verifier-guided runs."
+                },
+                "source": "tsumiki-sharing-post",
+                "events": [
+                  "tsumiki-sharing"
+                ]
+              },
+              {
+                "id": "tapeloop-intro-news",
+                "title": {
+                  "zh": "TapeLoop 面向 Tiny Tapeout 投稿准备",
+                  "en": "TapeLoop targets preparation for Tiny Tapeout submissions"
+                },
+                "summary": {
+                  "zh": "开发者称工具基于 Pi 框架，用户可以自行连接模型。",
+                  "en": "The developer said the tool uses the Pi framework and lets users connect a model of their choice."
+                },
+                "source": "tapeloop-post",
+                "events": [
+                  "tapeloop-intro"
+                ]
+              },
+              {
+                "id": "analog-bench-reporting-news",
+                "title": {
+                  "zh": "模拟电路基准采用 50 道设计题",
+                  "en": "Analog benchmark uses 50 circuit design problems"
+                },
+                "summary": {
+                  "zh": "评测团队使用独立环境检查 SPICE 网表，媒体随后分享了模型比较结果。",
+                  "en": "The team used a separate environment to evaluate SPICE netlists. A media post later shared model comparisons."
+                },
+                "source": "analog-bench-reporting-post",
+                "events": [
+                  "analog-bench-reporting"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "klayoutclaw": {
+              "zh": "项目文档介绍了创建版图、运行脚本和自动连接引脚等功能。设计者可以在 KLayout 中查看工具生成的几何图形。",
+              "en": "The project documents layout creation, scripting and automatic routing between pins. Designers can inspect the resulting geometry in KLayout."
+            },
+            "tsumiki": {
+              "zh": "模型编写 Python 程序。验证器只读取生成的 GDS，检查设计规则、电路连接和模拟约束，并开展版图后仿真。\n\n论文报告，270 亿参数的本地模型在最多四轮验证反馈内完成了 164 个留出基础模块中的 155 个。",
+              "en": "The model writes a Python program. A verifier reads only the resulting GDS to check design rules, connectivity and analog constraints and run post-layout simulation.\n\nThe paper reports that a local 27-billion-parameter model solved 155 of 164 held-out leaf blocks in up to four verifier-guided runs."
+            },
+            "analog-design-bench": {
+              "zh": "任务采用 SKY130 和 ngspice。开发团队介绍，系统接收 SPICE 网表，由独立的验证环境评分。题目覆盖电源管理、放大器、数据转换等六类电路。",
+              "en": "The tasks use SKY130 and ngspice. The developers describe grading submitted SPICE netlists in a separate verification environment. Problems span six circuit families, including power management, amplifiers and data conversion."
+            },
+            "agent-ic-flow": {
+              "zh": "项目用一份入口指南将任务分配到不同的专题，内容包括 SPICE 仿真、Verilog-A 建模、晶体管尺寸选择和 OpenROAD 物理设计。",
+              "en": "A central guide directs tasks to topics such as SPICE simulation, Verilog-A modeling, transistor sizing and physical design with OpenROAD."
+            },
+            "efabless": {
+              "zh": "Tiny Tapeout 在 2025 年 3 月的公告中说，TT08 还在等待封装，TT09 仍在晶圆厂。团队当时暂停了 TT10，后来的批次表将它列为取消。\n\n同年 9 月，ChipFoundry 宣布收购 Efabless 的知识产权和技术资产。公告说明了资产范围，未对每一笔在途订单作出交付承诺。",
+              "en": "In March 2025 Tiny Tapeout reported that TT08 awaited packaging while TT09 was still at the fab. The team paused TT10. The later shuttle register lists it as cancelled.\n\nThat September, ChipFoundry announced its purchase of Efabless intellectual property and technology assets. The announcement describes the assets without promising delivery for every outstanding order."
+            },
+            "hammond-pearce": {
+              "zh": "新南威尔士大学悉尼校区将 Pearce 列为计算机科学与工程学院的高级讲师。Chip-Chat 论文记录了研究人员与语言模型协作设计处理器的过程。",
+              "en": "UNSW Sydney lists Pearce as a senior lecturer in its School of Computer Science and Engineering. The Chip-Chat paper documents how researchers worked with a language model to design a processor."
+            },
+            "matthew-venn": {
+              "zh": "Tiny Tapeout 团队介绍了 Venn 的 Zero to ASIC 课程。学员的电路设计曾通过 Google 的共享晶圆计划提交制造。",
+              "en": "Tiny Tapeout’s team page describes Venn’s Zero to ASIC course. Participants contributed designs for fabrication through Google’s multi-project wafer program."
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal."
+            },
+            "tapeloop": {
+              "zh": "据 @nikhilrdev 介绍，TapeLoop 建立在 Pi 智能体框架之上，用于把设计想法推进到准备投稿的阶段。准备投稿和提交制造是不同的步骤。",
+              "en": "According to @nikhilrdev, TapeLoop builds on the Pi agent framework and helps prepare a concept for submission. Preparing a design and submitting it for fabrication are separate steps."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "ai-assisted-circuits",
+          "base": 0,
+          "versions": {
+            "facts": "875fdd0721deb78f2fbac147634aeed9df9f942d6fa588472070fae5a7119abd",
+            "zh": "fff3e524b0599bfa8ac6bea71ef57665e63fafd938e13a35a81e20e34ca345d2",
+            "en": "1229f22a5f2896eae9bef3a33676aebba86a10245a8e0fc17f0e6c89ac85e5b2",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T10:52:35Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "klayoutclaw-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "codex-ic-flow",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tsumiki-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "analog-bench-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "analog-bench-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "r2g-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wevolver-ai-challenge-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/WevolverApp"
+            },
+            {
+              "id": "tbsi-contest-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "pearce-judge-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "caravel-peripherals-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "pearce-webinar-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/efabless"
+            },
+            {
+              "id": "venn-rf-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://tinytapeout.com/contact/"
+            },
+            {
+              "id": "tsumiki-sharing-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/arutema47"
+            },
+            {
+              "id": "r2g-skills-post-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/CommunismHaruh1"
+            },
+            {
+              "id": "klayout-community-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/TommyLin777"
+            },
+            {
+              "id": "ic-agent-community-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/CommunismHaruh1"
+            },
+            {
+              "id": "analog-bench-reporting-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/thePandaily"
+            },
+            {
+              "id": "antmicro-shuttle",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "efabless-tt-notice",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "closure-press",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "pearce-unsw",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipchat-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-people",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "matt-venn-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tapeloop-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/nikhilrdev"
+            }
+          ],
+          "reason": "D13 校样 99a1079d。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行和 30 个出处。保留作品提交状态、竞赛角色和项目功能边界。TSUMIKI 限定留出模块和验证反馈轮次，模拟电路评测未采用未经交叉验证的排名。"
+        }
+      }
+    ],
+    "reason": "D13 校样 99a1079d 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "a4c8876ac584665df6d6a4abc5a1fb43f639bf9cb4cce26d3d4b31d8866a0118"
+}

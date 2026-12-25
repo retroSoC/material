@@ -1525,3 +1525,92 @@
     zh: "团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。"
     en: "The team reported the return and start of bring-up on December 4 without specifying the exact delivery day."
   sources: ["uoft-simproc"]
+
+- id: chip-chat-paper
+  on: "2023-05"
+  kind: "release"
+  entity: "chip-chat"
+  topics: ["eda"]
+  title: {"zh":"Chip-Chat 论文介绍对话式处理器设计","en":"Chip-Chat paper describes conversational processor design"}
+  summary:
+    zh: "论文记录了工程师与语言模型共同设计八位处理器的案例。"
+    en: "The paper documents an engineer working with a language model on an eight-bit processor."
+  sources: ["chipchat-preprint"]
+
+- id: chip-chat-prize
+  on: "2023-06"
+  kind: "results"
+  entity: "chip-chat"
+  topics: ["eda", "community"]
+  title: {"zh":"纽约大学团队获得 Efabless 竞赛一等奖","en":"NYU team wins first prize in an Efabless challenge"}
+  summary:
+    zh: "校方宣布团队在首届 AI 辅助开源芯片设计竞赛中获奖。6 月的访谈分享与获奖本身分开记录。"
+    en: "The university announced the award in the inaugural AI-assisted open silicon contest. The interview shared later that month is separate from the award."
+  sources: ["chipchat-prize-report", "efabless-prize-note"]
+
+- id: rtllm-paper
+  on: "2023-08"
+  kind: "release"
+  entity: "rtllm"
+  topics: ["eda"]
+  title: {"zh":"RTLLM 提出三个递进评测目标","en":"RTLLM introduces three levels of evaluation"}
+  summary:
+    zh: "研究团队将语法、功能和设计质量分开考察。"
+    en: "The researchers evaluated syntax, functionality and design quality separately."
+  sources: ["rtllm-study"]
+
+- id: chateda-paper
+  on: "2023-08-20"
+  kind: "release"
+  entity: "chateda"
+  topics: ["eda"]
+  title: {"zh":"ChatEDA 论文介绍模型与 EDA 工具协作","en":"ChatEDA paper describes coordination between a model and EDA tools"}
+  summary:
+    zh: "团队让模型拆分任务并生成脚本，由设计工具执行各个步骤。"
+    en: "The team used a model to divide tasks and generate scripts for execution by design tools."
+  sources: ["chateda-study"]
+
+- id: verilogeval-paper
+  on: "2023-09"
+  kind: "release"
+  entity: "verilogeval"
+  topics: ["eda"]
+  title: {"zh":"VerilogEval 论文提出仿真对照方法","en":"VerilogEval presents a simulation-based comparison"}
+  summary:
+    zh: "论文描述了用参考实现的信号输出自动检查生成模块的方法。"
+    en: "The paper describes automatically checking generated modules against signals from a reference implementation."
+  sources: ["verilogeval-study"]
+
+- id: chipnemo
+  on: "2023-10-31"
+  kind: "release"
+  entity: "chipnemo-models"
+  topics: ["eda"]
+  title: {"zh":"ChipNeMo 研究发布首版预印本","en":"First ChipNeMo preprint is submitted"}
+  summary:
+    zh: "团队在三种工业设计任务上评估了语言模型的领域适配方法。"
+    en: "The team evaluated language model adaptation across three industrial design tasks."
+  sources: ["chipnemo-study"]
+
+- id: autochip
+  on: "2023-11-08"
+  kind: "release"
+  entity: "autochip-flow"
+  topics: ["eda"]
+  title: {"zh":"AutoChip 论文研究反馈驱动的代码生成","en":"AutoChip paper studies feedback-driven code generation"}
+  summary:
+    zh: "研究者将 Verilog 编译和仿真结果反馈给语言模型，观察下一轮输出的变化。"
+    en: "Researchers fed Verilog compiler and simulator results back to the model and evaluated the next iteration."
+  sources: ["autochip-study", "autochip-results"]
+
+- id: qtcore-announcement
+  on: "2024-01-26"
+  kind: "results"
+  entity: "chip-chat"
+  topics: ["eda", "processor", "fabrication"]
+  title: {"zh":"纽约大学公布 QTcore-C1 制造结果","en":"NYU reports fabrication of QTcore-C1"}
+  summary:
+    zh: "校方把 QTcore-C1 描述为首款通过与人工智能平台对话设计的芯片。这里采用校方发文日期。"
+    en: "NYU describes QTcore-C1 as the first chip designed through conversations with an AI platform. The date marks the university announcement."
+  sources: ["qtcore-nyu"]
+  milestone: true

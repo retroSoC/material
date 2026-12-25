@@ -712,3 +712,58 @@
     zh: "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。"
     en: "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
   sources: ["berkeley-tapeout"]
+
+- id: chip-chat
+  kind: "project"
+  name: {"zh":"Chip-Chat 对话式硬件设计","en":"Chip-Chat hardware design"}
+  aliases: ["Chip-Chat", "QTcore-C1"]
+  intro:
+    zh: "纽约大学团队研究工程师如何通过多轮对话，与语言模型一起开发处理器。"
+    en: "An NYU team studied how an engineer could develop a processor through an iterative dialogue with a language model."
+  disclosure: {"version":"QTcore-C1","layers":[],"silicon":{"stage":"fabricated","source":"qtcore-nyu"}}
+  sources: ["chipchat-preprint", "chipchat-prize-report", "efabless-prize-note", "qtcore-nyu"]
+
+- id: rtllm
+  kind: "project"
+  name: {"zh":"RTLLM 评测基准","en":"RTLLM benchmark"}
+  aliases: ["RTLLM", "RTL generation"]
+  intro:
+    zh: "RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。"
+    en: "RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions."
+  sources: ["rtllm-study"]
+
+- id: chateda
+  kind: "project"
+  name: {"zh":"ChatEDA 设计自动化智能体","en":"ChatEDA design automation agent"}
+  aliases: ["ChatEDA", "AutoMage"]
+  intro:
+    zh: "ChatEDA 把任务分解、脚本生成和设计工具执行组织在同一流程中。"
+    en: "ChatEDA combines task decomposition, script generation and execution by design tools in one flow."
+  sources: ["chateda-study"]
+
+- id: verilogeval
+  kind: "project"
+  name: {"zh":"VerilogEval 功能评测","en":"VerilogEval functional evaluation"}
+  aliases: ["VerilogEval", "HDLBits"]
+  intro:
+    zh: "VerilogEval 通过比较仿真输出，判断模型生成的 Verilog 是否实现了指定功能。"
+    en: "VerilogEval checks whether generated Verilog implements a requested function by comparing simulation outputs."
+  sources: ["verilogeval-study"]
+
+- id: chipnemo-models
+  kind: "project"
+  name: {"zh":"ChipNeMo 芯片设计模型","en":"ChipNeMo chip design models"}
+  aliases: ["ChipNeMo", "ChipNeMo-70B"]
+  intro:
+    zh: "ChipNeMo 研究如何让语言模型适应工业芯片设计中的术语和任务。"
+    en: "ChipNeMo investigates how language models can adapt to terminology and tasks in industrial chip design."
+  sources: ["chipnemo-study"]
+
+- id: autochip-flow
+  kind: "project"
+  name: {"zh":"AutoChip 反馈式硬件生成","en":"AutoChip feedback-driven HDL generation"}
+  aliases: ["AutoChip"]
+  intro:
+    zh: "AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。"
+    en: "AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation."
+  sources: ["autochip-study", "autochip-results"]

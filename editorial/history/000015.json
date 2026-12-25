@@ -1,0 +1,722 @@
+{
+  "sequence": 15,
+  "previous": "cb68b7349ef5a131b95e41def912625f271877717f2ef3713b2ae38ee3d3cd07",
+  "createdAt": "2026-12-25T01:26:36.760Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "llm-hardware-studies",
+          "data": {
+            "sources": [
+              {
+                "id": "chipchat-preprint",
+                "name": {
+                  "zh": "Chip-Chat 对话式硬件设计论文",
+                  "en": "Chip-Chat study of conversational hardware design"
+                },
+                "author": "Jason Blocklove et al.",
+                "url": "https://arxiv.org/abs/2305.13243",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-05-22",
+                "lines": [
+                  "44",
+                  "795-797"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipchat-prize-report",
+                "name": {
+                  "zh": "纽约大学公布设计竞赛获奖消息",
+                  "en": "NYU announces design challenge result"
+                },
+                "author": "NYU Tandon",
+                "url": "https://engineering.nyu.edu/news/chip-chat-conversations-ai-models-can-help-create-microprocessing-chips-nyu-tandon-researchers",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-06-05",
+                "lines": [
+                  "44",
+                  "798-800"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "efabless-prize-note",
+                "name": {
+                  "zh": "Efabless 分享获奖者访谈",
+                  "en": "Efabless shares a winner interview"
+                },
+                "author": "@efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1669776227878711298",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-06-17",
+                "lines": [
+                  "798-800"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "qtcore-nyu",
+                "name": {
+                  "zh": "纽约大学发布 QTcore-C1 制造进展",
+                  "en": "NYU reports QTcore-C1 fabrication"
+                },
+                "author": "NYU Tandon",
+                "url": "https://engineering.nyu.edu/news/chip-chat-chip-hand-nyu-tandon-researchers-fabricate-worlds-first-chip-designed-through",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-01-26",
+                "lines": [
+                  "49",
+                  "1036-1038"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "rtllm-study",
+                "name": {
+                  "zh": "RTLLM 评估方法",
+                  "en": "RTLLM evaluation methodology"
+                },
+                "author": "Yao Lu et al.",
+                "url": "https://arxiv.org/abs/2308.05345",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-10",
+                "lines": [
+                  "676-678"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chateda-study",
+                "name": {
+                  "zh": "ChatEDA 自动化设计研究",
+                  "en": "ChatEDA design automation study"
+                },
+                "author": "Zhuolun He et al.",
+                "url": "https://arxiv.org/abs/2308.10204",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-20",
+                "lines": [
+                  "679-681"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "verilogeval-study",
+                "name": {
+                  "zh": "VerilogEval 基准论文",
+                  "en": "VerilogEval benchmark paper"
+                },
+                "author": "Mingjie Liu et al.",
+                "url": "https://arxiv.org/abs/2309.07544",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-09-14",
+                "lines": [
+                  "804-806"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipnemo-study",
+                "name": {
+                  "zh": "ChipNeMo 领域适配研究",
+                  "en": "ChipNeMo domain adaptation study"
+                },
+                "author": "Mingjie Liu et al.",
+                "url": "https://arxiv.org/abs/2311.00176",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-10-31",
+                "lines": [
+                  "46",
+                  "822-824"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "autochip-study",
+                "name": {
+                  "zh": "AutoChip 预印本及版本记录",
+                  "en": "AutoChip preprint and revision history"
+                },
+                "author": "Shailja Thakur et al.",
+                "url": "https://arxiv.org/abs/2311.04887",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "47",
+                  "828-830"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "autochip-results",
+                "name": {
+                  "zh": "AutoChip 修订版的测试结果",
+                  "en": "Evaluation in the revised AutoChip paper"
+                },
+                "author": "Shailja Thakur et al.",
+                "url": "https://arxiv.org/pdf/2311.04887v2",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-06-04",
+                "lines": [
+                  "828-830"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "chip-chat",
+                "name": {
+                  "zh": "Chip-Chat 对话式硬件设计",
+                  "en": "Chip-Chat hardware design"
+                },
+                "intro": {
+                  "zh": "纽约大学团队研究工程师如何通过多轮对话，与语言模型一起开发处理器。",
+                  "en": "An NYU team studied how an engineer could develop a processor through an iterative dialogue with a language model."
+                },
+                "aliases": [
+                  "Chip-Chat",
+                  "QTcore-C1"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "QTcore-C1",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "fabricated",
+                    "source": "qtcore-nyu"
+                  }
+                },
+                "sources": [
+                  "chipchat-preprint",
+                  "chipchat-prize-report",
+                  "efabless-prize-note",
+                  "qtcore-nyu"
+                ]
+              },
+              {
+                "id": "rtllm",
+                "name": {
+                  "zh": "RTLLM 评测基准",
+                  "en": "RTLLM benchmark"
+                },
+                "intro": {
+                  "zh": "RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。",
+                  "en": "RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions."
+                },
+                "aliases": [
+                  "RTLLM",
+                  "RTL generation"
+                ],
+                "kind": "project",
+                "sources": [
+                  "rtllm-study"
+                ]
+              },
+              {
+                "id": "chateda",
+                "name": {
+                  "zh": "ChatEDA 设计自动化智能体",
+                  "en": "ChatEDA design automation agent"
+                },
+                "intro": {
+                  "zh": "ChatEDA 把任务分解、脚本生成和设计工具执行组织在同一流程中。",
+                  "en": "ChatEDA combines task decomposition, script generation and execution by design tools in one flow."
+                },
+                "aliases": [
+                  "ChatEDA",
+                  "AutoMage"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chateda-study"
+                ]
+              },
+              {
+                "id": "verilogeval",
+                "name": {
+                  "zh": "VerilogEval 功能评测",
+                  "en": "VerilogEval functional evaluation"
+                },
+                "intro": {
+                  "zh": "VerilogEval 通过比较仿真输出，判断模型生成的 Verilog 是否实现了指定功能。",
+                  "en": "VerilogEval checks whether generated Verilog implements a requested function by comparing simulation outputs."
+                },
+                "aliases": [
+                  "VerilogEval",
+                  "HDLBits"
+                ],
+                "kind": "project",
+                "sources": [
+                  "verilogeval-study"
+                ]
+              },
+              {
+                "id": "chipnemo-models",
+                "name": {
+                  "zh": "ChipNeMo 芯片设计模型",
+                  "en": "ChipNeMo chip design models"
+                },
+                "intro": {
+                  "zh": "ChipNeMo 研究如何让语言模型适应工业芯片设计中的术语和任务。",
+                  "en": "ChipNeMo investigates how language models can adapt to terminology and tasks in industrial chip design."
+                },
+                "aliases": [
+                  "ChipNeMo",
+                  "ChipNeMo-70B"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chipnemo-study"
+                ]
+              },
+              {
+                "id": "autochip-flow",
+                "name": {
+                  "zh": "AutoChip 反馈式硬件生成",
+                  "en": "AutoChip feedback-driven HDL generation"
+                },
+                "intro": {
+                  "zh": "AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。",
+                  "en": "AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation."
+                },
+                "aliases": [
+                  "AutoChip"
+                ],
+                "kind": "project",
+                "sources": [
+                  "autochip-study",
+                  "autochip-results"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "chip-chat-paper",
+                "title": {
+                  "zh": "Chip-Chat 论文介绍对话式处理器设计",
+                  "en": "Chip-Chat paper describes conversational processor design"
+                },
+                "summary": {
+                  "zh": "论文记录了工程师与语言模型共同设计八位处理器的案例。",
+                  "en": "The paper documents an engineer working with a language model on an eight-bit processor."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-05",
+                "entity": "chip-chat",
+                "sources": [
+                  "chipchat-preprint"
+                ]
+              },
+              {
+                "id": "chip-chat-prize",
+                "title": {
+                  "zh": "纽约大学团队获得 Efabless 竞赛一等奖",
+                  "en": "NYU team wins first prize in an Efabless challenge"
+                },
+                "summary": {
+                  "zh": "校方宣布团队在首届 AI 辅助开源芯片设计竞赛中获奖。6 月的访谈分享与获奖本身分开记录。",
+                  "en": "The university announced the award in the inaugural AI-assisted open silicon contest. The interview shared later that month is separate from the award."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2023-06",
+                "entity": "chip-chat",
+                "sources": [
+                  "chipchat-prize-report",
+                  "efabless-prize-note"
+                ]
+              },
+              {
+                "id": "rtllm-paper",
+                "title": {
+                  "zh": "RTLLM 提出三个递进评测目标",
+                  "en": "RTLLM introduces three levels of evaluation"
+                },
+                "summary": {
+                  "zh": "研究团队将语法、功能和设计质量分开考察。",
+                  "en": "The researchers evaluated syntax, functionality and design quality separately."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-08",
+                "entity": "rtllm",
+                "sources": [
+                  "rtllm-study"
+                ]
+              },
+              {
+                "id": "chateda-paper",
+                "title": {
+                  "zh": "ChatEDA 论文介绍模型与 EDA 工具协作",
+                  "en": "ChatEDA paper describes coordination between a model and EDA tools"
+                },
+                "summary": {
+                  "zh": "团队让模型拆分任务并生成脚本，由设计工具执行各个步骤。",
+                  "en": "The team used a model to divide tasks and generate scripts for execution by design tools."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-08-20",
+                "entity": "chateda",
+                "sources": [
+                  "chateda-study"
+                ]
+              },
+              {
+                "id": "verilogeval-paper",
+                "title": {
+                  "zh": "VerilogEval 论文提出仿真对照方法",
+                  "en": "VerilogEval presents a simulation-based comparison"
+                },
+                "summary": {
+                  "zh": "论文描述了用参考实现的信号输出自动检查生成模块的方法。",
+                  "en": "The paper describes automatically checking generated modules against signals from a reference implementation."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-09",
+                "entity": "verilogeval",
+                "sources": [
+                  "verilogeval-study"
+                ]
+              },
+              {
+                "id": "chipnemo",
+                "title": {
+                  "zh": "ChipNeMo 研究发布首版预印本",
+                  "en": "First ChipNeMo preprint is submitted"
+                },
+                "summary": {
+                  "zh": "团队在三种工业设计任务上评估了语言模型的领域适配方法。",
+                  "en": "The team evaluated language model adaptation across three industrial design tasks."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-10-31",
+                "entity": "chipnemo-models",
+                "sources": [
+                  "chipnemo-study"
+                ]
+              },
+              {
+                "id": "autochip",
+                "title": {
+                  "zh": "AutoChip 论文研究反馈驱动的代码生成",
+                  "en": "AutoChip paper studies feedback-driven code generation"
+                },
+                "summary": {
+                  "zh": "研究者将 Verilog 编译和仿真结果反馈给语言模型，观察下一轮输出的变化。",
+                  "en": "Researchers fed Verilog compiler and simulator results back to the model and evaluated the next iteration."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2023-11-08",
+                "entity": "autochip-flow",
+                "sources": [
+                  "autochip-study",
+                  "autochip-results"
+                ]
+              },
+              {
+                "id": "qtcore-announcement",
+                "title": {
+                  "zh": "纽约大学公布 QTcore-C1 制造结果",
+                  "en": "NYU reports fabrication of QTcore-C1"
+                },
+                "summary": {
+                  "zh": "校方把 QTcore-C1 描述为首款通过与人工智能平台对话设计的芯片。这里采用校方发文日期。",
+                  "en": "NYU describes QTcore-C1 as the first chip designed through conversations with an AI platform. The date marks the university announcement."
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "processor",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2024-01-26",
+                "entity": "chip-chat",
+                "sources": [
+                  "qtcore-nyu"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "chip-chat-study-news",
+                "title": {
+                  "zh": "Chip-Chat 研究对话如何改变硬件设计",
+                  "en": "Chip-Chat explores how dialogue shapes hardware design"
+                },
+                "summary": {
+                  "zh": "工程师为八位处理器设定现实的硬件约束，并与模型迭代完善设计。",
+                  "en": "The engineer specified practical hardware constraints and worked iteratively with the model on an eight-bit processor."
+                },
+                "source": "chipchat-preprint",
+                "events": [
+                  "chip-chat-paper"
+                ]
+              },
+              {
+                "id": "chip-chat-win",
+                "title": {
+                  "zh": "纽约大学报告获奖设计的开发过程",
+                  "en": "NYU describes development of its winning design"
+                },
+                "summary": {
+                  "zh": "校方介绍了团队怎样把对话式设计方法用于 Efabless 竞赛。",
+                  "en": "The university explained how the team applied conversational design in the Efabless competition."
+                },
+                "source": "chipchat-prize-report",
+                "events": [
+                  "chip-chat-prize"
+                ]
+              },
+              {
+                "id": "rtllm-news",
+                "title": {
+                  "zh": "如何比较能通过测试的两份 RTL",
+                  "en": "Comparing RTL implementations that pass the same tests"
+                },
+                "summary": {
+                  "zh": "RTLLM 把设计质量作为功能验证之后的独立评测目标。",
+                  "en": "RTLLM treats design quality as a separate goal after functional testing."
+                },
+                "source": "rtllm-study",
+                "events": [
+                  "rtllm-paper"
+                ]
+              },
+              {
+                "id": "chateda-news",
+                "title": {
+                  "zh": "ChatEDA 团队介绍 AutoMage 的任务分解方法",
+                  "en": "ChatEDA researchers describe task decomposition with AutoMage"
+                },
+                "summary": {
+                  "zh": "论文讨论了如何协调多个工具，推进从 RTL 到版图的设计工作。",
+                  "en": "The paper examines how to coordinate multiple tools across the RTL-to-layout flow."
+                },
+                "source": "chateda-study",
+                "events": [
+                  "chateda-paper"
+                ]
+              },
+              {
+                "id": "verilogeval-news",
+                "title": {
+                  "zh": "VerilogEval 收录 156 道 HDLBits 题目",
+                  "en": "VerilogEval covers 156 HDLBits problems"
+                },
+                "summary": {
+                  "zh": "评测从组合电路延伸到有限状态机，使用仿真结果比较行为。",
+                  "en": "The evaluation spans combinational circuits and finite-state machines and compares behavior through simulation."
+                },
+                "source": "verilogeval-study",
+                "events": [
+                  "verilogeval-paper"
+                ]
+              },
+              {
+                "id": "chipnemo-news",
+                "title": {
+                  "zh": "ChipNeMo 团队比较芯片设计领域的模型表现",
+                  "en": "ChipNeMo team compares models on chip design tasks"
+                },
+                "summary": {
+                  "zh": "作者报告，在他们的工程助手和脚本生成评测中，70B 版本超过了 GPT-4。该比较限于论文所述任务。",
+                  "en": "The authors report that the 70B version outperformed GPT-4 in their engineering assistant and script generation evaluations. The comparison is specific to those tasks."
+                },
+                "source": "chipnemo-study",
+                "events": [
+                  "chipnemo"
+                ]
+              },
+              {
+                "id": "autochip-news",
+                "title": {
+                  "zh": "AutoChip 修订论文量化工具反馈的作用",
+                  "en": "Revised AutoChip paper quantifies the effect of tool feedback"
+                },
+                "summary": {
+                  "zh": "作者报告的 89.19% 是测试用例通过率。论文将相较零样本设置的改善另记为 24.2%。",
+                  "en": "The reported 89.19% is the test-case pass rate. The authors separately report a 24.2% improvement over the zero-shot setting."
+                },
+                "source": "autochip-results",
+                "events": [
+                  "autochip"
+                ]
+              },
+              {
+                "id": "qtcore-news",
+                "title": {
+                  "zh": "从对话设计到 QTcore-C1 实物",
+                  "en": "From a design conversation to QTcore-C1 silicon"
+                },
+                "summary": {
+                  "zh": "纽约大学介绍了与 GPT-4 的多轮对话，以及 Efabless 如何将获奖设计送去制造。",
+                  "en": "NYU described the exchanges with GPT-4 and how Efabless submitted the prize-winning design for fabrication."
+                },
+                "source": "qtcore-nyu",
+                "events": [
+                  "qtcore-announcement"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "chip-chat": {
+              "zh": "团队围绕一个八位累加器处理器开展案例研究。工程师提出设计要求，并与模型反复讨论硬件描述。团队将设计送往 130 nm 工艺制造。\n\n学校在 2023 年公布竞赛获奖消息，次年报道 QTcore-C1 的制造结果。校方对首创性的判断限于它所描述的对话式设计方法。",
+              "en": "The case study used an eight-bit accumulator processor. An engineer supplied requirements and iterated on the hardware description with the model. The team sent the design for fabrication on a 130 nm process.\n\nThe university announced a competition win in 2023 and reported fabrication of QTcore-C1 the next year. Its priority claim concerns the conversational design approach it describes."
+            },
+            "rtllm": {
+              "zh": "生成结果可以分三个层次检查。先检查语法，再用测试验证功能，最后评估设计质量。同一个功能可以有多种实现，因此功能通过后仍有比较空间。",
+              "en": "The evaluation starts with syntax, then checks functionality and finally design quality. Several implementations can perform the same function, so there is still room for comparison after functional tests pass."
+            },
+            "chateda": {
+              "zh": "研究者用 AutoMage 处理设计要求，把复杂目标分解为工具能够执行的操作。论文讨论了从寄存器传输级描述到 GDSII 版图的流程。",
+              "en": "The researchers use AutoMage to interpret requirements and break goals into operations that design tools can perform. The paper examines the flow from a register-transfer level description to a GDSII layout."
+            },
+            "verilogeval": {
+              "zh": "论文选取 156 道 HDLBits 题目，覆盖组合逻辑和有限状态机。评测将生成设计在仿真中的输出与参考实现对照。结果反映了指定题集上的功能表现。",
+              "en": "The study draws on 156 HDLBits problems spanning combinational logic and finite-state machines. It compares simulated outputs with a reference implementation. Results describe functional performance on this problem set."
+            },
+            "chipnemo-models": {
+              "zh": "研究团队尝试了专门的分词、继续预训练、面向领域的指令对齐和检索。三个评测场景分别是工程问答、EDA 脚本生成和缺陷摘要分析。",
+              "en": "The team explored domain-specific tokenization, continued pretraining, instruction alignment and retrieval. Its evaluations covered engineering questions, EDA script generation and analysis of bug reports."
+            },
+            "autochip-flow": {
+              "zh": "工具先生成一个候选模块，然后编译并运行测试。预期值与实际输出之间的差异会成为模型修改代码的线索。\n\n作者在修订版中报告，使用最近一轮反馈时，生成结果通过了 89.19% 的测试用例。该比例针对论文中的测试设置。",
+              "en": "The system generates a candidate module, compiles it and runs tests. Differences between expected and observed outputs guide the next revision.\n\nIn the revised paper, the authors report an 89.19% test-case pass rate using the latest feedback. This figure applies to the reported evaluation setup."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "llm-hardware-studies",
+          "base": 0,
+          "versions": {
+            "facts": "b339cfe095ae39ee8d562b12b30bc7dca7cb9718bfd09a7bb63bd40fb13aba46",
+            "zh": "0028672317804ed4b3ac565917c79572fc5a2a59c1045f6afadadeb55d5221c1",
+            "en": "88e98be379fb10406ef50da808ece5dca552fd42ae4962534c31ddc3f33b5c7a",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T01:26:27Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "chipchat-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipchat-prize-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "efabless-prize-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            },
+            {
+              "id": "qtcore-nyu",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "rtllm-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chateda-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilogeval-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipnemo-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "autochip-study",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "autochip-results",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "A12 校样 ee64aacc。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。姓名按论文和校方出处交叉核对，论文指标限定适用条件。"
+        }
+      }
+    ],
+    "reason": "A12 校样 ee64aacc 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "b8adc1afb5c2e3fe3575c398b21249e24ef2a8d81f50bb902a2f77013e5c6382"
+}

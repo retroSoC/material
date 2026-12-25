@@ -653,3 +653,67 @@
   summary:
     zh: "团队收到搭载 SimProc 的演示板，并介绍下一步验证工作的安排。"
     en: "The team received the board carrying SimProc and outlined plans for verification."
+
+- id: chip-chat-study-news
+  source: "chipchat-preprint"
+  events: ["chip-chat-paper"]
+  title: {"zh":"Chip-Chat 研究对话如何改变硬件设计","en":"Chip-Chat explores how dialogue shapes hardware design"}
+  summary:
+    zh: "工程师为八位处理器设定现实的硬件约束，并与模型迭代完善设计。"
+    en: "The engineer specified practical hardware constraints and worked iteratively with the model on an eight-bit processor."
+
+- id: chip-chat-win
+  source: "chipchat-prize-report"
+  events: ["chip-chat-prize"]
+  title: {"zh":"纽约大学报告获奖设计的开发过程","en":"NYU describes development of its winning design"}
+  summary:
+    zh: "校方介绍了团队怎样把对话式设计方法用于 Efabless 竞赛。"
+    en: "The university explained how the team applied conversational design in the Efabless competition."
+
+- id: rtllm-news
+  source: "rtllm-study"
+  events: ["rtllm-paper"]
+  title: {"zh":"如何比较能通过测试的两份 RTL","en":"Comparing RTL implementations that pass the same tests"}
+  summary:
+    zh: "RTLLM 把设计质量作为功能验证之后的独立评测目标。"
+    en: "RTLLM treats design quality as a separate goal after functional testing."
+
+- id: chateda-news
+  source: "chateda-study"
+  events: ["chateda-paper"]
+  title: {"zh":"ChatEDA 团队介绍 AutoMage 的任务分解方法","en":"ChatEDA researchers describe task decomposition with AutoMage"}
+  summary:
+    zh: "论文讨论了如何协调多个工具，推进从 RTL 到版图的设计工作。"
+    en: "The paper examines how to coordinate multiple tools across the RTL-to-layout flow."
+
+- id: verilogeval-news
+  source: "verilogeval-study"
+  events: ["verilogeval-paper"]
+  title: {"zh":"VerilogEval 收录 156 道 HDLBits 题目","en":"VerilogEval covers 156 HDLBits problems"}
+  summary:
+    zh: "评测从组合电路延伸到有限状态机，使用仿真结果比较行为。"
+    en: "The evaluation spans combinational circuits and finite-state machines and compares behavior through simulation."
+
+- id: chipnemo-news
+  source: "chipnemo-study"
+  events: ["chipnemo"]
+  title: {"zh":"ChipNeMo 团队比较芯片设计领域的模型表现","en":"ChipNeMo team compares models on chip design tasks"}
+  summary:
+    zh: "作者报告，在他们的工程助手和脚本生成评测中，70B 版本超过了 GPT-4。该比较限于论文所述任务。"
+    en: "The authors report that the 70B version outperformed GPT-4 in their engineering assistant and script generation evaluations. The comparison is specific to those tasks."
+
+- id: autochip-news
+  source: "autochip-results"
+  events: ["autochip"]
+  title: {"zh":"AutoChip 修订论文量化工具反馈的作用","en":"Revised AutoChip paper quantifies the effect of tool feedback"}
+  summary:
+    zh: "作者报告的 89.19% 是测试用例通过率。论文将相较零样本设置的改善另记为 24.2%。"
+    en: "The reported 89.19% is the test-case pass rate. The authors separately report a 24.2% improvement over the zero-shot setting."
+
+- id: qtcore-news
+  source: "qtcore-nyu"
+  events: ["qtcore-announcement"]
+  title: {"zh":"从对话设计到 QTcore-C1 实物","en":"From a design conversation to QTcore-C1 silicon"}
+  summary:
+    zh: "纽约大学介绍了与 GPT-4 的多轮对话，以及 Efabless 如何将获奖设计送去制造。"
+    en: "NYU described the exchanges with GPT-4 and how Efabless submitted the prize-winning design for fabrication."

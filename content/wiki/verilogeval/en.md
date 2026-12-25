@@ -1,0 +1,1 @@
+The study draws on 156 HDLBits problems spanning combinational logic and finite-state machines. It compares simulated outputs with a reference implementation. Results describe functional performance on this problem set.

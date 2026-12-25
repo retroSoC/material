@@ -1,0 +1,1793 @@
+{
+  "sequence": 34,
+  "previous": "bf5ba83fc064564828340fb3fc5ac7c772f6491f02d5082285d1997f0057f23a",
+  "createdAt": "2026-12-25T07:08:36.467Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "design-workflow-updates",
+          "data": {
+            "sources": [
+              {
+                "id": "latchup-2025-schedule",
+                "name": {
+                  "zh": "Latch-Up 2025 会议日程",
+                  "en": "Latch-Up 2025 program"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/latch-up/2025",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "63",
+                  "1128-1130"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-202507-note",
+                "name": {
+                  "zh": "Harald Pretl 介绍 2025.07 版工具镜像",
+                  "en": "Harald Pretl on the 2025.07 tool image"
+                },
+                "author": "Harald Pretl",
+                "authorUrl": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "url": "https://www.linkedin.com/posts/harald-pretl-4911ba10_github-iic-jkuiic-osic-tools-iic-osic-tools-activity-7355907848087728128-_9yU",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-07-29",
+                "lines": [
+                  "1303-1305"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-single-command-post",
+                "name": {
+                  "zh": "Andreas Olofsson 分享 Verilog 到 GDS 的命令行示例",
+                  "en": "Andreas Olofsson shares a command-line Verilog-to-GDS example"
+                },
+                "author": "@zeroasic",
+                "authorUrl": "https://www.zeroasic.com/about",
+                "url": "https://x.com/zeroasic/status/1753094722246373690",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-02-02",
+                "lines": [
+                  "1039-1041"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "edalize-tiny-backend-post",
+                "name": {
+                  "zh": "Olof Kindgren 着手开发 Edalize 的 Tiny Tapeout 后端",
+                  "en": "Olof Kindgren starts work on a Tiny Tapeout backend for Edalize"
+                },
+                "author": "@OlofKindgren",
+                "authorUrl": "https://github.com/olofk",
+                "url": "https://x.com/OlofKindgren/status/1787937595457945613",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-05-08",
+                "lines": [
+                  "984-986"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-terrain-post",
+                "name": {
+                  "zh": "Silice 地形渲染器使用两个设计单元",
+                  "en": "A Silice terrain renderer fits in two tiles"
+                },
+                "author": "@sylefeb",
+                "authorUrl": "https://github.com/sylefeb/tt09-silice-template",
+                "url": "https://x.com/sylefeb/status/1797337985681158216",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-03",
+                "lines": [
+                  "973-975"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "european-roadmap-plan-post",
+                "name": {
+                  "zh": "FOSSi 受邀起草欧洲开源 EDA 路线图",
+                  "en": "FOSSi is invited to draft a European open EDA roadmap"
+                },
+                "author": "@FossiFoundation",
+                "authorUrl": "https://x.com/FossiFoundation",
+                "url": "https://x.com/FossiFoundation/status/1825425395304313075",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-08-19",
+                "lines": [
+                  "1009-1011"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-actions-post",
+                "name": {
+                  "zh": "Silice 设计接入 GitHub Actions 综合流程",
+                  "en": "Silice designs enter a GitHub Actions synthesis flow"
+                },
+                "author": "@sylefeb",
+                "authorUrl": "https://github.com/sylefeb/tt09-silice-template",
+                "url": "https://x.com/sylefeb/status/1833568035237728681",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-11",
+                "lines": [
+                  "976-978"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "mlem-render-post",
+                "name": {
+                  "zh": "PULP 分享可缩放的 MLEM 芯片版图",
+                  "en": "PULP shares a zoomable view of the MLEM chip layout"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/1894023982736679407",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-24",
+                "lines": [
+                  "1226-1228"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "retrosoc-latch-up-post",
+                "name": {
+                  "zh": "Yuchi Miao 分享 retroSoC 两条后端流程",
+                  "en": "Yuchi Miao shares two backend flows for retroSoC"
+                },
+                "author": "@maksyuki",
+                "authorUrl": "https://github.com/maksyuki",
+                "url": "https://x.com/maksyuki/status/1917860954454573253",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-05-01",
+                "lines": [
+                  "63",
+                  "1128-1130"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-setup-guide-post",
+                "name": {
+                  "zh": "Vikram Sekar 发布芯片设计环境教程",
+                  "en": "Vikram Sekar shares a chip tool setup guide"
+                },
+                "author": "@vikramskr",
+                "authorUrl": "https://x.com/vikramskr",
+                "url": "https://x.com/vikramskr/status/1921735668117684281",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-05-12",
+                "lines": [
+                  "1300-1302"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-platform-slides-post",
+                "name": {
+                  "zh": "Yuchi Miao 分享 FSiC 2025 会议资料",
+                  "en": "Yuchi Miao shares FSiC 2025 materials"
+                },
+                "author": "@maksyuki",
+                "authorUrl": "https://github.com/maksyuki",
+                "url": "https://x.com/maksyuki/status/1940322789480890855",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-07-02",
+                "lines": [
+                  "1131-1133"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "heichips-librelane-post",
+                "name": {
+                  "zh": "PULP 分享 HeiChips 暑校经历",
+                  "en": "PULP shares a report from the HeiChips summer school"
+                },
+                "author": "@pulp_platform",
+                "authorUrl": "https://x.com/pulp_platform",
+                "url": "https://x.com/pulp_platform/status/1957375435538305156",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1249-1251"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-gf-tools-post",
+                "name": {
+                  "zh": "KianV 开发者分享 Linux 系统芯片进展",
+                  "en": "KianV developer posts a Linux SoC update"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/1993367751361282252",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-11-26",
+                "lines": [
+                  "1258-1260"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "spade-librelane-post",
+                "name": {
+                  "zh": "开发者介绍从 Spade 到 LibreLane 的设计路径",
+                  "en": "A developer describes a flow from Spade to LibreLane"
+                },
+                "author": "@BreakingTaps",
+                "authorUrl": "https://x.com/BreakingTaps",
+                "url": "https://x.com/BreakingTaps/status/1996591026098798978",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2025-12-04",
+                "lines": [
+                  "1364-1366"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipshub-librelane-post",
+                "name": {
+                  "zh": "nanoHUB 宣布在 Chipshub 上提供 LibreLane",
+                  "en": "nanoHUB announces LibreLane on Chipshub"
+                },
+                "author": "@nanoHUBnews",
+                "authorUrl": "https://x.com/nanoHUBnews",
+                "url": "https://x.com/nanoHUBnews/status/2006092928993595881",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-31",
+                "lines": [
+                  "1367-1369"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-site",
+                "name": {
+                  "zh": "SiliconCompiler 的 Python 接口",
+                  "en": "The SiliconCompiler Python interface"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://www.siliconcompiler.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sc-code",
+                "name": {
+                  "zh": "SiliconCompiler 的设计流程",
+                  "en": "Design flows in SiliconCompiler"
+                },
+                "author": "SiliconCompiler",
+                "url": "https://github.com/siliconcompiler/siliconcompiler",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2060"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "zero-history",
+                "name": {
+                  "zh": "Zero ASIC 项目历程",
+                  "en": "Zero ASIC project history"
+                },
+                "author": "Zero ASIC",
+                "url": "https://www.zeroasic.com/history",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2058",
+                  "2060",
+                  "2062"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "olof-profile",
+                "name": {
+                  "zh": "Olof Kindgren 的开发者资料",
+                  "en": "Olof Kindgren’s public projects"
+                },
+                "author": "Olof Kindgren",
+                "url": "https://github.com/olofk",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "serv-core",
+                "name": {
+                  "zh": "SERV 串行处理器",
+                  "en": "The SERV bit-serial processor"
+                },
+                "author": "olofk",
+                "url": "https://github.com/olofk/serv",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "olof-fusesoc",
+                "name": {
+                  "zh": "Olof Kindgren 宣布 FuseSoC 2.4",
+                  "en": "Olof Kindgren announces FuseSoC 2.4"
+                },
+                "author": "@OlofKindgren",
+                "authorUrl": "https://github.com/olofk",
+                "url": "https://x.com/OlofKindgren/status/1843045005281399134",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-10-07",
+                "lines": [
+                  "2013"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-repo",
+                "name": {
+                  "zh": "Silice 硬件描述语言",
+                  "en": "The Silice hardware description language"
+                },
+                "author": "sylefeb",
+                "url": "https://github.com/sylefeb/Silice",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2010",
+                  "2030"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-tt09",
+                "name": {
+                  "zh": "使用 Silice 的 TT09 投稿模板",
+                  "en": "A TT09 submission template for Silice"
+                },
+                "author": "sylefeb",
+                "url": "https://github.com/sylefeb/tt09-silice-template",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2010",
+                  "2030"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "silice-announcement",
+                "name": {
+                  "zh": "Sylvain Lefebvre 分享 Silice 模板",
+                  "en": "Sylvain Lefebvre shares a Silice template"
+                },
+                "author": "@sylefeb",
+                "authorUrl": "https://github.com/sylefeb/tt09-silice-template",
+                "url": "https://x.com/sylefeb/status/1833568032406573148",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-11",
+                "lines": [
+                  "2010"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "zero-sc-note",
+                "name": {
+                  "zh": "Andreas Olofsson 介绍 SiliconCompiler 更新",
+                  "en": "Andreas Olofsson highlights a SiliconCompiler update"
+                },
+                "author": "@zeroasic",
+                "authorUrl": "https://www.zeroasic.com/about",
+                "url": "https://x.com/zeroasic/status/1836441753538204157",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-09-19",
+                "lines": [
+                  "2058"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pulp-background",
+                "name": {
+                  "zh": "PULP 的合作团队与研究方向",
+                  "en": "PULP partners and research goals"
+                },
+                "author": "PULP Platform",
+                "url": "https://pulp-platform.org/projectinfo.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2007"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt10-post",
+                "name": {
+                  "zh": "retroSoC 精简版投稿计划",
+                  "en": "A proposed compact retroSoC design"
+                },
+                "author": "Yuchi Miao (@maksyuki)",
+                "authorUrl": "https://github.com/maksyuki",
+                "url": "https://x.com/maksyuki/status/1889856202001273007",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-02-13",
+                "lines": [
+                  "1122-1124"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "91",
+                  "143",
+                  "147",
+                  "156",
+                  "179"
+                ]
+              },
+              {
+                "id": "miao-profile",
+                "name": {
+                  "zh": "Yuchi Miao 的公开项目",
+                  "en": "Yuchi Miao’s public projects"
+                },
+                "author": "Yuchi Miao",
+                "url": "https://github.com/maksyuki",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1967"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-germany-program",
+                "name": {
+                  "zh": "2025 年自由硅会议日程",
+                  "en": "Free Silicon Conference 2025 program"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2025",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1967"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-jku",
+                "name": {
+                  "zh": "JKU 2025.07 工具清单",
+                  "en": "JKU tool inventory for 2025.07"
+                },
+                "author": "IIC · JKU",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/2025.07/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1286-1288"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-project",
+                "name": {
+                  "zh": "FABulous 阵列生成与用户设计流程",
+                  "en": "FABulous fabric generation and user design flow"
+                },
+                "author": "FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "kianv-tt06",
+                "name": {
+                  "zh": "TT06 上的 KianV 系统芯片",
+                  "en": "KianV system on chip on TT06"
+                },
+                "author": "Tiny Tapeout · Hirosh Dabui",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-boot",
+                "name": {
+                  "zh": "KianV 双启动选项",
+                  "en": "KianV dual boot options"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2060504211717005676",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-30",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kianv-legacy",
+                "name": {
+                  "zh": "KianV Legacy 的回片报告",
+                  "en": "KianV Legacy chip arrival report"
+                },
+                "author": "@splinedrive",
+                "authorUrl": "https://x.com/splinedrive",
+                "url": "https://x.com/splinedrive/status/2132567843887616196",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "lines": [
+                  "2006"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "spade-language",
+                "name": {
+                  "zh": "Spade 硬件描述语言文档",
+                  "en": "Spade hardware description language"
+                },
+                "author": "Spade",
+                "url": "https://spade-lang.org/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "spade-counter",
+                "name": {
+                  "zh": "设计者展示 Tiny Tapeout 4 计数器",
+                  "en": "Designer demonstrates a Tiny Tapeout 4 counter"
+                },
+                "author": "TheZoq2",
+                "authorUrl": "https://gitlab.com/thezoq2",
+                "url": "https://mastodon.social/@thezoq2/112688381333657936",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-27",
+                "lines": [
+                  "999-1001"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-history",
+                "name": {
+                  "zh": "LibreLane 发布与项目沿革",
+                  "en": "LibreLane release and project history"
+                },
+                "author": "Mohamed Gaber · FOSSi Foundation",
+                "url": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-17",
+                "lines": [
+                  "51",
+                  "65",
+                  "1280-1282"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-repo",
+                "name": {
+                  "zh": "LibreLane 实现流程库",
+                  "en": "LibreLane implementation infrastructure"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-followup",
+                "name": {
+                  "zh": "Mohamed Gaber 回顾 LibreLane 的发布",
+                  "en": "Mohamed Gaber on releasing LibreLane"
+                },
+                "author": "Mohamed Gaber",
+                "authorUrl": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "url": "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1283-1285"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openlane-april",
+                "name": {
+                  "zh": "Efabless 公布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2"
+                },
+                "author": "Efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1781000542212493374",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "51",
+                  "1051-1053"
+                ],
+                "consulted": "2026-12-24"
+              }
+            ],
+            "entities": [
+              {
+                "id": "siliconcompiler",
+                "name": {
+                  "zh": "SiliconCompiler",
+                  "en": "SiliconCompiler"
+                },
+                "intro": {
+                  "zh": "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。",
+                  "en": "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
+                },
+                "aliases": [
+                  "Silicon Compiler"
+                ],
+                "kind": "project",
+                "sources": [
+                  "sc-site",
+                  "sc-code",
+                  "zero-history"
+                ]
+              },
+              {
+                "id": "olof-kindgren",
+                "name": {
+                  "zh": "Olof Kindgren",
+                  "en": "Olof Kindgren"
+                },
+                "intro": {
+                  "zh": "Olof Kindgren 参与开发 FuseSoC 工具和按位串行执行的 SERV 处理器。",
+                  "en": "Olof Kindgren works on FuseSoC and the SERV bit-serial processor."
+                },
+                "aliases": [
+                  "@OlofKindgren",
+                  "FuseSoC",
+                  "SERV"
+                ],
+                "kind": "person",
+                "sources": [
+                  "olof-profile",
+                  "serv-core",
+                  "olof-fusesoc"
+                ]
+              },
+              {
+                "id": "silice",
+                "name": {
+                  "zh": "Silice 硬件描述语言",
+                  "en": "Silice hardware description language"
+                },
+                "intro": {
+                  "zh": "Silice 用于描述具有并行执行和流水线结构的硬件算法。",
+                  "en": "Silice describes hardware algorithms that use parallel execution and pipelines."
+                },
+                "aliases": [
+                  "Silice",
+                  "Sylvain Lefebvre",
+                  "@sylefeb"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "silice-repo",
+                  "silice-tt09",
+                  "silice-announcement"
+                ]
+              },
+              {
+                "id": "fossi",
+                "name": {
+                  "zh": "FOSSi 基金会",
+                  "en": "FOSSi Foundation"
+                },
+                "intro": {
+                  "zh": "FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。",
+                  "en": "The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication."
+                },
+                "aliases": [
+                  "Free and Open Source Silicon",
+                  "FOSSi Dial-Up",
+                  "FOSSi Foundation"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "pulp-platform",
+                "name": {
+                  "zh": "PULP 平台",
+                  "en": "PULP Platform"
+                },
+                "intro": {
+                  "zh": "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。",
+                  "en": "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
+                },
+                "aliases": [
+                  "Parallel Ultra Low Power",
+                  "PULP"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pulp-background"
+                ]
+              },
+              {
+                "id": "retrosoc",
+                "name": {
+                  "zh": "retroSoC",
+                  "en": "retroSoC"
+                },
+                "intro": {
+                  "zh": "开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。",
+                  "en": "A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled."
+                },
+                "aliases": [
+                  "retroSoC",
+                  "TT10"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT10",
+                  "layers": [],
+                  "silicon": {
+                    "stage": "proposed",
+                    "source": "tt10-post"
+                  }
+                },
+                "sources": [
+                  "tt10-post",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "yuchi-miao",
+                "name": {
+                  "zh": "Yuchi Miao",
+                  "en": "Yuchi Miao"
+                },
+                "intro": {
+                  "zh": "Yuchi Miao 参与了开放芯片设计云平台的技术交流。",
+                  "en": "Yuchi Miao contributed to a presentation on cloud tools for open chip design."
+                },
+                "aliases": [
+                  "maksyuki",
+                  "@maksyuki"
+                ],
+                "kind": "person",
+                "sources": [
+                  "miao-profile",
+                  "fsic-germany-program"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS design environment",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "iic-tools-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo"
+                ]
+              },
+              {
+                "id": "dirk-koch",
+                "name": {
+                  "zh": "Dirk Koch",
+                  "en": "Dirk Koch"
+                },
+                "intro": {
+                  "zh": "Dirk Koch 是介绍 FABulous 嵌入式 FPGA 框架的论文第一作者。",
+                  "en": "Dirk Koch is the first author of the paper introducing the FABulous embedded FPGA framework."
+                },
+                "aliases": [
+                  "FABulous"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fabulous-project"
+                ]
+              },
+              {
+                "id": "kianv",
+                "name": {
+                  "zh": "KianV 系列",
+                  "en": "KianV family"
+                },
+                "intro": {
+                  "zh": "KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。",
+                  "en": "The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space."
+                },
+                "aliases": [
+                  "Hirosh Dabui",
+                  "KianV Legacy",
+                  "KianV uLinux",
+                  "@splinedrive"
+                ],
+                "kind": "project",
+                "sources": [
+                  "kianv-tt06",
+                  "kianv-boot",
+                  "kianv-legacy"
+                ]
+              },
+              {
+                "id": "spade",
+                "name": {
+                  "zh": "Spade 硬件描述语言",
+                  "en": "Spade hardware description language"
+                },
+                "intro": {
+                  "zh": "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。",
+                  "en": "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions."
+                },
+                "aliases": [
+                  "Spade",
+                  "Spade HDL"
+                ],
+                "kind": "project",
+                "sources": [
+                  "spade-language",
+                  "spade-counter"
+                ]
+              },
+              {
+                "id": "librelane",
+                "name": {
+                  "zh": "LibreLane",
+                  "en": "LibreLane"
+                },
+                "intro": {
+                  "zh": "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。",
+                  "en": "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows."
+                },
+                "aliases": [
+                  "OpenLane 2",
+                  "OpenLane2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LibreLane",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "librelane-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "librelane-history",
+                  "librelane-repo",
+                  "librelane-followup",
+                  "openlane-april"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "sc-single-command",
+                "title": {
+                  "zh": "Andreas Olofsson 分享 Verilog 到 GDS 的命令行示例",
+                  "en": "Andreas Olofsson shares a command-line Verilog-to-GDS example"
+                },
+                "summary": {
+                  "zh": "示例先安装 SiliconCompiler，再用一条命令启动设计流程。",
+                  "en": "The example installs SiliconCompiler and then starts a design flow with a single command."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-02-02",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "sc-single-command-post"
+                ]
+              },
+              {
+                "id": "edalize-tiny-backend",
+                "title": {
+                  "zh": "Olof Kindgren 着手开发 Edalize 的 Tiny Tapeout 后端",
+                  "en": "Olof Kindgren starts work on a Tiny Tapeout backend for Edalize"
+                },
+                "summary": {
+                  "zh": "Kindgren 表示自己在 Latch-Up 抽中一个名额后开始编写后端，目标是通过 FuseSoC 构建 SERV 内核。",
+                  "en": "Kindgren reported starting the backend after winning a slot at Latch-Up. He wanted to build the SERV core through FuseSoC."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2024-05-08",
+                "entity": "olof-kindgren",
+                "sources": [
+                  "edalize-tiny-backend-post"
+                ]
+              },
+              {
+                "id": "silice-terrain",
+                "title": {
+                  "zh": "Silice 地形渲染器使用两个设计单元",
+                  "en": "A Silice terrain renderer fits in two tiles"
+                },
+                "summary": {
+                  "zh": "Sylvain Lefebvre 介绍了从 Silice 导出 Verilog，再通过 Tiny Tapeout 框架进行综合的过程。",
+                  "en": "Sylvain Lefebvre described exporting Verilog from Silice and synthesizing it with the Tiny Tapeout framework."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "on": "2024-06-03",
+                "entity": "silice",
+                "sources": [
+                  "silice-terrain-post"
+                ]
+              },
+              {
+                "id": "european-roadmap-plan",
+                "title": {
+                  "zh": "FOSSi 受邀起草欧洲开源 EDA 路线图",
+                  "en": "FOSSi is invited to draft a European open EDA roadmap"
+                },
+                "summary": {
+                  "zh": "基金会表示计划在 9 月 13 日的 ORConf 上介绍路线图，并邀请社区参与讨论。",
+                  "en": "The foundation announced plans to present the roadmap at ORConf on September 13 and invited the community to discuss it."
+                },
+                "kind": "plan",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2024-08-19",
+                "entity": "fossi",
+                "sources": [
+                  "european-roadmap-plan-post"
+                ]
+              },
+              {
+                "id": "silice-template-release",
+                "title": {
+                  "zh": "Sylvain Lefebvre 发布 TT09 投稿模板",
+                  "en": "Sylvain Lefebvre shares a TT09 submission template"
+                },
+                "summary": {
+                  "zh": "作者称当时仍在等待 TT07 和 TT08 的设计回片，同时发布了面向 TT09 的 Silice 模板。",
+                  "en": "The author shared the Silice template for TT09 while still awaiting chips from TT07 and TT08."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-09-11",
+                "entity": "silice",
+                "sources": [
+                  "silice-announcement",
+                  "silice-tt09"
+                ]
+              },
+              {
+                "id": "silice-actions",
+                "title": {
+                  "zh": "Silice 设计接入 GitHub Actions 综合流程",
+                  "en": "Silice designs enter a GitHub Actions synthesis flow"
+                },
+                "summary": {
+                  "zh": "作者介绍了推送代码后自动运行综合、生成待投稿设计的流程。",
+                  "en": "The author described a workflow that synthesizes a design after a push and prepares it for submission."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-09-11",
+                "entity": "silice",
+                "sources": [
+                  "silice-actions-post"
+                ]
+              },
+              {
+                "id": "sc-dependencies",
+                "title": {
+                  "zh": "Andreas Olofsson 演示硬件依赖管理",
+                  "en": "Andreas Olofsson demonstrates hardware dependency management"
+                },
+                "summary": {
+                  "zh": "他通过一个 Python 示例展示如何给设计引入 UMI 组件及其依赖。",
+                  "en": "He used a Python example to show how a design can import a UMI component and its dependencies."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-09-19",
+                "entity": "siliconcompiler",
+                "sources": [
+                  "zero-sc-note"
+                ]
+              },
+              {
+                "id": "fusesoc-24",
+                "title": {
+                  "zh": "FuseSoC 2.4 发布",
+                  "en": "FuseSoC 2.4 is released"
+                },
+                "summary": {
+                  "zh": "Kindgren 将 EDAM 过滤函数列为主要新功能，同时提到错误修复和易用性改进。",
+                  "en": "Kindgren highlighted EDAM filter functions, bug fixes and usability improvements."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2024-10-07",
+                "entity": "olof-kindgren",
+                "sources": [
+                  "olof-fusesoc"
+                ]
+              },
+              {
+                "id": "mlem-render",
+                "title": {
+                  "zh": "PULP 分享可缩放的 MLEM 芯片版图",
+                  "en": "PULP shares a zoomable view of the MLEM chip layout"
+                },
+                "summary": {
+                  "zh": "团队使用 ArtistIC 渲染 GDSII，报告图像规模为 275 Gpx，并将数据导出为可在线浏览的地图。",
+                  "en": "The team used ArtistIC to render the GDSII layout, reported a 275 Gpx image and exported the data as an online map."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-02-24",
+                "entity": "pulp-platform",
+                "sources": [
+                  "mlem-render-post"
+                ]
+              },
+              {
+                "id": "retrosoc-latch-up",
+                "title": {
+                  "zh": "Yuchi Miao 分享 retroSoC 两条后端流程",
+                  "en": "Yuchi Miao shares two backend flows for retroSoC"
+                },
+                "summary": {
+                  "zh": "作者称 retroSoC 分别使用 Yosys、iEDA 与 SMIC110，以及 OpenLane 2 与 SKY130 提交流片。5 月 1 日是分享幻灯片的日期，会议日程将报告列在 5 月 2 日。",
+                  "en": "The author reported tapeouts using Yosys and iEDA with SMIC110, and OpenLane 2 with SKY130. He shared the slides on May 1. The conference scheduled his talk for May 2."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "yuchi-miao"
+                ],
+                "on": "2025-05-01",
+                "entity": "retrosoc",
+                "sources": [
+                  "retrosoc-latch-up-post",
+                  "latchup-2025-schedule"
+                ]
+              },
+              {
+                "id": "iic-setup-guide",
+                "title": {
+                  "zh": "Vikram Sekar 发布芯片设计环境教程",
+                  "en": "Vikram Sekar shares a chip tool setup guide"
+                },
+                "summary": {
+                  "zh": "教程从安装 Docker 讲到获取 IIC-OSIC-TOOLS 镜像、启动容器和试用设计工具。",
+                  "en": "The guide covers installing Docker, fetching the IIC-OSIC-TOOLS image, starting the container and exploring design tools."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "on": "2025-05-12",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-setup-guide-post"
+                ]
+              },
+              {
+                "id": "fsic-platform-slides",
+                "title": {
+                  "zh": "Yuchi Miao 分享 FSiC 2025 会议资料",
+                  "en": "Yuchi Miao shares FSiC 2025 materials"
+                },
+                "summary": {
+                  "zh": "分享内容包括云端设计平台、开放工艺套件和 IP。会议议程列出三位联合报告人。",
+                  "en": "The materials covered a cloud design platform, open process kits and IP. The program lists three speakers for the session."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "on": "2025-07-02",
+                "entity": "yuchi-miao",
+                "sources": [
+                  "fsic-platform-slides-post",
+                  "fsic-germany-program"
+                ]
+              },
+              {
+                "id": "iic-image-transition",
+                "title": {
+                  "zh": "IIC-OSIC-TOOLS 2025.07 切换到 LibreLane 和 Ciel",
+                  "en": "IIC-OSIC-TOOLS 2025.07 switches to LibreLane and Ciel"
+                },
+                "summary": {
+                  "zh": "Harald Pretl 介绍了流程和工艺套件管理工具的更换，并宣布加入模拟电路仿真器 VACASK。",
+                  "en": "Harald Pretl described changes to the design flow and process kit manager and announced the addition of the VACASK analog simulator."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-07-29",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-202507-note",
+                  "ciel-jku"
+                ]
+              },
+              {
+                "id": "heichips-librelane",
+                "title": {
+                  "zh": "PULP 分享 HeiChips 暑校经历",
+                  "en": "PULP shares a report from the HeiChips summer school"
+                },
+                "summary": {
+                  "zh": "团队称成员参加了 Dirk Koch 组织的暑校，接触了 LibreLane 开源 ASIC 流程。",
+                  "en": "The team reported that a member attended the school organized by Dirk Koch and learned about the LibreLane ASIC flow."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "education"
+                ],
+                "related": [
+                  "dirk-koch"
+                ],
+                "on": "2025-08-18",
+                "entity": "pulp-platform",
+                "sources": [
+                  "heichips-librelane-post"
+                ]
+              },
+              {
+                "id": "kianv-gf-tools",
+                "title": {
+                  "zh": "KianV 开发者分享 Linux 系统芯片进展",
+                  "en": "KianV developer posts a Linux SoC update"
+                },
+                "summary": {
+                  "zh": "@splinedrive 在介绍中提到 RISC-V、xv6、LibreLane 和 GF180MCU，未给出具体的流片或交付日期。",
+                  "en": "@splinedrive mentioned RISC-V, xv6, LibreLane and GF180MCU without giving a fabrication or delivery date."
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "eda"
+                ],
+                "on": "2025-11-26",
+                "entity": "kianv",
+                "sources": [
+                  "kianv-gf-tools-post"
+                ]
+              },
+              {
+                "id": "spade-librelane",
+                "title": {
+                  "zh": "开发者介绍从 Spade 到 LibreLane 的设计路径",
+                  "en": "A developer describes a flow from Spade to LibreLane"
+                },
+                "summary": {
+                  "zh": "@BreakingTaps 表示芯片使用 Spade 编写，转换为 SystemVerilog 后交由 LibreLane 实现。",
+                  "en": "@BreakingTaps reported writing the design in Spade and converting it to SystemVerilog for implementation with LibreLane."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-12-04",
+                "entity": "spade",
+                "sources": [
+                  "spade-librelane-post"
+                ]
+              },
+              {
+                "id": "chipshub-librelane",
+                "title": {
+                  "zh": "nanoHUB 宣布在 Chipshub 上提供 LibreLane",
+                  "en": "nanoHUB announces LibreLane on Chipshub"
+                },
+                "summary": {
+                  "zh": "平台介绍了通过云端访问模块化 RTL 到 GDS 设计流程的方式。",
+                  "en": "The platform described cloud access to a modular RTL-to-GDS flow."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2025-12-31",
+                "entity": "librelane",
+                "sources": [
+                  "chipshub-librelane-post"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "european-roadmap-plan-news",
+                "title": {
+                  "zh": "FOSSi 邀请社区讨论欧洲开源 EDA 路线图",
+                  "en": "FOSSi invites discussion of a European open EDA roadmap"
+                },
+                "summary": {
+                  "zh": "基金会公布了起草任务和拟议的讨论日期，尚未在该帖中发布最终文本。",
+                  "en": "The foundation outlined its drafting assignment and proposed discussion date. The post did not include a final text."
+                },
+                "source": "european-roadmap-plan-post",
+                "events": [
+                  "european-roadmap-plan"
+                ]
+              },
+              {
+                "id": "silice-actions-news",
+                "title": {
+                  "zh": "Silice 模板把综合工作交给 GitHub Actions",
+                  "en": "Silice template runs synthesis on GitHub Actions"
+                },
+                "summary": {
+                  "zh": "作者描述了如何从提交代码走到生成可供 Tiny Tapeout 投稿的设计。自动综合完成后仍需投稿。",
+                  "en": "The author described how a code push produces a design ready for Tiny Tapeout. Submission remains a separate step."
+                },
+                "source": "silice-actions-post",
+                "events": [
+                  "silice-template-release",
+                  "silice-actions"
+                ]
+              },
+              {
+                "id": "fusesoc-24-news",
+                "title": {
+                  "zh": "FuseSoC 2.4 引入 EDAM 过滤函数",
+                  "en": "FuseSoC 2.4 introduces EDAM filter functions"
+                },
+                "summary": {
+                  "zh": "Olof Kindgren 在发布公告中给出新功能的文档入口。",
+                  "en": "Olof Kindgren pointed readers to documentation for the feature in the release announcement."
+                },
+                "source": "olof-fusesoc",
+                "events": [
+                  "fusesoc-24"
+                ]
+              },
+              {
+                "id": "retrosoc-latch-up-news",
+                "title": {
+                  "zh": "retroSoC 分享 SMIC110 和 SKY130 实现经验",
+                  "en": "retroSoC shares implementation experience on SMIC110 and SKY130"
+                },
+                "summary": {
+                  "zh": "作者把 SKY130 实现与 Tiny Tapeout 联系起来，未在原帖中给出批次编号或两次投片的确切日期。",
+                  "en": "The author associated the SKY130 implementation with Tiny Tapeout. The post specified neither a run number nor exact tapeout dates."
+                },
+                "source": "retrosoc-latch-up-post",
+                "events": [
+                  "retrosoc-latch-up"
+                ]
+              },
+              {
+                "id": "iic-image-transition-news",
+                "title": {
+                  "zh": "设计工具镜像更新流程和模拟仿真工具",
+                  "en": "Design image updates its flow and analog simulation tools"
+                },
+                "summary": {
+                  "zh": "团队宣布用 LibreLane 接替 OpenLane 2，用 Ciel 接替 Volare。",
+                  "en": "The team announced that LibreLane replaced OpenLane 2 and Ciel replaced Volare."
+                },
+                "source": "iic-202507-note",
+                "events": [
+                  "iic-image-transition"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "siliconcompiler": {
+              "zh": "项目支持分布式执行，仓库提供了配置和运行设计流程的示例。开发者可以用 Python 描述要运行的任务。",
+              "en": "The project supports distributed execution and includes examples for configuring and running design flows. Developers can describe the tasks in Python."
+            },
+            "olof-kindgren": {
+              "zh": "Kindgren 在 FuseSoC 2.4 发布说明中介绍了 EDAM 过滤函数。他的另一个项目 SERV 使用按位串行的结构实现 RISC-V 内核。",
+              "en": "Kindgren highlighted EDAM filter functions when announcing FuseSoC 2.4. Another of his projects, SERV, implements a RISC-V core using a bit-serial architecture."
+            },
+            "silice": {
+              "zh": "Sylvain Lefebvre 为 Tiny Tapeout 9 准备了 Silice 投稿模板。仓库提供了参加该批次的项目起点，使用者可以据此组织自己的设计文件。",
+              "en": "Sylvain Lefebvre prepared a Silice submission template for Tiny Tapeout 9. The repository gives participants a starting point for organizing their design files."
+            },
+            "fossi": {
+              "zh": "FOSSi 是 Free and Open Source Silicon 的缩写。基金会的 Dial-Up 系列让设计者直接介绍技术进展。其官网报道也为后续读者保留了当时的背景和链接。",
+              "en": "FOSSi stands for Free and Open Source Silicon. The foundation’s Dial-Up series gives designers a place to present their work. Its reporting preserves context and links for later readers."
+            },
+            "pulp-platform": {
+              "zh": "两个研究组在 2013 年发起 PULP 计划。团队利用开放的 RISC-V 指令集和协作式硬件设计，研究如何提高计算效率。",
+              "en": "The two research groups began PULP in 2013. They use the open RISC-V instruction set and collaborative hardware design to explore more efficient computing."
+            },
+            "retrosoc": {
+              "zh": "Yuchi Miao 在 X 上介绍了 retroSoC 的开发进度。当时设计已接近就绪，他考虑为 Tiny Tapeout 准备一个更小的版本。\n\nTiny Tapeout 的官方批次表随后将目标批次标为取消。这条记录保留了早期设计意向，未计入已完成流片。",
+              "en": "In a project update on X, Yuchi Miao described retroSoC as nearly ready and proposed making a smaller version for Tiny Tapeout.\n\nThe official Tiny Tapeout register lists the intended run as cancelled. This entry preserves the proposal without counting it as a completed tapeout."
+            },
+            "yuchi-miao": {
+              "zh": "FSiC 2025 议程将 Xueyan Zhao、Hao Wang 和 Yuchi Miao 列为同一场报告的讲者。报告讨论如何通过云端的敏捷 EDA 平台开展开放芯片设计。",
+              "en": "The FSiC 2025 program lists Xueyan Zhao, Hao Wang and Yuchi Miao together for a talk on using a cloud-based agile EDA platform for open silicon design."
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version."
+            },
+            "dirk-koch": {
+              "zh": "项目仓库列出 Koch 与另外四位作者在 2021 年发表的论文。框架可以为芯片生成可编程逻辑阵列，并提供配套的设计工具。",
+              "en": "The repository cites a 2021 paper by Koch and four coauthors. The framework generates programmable logic fabrics for integration into chips and supplies the associated design tools."
+            },
+            "kianv": {
+              "zh": "Tiny Tapeout 将 Hirosh Dabui 列为 TT06 上 910 号设计的作者。这一设计使用 32 位内核，可从外部存储器启动 Linux。\n\n@splinedrive 还介绍了 TT05 和 TT06 版本的双启动选项，并报告收到第二轮 wafer.space 的 KianV Legacy 芯片。后一版本改用 3.3 V 标准单元。",
+              "en": "Tiny Tapeout credits Hirosh Dabui with design 910 on TT06. It uses a 32-bit core and external memory to boot Linux.\n\n@splinedrive also described dual boot options on the TT05 and TT06 versions and reported receiving KianV Legacy chips from the second wafer.space run. The latter version switched to 3.3 V standard cells."
+            },
+            "spade": {
+              "zh": "一项 Tiny Tapeout 4 设计用一个与非门和 128 个寄存器分时执行逻辑运算。设计者通过输入输出引脚提供两个读地址和一个写地址。\n\n据作者介绍，处理器和运行在其上的电路都用 Spade 编写。七段显示译码部分还用到了一个专门编写的 Yosys 后端。",
+              "en": "A Tiny Tapeout 4 design shares a single NAND gate across operations and uses 128 registers. The designer feeds it two read addresses and one write address through the I/O pins.\n\nThe author reports using Spade for both the processor and the circuit running on it, with a small custom Yosys backend for the seven-segment decoder."
+            },
+            "librelane": {
+              "zh": "Mohamed Gaber 回忆，他和 Kareem Farid、Mohamed Shalan 于 2022 年在 Efabless 开始重写 OpenLane。团队希望保留已有配置文件的用法，同时让流程更容易扩展。\n\nEfabless 关停后，Gaber 加入 FOSSi 基金会并继续维护这套代码。团队以 LibreLane 的名字发布了后续版本。",
+              "en": "Mohamed Gaber recalls starting a rewrite of OpenLane at Efabless in 2022 with Kareem Farid and Mohamed Shalan. They wanted to keep existing configuration files usable while making flows easier to extend.\n\nAfter Efabless closed, Gaber joined the FOSSi Foundation to continue maintaining the code. The team released the successor under the name LibreLane."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "design-workflow-updates",
+          "base": 0,
+          "versions": {
+            "facts": "99b4ed3523010bf93735b795dfecf392b07f1c13f1c713325cbb32a2954c806e",
+            "zh": "246e0d242b0595c9d71ad978bcb8e44c40e821f707f3eefb6562b19c79d54330",
+            "en": "89d32d79e7e5b2761b410d03ab9cacd22998793db842c9697bd4d1304608524f",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T07:08:28Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "latchup-2025-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-202507-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/iic-jku/IIC-OSIC-TOOLS"
+            },
+            {
+              "id": "sc-single-command-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.zeroasic.com/about"
+            },
+            {
+              "id": "edalize-tiny-backend-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/olofk"
+            },
+            {
+              "id": "silice-terrain-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/sylefeb/tt09-silice-template"
+            },
+            {
+              "id": "european-roadmap-plan-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/FossiFoundation"
+            },
+            {
+              "id": "silice-actions-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/sylefeb/tt09-silice-template"
+            },
+            {
+              "id": "mlem-render-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "retrosoc-latch-up-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/maksyuki"
+            },
+            {
+              "id": "iic-setup-guide-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/vikramskr"
+            },
+            {
+              "id": "fsic-platform-slides-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/maksyuki"
+            },
+            {
+              "id": "heichips-librelane-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/pulp_platform"
+            },
+            {
+              "id": "kianv-gf-tools-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "spade-librelane-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/BreakingTaps"
+            },
+            {
+              "id": "chipshub-librelane-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/nanoHUBnews"
+            },
+            {
+              "id": "sc-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sc-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "olof-profile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "serv-core",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "olof-fusesoc",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/olofk"
+            },
+            {
+              "id": "silice-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "silice-tt09",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "silice-announcement",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/sylefeb/tt09-silice-template"
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "zero-sc-note",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.zeroasic.com/about"
+            },
+            {
+              "id": "pulp-background",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt10-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/maksyuki"
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "miao-profile",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-germany-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-jku",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-tt06",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kianv-boot",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "kianv-legacy",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/splinedrive"
+            },
+            {
+              "id": "spade-language",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "spade-counter",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://gitlab.com/thezoq2"
+            },
+            {
+              "id": "librelane-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-followup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+            },
+            {
+              "id": "openlane-april",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            }
+          ],
+          "reason": "D03 校样 4d48b0cf。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对 44 个出处。retroSoC 以 5 月 1 日为幻灯片分享日期，5 月 2 日为官方报告日程，未推断流片批次。区分开发预览、生成待投稿设计和已提交项目。"
+        }
+      }
+    ],
+    "reason": "D03 校样 4d48b0cf 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "cb9053e26aa798a93c464edc26212e8a59fb483b12ac0b74243e2a25818c4ce8"
+}

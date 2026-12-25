@@ -32,6 +32,7 @@
 | [C08](../editorial/reviews/australia-africa-contributors.json) | [31](../editorial/history/000031.json) | 7 | 3 | 0 | 0 | 2 | 314 |
 | [D01](../editorial/reviews/early-openroad-voices.json) | [32](../editorial/history/000032.json) | 18 | 1 | 15 | 6 | 17 | 296 |
 | [D02](../editorial/reviews/design-flow-reports.json) | [33](../editorial/history/000033.json) | 18 | 0 | 18 | 5 | 16 | 278 |
+| [D03](../editorial/reviews/design-workflow-updates.json) | [34](../editorial/history/000034.json) | 18 | 0 | 17 | 5 | 15 | 260 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -273,3 +274,11 @@
 - 第 500、577、595、607、610、616、622、631 行。分别核实 DPO 合并、Misato 的流程试用、[波形显示说明](https://www.linkedin.com/pulse/waveform-display-xschem-stefan-schippers)与软件发布记录。星标数按发帖时点。FinFET 流片未公布第三方团队和工艺节点详情。
 - 第 533、700、703、706、737、766 行。OpenRAM 数字按作者的生成结果记录。容器启动、计划学习 PLL 与绘图失败分列。用户组和 Chisel 示例沿用已核实的来源。
 - 第 868、880、962、965 行。区分两则活动预告、慕尼黑海报展示与布鲁日演讲资料分享，日期分别使用原帖在新加坡的发布日期。
+
+## D03　设计与验证工具 · 2024–2025（3/4）
+
+校样 4d48b0cf 核对了 44 个出处。
+
+- 第 63、1128、1131 行。对照[会议日程](https://fossi-foundation.org/latch-up/2025)与[作者分享](https://x.com/maksyuki/status/1917860954454573253)，区分 5 月 1 日发帖、5 月 2 日报告安排与实际投片。原帖未给出具体 Tiny Tapeout 批次，未关联已取消的 TT10。FSiC 资料另列。
+- 第 973、976、979、984、993、1009、1039、1054 行。核对工具作者、模板和命令示例。自动综合只到准备投稿，开发计划与已发布版本分开。
+- 第 1226、1249、1258、1300、1303、1364、1367 行。MLEM 的 275 Gpx 指渲染图像规模。以[工具仓库](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/2025.07/README.md)与 Harald Pretl 的发布说明核对工具切换。

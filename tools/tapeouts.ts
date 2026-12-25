@@ -16,9 +16,9 @@ export function tapeoutIndex(data: Archive) {
       .sort((a, b) => a.on.localeCompare(b.on) || a.id.localeCompare(b.id));
     const reports = data.news.filter(item => events.some(event => item.events.includes(event.id)));
     const metric = run.status === 'submitted' ? counts.get(run.id) : undefined;
-    const dates = events.filter(event => event.kind !== 'plan').flatMap(e => e.end ? [e.on, e.end] : [e.on]);
-    if (run.call) dates.push(run.call.opens, run.call.deadline);
-    dates.sort();
+    const endpoints = events.filter(event => event.kind !== 'plan').flatMap(e => e.end ? [e.on, e.end] : [e.on]);
+    if (run.call) endpoints.push(run.call.opens, run.call.deadline);
+    const dates = [...new Set(endpoints)].sort();
     const years = [...new Set(dates.map(date => date.slice(0, 4)))];
     const sources = [...new Set([...run.sources, ...(metric?.sources ?? [])])];
     return { run, host, children, events, reports, metric, dates, years, sources };

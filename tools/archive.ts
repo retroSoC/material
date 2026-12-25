@@ -93,11 +93,13 @@ export function validateArchive(input: unknown): Archive {
       openings.push(call.opens);
       deadlines.push(call.deadline);
     }
-    const inverted = openings.length && deadlines.length && openings.every(first =>
-      deadlines.every(last => {
-        const precision = Math.min(first.length, last.length);
-        return first.slice(0, precision) > last.slice(0, precision);
-      }),
+    const after = (first: string, last: string) => {
+      const precision = Math.min(first.length, last.length);
+      return first.slice(0, precision) > last.slice(0, precision);
+    };
+    const inverted = openings.length && deadlines.length && (
+      openings.some(first => deadlines.every(last => after(first, last))) ||
+      deadlines.some(last => openings.every(first => after(first, last)))
     );
     if (inverted) errors.push(at('tapeouts', i, 'id') + ': opening after final deadline for ' + row.id);
     if (!row.parent) return;

@@ -60,4 +60,15 @@ describe('shuttle accounting', () => {
     open.on = '2022-10';
     expect(() => validateArchive(draft)).toThrow('opening after final deadline for tt01');
   });
+
+  it('checks additional events even when the call has a valid pair of dates', () => {
+    expect(find('ttihp27a').dates).toEqual(['2026-12-10', '2027-03-08']);
+    const draft = structuredClone(data);
+    const event = draft.events.find(e => e.id === 'ttihp-call')!;
+    event.on = '2028-01-02';
+    expect(() => validateArchive(draft)).toThrow('opening after final deadline for ttihp27a');
+    event.kind = 'deadline';
+    event.on = '2025-12';
+    expect(() => validateArchive(draft)).toThrow('opening after final deadline for ttihp27a');
+  });
 });

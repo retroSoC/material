@@ -18,6 +18,7 @@
 | [A12](../editorial/reviews/llm-hardware-studies.json) | [15](../editorial/history/000015.json) | 12 | 6 | 8 | 8 | 10 | 498 |
 | [A13](../editorial/reviews/design-agent-studies.json) | [16](../editorial/history/000016.json) | 11 | 6 | 9 | 8 | 12 | 487 |
 | [A14](../editorial/reviews/open-silicon-systems.json) | [17](../editorial/history/000017.json) | 10 | 3 | 9 | 5 | 11 | 477 |
+| [A15](../editorial/reviews/silicon-in-use.json) | [18](../editorial/history/000018.json) | 11 | 3 | 9 | 5 | 13 | 466 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -147,3 +148,11 @@
 - 第 28、52、300、726、939、942 行。[Google 公告](https://opensource.googleblog.com/2019/11/opentitan-open-sourcing-transparent.html)注明首次公开时间。[项目历史](https://opentitan.org/history/)将 Earl Grey 投片标题放在 11 月，[集成版公告](https://lowrisc.org/news/opentitan-partnership-announces-first-public-secure-execution-environment-for-integrated/)与[商业可用公告](https://lowrisc.org/news/opentitan-commercial-availability/)均称 6 月。投片仅记年份，分别记录 RTL 冻结和集成版发布。lowRISC 分享报道的日期按原资料的东八区口径。
 - 第 30 行。复用[国科大回顾](https://news.ucas.ac.cn/kyrw/aecc101ef2054a1d849a1d10f479e5e0.htm)与一生一芯条目。记录 COOSCA 1.0 版图提交，说明后来的果壳命名。
 - 第 472、839、945 行。[Hazard3 仓库创建](https://api.github.com/repos/Wren6991/Hazard3)与[Pico 2 技术文章](https://www.raspberrypi.com/news/risc-v-on-raspberry-pi-pico-2/)分列。按公告正文记录 CORE-V 开放订购，依据[开发板手册](https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html)标明嵌入式 FPGA 的许可例外。
+
+## A15　处理器、芯片项目与社区活动 · 2025–2026（2/2）
+
+校样 ebcd8fe9 核对了 16 个出处。
+
+- 第 71、1330、1333 行。核对 GitHub 创建时间，[主仓库](https://api.github.com/repos/tropicsquare/tropic01)为 2020-10-27，[RTL 仓库](https://api.github.com/repos/tropicsquare/tropic01-rtl)为 2025-10-17。与量产公告分开。按[硬件说明](https://github.com/tropicsquare/tropic01-rtl)注明专有模块使用行为模型。
+- 第 1317、1403 行。[HUNITY 访谈](https://tinytapeout.com/news/interview-hunity/)记录实验方案。[AS2650 专访](https://wafer.space/news/tholin-feature)区分已上板的芯片和当轮提交。
+- 第 64、77、82、1913、1916、1934 行。复用 FSiC 与 FOSSi 条目。IHP 的场次数合计报告、讨论和工作坊。[Latch-Up](https://fossi-foundation.org/latch-up/2026) 采用基金会会后记录，开幕日到场信息归于账号本人。[Down Underflow](https://fossi-foundation.org/downunderflow/2026) 按官方两天日程与工作坊承办方回顾交叉确认，沿用 A11 记录的工作坊成果，不重复计数。

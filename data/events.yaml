@@ -1817,3 +1817,110 @@
     zh: "Wren 在树莓派官网介绍了 RP2350 所用的开源 RISC-V 内核。他利用业余时间完成了这款内核的设计。"
     en: "Writing for Raspberry Pi, Wren described the open RISC-V core in the RP2350. He designed it in his spare time."
   sources: ["hazard3-pico"]
+
+- id: tropic-main-repo
+  on: "2020-10-27"
+  kind: "launch"
+  entity: "tropic01"
+  topics: ["architecture"]
+  title: {"zh":"Tropic Square 创建 TROPIC01 主仓库","en":"Tropic Square creates the main TROPIC01 repository"}
+  summary:
+    zh: "日期来自 GitHub 的仓库记录。今天这个仓库汇集了产品文档和设计资料。"
+    en: "GitHub records this date for repository creation. The repository now brings together product documentation and design resources."
+  sources: ["tropic-main-date", "tropic-guide"]
+
+- id: hunity-payload
+  on: "2025-05-02"
+  kind: "release"
+  entity: "hunity"
+  topics: ["education", "community"]
+  title: {"zh":"Tiny Tapeout 介绍 HUNITY 的卫星实验板","en":"Tiny Tapeout presents the HUNITY payload board"}
+  summary:
+    zh: "团队在访谈中介绍了如何通过星载计算机控制 ASIC 实验，未报告在轨实验结果。"
+    en: "In an interview the team explained how the onboard computer would control ASIC experiments. It gave no results from orbit."
+  sources: ["hunity-interview"]
+
+- id: fsic-2025
+  on: "2025-07-02"
+  kind: "launch"
+  entity: "fsic"
+  topics: ["community", "eda"]
+  title: {"zh":"第五届自由硅会议在德国 IHP 举行","en":"IHP hosts the fifth Free Silicon Conference in Germany"}
+  summary:
+    zh: "会议在奥得河畔法兰克福举行，议题包括数字和模拟电路设计、射频仿真和工艺设计套件。"
+    en: "The meeting in Frankfurt (Oder) covered digital and analog design, RF simulation and process design kits."
+  sources: ["fsic-ihp"]
+  end: "2025-07-04"
+  milestone: true
+
+- id: tropic-production
+  on: "2025-10-06"
+  kind: "results"
+  entity: "tropic01"
+  topics: ["fabrication"]
+  title: {"zh":"Tropic Square 宣布 TROPIC01 进入全面量产","en":"Tropic Square announces full production of TROPIC01"}
+  summary:
+    zh: "厂商表示这款安全芯片已从工程样片进入批量出货阶段，可通过分销商在全球订购。"
+    en: "The company said the secure element had moved from engineering samples to volume shipments and was available worldwide through distributors."
+  sources: ["tropic-shipping"]
+  milestone: true
+
+- id: tropic-rtl-repo
+  on: "2025-10-17"
+  kind: "launch"
+  entity: "tropic01"
+  topics: ["architecture"]
+  title: {"zh":"Tropic Square 创建独立的 TROPIC01 RTL 仓库","en":"Tropic Square creates a separate TROPIC01 RTL repository"}
+  summary:
+    zh: "GitHub 为硬件仓库记录了独立的创建时间。该仓库提供可审查的设计部分和仿真用模型。"
+    en: "GitHub gives the hardware repository its own creation date. The repository contains auditable portions of the design and models for simulation."
+  sources: ["tropic-hw-date", "tropic-hw"]
+
+- id: as2650-profile
+  on: "2025-11-14"
+  kind: "release"
+  entity: "as2650"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"wafer.space 回顾 AS2650 系列的开发和测试","en":"wafer.space profiles development and testing of the AS2650 family"}
+  summary:
+    zh: "文章介绍了早期芯片的流片与上板测试，并单独介绍了 Tholin 为当轮班车准备的提交。"
+    en: "The article describes fabrication and board tests for earlier chips and separately covers Tholin’s submission for the current shuttle."
+  sources: ["as2650-feature"]
+
+- id: down-underflow-sydney
+  on: "2026-02-28"
+  kind: "launch"
+  entity: "fossi"
+  topics: ["community", "education"]
+  title: {"zh":"首届 Down Underflow 在悉尼举行","en":"Sydney hosts the inaugural Down Underflow"}
+  summary:
+    zh: "FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。"
+    en: "The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday."
+  sources: ["underflow-schedule", "australia-tt"]
+  end: "2026-03-01"
+
+- id: latchup-2026
+  on: "2026-05-01"
+  kind: "launch"
+  entity: "fossi"
+  topics: ["community"]
+  title: {"zh":"Latch-Up 在加拿大滑铁卢举行","en":"Latch-Up comes to Waterloo, Canada"}
+  summary:
+    zh: "FOSSi 基金会举办为期三天的开源芯片会议。与会者 @PsychogenicTech 在开幕日发帖记录抵达滑铁卢。"
+    en: "The FOSSi Foundation held a three-day gathering for the open silicon community. On opening day, attendee @PsychogenicTech posted about arriving in Waterloo."
+  sources: ["waterloo-meeting", "latchup-program", "latchup-arrival"]
+  end: "2026-05-03"
+  milestone: true
+
+- id: fsic-2026
+  on: "2026-07-06"
+  kind: "launch"
+  entity: "fsic"
+  topics: ["community", "eda"]
+  title: {"zh":"卢布尔雅那大学承办自由硅会议","en":"University of Ljubljana hosts the Free Silicon Conference"}
+  summary:
+    zh: "据校方统计，超过 120 名专家参加了这届会议。这是斯洛文尼亚首次承办该会议。"
+    en: "The university reported more than 120 experts at the meeting, the first edition held in Slovenia."
+  sources: ["fsic-ljubljana"]
+  end: "2026-07-08"
+  milestone: true

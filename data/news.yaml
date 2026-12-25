@@ -821,3 +821,43 @@
   summary:
     zh: "Luke Wren 讲述了业余项目与 RP2350 的联系。开发者可以直接查阅 Hazard3 的设计文件。"
     en: "Luke Wren traced the connection between his spare-time project and the RP2350. Developers can inspect the Hazard3 design files themselves."
+
+- id: hunity-news
+  source: "hunity-interview"
+  events: ["hunity-payload"]
+  title: {"zh":"如何让用户给卫星上的芯片提交实验","en":"How users could send experiments to a satellite chip"}
+  summary:
+    zh: "Tibor Herman 和 Pat Deegan 介绍了卫星载荷设计。实验板把用户的 MicroPython 程序与芯片上的设计连接起来。"
+    en: "Tibor Herman and Pat Deegan described the satellite payload. Its experiment board connects users’ MicroPython programs to designs on the chip."
+
+- id: fsic-ihp-news
+  source: "fsic-ihp"
+  events: ["fsic-2025"]
+  title: {"zh":"IHP 回顾三天的开放芯片设计交流","en":"IHP looks back on three days of open chip design"}
+  summary:
+    zh: "据 IHP 统计，技术报告、讨论和工作坊合计超过 30 场，内容从电路设计工具延伸到工艺资料。"
+    en: "IHP counted more than 30 technical presentations, panels and workshops in total, ranging from circuit design tools to process resources."
+
+- id: tropic-shipping-news
+  source: "tropic-shipping"
+  events: ["tropic-production"]
+  title: {"zh":"TROPIC01 开始批量出货","en":"TROPIC01 begins shipping in volume"}
+  summary:
+    zh: "据 Tropic Square 介绍，从工程样片到批量出货经历了六个月，公司也推出了配套开发板。"
+    en: "Tropic Square said it took six months to move from engineering samples to volume shipments. It also offered development boards."
+
+- id: as2650-news
+  source: "as2650-feature"
+  events: ["as2650-profile"]
+  title: {"zh":"用开源工具把经典处理器带回测试台","en":"Bringing a vintage processor back to the test bench with open tools"}
+  summary:
+    zh: "Tholin 用自制板卡和固件运行重新设计的处理器，并为 AS2650-2 定制了 GF180MCU 单元库。"
+    en: "Tholin ran the redesigned processors on custom boards with dedicated firmware and used a custom GF180MCU cell library for AS2650-2."
+
+- id: fsic-ljubljana-news
+  source: "fsic-ljubljana"
+  events: ["fsic-2026"]
+  title: {"zh":"斯洛文尼亚首次承办自由硅会议","en":"Slovenia hosts its first Free Silicon Conference"}
+  summary:
+    zh: "卢布尔雅那大学电气工程学院介绍了研究人员、设计工具开发者和产业代表围绕开源集成电路的交流。"
+    en: "The University of Ljubljana’s Faculty of Electrical Engineering described how researchers, design tool developers and industry representatives came together to discuss open IC design."

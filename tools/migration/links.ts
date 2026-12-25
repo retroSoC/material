@@ -324,4 +324,13 @@ export const previewLinks: Record<string, string[]> = {
   'item-c0bfacfdd9cdf254': ['hazard3-repo', 'hazard3'],
   'item-a73681c79a15d20b': ['core-v-devkit', 'core-v-orders-open', 'core-v-board-news'],
   'item-03f93f1070d43ef4': ['hazard3-pico-report', 'hazard3-pico-news', 'hazard3'],
+  // A15 · silicon-in-use
+  'fsic-2025': ['fsic-2025', 'fsic-ihp-news'],
+  'tropic-production': ['tropic-production', 'tropic01', 'tropic-shipping-news'],
+  'latchup-2026': ['latchup-2026'],
+  'fsic-2026': ['fsic-2026', 'fsic-ljubljana-news'],
+  'item-f6fd4e0ad72637bf': ['hunity', 'hunity-payload', 'hunity-news'],
+  'item-be28a582fa58327a': ['tropic01', 'tropic-main-repo', 'tropic-rtl-repo'],
+  'item-d2bcd6ff7a20ab2c': ['as2650', 'as2650-profile', 'as2650-news'],
+  'item-41daff75287f22a3': ['down-underflow-sydney'],
 };

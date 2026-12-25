@@ -127,8 +127,8 @@
 {"id":"org-chipfoundry","type":"identity","label":"ChipFoundry","records":["account-ee86ce36c32ff644","account-abc571dc08053526"],"sources":[],"preview":[],"measures":[],"holds":[]}
 {"id":"person-gaber","type":"identity","label":"Mohamed Gaber","records":["account-463b21b837cf6dbd","account-e8fc4c0b346efde9","account-455bde11e0953410"],"sources":[],"preview":["mohamed-gaber"],"measures":[],"holds":[]}
 {"id":"auc-lab","type":"identity","label":"AUC Open Source Hardware Lab","records":["account-e8fc4c0b346efde9"],"sources":[],"preview":["auc-oshw"],"measures":[],"holds":[]}
-{"id":"open-circuit-design","type":"identity","label":"Open Circuit Design","records":["account-f3b170e4630c78d1","account-ba18e600bf34d1ed"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"tim-edwards","type":"identity","label":"Tim Edwards","records":["account-f3b170e4630c78d1"],"sources":[],"preview":[],"measures":[],"holds":[]}
+{"id":"open-circuit-design","type":"identity","label":"Open Circuit Design","records":["account-f3b170e4630c78d1","account-ba18e600bf34d1ed"],"sources":[],"preview":["open-circuit-design","chipalooza"],"measures":[],"holds":[]}
+{"id":"tim-edwards","type":"identity","label":"Tim Edwards","records":["account-f3b170e4630c78d1"],"sources":[],"preview":["tim-edwards"],"measures":[],"holds":[]}
 {"id":"tt01","type":"run","label":"TT01","records":["tapeout-6618362f1526b7e2","milestone-200e3fd4624028ed","metric-20662d4f628f8966","detail-5f5dbad26fe57e67"],"sources":["src-9f8b65abe984046e","src-99fc09fae735eae6"],"preview":["tiny-tapeout","tt01","mpw7","tt01-projects","tt01-on-mpw7"],"measures":["tt01-standard-cells","tt01-wire-length","tt01-discord","tt01-mailing-list","tt01-designs"],"holds":[]}
 {"id":"tt02","type":"run","label":"TT02","records":["tapeout-cd4d2f3eee048f1c","milestone-1cdbc101b6cb3a83","detail-375ff9e50d7c5796"],"sources":["src-9f8b65abe984046e","src-60380302a8c35c30"],"preview":["tt02","ci-2211q","tt02-projects","tt02-closes","tt02-extended","tt02-delay-news","tt02-fab-news"],"measures":["tt02-designs"],"holds":[]}
 {"id":"tt03","type":"run","label":"TT03","records":["tapeout-47b6c4ed9cb470d3"],"sources":["src-9f8b65abe984046e"],"preview":[],"measures":["tt03-designs"],"holds":[]}
@@ -554,21 +554,21 @@
 {"id":"profile-1f9b88630a88188b","type":"identity","label":"Uriel Jaramillo（CINVESTAV Guadalajara）","records":["account-c203e5bf2112418b"],"sources":[],"preview":["uriel-jaramillo"],"measures":[],"holds":[]}
 {"id":"x-ucsc_openram","type":"identity","label":"@ucsc_openram","records":["account-1f36dda254944a80"],"sources":[],"preview":["matthew-guthaus"],"measures":[],"holds":[]}
 {"id":"x-jamesstinejr","type":"identity","label":"@jamesstinejr","records":["account-7d239329636b2ecf"],"sources":[],"preview":["james-stine"],"measures":[],"holds":[]}
-{"id":"profile-36e7726d0b60aec4","type":"identity","label":"Parallax Software（James Cherry）","records":["account-d4d13f0d57567253"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-8bf98b354772e223","type":"identity","label":"UC Berkeley ADEPT Lab / BAR","records":["account-a48c891c9841d2a5"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-01e98c5c1b8f3373","type":"identity","label":"Peter Kinget（Columbia University）","records":["account-ba8d413babf0ba9e"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-bce2da2f9327dce0","type":"identity","label":"Estevao Teixeira（UFJF）","records":["account-502a6dda1d4efb55"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-08c0b033e2caddfa","type":"identity","label":"Universidad Galileo（LADIB）/ IEEE Guatemala","records":["account-d8c59f6cbeea6647"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-e2f2e90ccbcaef91","type":"identity","label":"IEEE CASS UMSA Student Branch / K-Lab Bolivia","records":["account-10f94b7fda76cab7"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-6ace7582de115e71","type":"identity","label":"Universidad Nacional del Sur；Universidad Católica del Uruguay","records":["account-1ffa72bde6ad44a7"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-5f9d355739ea3ed9","type":"identity","label":"Stanford EE272B / EE372（Priyanka Raina）","records":["account-9ef7c15e0c43ad37"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-6a70e9e5707065c6","type":"identity","label":"UC Berkeley EECS151 Tapeout","records":["account-bba24506a08a51bb"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-81e4838648b5156b","type":"identity","label":"cocotb 项目（Philipp Wagner 等）","records":["account-1ece0facfb8f89fd"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-deca6a844940a55a","type":"identity","label":"University of Michigan（GLayout；Chetanya Goyal、Mehdi Saligane 等）","records":["account-e07831bfab8a3cea"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-286064583bb6e1d5","type":"identity","label":"NVIDIA 与 Cornell University（VerilogEval）","records":["account-a3195171430784f0"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-950df338de7b6f40","type":"identity","label":"OpenHW Group","records":["account-051904786af45eaf"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-f4d951746d756e85","type":"identity","label":"CMU 18-224 / Cornell C2S2","records":["account-5080e3b06a588ac2"],"sources":[],"preview":[],"measures":[],"holds":[]}
-{"id":"profile-15a7631cc3b68fcf","type":"identity","label":"UofT ASIC","records":["account-4879b93afaac0e11"],"sources":[],"preview":[],"measures":[],"holds":[]}
+{"id":"profile-36e7726d0b60aec4","type":"identity","label":"Parallax Software（James Cherry）","records":["account-d4d13f0d57567253"],"sources":[],"preview":["parallax-software"],"measures":[],"holds":[]}
+{"id":"profile-8bf98b354772e223","type":"identity","label":"UC Berkeley ADEPT Lab / BAR","records":["account-a48c891c9841d2a5"],"sources":[],"preview":["chipyard"],"measures":[],"holds":[]}
+{"id":"profile-01e98c5c1b8f3373","type":"identity","label":"Peter Kinget（Columbia University）","records":["account-ba8d413babf0ba9e"],"sources":[],"preview":["peter-kinget"],"measures":[],"holds":[]}
+{"id":"profile-bce2da2f9327dce0","type":"identity","label":"Estevao Teixeira（UFJF）","records":["account-502a6dda1d4efb55"],"sources":[],"preview":["ufjf-pixel-study"],"measures":[],"holds":[]}
+{"id":"profile-08c0b033e2caddfa","type":"identity","label":"Universidad Galileo（LADIB）/ IEEE Guatemala","records":["account-d8c59f6cbeea6647"],"sources":[],"preview":["ladib"],"measures":[],"holds":[]}
+{"id":"profile-e2f2e90ccbcaef91","type":"identity","label":"IEEE CASS UMSA Student Branch / K-Lab Bolivia","records":["account-10f94b7fda76cab7"],"sources":[],"preview":["umsa-bootcamp"],"measures":[],"holds":[]}
+{"id":"profile-6ace7582de115e71","type":"identity","label":"Universidad Nacional del Sur；Universidad Católica del Uruguay","records":["account-1ffa72bde6ad44a7"],"sources":[],"preview":["cubesat-team"],"measures":[],"holds":[]}
+{"id":"profile-5f9d355739ea3ed9","type":"identity","label":"Stanford EE272B / EE372（Priyanka Raina）","records":["account-9ef7c15e0c43ad37"],"sources":[],"preview":["stanford-vlsi"],"measures":[],"holds":[]}
+{"id":"profile-6a70e9e5707065c6","type":"identity","label":"UC Berkeley EECS151 Tapeout","records":["account-bba24506a08a51bb"],"sources":[],"preview":["eecs151-tapeout"],"measures":[],"holds":[]}
+{"id":"profile-81e4838648b5156b","type":"identity","label":"cocotb 项目（Philipp Wagner 等）","records":["account-1ece0facfb8f89fd"],"sources":[],"preview":["cocotb"],"measures":[],"holds":[]}
+{"id":"profile-deca6a844940a55a","type":"identity","label":"University of Michigan（GLayout；Chetanya Goyal、Mehdi Saligane 等）","records":["account-e07831bfab8a3cea"],"sources":[],"preview":["glayout"],"measures":[],"holds":[]}
+{"id":"profile-286064583bb6e1d5","type":"identity","label":"NVIDIA 与 Cornell University（VerilogEval）","records":["account-a3195171430784f0"],"sources":[],"preview":["verilogeval-researchers"],"measures":[],"holds":[]}
+{"id":"profile-950df338de7b6f40","type":"identity","label":"OpenHW Group","records":["account-051904786af45eaf"],"sources":[],"preview":["core-v-devkit"],"measures":[],"holds":[]}
+{"id":"profile-f4d951746d756e85","type":"identity","label":"CMU 18-224 / Cornell C2S2","records":["account-5080e3b06a588ac2"],"sources":[],"preview":["cmu-18224","cornell-c2s2"],"measures":[],"holds":[]}
+{"id":"profile-15a7631cc3b68fcf","type":"identity","label":"UofT ASIC","records":["account-4879b93afaac0e11"],"sources":[],"preview":["uoft-asic"],"measures":[],"holds":[]}
 {"id":"x-mithro","type":"identity","label":"@mithro","records":["account-c165573d33cc570b"],"sources":[],"preview":[],"measures":[],"holds":[]}
 {"id":"profile-3b72eb4218e2d0e8","type":"identity","label":"FOSSi Foundation Down Underflow","records":["account-a42c05dafa2a40de"],"sources":[],"preview":[],"measures":[],"holds":[]}
 {"id":"profile-48ba9fe0471400d3","type":"identity","label":"UNSW Sydney（Hammond Pearce）","records":["account-e87209b2df8e427d"],"sources":[],"preview":[],"measures":[],"holds":[]}

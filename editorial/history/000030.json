@@ -1,0 +1,1185 @@
+{
+  "sequence": 30,
+  "previous": "5f21c2170af63167746a2ba2c817c86294102eb1563aa380d2103565737e007d",
+  "createdAt": "2026-12-25T05:47:01.044Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "university-chip-tools",
+          "data": {
+            "sources": [
+              {
+                "id": "edwards-bio",
+                "name": {
+                  "zh": "Tim Edwards 介绍开源设计工具维护工作",
+                  "en": "Tim Edwards on maintaining open design tools"
+                },
+                "author": "R. Timothy Edwards",
+                "url": "https://opencircuitdesign.com/~tim/resume.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2067"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ocd-tools",
+                "name": {
+                  "zh": "Open Circuit Design 工具目录",
+                  "en": "Open Circuit Design tool catalog"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/welcome.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2067",
+                  "2083"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "kinget-columbia",
+                "name": {
+                  "zh": "Peter Kinget 介绍 MOSbius 教学平台",
+                  "en": "Peter Kinget introduces the MOSbius teaching platform"
+                },
+                "author": "Columbia University",
+                "url": "https://www.ee.columbia.edu/news/learning-analog-system-design-mosbius",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2070"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ufjf-pixel",
+                "name": {
+                  "zh": "利用开放 SKY130 工艺研究三晶体管像素",
+                  "en": "Studying three-transistor pixels with open SKY130 models"
+                },
+                "author": "Estêvão Coelho Teixeira et al.",
+                "url": "https://sbmicro.org.br/sforum-eventos/sforum2024/STUDY%20OF%20DIFFERENT%203T-APS%20PIXEL%20CONFIGURATIONS%20USING%20THE%20OPEN%20SKY130%20PROCESS%20DESIGN%20KIT.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024",
+                "lines": [
+                  "2071"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "bolivia-bootcamp",
+                "name": {
+                  "zh": "IEEE 玻利维亚芯片设计训练营记录",
+                  "en": "IEEE record of the chip design bootcamp in Bolivia"
+                },
+                "author": "IEEE CASS UMSA",
+                "url": "https://events.vtools.ieee.org/m/573960",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2073"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cubesat-slides",
+                "name": {
+                  "zh": "开源电源管理模块与 CubeSat 转换器",
+                  "en": "Open power management blocks and a CubeSat converter"
+                },
+                "author": "Jorge Marin · Christian A. Rojas",
+                "url": "https://wiki.f-si.org/images/4/4f/Marin_Rojas.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2074"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "verilogeval-team",
+                "name": {
+                  "zh": "VerilogEval 后续研究的作者和单位",
+                  "en": "Authors and affiliations of the VerilogEval follow-up"
+                },
+                "author": "Nathaniel Pinckney et al.",
+                "url": "https://arxiv.org/pdf/2408.11053",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2079"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "chipalooza-site",
+                "name": {
+                  "zh": "Chipalooza 挑战赛官方记录",
+                  "en": "Chipalooza challenge records"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "92",
+                  "141",
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipalooza-schedule",
+                "name": {
+                  "zh": "第三轮 Chipalooza 进度与计划",
+                  "en": "Chipalooza third challenge schedule"
+                },
+                "author": "Open Circuit Design",
+                "url": "https://opencircuitdesign.com/chipalooza/schedule-3.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1887-1889"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipyard-paper",
+                "name": {
+                  "zh": "IEEE Micro 的 Chipyard 论文",
+                  "en": "Chipyard in IEEE Micro"
+                },
+                "author": "Alon Amid et al.",
+                "url": "https://people.eecs.berkeley.edu/~ysshao/assets/papers/chipyard2020-ieeemicro.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-05-22",
+                "lines": [
+                  "386-388"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipyard-repo",
+                "name": {
+                  "zh": "Chipyard 的生成器与设计工具",
+                  "en": "Chipyard generators and design tools"
+                },
+                "author": "UC Berkeley",
+                "url": "https://github.com/ucb-bar/chipyard",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ee272b-spring",
+                "name": {
+                  "zh": "斯坦福 EE272B 春季课程说明",
+                  "en": "Stanford EE272B spring syllabus"
+                },
+                "author": "Priyanka Raina · Stanford University",
+                "url": "https://priyanka-raina.github.io/ee272b-spring2021/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "503-505"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ee372-spring",
+                "name": {
+                  "zh": "斯坦福 EE372 春季课程说明",
+                  "en": "Stanford EE372 spring syllabus"
+                },
+                "author": "Priyanka Raina · Stanford University",
+                "url": "https://priyanka-raina.github.io/ee372-spring2022/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "637-639"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "berkeley-tapeout",
+                "name": {
+                  "zh": "伯克利 EECS151 Tapeout 课程大纲",
+                  "en": "Berkeley EECS151 Tapeout syllabus"
+                },
+                "author": "EECS151 Tapeout",
+                "url": "https://151tapeout.berkie.ee/course-info/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1875-1877"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cocotb-code",
+                "name": {
+                  "zh": "cocotb 代码仓库与许可",
+                  "en": "cocotb source repository and license"
+                },
+                "author": "cocotb",
+                "url": "https://github.com/cocotb/cocotb",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "306-308"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "cocotb-ten",
+                "name": {
+                  "zh": "cocotb 十周年回顾",
+                  "en": "Ten years of cocotb"
+                },
+                "author": "Philipp Wagner · cocotb",
+                "url": "https://www.cocotb.org/2023/06/12/10-years-of-cocotb.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-06-12",
+                "lines": [
+                  "21",
+                  "303-305"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-paper",
+                "name": {
+                  "zh": "GLayout 自然语言生成模拟版图论文",
+                  "en": "Human language to analog layout with GLayout"
+                },
+                "author": "Ali Hammoud et al.",
+                "url": "https://openreview.net/pdf?id=4ZzkZkequO",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "lines": [
+                  "56",
+                  "1063-1065"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-proceedings",
+                "name": {
+                  "zh": "MLCAD 2024 的 GLayout 论文出版记录",
+                  "en": "GLayout publication record from MLCAD 2024"
+                },
+                "author": "ACM · IEEE",
+                "url": "https://doi.org/10.1145/3670474.3685971",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-09-09",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "glayout-repo",
+                "name": {
+                  "zh": "OpenFASOC 中的 GLayout 设计工具",
+                  "en": "GLayout tools in OpenFASOC"
+                },
+                "author": "OpenFASOC",
+                "url": "https://github.com/idea-fasoc/OpenFASOC/tree/main/openfasoc/generators/glayout",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "cmu-ece-story",
+                "name": {
+                  "zh": "卡内基梅隆大学介绍开源芯片课程",
+                  "en": "Carnegie Mellon introduces open chip design to students"
+                },
+                "author": "Krista Burns · Carnegie Mellon University",
+                "url": "https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-09",
+                "lines": [
+                  "133",
+                  "831-833"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cmu-labs",
+                "name": {
+                  "zh": "18-224 课程与芯片集成记录",
+                  "en": "Course 18-224 and its chip integration notes"
+                },
+                "author": "Anish Singhani · Carnegie Mellon University",
+                "url": "https://github.com/asinghani/open-eda-course",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "831-833"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "cornell-report",
+                "name": {
+                  "zh": "康奈尔大学报道学生芯片项目",
+                  "en": "Cornell reports on student silicon projects"
+                },
+                "author": "Cornell Chronicle",
+                "url": "https://news.cornell.edu/stories/2024/05/students-revive-classic-microchip-fabrication-open-source-tools",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-06",
+                "lines": [
+                  "1066-1068"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-chips",
+                "name": {
+                  "zh": "多伦多大学学生芯片项目记录",
+                  "en": "University of Toronto student chip projects"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-pair",
+                "name": {
+                  "zh": "两项学生设计进入制造",
+                  "en": "Two student designs enter fabrication"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/blog/ttsky26b-tapeouts/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-05-19",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "uoft-simproc",
+                "name": {
+                  "zh": "SimProc 芯片回片",
+                  "en": "SimProc silicon returns"
+                },
+                "author": "UofT ASIC",
+                "url": "https://uoftasic.com/blog/simproc-silicon-back/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-04",
+                "lines": [
+                  "1919-1921"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "core-v-manual",
+                "name": {
+                  "zh": "CORE-V MCU 开发套件硬件说明",
+                  "en": "Hardware in the CORE-V MCU DevKit"
+                },
+                "author": "OpenHW Group",
+                "url": "https://docs.openhwgroup.org/projects/core-v-mcu-devkit-user-manual/en/latest/doc-src/hardware-description.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "839-841"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "core-v-orders",
+                "name": {
+                  "zh": "OpenHW 开放 CORE-V MCU 开发套件订购",
+                  "en": "OpenHW opens orders for the CORE-V MCU DevKit"
+                },
+                "author": "OpenHW Group · RISC-V International",
+                "url": "https://riscv.org/blog/openhw-group-announces-tape-out-of-risc-v-based-core-v-mcu-development-kit-for-iot-built-with-open-source-hardware-software/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-08-16",
+                "lines": [
+                  "839-841"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "galileo-ladib",
+                "name": {
+                  "zh": "伽利略大学公布数字芯片训练营安排",
+                  "en": "Universidad Galileo announces the digital IC bootcamp"
+                },
+                "author": "Universidad Galileo",
+                "url": "https://www.galileo.edu/fisicc/historias-de-exito/ladib-ugalileo-co-organiza-bootcamp-internacional-acerca-de-diseno-circuitos-integrados/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-06-27",
+                "lines": [
+                  "1385-1387"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opensta-guide",
+                "name": {
+                  "zh": "OpenSTA 输入格式、时序报告与许可",
+                  "en": "OpenSTA inputs, timing reports and licensing"
+                },
+                "author": "Parallax Software",
+                "url": "https://github.com/parallaxsw/OpenSTA",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "verilogeval-update",
+                "name": {
+                  "zh": "VerilogEval 改进版评估",
+                  "en": "Revisiting VerilogEval"
+                },
+                "author": "Nathaniel Pinckney et al.",
+                "url": "https://arxiv.org/abs/2408.11053",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-20",
+                "lines": [
+                  "1060-1062"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "open-circuit-design",
+                "name": {
+                  "zh": "Open Circuit Design",
+                  "en": "Open Circuit Design"
+                },
+                "intro": {
+                  "zh": "Open Circuit Design 汇集用于模拟与数字芯片设计的开源工具。",
+                  "en": "Open Circuit Design brings together open tools for analog and digital chip design."
+                },
+                "aliases": [
+                  "OCD",
+                  "Open Circuit Design LLC"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ocd-tools",
+                  "chipalooza-site"
+                ]
+              },
+              {
+                "id": "tim-edwards",
+                "name": {
+                  "zh": "Tim Edwards",
+                  "en": "Tim Edwards"
+                },
+                "intro": {
+                  "zh": "Tim Edwards 维护 Open Circuit Design 的多种开源电子设计工具。",
+                  "en": "Tim Edwards maintains open electronic design tools at Open Circuit Design."
+                },
+                "aliases": [
+                  "R. Timothy Edwards",
+                  "RTimothyEdwards"
+                ],
+                "kind": "person",
+                "sources": [
+                  "edwards-bio",
+                  "ocd-tools"
+                ]
+              },
+              {
+                "id": "parallax-software",
+                "name": {
+                  "zh": "Parallax Software",
+                  "en": "Parallax Software"
+                },
+                "intro": {
+                  "zh": "Parallax Software 的 OpenSTA 项目提供数字电路静态时序分析工具。",
+                  "en": "OpenSTA from Parallax Software provides static timing analysis for digital circuits."
+                },
+                "aliases": [
+                  "James Cherry",
+                  "OpenSTA"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "opensta-guide"
+                ]
+              },
+              {
+                "id": "peter-kinget",
+                "name": {
+                  "zh": "Peter Kinget",
+                  "en": "Peter Kinget"
+                },
+                "intro": {
+                  "zh": "哥伦比亚大学教授 Peter Kinget 介绍了如何使用可编程芯片教授模拟系统设计。",
+                  "en": "Columbia University professor Peter Kinget described teaching analog system design with a programmable chip."
+                },
+                "aliases": [
+                  "Columbia University",
+                  "MOSbius"
+                ],
+                "kind": "person",
+                "sources": [
+                  "kinget-columbia"
+                ]
+              },
+              {
+                "id": "ufjf-pixel-study",
+                "name": {
+                  "zh": "UFJF 三晶体管像素研究",
+                  "en": "Three-transistor pixel research at UFJF"
+                },
+                "intro": {
+                  "zh": "Estêvão Coelho Teixeira 等人使用开放的 SKY130 工艺资料研究有源像素的读出电路。",
+                  "en": "Estêvão Coelho Teixeira and colleagues used open SKY130 process data to study active pixel readout circuits."
+                },
+                "aliases": [
+                  "Estêvão Coelho Teixeira",
+                  "3T-APS",
+                  "Estevao Teixeira"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ufjf-pixel"
+                ]
+              },
+              {
+                "id": "umsa-bootcamp",
+                "name": {
+                  "zh": "玻利维亚芯片设计训练营",
+                  "en": "Chip design bootcamp in Bolivia"
+                },
+                "intro": {
+                  "zh": "IEEE CASS 和 IEEE NANO 的 UMSA 学生分会与 K-Lab Bolivia 合作组织了 Tiny Tapeout 训练营。",
+                  "en": "The IEEE CASS and IEEE NANO student chapters at UMSA worked with K-Lab Bolivia on a Tiny Tapeout bootcamp."
+                },
+                "aliases": [
+                  "UMSA",
+                  "K-Lab Bolivia",
+                  "IEEE CASS UMSA"
+                ],
+                "kind": "project",
+                "sources": [
+                  "bolivia-bootcamp"
+                ]
+              },
+              {
+                "id": "cubesat-team",
+                "name": {
+                  "zh": "南美 CubeSat 电源设计团队",
+                  "en": "South American CubeSat power design team"
+                },
+                "intro": {
+                  "zh": "来自智利、乌拉圭和阿根廷的团队在 2022 年 Chipathon 中研究了立方星供电电路。",
+                  "en": "A team from Chile, Uruguay and Argentina worked on power conversion for CubeSats in the 2022 Chipathon."
+                },
+                "aliases": [
+                  "UCU",
+                  "UNS",
+                  "AC3E"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "cubesat-slides"
+                ]
+              },
+              {
+                "id": "verilogeval-researchers",
+                "name": {
+                  "zh": "VerilogEval 后续研究团队",
+                  "en": "VerilogEval follow-up researchers"
+                },
+                "intro": {
+                  "zh": "2024 年的后续论文重新评估了语言模型生成硬件代码的能力。",
+                  "en": "A 2024 follow-up study reassessed the ability of language models to generate hardware code."
+                },
+                "aliases": [
+                  "NVIDIA",
+                  "Cornell University",
+                  "Christopher Batten"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "verilogeval-team",
+                  "verilogeval-update"
+                ]
+              },
+              {
+                "id": "chipalooza",
+                "name": {
+                  "zh": "Chipalooza 模拟设计挑战赛",
+                  "en": "Chipalooza analog design challenge"
+                },
+                "intro": {
+                  "zh": "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。",
+                  "en": "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
+                },
+                "aliases": [
+                  "Chipalooza",
+                  "Chipalooza Challenge"
+                ],
+                "kind": "project",
+                "sources": [
+                  "chipalooza-site",
+                  "chipalooza-schedule"
+                ]
+              },
+              {
+                "id": "chipyard",
+                "name": {
+                  "zh": "Chipyard 系统芯片框架",
+                  "en": "Chipyard SoC framework"
+                },
+                "intro": {
+                  "zh": "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。",
+                  "en": "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
+                },
+                "aliases": [
+                  "Chipyard",
+                  "Rocket Chip"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Chipyard SoC framework",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "chipyard-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "chipyard-paper",
+                  "chipyard-repo"
+                ]
+              },
+              {
+                "id": "stanford-vlsi",
+                "name": {
+                  "zh": "斯坦福 VLSI 项目课",
+                  "en": "Stanford VLSI design projects"
+                },
+                "intro": {
+                  "zh": "课程以两人小组为单位，引导学生从设计提案走到物理验证和流片准备。",
+                  "en": "Students work in pairs, taking a proposal through physical verification and tapeout preparation."
+                },
+                "aliases": [
+                  "EE272B",
+                  "EE372",
+                  "Design Projects in VLSI Systems II"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ee272b-spring",
+                  "ee372-spring"
+                ]
+              },
+              {
+                "id": "eecs151-tapeout",
+                "name": {
+                  "zh": "伯克利 EECS151 流片课",
+                  "en": "Berkeley EECS151 Tapeout"
+                },
+                "intro": {
+                  "zh": "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。",
+                  "en": "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
+                },
+                "aliases": [
+                  "EECS151",
+                  "DeCal"
+                ],
+                "kind": "project",
+                "sources": [
+                  "berkeley-tapeout"
+                ]
+              },
+              {
+                "id": "cocotb",
+                "name": {
+                  "zh": "cocotb 验证框架",
+                  "en": "cocotb verification framework"
+                },
+                "intro": {
+                  "zh": "cocotb 让工程师用 Python 编写测试平台，驱动仿真器中的 VHDL 或 Verilog 设计，并检查输出信号。",
+                  "en": "cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs."
+                },
+                "aliases": [
+                  "cocotb",
+                  "Python RTL 验证"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "cocotb",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "cocotb-code"
+                    }
+                  ]
+                },
+                "sources": [
+                  "cocotb-code",
+                  "cocotb-ten"
+                ]
+              },
+              {
+                "id": "glayout",
+                "name": {
+                  "zh": "GLayout 模拟版图框架",
+                  "en": "GLayout analog layout framework"
+                },
+                "intro": {
+                  "zh": "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。",
+                  "en": "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
+                },
+                "aliases": [
+                  "GLayout",
+                  "OpenFASOC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "glayout-paper",
+                  "glayout-proceedings",
+                  "glayout-repo"
+                ]
+              },
+              {
+                "id": "cmu-18224",
+                "name": {
+                  "zh": "卡内基梅隆大学开源芯片设计课",
+                  "en": "Carnegie Mellon open chip design course"
+                },
+                "intro": {
+                  "zh": "18-224 课程让不同学习阶段的学生用开源工具设计和验证数字电路。",
+                  "en": "Course 18-224 brings students at different stages of study together to design and verify digital circuits with open tools."
+                },
+                "aliases": [
+                  "CMU 18-224",
+                  "18-224"
+                ],
+                "kind": "project",
+                "sources": [
+                  "cmu-ece-story",
+                  "cmu-labs"
+                ]
+              },
+              {
+                "id": "cornell-c2s2",
+                "name": {
+                  "zh": "康奈尔学生芯片团队",
+                  "en": "Cornell Custom Silicon Systems"
+                },
+                "intro": {
+                  "zh": "C2S2 是康奈尔大学本科生团队，使用开源工具设计和测试定制芯片。",
+                  "en": "C2S2 is a Cornell undergraduate team that designs and tests custom chips with open tools."
+                },
+                "aliases": [
+                  "C2S2"
+                ],
+                "kind": "project",
+                "sources": [
+                  "cornell-report"
+                ]
+              },
+              {
+                "id": "uoft-asic",
+                "name": {
+                  "zh": "多伦多大学 ASIC 团队",
+                  "en": "UofT ASIC"
+                },
+                "intro": {
+                  "zh": "多伦多大学本科生团队用开源流程设计、验证和提交集成电路。",
+                  "en": "An undergraduate team at the University of Toronto uses an open flow to design, verify and submit integrated circuits."
+                },
+                "aliases": [
+                  "UofT ASIC",
+                  "SimProc",
+                  "tinyCGRA",
+                  "PCS Lite"
+                ],
+                "kind": "project",
+                "sources": [
+                  "uoft-chips",
+                  "uoft-pair",
+                  "uoft-simproc"
+                ]
+              },
+              {
+                "id": "core-v-devkit",
+                "name": {
+                  "zh": "CORE-V MCU 开发套件",
+                  "en": "CORE-V MCU DevKit"
+                },
+                "intro": {
+                  "zh": "OpenHW 社区将 RISC-V 微控制器、开发板和基于 Eclipse 的软件工具整合为一套开发环境。",
+                  "en": "The OpenHW community paired a RISC-V microcontroller and development board with Eclipse-based software tools."
+                },
+                "aliases": [
+                  "CORE-V MCU",
+                  "CV32E40P"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "CORE-V MCU",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "partial",
+                      "source": "core-v-manual"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "fabricated",
+                    "source": "core-v-manual"
+                  }
+                },
+                "sources": [
+                  "core-v-manual",
+                  "core-v-orders"
+                ]
+              },
+              {
+                "id": "ladib",
+                "name": {
+                  "zh": "拉丁美洲数字集成电路设计训练营",
+                  "en": "Latin American Digital IC Design Bootcamp"
+                },
+                "intro": {
+                  "zh": "LADIB 通过短期密集课程教授数字集成电路的设计和实现。",
+                  "en": "LADIB is an intensive program on digital integrated circuit design and implementation."
+                },
+                "aliases": [
+                  "LADIB",
+                  "LATAM Digital IC Design Bootcamp"
+                ],
+                "kind": "project",
+                "sources": [
+                  "galileo-ladib"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "open-circuit-design": {
+              "zh": "项目网站提供 Magic 版图编辑器、Netgen 网表检查工具和 qflow 数字设计流程等资料，也发布了面向开放工艺的 Chipalooza 模拟 IP 挑战信息。",
+              "en": "Its site documents tools including the Magic layout editor, Netgen netlist checker and qflow digital design flow. It also describes the Chipalooza analog IP challenge for open processes."
+            },
+            "tim-edwards": {
+              "zh": "Edwards 在个人资料中介绍了这些工具的分工。Magic 用于版图设计，Netgen 用于版图与原理图一致性检查，qflow 负责组织数字综合流程。",
+              "en": "Edwards describes how the tools work together. Magic handles layout, Netgen checks layout against schematics and qflow coordinates digital synthesis."
+            },
+            "parallax-software": {
+              "zh": "仓库将 James Cherry 列为作者，并说明了开源与商业许可选项。用户可以结合门级网表、标准单元时序库和设计约束检查时序。",
+              "en": "The repository credits James Cherry and describes both open and commercial licensing options. Designers can check timing using a gate-level netlist, cell timing libraries and design constraints."
+            },
+            "peter-kinget": {
+              "zh": "Kinget 以 MOSbius 为例，介绍了用可编程硬件开展模拟电路教学的思路。学生可以在实际芯片上尝试电路设计。",
+              "en": "Kinget used MOSbius to illustrate how programmable hardware can support analog circuit education. Students can try circuit designs on a physical chip."
+            },
+            "ufjf-pixel-study": {
+              "zh": "这项工作比较了三晶体管有源像素的不同配置。研究者从 SKY130 工艺提供的器件中选择不同的 MOS 晶体管模型，分析读出特性。",
+              "en": "The study compared configurations of three-transistor active pixels. The researchers selected different MOS transistor models available in SKY130 to examine readout behavior."
+            },
+            "umsa-bootcamp": {
+              "zh": "训练营以微芯片设计为主题。活动记录列出了课程安排，但没有明确标出举办年份。",
+              "en": "The bootcamp introduced microchip design. The event record lists a session schedule without specifying the year."
+            },
+            "cubesat-team": {
+              "zh": "团队采用三电平飞跨电容转换器。技术报告介绍了如何把设计拆成便于单独测试的子电路，并提到乌拉圭 UCU 和阿根廷 UNS 的合作者。",
+              "en": "The team used a three-level flying-capacitor converter. Its presentation describes partitioning the design into testable subcircuits and credits collaborators at UCU in Uruguay and UNS in Argentina."
+            },
+            "verilogeval-researchers": {
+              "zh": "论文作者来自 NVIDIA，其中 Christopher Batten 同时署名康奈尔大学。研究团队还考察了从设计规格直接生成 RTL 的任务。",
+              "en": "The paper lists NVIDIA affiliations for its authors and a second affiliation at Cornell University for Christopher Batten. The team also studied generating RTL directly from design specifications."
+            },
+            "chipalooza": {
+              "zh": "第二轮使用 IHP SG13CMOS5L 工艺，第三轮改用 GF180MCU。每轮公布的模块数只对应本轮测试芯片。\n\n第四轮接受了 44 份提案，主办方计划在 2027 年 5 月 19 日流片。提案数与实际集成的模块数分开记录。",
+              "en": "The second challenge used IHP SG13CMOS5L and the third used GF180MCU. Each reported block count belongs to a specific test chip.\n\nThe fourth challenge accepted 44 proposals and targeted May 19, 2027 for tapeout. Proposal counts are kept separate from the number of integrated blocks."
+            },
+            "chipyard": {
+              "zh": "设计者可以用 Rocket Chip 生成处理器系统，接入加速器，再在仿真中运行软件。Chipyard 还通过 Hammer 连接物理实现流程。\n\n介绍该框架的论文在 2020 年 5 月在线发表，随后收入 IEEE Micro 的 7 月和 8 月合刊。",
+              "en": "Designers can use Rocket Chip to generate a processor system, add accelerators and run software in simulation. Chipyard also connects to physical implementation flows through Hammer.\n\nThe paper introducing the framework appeared online in May 2020 and subsequently in the July and August issue of IEEE Micro."
+            },
+            "stanford-vlsi": {
+              "zh": "课程采用开放的 SkyWater 130 nm 工艺设计套件。2021 年大纲列出了 OpenLane 路径，也提供了使用商业工具的选择。\n\n2022 年的课程资料介绍了两种存储器选择，即预生成的 OpenRAM 宏和使用触发器的 DFFRAM 编译器。",
+              "en": "The course uses the open SkyWater 130 nm process kit. The 2021 syllabus describes both an OpenLane flow and an option using commercial tools.\n\nThe 2022 materials offer a choice of pregenerated OpenRAM macros or a DFFRAM compiler that uses flip-flops."
+            },
+            "eecs151-tapeout": {
+              "zh": "课程计划采用开放的 SkyWater 130 nm 工艺，物理设计环节则通过 Hammer 调用商业工具。课程大纲描述了计划中的流片，未据此记录制造完成。",
+              "en": "The course targets an open SkyWater 130 nm process and uses Hammer to invoke commercial physical design tools. The syllabus describes a planned tapeout and does not establish completed fabrication."
+            },
+            "cocotb": {
+              "zh": "用 cocotb 写测试时，协程可以等到仿真器发出指定信号再继续执行。测试代码由 Python 编写，被测电路仍然用硬件描述语言表达。\n\n项目维护者在 2023 年的回顾文章中把首次公开提交追溯到 2013 年 6 月 12 日。代码仓库列出的许可为 BSD-3-Clause。",
+              "en": "In a cocotb test, a coroutine can pause until a specified trigger fires in the simulator. The test runs in Python while the circuit stays in its hardware description language.\n\nA 2023 retrospective by the project dates the first public commit to June 12, 2013. The code repository lists the BSD-3-Clause license."
+            },
+            "glayout": {
+              "zh": "研究者把版图表示与具体工艺分离，再用电路样例训练模型。生成结果还要经过设计规则检查（DRC）和版图与原理图一致性检查（LVS）。\n\n论文分别统计了任务完成率和通过两项检查的比例。团队验证正确的模块最多含四个晶体管，不能据此推断更大电路的通过率。",
+              "en": "The researchers separated the layout representation from process details and trained models with example circuits. Generated layouts still needed design rule checking (DRC) and layout versus schematic (LVS) checks.\n\nThe paper reports task completion and passing both checks separately. Verified blocks contained at most four transistors, limiting what can be inferred about larger circuits."
+            },
+            "cmu-18224": {
+              "zh": "学生可以选择处理器、算术单元或控制器等项目。课程把 Yosys、cocotb、Verilator 和 OpenLane 纳入设计与验证工作。\n\n授课团队通过多路复用把不同项目集成到同一颗芯片，再通过 chipIgnite 送交制造。学生人数、项目数和芯片数分别统计。",
+              "en": "Students can choose projects such as processors, arithmetic units or controllers. The course uses Yosys, cocotb, Verilator and OpenLane for design and verification.\n\nThe instructors multiplexed student projects onto one die and submitted it through chipIgnite. Student, project and die counts describe different things."
+            },
+            "cornell-c2s2": {
+              "zh": "团队与校内鸟类学实验室合作，探索用轻量、低功耗的芯片记录鸟类叫声。校方介绍了学生如何借助共享制造资源，把设计送交晶圆厂。",
+              "en": "The team worked with Cornell’s ornithology lab to explore lightweight, low-power recording of bird calls. The university described how students used shared fabrication resources to send their designs to a foundry."
+            },
+            "uoft-asic": {
+              "zh": "团队的 SimProc 通过 TTSKY25b 提交。随后两个单格项目使用 TTSKY26b，分别是可重配置阵列 tinyCGRA 和异步串行接口 PCS Lite。\n\nSimProc 随演示板返回后，团队开始进行硅后调试。这个进度只适用于 SimProc。",
+              "en": "The team submitted SimProc on TTSKY25b. Two subsequent single-tile projects used TTSKY26b, the tinyCGRA reconfigurable array and the PCS Lite asynchronous serial interface.\n\nAfter SimProc arrived on its demonstration board, the team began silicon bring-up. This status applies only to SimProc."
+            },
+            "core-v-devkit": {
+              "zh": "开发板上的芯片采用 GlobalFoundries 22FDX 工艺，集成 CV32E40P 内核、存储器、外设和 QuickLogic 的嵌入式 FPGA。手册将嵌入式 FPGA 排除在按 Solderpad 2.1 许可公开的 RTL 范围之外。",
+              "en": "The board carries a chip fabricated on GlobalFoundries’ 22FDX process. It combines a CV32E40P core, memory, peripherals and an embedded FPGA from QuickLogic. The manual excludes that FPGA from the RTL released under Solderpad 2.1."
+            },
+            "ladib": {
+              "zh": "伽利略大学和危地马拉圣卡洛斯大学共同筹办 2025 年课程。公告介绍了设计练习，也提到未来可能通过 Tiny Tapeout 制造学员作品。实际提交和回片需要进一步证据。",
+              "en": "Universidad Galileo and Universidad de San Carlos de Guatemala jointly organized the 2025 program. Its announcement outlined design exercises and possible future fabrication through Tiny Tapeout. Submission and delivery require further evidence."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "university-chip-tools",
+          "base": 0,
+          "versions": {
+            "facts": "6af63b72c6c817ab976d8cbcc9668d5c5c95fd1690bbe61b6e3289033504dda7",
+            "zh": "f591d10d0531fdde2e3b1651182776d1479ec2b653df2dc88d433a1af31e3a05",
+            "en": "437d99e0aa0453351952e16367a2c830ea51e3dd260e0bc930c5a45112c9bf72",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T05:46:53Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "edwards-bio",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ocd-tools",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "kinget-columbia",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ufjf-pixel",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "bolivia-bootcamp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cubesat-slides",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilogeval-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-site",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipalooza-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipyard-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipyard-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ee272b-spring",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ee372-spring",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "berkeley-tapeout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cocotb-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cocotb-ten",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-paper",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-proceedings",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "glayout-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cmu-ece-story",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cmu-labs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "cornell-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-chips",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-pair",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "uoft-simproc",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "core-v-manual",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "core-v-orders",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "galileo-ladib",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensta-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "verilogeval-update",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C07 校样 d0903ddd。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 17 行及既有资料。分开工具维护者和项目组织，保留跨校合作和论文共同署名。UFJF 研究按论文记载，IEEE 训练营无明确年份，不补造日期。"
+        }
+      }
+    ],
+    "reason": "C07 校样 d0903ddd 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "697b3ec933649f8030bb4ee247ac6d7e8380624fb3968b930ee9df940541722a"
+}

@@ -973,3 +973,43 @@
   summary:
     zh: "Kindgren 展示了如何连接两套工具。这次展示属于开发预览。"
     en: "Kindgren showed how the tools could work together in a development preview."
+
+- id: openroad-dpo-news
+  source: "openroad-dpo-post"
+  events: ["openroad-dpo"]
+  title: {"zh":"详细布局优化器进入 OpenROAD 主分支","en":"Detailed placement optimizer lands in OpenROAD"}
+  summary:
+    zh: "项目组用 DPO 指代这个优化器，并在合入当天向开发者致谢。"
+    en: "The project referred to the optimizer as DPO and credited its contributor on the day of the merge."
+
+- id: xschem-waves-news
+  source: "xschem-waves-article"
+  events: ["xschem-waves"]
+  title: {"zh":"重开原理图即可恢复仿真波形设置","en":"Reopening a schematic restores waveform settings"}
+  summary:
+    zh: "Xschem 的波形显示可以嵌入层次化设计的子模块，读取顶层仿真数据。"
+    en: "Waveform displays in Xschem can sit inside hierarchical blocks and read data from a top-level simulation."
+
+- id: sc-090-news
+  source: "sc-090-post"
+  events: ["sc-090"]
+  title: {"zh":"SiliconCompiler 用户可通过 pip 更新到 0.9.0","en":"SiliconCompiler users can update to 0.9.0 via pip"}
+  summary:
+    zh: "团队发布了主要版本更新的说明，并给出 Python 软件包的升级方式。"
+    en: "The team announced a major update and provided instructions for upgrading the Python package."
+
+- id: openram-home-news
+  source: "openram-home-post"
+  events: ["openram-home"]
+  title: {"zh":"在家运行 OpenRAM，比较容量和面积","en":"Running OpenRAM at home to compare capacity and area"}
+  summary:
+    zh: "作者给出的 16 KB 配置包含 4,096 个 32 位字，工艺为 SkyWater 130 nm。"
+    en: "The author’s 16 KB configuration had 4,096 words of 32 bits each on SkyWater’s 130 nm process."
+
+- id: basilisk-munich-news
+  source: "basilisk-munich-post"
+  events: ["basilisk-munich"]
+  title: {"zh":"Basilisk 海报聚焦开放工具的实现性能","en":"Basilisk poster examines implementation performance with open tools"}
+  summary:
+    zh: "PULP 团队分享了慕尼黑海报环节的资料，讨论开放流程在 RISC-V 芯片上的表现。"
+    en: "PULP shared material from the Munich poster session on the performance of an open flow for a RISC-V chip."

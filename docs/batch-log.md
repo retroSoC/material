@@ -31,6 +31,7 @@
 | [C07](../editorial/reviews/university-chip-tools.json) | [30](../editorial/history/000030.json) | 17 | 8 | 0 | 0 | 7 | 319 |
 | [C08](../editorial/reviews/australia-africa-contributors.json) | [31](../editorial/history/000031.json) | 7 | 3 | 0 | 0 | 2 | 314 |
 | [D01](../editorial/reviews/early-openroad-voices.json) | [32](../editorial/history/000032.json) | 18 | 1 | 15 | 6 | 17 | 296 |
+| [D02](../editorial/reviews/design-flow-reports.json) | [33](../editorial/history/000033.json) | 18 | 0 | 18 | 5 | 16 | 278 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -264,3 +265,11 @@
 - 第 26、27、29、276、279、285 行。里程碑与详细记录复用各自对应的原帖。问候帖只证明当时已在分享项目进展。[OpenDB 仓库](https://github.com/The-OpenROAD-Project/OpenDB)与[许可](https://github.com/The-OpenROAD-Project/OpenDB/blob/master/LICENSE)核实数据库功能与 BSD 三条款。第 383 行后续捐赠未附金额。
 - 第 229、232、237、249、282、288、311 行。社交帖日期保留新加坡时区。区分预告与已发生的活动。[Xschem 文章](https://www.linkedin.com/pulse/xschem-schematic-editor-ngspice-xspice-integration-stefan-schippers)使用页面日期和原文署名。
 - 第 422、459、485、491 行。分别记录开发者试用、集成预览、FASoC 项目的 GF12LP 投片消息与合作报道。公告日未用作精确投片日。
+
+## D02　设计与验证工具 · 2021–2024（2/4）
+
+校样 e93aa4ac 核对了 37 个出处。
+
+- 第 500、577、595、607、610、616、622、631 行。分别核实 DPO 合并、Misato 的流程试用、[波形显示说明](https://www.linkedin.com/pulse/waveform-display-xschem-stefan-schippers)与软件发布记录。星标数按发帖时点。FinFET 流片未公布第三方团队和工艺节点详情。
+- 第 533、700、703、706、737、766 行。OpenRAM 数字按作者的生成结果记录。容器启动、计划学习 PLL 与绘图失败分列。用户组和 Chisel 示例沿用已核实的来源。
+- 第 868、880、962、965 行。区分两则活动预告、慕尼黑海报展示与布鲁日演讲资料分享，日期分别使用原帖在新加坡的发布日期。

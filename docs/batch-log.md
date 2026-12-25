@@ -48,6 +48,7 @@
 | [D16](../editorial/reviews/community-and-orbit.json) | [49](../editorial/history/000049.json) | 17 | 0 | 13 | 4 | 16 | 46 |
 | [D17](../editorial/reviews/community-and-prototypes.json) | [50](../editorial/history/000050.json) | 17 | 0 | 12 | 3 | 16 | 30 |
 | [E01](../editorial/reviews/reconciled-reports.json) | [51](../editorial/history/000051.json) | 15 | 0 | 7 | 2 | 7 | 16 |
+| [E02](../editorial/reviews/remaining-catalog-evidence.json) | [52](../editorial/history/000052.json) | 9 | 1 | 2 | 1 | 4 | 7 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -418,3 +419,11 @@
 - 第 73、128、1169、1340 行。采用 [2025 年竞赛仓库](https://github.com/sscs-ose/sscs-chipathon-2025)的主题，按作者回顾区分初期参与者、获得资格的队伍和实际制造。第 1098、1169 行的平台时间与素材日期有差异，原帖未提供可确认的绝对日期，正文只采用有依据的活动年份。
 - 第 87、1541、1547 行。[官方问答](https://verify.echiphub.in/faq)支持两种工艺与设计类别，未确定精确启动日期。第 1908 行复用玻利维亚训练营百科，[活动正文](https://events.vtools.ieee.org/m/573960)没有明确年份，不使用地址字段补年。
 - 第 1762 行的公开嵌入页显示 UTC 12 月 20 日，帖子 ID 对应的新加坡时间为 12 月 21 日 00:03。MIT 为项目许可。第 1486 行虽已回读，按新加坡时间为 12 月 24 日 00:12，晚于原采集日，未回填。15 行已审，14 行关联，1 行留档。原始冲突及其行号继续保留。
+
+## E02　证据缺口与关联资料
+
+校样 a56b1545 核对了 14 个出处。
+
+- 第 149、154 行。[TT03 结项报告](https://tinytapeout.com/news/tt03-closes/)说明总表星号对应的 100 为新投稿，另有 149 个复用设计，不计入新增量。总表截止日为 4 月 23 日，[项目页](https://tinytapeout.com/chips/tt03/)写 24 日，按月发布。[TT08 项目页](https://tinytapeout.com/chips/tt08/)与批次总表交叉确认 2024 年 9 月 6 日截止及 CI-2409 班车。观察日为 2026 年 12 月 25 日，原始缺失字段保留不改。
+- 第 226、254、397 行。复核 [SHAKTI](https://shakti.org.in/tapeout.html)、[Coriolis](https://github.com/lip6/coriolis) 和 [AUC 教师页](https://www.aucegypt.edu/fac/mohamed-shalan)，仅关联已有条目，不补造流片、创立和任职日期。
+- 第 1019、2032 行共用[项目作者记录](https://tinytapeout.com/chips/tt07/tt_um_KolosKoblasz_mixer)，不推断国籍。第 2057、2061 行指向 ChipFoundry 机构与班车调整计划，不将候选账号标记为官方。

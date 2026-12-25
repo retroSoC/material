@@ -5079,3 +5079,27 @@
     zh: "发帖者介绍了结合 OpenROAD 等工具的设计流程。仓库的 MIT 标记表示软件许可。帖子按新加坡时间记为 12 月 21 日，UTC 日期为 12 月 20 日。"
     en: "The post describes a flow using OpenROAD and other tools. MIT denotes the repository’s software license. The post dates to December 21 in Singapore and December 20 in UTC."
   sources: ["r2g-community-note", "r2g-repo", "r2g-license"]
+
+- id: tt03-closes
+  on: "2023-04"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT03 截止投稿，收到 100 个新项目","en":"TT03 closes with 100 new submissions"}
+  summary:
+    zh: "项目方另从 TT02 复用 149 个设计，合计 249 个。总表把截止日列为 4 月 23 日，项目页则列为 4 月 24 日，时间线只记到月。"
+    en: "The team reused 149 designs from TT02 for a total of 249. The register gives April 23 as the closing date and the project page gives April 24. The timeline records only the month."
+  sources: ["shuttle-list", "tt03-projects-list", "tt03-recap"]
+  shuttle: "tt03"
+
+- id: tt08-closes
+  on: "2024-09-06"
+  kind: "deadline"
+  entity: "tiny-platform"
+  topics: ["fabrication", "community"]
+  title: {"zh":"TT08 截止投稿，批次表列出 135 个设计","en":"TT08 closes with 135 designs in the register"}
+  summary:
+    zh: "TT08 于 6 月 10 日开放，通过 SkyWater 130 nm 的 chipIgnite 班车提交。项目页记录芯片于 2025 年 9 月到货。"
+    en: "TT08 opened on June 10 and went to a chipIgnite run on SkyWater’s 130 nm process. The project page reports that chips arrived in September 2025."
+  sources: ["shuttle-list", "tt08-projects-list"]
+  shuttle: "tt08"

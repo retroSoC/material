@@ -299,3 +299,27 @@
   parent: "ws-run-3"
   status: "submitted"
   sources: ["shuttle-list", "ttgf26g-directory", "ttgf26g-json"]
+
+- id: ci-2304c
+  name: "CI-2304C"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: tt03
+  name: "TT03"
+  status: "submitted"
+  parent: "ci-2304c"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt03-projects-list"]
+
+- id: ci-2409
+  name: "CI-2409"
+  status: "host"
+  sources: ["shuttle-list"]
+
+- id: tt08
+  name: "TT08"
+  status: "submitted"
+  parent: "ci-2409"
+  process: "SKY130"
+  sources: ["shuttle-list", "tt08-projects-list"]

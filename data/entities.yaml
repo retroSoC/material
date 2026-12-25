@@ -1718,3 +1718,12 @@
     zh: "Zhishuai Zhang 介绍了一款使用开放工具和多个模型设计的 130 nm 模数转换器。"
     en: "Zhishuai Zhang describes a 130 nm analog-to-digital converter designed with open tools and multiple models."
   sources: ["vco-adc-paper", "agent-adc-report-post"]
+
+- id: kolos-koblasz
+  kind: "person"
+  name: {"zh":"Kolos Koblasz","en":"Kolos Koblasz"}
+  aliases: ["Gilbert Mixer", "TT07 233"]
+  intro:
+    zh: "Kolos Koblasz 为 Tiny Tapeout 7 设计了一款用于上变频与下变频的吉尔伯特混频器。"
+    en: "Kolos Koblasz designed a Gilbert mixer for upconversion and downconversion on Tiny Tapeout 7."
+  sources: ["tt07-gilbert", "sdr-hackaday", "gilbert-design"]

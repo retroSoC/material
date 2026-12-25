@@ -274,4 +274,11 @@ export const previewLinks: Record<string, string[]> = {
   'chile-riscv': ['utfsm-rv', 'chile-riscv', 'chile-rv-news', 'chile-repost'],
   'item-eed75f50f868a191': ['hanyang-tiny-thesis'],
   'item-bc41e8ea9bc85e07': ['ladib', 'ladib-2025', 'ladib-news'],
+  // A10 · design-workshops
+  'lacss-panama': ['lacss-panama', 'lacss-workshop', 'lacss-news'],
+  'bsc-workshop': ['bsc-workshop', 'bsc-workshop-news'],
+  'guatemala-workshop': ['guatemala-workshop', 'guatemala-news'],
+  'rptu-teaching': ['browser-vga-lab', 'rptu-teaching', 'rptu-vga-news'],
+  'munich-course': ['design-your-chip', 'munich-course', 'munich-submission', 'munich-course-news'],
+  'sheffield-workshop': ['sheffield-workshop', 'sheffield-news'],
 };

@@ -4,7 +4,8 @@ import { backlog, loadPlan } from '../tools/editorial/backlog';
 import { inventory } from '../tools/release/audit';
 
 const log = history('.');
-test('each incremental release is attached to its own reviewed scope', () => {
+// This case replays the entire growing archive. The cases below use fixed historical prefixes.
+test('each incremental release is attached to its own reviewed scope', { timeout: 60_000 }, () => {
   const edition = replay(log);
   const report = inventory('.', edition);
   const work = backlog(loadPlan('.'), report);

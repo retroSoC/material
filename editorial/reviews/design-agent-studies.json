@@ -1,0 +1,111 @@
+{
+  "batch": "design-agent-studies",
+  "base": 0,
+  "versions": {
+    "facts": "889398c320784b28ca44f90dd02e0b2783077e26d0706c9c3810bc5c834a04d2",
+    "zh": "5c90d115f408b9d273eba1027f83b6d593cac2adbd09db6332fc8cf627e3f232",
+    "en": "c1d98706a751bac7cb50ca8aaa62251303141bc041ab9ef06c92cada4f251446",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-25T01:42:06Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "analogcoder-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilogeval-update",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openllm-rtl-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-pro-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "relay-layout-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "aion-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "aion-tile",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ppa-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ppa-full",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ppa-discussion",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/omeganyanya"
+    },
+    {
+      "id": "ppa-author-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://arxiv.org/abs/2612.35488"
+    },
+    {
+      "id": "npu-conversation",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilogeval-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rtllm-study",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "A13 校样 19904810。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。核对论文版本、社交账号与原帖、双语文案和统计条件。AION 只记提交流片，NPU 的收敛仅限标称条件，布局布线结果限于论文中的对照实验。"
+}

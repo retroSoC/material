@@ -1676,3 +1676,124 @@
   grade: "S"
   verification: "checked"
   lines: ["828-830"]
+
+- id: analogcoder-study
+  name: {"zh":"AnalogCoder 模拟电路生成论文","en":"AnalogCoder study on analog circuit generation"}
+  author: "Yao Lai et al."
+  url: "https://arxiv.org/abs/2405.14918"
+  published: "2024-05-23"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["901-903"]
+
+- id: verilogeval-update
+  name: {"zh":"VerilogEval 改进版评估","en":"Revisiting VerilogEval"}
+  author: "Nathaniel Pinckney et al."
+  url: "https://arxiv.org/abs/2408.11053"
+  published: "2024-08-20"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1060-1062"]
+
+- id: openllm-rtl-study
+  name: {"zh":"OpenLLM-RTL 数据集和评测","en":"OpenLLM-RTL dataset and evaluation"}
+  author: "Shang Liu et al."
+  url: "https://arxiv.org/abs/2503.15112"
+  published: "2025-03-19"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1142-1144"]
+
+- id: analogcoder-pro-study
+  name: {"zh":"AnalogCoder-Pro 多模态电路优化","en":"Multimodal circuit optimization with AnalogCoder-Pro"}
+  author: "Yao Lai et al."
+  url: "https://arxiv.org/abs/2508.02518"
+  published: "2025-08-04"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1145-1147"]
+
+- id: relay-layout-study
+  name: {"zh":"ReLay 版图与代码互译研究","en":"ReLay study on layout and code translation"}
+  author: "Minxing Chu et al."
+  url: "https://arxiv.org/abs/2611.25328"
+  published: "2026-11-19"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1884-1886"]
+
+- id: aion-study
+  name: {"zh":"AION 的定制单元生成研究","en":"AION study of design-specific cells"}
+  author: "Filippo Quadri et al."
+  url: "https://arxiv.org/abs/2612.07261"
+  published: "2026-12-04"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1642-1644"]
+
+- id: aion-tile
+  name: {"zh":"Tiny Tapeout 上的 AION 项目","en":"AION project on Tiny Tapeout"}
+  author: "Tiny Tapeout · AION"
+  url: "https://tinytapeout.com/chips/ttihp26b/tt_um_aion"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1642-1644"]
+
+- id: ppa-study
+  name: {"zh":"智能体编写布局布线工具的对照研究","en":"Benchmark of agent-written placement and routing tools"}
+  author: "Ming Chen et al."
+  url: "https://arxiv.org/abs/2612.35488"
+  published: "2026-12-21"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["93", "1469-1471"]
+
+- id: ppa-full
+  name: {"zh":"物理设计实验的评估设置","en":"Physical design evaluation protocol"}
+  author: "Ming Chen et al."
+  url: "https://arxiv.org/html/2612.35488v1"
+  published: "2026-12-21"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1469-1471"]
+
+- id: ppa-discussion
+  name: {"zh":"读者讨论布局布线对照实验","en":"Reader discussion of the placement and routing comparison"}
+  author: "@omeganyanya"
+  url: "https://x.com/omeganyanya/status/2135411859364737140"
+  published: "2026-12-23"
+  consulted: "2026-12-25"
+  grade: "C"
+  verification: "checked"
+  authorUrl: "https://x.com/omeganyanya"
+  lines: ["1475-1477"]
+
+- id: ppa-author-note
+  name: {"zh":"论文作者介绍物理设计实验","en":"An author introduces the physical design experiment"}
+  author: "@rongxitan1"
+  url: "https://x.com/rongxitan1/status/2135047801113350442"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "A"
+  verification: "checked"
+  authorUrl: "https://arxiv.org/abs/2612.35488"
+  lines: ["1927-1929"]
+
+- id: npu-conversation
+  name: {"zh":"从 RTL 到版图的 NPU 阵列设计研究","en":"NPU array design from RTL to layout"}
+  author: "Shaohua Dong"
+  url: "https://arxiv.org/abs/2612.36377"
+  published: "2026-12-22"
+  consulted: "2026-12-25"
+  grade: "S"
+  verification: "checked"
+  lines: ["1773-1775"]

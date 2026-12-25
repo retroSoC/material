@@ -305,4 +305,13 @@ export const previewLinks: Record<string, string[]> = {
   'chipnemo': ['chipnemo', 'chipnemo-models', 'chipnemo-news'],
   'autochip': ['autochip', 'autochip-flow', 'autochip-news'],
   'qtcore-announcement': ['qtcore-announcement', 'chip-chat', 'qtcore-news'],
+  // A13 · design-agent-studies
+  'item-7c7deb91da4d3a9e': ['analogcoder-news', 'analogcoder-publication', 'analogcoder'],
+  'item-47ffe9e11e9c2ad4': ['verilogeval-update-news', 'verilogeval-revisit'],
+  'item-2edb7191185d8ac3': ['openllm-news', 'openllm-release', 'openllm-rtl'],
+  'item-36b2c39fad536418': ['analogcoder-pro-news', 'analogcoder-pro', 'analogcoder'],
+  'item-ec3996549e2691fd': ['relay-study-news', 'relay-preprint', 'relay-layout'],
+  'item-f6d91d32c96abb53': ['aion-news', 'aion-tapeout', 'aion-preprint', 'aion'],
+  'agent-ppa': ['ppa-news', 'agent-ppa', 'agent-placement'],
+  'item-7d08b2334307bf75': ['npu-array-news', 'npu-layout-report', 'npu-array'],
 };

@@ -41,6 +41,7 @@
 | [D09](../editorial/reviews/chip-delivery-reports.json) | [40](../editorial/history/000040.json) | 18 | 1 | 16 | 4 | 17 | 153 |
 | [D10](../editorial/reviews/shuttle-plans-and-tests.json) | [41](../editorial/history/000041.json) | 18 | 0 | 16 | 6 | 16 | 135 |
 | [D11](../editorial/reviews/early-education-reports.json) | [43](../editorial/history/000043.json) | 13 | 0 | 10 | 4 | 12 | 122 |
+| [D12](../editorial/reviews/workshops-and-awards.json) | [44](../editorial/history/000044.json) | 14 | 0 | 9 | 4 | 13 | 108 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -354,3 +355,11 @@
 - 第 136、1174 行沿用 C02 的设计清单与取消记录。第 417 行结合[开发者文章](https://riscv.org/blog/google-summer-of-code21-at-fossi-foundation-m-extension-support-for-serv-zeeshan-rafique-risc-v-ambassador/)介绍 SERV 扩展项目。
 - 第 582 行的 LinkedIn 转述无法直接回读，与第 613 行同一征集。只采用学会原帖可确认的遴选方式，未采用转述中的截止日期。第 718、721 行按[官方程序](https://wiki.f-si.org/index.php/FSiC2023)合并，会议日期与会后分享分开。
 - 第 769、807、854、896、959、1244 行。区分课程介绍、作品展示、视频转发和获奖消息。Basilisk 的投票范围只涉及 SSH-SoC。
+
+## D12　教育与竞赛 · 2026（2/2）
+
+校样 26f88efc 核对了 25 个出处。
+
+- 第 90、118、1561、1570、1576 行共用新加坡工作坊总结。[馆方日程](https://www.marinabaysands.com/museum/programmes/in-the-ether.html)列六个日期，主办方报告九场、约 400 人，按各自口径记录。
+- 第 1430、1506、1512、1536、1553、1662 行。保留消息发布日，获奖、赞助与投稿分别处理。两处日本获奖消息合并，家庭经历不扩展为个人档案。
+- 第 1706、1778、1848 行。区分线上预告、[2027 年暑校日程](https://efcl.ethz.ch/events/efcl-summer-winter-schools/efcl-summer-school-2027.html)与课程回顾。

@@ -4214,3 +4214,104 @@
     zh: "团队称学生以 Croc 为基础增加了透明 SPI 外设。项目得到 FMD-QNC 支持。"
     en: "The team said the students added a transparent SPI peripheral to Croc with support from FMD-QNC."
   sources: ["chiffre-class-post", "croc-source"]
+
+- id: makatia-bootcamp
+  on: "2026-03-05"
+  kind: "release"
+  entity: "fidel-makatia"
+  topics: ["education", "community"]
+  title: {"zh":"Fidel Makatia 回顾数字芯片设计训练营","en":"Fidel Makatia describes a digital chip bootcamp"}
+  summary:
+    zh: "他介绍了得克萨斯农工大学学生参与的实践课程，目标是准备 Tiny Tapeout 投稿。日期为回顾发布日。"
+    en: "He described hands-on sessions for Texas A&M students aimed at preparing a Tiny Tapeout submission. The date marks his account."
+  sources: ["fidel-bootcamp"]
+
+- id: ecos-eth-schools
+  on: "2026-06-16"
+  kind: "release"
+  entity: "ecos"
+  topics: ["education", "community"]
+  related: ["ysyx"]
+  title: {"zh":"一生一芯助教在 EFCL 冬校介绍 55 nm 芯片","en":"YSYX teaching assistants present a 55 nm chip at the EFCL winter school"}
+  summary:
+    zh: "ECOS 团队称四名助教介绍了芯片，并向 PULP 和 Tiny Tapeout 团队展示了开发板。日期为 ECOS 发帖日。"
+    en: "ECOS reported that four teaching assistants introduced the chip and presented development boards to the PULP and Tiny Tapeout teams. The date marks the ECOS post."
+  sources: ["ecos-eth-schools-post"]
+
+- id: tt-online-plan
+  on: "2026-07-01"
+  kind: "plan"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"Tiny Tapeout 预告两天线上工作坊","en":"Tiny Tapeout previews a two-day online workshop"}
+  summary:
+    zh: "项目方称将面向不同地区的参与者开放，发帖时未公布具体活动日期。"
+    en: "The team announced plans for a workshop open to participants worldwide. The post did not yet specify the dates."
+  sources: ["tt-online-plan-post"]
+
+- id: home-design-reflection
+  on: "2026-10-24"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"家长分享孩子首次设计芯片的经历","en":"A parent recalls a child’s first chip design"}
+  summary:
+    zh: "一位开发者说，孩子九岁时第一次尝试 Tiny Tapeout 设计。日期为家长分享的时间。"
+    en: "A developer recalled that their child made a first Tiny Tapeout design at age nine. The date marks the parent’s account."
+  sources: ["home-design-reflection-post"]
+
+- id: netstream-prize
+  on: "2026-10-31"
+  kind: "results"
+  entity: "chipfoundry"
+  topics: ["education", "community"]
+  title: {"zh":"NetStream 团队获得流片资助","en":"NetStream team wins fabrication sponsorship"}
+  summary:
+    zh: "IRIS 团队称 NetStream 在 Silicon to Systems 竞赛中获得第三名和 ChipFoundry 的全额流片资助。未据此确认已经制造。"
+    en: "IRIS reported third place in the Silicon to Systems contest and full tapeout sponsorship from ChipFoundry. The award does not establish fabrication."
+  sources: ["netstream-prize-post"]
+
+- id: efcl-bari-call
+  on: "2026-11-04"
+  kind: "opening"
+  entity: "pulp-platform"
+  topics: ["education", "community"]
+  title: {"zh":"EFCL 巴里暑校开放报名","en":"EFCL summer school in Bari opens registration"}
+  summary:
+    zh: "PULP 分享了意大利巴里的暑校信息。主办方将活动安排在 2027 年 7 月 5 日至 9 日。"
+    en: "PULP shared details of the school in Bari, Italy. The organizers scheduled it for July 5 to 9, 2027."
+  sources: ["efcl-bari-call-post", "bari-schedule"]
+
+- id: ishi-award-reports
+  on: "2026-12-04"
+  kind: "results"
+  entity: "ternary-flow"
+  topics: ["education", "community"]
+  title: {"zh":"日本社区祝贺 Code-a-Chip 获奖者","en":"Japanese community congratulates a Code-a-Chip award recipient"}
+  summary:
+    zh: "ISHI 会分享了获奖消息。随后 @jun1okamura 介绍了项目采用的 TR-1um 开放工艺套件和 OpenSUSI 平台。"
+    en: "ISHI-KAI shared the award news. A later post by @jun1okamura described the use of the TR-1um open process kit and OpenSUSI platform."
+  sources: ["ishi-award-reports-post", "okazaki-support", "tr-ternary"]
+
+- id: tokyo-workshop-submission
+  on: "2026-12-15"
+  kind: "results"
+  entity: "ishi-kai"
+  topics: ["education", "fabrication"]
+  title: {"zh":"ISHI 会报告东京工作坊芯片已提交","en":"ISHI-KAI reports submission of the Tokyo workshop chip"}
+  summary:
+    zh: "团队表示，RISC-V Day Tokyo 秋季活动中的 CMOS 反相器设计工作坊已向 wafer.space 第三轮提交作品。"
+    en: "The group said its CMOS inverter workshop at the autumn RISC-V Day Tokyo event submitted a design for the third wafer.space run."
+  sources: ["tokyo-workshop-submission-post"]
+
+- id: singapore-museum
+  on: "2026-12-22"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"Tiny Tapeout 回顾新加坡博物馆的九场工作坊","en":"Tiny Tapeout reviews nine workshops in Singapore"}
+  summary:
+    zh: "据项目方统计，新加坡艺术科学博物馆系列活动约有 400 人参加。馆方列出六个公开活动日，项目方按场次统计。日期为总结发布日。"
+    en: "Tiny Tapeout estimated about 400 participants at the ArtScience Museum. The museum listed six public dates while the project counted sessions. The date marks the recap."
+  sources: ["singapore-museum-post", "singapore-schedule", "singapore-attendee", "singapore-organizer"]
+  milestone: true

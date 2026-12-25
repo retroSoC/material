@@ -673,4 +673,15 @@ export const previewLinks: Record<string, string[]> = {
   'item-5b60db0686e7f478': ['first-chip-webinar'],
   'rvce-course': ['rvce-course', 'rvce-course-news'],
   'item-8327834abc0ef5a5': ['chiffre-class'],
+  // D12 · workshops-and-awards
+  'item-0c6e3ef89fdbcbee': ['makatia-bootcamp'],
+  'item-fa24871e7ab5cd0e': ['ecos-eth-schools', 'ecos-eth-schools-news'],
+  'item-bc6007ee25f463d0': ['tt-online-plan'],
+  'item-60d94590a2b95e41': ['home-design-reflection'],
+  'item-a01b37c86b5482aa': ['netstream-prize', 'netstream-prize-news'],
+  'item-882a309ec9def77a': ['efcl-bari-call', 'efcl-bari-call-news'],
+  'item-3e35245999813f3f': ['ishi-award-reports'],
+  'item-e0e9689d3001da97': ['tokyo-workshop-submission'],
+  'singapore-museum': ['singapore-museum', 'singapore-museum-news'],
+  'item-5e5d4e2830724817': ['ishi-award-reports'],
 };

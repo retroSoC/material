@@ -34,6 +34,7 @@
 | [D02](../editorial/reviews/design-flow-reports.json) | [33](../editorial/history/000033.json) | 18 | 0 | 18 | 5 | 16 | 278 |
 | [D03](../editorial/reviews/design-workflow-updates.json) | [34](../editorial/history/000034.json) | 18 | 0 | 17 | 5 | 15 | 260 |
 | [D04](../editorial/reviews/tool-releases-2026.json) | [35](../editorial/history/000035.json) | 18 | 2 | 17 | 5 | 18 | 242 |
+| [D05](../editorial/reviews/open-pdk-discussions.json) | [36](../editorial/history/000036.json) | 18 | 1 | 15 | 4 | 18 | 224 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -291,3 +292,11 @@
 - 第 76、1612、1789 行。[LibreLane 3.0 项目公告](https://fossi-foundation.org/librelane/blog/2026-03-25-website_release_3-0)发表于 3 月 25 日，社区分享日为 3 月 31 日。[IIC 更新记录](https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/main/RELEASE_NOTES.md)保留工艺套件仍在开发的说明。
 - 第 1424、1478、1509、1515、1530、1544 行。ECOS Studio 补入[应用案例](https://openecos.com/en/news/20261209_szoss_2026)。版图数据、工具选择、预告和个人意见分别归因，不根据语言推断发帖人所在地。
 - 第 1618、1621、1630、1633、1827、1830、1860、1869、1872 行。个人检索不用于确定芯片规模排名。分别记录 [TMRX 论文](https://arxiv.org/abs/2612.24570)、[Verilator 文章](https://www.chipsalliance.org/news/improving-constrained-randomization-in-verilator/)与各自分享日期。
+
+## D05　工艺与模拟设计 · 2020–2023（1/3）
+
+校样 0f0d0247 核对了 33 个出处。
+
+- 第 34、380 行。按[项目仓库](https://github.com/The-OpenROAD-Project/asap7)记录 ASAP7 的预测性模型及 BSD 三条款，不推定具备生产条件。
+- 第 331、338、347、350、353、356、359、364、374 行。按 [FOSSi 回顾](https://fossi-foundation.org/blog/2020-12-31-year-recap)与讲座通知核对主讲人。首场活动和 OpenRAM 演讲的重复提醒分别合并。用户的验证疑问只作为个人问题。
+- 第 497、585、697、745、748、753、792 行。密歇根大学的两工艺案例按回顾记载，不重复增加流片批次。另核对简报、参赛者自述、岗位消息和采访出处。

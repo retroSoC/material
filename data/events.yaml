@@ -3925,3 +3925,181 @@
     zh: "公司称下半年两轮班车共完成 57 次流片，另列支持的 553 个 Tiny Tapeout 设计。两项统计单位不同。"
     en: "The company reported 57 tapeouts across two shuttles in the second half of the year. It separately counted 553 Tiny Tapeout designs supported. The two figures use different units."
   sources: ["cf-roundup"]
+
+- id: tiny-tpot-call
+  on: "2025-09-29"
+  kind: "plan"
+  entity: "tiny-tpot"
+  topics: ["community", "fabrication"]
+  title: {"zh":"社区公布八个 Tiny Tapeout 赞助名额","en":"Community announcement offers eight sponsored Tiny Tapeout places"}
+  summary:
+    zh: "@i2cjak 分享了面向 11 月班车的赞助计划，模拟或数字设计均可参与。"
+    en: "@i2cjak described support for the November shuttle, open to both analog and digital designs."
+  sources: ["tiny-tpot-note"]
+
+- id: wafer-gf-progress
+  on: "2025-11-25"
+  kind: "release"
+  entity: "wafer-space"
+  topics: ["pdk", "fabrication"]
+  related: ["tiny-platform"]
+  title: {"zh":"wafer.space 介绍 Tiny Tapeout 移植进展","en":"wafer.space describes work to port Tiny Tapeout"}
+  summary:
+    zh: "团队介绍了将 Tiny Tapeout 基础设施移植到 GF180MCU 的合作，帮助项目从原型走向制造。"
+    en: "The team described work to bring Tiny Tapeout infrastructure to GF180MCU and help designs move from prototypes toward manufacturing."
+  sources: ["wafer-tt-followup"]
+
+- id: chipignite-q2-update
+  on: "2025-12-02"
+  kind: "plan"
+  entity: "chipfoundry"
+  topics: ["fabrication"]
+  title: {"zh":"ChipFoundry 计划合并两个 chipIgnite 班次","en":"ChipFoundry plans to consolidate two chipIgnite runs"}
+  summary:
+    zh: "团队当时计划将 2026 年 4 月 7 日和 6 月 6 日的两个班次合并为 5 月 13 日一班。"
+    en: "The team proposed replacing the April 7 and June 6 slots in 2026 with a single run on May 13."
+  sources: ["cf-merge-dates"]
+
+- id: wafer-run1-production
+  on: "2026-01-23"
+  kind: "results"
+  entity: "wafer-space"
+  topics: ["fabrication"]
+  related: ["leo-moser"]
+  title: {"zh":"Leo Moser 报告 wafer.space 首轮进入生产","en":"Leo Moser reports production on the first wafer.space run"}
+  summary:
+    zh: "Moser 介绍了首轮 GF180MCU 班车的设计，包括他用 FABulous 制作的小型 FPGA。日期为报告日。"
+    en: "Moser described designs on the first GF180MCU run, including his own small FPGA built with FABulous. The date marks his report."
+  sources: ["moser-run1-post"]
+
+- id: kianv-sv32
+  on: "2026-05-25"
+  kind: "release"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"开发者介绍采用 IHP 工艺的 RISC-V 系统芯片","en":"Developer describes a RISC-V SoC on an IHP process"}
+  summary:
+    zh: "@splinedrive 介绍了带 Sv32 内存管理单元的 Linux 系统芯片，设计在 Tiny Tapeout 上占用 8 × 4 个单元。"
+    en: "@splinedrive described a Linux-capable SoC with an Sv32 memory management unit occupying 8 × 4 tiles on Tiny Tapeout."
+  sources: ["kianv-sv32-post"]
+
+- id: ecos-cadence
+  on: "2026-05-29"
+  kind: "plan"
+  entity: "ecos"
+  topics: ["fabrication"]
+  title: {"zh":"ECOS 公布共享流片频次计划","en":"ECOS outlines planned shuttle frequency"}
+  summary:
+    zh: "团队计划从 2026 年起至少每半年举办一次班车，具体安排取决于投稿情况和 ICsprout 55 nm 工艺进度。"
+    en: "The team planned at least one run every six months starting in 2026, subject to submissions and the ICsprout 55 nm schedule."
+  sources: ["ecos-cadence-post"]
+
+- id: ecos-2610-review
+  on: "2026-09-15"
+  kind: "results"
+  entity: "ecos"
+  topics: ["fabrication"]
+  title: {"zh":"ECOS-ICS55-2610 征集结束，进入评审","en":"ECOS-ICS55-2610 closes submissions and begins review"}
+  summary:
+    zh: "团队报告项目仍在评审，下一次征集尚在规划。多项目芯片可能降低成本是对未来的预期。"
+    en: "The team reported that designs were under review and another call was being planned. Possible savings from shared chips were a forecast."
+  sources: ["ecos-2610-review-post"]
+
+- id: opensusi-delivery-forecast
+  on: "2026-11-11"
+  kind: "plan"
+  entity: "opensusi"
+  topics: ["community", "fabrication"]
+  title: {"zh":"社区分享 OpenSUSI 首轮交付预估","en":"Community post shares the first OpenSUSI delivery estimate"}
+  summary:
+    zh: "Grabinski 转述的安排预计在 2027 年 2 月前后交付芯片。该时间是预估。"
+    en: "Grabinski relayed a tentative schedule for delivery around February 2027. The date was an estimate."
+  sources: ["opensusi-delivery-forecast-post"]
+
+- id: jane-protocol-plan
+  on: "2026-11-17"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["education", "fabrication"]
+  title: {"zh":"Tiny Tapeout 介绍 Jane Street 协议模拟器竞赛","en":"Tiny Tapeout announces the Jane Street protocol emulator challenge"}
+  summary:
+    zh: "参赛者需设计可重新编程的开放协议模拟器芯片。规则列出 2027 年 1 月 18 日截止，拟于 3 月制造入选设计，视晶圆厂安排而定。"
+    en: "Entrants design a reprogrammable open protocol emulator ASIC. The rules list a January 18, 2027 deadline and tentative March fabrication for selected designs, subject to foundry schedules."
+  sources: ["jane-protocol-plan-post", "jane-protocol-contest"]
+
+- id: stealthv-ws03
+  on: "2026-12-01"
+  kind: "plan"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"开发者公布 KianV StealthV Lite 的 WS03 计划","en":"Developer outlines WS03 plans for KianV StealthV Lite"}
+  summary:
+    zh: "@splinedrive 称 GF180MCU 设计在 48 MHz 满足时序要求，随后感谢 Kevin Baragona 提供名额。该频率来自设计阶段。"
+    en: "@splinedrive reported meeting timing at 48 MHz for the GF180MCU design and later thanked Kevin Baragona for the slot. The frequency describes design-stage timing."
+  sources: ["stealthv-ws03-post", "ws03-credit"]
+
+- id: kianv-legacy-recall
+  on: "2026-12-02"
+  kind: "release"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"KianV 开发者回顾早期多周期内核","en":"KianV developer recalls an earlier multicycle core"}
+  summary:
+    zh: "作者回顾使用 5 V 标准单元的 Linux 系统芯片，称它也可以运行 NetBSD。日期是回顾发布日。"
+    en: "The author recalled a Linux SoC using 5 V standard cells and reported it could also run NetBSD. The date refers to the post."
+  sources: ["kianv-legacy-recall-post"]
+
+- id: bell-chip-demo
+  on: "2026-12-03"
+  kind: "release"
+  entity: "michael-bell"
+  topics: ["community"]
+  title: {"zh":"Tiny Tapeout 展示 Mike Bell 的 TT08 演示设计","en":"Tiny Tapeout features Mike Bell’s TT08 demo"}
+  summary:
+    zh: "团队介绍了获得 TT08 演示竞赛声音组第二名的设计。本次消息是后续展示。"
+    en: "The team revisited a design that placed second in the sound category of the TT08 demo competition. The post was a later showcase."
+  sources: ["bell-chip-demo-post"]
+
+- id: ishi-run2-arrival
+  on: "2026-12-09"
+  kind: "return"
+  entity: "ishi-kai"
+  topics: ["fabrication"]
+  title: {"zh":"ISHI 会收到 wafer.space 第二轮芯片","en":"ISHI-KAI reports receiving chips from the second wafer.space run"}
+  summary:
+    zh: "团队称芯片和自制转接板同时到手，并计划分享测试情况。"
+    en: "The group reported that chips and a custom breakout board arrived together and planned to share test results."
+  sources: ["ishi-run2-arrival-post"]
+
+- id: kianv-ws02-arrival
+  on: "2026-12-15"
+  kind: "return"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"KianV Legacy 的 WS02 芯片到手","en":"KianV Legacy chips from WS02 arrive"}
+  summary:
+    zh: "开发者称芯片首次运行即成功。与上一轮相比，该版本从 5 V 标准单元换为 3.3 V 标准单元。"
+    en: "The developer reported success on the first try. This version moved from 5 V to 3.3 V standard cells compared with the previous run."
+  sources: ["kianv-legacy"]
+
+- id: kianv-linux-ws02
+  on: "2026-12-19"
+  kind: "results"
+  entity: "kianv"
+  topics: ["processor", "fabrication"]
+  title: {"zh":"开发者报告在 WS02 芯片上运行 Linux","en":"Developer reports running Linux on WS02 silicon"}
+  summary:
+    zh: "作者称可以在这颗芯片上编译 C 程序、运行编辑器并通过 IPv6 联网。"
+    en: "The author reported compiling C programs, using a text editor and connecting over IPv6 on the chip."
+  sources: ["kianv-linux-ws02-post"]
+
+- id: ws3-students
+  on: "2026-12-20"
+  kind: "results"
+  entity: "wafer-space"
+  topics: ["education", "fabrication"]
+  title: {"zh":"Kevin Baragona 报告高中生设计送交制造","en":"Kevin Baragona reports high school designs sent to a fab"}
+  summary:
+    zh: "Baragona 称约 30 名高中生将设计送交制造，DeepAI 为部分开放芯片提供名额。人数是估计值，未据此推算芯片数量。"
+    en: "Baragona said about 30 high school students sent designs for fabrication and DeepAI sponsored slots for open chips. The figure estimates participants and is not a chip count."
+  sources: ["ws3-students-post"]

@@ -1,0 +1,798 @@
+{
+  "sequence": 27,
+  "previous": "79fb31ef155ee41629e15cbd46825cc5fdac493d82ea4ce3c2312742ed6d0f93",
+  "createdAt": "2026-12-25T04:53:37.170Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "european-design-labs",
+          "data": {
+            "sources": [
+              {
+                "id": "wulff-ntnu",
+                "name": {
+                  "zh": "Carsten Wulff 的研究与教学",
+                  "en": "Carsten Wulff’s research and teaching"
+                },
+                "author": "NTNU",
+                "url": "https://www.ntnu.edu/employees/carstenw",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2019"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "xschem-repo",
+                "name": {
+                  "zh": "Xschem 原理图编辑器与网表生成",
+                  "en": "Xschem schematic capture and netlist generation"
+                },
+                "author": "Stefan Schippers",
+                "url": "https://github.com/StefanSchippers/xschem",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2020"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinywhisper-repo",
+                "name": {
+                  "zh": "TinyWhisper 开源短波发射机",
+                  "en": "TinyWhisper open shortwave transmitter"
+                },
+                "author": "Simon Dorrer et al.",
+                "url": "https://github.com/iic-jku/TinyWhisper/blob/main/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2017",
+                  "2021"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-maintainers",
+                "name": {
+                  "zh": "LibreLane 的项目维护者",
+                  "en": "Project maintainers of LibreLane"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane/blob/main/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2022"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-team",
+                "name": {
+                  "zh": "谢菲尔德学生硬件团队项目介绍",
+                  "en": "Sheffield student hardware team projects"
+                },
+                "author": "SHaRC",
+                "url": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sharc-aeolus",
+                "name": {
+                  "zh": "SHaRC 介绍 Aeolus 设计投稿",
+                  "en": "SHaRC reports the Aeolus submission"
+                },
+                "author": "SHaRC",
+                "authorUrl": "https://sheffield-chip-design-team.github.io/SHaRC/",
+                "url": "https://www.linkedin.com/posts/sharc-sheffield_tinytapeout-waferspace-opensilicon-activity-7399001434886889472-2LNB",
+                "grade": "A",
+                "verification": "checked",
+                "lines": [
+                  "2023"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "coriolis-lip6",
+                "name": {
+                  "zh": "LIP6 的 Coriolis 设计工具",
+                  "en": "The Coriolis design tool at LIP6"
+                },
+                "author": "LIP6",
+                "url": "https://github.com/lip6/coriolis",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2027"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "schoeberl-chisel",
+                "name": {
+                  "zh": "Martin Schoeberl 试用 Chisel 示例",
+                  "en": "Martin Schoeberl tests a Chisel example"
+                },
+                "author": "@MartinSchoeberl",
+                "authorUrl": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop",
+                "url": "https://x.com/MartinSchoeberl/status/1679212076953137171",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2023-07-13",
+                "lines": [
+                  "2018"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "pulp-background",
+                "name": {
+                  "zh": "PULP 的合作团队与研究方向",
+                  "en": "PULP partners and research goals"
+                },
+                "author": "PULP Platform",
+                "url": "https://pulp-platform.org/projectinfo.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2007"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "jku-gallery",
+                "name": {
+                  "zh": "JKU 开源芯片画廊与流片记录",
+                  "en": "JKU open chip gallery and tapeout records"
+                },
+                "author": "IIC · JKU",
+                "url": "https://github.com/iic-jku/open-source-chip-gallery",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1306-1308",
+                  "1786-1788"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tt06-sar-adc",
+                "name": {
+                  "zh": "TT06 项目 231 的八位逐次逼近转换器",
+                  "en": "TT06 project 231 and its eight-bit SAR converter"
+                },
+                "author": "Carsten Wulff · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_TT06_SAR_wulffern",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "greyhound-fsic",
+                "name": {
+                  "zh": "Leo Moser 在 FSiC 介绍 Greyhound",
+                  "en": "Leo Moser presents Greyhound at FSiC"
+                },
+                "author": "Leo Moser · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "62",
+                  "1297-1299"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-project",
+                "name": {
+                  "zh": "FABulous 阵列生成与用户设计流程",
+                  "en": "FABulous fabric generation and user design flow"
+                },
+                "author": "FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "sdr-hackaday",
+                "name": {
+                  "zh": "Hackaday 报道两颗 Tiny Tapeout 芯片组成的接收机",
+                  "en": "Hackaday covers a receiver built from two Tiny Tapeout chips"
+                },
+                "author": "Jenny List · Hackaday",
+                "url": "https://hackaday.com/2025/02/11/a-tiny-tapeout-sdr/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2025-02-11",
+                "lines": [
+                  "1024-1026"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ot-commercial",
+                "name": {
+                  "zh": "OpenTitan 联盟宣布商业可用",
+                  "en": "OpenTitan coalition announces commercial availability"
+                },
+                "author": "lowRISC",
+                "url": "https://lowrisc.org/news/opentitan-commercial-availability/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-02-13",
+                "lines": [
+                  "52",
+                  "942-944"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-mpw-intake",
+                "name": {
+                  "zh": "IHP 免费多项目晶圆收件表",
+                  "en": "IHP Free MPW intake schedule"
+                },
+                "author": "IHP",
+                "url": "https://ihp-open-ip.readthedocs.io/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "53",
+                  "127",
+                  "934-936"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "dtu-workshop-report",
+                "name": {
+                  "zh": "DTU 芯片设计工作坊报道",
+                  "en": "DTU chip design workshop report"
+                },
+                "author": "DTU Compute",
+                "url": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-02-19",
+                "lines": [
+                  "121",
+                  "1322-1324"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyqv-layout",
+                "name": {
+                  "zh": "TinyQV 在 GF 0.2 上的版图记录",
+                  "en": "TinyQV layout on GF 0.2"
+                },
+                "author": "wafer.space · Michael Bell",
+                "url": "https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/039.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1272-1274"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ot-intro",
+                "name": {
+                  "zh": "Google 宣布 OpenTitan 项目",
+                  "en": "Google announces the OpenTitan project"
+                },
+                "author": "Google",
+                "url": "https://opensource.googleblog.com/2019/11/opentitan-open-sourcing-transparent.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2019-11-05",
+                "lines": [
+                  "28",
+                  "300-302"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "martin-schoeberl",
+                "name": {
+                  "zh": "Martin Schoeberl",
+                  "en": "Martin Schoeberl"
+                },
+                "intro": {
+                  "zh": "Martin Schoeberl 在丹麦技术大学参与组织 Tiny Tapeout 芯片设计工作坊。",
+                  "en": "Martin Schoeberl helped organize a Tiny Tapeout workshop at the Technical University of Denmark."
+                },
+                "aliases": [
+                  "@MartinSchoeberl",
+                  "DTU Compute"
+                ],
+                "kind": "person",
+                "sources": [
+                  "dtu-workshop-report",
+                  "schoeberl-chisel"
+                ]
+              },
+              {
+                "id": "carsten-wulff",
+                "name": {
+                  "zh": "Carsten Wulff",
+                  "en": "Carsten Wulff"
+                },
+                "intro": {
+                  "zh": "Carsten Wulff 从事模拟集成电路研究，为 Tiny Tapeout 6 设计了模数转换器。",
+                  "en": "Carsten Wulff works on analog integrated circuits and designed an analog-to-digital converter for Tiny Tapeout 6."
+                },
+                "aliases": [
+                  "NTNU"
+                ],
+                "kind": "person",
+                "sources": [
+                  "wulff-ntnu",
+                  "tt06-sar-adc",
+                  "sdr-hackaday"
+                ]
+              },
+              {
+                "id": "xschem",
+                "name": {
+                  "zh": "Xschem 原理图编辑器",
+                  "en": "Xschem schematic editor"
+                },
+                "intro": {
+                  "zh": "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。",
+                  "en": "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
+                },
+                "aliases": [
+                  "Xschem",
+                  "Stefan Schippers"
+                ],
+                "kind": "project",
+                "sources": [
+                  "xschem-repo"
+                ]
+              },
+              {
+                "id": "tinywhisper",
+                "name": {
+                  "zh": "TinyWhisper 短波发射机",
+                  "en": "TinyWhisper shortwave transmitter"
+                },
+                "intro": {
+                  "zh": "TinyWhisper 是一款用于业余无线电的开源发射机，支持弱信号传播报告协议。",
+                  "en": "TinyWhisper is an open transmitter for amateur radio that supports the Weak Signal Propagation Reporter protocol."
+                },
+                "aliases": [
+                  "WSPR",
+                  "Simon Dorrer",
+                  "Harald Pretl"
+                ],
+                "kind": "project",
+                "sources": [
+                  "tinywhisper-repo"
+                ]
+              },
+              {
+                "id": "leo-moser",
+                "name": {
+                  "zh": "Leo Moser",
+                  "en": "Leo Moser"
+                },
+                "intro": {
+                  "zh": "Leo Moser 维护 LibreLane，也在自由硅会议上介绍了 Greyhound 芯片。",
+                  "en": "Leo Moser maintains LibreLane and presented the Greyhound chip at the Free Silicon Conference."
+                },
+                "aliases": [
+                  "Greyhound",
+                  "LibreLane maintainer"
+                ],
+                "kind": "person",
+                "sources": [
+                  "librelane-maintainers",
+                  "greyhound-fsic"
+                ]
+              },
+              {
+                "id": "sharc-sheffield",
+                "name": {
+                  "zh": "谢菲尔德 SHaRC 团队",
+                  "en": "SHaRC at Sheffield"
+                },
+                "intro": {
+                  "zh": "谢菲尔德大学的学生硬件团队通过 FPGA 原型和开放流片项目学习芯片设计。",
+                  "en": "Students on the University of Sheffield’s hardware team learn chip design through FPGA prototyping and open fabrication projects."
+                },
+                "aliases": [
+                  "SHaRC",
+                  "Sheffield Hardware and Reconfigurable Computing",
+                  "Aeolus"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sharc-team",
+                  "sharc-aeolus"
+                ]
+              },
+              {
+                "id": "michael-bell",
+                "name": {
+                  "zh": "Michael Bell",
+                  "en": "Michael Bell"
+                },
+                "intro": {
+                  "zh": "Michael Bell 为 Tiny Tapeout 设计了 TinyQV RISC-V 系统芯片。",
+                  "en": "Michael Bell designed the TinyQV RISC-V system on chip for Tiny Tapeout."
+                },
+                "aliases": [
+                  "Mike Bell",
+                  "TinyQV"
+                ],
+                "kind": "person",
+                "sources": [
+                  "tinyqv-layout"
+                ]
+              },
+              {
+                "id": "dirk-koch",
+                "name": {
+                  "zh": "Dirk Koch",
+                  "en": "Dirk Koch"
+                },
+                "intro": {
+                  "zh": "Dirk Koch 是介绍 FABulous 嵌入式 FPGA 框架的论文第一作者。",
+                  "en": "Dirk Koch is the first author of the paper introducing the FABulous embedded FPGA framework."
+                },
+                "aliases": [
+                  "FABulous"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fabulous-project"
+                ]
+              },
+              {
+                "id": "sylvain-munaut",
+                "name": {
+                  "zh": "Sylvain Munaut",
+                  "en": "Sylvain Munaut"
+                },
+                "intro": {
+                  "zh": "Sylvain Munaut 将两批共享芯片上的电路组合成软件定义无线电接收机。",
+                  "en": "Sylvain Munaut combined circuits from two shared chip runs into a software-defined radio receiver."
+                },
+                "aliases": [
+                  "Tiny Tapeout SDR"
+                ],
+                "kind": "person",
+                "sources": [
+                  "sdr-hackaday"
+                ]
+              },
+              {
+                "id": "coriolis",
+                "name": {
+                  "zh": "Coriolis 物理设计工具",
+                  "en": "Coriolis physical design tools"
+                },
+                "intro": {
+                  "zh": "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。",
+                  "en": "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
+                },
+                "aliases": [
+                  "LIP6",
+                  "Coriolis"
+                ],
+                "kind": "project",
+                "sources": [
+                  "coriolis-lip6"
+                ]
+              },
+              {
+                "id": "lowrisc",
+                "name": {
+                  "zh": "lowRISC",
+                  "en": "lowRISC"
+                },
+                "intro": {
+                  "zh": "lowRISC 是与 Google 等合作伙伴共同推动 OpenTitan 项目的非营利组织。",
+                  "en": "lowRISC is a nonprofit working with Google and other partners on OpenTitan."
+                },
+                "aliases": [
+                  "lowRISC CIC",
+                  "OpenTitan coalition"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ot-intro",
+                  "ot-commercial"
+                ]
+              },
+              {
+                "id": "pulp-platform",
+                "name": {
+                  "zh": "PULP 平台",
+                  "en": "PULP Platform"
+                },
+                "intro": {
+                  "zh": "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。",
+                  "en": "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
+                },
+                "aliases": [
+                  "Parallel Ultra Low Power",
+                  "PULP"
+                ],
+                "kind": "project",
+                "sources": [
+                  "pulp-background"
+                ]
+              },
+              {
+                "id": "jku-gallery-project",
+                "name": {
+                  "zh": "JKU 开源芯片画廊",
+                  "en": "JKU open chip gallery"
+                },
+                "intro": {
+                  "zh": "约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions."
+                },
+                "aliases": [
+                  "Open Source Chip Gallery",
+                  "IIC JKU"
+                ],
+                "kind": "project",
+                "sources": [
+                  "jku-gallery"
+                ]
+              },
+              {
+                "id": "ihp-free-mpw",
+                "name": {
+                  "zh": "IHP 免费多项目晶圆计划",
+                  "en": "IHP Free MPW"
+                },
+                "intro": {
+                  "zh": "IHP 通过开放设计库接收非商业芯片设计，支持高校教学和研究。",
+                  "en": "IHP accepts non-commercial chip designs through an open design library for applications including university teaching and research."
+                },
+                "aliases": [
+                  "Free MPW",
+                  "IHP-Open-DesignLib",
+                  "FMD-QNC"
+                ],
+                "kind": "project",
+                "sources": [
+                  "ihp-mpw-intake"
+                ]
+              }
+            ],
+            "events": [],
+            "news": [],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "martin-schoeberl": {
+              "zh": "Schoeberl 在 2023 年分享了用 Chisel 运行 Tiny Tapeout 示例的经历。2025 年 2 月，他和 Luca Pezzarossa 在 DTU 举办了四小时的动手工作坊，有 80 多人参加。",
+              "en": "Schoeberl described getting a Tiny Tapeout example running in Chisel in 2023. In February 2025 he and Luca Pezzarossa organized a four-hour workshop at DTU that drew more than 80 participants."
+            },
+            "carsten-wulff": {
+              "zh": "TT06 的项目目录将 Wulff 列为一款 8 位逐次逼近型模数转换器的作者。Sylvain Munaut 后来在软件定义无线电演示中使用了这个电路。",
+              "en": "The TT06 directory credits Wulff with an eight-bit successive-approximation ADC. Sylvain Munaut later used the circuit in a software-defined radio demonstration."
+            },
+            "xschem": {
+              "zh": "Xschem 支持层次化和参数化设计，便于重复使用电路。它能从原理图生成 SPICE、Verilog 和 VHDL 网表。",
+              "en": "Xschem supports hierarchical and parameterized designs so circuits can be reused. It can generate SPICE, Verilog and VHDL netlists from schematics."
+            },
+            "tinywhisper": {
+              "zh": "项目由 Simon Dorrer、Jonathan Hager、Matthias Jung 和 Harald Pretl 共同署名。设计采用 IHP SG13CMOS 工艺套件，在片上生成 WSPR 所需的调制信号。",
+              "en": "The project credits Simon Dorrer, Jonathan Hager, Matthias Jung and Harald Pretl. It uses the IHP SG13CMOS process kit and generates the modulated signals needed for WSPR on chip."
+            },
+            "leo-moser": {
+              "zh": "LibreLane 的项目配置把 Moser 和 Mohamed Gaber 列为维护者。Moser 的 Greyhound 报告介绍如何把 RISC-V 系统芯片与嵌入式 FPGA 紧密结合。",
+              "en": "LibreLane’s package metadata lists Moser and Mohamed Gaber as maintainers. Moser’s Greyhound talk described closely coupling a RISC-V system on chip with an embedded FPGA."
+            },
+            "sharc-sheffield": {
+              "zh": "团队在 Tiny Tapeout 与 wafer.space 的合作项目中，提交了 Aeolus 处理器内核与 SPI 存储器设计。发布这份回顾时，团队仍在等待回片。",
+              "en": "The team reported submitting an Aeolus CPU core with SPI RAM through a collaboration between Tiny Tapeout and wafer.space. At the time of the report the team was still waiting for chips."
+            },
+            "michael-bell": {
+              "zh": "wafer.space 首轮班车的 TTP2 目录将 Bell 列为第 039 号项目的作者。这个 TinyQV 版本占用 3 × 4 个设计单元。",
+              "en": "The TTP2 directory for the first wafer.space shuttle credits Bell with project 039. This version of TinyQV occupies a grid of 3 × 4 tiles."
+            },
+            "dirk-koch": {
+              "zh": "项目仓库列出 Koch 与另外四位作者在 2021 年发表的论文。框架可以为芯片生成可编程逻辑阵列，并提供配套的设计工具。",
+              "en": "The repository cites a 2021 paper by Koch and four coauthors. The framework generates programmable logic fabrics for integration into chips and supplies the associated design tools."
+            },
+            "sylvain-munaut": {
+              "zh": "据 Hackaday 介绍，TT07 上的混频器向 TT06 上的模数转换器提供信号。外部电路提供本振，计算机用 GNU Radio 处理数据。",
+              "en": "Hackaday describes a mixer on TT07 feeding an ADC on TT06. External hardware provides the local oscillator and a computer processes the data using GNU Radio."
+            },
+            "coriolis": {
+              "zh": "布局负责确定电路单元的位置，布线负责连接它们。Coriolis 将这两个阶段所需的工具与底层设计数据库放在同一个项目中。",
+              "en": "Placement determines where circuit cells go and routing connects them. Coriolis brings tools for both stages together with the underlying design database."
+            },
+            "lowrisc": {
+              "zh": "Google 在公布 OpenTitan 时将项目管理交给 lowRISC。2024 年 2 月，lowRISC 与联盟伙伴宣布已取得经过验证的芯片。",
+              "en": "Google identified lowRISC as project steward when announcing OpenTitan. In February 2024 lowRISC and coalition partners announced they had validated chips in hand."
+            },
+            "pulp-platform": {
+              "zh": "两个研究组在 2013 年发起 PULP 计划。团队利用开放的 RISC-V 指令集和协作式硬件设计，研究如何提高计算效率。",
+              "en": "The two research groups began PULP in 2013. They use the open RISC-V instruction set and collaborative hardware design to explore more efficient computing."
+            },
+            "jku-gallery-project": {
+              "zh": "画廊可以用来比较不同班车的设计规模。2025 年末的两个例子分别是 Tiny Tapeout 上的 IQ 调制器和 wafer.space 上的多项目芯片。\n\n2026 年 3 月，SPARX 与 TinyWhisper 参加同一工艺的多项目晶圆班车。它们分别有自己的设计记录和版图。",
+              "en": "The gallery lets readers compare designs across shuttles. Late 2025 examples include an IQ modulator on Tiny Tapeout and a multi-project chip on wafer.space.\n\nIn March 2026, SPARX and TinyWhisper used the same process and shuttle. Each has its own entry and layout."
+            },
+            "ihp-free-mpw": {
+              "zh": "多项目晶圆让几个设计共享制造资源。德国 FMD-QNC 项目资助的免费面积限于非商业用途。IHP 将设计收件时间列在 Tape In 一栏。\n\n例如，2025 年 9 月班车先要求提交项目信息，最终版图和设计文件的截止日为 9 月 14 日。收件表无法说明芯片何时交付。",
+              "en": "Multiple designs share wafer space. The German FMD-QNC project funds space for non-commercial work. IHP lists design intake dates under Tape In.\n\nFor the September 2025 run, participants first had to provide project information. Final layouts and design files were due September 14. The intake table gives no delivery date."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+        },
+        "review": {
+          "batch": "european-design-labs",
+          "base": 26,
+          "versions": {
+            "facts": "f08edbdc1ab7e9ccb35d54f0eafff758966eb3267720a03b61765a4bff5772cf",
+            "zh": "f3dca633344ab0f82e4747116b96b04160710872073cba2e08495cadcec1df9c",
+            "en": "119b8deed37c0e95961152d807c5c05264a798bda443208ae2774d846de4126c",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-25T04:53:29Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "wulff-ntnu",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "xschem-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinywhisper-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-maintainers",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sharc-aeolus",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
+            },
+            {
+              "id": "coriolis-lip6",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "schoeberl-chisel",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop"
+            },
+            {
+              "id": "pulp-background",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "jku-gallery",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-sar-adc",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-fsic",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sdr-hackaday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ot-commercial",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-mpw-intake",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "dtu-workshop-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-layout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ot-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "C04 校样 3b66fc63。按维护者对 A06 至 E02 的预先授权，由 Codex 核验来源、双语、日期、单位、归因与界面后自动批准。复核 14 行，修正本地第 26 版中 SHaRC 的英文简介。学生通过实践学习芯片设计，现已与中文和官网一致。其他内容、作者和引用均未变。"
+        }
+      }
+    ],
+    "reason": "C04 校样 3b66fc63 按维护者授权由 Codex 自动批准，发布双语内容。"
+  },
+  "id": "2d89f28961478dbafdf4d262239f625938b705e4bd94d6564c45fe385fd276a0"
+}

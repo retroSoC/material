@@ -25,7 +25,7 @@
 | [C01](../editorial/reviews/asian-contributors.json) | [22](../editorial/history/000022.json) | 17 | 13 | 0 | 0 | 15 | 408 |
 | [C02](../editorial/reviews/asian-design-teams.json) | [24](../editorial/history/000024.json) | 17 | 9 | 0 | 0 | 11 | 393 |
 | [C03](../editorial/reviews/european-chip-builders.json) | [25](../editorial/history/000025.json) | 14 | 9 | 0 | 0 | 18 | 379 |
-| [C04](../editorial/reviews/european-design-labs.json) | [26](../editorial/history/000026.json) | 14 | 11 | 0 | 0 | 8 | 365 |
+| [C04](../editorial/reviews/european-design-labs.json) | [27](../editorial/history/000027.json) | 14 | 11 | 0 | 0 | 8 | 365 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -214,7 +214,7 @@
 
 ## C04　欧洲人物与组织（2/3）
 
-校样 204d4cc9 核对了 19 个出处。
+校样 3b66fc63 核对了 19 个出处。第 27 版根据 [SHaRC 团队介绍](https://sheffield-chip-design-team.github.io/SHaRC/)统一中英文学习者角色，[本地第 26 版](../editorial/history/000026.json)未单独上线。
 
 - 第 2016–2021 行。沿用 PULP 和 JKU 画廊条目。根据 [DTU 报道](https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop)列明两位组织者。[TinyWhisper](https://github.com/iic-jku/TinyWhisper/blob/main/README.md)采用项目仓库的四人署名和 SG13CMOS 工艺名称。
 - 第 2022–2026 行。[LibreLane 项目配置](https://github.com/librelane/librelane/blob/main/pyproject.toml)确认维护者。[SHaRC](https://sheffield-chip-design-team.github.io/SHaRC/) 的项目进度以团队当时的投稿记录为限。TinyQV、FABulous 和 SDR 复用既有项目证据，不新增流片数量。

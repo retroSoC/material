@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { batches, digest, groups, read } from '../editorial/batch';
 import { batchStatuses } from '../editorial/review';
+import { loadPlan } from '../editorial/plan';
 import { latestReview, type Edition } from '../editorial/history';
 
 type IntakeEntry = { id: string; preview: string[]; records: string[]; holds: string[] };
@@ -50,15 +51,29 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
       records: groups.flatMap((group) => snapshot.data[group].map((r) => r.id)),
     };
   });
+  // Shared entities may predate the review of an index row. Outside the
+  // frozen launch set, only the row's own live batch can publish its links.
+  const plan = loadPlan(root);
+  assert.equal(plan.source, input.commit, 'Migration base changed');
+  const scope = new Map(plan.launch.map((start) => [start, active] as const));
+  for (const { starts, batch } of plan.plan) {
+    const records = new Set(live.find((item) => item.name === batch)?.records ?? []);
+    for (const start of starts) {
+      assert(!scope.has(start), 'Repeated intake line ' + start);
+      scope.set(start, records);
+    }
+  }
   const mapping = file('mapping.tsv').trim().split('\n').slice(1);
   const links = new Map(entries.map((row) => [row.id, row]));
   const destinations = mapping.flatMap((line) => {
     const [start, end, kind, rowId, ids, flags] = line.split('\t');
     if (!(kind in input.counts)) return [];
+    const allowed = scope.get(Number(start));
+    assert(allowed, 'Unassigned intake line ' + start);
     const targets = ids.split(',').map((id) => {
       const item = links.get(id);
       assert(item && item.records.includes(rowId), 'Missing intake mapping for ' + rowId);
-      return { id, publishedRefs: item.preview.filter((ref) => active.has(ref)), holds: item.holds };
+      return { id, publishedRefs: item.preview.filter((ref) => allowed.has(ref)), holds: item.holds };
     });
     return [
       { start: Number(start), end: Number(end), kind, rowId, targets, issues: flags ? flags.split(',') : [] },
@@ -71,8 +86,11 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
     counts[item.status] = (counts[item.status] ?? 0) + 1;
     return counts;
   }, {});
+  const published = new Set(
+    destinations.flatMap((row) => row.targets.filter((t) => t.publishedRefs.length).map((t) => t.id)),
+  );
   const marked = entries
-    .filter((item) => item.holds.length && item.preview.some((ref) => active.has(ref)))
+    .filter((item) => item.holds.length && published.has(item.id))
     .map((item) => ({ id: item.id, holds: item.holds }));
   return {
     source: {

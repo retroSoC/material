@@ -22,6 +22,7 @@
 | [B01](../editorial/reviews/tiny-shuttle-records.json) | [19](../editorial/history/000019.json) | 15 | 0 | 10 | 5 | 12 | 451 |
 | [B02](../editorial/reviews/tiny-multi-process.json) | [20](../editorial/history/000020.json) | 13 | 0 | 12 | 0 | 15 | 438 |
 | [B03](../editorial/reviews/tiny-fall-shuttles.json) | [21](../editorial/history/000021.json) | 13 | 0 | 10 | 3 | 23 | 425 |
+| [C01](../editorial/reviews/asian-contributors.json) | [22](../editorial/history/000022.json) | 17 | 13 | 0 | 0 | 15 | 408 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -184,3 +185,11 @@
 - 第 169–178 行。按[官方批次表](https://tinytapeout.com/chips/)逐一核对十个项目目录及对应的 JSON 索引。CI-2612 的两批分开计数。w.s Run #3 下六批中，五批于 12 月 7 日截止，TTGF26g 当天开放，12 月 11 日截止。
 - 第 1709、1718、1724 行。区分 IHP、SkyWater 和 BOAT 三条项目方公告与实际征集日期。TTIHP26b 原帖与当前总表的交付预估有变动，只采信一致的 9 月 21 日截止与 123 个项目。[BOAT 目录](https://tinytapeout.com/chips/ttboat26/)记录 39 个设计。
 - 统计观察日为 2026-12-25。本批核对 10 个子批次与 4 个承载班车。设计数按子批次记录，承载班车不另计。
+
+## C01　亚洲人物与组织（1/2）
+
+校样 f995b502 核对了 23 个出处。
+
+- 第 1966–1970 行。核对 [ECOS 测试报告](https://openecos.com/en/news/20260922_1st_55nm_tapeout_results)、[FSiC 议程](https://wiki.f-si.org/index.php?title=FSiC2025)与论文。ECOS、一生一芯、iEDA、ChatEDA 和 RTLLM 复用既有条目，后两项按各自论文分开。未把同名 GitHub 账号当作 ECOS 官方组织。
+- 第 1971–1979 行。核对机构官网与讲者资料。[F-Si 讲者页](https://wiki.f-si.org/index.php?title=Porting_software_to_hardware_using_XLS_and_open_source_PDKs)交叉链接了 Johan Euphrosine 的公开账号。[印度政府报告](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353332&lang=1&reg=3)中的 362 份设计是投稿量。仅能确认机构贡献的条目不附未经核实的账号别名。
+- 第 1980–1982 行。TapeLoop 与脑电放大器按作者说明归因。南京大学与合作单位依据[论文署名](https://arxiv.org/html/2612.35488v1)。本批只发布可追溯的贡献，三值逻辑展示计划、低温控制芯片准备投片和 UART 版图结果各自保留原有进度。

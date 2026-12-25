@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { history, replay } from '../tools/editorial/history';
+import { history, issue, replay } from '../tools/editorial/history';
 import { inventory } from '../tools/release/audit';
 import { backlog, loadPlan } from '../tools/editorial/backlog';
 
@@ -33,6 +33,29 @@ test('freeze the original complement and keep the plan independent of later draf
     for (const r of b.rows) {
       if (r.issues.some((id) => blocked.has(id))) expect(b.id.startsWith('E')).toBe(true);
     }
+});
+
+test('a shared project does not publish an index row before its own review or after withdrawal', () => {
+  const index = log.findIndex(
+    (item) => item.action.kind === 'publish' &&
+      item.action.batches.some((b) => b.snapshot.name === 'asian-contributors'),
+  );
+  expect(index).toBeGreaterThan(0);
+  const edition = replay(log.slice(0, index + 1));
+  const links = (report: ReturnType<typeof inventory>) =>
+    report.destinations.find((row) => row.start === 1968)!.targets[0].publishedRefs;
+  expect(links(launch)).toEqual([]);
+  expect(links(inventory('.', edition))).toEqual(['ysyx']);
+  const withdrawal = issue(edition.last, {
+    kind: 'withdraw',
+    target: 'yuchi-miao',
+    editor: 'Test editor',
+    reason: 'Check a shared project after withdrawing the index batch.',
+  });
+  const after = replay([...log.slice(0, index + 1), withdrawal]);
+  expect(after.active.has('asian-contributors')).toBe(false);
+  expect(after.data.entities.some((row) => row.id === 'ysyx')).toBe(true);
+  expect(links(inventory('.', after))).toEqual([]);
 });
 
 test('a batch cannot duplicate or drop a row, take launch records or separate a shared target', () => {

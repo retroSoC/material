@@ -1,30 +1,11 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parse } from 'yaml';
-import { z } from 'zod';
-import { read, slug } from './batch';
+import { loadPlan, planSchema } from './plan';
 import { history, replay } from './history';
 import { inventory } from '../release/audit';
 
-const starts = z.array(z.int().positive()).nonempty();
-const planSchema = z.strictObject({
-  source: z.string().regex(/^[0-9a-f]{40}$/),
-  launch: starts.length(36),
-  plan: z
-    .array(
-      z.strictObject({
-        id: z.string().regex(/^[A-E]\d{2}$/),
-        name: z.string().trim().min(1),
-        batch: slug.optional(),
-        starts,
-      }),
-    )
-    .nonempty(),
-});
-export function loadPlan(root: string) {
-  return planSchema.parse(parse(read(join(root, 'editorial/backlog.yaml'))));
-}
+export { loadPlan };
 
 export function backlog(input: ReturnType<typeof loadPlan>, report: ReturnType<typeof inventory>) {
   const plan = planSchema.parse(input);

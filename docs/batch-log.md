@@ -13,6 +13,7 @@
 | [A07](../editorial/reviews/shuttle-expansion.json) | [10](../editorial/history/000010.json) | 18 | 3 | 12 | 8 | 11 | 572 |
 | [A08](../editorial/reviews/open-ic-education.json) | [11](../editorial/history/000011.json) | 16 | 4 | 9 | 3 | 9 | 556 |
 | [A09](../editorial/reviews/campus-silicon.json) | [12](../editorial/history/000012.json) | 15 | 5 | 9 | 6 | 12 | 541 |
+| [A10](../editorial/reviews/design-workshops.json) | [13](../editorial/history/000013.json) | 15 | 3 | 7 | 6 | 9 | 526 |
 
 ## A01　早期开源 EDA 工具与验证
 
@@ -102,3 +103,11 @@
 - 第 78、121、124、1322、1814 行。[DTU 工作坊](https://www.compute.dtu.dk/newsarchive/2025/02/great-interest-in-a-four-hour-chip-design-workshop)与[2026 年流片报告](https://wiki.f-si.org/images/6/65/Student-tapeout-fsic2026.pdf)分别记录。13 周是课程长度，报告中 100 颗封装芯片对应制造报价。
 - 第 1066、1090、1093、1385 行。康奈尔项目按研究目标描述，智利首颗的说法归因于 RISC-V International。未推算回片年份。LADIB 按校方预告记录课程计划。
 - 第 1179 行。RISS 直连返回浏览器验证页，改用韩国国会图书馆馆藏条目 64 核对作者、标题、学位和月份。未将暂未复核的全文结论或流片状态写入页面。
+
+## A10　课程、竞赛与教学芯片 · 2026（3/4）
+
+校样 b7f1f5d0 核对了 13 个出处。
+
+- 第 86、117、1892、1895、1898 行依据 [LACSS 报告](https://www.tinytapeout.com/news/ieee-lacss-2026/)和两个署名账号的公开原帖合并为同一场活动。41 人完成设计，未推断制造交付数量。
+- 第 129、130、1607、1903 行。[巴塞罗那活动](https://tinytapeout.com/news/bsc-workshop/)发生在 10 月，报道刊于 11 月。[危地马拉活动](https://tinytapeout.com/news/ieee-guatemala/)区分 40 名学生与 39 份提交。
+- 第 131、137、138、1683、1689、1694 行。[VGA 论文](https://arxiv.org/abs/2601.13815)的 8 个设计属于流片准备成果。[慕尼黑课程](https://aemy.cs.hm.edu/2026/04/20/design-your-chip-2026.html)分列 15 个小组、14 组版图和 5 份流片提交。[谢菲尔德报道](https://sheffield.ac.uk/eee/news/largest-uk-tiny-tapeout-workshop-university-sheffield-brings-hands-chip-design-120-students)采用发文日期。

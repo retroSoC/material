@@ -649,3 +649,30 @@
     zh: "LADIB 通过短期密集课程教授数字集成电路的设计和实现。"
     en: "LADIB is an intensive program on digital integrated circuit design and implementation."
   sources: ["galileo-ladib"]
+
+- id: design-your-chip
+  kind: "project"
+  name: {"zh":"慕尼黑芯片设计实践课","en":"Design Your Chip in Munich"}
+  aliases: ["Design Your Chip", "AEMY", "Hochschule München"]
+  intro:
+    zh: "慕尼黑应用科技大学的 AEMY 团队开设集中课程，学生在两周内完成电路设计、测试与物理实现。"
+    en: "The AEMY group at Hochschule München ran a two-week intensive course covering design, testing and physical implementation."
+  sources: ["aemy-report"]
+
+- id: browser-vga-lab
+  kind: "project"
+  name: {"zh":"浏览器端 VGA 芯片设计实验","en":"Browser-based VGA chip design lab"}
+  aliases: ["Prompt coding", "VGA lab", "RPTU"]
+  intro:
+    zh: "RPTU 与 Tiny Tapeout 的研究者把对话助手接入浏览器，帮助初学者把想法转成可验证的硬件描述。"
+    en: "Researchers at RPTU and Tiny Tapeout added a conversational assistant to a browser workflow to help beginners turn ideas into hardware descriptions."
+  sources: ["rptu-paper", "rptu-vga-paper"]
+
+- id: lacss-workshop
+  kind: "project"
+  name: {"zh":"LACSS 巴拿马芯片设计工作坊","en":"LACSS chip design workshop in Panama"}
+  aliases: ["IEEE LACSS 2026", "Panama City"]
+  intro:
+    zh: "Pat Deegan 在巴拿马城主持为期两天的 Tiny Tapeout 工作坊，参与者来自八个拉丁美洲国家。"
+    en: "Pat Deegan led a two-day Tiny Tapeout workshop in Panama City for participants from eight Latin American countries."
+  sources: ["lacss-report", "lacss-day-one", "lacss-followup"]

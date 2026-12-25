@@ -1272,3 +1272,86 @@
     en: "Martin Schoeberl reported at FSiC that students used LibreLane and SKY130 to complete an RTL-to-GDSII flow in a 13-week course."
   sources: ["dtu-course-slides", "dtu-project"]
   milestone: true
+
+- id: rptu-teaching
+  on: "2026-01-20"
+  kind: "release"
+  entity: "browser-vga-lab"
+  topics: ["education", "eda"]
+  related: ["tiny-platform"]
+  title: {"zh":"研究团队公布高中生 VGA 设计实验","en":"Researchers report a VGA design study with high school students"}
+  summary:
+    zh: "论文作者介绍了 18 名学生在 90 分钟内完成 8 个 130 nm VGA 电路设计的过程。日期取论文提交日。"
+    en: "The authors report eight 130 nm VGA designs by 18 students in a 90-minute session. The date marks the paper submission."
+  sources: ["rptu-paper"]
+
+- id: munich-course
+  on: "2026-02-09"
+  kind: "results"
+  entity: "design-your-chip"
+  topics: ["education", "eda"]
+  title: {"zh":"慕尼黑开设两周全日制芯片设计课","en":"Munich hosts a two-week intensive chip design course"}
+  summary:
+    zh: "76 名学生组成 15 个小组，14 个小组完成可制造的 GDS 版图。"
+    en: "The 76 students formed 15 groups, of which 14 completed fabrication-ready GDS layouts."
+  sources: ["aemy-report"]
+  end: "2026-02-20"
+
+- id: munich-submission
+  on: "2026-03"
+  kind: "results"
+  entity: "design-your-chip"
+  topics: ["education", "fabrication"]
+  related: ["sg13g2"]
+  title: {"zh":"慕尼黑课程的五个项目提交流片","en":"Five Munich course projects submitted for fabrication"}
+  summary:
+    zh: "课程团队报告，截至 3 月底已有五项设计提交，采用 IHP SG13G2 工艺。"
+    en: "The course team reports five submissions targeting IHP SG13G2 by the end of March."
+  sources: ["aemy-report"]
+
+- id: sheffield-workshop
+  on: "2026-05-05"
+  kind: "release"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"谢菲尔德大学报告跨校芯片设计工作坊成果","en":"Sheffield reports results of a multi-university chip workshop"}
+  summary:
+    zh: "校方报道，来自十所英国大学的 120 多名学生参加了活动。这里记录校方发文日期，活动的确切日期未标明。"
+    en: "The university reported participation by more than 120 students from ten UK universities. The date is the publication date. The exact workshop day was unspecified."
+  sources: ["sheffield-report"]
+
+- id: lacss-panama
+  on: "2026-10-01"
+  kind: "results"
+  entity: "lacss-workshop"
+  topics: ["education", "community"]
+  related: ["tiny-platform"]
+  title: {"zh":"巴拿马城举办 LACSS 芯片设计工作坊","en":"Panama City hosts an LACSS chip workshop"}
+  summary:
+    zh: "主办方报告，来自八个国家的 41 名参与者全部完成了设计。"
+    en: "The organizers reported that all 41 participants from eight countries finished their designs."
+  sources: ["lacss-report", "lacss-day-one", "lacss-followup"]
+  end: "2026-10-02"
+
+- id: bsc-workshop
+  on: "2026-10-30"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education"]
+  title: {"zh":"加泰罗尼亚理工大学举办设计工作坊","en":"Chip design workshop takes place at UPC"}
+  summary:
+    zh: "巴塞罗那超级计算中心与市议会合作组织活动，共有 64 人参加。"
+    en: "The Barcelona Supercomputing Center and the city council organized the event for 64 participants."
+  sources: ["bsc-report"]
+
+- id: guatemala-workshop
+  on: "2026-11-10"
+  kind: "results"
+  entity: "tiny-platform"
+  topics: ["education", "community"]
+  title: {"zh":"IEEE 危地马拉工作坊收到 39 份提交","en":"IEEE Guatemala workshop records 39 submissions"}
+  summary:
+    zh: "40 名学生参加了两天的活动。主办方记录的是 39 份流片提交，芯片交付数量未披露。"
+    en: "Forty students attended the two-day event. The organizers counted 39 tapeout submissions and reported no delivery count."
+  sources: ["guatemala-report"]
+  end: "2026-11-11"

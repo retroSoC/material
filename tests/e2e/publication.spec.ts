@@ -107,6 +107,45 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     }
 
     // Break one draft, then release an unrelated one. Its approved peer stays live.
+    // Work exclusively against the disposable reviewed edition. No issue is sent.
+    await page.goto(host + '/zh/resources/');
+    await page.locator('#watch-project').selectOption('tiny-tapeout');
+    await page.locator('#watch-form button').click();
+    await expect(page.locator('#watch-items a')).toHaveCount(1);
+    await page.locator('#watch-topic').selectOption('pdk');
+    await page.locator('#watch-form button').click();
+    await expect(page.locator('#watch-rules button')).toHaveCount(2);
+    await expect(page.locator('#watch-items a')).toHaveCount(1);
+    const exportFile = page.waitForEvent('download');
+    await page.locator('#watch-export').click();
+    const saved = JSON.parse(read(await (await exportFile).path()));
+    expect(Object.keys(saved)).toEqual(['version', 'rules']);
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.locator('#watch-clear').click();
+    await expect(page.locator('#watch-rules button')).toHaveCount(0);
+    await page.locator('#watch-file').setInputFiles({
+      name: 'subscriptions.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(saved)),
+    });
+    await expect(page.locator('#watch-rules button')).toHaveCount(2);
+    await page.goto(host + '/en/resources/');
+    await expect(page.locator('#watch-items a')).toHaveCount(1);
+    await expect(page.locator('#watch-summary')).toContainText('0 changes');
+    const endpoint = host + '/api/v1/editions.json';
+    await page.route(endpoint, (route) => route.abort());
+    await page.reload();
+    await expect(page.locator('#watch-sync')).toContainText('last sync v1');
+    await expect(page.locator('#watch-items a')).toHaveCount(0);
+    await page.unroute(endpoint);
+    await page.goto(host + '/en/events/tt01-opens/');
+    await page.locator('#correction summary').click();
+    await page.locator('#correct-note').fill('Please check the date.');
+    await page.locator('#correct-url').fill('https://example.org/updated');
+    await page.locator('#correction form button').click();
+    await expect(page.locator('#correct-result textarea')).toHaveValue(/tt01-opens · v1/);
+    await expect(page.locator('#correct-result textarea')).toHaveValue(/tt01-launch/);
+    await expect(page.locator('#correct-result a')).toHaveAttribute('href', 'https://github.com/retroSoC/material/issues/new');
+    await page.locator('#correct-note').fill('Revised note');
+    await expect(page.locator('#correct-result')).toBeHidden();
     const old = read(file('en/wiki/tiny-tapeout/index.html'));
     unlinkSync(f.path('content/wiki/tiny-tapeout/en.md'));
     f.change('data/metrics.yaml', 'value: 152', 'value: 9876');
@@ -116,7 +155,19 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.change('site/src/lib/illustration.ts', "'TT10'", "'TT10 proposal'");
     f.decide('retrosoc');
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
-    expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old);
+    // Only the edition pinned in the correction form changes on this page.
+    expect(old).toContain('data-edition="1"');
+    expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old.replace('data-edition="1"', 'data-edition="2"'));
+    // The open v1 page may not label a suggestion as v2, even when IDs and URLs still match.
+    await page.locator('#correction form button').click();
+    await expect(page.locator('#correct-status')).toContainText('Refresh');
+    await expect(page.locator('#correct-result')).toBeHidden();
+    await page.goto(host + '/en/events/tt01-opens/');
+    await page.locator('#correction summary').click();
+    await page.locator('#correct-note').fill('Checked on the new page.');
+    await page.locator('#correct-url').fill('https://example.org/updated');
+    await page.locator('#correction form button').click();
+    await expect(page.locator('#correct-result textarea')).toHaveValue(/tt01-opens · v2/);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
     expect(manifest().pages.length).toBe(48);
     for (const lang of ['zh', 'en']) {
@@ -135,6 +186,20 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     });
     expect(manifest().pages.length).toBe(28);
     expect(manifest().revision).toBe(3);
+    await page.goto(host + '/en/resources/');
+    await expect(page.locator('#watch-items')).toContainText('Withdrawn');
+    await expect(page.locator('#watch-items a')).toHaveCount(0);
+    await page.goto(host + '/zh/resources/');
+    await expect(page.locator('#watch-items')).toContainText('已撤回');
+    await page.locator('#watch-read').click();
+    await expect(page.locator('#watch-items')).toBeEmpty();
+    await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({
+      rules: [{project:'tiny-tapeout',topic:''}], baseline: {revision:3,seen:{},updates:{}},
+    })), 'material:' + base + ':following:1');
+    await page.reload();
+    await expect(page.locator('#watch-form button')).toBeEnabled();
+    await expect(page.locator('#watch-sync')).toContainText('v3');
+    await expect(page.locator('#watch-rules button')).toHaveCount(0);
     expect(existsSync(file('api/v1/editions/2/archive.json'))).toBe(false);
     expect(existsSync(file('api/v1/records/events/tt01-opens.json'))).toBe(false);
     expect(JSON.parse(read(file('api/v1/changes/2-3.json'))).removed).toContain('events/tt01-opens');

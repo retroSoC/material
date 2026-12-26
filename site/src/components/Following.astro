@@ -1,0 +1,72 @@
+---
+import { createHash } from 'node:crypto';
+import type { Language } from '../../../schemas/archive';
+import { archive } from '../lib/catalog';
+import { topicNames } from '../lib/i18n';
+import { publicRevision } from '../lib/edition';
+import { feedItems } from '../lib/follows';
+import Icon from './Icon';
+const { lang } = Astro.props as { lang: Language };
+const zh = lang === 'zh';
+const items = feedItems(archive, lang, (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'));
+const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b) => a.name[lang].localeCompare(b.name[lang],lang));
+---
+<section id="following" data-pagefind-ignore data-revision={publicRevision} data-items={JSON.stringify(items)}>
+  <div class="watch-heading">
+    <h2><Icon name="feed"/>{zh?'我的关注':'Following'}</h2>
+    <small id="watch-sync" role="status"></small>
+  </div>
+  <p>{zh?'选择项目或主题，也可以组合筛选。':'Follow a project, a topic or both.'} {publicRevision
+    ? (zh?'偏好仅保存在当前浏览器，中英文共用。':'Preferences stay in this browser and work in both languages.')
+    : (zh?'预览时刷新页面会清空选择。':'Preview selections reset on reload.')}</p>
+  <form id="watch-form">
+    <label>{zh?'项目':'Project'}
+      <select id="watch-project"><option value="">{zh?'所有项目':'All projects'}</option>
+        {projects.map((e)=><option value={e.id}>{e.name[lang]}</option>)}
+      </select>
+    </label>
+    <label>{zh?'技术分类':'Topic'}
+      <select id="watch-topic"><option value="">{zh?'所有分类':'All topics'}</option>
+        {Object.entries(topicNames).map(([id,name])=><option value={id}>{name[lang]}</option>)}
+      </select>
+    </label>
+    <button class="save" type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
+  </form>
+  <div id="watch-rules"></div>
+  <div class="watch-bar">
+    <span id="watch-summary" role="status"></span>
+    <button id="watch-read" hidden>{zh?'标记已读':'Mark read'}</button>
+    <button id="watch-export">{zh?'导出':'Export'}</button>
+    <button id="watch-import">{zh?'导入':'Import'}</button>
+    <input id="watch-file" type="file" accept=".json,application/json" hidden />
+    <button id="watch-clear">{zh?'清空':'Clear all'}</button>
+  </div>
+  <ul id="watch-items"></ul>
+  <button id="watch-more" hidden>{zh?'显示更多':'Show more'}</button>
+</section>
+<script>
+  import { startFollowing } from '../lib/following-ui';
+  startFollowing();
+</script>
+<style>
+  section {background: #f3f8f5;border:1px solid #cfdfd6; border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:30px}
+  h2,.watch-heading,.watch-bar,#watch-rules {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  .watch-heading {justify-content:space-between}
+  small {font:500 12px/1.6 var(--mono);color:var(--green)}
+  p {margin:10px 0 20px;color:var(--muted);line-height:1.75;font-size:15px}
+  form {display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
+  label {min-width:0;font-size:13px;font-weight:700}
+  select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:6px;font-size:14px}
+  button, #watch-rules :global(button) {font-size:13px;font-weight:700;color:var(--green);background:transparent;border:none;cursor:pointer;padding:6px 2px}
+  button:hover {text-decoration:underline}
+  button:disabled {opacity:.5;cursor:default}
+  button.save {height:44px;padding:0 24px;background:var(--green);color:white;border-radius:8px;font-size:14px}
+  #watch-rules:not(:empty) {margin-top:18px}
+  #watch-rules :global(button) {border:1px solid #bed6c7;background:white;border-radius:20px;padding:7px 14px;text-align:left;overflow-wrap:anywhere}
+  .watch-bar {gap:16px;margin-top:14px;font-size:13px;color:var(--muted)}
+  #watch-summary {margin-right:auto}
+  ul {list-style:none;padding:0;margin:0}
+  ul :global(li){display:flex;align-items:baseline;gap:16px;border-top:1px solid #d6e4db;padding:13px 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+  ul :global(span){font:500 12px/1.6 var(--mono);color:var(--green);min-width:90px}
+  @media(max-width:680px){form{grid-template-columns:1fr;gap:10px}.watch-bar{gap:12px}#watch-summary{width:100%}ul :global(li){display:grid;gap:3px}}
+</style>

@@ -45,7 +45,7 @@ function render(root: string, stage: string, edition: Edition) {
   }
   write(
     join(stage, 'site/src/lib/edition.ts'),
-    'export const published = true;\nexport const publicOrigin = ' +
+    'export const published = true;\nexport const publicRevision = ' + edition.last!.sequence + ';\nexport const publicOrigin = ' +
       JSON.stringify(siteAddress().origin) +
       ';\n',
   );

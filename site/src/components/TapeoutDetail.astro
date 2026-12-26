@@ -9,6 +9,7 @@ import ReportList from './ReportList.astro';
 import SourceList from './SourceList.astro';
 import Section from './Section.astro';
 import Icon from './Icon';
+import Correction from './Correction.astro';
 import RunStatus from './RunStatus.astro';
 import '../styles/tapeouts.css';
 
@@ -65,6 +66,7 @@ const call=run.call;
       <Section icon="source" title={zh?'批次来源':'Shuttle sources'} more={zh?'等级说明':'Grades'} href={href(lang,'sources')}>
         <SourceList items={sources.map(source)} {lang}/>
       </Section>
+      <Correction {id} {lang} group="tapeouts" refs={run.sources}/>
     </aside>
   </div>
 </article>

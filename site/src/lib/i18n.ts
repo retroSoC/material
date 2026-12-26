@@ -10,6 +10,7 @@ export const nav = {
   wiki: { zh: '百科', en: 'Wiki' },
   landscape: { zh: '全景', en: 'Landscape' },
   tapeouts: { zh: '流片', en: 'Tapeouts' },
+  atlas: { zh: '地图', en: 'Atlas' },
   statistics: { zh: '统计', en: 'Stats' },
   sources: { zh: '来源', en: 'Sources' },
 };

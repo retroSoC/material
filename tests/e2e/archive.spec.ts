@@ -50,7 +50,7 @@ test('month precision and cancellation are preserved in both languages', async (
 
 test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
   const { entities, events, news, tapeouts } = loadArchive();
-  const expected = 2 * (9 + entities.length + events.length + news.length + tapeouts.length);
+  const expected = 2 * (10 + entities.length + events.length + news.length + tapeouts.length);
   // Budget for every route on each device as the bilingual collection grows.
   test.setTimeout(Math.max(120_000, expected * 250));
   const visited = new Set<string>();

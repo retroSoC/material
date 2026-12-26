@@ -56,7 +56,8 @@ const Content = story && (await render(story)).Content;
       {entity && <div class="aliases">{entity.aliases.filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
       {event && <div class="aliases">
         {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
-        {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}
+        {place && (place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
+          <span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>)}
         {event.topics?.map(topic=><a href={href(lang,'timeline')+'?topic='+topic}>{topicNames[topic][lang]}</a>)}
       </div>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">

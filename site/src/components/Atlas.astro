@@ -1,0 +1,161 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, source, project } from '../lib/catalog';
+import { href, regionRoles, topicNames, grades } from '../lib/i18n';
+import { locate, groupEvents, intensity } from '../lib/atlas';
+import shapes from '../lib/atlas-geometry';
+import Icon from './Icon';
+import EventDate from './EventDate.astro';
+import '../styles/atlas.css';
+
+const {lang} = Astro.props as {lang: Language};
+const zh = lang === 'zh';
+const items = locate(archive);
+const total = archive.events.length;
+const { counts } = groupEvents(items.map(i=>i.point),{year:'',topic:'',role:'',region:''});
+const countries = [...counts.keys()].map(code=>{
+  const name = items.find(i=>i.point.region===code)!.place.name[lang];
+  const shape = shapes[code as keyof typeof shapes];
+  return {code, name, shape, count:counts.get(code)!};
+}).sort((a,b)=>b.count-a.count || a.code.localeCompare(b.code));
+const years = [...new Set(archive.events.map(e=>e.on.slice(0,4)))].sort().reverse();
+const roles = Object.keys(regionRoles) as (keyof typeof regionRoles)[];
+const topics = Object.entries(topicNames);
+const unplaced = total-items.length;
+const percentage = total ? (100*items.length/total).toFixed(1)+'%' : '—';
+const europe = countries.filter(c=>c.shape?.europe);
+const euroCount = europe.reduce((n,c)=>n+c.count,0);
+// Leader endpoints are layout positions in the viewport. The geographic ends
+// come from the base map's country label points, never event coordinates.
+const labels: Record<string,number[]> = {
+  ca:[18,12], us:[11,40], pa:[24,71], cn:[89,24], in:[67,64], au:[80,90],
+  gb:[20,16], dk:[49,10], lv:[82,15], de:[81,46], si:[82,80], fr:[14,46], pt:[12,80], es:[42,88],
+};
+const views = [
+  {id:'world', box:[0,3,360,148], pins:countries.filter(c=>!c.shape?.europe)},
+  {id:'europe', box:[157,24,66,32], pins:europe},
+];
+const key = zh?'国家和地区':'Countries & regions';
+---
+<div class="atlas">
+  <header class="page-heading">
+    <div><h1>{zh?'全球生态地图':'Global atlas'}</h1>
+      <p>{zh?'按活动举办地或机构所在地查找开源芯片事件。':'Explore open silicon events by venue or institution location.'}</p>
+    </div>
+    <div class="browse-actions"><button data-share class="outline interactive" type="button">
+      <Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span>
+    </button></div>
+  </header>
+  <div class="atlas-overview">
+    <strong data-coverage-count>{items.length} / {total}</strong>
+    <span>{zh?'个事件有国家记录':'events with a country'} · {percentage}</span>
+    <span>{countries.length} {zh?'个国家或地区':'countries or regions'}</span>
+    {unplaced>0 && <a href={href(lang,'timeline')+'?region=unknown'}>{unplaced} {zh?'个事件地点未知':'events without a location'} ↗</a>}
+  </div>
+  <form class="atlas-filters interactive" aria-label={zh?'筛选地图':'Filter map'}>
+    <label>{zh?'地点类型':'Location type'}<select name="role">
+      <option value="">{zh?'全部类型':'All types'}</option>
+      {roles.map(k=><option value={k}>{regionRoles[k][lang]} ({items.filter(i=>i.point.role===k).length})</option>)}
+    </select></label>
+    <label>{zh?'起始年份':'Start year'}<select name="year">
+      <option value="">{zh?'全部年份':'All years'}</option>
+      {years.map(y=><option value={y}>{y}</option>)}
+    </select></label>
+    <label>{zh?'技术主题':'Topic'}<select name="topic">
+      <option value="">{zh?'全部主题':'All topics'}</option>
+      {topics.map(([k,label])=><option value={k}>{label[lang]}</option>)}
+    </select></label>
+    <label>{key}<select name="region">
+      <option value="">{zh?'全部地区':'All regions'}</option>
+      {countries.map(c=><option value={c.code}>{c.name}</option>)}
+    </select></label>
+    <button type="reset">{zh?'重置':'Reset'}</button>
+  </form>
+  <div class="atlas-grid">
+    <section class="atlas-map" aria-label={zh?'按国家统计的事件分布':'Events by country'}>
+      <div class="atlas-toolbar">
+        <div class="atlas-zoom interactive">
+          <button type="button" data-view="world" aria-pressed="true">{zh?'全球':'World'}</button>
+          {europe.length>0 && <button type="button" data-view="europe" aria-pressed="false">{zh?'放大欧洲':'Europe detail'}</button>}
+        </div>
+        <a href="#atlas-results" data-map-total>{items.length} {zh?'个事件':'events'} ↓</a>
+      </div>
+      <div class="atlas-canvas">
+        <svg class="atlas-earth" viewBox="0 3 360 148" preserveAspectRatio="none" aria-hidden="true">
+          <g class="graticule">
+            {Array.from({length:11},(_,i)=><path d={'M'+(i+1)*30+' 0v180'}/>)}
+            {[30,60,90,120,150].map(y=><path d={'M0 '+y+'h360'}/>)}
+          </g>
+          {Object.entries(shapes).map(([code,s])=>
+            <path class="atlas-land" data-country={code} d={s.path} fill-rule="evenodd"
+              data-level={intensity(counts.get(code)??0)}><title>{code.toUpperCase()}</title></path>)}
+        </svg>
+        {views.map(({id,box,pins})=><div class="atlas-overlay" data-overlay={id} data-box={box.join(' ')} hidden={id!=='world'}>
+          <svg viewBox={box.join(' ')} preserveAspectRatio="none" aria-hidden="true">
+            {pins.map(({code,shape})=>{
+              if(!shape || !labels[code]) return null;
+              const [x,y]=shape.point;
+              const [left,top]=labels[code];
+              return <g data-leader={code}>
+                <line x1={x} y1={y} x2={box[0]+box[2]*left/100} y2={box[1]+box[3]*top/100}/>
+                <circle cx={x} cy={y} r={id==='world'?1.4:0.32}/>
+              </g>;
+            })}
+            {id==='world' && euroCount>0 && <line data-leader="europe" x1="188" y1="39" x2="158.4" y2="22.24"/>}
+          </svg>
+          {pins.filter(c=>c.shape && labels[c.code]).map(c=>
+            <button type="button" class="map-pin" style={'left:'+labels[c.code][0]+'%;top:'+labels[c.code][1]+'%'}
+              data-region={c.code} data-label={c.name} title={c.name} aria-pressed="false">
+              <span>{c.code.toUpperCase()}</span><b>{c.count}</b>
+            </button>)}
+          {id==='world' && euroCount>0 &&
+            <button type="button" class="map-pin map-cluster interactive" data-cluster>
+              {zh?'欧洲':'Europe'} <b>{euroCount}</b> ＋
+            </button>}
+        </div>)}
+      </div>
+      <div class="atlas-key">
+        <span>{zh?'事件数':'Events'}</span>
+        {[(zh?'数据不足':'Insufficient data'),'1','2–3','4+'].map((label,i)=><span><i data-level={i}/>{label}</span>)}
+      </div>
+      <p class="atlas-foot">{zh?'标记指向国家，颜色只表示本站收录量。欧洲放大只改变视野。':'Markers indicate countries. Colour shows archive counts. Europe detail only changes the view.'}
+        <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
+      </p>
+    </section>
+    <section class="atlas-side" aria-label={key}>
+      <h2>{key} <span data-region-count>{countries.length}</span></h2>
+      <div class="atlas-list">
+        {countries.map(c=><button type="button" data-region={c.code} data-label={c.name} data-europe={String(c.shape?.europe??false)} aria-pressed="false">
+          <span class="atlas-code">{c.code.toUpperCase()}</span>{c.name}
+          <i aria-hidden="true" style={'--width:'+100*c.count/countries[0].count+'%'}/><b>{c.count}</b>
+        </button>)}
+      </div>
+    </section>
+  </div>
+  <section class="atlas-records" id="atlas-results" tabindex="-1">
+    <div class="atlas-subhead">
+      <h2 aria-live="polite" data-results>{zh?'关联事件':'Matching events'} · {items.length}</h2>
+      <a href={href(lang,'statistics')}>{zh?'查看统计':'Statistics'} ↗</a>
+    </div>
+    <p class="atlas-empty" hidden={!!items.length}>{zh?'数据不足，当前范围没有已核实地点的事件。':'Insufficient data for this selection.'}
+      <button type="button" class="interactive">{zh?'清除筛选':'Clear filters'}</button></p>
+    <ul>
+      {items.map(({event,place,point})=><li data-atlas-row={JSON.stringify(point)}>
+        <div class="atlas-where"><strong>{place.name[lang]}</strong><span>{regionRoles[place.role][lang]}</span></div>
+        <div class="atlas-story">
+          <div><EventDate on={event.on} end={event.end} {lang} compact/> · {project(event.entity).name[lang]}</div>
+          <a id={'atlas-'+event.id} class="atlas-event" href={href(lang,'events/'+event.id)}>{event.title[lang]}</a>
+        </div>
+        <div class="atlas-evidence">{place.sources.map(id=><a href={source(id).url} target="_blank" rel="noopener noreferrer" title={source(id).name[lang]}>
+          <span class="grade" aria-label={grades[source(id).grade][lang]}>{source(id).grade}</span>{source(id).author} ↗</a>)}</div>
+      </li>)}
+    </ul>
+  </section>
+  <details class="atlas-method">
+    <summary>{zh?'数据来源与解读':'Sources and interpretation'}</summary>
+    <p>{zh?'每个事件按起始年和已核实的地点类型计一次。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。':
+      'Each event counts once, by start year and documented location type. An institution address does not establish a manufacturing site. Gaps reflect limited coverage and say nothing about local industry size or activity.'}</p>
+    <p>{zh?'原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。':'The original continent notes contain qualitative observations. These do not affect the counts or colours.'}
+      <a href="https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md#L183-L199">{zh?'查阅原始说明':'Read the original notes'} ↗</a></p>
+  </details>
+</div>

@@ -2,18 +2,28 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { archiveSchema } from '../../schemas/archive';
-import { digest, hash, slug } from '../editorial/batch';
-import { groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, type Group } from './contract';
+import { digest, groups, hash, slug } from '../editorial/batch';
+import { validateArchive } from '../archive';
+import { catalog, groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, type Group } from './contract';
 import { bucketPath, fingerprint } from './files';
 
 const fileInfo = z.strictObject({ bytes: z.int().positive(), sha256: hash });
 type Info = z.infer<typeof fileInfo>;
 const version = z.int().positive();
 const header = z.object({ schemaVersion: z.literal(schemaVersion), revision: version });
-const rootSchema = header.extend({ manifest: fileInfo, available: z.tuple([version]) });
+const rootSchema = header.extend({
+  manifest: fileInfo, available: z.tuple([version]),
+  superseded: z.strictObject({ first: z.literal(1), last: version, replacement: version }).nullable(),
+}).strict();
 const manifestSchema = header.extend({
+  updatedAt: stamp.shape.updatedAt,
   counts: z.record(groupSchema, z.int().nonnegative()), total: z.int().nonnegative(),
   contentHash: hash, files: z.record(z.string(), fileInfo),
+}).strict();
+const count = z.int().nonnegative();
+const archive = archiveSchema.extend({
+  ...stamp.shape, totals: z.strictObject({ pages: count, entities: count, events: count, news: count }),
+  wiki: z.record(slug, wikiText), versions: z.record(slug, stamp),
 });
 const bucketSchema = header.extend({ records: z.record(z.string(), fileInfo) });
 const recordSchema = header.extend({
@@ -42,9 +52,14 @@ export function openDataset(api: string, expected: number) {
   const revision = version.parse(expected);
   if (root.revision !== revision || root.available[0] !== revision)
     throw new Error('Stale or unavailable edition. Current catalog reports v' + root.revision);
+  if (revision === 1 ? root.superseded !== null :
+      root.superseded?.last !== revision - 1 || root.superseded.replacement !== revision)
+    throw new Error('Invalid superseded range');
   const prefix = 'editions/' + revision + '/';
   const manifest = manifestSchema.parse(read(prefix + 'manifest.json', root.manifest));
   if (manifest.revision !== revision) throw new Error('Mixed edition manifest');
+  if (groups.reduce((sum, group) => sum + manifest.counts[group], 0) !== manifest.total)
+    throw new Error('Inconsistent edition total');
   function checked(path: string, info?: Info) {
     if (!info) throw new Error('Unavailable in v' + revision + ': ' + path);
     const value = read(path, info);
@@ -79,9 +94,19 @@ export function openDataset(api: string, expected: number) {
   function snapshot() {
     const path = prefix + 'archive.json';
     if (!manifest.files[path]) throw new Error('Missing snapshot');
-    const snapshot = read(path, manifest.files[path]);
-    if (z.object({ revision: version }).parse(snapshot).revision !== revision)
+    const snapshot = archive.parse(read(path, manifest.files[path]));
+    const { wiki, versions, totals, updatedAt, revision: number, ...rows } = snapshot;
+    if (number !== revision || updatedAt !== manifest.updatedAt)
       throw new Error('Mixed edition snapshot');
+    const data = validateArchive(rows);
+    const entries = catalog({ data, wiki });
+    if (data.sources.some((s) => s.verification !== 'checked') ||
+        groups.some((g) => data[g].length !== manifest.counts[g] || data[g].some(({ id }) =>
+          !Object.hasOwn(versions, id) || versions[id].revision > revision)) ||
+        Object.keys(versions).length !== manifest.total ||
+        (['events', 'news', 'entities'] as const).some((g) => totals[g] !== data[g].length) ||
+        digest(Object.fromEntries([...entries].map(([key, row]) => [key, row.contentHash]))) !== manifest.contentHash)
+      throw new Error('Invalid edition snapshot contents');
     return snapshot;
   }
   function changes() {

@@ -6,7 +6,7 @@ import { digest } from '../tools/editorial/batch';
 import { history, issue } from '../tools/editorial/history';
 import { publicFiles } from '../tools/editorial/distribution';
 import { catalog, compare } from '../tools/dataset/contract';
-import { eventIndexes, writeDataset } from '../tools/dataset/files';
+import { eventIndexes, fingerprint, writeDataset } from '../tools/dataset/files';
 import { openDataset } from '../tools/dataset/reader';
 import { replayDataset } from '../tools/dataset/replay';
 
@@ -96,6 +96,30 @@ test('deterministic package, trusted current version, evidence and withdrawal', 
     expect(() => openDataset(api, 1).get('events', 'tt01-opens')).toThrow(/Integrity/);
     writeFileSync(join(api, 'editions/1/archive.json'), readFileSync(join(next, 'editions/2/archive.json')));
     expect(() => openDataset(api, 1).snapshot()).toThrow(/Integrity/);
+    const rootPath = join(next, 'editions.json');
+    const manifestPath = join(next, 'editions/2/manifest.json');
+    const index = JSON.parse(readFileSync(rootPath, 'utf8'));
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    expect(after.manifest.updatedAt).toBe(withdrawal.createdAt);
+    writeFileSync(rootPath, JSON.stringify({ ...index, superseded: { first: 1, last: 2, replacement: 3 } }));
+    expect(() => openDataset(next, 2)).toThrow(/superseded/);
+    function replaceManifest(value: unknown) {
+      const bytes = JSON.stringify(value);
+      writeFileSync(manifestPath, bytes);
+      writeFileSync(rootPath, JSON.stringify({ ...index, manifest: fingerprint(bytes) }));
+    }
+    replaceManifest({ ...manifest, total: 0 });
+    expect(() => openDataset(next, 2)).toThrow(/total/);
+    replaceManifest({ ...manifest, updatedAt: undefined });
+    expect(() => openDataset(next, 2)).toThrow();
+    replaceManifest({ ...manifest, contentHash: '0'.repeat(64) });
+    expect(() => openDataset(next, 2).snapshot()).toThrow(/contents/);
+    const partial = JSON.stringify({ revision: 2 });
+    const path = 'editions/2/archive.json';
+    writeFileSync(join(next, path), partial);
+    manifest.files[path] = fingerprint(partial);
+    replaceManifest(manifest);
+    expect(() => openDataset(next, 2).snapshot()).toThrow();
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

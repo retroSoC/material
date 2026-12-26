@@ -63,6 +63,16 @@ export function validateArchive(input: unknown): Archive {
   });
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
+    const edges = new Set<string>();
+    for (const link of event.technologyLinks ?? []) {
+      const path = at('events', i, 'technologyLinks');
+      if (!event.related?.includes(link.target) || link.target === event.entity)
+        errors.push(path + ': target must be another participant');
+      if (!event.sources.includes(link.source)) errors.push(path + ': missing technical evidence');
+      const key = [link.target, link.relation, link.version].join('/');
+      if (edges.has(key)) errors.push(path + ': duplicate technical link');
+      edges.add(key);
+    }
     if (event.location) checkRefs(at('events', i, 'location'), 'geography', [event.location]);
     if (event.shuttle) checkRefs(at('events', i, 'shuttle'), 'tapeouts', [event.shuttle]);
     if (event.shuttle && (event.kind === 'tapeout' || event.kind === 'return')) {
@@ -81,6 +91,19 @@ export function validateArchive(input: unknown): Archive {
   });
   const shuttles = new Map(data.tapeouts.map(row => [row.id, row]));
   data.tapeouts.forEach((row, i) => {
+    if (row.processSource && (!row.process || !row.sources.includes(row.processSource)))
+      errors.push(at('tapeouts', i, 'processSource') + ': process must cite a batch source');
+    const stages = new Set<string>();
+    for (const item of row.progress ?? []) {
+      const path = at('tapeouts', i, 'progress');
+      if (!row.sources.includes(item.source)) errors.push(path + ': missing stage evidence');
+      if (stages.has('cancelled')) errors.push(path + ': no stage may follow cancellation');
+      if (stages.has(item.stage)) errors.push(path + ': duplicate stage');
+      stages.add(item.stage);
+      if ((item.stage === 'cancelled' && row.status !== 'cancelled') ||
+          (item.stage !== 'planned' && item.stage !== 'cancelled' && row.status !== 'submitted'))
+        errors.push(path + ': unsupported stage for ' + row.status);
+    }
     const call = row.call;
     if ((row.status==='open') !== !!call || (call && (call.opens > call.asOf || call.deadline < call.asOf || !row.sources.includes(call.source)))) {
       errors.push(at('tapeouts',i,'call')+': an open submission must have a cited schedule valid at the observation date');

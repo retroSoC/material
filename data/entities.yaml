@@ -1768,3 +1768,51 @@
     zh: "Kolos Koblasz 为 Tiny Tapeout 7 设计了一款用于上变频与下变频的吉尔伯特混频器。"
     en: "Kolos Koblasz designed a Gilbert mixer for upconversion and downconversion on Tiny Tapeout 7."
   sources: ["tt07-gilbert", "sdr-hackaday", "gilbert-design"]
+
+- id: openrisc
+  name:
+    zh: OpenRISC
+    en: OpenRISC
+  intro:
+    zh: OpenRISC 包括开放指令集架构和多种处理器实现。
+    en: OpenRISC covers an open instruction set architecture and several processor implementations.
+  aliases:
+    - OR1K
+    - OpenRISC 1000
+    - OR1200
+    - mor1kx
+  kind: project
+  disclosure:
+    version: OpenRISC 1000
+    layers:
+      - layer: isa
+        access: open
+        source: or1k-site
+  sources:
+    - or1k-site
+    - or1k-cores
+    - or1k-manual
+
+- id: opensparc
+  name:
+    zh: OpenSPARC
+    en: OpenSPARC
+  intro:
+    zh: Sun 以 OpenSPARC 名义公开了 UltraSPARC 处理器的设计资料。
+    en: Sun released design material from its UltraSPARC processors through OpenSPARC.
+  aliases:
+    - OpenSPARC T1
+    - OpenSPARC T2
+    - UltraSPARC T1
+    - UltraSPARC T2
+  kind: project
+  disclosure:
+    version: OpenSPARC T1
+    layers:
+      - layer: rtl
+        access: open
+        source: sparc-t1
+  sources:
+    - sparc-overview
+    - sparc-t1
+    - sparc-t2

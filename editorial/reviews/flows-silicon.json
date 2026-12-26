@@ -1,16 +1,16 @@
 {
   "batch": "flows-silicon",
-  "base": 5,
+  "base": 54,
   "versions": {
-    "facts": "61e8533eed650ddbf9c54357a3f7e9fac2d1f5a8a04f5613438fafe80313490e",
-    "zh": "3527fcb3217d053c89b28ac7cb1698f708e26f95114361e3c66dc6c4c7c9af95",
-    "en": "a47a584a51699a1d8b69262fef4a0876b96b61bbccd3e898f25af5dc0bb402bc",
+    "facts": "3a49ecd153bd62fb6cf21f7e44da8e94251b83d9f3665870d754dbfe34a8e14e",
+    "zh": "8eca8f7fe5d78aafb0a25f44824c156712f44f5c5956aec430b774510244d082",
+    "en": "fed32a9a3b9f63f8ac2573237a1a1e96fb9f62a1beabd60871dfd68799e15fb0",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:10.915Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -129,7 +129,49 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "yosys-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-bibliography",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-example",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openroad-grant",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "riscv-birthday",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "A03 校样 df899393。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

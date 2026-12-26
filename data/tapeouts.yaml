@@ -8,19 +8,58 @@
   parent: mpw7
   status: submitted
   process: SKY130
-  sources: [tt01-report, shuttle-list]
+  sources:
+    - tt01-report
+    - shuttle-list
+  progress:
+    - stage: submitted
+      asOf: 2022-09-04
+      source: tt01-report
+      note:
+        zh: 团队报告已向 MPW7 提交设计。152 是投稿项目数。
+        en: The team reported submission to MPW7. The count of 152 refers to contributed projects.
 
 - id: tt10
   name: TT10
   status: cancelled
-  sources: [shuttle-list]
+  sources:
+    - shuttle-list
+    - tt10-post
+  progress:
+    - stage: planned
+      asOf: 2025-02-13
+      source: tt10-post
+      note:
+        zh: retroSoC 作者表示有投稿意向，没有确认提交。
+        en: The retroSoC author expressed interest in submitting a design, without confirming submission.
+    - stage: cancelled
+      asOf: 2026-12-26
+      source: shuttle-list
+      note:
+        zh: 核对时批次表已标明取消，取消日未知。
+        en: The register showed cancellation at review time. Its effective date is unknown.
 
 - id: ttihp27a
   name: TTIHP27a
   status: open
   parent: ihp-2703
-  call: { opens: '2026-12-10', deadline: '2027-03-08', asOf: '2026-12-24', source: shuttle-list }
-  sources: [shuttle-list]
+  call:
+    opens: 2026-12-10
+    deadline: 2027-03-08
+    asOf: 2026-12-24
+    source: shuttle-list
+  sources:
+    - shuttle-list
+    - ttihp27a-pdk-config
+  process: IHP SG13CMOS5L
+  processSource: ttihp27a-pdk-config
+  progress:
+    - stage: planned
+      asOf: 2026-12-26
+      source: shuttle-list
+      note:
+        zh: 征集窗口和预计日期只说明日程。
+        en: The call window and estimates describe a schedule only.
 
 - id: ihp-2703
   name: IHP-2703
@@ -33,11 +72,40 @@
   sources: ["shuttle-list", "tt02-index"]
 
 - id: tt02
-  name: "TT02"
-  status: "submitted"
-  parent: "ci-2211q"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt02-index"]
+  name: TT02
+  status: submitted
+  parent: ci-2211q
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt02-index
+    - tt02-manufacture
+    - tt02-bench
+  progress:
+    - stage: submitted
+      asOf: 2022-12
+      source: tt02-manufacture
+      note:
+        zh: 设计者记载提交制造的版图包含 164 项设计，批次表记录了 165 份投稿。
+        en: The organizer reports 164 designs on the layout sent for manufacture. The register counts 165 submissions.
+    - stage: returned
+      asOf: 2023-10-21
+      source: tt02-bench
+      note:
+        zh: 上电报告确认芯片已从工厂返回，未给出精确到货日。
+        en: The bring-up report confirms the chips were back from the factory. It does not give a precise arrival date.
+    - stage: tested
+      asOf: 2023-10-21
+      source: tt02-bench
+      note:
+        zh: 团队测试了扫描链。此结论不覆盖每项用户设计。
+        en: The team tested the scan chain. This does not establish that every user design worked.
+    - stage: shipped
+      asOf: 2024-01-25
+      source: shuttle-list
+      note:
+        zh: 项目总表标记为已发货。
+        en: The shuttle register marks this run as shipped.
 
 - id: ci-2309
   name: "CI-2309"
@@ -191,10 +259,16 @@
   sources: ["shuttle-list", "ttsky26a-directory"]
 
 - id: ttsky26b
-  name: "TTSKY26b"
-  parent: "ci-2605"
-  status: "submitted"
-  sources: ["shuttle-list", "ttsky26b-directory", "ttsky26b-json"]
+  name: TTSKY26b
+  parent: ci-2605
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttsky26b-directory
+    - ttsky26b-json
+    - ttsky26b-pdk-config
+  process: SKY130
+  processSource: ttsky26b-pdk-config
 
 - id: ws-2606
   name: "WS-2606"
@@ -202,16 +276,28 @@
   sources: ["shuttle-list"]
 
 - id: ttgf26a
-  name: "TTGF26a"
-  parent: "ws-2606"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26a-directory", "ttgf26a-json"]
+  name: TTGF26a
+  parent: ws-2606
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26a-directory
+    - ttgf26a-json
+    - ttgf26a-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26a-pdk-config
 
 - id: ttgf26b
-  name: "TTGF26b"
-  parent: "ws-2606"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26b-directory", "ttgf26b-json"]
+  name: TTGF26b
+  parent: ws-2606
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26b-directory
+    - ttgf26b-json
+    - ttgf26b-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26b-pdk-config
 
 - id: ttgf0p3
   name: "TTGF0p3"
@@ -226,10 +312,16 @@
   sources: ["shuttle-list"]
 
 - id: ttsky26c
-  name: "TTSKY26c"
-  parent: "ci-2609"
-  status: "submitted"
-  sources: ["shuttle-list", "ttsky26c-directory", "ttsky26c-json"]
+  name: TTSKY26c
+  parent: ci-2609
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttsky26c-directory
+    - ttsky26c-json
+    - ttsky26c-pdk-config
+  process: SKY130
+  processSource: ttsky26c-pdk-config
 
 - id: ihp-2609
   name: "IHP-2609"
@@ -237,10 +329,16 @@
   sources: ["shuttle-list"]
 
 - id: ttihp26b
-  name: "TTIHP26b"
-  parent: "ihp-2609"
-  status: "submitted"
-  sources: ["shuttle-list", "ttihp26b-directory", "ttihp26b-json"]
+  name: TTIHP26b
+  parent: ihp-2609
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttihp26b-directory
+    - ttihp26b-json
+    - ttihp26b-pdk-config
+  process: IHP SG13G2
+  processSource: ttihp26b-pdk-config
 
 - id: ci-2612
   name: "CI-2612"
@@ -248,16 +346,28 @@
   sources: ["shuttle-list"]
 
 - id: ttsky26d
-  name: "TTSKY26d"
-  parent: "ci-2612"
-  status: "submitted"
-  sources: ["shuttle-list", "ttsky26d-directory", "ttsky26d-json"]
+  name: TTSKY26d
+  parent: ci-2612
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttsky26d-directory
+    - ttsky26d-json
+    - ttsky26d-pdk-config
+  process: SKY130
+  processSource: ttsky26d-pdk-config
 
 - id: ttsky26e
-  name: "TTSKY26e"
-  parent: "ci-2612"
-  status: "submitted"
-  sources: ["shuttle-list", "ttsky26e-directory", "ttsky26e-json"]
+  name: TTSKY26e
+  parent: ci-2612
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttsky26e-directory
+    - ttsky26e-json
+    - ttsky26e-pdk-config
+  process: SKY130
+  processSource: ttsky26e-pdk-config
 
 - id: ws-run-3
   name: "w.s Run #3"
@@ -265,40 +375,76 @@
   sources: ["shuttle-list"]
 
 - id: ttgf26c
-  name: "TTGF26c"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26c-directory", "ttgf26c-json"]
+  name: TTGF26c
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26c-directory
+    - ttgf26c-json
+    - ttgf26c-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26c-pdk-config
 
 - id: ttgf26d
-  name: "TTGF26d"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26d-directory", "ttgf26d-json"]
+  name: TTGF26d
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26d-directory
+    - ttgf26d-json
+    - ttgf26d-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26d-pdk-config
 
 - id: ttgf26e
-  name: "TTGF26e"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26e-directory", "ttgf26e-json"]
+  name: TTGF26e
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26e-directory
+    - ttgf26e-json
+    - ttgf26e-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26e-pdk-config
 
 - id: ttgf26f
-  name: "TTGF26f"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26f-directory", "ttgf26f-json"]
+  name: TTGF26f
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26f-directory
+    - ttgf26f-json
+    - ttgf26f-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26f-pdk-config
 
 - id: ttboat26
-  name: "TTBOAT26"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttboat26-directory", "ttboat26-json"]
+  name: TTBOAT26
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttboat26-directory
+    - ttboat26-json
+    - ttboat26-pdk-config
+  process: GF180MCU D
+  processSource: ttboat26-pdk-config
 
 - id: ttgf26g
-  name: "TTGF26g"
-  parent: "ws-run-3"
-  status: "submitted"
-  sources: ["shuttle-list", "ttgf26g-directory", "ttgf26g-json"]
+  name: TTGF26g
+  parent: ws-run-3
+  status: submitted
+  sources:
+    - shuttle-list
+    - ttgf26g-directory
+    - ttgf26g-json
+    - ttgf26g-pdk-config
+  process: GF180MCU D
+  processSource: ttgf26g-pdk-config
 
 - id: ci-2304c
   name: "CI-2304C"
@@ -306,11 +452,27 @@
   sources: ["shuttle-list"]
 
 - id: tt03
-  name: "TT03"
-  status: "submitted"
-  parent: "ci-2304c"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt03-projects-list"]
+  name: TT03
+  status: submitted
+  parent: ci-2304c
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt03-projects-list
+    - tt03-recap
+  progress:
+    - stage: submitted
+      asOf: 2023-04-25
+      source: tt03-recap
+      note:
+        zh: 100 项新投稿与 149 项复用设计分别统计，截止日有分歧。
+        en: The report distinguishes 100 new submissions from 149 reused designs. Sources differ on the closing day.
+    - stage: shipped
+      asOf: 2024-03-28
+      source: shuttle-list
+      note:
+        zh: 总表记录已发货，不能据此逐项推定测试通过。
+        en: Shipment is recorded. Individual verification results remain unknown.
 
 - id: ci-2409
   name: "CI-2409"
@@ -323,3 +485,31 @@
   parent: "ci-2409"
   process: "SKY130"
   sources: ["shuttle-list", "tt08-projects-list"]
+
+- id: ecos-55-first
+  name: ECOS · ICsprout 55 nm (1)
+  status: submitted
+  process: ICsprout 55 nm
+  processSource: ecos-results
+  sources:
+    - ecos-results
+    - ecos-first-recap
+  progress:
+    - stage: submitted
+      asOf: 2026-01
+      source: ecos-first-recap
+      note:
+        zh: ECOS 回顾首轮 GDSII 交付，日期精确到月。
+        en: ECOS dates the first layout submission to January.
+    - stage: fabricated
+      asOf: 2026-07
+      source: ecos-results
+      note:
+        zh: 团队报告 7 月中旬已有封装后的芯片。具体制造日未公布。
+        en: The team reported packaged chips by mid-July. The fabrication date is not specified.
+    - stage: tested
+      asOf: 2026-09-22
+      source: ecos-results
+      note:
+        zh: 板级测试中，C2 和 C3 的 UART1 与 I2C 出现异常。
+        en: Board tests identified UART1 and I2C anomalies on C2 and C3.

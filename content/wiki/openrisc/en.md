@@ -1,0 +1,1 @@
+OpenRISC 1000 defines the interface between a processor and its software. OR1200 was the original implementation. The later mor1kx core revisited that design. The manual dates describe the architecture document, not a chip fabrication schedule.

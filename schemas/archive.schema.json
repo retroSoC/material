@@ -246,6 +246,13 @@
           "related": {
             "$ref": "#/$defs/__schema5"
           },
+          "technologyLinks": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
           "on": {
             "$ref": "#/$defs/__schema3"
           },
@@ -363,6 +370,16 @@
           },
           "process": {
             "$ref": "#/$defs/__schema2"
+          },
+          "processSource": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "progress": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema8"
+            }
           },
           "sources": {
             "$ref": "#/$defs/__schema5"
@@ -522,6 +539,68 @@
         "education",
         "community"
       ]
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "uses-tool",
+            "uses-pdk",
+            "implements-isa"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "target",
+        "relation",
+        "version",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "submitted",
+            "fabricated",
+            "returned",
+            "tested",
+            "shipped",
+            "cancelled"
+          ]
+        },
+        "asOf": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "stage",
+        "asOf",
+        "source",
+        "note"
+      ],
+      "additionalProperties": false
     }
   }
 }

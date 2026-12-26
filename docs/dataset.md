@@ -60,6 +60,10 @@ pnpm dataset get events tt01-opens --api .cache/editorial/public/api/v1 --revisi
 
 Each record follows the generated schema. Optional properties are omitted. Dates retain year, month or day precision. Batch stamps identify the latest active batch carrying the ID. Content hashes cover the group, raw facts and paired wiki text, ignoring batch stamps, build times and page routes. Object keys are sorted recursively and array order is significant.
 
+第 67 版增加可选的 events[].technologyLinks、tapeouts[].processSource 与 tapeouts[].progress。旧版记录和查询地址保持可用。使用严格字段白名单的客户端先更新 Schema。详见[证据表](phase5-evidence.md)。
+
+Edition 67 adds optional technology links on events and process citations and stage evidence on shuttles. Strict readers should update their schema. Preserve the event date and the stage evidence cutoff separately.
+
 ## 边界与验收 · Scope and checks
 
 - 62→63 无事实变化。63→64 新增 Yosys 的来源、事件和新闻共 3 条。TT01 开放投稿为 2022-08-17，原报道为 2022-09-04。2021-07 的雁栖湖事件保持月精度。

@@ -1,16 +1,16 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "80ede876e93ed4e3dec83b5bb98b48c009266fe636db2e574274da015b1b6936",
-    "zh": "bf9defa2718c10104398635f7f15206c2f8566a751d1d7c40689ebdc5caa3b6c",
-    "en": "e6ce319f1f2f2c8ef0b1fef9507c9b7050749e7f46318e6a432b926cb70038fa",
+    "facts": "55e9ca40834578e42a3ce98ef75624605aa9955d442582dad6d4b6fffe08a439",
+    "zh": "6a27d40ab81af1073ae639c4319247d18b054c1748729ba96d73b556e4e32c56",
+    "en": "d893f9edfd131f632468815939dffb197a01fc0a6d42333bb47b3edf4a8ad798",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:15.099Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -243,7 +243,25 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
+    },
+    {
+      "id": "tt02-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt02-manufacture",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt02-bench",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "D09 校样 da08e605。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

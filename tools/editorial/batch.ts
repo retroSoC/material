@@ -18,8 +18,21 @@ const batch = z.strictObject({
 });
 export type Batch = z.infer<typeof batch>;
 
+// One parsed copy per fixed input path, independent of the number of batches.
+// Read every time. Content equality, never timestamp or file size, permits reuse.
+const parsedInputs = new Map<string, { text: string; value: unknown }>();
+function yamlInput(root: string, file: string) {
+  const text = read(join(root, file));
+  let cached = parsedInputs.get(file);
+  if (!cached || cached.text !== text) {
+    cached = { text, value: parse(text) };
+    parsedInputs.set(file, cached);
+  }
+  return structuredClone(cached.value);
+}
+
 export function batches(root: string) {
-  const items = z.array(batch).parse(parse(read(join(root, 'editorial/batches.yaml'))));
+  const items = z.array(batch).parse(yamlInput(root, 'editorial/batches.yaml'));
   if (!unique(items.map((i) => i.name))) throw new Error('Duplicate batch name');
   return items;
 }
@@ -28,7 +41,7 @@ export function glossary(root: string) {
   const terms = z
     .array(z.strictObject({ zh: label, en: label, aliases: z.array(label) }))
     .min(1)
-    .parse(parse(read(join(root, 'editorial/glossary.yaml'))));
+    .parse(yamlInput(root, 'editorial/glossary.yaml'));
   if (!unique(terms.map((t) => t.zh))) throw new Error('Duplicate glossary term');
   return terms;
 }
@@ -74,7 +87,7 @@ export function drafts(root: string): Map<string, Draft> {
   const rows = new Map<string, Draft>();
   for (const group of groups) {
     const file = 'data/' + group + '.yaml';
-    const list = z.array(z.looseObject({ id: slug })).parse(parse(read(join(root, file))));
+    const list = z.array(z.looseObject({ id: slug })).parse(yamlInput(root, file));
     list.forEach((row, index) => {
       if (rows.has(row.id)) throw new Error(file + ': duplicate ID ' + row.id);
       rows.set(row.id, { group, index, row });
@@ -179,6 +192,12 @@ export function revisions(snapshot: Snapshot) {
         const pair = facts[field] as Record<Language, string>;
         for (const lang of languages) copy[lang].push([row.id, field, pair[lang]]);
         delete facts[field];
+      }
+      if (group === 'tapeouts' && 'progress' in row && row.progress) {
+        facts.progress = row.progress.map(({ note, ...stage }) => {
+          for (const lang of languages) copy[lang].push([row.id, stage.stage, note[lang]]);
+          return stage;
+        });
       }
       shared.push([group, facts]);
     }

@@ -1,16 +1,16 @@
 {
   "batch": "tiny-fall-shuttles",
-  "base": 21,
+  "base": 54,
   "versions": {
-    "facts": "0fe442c871f763acb67e1a5cba91b9a8746ed19db6e053e4202b273c8fada46b",
-    "zh": "6cc78ea8a62329336728d472f46b2503202e6ed2ba10c1486b3b5c12b146c30e",
-    "en": "0073175f2b1bc094fecfbd4bd4e0b686b288407ea5d4b658e75f49af0522a2eb",
+    "facts": "4b2974741af925f4ad4810af3768343b42e31138a33c5cda0b604c01635e5e99",
+    "zh": "7d0c45de6fc0c58139e6713048282c430a9061b100952d33bebeda8ba42859b1",
+    "en": "81c1e2cd05b51ae76afd1efe6034b7c8872fa72c9e66cddef66039fe48560438",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.695Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -171,7 +171,67 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26c-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttihp26b-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26d-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26e-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26c-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26d-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26e-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26f-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttboat26-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26g-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "B03 校样 95a0fdaa。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

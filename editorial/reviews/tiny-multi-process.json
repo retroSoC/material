@@ -1,16 +1,16 @@
 {
   "batch": "tiny-multi-process",
-  "base": 20,
+  "base": 54,
   "versions": {
-    "facts": "de56b08f3f9d740d713996580b076870b23ee5b4f4dcf411b145fd67606bb1c1",
-    "zh": "64c076212d7ec6282374e2491a9e71864392aaaa4b8c0bb7af05694ec9cc0eaf",
-    "en": "50121023fab5848d44ff8d5f815300ec0854c571a09b381db8f940ab1b5d5d2f",
+    "facts": "a15e0b602433843098244a8fd609a8d38b8ac69f51d252c3d92ae7a50e405e67",
+    "zh": "f2ec5d1225921b84c141190502f997795edd22ade1172ac7618bff8fcccffdc3",
+    "en": "4db833734132ae1eb3a046c7117d2be3601841fc58dcb98936c6e4d6ea234fa0",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.528Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -123,7 +123,25 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26b-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26a-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttgf26b-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "B02 校样 a31a111a。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

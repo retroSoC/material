@@ -21,6 +21,7 @@ export function displayState(status: RunRecord['run']['status'], opens: string, 
 
 // Group by published shuttle codes, without inferring a foundry or process.
 export function series({run, host}: RunRecord) {
+  if (run.id === 'ecos-55-first') return 'ECOS';
   const code = (host ?? run).name.match(/^(CI-|IHP-|WS-|w\.s |Google MPW)/)?.[1];
   switch (code) {
     case 'CI-': return 'CI';

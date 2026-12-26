@@ -53,12 +53,18 @@ const entity = z.strictObject({
   sources: links,
 });
 
+// Directed edge from the primary entity to a named participant, at this event's date.
+const technologyLink = z.strictObject({
+  target: id, relation: z.enum(['uses-tool', 'uses-pdk', 'implements-isa']),
+  version: text, source: id,
+});
 const event = z.strictObject({
   id, title: localized, summary: localized,
   kind: z.enum(['opening', 'deadline', 'tapeout', 'return', 'plan', 'launch', 'release', 'results']),
   topics: z.array(z.enum(topics)).min(1).optional(),
   milestone: z.boolean().optional(),
   related: links.optional(),
+  technologyLinks: z.array(technologyLink).min(1).optional(),
   on: date, end: date.optional(),
   entity: id, shuttle: id.optional(), sources: links,
   location: id.optional(),
@@ -69,11 +75,17 @@ const news = z.strictObject({
   source: id, events: links,
 });
 
+// The source attests a stage by asOf. This need not be the date of fabrication.
+export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
+const progress = z.strictObject({
+  stage: z.enum(progressStages), asOf: date, source: id, note: localized,
+});
 const tapeout = z.strictObject({
   id, name: text, parent: id.optional(),
   status: z.enum(['host', 'submitted', 'cancelled','open']),
   call: z.strictObject({ opens: z.iso.date(), deadline: z.iso.date(), asOf: z.iso.date(), source: id }).optional(),
-  process: text.optional(), sources: links,
+  process: text.optional(), processSource: id.optional(),
+  progress: z.array(progress).min(1).optional(), sources: links,
 });
 
 const metric = z.strictObject({

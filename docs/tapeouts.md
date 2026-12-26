@@ -1,5 +1,7 @@
 # 流片批次与投稿统计 · Shuttle records and submissions
 
+[工艺缺口与制造阶段的证据表 · Process and stage evidence](phase5-evidence.md)
+
 运行 `pnpm tapeouts:report`，按最近一次已发布的双语快照生成只读 JSON 报告。报告列出上下级批次、直接关联的事件与报道、计数指标及证据 ID。编辑中的数据不参与计算。报告不会更新公开文件。
 
 Run `pnpm tapeouts:report` for a read-only JSON report from the latest published edition. It lists parent and child runs, directly linked events and reports, metric and evidence IDs. Draft edits do not change this report.

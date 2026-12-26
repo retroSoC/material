@@ -1,16 +1,16 @@
 {
   "batch": "tiny-shuttle-records",
-  "base": 19,
+  "base": 54,
   "versions": {
-    "facts": "a71cd79309e64507577949f31d57fbcf40b94d475d8b67d753dc04e370673f1c",
-    "zh": "54f087a26d522c406445b914af140f9c1fe90d24f0ff2925b5489cbd70674042",
-    "en": "51e248e3081e5fce9eecfedc47247b81d1c6e4e91b36eeee7ae0704a5ec597e0",
+    "facts": "6ea5f2f215e1a54f75eef080ec13a7563aa0d2d806c41aa96383655a9e44821f",
+    "zh": "3978cea7775fb31f9d1d284e6579c3bd39e263f756faf2e96ebc77d976f30b11",
+    "en": "72fe70bcc0f963b91e3ddb713b50503e9acb45b984187bdc7a2d79db94083124",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.376Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -105,7 +105,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tt02-bench",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "B01 校样 8d987a0f。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

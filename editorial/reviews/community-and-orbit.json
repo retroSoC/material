@@ -1,16 +1,16 @@
 {
   "batch": "community-and-orbit",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "b74a57ba16faa33dfe461ce5123abbb9d65a7a1c88ee890b172f7fbf84d8f49e",
-    "zh": "b66f4c50f950f91fe3ef5a0a35ce228dd45cec907dce67fb1ce9b2a0470f07d9",
-    "en": "964c910f8665415b38c84b876ea305c579a67f2bbb1d816f45b57cbff8a3ef5c",
+    "facts": "0cdc0fd7ccac8fb10aee1bcddbaafe172783faabd6d10117f501a21b769bbf39",
+    "zh": "28868de83705b10babcf3cddd333f1fe11ef0dd727382e9f2078b426399e56cd",
+    "en": "cf7691b507489854eb3597c6f2b4e27735a7322b4a038b4f653a9b786acc126f",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:26.433Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -231,7 +231,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ecos-pakistan-recap",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 cd394fe5。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

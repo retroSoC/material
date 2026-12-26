@@ -1,6 +1,6 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive } from '../lib/catalog';
+import { archive, source } from '../lib/catalog';
 import { statistics } from '../lib/statistics';
 import { href, topicNames, grades, layerNames } from '../lib/i18n';
 import { runLabels } from '../lib/shuttles';
@@ -21,10 +21,10 @@ const cards=[
 ] as const;
 const series=['events','news'] as const;
 const completeness=[
-  [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'timeline'],
-  [zh?'有发布日期的报道':'Dated reports',coverage.dated,archive.news.length,'news'],
-  [zh?'有版本说明的项目':'Projects with disclosures',coverage.disclosure,projects.length,'landscape'],
-  [zh?'有硅验证阶段的项目':'Projects with silicon stage',coverage.silicon,projects.length,'landscape'],
+  [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',archive.events.filter(e=>e.location)],
+  [zh?'有发布日期的报道':'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
+  [zh?'有版本说明的项目':'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
+  [zh?'有硅验证阶段的项目':'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
 ] as const;
 const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
@@ -56,7 +56,7 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       <section class="stat-block">
         <h2>{zh?'技术主题':'Event topics'}</h2>
         <p>{zh?'以全部事件为分母。同一事件可以属于多个主题，各项不能相加。':'Share of all events. An event can span topics, so these counts overlap.'}</p>
-        {byTopic.map(({key,count})=><a class="stat-line" href={href(lang,'timeline')+'?topic='+key} data-stat-topic={key}>
+        {byTopic.map(({key,count})=><a class="stat-line" href={count?href(lang,'timeline')+'?topic='+key:undefined} data-stat-topic={key}>
           <span>{topicNames[key][lang]}</span><b>{count}</b><small>{pct(count,archive.events.length)}</small>
           <i aria-hidden="true" style={bar(count,archive.events.length)}></i>
         </a>)}
@@ -64,20 +64,21 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       <section class="stat-block">
         <h2>{zh?'数据完整性':'Data coverage'}</h2>
         <p>{zh?'各项使用对应类型的记录总数。未记录的属性保持未知。':'Each fraction uses the total for its record type. Missing fields remain unknown.'}</p>
-        {completeness.map(([label,n,total,path])=><a class="stat-line" href={href(lang,path)}>
-          <span>{label}</span><b>{n}/{total}</b><small>{pct(n,total)}</small>
-          <i aria-hidden="true" style={bar(n,total)}></i>
-        </a>)}
-        <details><summary>{zh?'查看带地点的事件':'Events with a location'} ({coverage.location})</summary>
-          {archive.events.filter(e=>e.location).map(e=><a class="stat-item" href={href(lang,'events/'+e.id)}>{e.on} · {e.title[lang]}</a>)}
-        </details>
+        {completeness.map(([label,n,total,path,items])=><details data-coverage>
+          <summary>{label} · <b>{n}/{total}</b> ({pct(n,total)})</summary>
+          <div class="stat-scroll" data-pagefind-ignore>{items.map(item=>
+            <a class="stat-item" href={href(lang,path+'/'+item.id)}>{('name' in item?item.name:item.title)[lang]}</a>)}</div>
+        </details>)}
       </section>
     </div>
     <section class="stat-block">
       <h2>{zh?'流片批次与投稿':'Shuttles and submissions'}</h2>
       <p>{zh?'按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。':'Recorded status at review time. Check the schedule for current availability. Submission does not confirm fabrication.'}</p>
       <div class="run-split">{(['host','submitted','open','cancelled'] as const).map(k=>
-        <a href={href(lang,'tapeouts')+(k==='open'?'':'?status='+k)}>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></a>)}</div>
+        <details data-stat-run={k}><summary>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></summary>
+          {archive.tapeouts.filter(run=>run.status===k).map(run=>
+            <a class="stat-item" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a>)}
+        </details>)}</div>
       <p>{zh?'仅汇总有计量记录的已提交批次，母批次不重复计数。':'Only measured submissions count. Hosts add no duplicate submissions.'}</p>
       <details open><summary>{zh?'投稿项目合计':'Total submissions'} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {zh?'批':'runs'})</summary>
         <div class="stat-scroll">{measured.map(({run,metric})=><a class="stat-value" href={href(lang,'tapeouts/'+run.id)}>

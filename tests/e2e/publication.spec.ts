@@ -157,6 +157,11 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       const stats = read(file(lang + '/statistics/index.html'));
       expect(stats).toContain('data-stat="events">2<');
       expect(stats).not.toContain('/tapeouts/tt01/');
+      const zeroTopics = await page.evaluate(html =>
+        [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[data-stat-topic]')]
+          .filter(row => row.querySelector('b')?.textContent === '0').map(row=>row.hasAttribute('href')),stats);
+      expect(zeroTopics.length).toBeGreaterThan(0);
+      expect(zeroTopics.some(Boolean)).toBe(false);
       expect(directory.ids).toEqual(['xiangshan']);
       expect(directory.markup).not.toMatch(/tiny-tapeout|retrosoc|9876/i);
       expect(directory.markup).toContain('/wiki/xiangshan/');

@@ -1,16 +1,16 @@
 {
   "batch": "tt01",
-  "base": 58,
+  "base": 59,
   "versions": {
     "facts": "24307dd10372201e87152501a947f4f8bc07595abbd1144392410c2d0f3f014c",
     "zh": "922e44724c3e7d325f29cbb49c28261253a52e64b42cb515e56ffec8c0878578",
     "en": "6dd1080862223c8fc8893c08f34a14e55a21bd7f194d15f89b8fd550aa018fa9",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "62b5d74eae23c38f7156b463787c63c7105785065e5f8bd75f4ed120ed1ac9ac"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:16:35.424Z",
+  "reviewedAt": "2026-12-26T00:26:36.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -35,5 +35,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "任务 13，校样 9c3635ff。经维护者委托复核双语统计页、年度归属、跨主题去重、流片投稿、来源及开放范围明细，复查 TT01 的 152 份投稿及原始批次表，未改动事实和译文。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "任务 13，校样 dffab9e7。经维护者委托复核统计页按归档状态与完整性逐项展开明细，零值主题不跳转。核对 TT01 来源、计数、日期及原文链接。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

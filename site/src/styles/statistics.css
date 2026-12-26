@@ -46,7 +46,9 @@
 .stat-scroll span { text-align:left; }
 .stat-item { display:block; }
 .run-split { gap:6px; margin-bottom:14px; }
-.run-split a { padding:12px 4px; background:var(--wash); text-align:center; font-size:13px; border-radius:8px; }
+.run-split summary { padding:12px 4px; background:var(--wash); text-align:center; font-size:13px; border-radius:8px; }
+.run-split details { margin-top:0; border:none; padding:0; }
+.run-split .stat-item { font:500 13px var(--mono); }
 .run-split b { display:block; font-size:20px; }
 @media(max-width:930px) {
   .stat-columns { grid-template-columns:1fr; }

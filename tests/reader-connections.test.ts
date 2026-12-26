@@ -21,6 +21,12 @@ test('news grouping is one hop in both directions, including multi-year coverage
     const direct=reports.filter(r=>r.events.includes(group.event.id)).map(r=>r.id);
     expect([...group.stories.keys()]).toEqual(direct);
   }
+  const oldest=byEvent(stories,new URLSearchParams({order:'oldest'})).groups;
+  expect(oldest.map(g=>g.event.on)).toEqual(groups.map(g=>g.event.on).reverse());
+  for (const group of oldest.filter(g=>g.stories.size>1)) {
+    const dates=[...group.stories.values()].map(s=>source(reports.find(r=>r.id===s.id)!.source).published??'');
+    expect(dates).toEqual([...dates].sort().reverse());
+  }
   const year=(year:string)=>byEvent(stories,new URLSearchParams({year,yearBasis:'event'})).groups
     .filter(g=>g.stories.has('librelane-news')).map(g=>g.event.id);
   expect(year('2024')).toEqual(['openlane2-preview']);

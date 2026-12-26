@@ -173,7 +173,8 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       .replace('<small>v1</small>', '<small>v2</small>');
     const latest = read(file('en/wiki/tiny-tapeout/index.html'));
     // A newly approved TT10 also enables its prompt in the site-wide dialog.
-    const stripPrompts=(html:string)=>html.replace(/<div class="ask-samples">[\s\S]*?<\/div>/,'');
+    // Astro adds its scoped style marker. Exclude only this optional prompt block.
+    const stripPrompts=(html:string)=>html.replace(/<div class="ask-samples"(?: data-astro-cid-[a-z0-9]+)?>[\s\S]*?<\/div>/,'');
     expect(old).not.toContain('When will TT10 reopen?');
     expect(latest).toContain('When will TT10 reopen?');
     expect(stripPrompts(latest)).toBe(stripPrompts(updated));

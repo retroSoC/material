@@ -32,8 +32,16 @@ test('home separates clocks and routes through history to the China guide',async
   await path.locator('.jump').first().click();
   await expect(page.locator('#year-1999')).toBeFocused();
   await path.locator('.next-guide').click();
-  await page.locator('#entry-stop-china-ysyx-start').press('Enter');
+  const stop=page.locator('#entry-stop-china-ysyx-start');
+  // A hidden link inside a closed details element cannot receive Enter.
+  await expect(stop).toBeVisible();
+  await stop.focus();
+  await expect(stop).toBeFocused();
+  await stop.press('Enter');
+  await expect(page).toHaveURL(/zh\/events\/ysyx-start\/\?.*trail=china/);
+  await expect(page.locator('.language')).toHaveAttribute('href',/en\/events\/ysyx-start\/\?.*trail=china/);
   await page.locator('.language').click();
+  await expect(page.locator('.crumb')).toHaveAttribute('href',/en\/timeline\/\?trail=china#entry-stop-china-ysyx-start/);
   await page.locator('.crumb').click();
   await expect(page.locator('#entry-stop-china-ysyx-start')).toBeFocused();
 });

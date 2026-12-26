@@ -207,3 +207,67 @@ it('recovers a committed source after interruption and leaves no files in dry-ru
   rmdirSync(root);
   rmdirSync(parent);
 });
+
+it('validates local calendar fields before converting timestamps to UTC', async () => {
+  for (const bad of ['2026-02-30T00:00:00Z', '31 Feb 2026 00:00:00 GMT', '03/04/2026 00:00 GMT']) {
+    expect(() => day(bad)).toThrow();
+    const state = emptyState();
+    const run = await runCollection(
+      [low],
+      period,
+      fake(xml().replace('Sun, 01 Nov 2026 10:00:00 GMT', bad)),
+      state,
+      () => {},
+      options,
+    );
+    expect(run.sources[0].result).toBe('failed');
+    expect(state.sources[low.id].through).toBeUndefined();
+  }
+  expect(day('01 Jan 2026 00:15:00 +0100')).toBe('2025-12-31');
+});
+
+it('never clears same-title items with a different GUID', async () => {
+  const state = emptyState();
+  const item = xml().split('<channel>')[1].split('</channel>')[0];
+  const missing = item.replace(/<link>.*?<\/link>/, '').replace('key-1', 'key-2');
+  const run = (body: string) =>
+    runCollection(
+      [low],
+      period,
+      fake('<rss><channel>' + body + '</channel></rss>'),
+      state,
+      () => {},
+      options,
+    );
+  await run(item + missing);
+  await run(item);
+  expect(state.holds).toHaveLength(1);
+  await run(item.replace('key-1', 'key-2'));
+  expect(state.holds).toHaveLength(0);
+});
+
+it('does not retain source text in parser errors', async () => {
+  const state = emptyState();
+  await runCollection([github], period, fake('NOT_PRIVATE_RAW_BODY marker'), state, () => {}, options);
+  expect(state.runs[0].sources[0].result).toBe('failed');
+  expect(JSON.stringify(state)).not.toContain('PRIVATE_RAW_BODY');
+});
+
+it('keeps same-day title collisions on different pages for human review', async () => {
+  if (xs.adapter !== 'xiangshan') throw Error();
+  const feed = '<rss><channel><item><title>Note</title><pubDate>2026-05-01</pubDate></item></channel></rss>';
+  const article = (slug: string) =>
+    '<article class="md-post"><time datetime="2026-05-01"></time><h2><a href="/zh-cn/latest/blog/2026/05/01/' +
+    slug +
+    '/">Note</a></h2></article>';
+  const batch = await collect(xs, period, async (url) => ({
+    text:
+      url === xs.index
+        ? article('a') + '<a href="page/2/">2</a>'
+        : url.endsWith('page/2/')
+          ? article('b')
+          : feed,
+  }));
+  expect(batch.rows).toHaveLength(0);
+  expect(batch.holds).toHaveLength(1);
+});

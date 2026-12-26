@@ -73,7 +73,13 @@ export const observationSchema = z
     prerelease: z.boolean().optional(),
   })
   .refine((o) => !!(o.published || o.updated), 'Missing source date');
-export const holdSchema = z.strictObject({ feed: id, title: label, endpoint: link, reason: label });
+export const holdSchema = z.strictObject({
+  feed: id,
+  title: label,
+  endpoint: link,
+  reason: label,
+  identity: sha.optional(),
+});
 export const candidateSchema = z
   .strictObject({
     id: sha,

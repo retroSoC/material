@@ -101,6 +101,10 @@ async function syndication(feed: Feed, window: Window, read: Read, etag?: string
         holdSchema.parse({
           feed: feed.id,
           title: title || 'Untitled',
+          identity:
+            entry.guid || entry.id
+              ? digest(JSON.stringify([feed.id, clean(entry.guid || entry.id)]))
+              : undefined,
           endpoint: feed.url,
           reason: 'Missing title or link',
         }),
@@ -161,15 +165,11 @@ async function blog(
     const url = feed.index + (i === 1 ? '' : 'page/' + i + '/');
     const result = await read(url);
     index.push(...blogPage(feed, result.text, url));
-    if (
-      wanted.every(([title]) => index.some((p) => p.title === title)) ||
-      !result.text.includes('page/' + (i + 1) + '/')
-    )
-      break;
+    if (!result.text.includes('page/' + (i + 1) + '/')) break;
   }
   for (const [title, g] of wanted) {
-    const hits = index.filter((p) => p.title === title);
-    if (g.conflict || hits.length !== 1 || (g.created && hits[0].published !== g.created)) {
+    const hits = index.filter((p) => p.title === title && (!g.created || p.published === g.created));
+    if (g.conflict || hits.length !== 1) {
       batch.holds.push(
         holdSchema.parse({
           feed: feed.id,

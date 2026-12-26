@@ -95,11 +95,20 @@ export function applyBatch(state: State, feed: string, batch: Batch, at: string)
       }
     }
   }
+  // A title alone cannot clear an unresolved item. Keep unkeyed holds for review.
+  state.holds = state.holds.filter((h) => !h.identity || h.feed !== feed || !rows.has(h.identity));
   for (const item of batch.holds) {
-    if (!state.holds.some((h) => h.feed === item.feed && h.title === item.title && h.reason === item.reason))
+    if (
+      !state.holds.some(
+        (h) =>
+          h.feed === item.feed &&
+          h.identity === item.identity &&
+          h.title === item.title &&
+          h.reason === item.reason,
+      )
+    )
       state.holds.push(item);
   }
-  state.holds = state.holds.filter((h) => h.feed !== feed || !batch.rows.some((r) => r.title === h.title));
   return { added, revised };
 }
 
@@ -146,8 +155,20 @@ export async function runCollection(
       });
     } catch (error) {
       state.sources[feed.id] = { ...previous, failures: previous.failures + 1 };
-      const note = error instanceof Error ? error.message.replace(/\s+/g, ' ').slice(0, 280) : 'Fetch failed';
-      run.sources.push({ ...zero, result: 'failed', note: note || 'Fetch failed' });
+      // Never persist exception messages from a remote response or decoder.
+      const status = error instanceof Error && /^HTTP \d{3}( Retry-After \d{1,10})?$/.test(error.message);
+      const note = status
+        ? error.message
+        : error instanceof SyntaxError
+          ? 'Invalid response syntax'
+          : error instanceof z.ZodError
+            ? 'Invalid metadata or date'
+            : error instanceof Error && error.message.startsWith('Empty ')
+              ? 'Empty upstream feed or listing'
+              : error instanceof Error && error.name === 'TimeoutError'
+                ? 'Request timed out'
+                : 'Fetch or parse failed';
+      run.sources.push({ ...zero, result: 'failed', note });
     }
     save();
   }

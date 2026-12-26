@@ -11,14 +11,26 @@ export const clean = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim
 export function day(raw: string) {
   const value = clean(raw);
   if (/^\d{4}-\d\d-\d\d$/.test(value)) return z.iso.date().parse(value);
-  // Reject ambiguous numeric dates and local datetimes. TT uses day month year.
-  const named = /^(\d{1,2}) ([a-z]{3,9}) (\d{4})$/i.test(value);
-  if (!named && !/(?:Z|GMT|UTC|[+-]\d\d:?\d\d)$/i.test(value)) throw Error('Unsupported source date');
-  const ms = Date.parse(named ? value + ' GMT' : value);
-  if (!Number.isFinite(ms)) throw Error('Bad source date');
-  const d = new Date(ms);
-  if (named && d.getUTCDate() !== Number(value.split(' ')[0])) throw Error('Invalid calendar date');
-  return d.toISOString().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}T/.test(value)) {
+    z.iso.datetime({ offset: true }).parse(value);
+    return new Date(value).toISOString().slice(0, 10);
+  }
+  const parts = value.match(
+    /^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), )?(\d{1,2}) ([a-z]+) (\d{4})(?: (\d{2}:\d{2}(?::\d{2})?) (GMT|UTC|[+-]\d{2}:?\d{2}))?$/i,
+  );
+  if (!parts) throw Error('Unsupported source date');
+  const names = 'january february march april may june july august september october november december'.split(
+    ' ',
+  );
+  const month =
+    names.findIndex((n) => n === parts[2].toLowerCase() || n.slice(0, 3) === parts[2].toLowerCase()) + 1;
+  const date = z.iso
+    .date()
+    .parse([parts[3], String(month).padStart(2, '0'), parts[1].padStart(2, '0')].join('-'));
+  if (!parts[4]) return date;
+  const zone = /^(GMT|UTC)$/i.test(parts[5]) ? 'Z' : parts[5].replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+  const time = z.iso.datetime({ offset: true }).parse(date + 'T' + parts[4] + zone);
+  return new Date(time).toISOString().slice(0, 10);
 }
 
 export function xmlItems(xml: string) {

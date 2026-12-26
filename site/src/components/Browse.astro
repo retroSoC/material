@@ -1,6 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive,project,source,relatedEvents,forEntity } from '../lib/catalog';
+import { roles, roleKeys } from '../lib/profiles';
+import { archive,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
 import { href,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
 import { listing,location,hasPendingEvidence } from '../lib/records';
@@ -26,6 +27,16 @@ const descriptions={
   wiki:zh?'从项目、人物、组织和技术条目追溯相关事件与原始资料。':'Follow the connections between projects, people, organizations and technologies.',
 };
 ---
+<style>
+.role-options{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 16px;border:none}
+.role-options legend{margin-bottom:9px;font-size:13px;font-weight:700;color:var(--muted)}
+.role-options label{position:relative;cursor:pointer}
+.role-options input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.role-options span{display:block;font-size:13px;line-height:1.5;color:var(--green);border:1px solid #bfd7cd;border-radius:18px;padding:6px 12px;font-weight:650}
+.role-options input:checked+span{background:#135842;color:white;border-color:#135842}
+.role-options input:focus-visible+span{outline:3px solid #278463;outline-offset:2px}
+.record-meta .role-tag{color:var(--green);font-weight:700}
+</style>
 <div class="browse" data-section={section}>
   <header class="page-heading">
     <div>
@@ -50,6 +61,11 @@ const descriptions={
         {[['',zh?'全部':'All'], ...Object.entries(entityKinds).map(([k,value])=>[k,value[lang]])].map(([k,label])=>
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
+    {wiki && profiles.byEntity.size>0 && <fieldset class="role-options" data-pagefind-ignore>
+      <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
+      {roleKeys.filter(role=>items.some(i=>i.meta.roles?.includes(role))).map(role=>
+        <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
+    </fieldset>}
     <div class="filter-row">
       <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>
       <button class="filter-toggle outline" type="button" aria-expanded="false" aria-controls="filters"><Icon name="filters"/>{zh?'筛选':'Filters'}<span></span></button>
@@ -114,6 +130,7 @@ const descriptions={
                 <strong>{title}</strong>
                 <p>{description}</p>
                 <div class="record-meta">
+                  {wiki && profiles.byEntity.get(id)?.map(role=><span class="role-tag">{roles[role][lang]}</span>)}
                   {wiki ? <><Icon name="clock" size={14}/>{linked.length} {zh?'个事件':linked.length===1?'event':'events'}</>:
                     <><span class="grade">{ref.grade}</span>
                     {news&&<span>{project(linked[0].entity).name[lang]}</span>}

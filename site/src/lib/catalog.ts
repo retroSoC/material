@@ -1,3 +1,4 @@
+import { profilesFor } from './profiles';
 import { approvedIssues } from './insights';
 import { evidenceIndex } from './evidence';
 import { publicRevision } from './edition';
@@ -7,6 +8,7 @@ import type { Milestone, Report } from '../../../schemas/archive';
 // Vite tracks each source file, including edits while the local preview runs.
 const yamlFiles = import.meta.glob<string>('/data/*.yaml', { eager: true, query: '?raw', import: 'default' });
 export const archive = loadArchive((file) => yamlFiles['/' + file]);
+export const profiles = profilesFor(archive, yamlFiles['/data/profiles.yaml'] ?? null);
 export const insights = approvedIssues(archive, yamlFiles['/data/insights.yaml'] ?? '[]');
 export const evidence = evidenceIndex(archive, publicRevision);
 export const shuttles = [...evidence.runs.values()];

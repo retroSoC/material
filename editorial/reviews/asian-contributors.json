@@ -1,16 +1,16 @@
 {
   "batch": "asian-contributors",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "184afb038677625aac6810717026f6b592641d07743497c8519da5a5ed52af76",
-    "zh": "e7b3932612690376e5c85bf7e70950a599d2300688bda219d0ba96b68c60d7c4",
-    "en": "61c170f205128e55c3a83278ae4032d16dc4b0ea35961f541c2e917eefdc0a11",
+    "facts": "c0dd625707cf62590987585c87ea22456fa4830d1eed2530a6ce5db7de8b4de4",
+    "zh": "37ab29e21c87dc80749d5d0a9272b0914a903f74f8a4ab1748a998c02bbc5336",
+    "en": "42171bb6fda8688b0c5749cd46d6436948e7efb4d4f9f4a50900b2d7e1015b76",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.862Z",
+  "reviewedAt": "2026-12-26T13:06:07.409Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -159,7 +159,19 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://x.com/cnxsoft"
+    },
+    {
+      "id": "rtllm-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chateda-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "C01 校样 499cbae1。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 49–52 · 83026eaf7b。核对RTL 评测样例与接口代码、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
 }

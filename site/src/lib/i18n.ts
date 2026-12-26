@@ -26,6 +26,13 @@ export const kinds = {
   results: { zh: '成果', en: 'Results' },
 } satisfies Record<Milestone['kind'], Record<Language, string>>;
 
+// A meeting or a course can open without accepting chip submissions.
+export function eventLabel(event: Milestone, lang: Language) {
+  if (event.kind==='opening' && !event.shuttle && event.location && !event.topics?.includes('fabrication'))
+    return lang==='zh'?'活动开始':'Event start';
+  return kinds[event.kind][lang];
+}
+
 export const grades = {
   S: { zh: '一手文档', en: 'Primary document' },
   A: { zh: '维护者自述', en: 'Maintainer account' },

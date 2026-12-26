@@ -1,7 +1,7 @@
 ---
 import type { Milestone, Language } from '../../../schemas/archive';
 import EventDate from './EventDate.astro';
-import { href, kinds } from '../lib/i18n';
+import { href, eventLabel } from '../lib/i18n';
 import { source } from '../lib/catalog';
 import Icon from './Icon';
 interface Props { items: Milestone[]; lang: Language; expanded?: boolean; }
@@ -13,7 +13,7 @@ const { items, lang, expanded } = Astro.props;
       <a class="event-row" href={href(lang,'events/' + item.id)} data-project={item.entity}>
         <span class="pin"></span>
         <EventDate on={item.on} end={item.end} {lang} compact/>
-        <span class="tag">{kinds[item.kind][lang]}</span>
+        <span class="tag">{eventLabel(item,lang)}</span>
         <span class="event-title"><span>{item.title[lang]}</span>
           {expanded && <span class="event-summary">{item.summary[lang]}</span>}
           {item.sources.some(id => source(id).verification === 'pending') && <small class="pending">{lang === 'zh' ? '待复核' : 'Pending'}</small>}

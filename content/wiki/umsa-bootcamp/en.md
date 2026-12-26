@@ -1,1 +1,1 @@
-The bootcamp introduced microchip design. The event record lists a session schedule without specifying the year.
+The IEEE event calendar link dates the bootcamp to September 2–9, 2026. The report lists sessions on September 2, 4, 7 and 9. Students in Bolivia attended in La Paz, while participants in Peru and Colombia joined online.

@@ -113,11 +113,20 @@
   sources: ["shuttle-list", "tt04-index"]
 
 - id: tt04
-  name: "TT04"
-  status: "submitted"
-  parent: "ci-2309"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt04-index"]
+  name: TT04
+  status: submitted
+  parent: ci-2309
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt04-index
+  progress:
+    - stage: shipped
+      asOf: 2024-05-24
+      source: shuttle-list
+      note:
+        zh: 总表将 TT04 标为已发货。未确认所有参与者均已签收。
+        en: The register marks TT04 as shipped. Delivery to every participant remains unconfirmed.
 
 - id: ci-2311
   name: "CI-2311"
@@ -125,11 +134,20 @@
   sources: ["shuttle-list", "tt05-index"]
 
 - id: tt05
-  name: "TT05"
-  status: "submitted"
-  parent: "ci-2311"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt05-index"]
+  name: TT05
+  status: submitted
+  parent: ci-2311
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt05-index
+  progress:
+    - stage: shipped
+      asOf: 2024-07-05
+      source: shuttle-list
+      note:
+        zh: 总表将 TT05 标为已发货。未确认所有参与者均已签收。
+        en: The register marks TT05 as shipped. Delivery to every participant remains unconfirmed.
 
 - id: ci-2404
   name: "CI-2404"
@@ -137,11 +155,20 @@
   sources: ["shuttle-list", "tt06-index"]
 
 - id: tt06
-  name: "TT06"
-  status: "submitted"
-  parent: "ci-2404"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt06-index"]
+  name: TT06
+  status: submitted
+  parent: ci-2404
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt06-index
+  progress:
+    - stage: shipped
+      asOf: 2024-12-07
+      source: shuttle-list
+      note:
+        zh: 总表将 TT06 标为已发货。未确认所有参与者均已签收。
+        en: The register marks TT06 as shipped. Delivery to every participant remains unconfirmed.
 
 - id: ci-2406
   name: "CI-2406"
@@ -149,11 +176,20 @@
   sources: ["shuttle-list", "tt07-index"]
 
 - id: tt07
-  name: "TT07"
-  status: "submitted"
-  parent: "ci-2406"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt07-index"]
+  name: TT07
+  status: submitted
+  parent: ci-2406
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt07-index
+  progress:
+    - stage: shipped
+      asOf: 2025-01-15
+      source: shuttle-list
+      note:
+        zh: 总表将 TT07 标为已发货。未确认所有参与者均已签收。
+        en: The register marks TT07 as shipped. Delivery to every participant remains unconfirmed.
 
 - id: ci-2411
   name: "CI-2411"
@@ -161,11 +197,21 @@
   sources: ["shuttle-list", "tt09-index"]
 
 - id: tt09
-  name: "TT09"
-  status: "submitted"
-  parent: "ci-2411"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt09-index"]
+  name: TT09
+  status: submitted
+  parent: ci-2411
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt09-index
+    - tt09-report
+  progress:
+    - stage: submitted
+      asOf: 2024-11-15
+      source: tt09-report
+      note:
+        zh: 主办方报告收到 369 项设计。该数值统计投稿，未确认制成或发货。
+        en: The organizer reported 369 designs submitted. This count does not establish fabrication or shipping.
 
 - id: ihp-2504
   name: "IHP-2504"
@@ -480,11 +526,20 @@
   sources: ["shuttle-list"]
 
 - id: tt08
-  name: "TT08"
-  status: "submitted"
-  parent: "ci-2409"
-  process: "SKY130"
-  sources: ["shuttle-list", "tt08-projects-list"]
+  name: TT08
+  status: submitted
+  parent: ci-2409
+  process: SKY130
+  sources:
+    - shuttle-list
+    - tt08-projects-list
+  progress:
+    - stage: shipped
+      asOf: 2025-12-01
+      source: shuttle-list
+      note:
+        zh: 总表将 TT08 标为已发货。未确认所有参与者均已签收。
+        en: The register marks TT08 as shipped. Delivery to every participant remains unconfirmed.
 
 - id: ecos-55-first
   name: ECOS · ICsprout 55 nm (1)

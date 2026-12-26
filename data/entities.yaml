@@ -13,17 +13,34 @@
 
 - id: xiangshan
   kind: project
-  name: { zh: 香山 · 雁栖湖, en: XiangShan Yanqihu }
-  aliases: [香山, XiangShan, YQH, 雁栖湖, Yanqihu]
+  name:
+    zh: 香山 · 雁栖湖
+    en: XiangShan Yanqihu
+  aliases:
+    - 香山
+    - XiangShan
+    - YQH
+    - 雁栖湖
+    - Yanqihu
   disclosure:
-    version: YQH / Gen 1
-    layers: []
-    silicon: { stage: validated, source: xiangshan-docs }
-  silicon: { processNm: 28, frequencyGHz: 1.3, source: xiangshan-docs }
+    version: YQH / Gen 1 · f633dc23
+    layers:
+      - layer: rtl
+        source: xiangshan-layer
+        access: open
+    silicon:
+      stage: validated
+      source: xiangshan-docs
+  silicon:
+    processNm: 28
+    frequencyGHz: 1.3
+    source: xiangshan-docs
   intro:
     zh: 雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。
     en: Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon.
-  sources: [xiangshan-docs]
+  sources:
+    - xiangshan-docs
+    - xiangshan-layer
 
 - id: retrosoc
   kind: project
@@ -563,13 +580,25 @@
   sources: ["opensusi-call", "opensusi-service"]
 
 - id: tinyqv
-  kind: "project"
-  name: {"zh":"TinyQV RISC-V 系统芯片","en":"TinyQV RISC-V SoC"}
-  aliases: ["TinyQV", "tt_um_MichaelBell_tinyQV"]
+  kind: project
+  name:
+    zh: TinyQV RISC-V 系统芯片
+    en: TinyQV RISC-V SoC
+  aliases:
+    - TinyQV
+    - tt_um_MichaelBell_tinyQV
   intro:
-    zh: "Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。"
-    en: "Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run."
-  sources: ["tinyqv-layout"]
+    zh: Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。
+    en: Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run.
+  sources:
+    - tinyqv-layout
+    - tinyqv-layer
+  disclosure:
+    version: TinyQV / TTGF0p2 · 82c1b8df
+    layers:
+      - layer: rtl
+        source: tinyqv-layer
+        access: open
 
 - id: sscs-pico
   kind: "project"
@@ -718,32 +747,76 @@
   sources: ["berkeley-tapeout"]
 
 - id: chip-chat
-  kind: "project"
-  name: {"zh":"Chip-Chat 对话式硬件设计","en":"Chip-Chat hardware design"}
-  aliases: ["Chip-Chat", "QTcore-C1"]
+  kind: project
+  name:
+    zh: Chip-Chat 对话式硬件设计
+    en: Chip-Chat hardware design
+  aliases:
+    - Chip-Chat
+    - QTcore-C1
   intro:
-    zh: "纽约大学团队研究工程师如何通过多轮对话，与语言模型一起开发处理器。"
-    en: "An NYU team studied how an engineer could develop a processor through an iterative dialogue with a language model."
-  disclosure: {"version":"QTcore-C1","layers":[],"silicon":{"stage":"fabricated","source":"qtcore-nyu"}}
-  sources: ["chipchat-preprint", "chipchat-prize-report", "efabless-prize-note", "qtcore-nyu"]
+    zh: 纽约大学团队研究工程师如何通过多轮对话，与语言模型一起开发处理器。
+    en: An NYU team studied how an engineer could develop a processor through an iterative dialogue with a language model.
+  disclosure:
+    version: QTcore-C1 · 1608f36d
+    layers:
+      - layer: verification
+        source: chip-chat-layer
+        access: open
+    silicon:
+      stage: fabricated
+      source: qtcore-nyu
+  sources:
+    - chipchat-preprint
+    - chipchat-prize-report
+    - efabless-prize-note
+    - qtcore-nyu
+    - chip-chat-layer
 
 - id: rtllm
-  kind: "project"
-  name: {"zh":"RTLLM 评测基准","en":"RTLLM benchmark"}
-  aliases: ["RTLLM", "RTL generation"]
+  kind: project
+  name:
+    zh: RTLLM 评测基准
+    en: RTLLM benchmark
+  aliases:
+    - RTLLM
+    - RTL generation
   intro:
-    zh: "RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。"
-    en: "RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions."
-  sources: ["rtllm-study"]
+    zh: RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。
+    en: RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions.
+  sources:
+    - rtllm-study
+    - rtllm-layer
+  disclosure:
+    version: RTLLM / accu · 51ed553d
+    layers:
+      - layer: rtl
+        source: rtllm-layer
+        access: open
+      - layer: verification
+        source: rtllm-layer
+        access: open
 
 - id: chateda
-  kind: "project"
-  name: {"zh":"ChatEDA 设计自动化智能体","en":"ChatEDA design automation agent"}
-  aliases: ["ChatEDA", "AutoMage"]
+  kind: project
+  name:
+    zh: ChatEDA 设计自动化智能体
+    en: ChatEDA design automation agent
+  aliases:
+    - ChatEDA
+    - AutoMage
   intro:
-    zh: "ChatEDA 把任务分解、脚本生成和设计工具执行组织在同一流程中。"
-    en: "ChatEDA combines task decomposition, script generation and execution by design tools in one flow."
-  sources: ["chateda-study"]
+    zh: ChatEDA 把任务分解、脚本生成和设计工具执行组织在同一流程中。
+    en: ChatEDA combines task decomposition, script generation and execution by design tools in one flow.
+  sources:
+    - chateda-study
+    - chateda-layer
+  disclosure:
+    version: ChatEDAv1 / OpenROAD API · a4e7249f
+    layers:
+      - layer: tools
+        source: chateda-layer
+        access: partial
 
 - id: verilogeval
   kind: "project"
@@ -768,31 +841,68 @@
   sources: ["chipnemo-study"]
 
 - id: autochip-flow
-  kind: "project"
-  name: {"zh":"AutoChip 反馈式硬件生成","en":"AutoChip feedback-driven HDL generation"}
-  aliases: ["AutoChip"]
+  kind: project
+  name:
+    zh: AutoChip 反馈式硬件生成
+    en: AutoChip feedback-driven HDL generation
+  aliases:
+    - AutoChip
   intro:
-    zh: "AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。"
-    en: "AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation."
-  sources: ["autochip-study", "autochip-results"]
+    zh: AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。
+    en: AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation.
+  sources:
+    - autochip-study
+    - autochip-results
+    - autochip-flow-layer
+  disclosure:
+    version: AutoChip / generate_verilog · 3abe0b60
+    layers:
+      - layer: tools
+        source: autochip-flow-layer
+        access: partial
 
 - id: analogcoder
-  kind: "project"
-  name: {"zh":"AnalogCoder 模拟电路生成","en":"AnalogCoder for analog circuits"}
-  aliases: ["AnalogCoder", "AnalogCoder-Pro"]
+  kind: project
+  name:
+    zh: AnalogCoder 模拟电路生成
+    en: AnalogCoder for analog circuits
+  aliases:
+    - AnalogCoder
+    - AnalogCoder-Pro
   intro:
-    zh: "AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。"
-    en: "AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions."
-  sources: ["analogcoder-study", "analogcoder-pro-study"]
+    zh: AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。
+    en: AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions.
+  sources:
+    - analogcoder-study
+    - analogcoder-pro-study
+    - analogcoder-layer
+  disclosure:
+    version: AnalogCoder / Amplifier · 591a8654
+    layers:
+      - layer: verification
+        source: analogcoder-layer
+        access: open
 
 - id: openllm-rtl
-  kind: "project"
-  name: {"zh":"OpenLLM-RTL 数据与评测","en":"OpenLLM-RTL datasets and benchmarks"}
-  aliases: ["OpenLLM-RTL", "AssertEval", "RTLCoder-Data"]
+  kind: project
+  name:
+    zh: OpenLLM-RTL 数据与评测
+    en: OpenLLM-RTL datasets and benchmarks
+  aliases:
+    - OpenLLM-RTL
+    - AssertEval
+    - RTLCoder-Data
   intro:
-    zh: "OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。"
-    en: "OpenLLM-RTL brings together work on RTL generation, verification assertions and training data."
-  sources: ["openllm-rtl-study"]
+    zh: OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。
+    en: OpenLLM-RTL brings together work on RTL generation, verification assertions and training data.
+  sources:
+    - openllm-rtl-study
+  disclosure:
+    version: OpenLLM-RTL / AssertEval · arXiv 2503.15112
+    layers:
+      - layer: verification
+        source: openllm-rtl-study
+        access: open
 
 - id: relay-layout
   kind: "project"

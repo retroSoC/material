@@ -7,7 +7,8 @@ test('the homepage leads to a bilingual archive and cited monthly feature', asyn
   await expect(page.locator('[data-issue]')).toHaveCount(3);
   await page.locator('[data-issue=from-pdk-to-silicon]').click();
   await expect(page.locator('h1')).toContainText('从开放 PDK');
-  await expect(page.locator('[data-insight-stats] dd')).toHaveText(['10', '4']);
+  // Edition 73 adds the September UMSA sessions as one event and no news report.
+  await expect(page.locator('[data-insight-stats] dd')).toHaveText(['11', '4']);
   await expect(page.locator('[data-insight-event=tt02-closes]')).toContainText('164');
   await page.locator('.language').click();
   await expect(page).toHaveURL(/en\/insights\/from-pdk-to-silicon\/$/);

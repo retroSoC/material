@@ -2,9 +2,10 @@
 import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
-import { href, nav, kinds, formatDate } from '../lib/i18n';
+import { href, nav, eventLabel, formatDate } from '../lib/i18n';
 import { archive, evidence, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Section from './Section.astro';
+import Profile from './Profile.astro';
 import Disclosure from './Disclosure.astro';
 import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
 import {location as eventPlace} from '../lib/records';
@@ -46,7 +47,7 @@ const Content = story && (await render(story)).Content;
   <div class="detail-grid">
     <div class="story">
       <div class="eyebrow">
-        {event && <>{kinds[event.kind][lang]}<span class="rule"/><EventDate on={event.on} end={event.end} {lang}/></>}
+        {event && <>{eventLabel(event,lang)}<span class="rule"/><EventDate on={event.on} end={event.end} {lang}/></>}
         {report && <>{zh ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
         {entity && <><Icon name="layers" />{zh?entityKinds[entity.kind].zh:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind]}</>}
       </div>
@@ -85,6 +86,7 @@ const Content = story && (await render(story)).Content;
           {run.count !== undefined && <div><dt>{zh ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={run.id}>{run.count}</dd></div>}
         </dl>
       )}
+      {entity && <Profile {entity} {lang}/>}
       {Content && <div class="prose"><Content /></div>}
       {entity && evidence.byTarget.has(id) && <p class="run-info">
         <a class="outline" href={href(lang,'landscape')+'?uses='+id+'#technical-links'}>

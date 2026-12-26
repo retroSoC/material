@@ -1,16 +1,16 @@
 {
   "batch": "llm-hardware-studies",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "a57f3711a719393646fe4a5d26d793193a64c9fa90fe2ae91c682f89faeea6d2",
-    "zh": "01c9c728ea2415a0710b5e324f680ef0e8b86c4dbc56f527a98399f068a5b51a",
-    "en": "fe3f8cf6bdd4866e134d4811f5a8c94a318273107f4965e92a55366a8c811d81",
+    "facts": "2dba09ad40948192c2f6867d000b2fca9f13499c35611dbc79a5088e165048ea",
+    "zh": "459674d26eb0028de55c8fff17d81bd311d08955a5f2a41c6254696a9ad19c7a",
+    "en": "404df3293ec426d2afe9b85d542d6cfe3307ac20000db994a190f745764fda34",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:16.708Z",
+  "reviewedAt": "2026-12-26T13:06:07.384Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -87,7 +87,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "chip-chat-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rtllm-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chateda-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "autochip-flow-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 3ec58491。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 49–52 · b11326fe1c。核对扫描链测试、评测样例与生成工具、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
 }

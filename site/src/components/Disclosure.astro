@@ -7,6 +7,7 @@ interface Props {entity:Project; lang:Language}
 const {entity,lang}=Astro.props;
 const zh=lang==='zh';
 const evidence=entity.disclosure;
+const datedEvidence=[...new Set(evidence?.layers.map(l=>l.source))].map(source).filter(s=>s.published);
 const definitions=layers.map(key=>{
   const claim=evidence?.layers.find(c=>c.layer===key);
   return {name:layerNames[key][lang],value:claim&&accessNames[claim.access][lang],ref:claim?.source};
@@ -27,5 +28,7 @@ definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.sili
       </dd>
     </div>)}
   </dl>
+  {datedEvidence.map(s=>
+    <p class="layer-proof">{zh?'依据日期':'Evidence date'} · <a href={s.url}>{s.published} · {s.name[lang]} ↗</a></p>)}
   <p>{zh?'仅列出所引资料能证明的范围。未说明的项目仍需核实。':'Each assessment applies to the cited version. Missing evidence leaves a field unclassified.'}</p>
 </section>

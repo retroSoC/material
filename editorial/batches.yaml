@@ -12,7 +12,13 @@
     - tt01-projects
 
 - name: yanqihu
-  records: [xiangshan-docs, xiangshan, yanqihu-tapeout, yanqihu-return, yanqihu-silicon]
+  records:
+    - xiangshan-docs
+    - xiangshan
+    - yanqihu-tapeout
+    - yanqihu-return
+    - yanqihu-silicon
+    - xiangshan-layer
 
 - name: retrosoc
   records: [tt10-post, shuttle-list, retrosoc, retrosoc-plan, retrosoc-tt10, tt10]
@@ -391,6 +397,7 @@
     - mpw-report-2023
     - chipfoundry
     - chipfoundry-release
+    - tinyqv-layer
 
 - name: open-ic-education
   records:
@@ -627,6 +634,10 @@
     - chipnemo-news
     - autochip-news
     - qtcore-news
+    - chip-chat-layer
+    - rtllm-layer
+    - chateda-layer
+    - autochip-flow-layer
 
 - name: design-agent-studies
   records:
@@ -670,6 +681,8 @@
     - verilogeval-study
     - rtllm
     - rtllm-study
+    - analogcoder-layer
+    - rtllm-layer
 
 - name: open-silicon-systems
   records:
@@ -991,6 +1004,8 @@
     - chateda-study
     - ppa-full
     - ec-cnx
+    - rtllm-layer
+    - chateda-layer
 
 - name: asian-design-teams
   records:
@@ -1040,6 +1055,8 @@
     - iitd-neuro
     - iitd-chips
     - shuttle-list
+    - xiangshan-layer
+    - analogcoder-layer
 
 - name: european-chip-builders
   records:
@@ -2668,3 +2685,70 @@
     - verilator-origins
     - ysyx-intro
     - ucas-linux
+
+- name: silicon-history-links
+  records:
+    - risc-v
+    - shakti-iris
+    - umsa-bootcamp
+    - coriolis
+    - jaramillo-test-design
+    - riscv-birthday
+    - shakti-chips
+    - bolivia-bootcamp
+    - coriolis-lip6
+    - coriolis-snapshot
+    - mpw-ci-list
+    - rv-vol-one
+    - place-rv-vol-one
+    - rv-manual-2011
+    - rv-vol-two-zero
+    - place-rv-vol-two-zero
+    - rv-manual-2014
+    - rv-free-isa
+    - place-rv-free-isa
+    - rv-case-2014
+    - rv-hot-chips
+    - place-rv-hot-chips
+    - rv-fifteen
+    - rv-ten-photos
+    - rv-monterey
+    - place-rv-monterey
+    - rv-berkeley
+    - place-rv-berkeley
+    - rv-redwood
+    - place-rv-redwood
+    - rv-fourth
+    - place-rv-fourth
+    - rv-w4-notes
+    - rv-mountain-view
+    - place-rv-mountain-view
+    - rv-w5-notes
+    - rv-shanghai
+    - place-rv-shanghai
+    - rv-w6-record
+    - rv-milpitas
+    - place-rv-milpitas
+    - rv-w7-notes
+    - rv-bcn-partnership
+    - place-rv-bcn-partnership
+    - rv-bcn-demo
+    - iris-boot
+    - place-iris-boot
+    - iris-boot-report
+    - iitm-address
+    - umsa-sessions
+    - place-umsa-sessions
+    - coriolis-timing-tests
+    - coriolis-test-change
+    - mpw-1291-listing
+    - mpw-register-2023
+
+- name: kit-reference-guides
+  records:
+    - ics55
+    - ics55-docs
+    - ecc-ics-toolchain
+    - sky-preview
+    - ihp-tech-folders
+    - openlane-pdk-guide

@@ -15,7 +15,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
 import { createIndex, close } from 'pagefind';
 import { languages } from '../../schemas/archive';
-import { digest, groups, interfaceRevision, insightCopy, read } from './batch';
+import { digest, groups, interfaceRevision, insightCopy, profileCopy, read } from './batch';
 import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
 
@@ -51,6 +51,9 @@ function render(root: string, stage: string, edition: Edition) {
       JSON.stringify(siteAddress().origin) +
       ';\n',
   );
+  const profiles = profileCopy(root);
+  // Only the server reads these signed labels. It resolves all links against the active edition.
+  if (profiles !== null) write(join(stage,'data/profiles.yaml'),profiles);
   const issues = approvedIssues(edition.data, copy ?? '[]');
   write(join(stage, 'data/insights.yaml'), json(issues));
   for (const group of groups) write(join(stage, 'data', group + '.yaml'), json(edition.data[group]));

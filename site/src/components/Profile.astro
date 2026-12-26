@@ -1,0 +1,95 @@
+---
+import type { Language, Project } from '../../../schemas/archive';
+import { profiles, project, source, forEntity, evidence } from '../lib/catalog';
+import { roles } from '../lib/profiles';
+import { href } from '../lib/i18n';
+const {entity,lang}=Astro.props as {entity:Project;lang:Language};
+const {id}=entity;
+const zh=lang==='zh';
+const tags=profiles.byEntity.get(id) ?? [];
+const kit=profiles.kits.find(k=>k.id===id);
+const using=profiles.kits.filter(k=>k.tools.some(t=>t.id===id) || k.design?.entity===id);
+const entries=forEntity(id).filter(e=>e.entity===id);
+const isTool=tags.includes('eda');
+const isDesign=tags.includes('ip')||tags.includes('soc');
+const isPlatform=tags.includes('shuttle');
+const own=entries.find(e=>isDesign ? ['tapeout','return','results'].includes(e.kind) : e.kind==='release');
+const direct=evidence.cases.filter(c=>c.event.entity===id);
+const runIds=new Set(entries.flatMap(e=>e.shuttle?[e.shuttle]:[]));
+const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
+---
+{(tags.length>0 || using.length>0) && <section class="profile" data-pagefind-ignore>
+  <div class="tags">{tags.map(tag=><a href={href(lang,'wiki')+'?role='+tag}>{roles[tag][lang]}</a>)}</div>
+  {kit && <div id="kit">
+    <h2>{zh?'工艺与适用范围':'Process and scope'}</h2>
+    <dl>
+      <div><dt>{zh?'变体':'Variants'}</dt><dd>{kit.variants}</dd></div>
+      <div><dt>{zh?'资料版本':'Reference'}</dt><dd>{entity.disclosure?.version ?? (zh?'未知':'Unknown')}</dd></div>
+      <div><dt>{zh?'发布与维护':'Stewardship'}</dt><dd>{kit.steward[lang]}</dd></div>
+      <div><dt>{zh?'开放范围':'Access'}</dt><dd>{kit.scope[lang]}</dd></div>
+    </dl>
+    {kit.sources.map(ref=><a class="proof" href={source(ref).url}>{cite(ref)}</a>)}
+    {kit.tools.length>0 && <h3>{zh?'工具配置':'Tool configurations'}</h3>}
+    {kit.tools.map(t=><div class="case" data-tool={t.id}>
+      <a href={href(lang,'wiki/'+t.id)}>{project(t.id).name[lang]} ↗</a>
+      <p>{t.detail[lang]}</p><a class="proof" href={source(t.source).url}>{cite(t.source)}</a>
+    </div>)}
+    {kit.design && <div class="case" data-design={kit.design.entity}>
+      <h3>{zh?'有据可查的设计':'Documented design'}</h3>
+      <a href={href(lang,'wiki/'+kit.design.entity)}>{project(kit.design.entity).name[lang]} ↗</a>
+      <p>{kit.design.summary[lang]}</p>
+      <a href={href(lang,'events/'+kit.design.id)}>{kit.design.on} · {kit.design.title[lang]} ↗</a>
+      <a class="proof" href={source(kit.evidence).url}>{cite(kit.evidence)}</a>
+    </div>}
+    {kit.runs.length>0 && <>
+      <h3>{zh?'匹配的流片批次':'Matching runs'} · {kit.runs.length}</h3>
+      <div class="tags">{kit.runs.map(r=><a data-kit-run={r.id} href={href(lang,'tapeouts/'+r.id)}>{r.name}</a>)}</div>
+    </>}
+    <p>{zh?'工具支持、具体设计与批次分别取证。工具配置不证明某个设计采用该工具。':
+      'Tool support, design use and shuttle records have separate evidence. A configuration alone cannot establish use in a design.'}</p>
+  </div>}
+  {using.map(k=>{
+    const tool=k.tools.find(t=>t.id===id);
+    const ref=tool?.source ?? k.evidence;
+    return <div class="case" data-kit={k.id}>
+      <h3>{tool?(zh?'有配置说明的工艺':'Documented tool support'):(zh?'设计使用的工艺':'Process used in this design')}</h3>
+      <a href={href(lang,'wiki/'+k.id)+'#kit'}>{project(k.id).name[lang]} ↗</a>
+      <p>{tool ? tool.detail[lang] : k.design?.summary[lang]}</p>
+      <a class="proof" href={source(ref).url}>{cite(ref)}</a>
+    </div>
+  })}
+  {isPlatform && <div class="case">
+    <h3>{zh?'平台批次与投稿':'Runs and submissions'}</h3>
+    <p>{zh?'仅统计以本平台为主体并标注批次的事件。':'Only events naming this platform and a run are included.'}</p>
+    <div class="tags">{[...runIds].map(key=><a href={href(lang,'tapeouts/'+key)}>{evidence.runs.get(key)!.run.name}</a>)}</div>
+    <a href={href(lang,'tapeouts')}>{zh?'浏览和比较全部批次':'Browse and compare all runs'} ↗</a>
+  </div>}
+  {own && (isTool || isDesign) && <div class="case">
+    <h3>{isDesign?(zh?'设计与硅进展':'Design and silicon evidence'):(zh?'工具相关事件':'Tool activity')}</h3>
+    <a href={href(lang,'events/'+own.id)}>{own.on} · {own.title[lang]} ↗</a>
+  </div>}
+  {direct.map(c=><div class="case">
+    <h3>{c.version}</h3>
+    <div class="tags">{c.edges.map(e=><a href={href(lang,'landscape')+'?uses='+e.target+'#technical-links'}>{project(e.target).name[lang]} ↗</a>)}</div>
+    <a href={href(lang,'events/'+c.event.id)}>{zh?'核对本版技术关系':'Check this version’s technical links'} ↗</a>
+  </div>)}
+</section>}
+<style>
+.profile{margin:22px 0;padding:clamp(15px,2.2vw,26px);border-radius:14px;background:#f3f8f6;border:1px solid #cee1d8;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+#kit{scroll-margin-top:118px}
+.profile h2{font-size:21px;margin:16px 0 10px}
+.profile h3{font-size:16px;margin:14px 0 6px}
+.profile p{color:var(--text);margin:7px 0}
+.profile dl div{display:grid;grid-template-columns:minmax(95px,21%) 1fr;gap:10px;padding:9px 0;border-top:1px solid #d6e6de}
+.profile dt{font-weight:700;color:var(--muted)}
+.profile dd{font-size:14px;font-weight:500;color:var(--ink)}
+.profile a{color:var(--green);font-weight:700}
+.profile a:hover{text-decoration:underline}
+.profile .proof{display:block;font-size:13px;font-weight:500;margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags a{padding:5px 11px;background:white;border:1px solid #c2dbce;border-radius:18px;font-size:13px}
+.case{padding:12px 0;border-top:1px solid #cce1d6;margin-top:10px}
+.case h3{margin-top:0}
+.case .tags{margin-bottom:10px}
+@media(max-width:550px){.profile dl div{display:block}.profile dt{margin-bottom:3px}}
+</style>

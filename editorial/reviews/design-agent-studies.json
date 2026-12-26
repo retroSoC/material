@@ -1,16 +1,16 @@
 {
   "batch": "design-agent-studies",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "2044b049e3a5750def1531c3108725f92f9edfe4d23010f80e891935dcec5ac6",
-    "zh": "25f7645deebcffdfe8ba17697f92b9a61bfe4b983ae52d6a4bb9ec30ec7bbbea",
-    "en": "e67e918f81fca753cba3d2539b45f26d101a7926d43b3328a2c5e46f3e12635c",
+    "facts": "ac5036a05c34d94cc9e7fce242e9dbab4eac8f46e23bf77c52aa75cd914b3119",
+    "zh": "e2e7614064baf49da671343982f88504ecc5101554cd634d797dc38bbae89499",
+    "en": "563005f48613086ad6c04190b9a6bbe6bca4807924d7d8a306f25582e13ec480",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:17.117Z",
+  "reviewedAt": "2026-12-26T13:06:07.392Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -111,7 +111,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "rtllm-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 f324a860。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 49–52 · 3022f33cb4。核对模拟电路检查、RTL 与验证评测、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
 }

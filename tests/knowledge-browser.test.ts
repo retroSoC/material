@@ -100,6 +100,12 @@ test('v76 browser and MCP have identical claims, evidence, scope and top candida
   for (const q of ['When did SimProc tape out?', 'SimProc 何时流片？','tinyCGRA 何时回片？',
     'When did PCS Lite chips return?','When did CV32E40X tape out?'])
     expect(browser.ask(q,'en'),q).toMatchObject({status:'insufficient',claims:[]});
+  const tt=browser.ask('When did Tiny Tapeout TT02 silicon return?','en');
+  expect(tt.status).toBe('qualified');
+  expect(tt.claims[0].evidence.map(s=>s.id)).toEqual(['tt02-bench']);
+  expect(tt.claims[0].links.map(l=>l.path)).toContainEqual(expect.stringMatching(/\/en\/resources\/\?project=tiny-platform&topic=fabrication#following$/));
+  const intersection=browser.ask('Which cases use both Yosys and OpenROAD?','en');
+  expect(intersection.claims.flatMap(c=>c.links).map(l=>l.path)).toEqual([expect.stringMatching(/\/en\/landscape\/\?uses=yosys,openroad#technical-links$/)]);
   expect(browser.ask('tinyCGRA 何时流片？','zh').claims[0]?.id).toBe('uoft-two-designs');
   expect(browser.ask('When did SimProc chips return?','en').claims[0]?.id).toBe('simproc-received');
   expect(browser.ask('Greyhound 的流片与回片时间分别是什么？','zh').claims.map(c=>c.id))

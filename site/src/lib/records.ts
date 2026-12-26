@@ -18,8 +18,8 @@ function facet(event: Milestone): Facet {
   return eventFacet(event, place?.region ?? place?.id ?? 'unknown');
 }
 
-export function metadata(item: Milestone | Report | Project): FilterRow {
-  const related = 'events' in item ? relatedEvents(item) : 'on' in item ? [item] : forEntity(item.id);
+export function metadata(item: Milestone | Report | Project, occurrence?: Milestone): FilterRow {
+  const related = occurrence ? [occurrence] : 'events' in item ? relatedEvents(item) : 'on' in item ? [item] : forEntity(item.id);
   const facets = related.map(facet);
   const labels =
     'name' in item
@@ -27,6 +27,7 @@ export function metadata(item: Milestone | Report | Project): FilterRow {
       : [...Object.values(item.title), ...Object.values(item.summary)];
   if ('events' in item) {
     const ref = source(item.source);
+    if (occurrence) labels.push(...Object.values(occurrence.title));
     labels.push(ref.author, ...Object.values(ref.name));
     for (const f of facets) f.publishedYear = ref.published?.slice(0, 4) ?? 'undated';
   }

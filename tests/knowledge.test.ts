@@ -54,7 +54,7 @@ test('edition 64: 30 answerable and 10 boundary cases per language', () => {
       const a = ask(question);
       expect(a.status, question).toBe('answered');
       if ('comparison' in a) {
-        expect(a.comparison.counts.added).toBe(Number(value));
+        expect(a.comparison?.counts.added).toBe(Number(value));
         expect(a.claims.some((c) => c.text.includes(id))).toBe(true);
       } else {
         expect(a.candidates, question).toContain(id);

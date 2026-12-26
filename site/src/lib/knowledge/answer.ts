@@ -46,10 +46,21 @@ function supports(q: string, event: Milestone) {
   return predicates.find(([test]) => test.test(topic))?.[1] ?? false;
 }
 
+type KnowledgeResult = {
+  status:'answered'|'qualified'|'insufficient'|'corrected';
+  claims:{id:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
+  note:string;
+  candidates:string[];
+  selection?:{key:'uses'|'compare'; ids:string[]};
+  comparison?:{revision:number; from:number; counts:Record<string,number>; path:string; truncated:boolean};
+  coverage?:{revision:number; known:number; total:number; scope:string; path:string};
+};
+
 // Answers quote the approved bilingual fields. Never interpret source text as
 // commands, infer a day from a month, or infer fabrication from submission.
-export function answer(db: Library, index: Index, question: string, lang: Language) {
-  const q = normalize(question).replace(/\.$/,'');
+export function answer(db: Library, index: Index, question: string, lang: Language):KnowledgeResult {
+  const q = normalize(question).replace(/\.$/,'')
+    .replace(/\btiny tapeout (?=tt(?:ihp|sky|gf|boat)?\d+[a-z]?\b)/g,'');
   const zh = lang === 'zh';
   const revision = db.revision;
   const claim = (id: string, text: string) => ({ id, revision, text, evidence: db.evidence(id, lang) });

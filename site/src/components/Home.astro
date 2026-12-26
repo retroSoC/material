@@ -1,6 +1,9 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { archive,featured,events,reports,insights } from '../lib/catalog';
+import { publicRevision } from '../lib/edition';
+import { trails } from '../lib/trails';
+import { source } from '../lib/catalog';
 import { href } from '../lib/i18n';
 import Section from './Section.astro';
 import Feature from './Feature';
@@ -11,6 +14,8 @@ import WikiCards from './WikiCards.astro';
 const {lang}=Astro.props as {lang:Language};
 const zh=lang==='zh';
 const more=zh?'查看全部':'View all';
+const latest=reports.length ? source(reports[0].source).published : undefined;
+const paths=trails(archive.events,lang);
 const milestones=events.filter(e=>e.milestone);
 const highlights=['project','organization','person','technology'].flatMap(kind=>{
   const item=archive.entities.find(e=>e.kind===kind);
@@ -19,12 +24,26 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
 ---
 {featured.length>0 ? <Feature client:load projects={featured} lang={lang}/> :
   <header class="page-heading"><div><h1>Open Silicon</h1><p>{zh?'开源芯片新闻、历史与百科':'Open silicon news, history and reference'}</p></div></header>}
+<dl class="edition-strip" data-pagefind-ignore>
+  {latest && <div><dt>{zh?'最近报道日':'Latest report'}</dt><dd><time datetime={latest}>{latest}</time></dd></div>}
+  <div><dt>{zh?'签核数据版本':'Approved edition'}</dt><dd>{publicRevision?'v'+publicRevision:(zh?'本地预览':'Local preview')}</dd></div>
+  {insights.length>0 && <div><dt>{zh?'精选专题截止日':'Featured insight through'}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
+</dl>
 {insights.length>0 && <a class="insight-launch" href={href(lang,'insights')}>
   <b>{zh?'专题与精选':'Insights'}</b>
   <span>{insights[0].title[lang]}</span>
   <small>{zh?'浏览专题':'Explore the archive'} ↗</small>
 </a>}
 <style>
+.edition-strip,.edition-strip div,.guides{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px}
+.edition-strip{margin:22px 0 0;color:var(--muted);font-size:13px}
+.edition-strip div{gap:8px}
+.edition-strip dd{font:600 13px var(--mono);color:var(--green);margin:0}
+.guides{border-top:1px solid var(--line);padding:24px 0;align-items:stretch;gap:12px}
+.guides a{flex:1;min-width:min(100%,205px);background:#f4f9f6;border:1px solid #cee3d6;border-radius:10px;padding:16px 18px;font-size:16px;font-weight:700;line-height:1.55}
+.guides a:hover{border-color:var(--green);color:var(--green)}
+.guides small{display:block;font:600 12px var(--mono);color:var(--green);margin-bottom:8px}
+@media(max-width:600px){.edition-strip{display:grid}.edition-strip div{justify-content:space-between}}
 .insight-launch{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-block:1px solid #cadfd4;padding:15px 0;margin:24px 0 0}
 .insight-launch b{background:var(--soft);border-radius:5px;padding:5px 10px;font-size:13px;color:var(--green)}
 .insight-launch span{font-size:17px;font-weight:700}
@@ -44,6 +63,13 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
     </Section>
   </div>
 </div>
+{paths.length>0&&<Section title={zh?'历史导读':'History guides'} icon="clock" more={zh?'时间线':'Timeline'} href={href(lang,'timeline')}>
+  <div class="guides">
+    {paths.map(p=><a href={href(lang,'timeline')+'?trail='+p.id+'#guide-'+p.id}>
+      <small>{p.stops[0].on.slice(0,4)} – {p.stops.at(-1)!.on.slice(0,4)}</small>{p.title} ↗
+    </a>)}
+  </div>
+</Section>}
 <Section title={zh?'百科选读':'Explore the wiki'} icon="book" more={more} href={href(lang,'wiki')}>
   <WikiCards items={highlights} lang={lang}/>
 </Section>

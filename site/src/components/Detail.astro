@@ -1,4 +1,5 @@
 ---
+import { offers } from '../lib/follow-links';
 import Trace from './Trace';
 import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
@@ -27,6 +28,8 @@ const selected = event ? [event] : report ? relatedEvents(report) : forEntity(id
 const projects = archive.entities.filter(p => p.id!==id && selected.some(e => participants(e).includes(p.id)));
 const place=event && eventPlace(event);
 const related=relatedReports(selected);
+const suggested=report ? offers(archive.entities,selected,lang) : [];
+const peers = report ? related.filter(r=>r.id!==id) : [];
 const runs = runDetails(selected);
 const silicon = entity?.silicon ?? (report && projects.length === 1 ? projects[0].silicon : undefined);
 const references = new Set([
@@ -99,11 +102,21 @@ const Content = story && (await render(story)).Content;
       {!event && selected.length > 0 && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
+      {peers.length>0 && <Section icon="feed" title={zh?'同一事件的其他报道':'Other reports on the same event'}>
+        {peers.map(peer=><div class="peer-report">
+          {selected.filter(e=>peer.events.includes(e.id)).map(e=>
+            <a class="shared-event" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>)}
+          <ReportList items={[peer]} {lang}/>
+        </div>)}
+      </Section>}
       {!report && related.length > 0 && <Section icon="feed" title={zh ? '相关报道' : 'Related coverage'}>
         <ReportList items={related} lang={lang}/>
       </Section>}
     </div>
     <aside>
+      {suggested.length>0&&<Section icon="feed" title={zh?'预览关注':'Preview a subscription'}>
+        <div class="offer-list">{suggested.map(item=><a href={item.path}>{item.label} →</a>)}</div>
+      </Section>}
       {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
         <ProjectList items={projects} lang={lang}/>
       </Section>}
@@ -114,3 +127,12 @@ const Content = story && (await render(story)).Content;
     </aside>
   </div>
 </article>
+
+<style>
+.offer-list{display:grid;gap:8px;margin:14px 0}
+.offer-list a{background:var(--soft);color:var(--green);border-radius:8px;font-weight:650;line-height:1.5;padding:10px 14px;font-size:14px;overflow-wrap:anywhere}
+.offer-list a:hover{text-decoration:underline}
+.peer-report{padding:16px 0 0}
+.shared-event{display:block;font-size:14px;font-weight:700;color:var(--green)}
+.shared-event:hover{text-decoration:underline}
+</style>

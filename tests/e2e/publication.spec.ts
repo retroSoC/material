@@ -173,7 +173,8 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       .replace('<small>v1</small>', '<small>v2</small>');
     const latest = read(file('en/wiki/tiny-tapeout/index.html'));
     // A newly approved TT10 also enables its prompt in the site-wide dialog.
-    const stripPrompts=(html:string)=>html.replace(/<div class="ask-samples">[\s\S]*?<\/div>/,'');
+    // Astro adds its scoped style marker. Exclude only this optional prompt block.
+    const stripPrompts=(html:string)=>html.replace(/<div class="ask-samples"(?: data-astro-cid-[a-z0-9]+)?>[\s\S]*?<\/div>/,'');
     expect(old).not.toContain('When will TT10 reopen?');
     expect(latest).toContain('When will TT10 reopen?');
     expect(stripPrompts(latest)).toBe(stripPrompts(updated));
@@ -384,8 +385,12 @@ test('published search, subscription scopes and language links agree on the proj
       await expect(answer).toContainText('152');
       await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+lang+'/tapeouts/tt01/');
       await expect(answer.locator('[data-evidence=tt01-report] a')).toHaveAttribute('href',/tt01-launch/);
+      const subscription=page.locator('#answer-body [data-action=preview][href*="topic=fabrication"]');
+      const target='/resources/?project=tiny-tapeout&topic=fabrication#following';
+      await expect(subscription).toHaveAttribute('href',base+'/'+lang+target);
       await page.locator('#answer-language').click();
       await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+'/tapeouts/tt01/');
+      await expect(subscription).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+target);
       await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
         value:{writeText:async(value:string)=>{document.documentElement.dataset.recordCopy=value}}}));
       await answer.locator('button').click();

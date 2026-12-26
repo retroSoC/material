@@ -4,7 +4,7 @@ import { roles, roleKeys } from '../lib/profiles';
 import { archive,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
 import { href,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
-import { listing,location,hasPendingEvidence } from '../lib/records';
+import { listing,location,hasPendingEvidence,metadata } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Tracks from './Tracks.astro';
@@ -36,6 +36,16 @@ const descriptions={
 .role-options input:checked+span{background:#135842;color:white;border-color:#135842}
 .role-options input:focus-visible+span{outline:3px solid #278463;outline-offset:2px}
 .record-meta .role-tag{color:var(--green);font-weight:700}
+.news-switches{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}
+.coverage :global(section){padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2fr 3fr;gap:24px;overflow-wrap:anywhere}
+.coverage :global(h2){display:block;font-size:18px;line-height:1.5}
+.coverage :global(span){display:block;color:var(--muted);font:500 12px/1.6 var(--mono);margin-bottom:5px}
+.coverage :global(h2 span){color:var(--green);font-weight:700}
+.coverage :global(ul){padding:0;list-style:none;border-left:2px solid #cae2d6;padding-left:20px}
+.coverage :global(li+li){border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.coverage :global(li a){font-size:15px;line-height:1.6;font-weight:600}
+.coverage :global(a:hover){color:var(--green);text-decoration:underline}
+@media(max-width:700px){.coverage :global(section){grid-template-columns:1fr;gap:13px}.coverage :global(ul){padding-left:13px}}
 .date-basis{display:inline-flex;gap:3px;border:1px solid var(--border);border-radius:10px;padding:3px;margin:0 0 14px;background:var(--wash)}
 .date-basis label{position:relative}
 .date-basis input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
@@ -44,13 +54,18 @@ const descriptions={
 .date-basis :focus-visible+span{outline:3px solid #39a985;outline-offset:2px}
 .news .record-top{overflow-wrap:anywhere}
 .event-dates{font-size:12px;font-weight:500}
-@media(max-width:480px){.date-basis span{padding:7px 9px}}
+@media(max-width:480px){
+  .date-basis span{padding:7px 9px}
+  [data-section=news] .results-status{flex-wrap:wrap;row-gap:4px}
+  [data-section=news] [data-count]{flex-basis:100%}
+}
 </style>
 <div class="browse" data-section={section}>
   <header class="page-heading">
     <div>
       <h1>{nav[section][lang]}</h1>
-      <p>{descriptions[section]}</p>
+      <p data-list-summary>{descriptions[section]}</p>
+      {news&&<p data-group-summary hidden>{zh?'按事件日期排列。每组内按报道日期从新到旧列出，跨事件的报道只计一次。':'Ordered by event date. Each group lists the newest reports first. The total counts each report once.'}</p>}
     </div>
     <div class="browse-actions">
       {news&&<a class="outline" href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅':'Feeds'}</a>}
@@ -75,11 +90,18 @@ const descriptions={
       {roleKeys.filter(role=>items.some(i=>i.meta.roles?.includes(role))).map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
     </fieldset>}
-    {news && <fieldset class="date-basis">
+    {news && <div class="news-switches">
+      <fieldset class="date-basis">
+        <legend class="sr-only">{zh?'新闻视图':'News view'}</legend>
+        <label><input type="radio" name="view" value="" checked/><span>{zh?'报道列表':'Reports'}</span></label>
+        <label><input type="radio" name="view" value="events"/><span>{zh?'按事件浏览':'By event'}</span></label>
+      </fieldset>
+      <fieldset class="date-basis">
       <legend class="sr-only">{zh?'年份依据':'Year basis'}</legend>
       <label><input type="radio" name="yearBasis" value="published" checked/><span>{zh?'按报道年':'Publication year'}</span></label>
       <label><input type="radio" name="yearBasis" value="event"/><span>{zh?'按事件年':'Event year'}</span></label>
-    </fieldset>}
+      </fieldset>
+    </div>}
     <div class="filter-row">
       <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>
       <button class="filter-toggle outline" type="button" aria-expanded="false" aria-controls="filters"><Icon name="filters"/>{zh?'筛选':'Filters'}<span></span></button>
@@ -119,6 +141,7 @@ const descriptions={
     </div>
   </form>
   {timeline && <Tracks {lang} {years} {topics}/>}
+  {news&&<div class="coverage" hidden></div>}
   <div class:list={['directory',section]}>
     {timeline&&<aside class="years interactive">
       <strong>{zh?'按年定位':'Jump to year'}</strong>
@@ -131,7 +154,9 @@ const descriptions={
           const linked='source' in item?relatedEvents(item):'name' in item?forEntity(item.id):[item];
           const place='on' in item?location(item):undefined;
           const ref=source('source' in item?item.source:item.sources[0]);
-          return <li data-entry={id} data-filter={JSON.stringify(meta)} data-date={date??''}>
+          const story='source' in item?{title,author:ref.author,pending:hasPendingEvidence(item),
+            links:linked.map(e=>({id:e.id,on:e.on,end:e.end,title:e.title[lang],text:metadata(item,e).text}))}:undefined;
+          return <li data-story={story&&JSON.stringify(story)} data-entry={id} data-filter={JSON.stringify(meta)} data-date={date??''}>
             <a class="record" id={'entry-'+id} href={url} data-project={'name' in item?item.id:linked[0]?.entity}>
               {wiki && <div class="record-icon"><Badge id={id}/><span>{label}</span><Icon name="external" size={17}/></div>}
               {timeline && 'on' in item && <div class="event-date"><EventDate on={item.on} end={item.end} {lang} timeline/></div>}

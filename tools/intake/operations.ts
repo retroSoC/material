@@ -2,18 +2,44 @@ import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import type { Feed, Run } from '../../schemas/intake';
+import { runSchema, type Feed, type Run } from '../../schemas/intake';
 import { reader, type Read } from './http';
-import { sources } from './registry';
-import { withState, readState, runCollection, identity, type State } from './state';
-import { analyze } from './match';
+import { reviewStats } from './triage';
+import { withState, readState, runCollection, type State } from './state';
+import { analyze, referenceData } from './match';
 
 const dayMs = 86400000;
 export function offset(day: string, n: number) {
   return new Date(Date.parse(day) + n * dayMs).toISOString().slice(0, 10);
 }
+export const pilot = ['yosys-releases', 'xiangshan-blog', 'tiny-news', 'lowrisc-news'];
+
+export function selectFeeds(feeds: Feed[], scope?: string) {
+  if (scope === undefined) return feeds;
+  const ids = scope === 'pilot' ? pilot : scope.split(',').map((id) => id.trim());
+  if (
+    new Set(ids).size !== ids.length ||
+    ids.some((id) => !id || !feeds.some((f) => f.id === id && f.enabled))
+  )
+    throw Error('Explicit scope must contain unique, enabled feed IDs');
+  return feeds.filter((f) => ids.includes(f.id));
+}
+
 const ledger = z.array(
   z.strictObject({
+    scope: z.array(z.string()).optional(),
+    run: runSchema.optional(),
+    queue: z
+      .strictObject({
+        asOf: z.iso.datetime(),
+        pending: z.int(),
+        overdue: z.int(),
+        unknown: z.int(),
+        oldestWaitMs: z.number().nullable(),
+        needsEvidence: z.int(),
+        held: z.int(),
+      })
+      .optional(),
     date: z.iso.date(),
     at: z.iso.datetime(),
     elapsedMs: z.int().nonnegative(),
@@ -29,41 +55,71 @@ export function schedule(at: Date, days: Ledger, state: State, feeds: Feed[], st
   const date = local.toISOString().slice(0, 10);
   const before = local.getUTCHours() < 8;
   const lastDue = date;
-  const logged = new Set(days.map((row) => row.date));
-  const weekly = new Date(date).getUTCDay() === 1;
   const enabled = feeds.filter((f) => f.enabled);
-  const due = enabled.filter(
+  const daily = enabled.filter((f) => f.interval === 'daily');
+  const logged = new Set(days.map((row) => row.date));
+  // Legacy summaries covered the enabled registry. New runs track each feed.
+  const today = days.filter((row) => row.date === date);
+  const covered = new Set(
+    today.flatMap((row) => row.run?.sources.map((s) => s.feed) ?? feeds.map((f) => f.id)),
+  );
+  const weekly = new Date(date).getUTCDay() === 1;
+  const eligible = enabled.filter(
     (f) =>
       f.interval === 'daily' ||
       weekly ||
       !state.sources[f.id]?.through ||
       state.sources[f.id].through! <= offset(date, -7),
   );
+  const due = eligible.filter((f) => !covered.has(f.id));
   const earliest = offset(date, weekly ? -29 : -6);
   // Report paused feeds, but do not let their stale cursor expand other requests.
   const runnable = due.filter((f) => (state.sources[f.id]?.failures ?? 0) < f.pauseAfter);
   const since = [earliest, ...runnable.map((f) => state.sources[f.id]?.through ?? earliest)].sort()[0];
   const missing: string[] = [];
-  if (days.length)
-    for (let d = days[0].date; d < lastDue; d = offset(d, 1)) {
-      if (!logged.has(d)) missing.push(d);
+  // Do not let a separate scope hide a missed daily pilot run. Count from
+  // each feed's first inclusion, not before it was added to the trial.
+  const missingByFeed: Record<string, string[]> = {};
+  for (const feed of daily) {
+    const selected = days.filter((row) => !row.scope || row.scope.includes(feed.id));
+    if (!selected.length) continue;
+    const observed = new Set(
+      selected
+        .filter((row) => !row.run || row.run.sources.some((s) => s.feed === feed.id))
+        .map((row) => row.date),
+    );
+    for (let d = selected[0].date; d < lastDue; d = offset(d, 1)) {
+      if (!observed.has(d)) (missingByFeed[feed.id] ??= []).push(d);
     }
+  }
+  missing.push(...new Set(Object.values(missingByFeed).flat().sort()));
   const reason = stopped
     ? 'paused'
     : before
       ? 'before-window'
-      : logged.has(date)
+      : logged.has(date) && !due.length
         ? 'already-recorded'
         : !due.length
           ? 'no-sources'
           : 'due';
-  return { date, reason, missing, due, window: { since, until: date }, hour: '08:00 Asia/Shanghai' };
+  return {
+    date,
+    reason,
+    missing,
+    missingByFeed,
+    due,
+    eligible,
+    runnable,
+    window: { since, until: date },
+    hour: '08:00 Asia/Shanghai',
+  };
 }
 
 export function summarize(run: Run, date: string, elapsedMs: number): Ledger[number] {
   const sum = (field: 'added' | 'held' | 'revised') => run.sources.reduce((n, s) => n + s[field], 0);
   return {
     date,
+    run,
     at: run.at,
     elapsedMs,
     failed: run.sources.filter((s) => ['failed', 'paused'].includes(s.result)).map((s) => s.feed),
@@ -72,17 +128,35 @@ export function summarize(run: Run, date: string, elapsedMs: number): Ledger[num
     revised: sum('revised'),
   };
 }
-export async function tick(dir: string, feeds: Feed[], read: Read, at: Date, execute: boolean) {
+export async function tick(
+  dir: string,
+  feeds: Feed[],
+  read: Read,
+  at: Date,
+  execute: boolean,
+  scope?: string,
+  mode: 'tick' | 'scheduled' | 'drill' = 'tick',
+  refs?: ReturnType<typeof referenceData>,
+) {
+  const selected = selectFeeds(feeds, scope);
+  const ids = selected.filter((f) => f.enabled).map((f) => f.id);
   const file = join(dir, 'operations.json');
   return withState(dir, !execute, async (state, save) => {
     const days = existsSync(file) ? ledger.parse(JSON.parse(readFileSync(file, 'utf8'))) : [];
-    const plan = schedule(at, days, state, feeds, existsSync(join(dir, 'STOP')));
+    const plan = schedule(at, days, state, selected, existsSync(join(dir, 'STOP')));
     const summary = {
       date: plan.date,
       hour: plan.hour,
       reason: plan.reason,
       missing: plan.missing,
+      missingByFeed: plan.missingByFeed,
       window: plan.window,
+      mode,
+      scope: ids,
+      excluded: feeds.filter((f) => !ids.includes(f.id)).map((f) => f.id),
+      eligible: plan.eligible.map((f) => f.id),
+      paused: selected.filter((f) => (state.sources[f.id]?.failures ?? 0) >= f.pauseAfter).map((f) => f.id),
+      runnable: plan.runnable.map((f) => f.id),
       sources: plan.due.map((f) => f.id),
       runs: days.length,
       history: days.slice(-14),
@@ -91,9 +165,21 @@ export async function tick(dir: string, feeds: Feed[], read: Read, at: Date, exe
     const start = Date.now();
     const run = await runCollection(plan.due, plan.window, read, state, save, {
       dryRun: false,
+      mode,
       now: at.toISOString(),
     });
-    const next = ledger.parse([...days, summarize(run, plan.date, Date.now() - start)]);
+    const elapsed = Date.now() - start;
+    const stats = refs && reviewStats(state, analyze(state, refs).groups, at);
+    const queue = stats && {
+      asOf: stats.asOf,
+      pending: stats.pending,
+      overdue: stats.overdue,
+      unknown: stats.unknown,
+      oldestWaitMs: stats.oldestWaitMs,
+      needsEvidence: stats.needsEvidence,
+      held: stats.held,
+    };
+    const next = ledger.parse([...days, { ...summarize(run, plan.date, elapsed), scope: ids, queue }]);
     const temp = file + '.' + randomUUID() + '.tmp';
     writeFileSync(temp, JSON.stringify(next, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
     renameSync(temp, file);
@@ -103,33 +189,24 @@ export async function tick(dir: string, feeds: Feed[], read: Read, at: Date, exe
 
 export function dispatchReview(state: State, now: Date) {
   const report = analyze(state);
-  const pending = report.groups.filter((g) => g.status === 'pending' && g.route !== 'known-source');
-  const first = (entries: (typeof pending)[number]['entries']) =>
-    entries.map((item) => state.candidates[identity(item)].firstSeen).sort()[0];
-  const queued = pending
-    .map((g) => ({
-      id: g.id,
-      route: g.route,
-      priority:
-        g.route === 'revision' ||
-        g.entries.some((e) => /deadlin|closing|cancel|retract|withdraw|截止|取消|撤回/i.test(e.title))
-          ? 0
-          : 1,
-      firstSeen: first(g.entries),
-    }))
-    .sort((a, b) => a.priority - b.priority || a.firstSeen.localeCompare(b.firstSeen));
-  return {
-    pending: queued.length,
-    overdue: queued.filter((q) => now.getTime() - Date.parse(q.firstSeen) >= 2 * dayMs).length,
-    suggested: queued.slice(0, 20),
-    modelCalls: 0,
-    held: state.holds.length,
-  };
+  return reviewStats(state, report.groups, now);
 }
 
-export async function operate(dir: string, execute: boolean) {
+export async function operate(dir: string, execute: boolean, scope?: string, scheduled = false) {
   const now = new Date();
-  const result = await tick(dir, sources(), reader(), now, execute);
-  console.log(JSON.stringify({ ...result, queue: dispatchReview(readState(dir), now) }, null, 2));
+  const refs = referenceData();
+  const result = await tick(
+    dir,
+    refs.feeds,
+    reader(),
+    now,
+    execute,
+    scope,
+    scheduled ? 'scheduled' : 'tick',
+    refs,
+  );
+  const state = readState(dir);
+  const queue = reviewStats(state, analyze(state, refs).groups, now);
+  console.log(JSON.stringify({ ...result, queue }, null, 2));
   if (result.run?.sources.some((s) => s.result === 'paused' || s.result === 'failed')) process.exitCode = 1;
 }

@@ -4,7 +4,7 @@ import { parse, stringify } from 'yaml';
 import { digest, glossary, read, slug } from '../editorial/batch';
 import { history, replay } from '../editorial/history';
 import { registry } from './registry';
-import { groupCandidates } from './match';
+import { groupCandidates, retiredSources } from './match';
 import { readState } from './state';
 import { batchFacts, verifyFacts } from './facts';
 import { renderProofs } from './proofs';
@@ -19,7 +19,14 @@ export function editorialContext(dir: string, prior = history('.')) {
     const s = JSON.parse(line);
     library.set(s.key, s.records);
   }
-  const groups = groupCandidates(state.candidates, edition.data, feeds, library);
+  const groups = groupCandidates(
+    state.candidates,
+    edition.data,
+    feeds,
+    library,
+    state.decisions,
+    retiredSources(prior, edition.data),
+  );
   const terms = glossary('.');
   const baseline = [edition.last!.sequence, edition.last!.id, digest(terms)] as const;
   return { edition, ids, groups, terms, baseline, prior, feeds };

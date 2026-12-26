@@ -60,6 +60,37 @@ const rules: Array<[(typeof topics)[number], RegExp]> = [
   ['community', /coalition|community|biweekly|双周报|fork|conference|社区/i],
 ];
 
+export function releaseTag(row: Group['entries'][number]) {
+  const registry = [
+    { feed: 'yosys-releases', repo: 'YosysHQ/yosys', entity: 'yosys', name: 'Yosys', author: 'YosysHQ' },
+    {
+      feed: 'librelane-releases',
+      repo: 'librelane/librelane',
+      entity: 'librelane',
+      name: 'LibreLane',
+      author: 'librelane',
+    },
+    {
+      feed: 'siliconcompiler-releases',
+      repo: 'siliconcompiler/siliconcompiler',
+      entity: 'siliconcompiler',
+      name: 'SiliconCompiler',
+      author: 'siliconcompiler',
+    },
+  ];
+  const project = registry.find((p) => p.feed === row.feed);
+  if (!project) return;
+  const prefix = 'https://github.com/' + project.repo + '/releases/tag/';
+  const tag = row.url.slice(prefix.length);
+  if (
+    !row.url.startsWith(prefix) ||
+    !/^v?\d+(?:\.\d+)+$/.test(tag) ||
+    (project.entity === 'yosys' && !tag.startsWith('v'))
+  )
+    return;
+  return { ...project, tag };
+}
+
 export function extract(group: Group): Facts {
   const titles = group.entries.map((e) => e.title).join(' ');
   const flags: string[] = [];
@@ -74,16 +105,13 @@ export function extract(group: Group): Facts {
   if (/tape.?out|shuttle|流片|回片/i.test(titles)) flags.push('verify-shuttle-stage');
   const claims: Facts['claims'] = [];
   for (const row of group.entries) {
-    const tag =
-      row.feed === 'yosys-releases'
-        ? new URL(row.url).pathname.match(/\/releases\/tag\/(v[\d.]+)$/)?.[1]
-        : undefined;
-    if (tag && row.published)
+    const rel = releaseTag(row);
+    if (rel && row.published)
       claims.push({
-        statement: 'Yosys ' + tag + (row.prerelease ? ' (pre-release)' : ''),
+        statement: rel.name + ' ' + rel.tag + (row.prerelease ? ' (pre-release)' : ''),
         source: row.fingerprint,
         locator: 'release id ' + row.nativeId + ' / tag_name + published_at',
-        attribution: 'YosysHQ',
+        attribution: rel.author,
         kind: 'announcement',
         confidence: 'unverified',
         negated: false,
@@ -107,6 +135,7 @@ export function extract(group: Group): Facts {
     updated,
   }));
   const labels = rules.filter(([, pattern]) => pattern.test(titles)).map(([name]) => name);
+  if (!labels.length && group.entries.every((row) => releaseTag(row))) labels.push('eda');
   if (!labels.length) flags.push('classify');
   return factSchema.parse({
     group: group.id,

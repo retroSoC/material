@@ -51,7 +51,17 @@ export function editNews(
   if (command !== 'stage') throw Error('Unknown editing action');
   const plan = proposal(dir, batch, context);
   console.log(
-    JSON.stringify({ records: plan.records, baseline: plan.baseline, related: plan.related }, null, 2),
+    JSON.stringify(
+      {
+        records: plan.records,
+        baseline: plan.baseline,
+        related: plan.related,
+        linked: plan.linked,
+        localOnly: plan.localOnly,
+      },
+      null,
+      2,
+    ),
   );
   if (values.apply) {
     ensureBranch(batch);

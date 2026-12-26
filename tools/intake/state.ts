@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { digest } from '../migration/parse';
 import {
   candidateSchema,
+  triageReceipt,
   holdSchema,
   runSchema,
   windowSchema,
@@ -26,6 +27,7 @@ const checkpoint = z.strictObject({
 const stateSchema = z.strictObject({
   version: z.literal(1),
   sources: z.record(z.string(), checkpoint),
+  decisions: z.array(triageReceipt).optional(),
   candidates: z.record(z.string(), candidateSchema),
   holds: z.array(holdSchema),
   runs: z.array(runSchema),
@@ -96,11 +98,23 @@ export function applyBatch(state: State, feed: string, batch: Batch, at: string)
   for (const [id, item] of rows) {
     const previous = state.candidates[id];
     if (!previous) {
-      state.candidates[id] = { id, feed, firstSeen: at, lastSeen: at, status: 'pending', revisions: [item] };
+      state.candidates[id] = {
+        id,
+        feed,
+        firstSeen: at,
+        lastSeen: at,
+        status: 'pending',
+        revisions: [item],
+        revisionTimes: [at],
+      };
       added++;
     } else {
       previous.lastSeen = at;
       if (previous.revisions.at(-1)!.fingerprint !== item.fingerprint) {
+        // An old lastSeen might be a duplicate poll. Only the original
+        // firstSeen and the newly observed revision have reliable timestamps.
+        previous.revisionTimes ??= previous.revisions.map((_, i) => (i === 0 ? previous.firstSeen : null));
+        previous.revisionTimes.push(at);
         previous.revisions.push(item);
         revised++;
       }
@@ -131,15 +145,25 @@ export async function runCollection(
   read: Read,
   state: State,
   save: () => void,
-  options: { dryRun: boolean; resume?: boolean; now?: string },
+  options: { dryRun: boolean; resume?: boolean; now?: string; mode?: Run['mode'] },
 ) {
   const at = options.now ?? new Date().toISOString();
-  const run: Run = { window: windowSchema.parse(window), at, dryRun: options.dryRun, sources: [] };
+  const run: Run = {
+    window: windowSchema.parse(window),
+    at,
+    dryRun: options.dryRun,
+    sources: [],
+    mode: options.resume ? 'resume' : (options.mode ?? 'manual'),
+    plannedDate: new Date(Date.parse(at) + 8 * 3600000).toISOString().slice(0, 10),
+    modelCalls: 0,
+    machineCost: null,
+  };
   state.runs.push(run);
   state.runs = state.runs.slice(-100);
   for (const feed of feeds) {
     const previous = state.sources[feed.id] ?? { failures: 0 };
-    const zero = { feed: feed.id, observed: 0, added: 0, revised: 0, held: 0 };
+    const start = performance.now();
+    const zero = { feed: feed.id, elapsedMs: 0, observed: 0, added: 0, revised: 0, held: 0 };
     if (!feed.enabled || (!options.resume && previous.failures >= feed.pauseAfter)) {
       run.sources.push({
         ...zero,
@@ -183,6 +207,7 @@ export async function runCollection(
                 : 'Fetch or parse failed';
       run.sources.push({ ...zero, result: 'failed', note });
     }
+    run.sources.at(-1)!.elapsedMs = Math.round(performance.now() - start);
     save();
   }
   return runSchema.parse(run);

@@ -1,6 +1,7 @@
 import { audit } from './audit';
 import { generateDigest, periods } from './digest';
 import { recordLeads, watchReport } from './signals';
+import { handleTriage, reviewStats } from './triage';
 import { operate } from './operations';
 import { rehearse } from './drill';
 import { editNews } from './edit-news';
@@ -25,6 +26,8 @@ const { positionals, values } = parseArgs({
     period: { type: 'string' },
     revision: { type: 'string' },
     execute: { type: 'boolean' },
+    scope: { type: 'string' },
+    scheduled: { type: 'boolean' },
     head: { type: 'string' },
     apply: { type: 'boolean' },
     submit: { type: 'boolean' },
@@ -47,7 +50,7 @@ const commands: Record<string, string[]> = {
   digest: ['period', 'revision', 'until', 'dry-run'],
   leads: ['batch', 'apply'],
   watch: ['until'],
-  tick: ['execute'],
+  tick: ['execute', 'scope', 'scheduled'],
   drill: [],
   extract: ['batch', 'dry-run'],
   'check-facts': ['batch'],
@@ -55,6 +58,7 @@ const commands: Record<string, string[]> = {
   pr: ['batch', 'head', 'submit'],
   collect: ['source', 'since', 'until', 'resume', 'dry-run'],
   queue: ['status', 'json'],
+  triage: ['batch', 'apply'],
   template: ['batch', 'dry-run'],
   report: ['dry-run'],
   propose: ['batch', 'dry-run'],
@@ -62,8 +66,10 @@ const commands: Record<string, string[]> = {
 };
 if (!Object.hasOwn(commands, command) || Object.keys(values).some((k) => !commands[command].includes(k)))
   throw Error(
-    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr | tick | drill | leads | watch | digest | audit (see docs/intake.md)',
+    'Usage: pnpm intake sources check | collect | queue | triage | replay | report | template | propose | extract | check-facts | stage | pr | tick | drill | leads | watch | digest | audit (see docs/intake.md)',
   );
+if (command === 'tick' && values.scheduled && values.scope === undefined)
+  throw Error('Specify a source scope for a scheduled tick');
 if (command === 'audit') console.log(JSON.stringify(audit(dir, slug.parse(values.batch)), null, 2));
 else if (command === 'digest')
   console.log(
@@ -85,7 +91,8 @@ else if (command === 'watch')
   console.log(
     JSON.stringify(watchReport(dir, values.until ?? new Date().toISOString().slice(0, 10)), null, 2),
   );
-else if (command === 'tick') await operate(dir, !!values.execute);
+else if (command === 'triage') await handleTriage(dir, slug.parse(values.batch), !!values.apply);
+else if (command === 'tick') await operate(dir, !!values.execute, values.scope, values.scheduled);
 else if (command === 'drill') console.log(JSON.stringify(await rehearse(), null, 2));
 else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   editNews(dir, command, values);
@@ -125,22 +132,32 @@ else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   const state = values.fixture === 'local' ? readState(dir) : emptyState();
   console.log(JSON.stringify(replayPilot(values.fixture ?? 'pilot', !!values.twice, state), null, 2));
 } else if (command === 'queue') {
-  if (values.status && !['pending', 'rejected', 'disputed'].includes(values.status))
+  if (values.status && !['pending', 'rejected', 'disputed', 'routed'].includes(values.status))
     throw Error('Unknown queue status');
-  const report = analyze(readState(dir));
-  const groups = report.groups.filter((g) => !values.status || g.status === values.status);
-  if (values.json) console.log(JSON.stringify({ ...report, groups }, null, 2));
+  const state = readState(dir);
+  const report = analyze(state);
+  const workload = reviewStats(state, report.groups, new Date());
+  const groups = report.groups.filter((g) => {
+    if (!values.status) return true;
+    if (values.status === 'routed') return !!g.decision;
+    return (
+      g.status === values.status &&
+      (values.status !== 'pending' || (!g.decision && g.route !== 'known-source'))
+    );
+  });
+  if (values.json) console.log(JSON.stringify({ ...report, groups, workload }, null, 2));
   else {
     console.table(
       groups.map((g) => ({
         id: g.id.slice(0, 10),
         status: g.status,
+        outcome: g.decision?.outcome,
         route: g.route,
         items: g.entries.length,
         title: g.entries[0].title.slice(0, 68),
       })),
     );
-    console.log(report.summary);
+    console.log(report.summary, workload);
   }
 } else {
   await withState(dir, !!values['dry-run'], async (state) => {

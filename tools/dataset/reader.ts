@@ -1,3 +1,4 @@
+import { relations } from '../../site/src/lib/relations';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
@@ -116,5 +117,16 @@ export function openDataset(api: string, expected: number) {
       from: z.literal(revision - 1), added: keys, modified: keys, removed: keys, invalidated: keys,
     }).parse(checked(path, manifest.files[path]));
   }
-  return { manifest, get, events, snapshot, changes, reads };
+  function relationshipIndex() {
+    const path = prefix + 'relations.json';
+    const expected = relations(snapshot(),revision);
+    // Pre-extension v1 packages have no relation index. Rebuild from the
+    // verified snapshot only when the manifest never advertised this file.
+    if (Object.hasOwn(manifest.files,path)) {
+      const value = checked(path,manifest.files[path]);
+      if (digest(value)!==digest({schemaVersion,...expected})) throw Error('Inconsistent relation index');
+    }
+    return expected;
+  }
+  return { manifest, get, events, snapshot, changes, reads, relationshipIndex };
 }

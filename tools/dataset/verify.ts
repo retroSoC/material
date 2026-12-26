@@ -1,3 +1,4 @@
+import { relations } from '../../site/src/lib/relations';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,6 +26,8 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
     totals: { pages: pages.length, events: counts.events, news: counts.news, entities: counts.entities },
     ...edition.data, wiki: edition.wiki, versions: Object.fromEntries(versions),
   });
+  assert(reader.manifest.files['editions/'+revision+'/relations.json'], 'Missing relationship index');
+  assert.deepEqual(reader.relationshipIndex(), relations(edition.data, revision));
   if (revision > 1)
     assert.deepEqual(reader.changes(), { schemaVersion: 1, revision, from: revision - 1, ...changes });
   for (const group of groups) {

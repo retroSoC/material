@@ -57,10 +57,22 @@ export function createTools(db: Library) {
       return { total: rows.length, items: rows.slice(offset, offset + limit)
         .map((row) => index.describe({ group: 'events', row }, lang)) };
     });
+  tool('trace_evidence', 'Trace current records, dated versions and citations. Only adjacent changes are available.',
+    z.strictObject({ ...common, ids:z.array(slug.max(150)).min(1).max(3) }),
+    ({ids,lang})=>db.trail(ids,lang));
+  tool('find_cases', 'Intersect direct tool, PDK or ISA targets in the same event and version.',
+    z.strictObject({ ...common, ...paging, targets:z.array(slug.max(150)).min(1).max(12) }),
+    ({targets,lang,offset,limit})=>{
+      const rows=db.findCases(targets,lang);
+      return {total:rows.length,items:rows.slice(offset,offset+limit)};
+    });
+  tool('compare_tapeouts', 'Compare two or three shuttles, including stage limits and submitted project evidence.',
+    z.strictObject({ ...common, ids:z.array(slug.max(150)).min(2).max(3) }),
+    ({ids,lang})=>db.compareRuns(ids,lang));
   tool('compare_editions', 'Compare the latest two editions. Removed rows expose keys only.',
     z.strictObject({ ...common, ...paging, from: z.int().positive(), to: z.int().positive() }),
     ({ from, to, limit, offset }) => db.compare(from, to, limit, offset));
-  tool('ask', 'Ask a date, timeline, submission count or edition question. Check status and evidence.',
+  tool('ask', 'Ask about dated evidence, shared tools, process variants, submissions or editions. Check status and evidence.',
     z.strictObject({ ...common, question: query }), ({ question, lang }) => answer(db, index, question, lang));
 
   function call(name: string, input: unknown) {

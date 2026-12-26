@@ -1,0 +1,208 @@
+{
+  "sequence": 64,
+  "previous": "d75493c6e5f82fbf345b32c42f58bad6cb3789c8de01e613fb29507c54e17755",
+  "createdAt": "2026-12-26T04:45:55.568Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "yosys-072",
+          "data": {
+            "sources": [
+              {
+                "id": "yosys-guide",
+                "name": {
+                  "zh": "Yosys 综合框架文档",
+                  "en": "Yosys synthesis framework documentation"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-bibliography",
+                "name": {
+                  "zh": "Yosys 参考文献中的本科论文条目",
+                  "en": "The Yosys thesis in the project bibliography"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "19",
+                  "244-246"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-example",
+                "name": {
+                  "zh": "Yosys 综合实例与网表转换",
+                  "en": "Synthesis and netlist conversion in Yosys"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-072-source",
+                "name": {
+                  "zh": "Yosys 0.72 官方发布说明",
+                  "en": "Yosys 0.72 release notes"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.72",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "consulted": "2026-12-26"
+              }
+            ],
+            "entities": [
+              {
+                "id": "yosys",
+                "name": {
+                  "zh": "Yosys 逻辑综合框架",
+                  "en": "Yosys synthesis framework"
+                },
+                "intro": {
+                  "zh": "Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。",
+                  "en": "Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms."
+                },
+                "aliases": [
+                  "Yosys",
+                  "Yosys Open Synthesis Suite"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Yosys",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "yosys-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "yosys-guide",
+                  "yosys-bibliography",
+                  "yosys-example"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "yosys-072-release",
+                "title": {
+                  "zh": "Yosys 发布 0.72 版",
+                  "en": "Yosys releases version 0.72"
+                },
+                "summary": {
+                  "zh": "新版本为 prep 命令增加 -formal 选项，用于形式验证前的设计展开。新增的 pmux2bmux 可将特定解码形式的多路选择器转换为二进制选择器。",
+                  "en": "The release adds a -formal option to prep for design elaboration before formal verification. The new pmux2bmux pass converts certain decoded multiplexer structures to binary multiplexers."
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "on": "2026-12-15",
+                "entity": "yosys",
+                "sources": [
+                  "yosys-072-source"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "yosys-072-news",
+                "title": {
+                  "zh": "Yosys 0.72 增加形式验证准备选项",
+                  "en": "Yosys 0.72 adds a preparation option for formal verification"
+                },
+                "summary": {
+                  "zh": "Yosys 团队在 12 月 15 日发布 0.72 版。版本说明推荐使用 prep -formal 展开待验证设计，并列出了新增的 pmux2bmux 转换。",
+                  "en": "The Yosys team released version 0.72 on December 15. Its notes recommend prep -formal for elaborating designs for formal verification and introduce the pmux2bmux transformation."
+                },
+                "source": "yosys-072-source",
+                "events": [
+                  "yosys-072-release"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": []
+          },
+          "wiki": {
+            "yosys": {
+              "zh": "硬件描述可以写成一段说明电路行为的代码。Yosys 教程展示了综合中的一步，运行 `proc` 命令，把过程中的逻辑转换成由多路选择器和寄存器等单元组成的网表。\n\n项目参考文献将 Yosys 的设计与实现追溯到 C. Wolf 在维也纳工业大学的本科论文。文献只给出 2013 年，未标明软件首次发布的日期。",
+              "en": "A hardware description can describe how a circuit behaves. The Yosys tutorial shows one step in synthesis. Running `proc` converts process logic into a netlist with elements such as multiplexers and registers.\n\nThe project bibliography traces the design and implementation of Yosys to a bachelor’s thesis by C. Wolf at Vienna University of Technology. It lists 2013 for the thesis and gives no date for the first software release."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "464d4e9c8a166f4dacbf07a083baedeafa03364d72392280c36b856182b70b88"
+        },
+        "review": {
+          "batch": "yosys-072",
+          "base": 0,
+          "versions": {
+            "facts": "c00ec3a286858161a7d200592df7464fc77f5a153758b0015938b5c20ace1925",
+            "zh": "549f5058236f2cd1699ed8fe075a68e940b65d773e544c79957e7321cf0d37be",
+            "en": "7c2359171452e1ad99e22e33f302d19f5054acc1c107b8f8a212d057e35fbdee",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "464d4e9c8a166f4dacbf07a083baedeafa03364d72392280c36b856182b70b88"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-26T04:45:55.076Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "yosys-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-bibliography",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-example",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-072-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "任务 20–21，校样 a5033b0f。经维护者委托复核Yosys v0.72 标签、发布时间、prep -formal 和 pmux2bmux 的双语说明。仅记录软件发布，不推断实测性能。复核双语、术语、日期单位、归因与不确定性、界面和图注。复用原项目及三份官方资料，未修改历史资料。"
+        }
+      }
+    ],
+    "reason": "任务 20–21 · Yosys v0.72 标签、发布时间、prep -formal 和 pmux2bmux 的双语说明。仅记录软件发布，不推断实测性能。"
+  },
+  "id": "a2ff768e009a867e53f446e5e6be5907687f73017ac1c5b19fed60279b85a87f"
+}

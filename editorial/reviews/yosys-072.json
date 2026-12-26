@@ -1,0 +1,51 @@
+{
+  "batch": "yosys-072",
+  "base": 0,
+  "versions": {
+    "facts": "c00ec3a286858161a7d200592df7464fc77f5a153758b0015938b5c20ace1925",
+    "zh": "549f5058236f2cd1699ed8fe075a68e940b65d773e544c79957e7321cf0d37be",
+    "en": "7c2359171452e1ad99e22e33f302d19f5054acc1c107b8f8a212d057e35fbdee",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "464d4e9c8a166f4dacbf07a083baedeafa03364d72392280c36b856182b70b88"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-26T04:45:55.076Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "yosys-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-bibliography",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-example",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "任务 20–21，校样 a5033b0f。经维护者委托复核Yosys v0.72 标签、发布时间、prep -formal 和 pmux2bmux 的双语说明。仅记录软件发布，不推断实测性能。复核双语、术语、日期单位、归因与不确定性、界面和图注。复用原项目及三份官方资料，未修改历史资料。"
+}

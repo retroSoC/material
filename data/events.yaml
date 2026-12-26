@@ -5156,3 +5156,18 @@
     zh: "@mosfetism 称这款逐次逼近型模数转换器约一周前已流片。5 MS/s 是作者给出的设计指标，帖子没有提供实测结果。时间线按新加坡时间记录发帖日，作为 12 月 23 日采集截止后的补录。"
     en: "@mosfetism reported taping out a successive approximation ADC about a week earlier. The stated 5 MS/s is a design figure, with no measurements in the post. This addendum uses the post date in Singapore, after the December 23 collection cutoff."
   sources: ["run-three-adc-post", "mg-generator"]
+
+- id: yosys-072-release
+  on: 2026-12-15
+  kind: release
+  topics:
+    - eda
+  entity: yosys
+  sources:
+    - yosys-072-source
+  title:
+    zh: Yosys 发布 0.72 版
+    en: Yosys releases version 0.72
+  summary:
+    zh: 新版本为 prep 命令增加 -formal 选项，用于形式验证前的设计展开。新增的 pmux2bmux 可将特定解码形式的多路选择器转换为二进制选择器。
+    en: The release adds a -formal option to prep for design elaboration before formal verification. The new pmux2bmux pass converts certain decoded multiplexer structures to binary multiplexers.

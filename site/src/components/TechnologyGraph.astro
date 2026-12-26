@@ -55,6 +55,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
   </div>)}
 </section>
 <script>
+  import { landscapeParams } from '../lib/landscape-nav';
   import { reverseIndex } from '../lib/evidence';
   import { changeSelection, selection } from '../lib/selections';
   const map = document.querySelector<HTMLElement>('#technical-links');
@@ -68,6 +69,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     }));
     const index = reverseIndex(cases);
     const available = new Set(index.byTarget.keys());
+    const update = (ids:string[]) => changeSelection('uses',ids,landscapeParams(new URLSearchParams(location.search)));
     function choose() {
       const params = new URLSearchParams(location.search);
       const {ids,unavailable} = selection(params,'uses',available);
@@ -75,12 +77,14 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
       map!.hidden = !filtered && !cases.length;
       const results = unavailable ? [] : index.matching(ids);
       clear.hidden = !filtered;
+      const share = document.querySelector<HTMLButtonElement>('.land-share');
+      if (share) share.disabled = unavailable;
       select.parentElement!.hidden = filtered || !cases.length;
       for (const button of buttons) {
         const id = button.dataset.uses!;
         const pressed = ids.includes(id);
         button.setAttribute('aria-pressed',String(pressed));
-        button.onclick = () => changeSelection('uses', pressed ? ids.filter(v=>v!==id) : [...ids,id]);
+        button.onclick = () => update(pressed ? ids.filter(v=>v!==id) : [...ids,id]);
       }
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
         (zh?'部分目标无效或本版已无相关证据，请重新选择。':'Invalid target or evidence unavailable in this edition. Choose again.') :
@@ -91,7 +95,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
         for (const {target,el} of item.edges) el.classList.toggle('matched',ids.includes(target));
       }
     }
-    clear.onclick = () => {changeSelection('uses',[]); buttons[0]?.focus()};
+    clear.onclick = () => {update([]); buttons[0]?.focus()};
     select.addEventListener('change', choose);
     for (const name of ['pageshow','popstate','archivechange']) window.addEventListener(name,choose);
     choose();

@@ -90,7 +90,12 @@ test('replicate a comparison across browsers, preserve unknowns and stage eviden
     await expect(shared.locator('[data-field=stages] [data-column=ecos-55-first]')).toContainText('anomalies');
     await expect(shared.locator('[data-field=process] a')).toHaveAttribute('href',/^https:/);
   } finally { await shared.close() }
-  await page.goto('en/tapeouts/?compare=tt10,tt10,withdrawn,tt01,mpw7,tt02');
+  await page.goto('en/tapeouts/tt02/?compare=tt01,tt01,obsolete&viewkey=private');
+  await page.locator('[data-add-run]').click();
+  await expect(page.locator('.compare-total')).toContainText('317');
+  await page.goto('en/tapeouts/?compare=tt10,tt10,withdrawn,tt01,mpw7,tt02&viewkey=private#ignored');
+  await page.locator('#compare [data-share]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-copied',/tapeouts\/\?compare=tt10%2Ctt01%2Cmpw7$/);
   await expect(page.locator('#compare [role=status]')).toContainText('Duplicate');
   await expect(page.locator('#compare [role=status]')).toContainText('unavailable');
   await expect(page.locator('#compare [role=status]')).toContainText('first three');

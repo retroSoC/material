@@ -32,7 +32,7 @@ const stages = stageNames(zh);
     <div class="story">
       <div class="eyebrow"><Icon name="chip" size={18}/>{zh?'流片批次':'Shuttle record'}</div>
       <div class="run-title"><h1>{run.name}</h1><RunStatus {run} {lang}/></div>
-      <a data-add-run={id} class="run-link interactive" href={href(lang,'tapeouts')+'?compare='+id+'#compare'}>
+      <a data-runs={shuttles.map(r=>r.run.id).join(',')} data-add-run={id} class="run-link interactive" href={href(lang,'tapeouts')+'?compare='+id+'#compare'}>
         {zh?'加入批次对比':'Add to comparison'} ↗
       </a>
       <dl class="facts">

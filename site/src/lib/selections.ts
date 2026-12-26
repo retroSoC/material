@@ -16,9 +16,10 @@ export function retainSelection(params: URLSearchParams, key: string, from = new
   if (from.has(key)) params.set(key, from.getAll(key).join(','));
 }
 
-export function changeSelection(key: string, ids: string[]) {
+export function changeSelection(key: string, ids: string[], filters: URLSearchParams) {
   const url = new URL(location.href);
   url.hash = '';
+  url.search = filters.toString();
   if (ids.length) url.searchParams.set(key, ids.join(','));
   else url.searchParams.delete(key);
   history.pushState(null, '', url);

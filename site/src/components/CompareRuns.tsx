@@ -16,13 +16,21 @@ type Citation = {id:string; name:string; grade:string; url:string};
 export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations:Citation[]; lang:Language}) {
   const zh = lang==='zh';
   const [query,setQuery] = useState('');
+  const [today,setToday] = useState('');
   const chooser = useRef<HTMLSelectElement>(null);
   useEffect(()=>{
-    const restore=()=>setQuery(location.search);
+    const restore=()=>{
+      setQuery(location.search);
+      setToday(new Date().toISOString().slice(0,10));
+    };
     const events=['pageshow','popstate','archivechange'];
     events.forEach(event=>window.addEventListener(event,restore));
     restore();
-    return ()=>events.forEach(event=>window.removeEventListener(event,restore));
+    document.addEventListener('visibilitychange',restore);
+    return ()=>{
+      events.forEach(event=>window.removeEventListener(event,restore));
+      document.removeEventListener('visibilitychange',restore);
+    };
   },[]);
   const params = runParams(new URLSearchParams(query));
   const available = new Map(rows.map(row=>[row.run.id,row]));
@@ -34,7 +42,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
   const stages = stageNames(zh);
 
   function update(next:string[]) {
-    changeSelection('compare',next);
+    changeSelection('compare',next,params);
     requestAnimationFrame(()=>chooser.current?.focus());
   }
   function cite(id:string) {
@@ -80,7 +88,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
         {field('name',zh?'批次':'Run',({run})=>
           <a href={href(lang,'tapeouts/'+run.id)+'?'+params.toString()}>{run.name} ↗</a>)}
         {field('status',zh?'状态':'Status',({run})=>{
-          const state=displayState(run.status,run.call?.opens??'',run.call?.deadline??'',new Date().toISOString().slice(0,10));
+          const state=displayState(run.status,run.call?.opens??'',run.call?.deadline??'',today);
           return <span className="run-state" data-state={state}>{runLabels[state][lang]}</span>;
         })}
         {field('host',zh?'母批次':'Host',({run,host})=>host ?? (run.status==='host'?na:unknown))}

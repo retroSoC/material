@@ -72,7 +72,7 @@ export async function rehearse() {
       }
       if (day === 7) {
         writeFileSync(join(dir, 'STOP'), '');
-        assert.equal((await tick(dir, feeds, read, now, true)).summary.reason, 'paused');
+        assert.equal((await tick(dir, feeds, read, now, true, undefined, 'drill')).summary.reason, 'paused');
         unlinkSync(join(dir, 'STOP'));
       }
       if (day === 8) {
@@ -87,9 +87,12 @@ export async function rehearse() {
           /simulated interruption/,
         );
       }
-      const result = await tick(dir, feeds, read, now, true);
+      const result = await tick(dir, feeds, read, now, true, undefined, 'drill');
       assert(result.run);
-      assert.equal((await tick(dir, feeds, read, now, true)).summary.reason, 'already-recorded');
+      assert.equal(
+        (await tick(dir, feeds, read, now, true, undefined, 'drill')).summary.reason,
+        'already-recorded',
+      );
       const lowResult = result.run.sources.find((s) => s.feed === low.id)!;
       if (day >= 2 && day <= 4) assert.equal(lowResult.result, 'failed');
       if (day === 5) {

@@ -1,14 +1,26 @@
 import type { Archive } from '../../schemas/archive';
 import type { Candidate, Feed, Observation } from '../../schemas/intake';
 import { digest, sourceKey } from '../migration/parse';
-import { read } from '../editorial/batch';
-import { history, replay } from '../editorial/history';
+import { digest as contentDigest, read } from '../editorial/batch';
+import { history, replay, type Entry } from '../editorial/history';
 import { registry } from './registry';
 import { parse } from 'yaml';
 import type { State } from './state';
 
+// A URL from a superseded or withdrawn batch must never look like a new lead.
+export function retiredSources(prior: Entry[], archive: Archive) {
+  const keys = new Set<string>();
+  for (const { action } of prior)
+    if (action.kind === 'publish')
+      for (const { snapshot } of action.batches)
+        for (const source of snapshot.data.sources) keys.add(sourceKey(source.url));
+  for (const source of archive.sources) keys.delete(sourceKey(source.url));
+  return keys;
+}
+
 export function referenceData() {
-  const edition = replay(history('.'));
+  const prior = history('.');
+  const edition = replay(prior);
   const feeds = registry(
     parse(read('editorial/feeds.yaml')),
     edition.data.entities.map((e) => e.id),
@@ -18,7 +30,13 @@ export function referenceData() {
     const entry = JSON.parse(line) as { key: string; records: string[] };
     library.set(entry.key, entry.records);
   }
-  return { revision: edition.last!.sequence, archive: edition.data, feeds, library };
+  return {
+    revision: edition.last!.sequence,
+    archive: edition.data,
+    feeds,
+    library,
+    retired: retiredSources(prior, edition.data),
+  };
 }
 
 const fold = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -110,11 +128,22 @@ function possibleEvents(items: Observation[], entityIds: string[], archive: Arch
   });
 }
 
+// Bind a linkage to the event and the evidence actually relied on. An
+// unrelated UI release need not invalidate editorial routing.
+export function targetHash(archive: Archive, id?: string) {
+  const event = archive.events.find((e) => e.id === id);
+  if (!event) return undefined;
+  const sources = event.sources.map((ref) => archive.sources.find((s) => s.id === ref));
+  return sources.every(Boolean) ? contentDigest({ event, sources }) : undefined;
+}
+
 export function groupCandidates(
   records: State['candidates'],
   archive: Archive,
   feeds: Feed[],
   library: Map<string, string[]>,
+  decisions: State['decisions'] = [],
+  retired: ReadonlySet<string> = new Set(),
 ) {
   const grouped = new Map<string, Candidate[]>();
   const citations = new Map<string, string[]>();
@@ -157,24 +186,44 @@ export function groupCandidates(
       const entities = unique([...publisherHints, ...names]);
       const similar = possibleEvents(entries, entities, archive).filter((e) => !events.includes(e.event));
       const revised = members.some((m) => m.revisions.length > 1);
-      const status = members.every((m) => m.status === 'rejected')
-        ? 'rejected'
-        : members.some((m) => m.status !== 'pending')
-          ? 'disputed'
-          : 'pending';
-      const route = revised
-        ? 'revision'
-        : sources.length
-          ? 'known-source'
-          : intakeRows.length
-            ? 'historical-source'
-            : similar.length
-              ? 'possible-event'
-              : 'unmatched';
+      const id = digest(key);
+      const inactive = urls.some((url) => retired.has(url));
+      const fingerprint = digest(
+        JSON.stringify(members.map((m) => [m.id, m.status, m.revisions.length, m.revisions.at(-1)])),
+      );
+      const version = inactive ? digest('retired:' + fingerprint) : fingerprint;
+      const last = decisions.findLast((d) => d.group === id && d.version === version);
+      const staleLink =
+        last?.outcome === 'link-event' &&
+        (!last.targetHash || last.targetHash !== targetHash(archive, last.event));
+      const decision = staleLink ? undefined : last;
+      const status =
+        decision?.outcome === 'reject'
+          ? 'rejected'
+          : decision?.outcome === 'need-evidence'
+            ? 'disputed'
+            : members.every((m) => m.status === 'rejected')
+              ? 'rejected'
+              : members.some((m) => m.status !== 'pending')
+                ? 'disputed'
+                : 'pending';
+      const route = inactive
+        ? 'retired-source'
+        : revised
+          ? 'revision'
+          : sources.length
+            ? 'known-source'
+            : intakeRows.length
+              ? 'historical-source'
+              : similar.length
+                ? 'possible-event'
+                : 'unmatched';
       const reasons = [
         key.startsWith('xiangshan:')
           ? 'Publisher, issue, permalink and publication day agree'
           : 'Canonical article URL',
+        ...(staleLink ? ['Linked event or its evidence changed; review the link again'] : []),
+        ...(inactive ? ['Withdrawn or replaced evidence; require editorial reconciliation'] : []),
         ...(revised ? ['Original content changed; compare revisions'] : []),
         ...(sources.length ? ['Published citation matched; inspect for corrections'] : []),
         ...(intakeRows.length ? ['Historical intake reference found'] : []),
@@ -182,7 +231,9 @@ export function groupCandidates(
         ...similar.map((s) => s.event + ' — ' + s.reason),
       ];
       return {
-        id: digest(key),
+        id,
+        decision,
+        staleLink,
         status,
         route,
         entries,
@@ -194,16 +245,21 @@ export function groupCandidates(
         events,
         similar,
         reasons,
-        version: digest(
-          JSON.stringify(members.map((m) => [m.id, m.status, m.revisions.length, m.revisions.at(-1)])),
-        ),
+        version,
       };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 export type Group = ReturnType<typeof groupCandidates>[number];
 export function analyze(state: State, refs = referenceData()) {
-  const groups = groupCandidates(state.candidates, refs.archive, refs.feeds, refs.library);
+  const groups = groupCandidates(
+    state.candidates,
+    refs.archive,
+    refs.feeds,
+    refs.library,
+    state.decisions,
+    refs.retired,
+  );
   const byRoute = Object.fromEntries(
     Object.entries(Object.groupBy(groups, (g) => g.route)).map(([k, v]) => [k, v!.length]),
   );

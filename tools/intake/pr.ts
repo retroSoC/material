@@ -87,6 +87,7 @@ export function checkHandoff(dir: string, batch: string, head: string) {
   );
   const context = editorialContext(dir, previous);
   const plan = proposal(dir, batch, context);
+  if (plan.localOnly) throw Error('Local pilot only');
   const files = proposedFiles(plan, (p) => git('show', base + ':' + p));
   if (signed) {
     const state = replay(log),

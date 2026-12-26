@@ -104,6 +104,22 @@ export const holdSchema = z.strictObject({
   reason: label,
   identity: sha.optional(),
 });
+export const triageInput = z.strictObject({
+  group: sha,
+  version: sha,
+  outcome: z.enum(['new-event', 'link-event', 'need-evidence', 'reject', 'correction']),
+  event: id.optional(),
+  reason: label,
+  minutes: z.int().min(0).max(1440).nullable(),
+});
+export const triageReceipt = triageInput.extend({
+  targetHash: sha.optional(),
+  at: z.iso.datetime(),
+  queuedAt: z.iso.datetime().nullable(),
+  sources: z.array(z.strictObject({ id: sha, feed: id, fingerprint: sha })).min(1),
+});
+export type Triage = z.infer<typeof triageReceipt>;
+
 export const candidateSchema = z
   .strictObject({
     id: sha,
@@ -112,13 +128,20 @@ export const candidateSchema = z
     lastSeen: z.iso.datetime(),
     status: z.enum(['pending', 'rejected', 'disputed']),
     revisions: z.array(observationSchema).min(1),
+    revisionTimes: z.array(z.iso.datetime().nullable()).optional(),
   })
   .refine(
-    (c) => c.revisions.every((r) => r.feed === c.feed && r.nativeId === c.revisions[0].nativeId),
+    (c) =>
+      (!c.revisionTimes || c.revisionTimes.length === c.revisions.length) &&
+      c.revisions.every((r) => r.feed === c.feed && r.nativeId === c.revisions[0].nativeId),
     'Inconsistent candidate identity',
   );
 
 export const runSchema = z.strictObject({
+  mode: z.enum(['manual', 'resume', 'tick', 'scheduled', 'drill']).optional(),
+  plannedDate: z.iso.date().optional(),
+  modelCalls: z.literal(0).optional(),
+  machineCost: z.null().optional(),
   window: windowSchema,
   at: z.iso.datetime(),
   dryRun: z.boolean(),
@@ -126,6 +149,7 @@ export const runSchema = z.strictObject({
     z.strictObject({
       feed: id,
       result: z.enum(['ok', 'empty', 'failed', 'paused', 'unchanged']),
+      elapsedMs: z.int().nonnegative().optional(),
       observed: z.int().nonnegative(),
       added: z.int().nonnegative(),
       revised: z.int().nonnegative(),

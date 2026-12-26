@@ -1,0 +1,1 @@
+The T1 package includes Verilog RTL that researchers can use to study the processor implementation. Oracle also hosts T2 documentation. Its overview gives two different accounts of the T2 release timing, so this entry leaves the first release date unsettled.

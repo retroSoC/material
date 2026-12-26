@@ -58,6 +58,12 @@ export function readingCopy(snapshot: Snapshot, form: ReturnType<typeof reviewFo
         copy.push([field, facts[field] as Record<'zh' | 'en', string>]);
         delete facts[field];
       }
+      if ('progress' in row && row.progress) {
+        facts.progress = row.progress.map(({ note, ...item }) => {
+          copy.push(['progress.' + item.stage, note]);
+          return item;
+        });
+      }
       if (snapshot.wiki[row.id]) copy.push(['body', snapshot.wiki[row.id]]);
       rows.push('```json', JSON.stringify(facts, null, 2), '```', '');
       if (copy.length) rows.push('| 字段 | 中文 | English |', '| --- | --- | --- |');

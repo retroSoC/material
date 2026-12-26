@@ -27,10 +27,36 @@
   records: [sky130-talk, skywater-shuttle, open-mpw, sky130, fossi, tim-ansell, sky130-launch, mpw-first, sky130-news, mpw-news, skywater-us, mpw-call, openlane, open-mpw-start, openlane-news]
 
 - name: education
-  records: [ysyx-intro, ucas-linux, ecos-results, ysyx, ecos, ysyx-start, ysyx-linux, ecos-first-results, ysyx-news, ecos-news, ucas-cn, ics55-docs, ics55, ics55-release, ics55-news]
+  records:
+    - ysyx-intro
+    - ucas-linux
+    - ecos-results
+    - ysyx
+    - ecos
+    - ysyx-start
+    - ysyx-linux
+    - ecos-first-results
+    - ysyx-news
+    - ecos-news
+    - ucas-cn
+    - ics55-docs
+    - ics55
+    - ics55-release
+    - ics55-news
+    - ecos-55-first
+    - ecos-first-recap
 
 - name: shuttles
-  records: [tiny-platform, shuttle-list, ihp-pilot-report, tt-ihp-pilot, ttihp-call, ihp-news, ttihp27a, ihp-2703]
+  records:
+    - tiny-platform
+    - shuttle-list
+    - ihp-pilot-report
+    - tt-ihp-pilot
+    - ttihp-call
+    - ihp-news
+    - ttihp27a
+    - ihp-2703
+    - ttihp27a-pdk-config
 
 - name: physical-design
   records: [ieda-preprint, ieda, ieda-paper, ieda-news]
@@ -174,6 +200,16 @@
     - iic-osic-tools
     - iic-tools-tag
     - iic-tools-repo
+    - yosys
+    - openroad
+    - risc-v
+    - yosys-guide
+    - yosys-bibliography
+    - yosys-example
+    - openroad-guide
+    - openroad-history
+    - openroad-grant
+    - riscv-birthday
 
 - name: open-processes
   records:
@@ -391,6 +427,7 @@
     - sky130
     - sky130-talk
     - skywater-shuttle
+    - place-fsic-2022
 
 - name: campus-silicon
   records:
@@ -438,6 +475,8 @@
     - tiny-platform
     - ihp-pilot-report
     - shuttle-list
+    - risc-v
+    - riscv-birthday
 
 - name: design-workshops
   records:
@@ -476,6 +515,7 @@
     - sg13g2
     - ihp-repo
     - ihp-discussion
+    - bsc-chip-workshop
 
 - name: university-labs
   records:
@@ -549,6 +589,8 @@
     - pico-slides
     - pico-2022-column
     - pico-2023-column
+    - kit-intro
+    - kit-chipdesign
 
 - name: llm-hardware-studies
   records:
@@ -705,6 +747,9 @@
     - fossi
     - sky130-talk
     - australia-tt
+    - down-underflow-conference
+    - fossi-venues
+    - place-latchup-2026
 
 - name: tiny-shuttle-records
   records:
@@ -756,6 +801,8 @@
     - tiny-platform
     - ihp-pilot-report
     - shuttle-list
+    - place-tt-usa-2024
+    - tt02-bench
 
 - name: tiny-multi-process
   records:
@@ -821,6 +868,9 @@
     - tiny-platform
     - ihp-pilot-report
     - shuttle-list
+    - ttsky26b-pdk-config
+    - ttgf26a-pdk-config
+    - ttgf26b-pdk-config
 
 - name: tiny-fall-shuttles
   records:
@@ -887,6 +937,16 @@
     - tiny-platform
     - ihp-pilot-report
     - shuttle-list
+    - ttsky26c-pdk-config
+    - ttihp26b-pdk-config
+    - ttsky26d-pdk-config
+    - ttsky26e-pdk-config
+    - ttgf26c-pdk-config
+    - ttgf26d-pdk-config
+    - ttgf26e-pdk-config
+    - ttgf26f-pdk-config
+    - ttboat26-pdk-config
+    - ttgf26g-pdk-config
 
 - name: asian-contributors
   records:
@@ -1541,6 +1601,18 @@
     - stine-memory
     - openram
     - openram-project
+    - ll-classic-300
+    - yosys
+    - openroad
+    - magic
+    - yosys-guide
+    - yosys-bibliography
+    - yosys-example
+    - openroad-guide
+    - openroad-history
+    - openroad-grant
+    - magic-berkeley
+    - magic-retrospective
 
 - name: open-pdk-discussions
   records:
@@ -1892,6 +1964,11 @@
     - sharc-team
     - sharc-aeolus
     - chipfoundry
+    - tt02
+    - tt02-index
+    - tt02-manufacture
+    - tt02-bench
+    - ci-2211q
 
 - name: shuttle-plans-and-tests
   records:
@@ -2249,6 +2326,10 @@
     - olof-profile
     - serv-core
     - olof-fusesoc
+    - openrisc
+    - or1k-site
+    - or1k-cores
+    - or1k-manual
 
 - name: community-and-orbit
   records:
@@ -2313,6 +2394,9 @@
     - ecos
     - ecos-results
     - ecos-meetup
+    - ecos-pakistan-recap
+    - place-ecos-pakistan-robot
+    - place-shenzhen-meetup
 
 - name: community-and-prototypes
   records:
@@ -2418,6 +2502,7 @@
     - r2g-repo
     - umsa-bootcamp
     - bolivia-bootcamp
+    - ecos-55-first
 
 - name: remaining-catalog-evidence
   records:
@@ -2462,3 +2547,124 @@
     - yosys
     - yosys-072-release
     - yosys-072-news
+
+- name: open-architecture-history
+  records:
+    - or1k-manual-public
+    - opensparc-t1-rtl
+    - or1k-linux-31
+    - pulp-start
+    - or1k-mor1kx-talk
+    - pulpino-eth-report
+    - ysyx-second-cohort
+    - ysyx-third-cohort
+    - ieda-chip-001-tapeout
+    - ieda-chip-002-tapeout
+    - tampere-chip-course
+    - or1k-manual
+    - opencores
+    - openrisc
+    - sparc-overview
+    - sparc-t1
+    - opensparc
+    - kernel-31
+    - pulp-background
+    - pulp-platform
+    - or1k-cores
+    - pulpino-eth
+    - risc-v
+    - ysyx-cohorts
+    - ysyx
+    - ieda-chip-001
+    - ieda
+    - ieda-chip-002
+    - tampere-course
+    - edu4chip
+    - tampere-implementation
+    - place-tampere-chip-course
+    - fossi-retrospective
+    - or1k-site
+    - sparc-t2
+    - pulp-platform-snapshot
+    - riscv-birthday
+    - ysyx-intro
+    - ucas-linux
+    - ieda-preprint
+    - edu4chip-preprint
+    - edu4chip-share
+
+- name: silicon-conferences
+  records:
+    - orconf-2012
+    - orconf-2013
+    - orconf-2014
+    - orconf-2016
+    - orconf-2017
+    - orconf-2018
+    - orconf-2019
+    - orconf-2023
+    - orconf-2024
+    - orconf-2025
+    - latch-up-2019
+    - latch-up-2023
+    - latch-up-2024
+    - latch-up-2025
+    - fossi-wosh-2019
+    - fossi-fiesta-2018
+    - fossi-riscv-2017
+    - fossi-kickoff
+    - fossi-venues
+    - orconf-2012-agenda
+    - opencores
+    - openrisc
+    - place-orconf-2012
+    - orconf-2013-agenda
+    - place-orconf-2013
+    - orconf-2014-agenda
+    - place-orconf-2014
+    - orconf-2016-agenda
+    - risc-v
+    - fossi
+    - place-orconf-2016
+    - orconf-2017-agenda
+    - pulp-platform
+    - place-orconf-2017
+    - orconf-2018-agenda
+    - place-orconf-2018
+    - orconf-2019-agenda
+    - place-orconf-2019
+    - orconf-2023-agenda
+    - openroad
+    - place-orconf-2023
+    - orconf-2024-agenda
+    - place-orconf-2024
+    - orconf-2025-agenda
+    - verilator
+    - place-orconf-2025
+    - place-latch-up-2019
+    - place-latch-up-2023
+    - latchup-program-2024
+    - place-latch-up-2024
+    - latchup-2025-schedule
+    - ysyx
+    - place-latch-up-2025
+    - place-fossi-wosh-2019
+    - place-fossi-fiesta-2018
+    - place-fossi-riscv-2017
+    - fossi-launch
+    - place-fossi-kickoff
+    - fossi-retrospective
+    - or1k-site
+    - or1k-cores
+    - or1k-manual
+    - riscv-birthday
+    - sky130-talk
+    - pulp-background
+    - pulp-platform-snapshot
+    - openroad-guide
+    - openroad-history
+    - openroad-grant
+    - verilator-guide
+    - verilator-origins
+    - ysyx-intro
+    - ucas-linux

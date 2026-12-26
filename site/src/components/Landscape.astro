@@ -4,6 +4,7 @@ import { archive, source } from '../lib/catalog';
 import { href, layerNames, stageNames, accessNames, topicNames } from '../lib/i18n';
 import { landscape } from '../lib/landscape';
 import Icon from './Icon';
+import TechnologyGraph from './TechnologyGraph.astro';
 import '../styles/landscape.css';
 
 const {lang}=Astro.props as {lang: Language};
@@ -30,6 +31,7 @@ const unknown=zh?'未记录':'Not documented';
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
   </header>
+  <TechnologyGraph {lang}/>
   <div class="land-body">
     <form class="land-filters interactive" aria-label={zh?'筛选项目':'Filter projects'}>
       <fieldset class="land-topics">

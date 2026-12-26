@@ -2,6 +2,8 @@
 
 访问 [中文地图](https://retrosoc.github.io/material/zh/atlas/)或 [English atlas](https://retrosoc.github.io/material/en/atlas/)。地图与时间线共用事件和[地点证据](evidence-coverage.md)。公开构建只读取当前审核通过的快照。
 
+[第 67 版的地点与技术关系核对 · Edition 67 evidence review](phase5-evidence.md)
+
 ## 统计口径 · Counting
 
 - 每个有已核实国家或地区的事件 ID 计一次。一个地点被多个事件引用时，按事件计数。日期范围按起始年筛选，保留原始精度。

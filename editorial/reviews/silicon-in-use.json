@@ -1,16 +1,16 @@
 {
   "batch": "silicon-in-use",
-  "base": 18,
+  "base": 61,
   "versions": {
-    "facts": "50b564466f90feeff07d04349e0fa84e97a4a0cf1d9cd1557ff185cab47c00c8",
-    "zh": "a9f4cdfca8169a763898d0d8d0aa654099541639cdcb137255b8870c415d3aa2",
-    "en": "5a1662949afc60aad2295b930703977f5c9cb3b0f3e7c05b853abb21fb2b9b63",
+    "facts": "7243b897416edc6ff07660b88efdaac46ea9f270b40919e4fa079448fd3379dd",
+    "zh": "f983cfde27323fbcce8b79e6f2fa24cf6c4204d862ef1d04d00879afaba06626",
+    "en": "c541075005191a587a63b79e6e1d24c7f2de7c501cd945e8f3148213ead6c844",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:17.938Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -117,7 +117,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "fossi-venues",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 0c5e7ac8。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

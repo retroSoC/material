@@ -1,0 +1,94 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, project, source } from '../lib/catalog';
+import { href } from '../lib/i18n';
+const { lang } = Astro.props as { lang:Language };
+const zh = lang === 'zh';
+const labels = {
+  'uses-tool': zh ? '使用工具' : 'Uses tool',
+  'uses-pdk': zh ? '使用工艺套件' : 'Uses PDK',
+  'implements-isa': zh ? '实现指令集' : 'Implements ISA',
+};
+const groups = archive.events.filter((e) => e.technologyLinks?.length)
+  .sort((a,b) => b.technologyLinks!.length - a.technologyLinks!.length || a.id.localeCompare(b.id));
+const count = groups.reduce((n,e) => n + e.technologyLinks!.length,0);
+---
+{groups.length>0 && <section class="tech" id="technical-links">
+  <header>
+    <div>
+      <h2>{zh?'技术关系图':'Technology map'} <small>{count}</small></h2>
+      <p>{zh?'从使用方沿箭头查看工具、工艺套件或指令集。每条关系只适用于所列版本与资料。':
+        'Follow the arrows from a design or flow to its tools, process kit or ISA. Each link applies to the cited version.'}</p>
+    </div>
+    <label>{zh?'选择案例':'Case study'}
+      <select id="tech-case" class="interactive">{groups.map((e)=>
+        <option value={e.id}>{e.technologyLinks![0].version}</option>)}</select>
+    </label>
+  </header>
+  {groups.map((e,i)=><div class="network" data-case={e.id} hidden={i!==0}>
+    <div class="origin-node">
+      <div>{e.on} · {e.technologyLinks![0].version}</div>
+      <a href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}</a>
+      <a class="context" href={href(lang,'events/'+e.id)}>{zh?'查看事件':'View event'} ↗</a>
+    </div>
+    <ul>{e.technologyLinks!.map((link)=>
+      <li data-edge={link.target}>
+        <div class="edge"><span>{labels[link.relation]}</span></div>
+        <div class="node"><a href={href(lang,'wiki/'+link.target)}>{project(link.target).name[lang]}</a>
+          <a class="citation" href={source(link.source).url} target="_blank" rel="noopener noreferrer">
+            {source(link.source).grade} · {source(link.source).name[lang]} ↗
+          </a>
+        </div>
+      </li>)}
+    </ul>
+  </div>)}
+</section>}
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#tech-case');
+  if (select) {
+    const choose = () => {
+      for(const graph of document.querySelectorAll<HTMLElement>('#technical-links [data-case]'))
+        graph.hidden = graph.dataset.case !== select.value;
+    };
+    select.addEventListener('change', choose);
+    window.addEventListener('pageshow',choose);
+    choose();
+  }
+</script>
+<style>
+  .tech{margin:22px 0 30px;background:#f3f7f5;border:1px solid #d4e4dd;border-radius:14px;padding:clamp(16px,2.2vw,28px)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h2{font-size:20px;display:flex;align-items:center;gap:9px}
+  small{font:500 13px var(--mono);background:#dbeee5;color:var(--green);border-radius:16px;padding:4px 9px}
+  p{font-size:14px;color:var(--muted);line-height:1.6;max-width:64ch;margin-top:5px}
+  label{display:grid;font-size:12px;font-weight:700;gap:4px;max-width:100%}
+  select{font:inherit;font-size:14px;min-width:0;max-width:100%;padding:10px;border:1px solid #b5cec2;background:white;border-radius:7px}
+  .network:not([hidden]){display:grid;grid-template-columns:36% 1fr;align-items:center;margin-top:18px;padding:8px 0}
+  .origin-node{background:#123d34;color:white;padding:20px;border-radius:10px;display:grid;gap:6px;font-size:18px;font-weight:700}
+  .origin-node div{font:500 12px/1.5 var(--mono);color:#b3e3cd}
+  .context{font-size:13px;color:#ccf7df}
+  a:hover{text-decoration:underline}
+  .origin-node a:hover{color:white}
+  li{display:grid;grid-template-columns:minmax(125px,32%) 1fr;position:relative;padding:4px 0}
+  li:not(:only-child)::before{content:'';position:absolute;left:4%;top:0;bottom:0;border-left:1px solid #60947b}
+  li:first-child::before{top:50%}
+  li:last-child::before{bottom:50%}
+  ul{position:relative}
+  ul::before{content:'';position:absolute;top:50%;width:4%;border-top:1px solid #60947b}
+  .edge{display:flex;align-items:center;justify-content:center;position:relative;margin-left:12%;color:var(--green)}
+  .edge::before{content:'';position:absolute;top:50%;right:0;left:-2%;border-top:1px solid #60947b}
+  .edge::after{content:'';position:absolute;right:0;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid #31775c;border-right:0}
+  .edge span{position:relative;background:#f3f7f5;padding:2px 5px;font-size:12px;font-weight:700}
+  .node{display:grid;padding:8px 14px;gap:3px;border:1px solid #c4d9ce;border-radius:8px;background:white;font-weight:700;overflow-wrap:anywhere}
+  .citation{font-size:12px;color:var(--green);font-weight:500}
+  @media(max-width:720px){
+    label{width:100%}
+    .network:not([hidden]){grid-template-columns:1fr;margin-top:6px}
+    .origin-node{font-size:16px;padding:12px 16px}
+    ul::before{display:none}
+    li{grid-template-columns:32% 1fr}
+    li::before,li:first-child::before{content:'';position:absolute;left:4%;top:0;bottom:0;border-left:1px solid #60947b}
+    .edge span{font-size:11px;max-width:80%;line-height:1.35;text-align:center}
+    .node{padding:8px 10px;font-size:14px}
+  }
+</style>

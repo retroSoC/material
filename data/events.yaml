@@ -159,17 +159,30 @@
   sources: [ihp-pilot-report]
 
 - id: ecos-first-results
-  on: '2026-09-22'
+  on: 2026-09-22
   kind: results
   entity: ysyx
-  related: [ecos, ics55]
-  topics: [processor, fabrication]
+  related:
+    - ecos
+    - ics55
+  topics:
+    - processor
+    - fabrication
   milestone: true
-  title: { zh: ECOS 公布首轮 55 nm 芯片测试结果, en: ECOS shares results from its first 55 nm run }
+  title:
+    zh: ECOS 公布首轮 55 nm 芯片测试结果
+    en: ECOS shares results from its first 55 nm run
   summary:
     zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
     en: ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces.
-  sources: [ecos-results]
+  sources:
+    - ecos-results
+  technologyLinks:
+    - target: ics55
+      version: YSYX-8-C1 / C2 / C3
+      source: ecos-results
+      relation: uses-pdk
+  shuttle: ecos-55-first
 
 - id: ttihp-call
   on: '2026-12-10'
@@ -488,16 +501,39 @@
   sources: ["openlane-april"]
 
 - id: basilisk-release
-  on: "2024-06-21"
-  kind: "release"
-  entity: "basilisk"
-  topics: ["processor", "fabrication", "eda"]
-  title: {"zh":"Basilisk 论文报告 130 nm 设计流片","en":"Basilisk paper reports a 130 nm tapeout"}
+  on: 2024-06-21
+  kind: release
+  entity: basilisk
+  topics:
+    - processor
+    - fabrication
+    - eda
+  title:
+    zh: Basilisk 论文报告 130 nm 设计流片
+    en: Basilisk paper reports a 130 nm tapeout
   summary:
-    zh: "论文作者称，这是首款在 IHP 开放 130 nm 工艺上以端到端开源流程流片且支持 Linux 的 RISC-V 系统芯片。日期取自论文提交记录。"
-    en: "The authors describe Basilisk as the first Linux-capable RISC-V SoC taped out with an end-to-end open flow on IHP’s open 130 nm process. The date marks the paper submission."
-  sources: ["basilisk-preprint"]
+    zh: 论文作者称，这是首款在 IHP 开放 130 nm 工艺上以端到端开源流程流片且支持 Linux 的 RISC-V 系统芯片。日期取自论文提交记录。
+    en: The authors describe Basilisk as the first Linux-capable RISC-V SoC taped out with an end-to-end open flow on IHP’s open 130 nm process. The date marks the paper submission.
+  sources:
+    - basilisk-preprint
   milestone: true
+  related:
+    - yosys
+    - openroad
+    - risc-v
+  technologyLinks:
+    - target: yosys
+      version: Basilisk · arXiv 2406.15107
+      source: basilisk-preprint
+      relation: uses-tool
+    - target: openroad
+      version: Basilisk · arXiv 2406.15107
+      source: basilisk-preprint
+      relation: uses-tool
+    - target: risc-v
+      version: Basilisk · arXiv 2406.15107
+      source: basilisk-preprint
+      relation: implements-isa
 
 - id: spade-tt04-demo
   on: "2024-06-27"
@@ -1134,16 +1170,22 @@
   sources: ["pico-timeline", "pico-slides", "pico-2022-column"]
 
 - id: fsic-2022
-  on: "2022-07-07"
-  kind: "launch"
-  entity: "fsic"
-  topics: ["community", "eda"]
-  title: {"zh":"巴黎索邦大学举办自由硅会议","en":"Sorbonne University hosts the Free Silicon Conference in Paris"}
+  on: 2022-07-07
+  kind: launch
+  entity: fsic
+  topics:
+    - community
+    - eda
+  title:
+    zh: 巴黎索邦大学举办自由硅会议
+    en: Sorbonne University hosts the Free Silicon Conference in Paris
   summary:
-    zh: "为期三天的会议讨论了模拟和数字集成电路的自由设计工具。"
-    en: "The three-day conference covered free design tools for analog and digital integrated circuits."
-  sources: ["fsic-2022-program"]
-  end: "2022-07-09"
+    zh: 为期三天的会议讨论了模拟和数字集成电路的自由设计工具。
+    en: The three-day conference covered free design tools for analog and digital integrated circuits.
+  sources:
+    - fsic-2022-program
+  end: 2022-07-09
+  location: place-fsic-2022
 
 - id: chipathon-2023
   on: "2023-03"
@@ -1206,15 +1248,28 @@
   sources: ["croc-source"]
 
 - id: croc-release
-  on: "2025-02"
-  kind: "release"
-  entity: "croc"
-  topics: ["processor", "education"]
-  title: {"zh":"PULP 发布 Croc 教学平台论文","en":"PULP publishes the Croc teaching platform paper"}
+  on: 2025-02
+  kind: release
+  entity: croc
+  topics:
+    - processor
+    - education
+  title:
+    zh: PULP 发布 Croc 教学平台论文
+    en: PULP publishes the Croc teaching platform paper
   summary:
-    zh: "团队介绍了可扩展的 RISC-V 微控制器平台，并在项目账号上分享论文。"
-    en: "The team presented its extensible RISC-V microcontroller platform and shared the paper through the project account."
-  sources: ["croc-paper", "croc-team-post"]
+    zh: 团队介绍了可扩展的 RISC-V 微控制器平台，并在项目账号上分享论文。
+    en: The team presented its extensible RISC-V microcontroller platform and shared the paper through the project account.
+  sources:
+    - croc-paper
+    - croc-team-post
+  related:
+    - risc-v
+  technologyLinks:
+    - target: risc-v
+      version: Croc · CVE2
+      source: croc-paper
+      relation: implements-isa
 
 - id: dtu-workshop
   on: "2025-02-15"
@@ -1341,16 +1396,22 @@
   end: "2026-10-02"
 
 - id: bsc-workshop
-  on: "2026-10-30"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["education"]
-  title: {"zh":"加泰罗尼亚理工大学举办设计工作坊","en":"Chip design workshop takes place at UPC"}
+  on: 2026-10-30
+  kind: results
+  entity: tiny-platform
+  topics:
+    - education
+  title:
+    zh: 加泰罗尼亚理工大学举办设计工作坊
+    en: Chip design workshop takes place at UPC
   summary:
-    zh: "巴塞罗那超级计算中心与市议会合作组织活动，共有 64 人参加。"
-    en: "The Barcelona Supercomputing Center and the city council organized the event for 64 participants."
-  location: "place-bsc-workshop"
-  sources: ["bsc-report"]
+    zh: 巴塞罗那超级计算中心与市议会合作组织活动，共有 64 人参加。
+    en: The Barcelona Supercomputing Center and the city council organized the event for 64 participants.
+  location: place-bsc-workshop
+  sources:
+    - bsc-report
+  related:
+    - bsc-chip-workshop
 
 - id: guatemala-workshop
   on: "2026-11-10"
@@ -1389,16 +1450,23 @@
   sources: ["berkeley-tapeout"]
 
 - id: kit-workshop
-  on: "2026-02-07"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["education"]
-  title: {"zh":"卡尔斯鲁厄理工学院开设芯片设计工作坊","en":"KIT hosts a chip design workshop"}
+  on: 2026-02-07
+  kind: results
+  entity: tiny-platform
+  topics:
+    - education
+  title:
+    zh: 卡尔斯鲁厄理工学院开设芯片设计工作坊
+    en: KIT hosts a chip design workshop
   summary:
-    zh: "KIT Chipdesign House 组织活动，Matt Venn 现场指导学生设计电路。"
-    en: "KIT Chipdesign House organized the event and Matt Venn guided students through circuit design."
-  location: "place-kit-workshop"
-  sources: ["kit-tt"]
+    zh: KIT Chipdesign House 组织活动，Matt Venn 现场指导学生设计电路。
+    en: KIT Chipdesign House organized the event and Matt Venn guided students through circuit design.
+  location: place-kit-workshop
+  sources:
+    - kit-tt
+    - kit-intro
+  related:
+    - kit-chipdesign
 
 - id: swisschips-tt
   on: "2026-02-27"
@@ -1905,30 +1973,46 @@
   sources: ["as2650-feature"]
 
 - id: down-underflow-sydney
-  on: "2026-02-28"
-  kind: "launch"
-  entity: "fossi"
-  topics: ["community", "education"]
-  title: {"zh":"首届 Down Underflow 在悉尼举行","en":"Sydney hosts the inaugural Down Underflow"}
+  on: 2026-02-28
+  kind: launch
+  entity: fossi
+  topics:
+    - community
+    - education
+  title:
+    zh: 首届 Down Underflow 在悉尼举行
+    en: Sydney hosts the inaugural Down Underflow
   summary:
-    zh: "FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。"
-    en: "The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday."
-  location: "place-down-underflow-sydney"
-  sources: ["underflow-schedule", "australia-tt"]
-  end: "2026-03-01"
+    zh: FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。
+    en: The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday.
+  location: place-down-underflow-sydney
+  sources:
+    - underflow-schedule
+    - australia-tt
+  end: 2026-03-01
+  related:
+    - down-underflow-conference
 
 - id: latchup-2026
-  on: "2026-05-01"
-  kind: "launch"
-  entity: "fossi"
-  topics: ["community"]
-  title: {"zh":"Latch-Up 在加拿大滑铁卢举行","en":"Latch-Up comes to Waterloo, Canada"}
+  on: 2026-05-01
+  kind: launch
+  entity: fossi
+  topics:
+    - community
+  title:
+    zh: Latch-Up 在加拿大滑铁卢举行
+    en: Latch-Up comes to Waterloo, Canada
   summary:
-    zh: "FOSSi 基金会举办为期三天的开源芯片会议。与会者 @PsychogenicTech 在开幕日发帖记录抵达滑铁卢。"
-    en: "The FOSSi Foundation held a three-day gathering for the open silicon community. On opening day, attendee @PsychogenicTech posted about arriving in Waterloo."
-  sources: ["waterloo-meeting", "latchup-program", "latchup-arrival"]
-  end: "2026-05-03"
+    zh: FOSSi 基金会举办为期三天的开源芯片会议。与会者 @PsychogenicTech 在开幕日发帖记录抵达滑铁卢。
+    en: The FOSSi Foundation held a three-day gathering for the open silicon community. On opening day, attendee @PsychogenicTech posted about arriving in Waterloo.
+  sources:
+    - waterloo-meeting
+    - latchup-program
+    - latchup-arrival
+    - fossi-venues
+  end: 2026-05-03
   milestone: true
+  location: place-latchup-2026
 
 - id: fsic-2026
   on: "2026-07-06"
@@ -2043,15 +2127,22 @@
   shuttle: "tt07"
 
 - id: tt-usa-2024
-  on: "2024-11-10"
-  kind: "release"
-  entity: "tiny-platform"
-  topics: ["fabrication", "community"]
-  title: {"zh":"Tiny Tapeout 回顾美国三地工作坊","en":"Tiny Tapeout reviews workshops at three US venues"}
+  on: 2024-11-10
+  kind: release
+  entity: tiny-platform
+  topics:
+    - fabrication
+    - community
+  title:
+    zh: Tiny Tapeout 回顾美国三地工作坊
+    en: Tiny Tapeout reviews workshops at three US venues
   summary:
-    zh: "团队报告约 250 人参加了 Hackaday Supercon、加州大学圣迭戈分校和斯坦福大学的活动。另一篇回顾称参加者超过 250 人。"
-    en: "The team reported about 250 participants across Hackaday Supercon, UC San Diego and Stanford. Another account put attendance at over 250."
-  sources: ["tt-usa-report", "tt09-report"]
+    zh: 团队报告约 250 人参加了 Hackaday Supercon、加州大学圣迭戈分校和斯坦福大学的活动。另一篇回顾称参加者超过 250 人。
+    en: The team reported about 250 participants across Hackaday Supercon, UC San Diego and Stanford. Another account put attendance at over 250.
+  sources:
+    - tt-usa-report
+    - tt09-report
+  location: place-tt-usa-2024
 
 - id: tt09-closes
   on: "2024-11-10"
@@ -2893,16 +2984,45 @@
   sources: ["chipshub-librelane-post"]
 
 - id: librelane-3
-  on: "2026-03-25"
-  kind: "release"
-  entity: "librelane"
-  topics: ["eda", "pdk"]
-  title: {"zh":"LibreLane 团队宣布发布 3.0 版","en":"LibreLane team announces version 3.0"}
+  on: 2026-03-25
+  kind: release
+  entity: librelane
+  topics:
+    - eda
+    - pdk
+  title:
+    zh: LibreLane 团队宣布发布 3.0 版
+    en: LibreLane team announces version 3.0
   summary:
-    zh: "项目公告列出 IHP 的 SG13G2 和 SG13CMOS5L 模板，并介绍了面向 wafer.space 的 GF180MCU 支持。Wladek Grabinski 于 3 月 31 日转发。"
-    en: "The announcement lists IHP templates for SG13G2 and SG13CMOS5L and describes GF180MCU support for wafer.space. Wladek Grabinski shared it on March 31."
-  sources: ["librelane-3-post", "librelane-3-blog"]
+    zh: 项目公告列出 IHP 的 SG13G2 和 SG13CMOS5L 模板，并介绍了面向 wafer.space 的 GF180MCU 支持。Wladek Grabinski 于 3 月 31 日转发。
+    en: The announcement lists IHP templates for SG13G2 and SG13CMOS5L and describes GF180MCU support for wafer.space. Wladek Grabinski shared it on March 31.
+  sources:
+    - librelane-3-post
+    - librelane-3-blog
+    - ll-classic-300
   milestone: true
+  related:
+    - verilator
+    - yosys
+    - openroad
+    - magic
+  technologyLinks:
+    - target: verilator
+      version: LibreLane 3.0.0 · Classic
+      source: ll-classic-300
+      relation: uses-tool
+    - target: yosys
+      version: LibreLane 3.0.0 · Classic
+      source: ll-classic-300
+      relation: uses-tool
+    - target: openroad
+      version: LibreLane 3.0.0 · Classic
+      source: ll-classic-300
+      relation: uses-tool
+    - target: magic
+      version: LibreLane 3.0.0 · Classic
+      source: ll-classic-300
+      relation: uses-tool
 
 - id: uart-gds
   on: "2026-04-03"
@@ -3803,26 +3923,39 @@
   sources: ["efabless-a1-post"]
 
 - id: tt02-sent
-  on: "2023-10-19"
-  kind: "release"
-  entity: "tiny-platform"
-  topics: ["community", "fabrication"]
-  title: {"zh":"Efabless 宣布已寄出 TT02 芯片","en":"Efabless reports shipping TT02 chips"}
+  on: 2023-10-19
+  kind: release
+  entity: tiny-platform
+  topics:
+    - community
+    - fabrication
+  title:
+    zh: Efabless 宣布已寄出 TT02 芯片
+    en: Efabless reports shipping TT02 chips
   summary:
-    zh: "Efabless 分享了 Matt Venn 调试芯片的直播入口。消息涉及芯片寄送，未确认所有参与者已收到板卡。"
-    en: "Efabless linked to a live bring-up session by Matt Venn. The post concerned chip shipment and did not confirm delivery of boards to every participant."
-  sources: ["tt02-sent-post"]
+    zh: Efabless 分享了 Matt Venn 调试芯片的直播入口。消息涉及芯片寄送，未确认所有参与者已收到板卡。
+    en: Efabless linked to a live bring-up session by Matt Venn. The post concerned chip shipment and did not confirm delivery of boards to every participant.
+  sources:
+    - tt02-sent-post
+  shuttle: tt02
 
 - id: tt02-boot-report
-  on: "2023-10-26"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["community", "fabrication"]
-  title: {"zh":"Matt Venn 确认收到 TT02 芯片并完成初测","en":"Matt Venn confirms TT02 chips arrived and worked"}
+  on: 2023-10-26
+  kind: results
+  entity: tiny-platform
+  topics:
+    - community
+    - fabrication
+  title:
+    zh: Matt Venn 确认收到 TT02 芯片并完成初测
+    en: Matt Venn confirms TT02 chips arrived and worked
   summary:
-    zh: "Venn 称前一周收到 Efabless 寄来的芯片，测试时芯片可工作。日期是发布测试消息的时间。"
-    en: "Venn reported that the chips from Efabless had arrived the previous week and worked in testing. The date marks his report."
-  sources: ["tt02-boot-report-post", "tt02-working"]
+    zh: Venn 称前一周收到 Efabless 寄来的芯片，测试时芯片可工作。日期是发布测试消息的时间。
+    en: Venn reported that the chips from Efabless had arrived the previous week and worked in testing. The date marks his report.
+  sources:
+    - tt02-boot-report-post
+    - tt02-working
+  shuttle: tt02
 
 - id: gfmpw-one-call
   on: "2023-10-30"
@@ -4691,15 +4824,23 @@
   sources: ["tiny-links-2023-post", "asic-second-share", "asic-third-share", "tiny-link-may"]
 
 - id: pulp-origins
-  on: "2023-07-12"
-  kind: "release"
-  entity: "pulp-platform"
-  topics: ["community", "education"]
-  title: {"zh":"FOSSi 回顾 PULP 早期的 OpenRISC 设计","en":"FOSSi recalls the OpenRISC roots of PULP"}
+  on: 2023-07-12
+  kind: release
+  entity: pulp-platform
+  topics:
+    - community
+    - education
+  title:
+    zh: FOSSi 回顾 PULP 早期的 OpenRISC 设计
+    en: FOSSi recalls the OpenRISC roots of PULP
   summary:
-    zh: "基金会介绍，Davide Rossi 在 2013 年 ORConf 上展示了早期项目。当时采用 OpenRISC，后来转向 RISC-V。"
-    en: "The foundation recalled Davide Rossi presenting the early project at ORConf in 2013. It used OpenRISC before switching to RISC-V."
-  sources: ["pulp-origins-post", "orconf-2023-review"]
+    zh: 基金会介绍，Davide Rossi 在 2013 年 ORConf 上展示了早期项目。当时采用 OpenRISC，后来转向 RISC-V。
+    en: The foundation recalled Davide Rossi presenting the early project at ORConf in 2013. It used OpenRISC before switching to RISC-V.
+  sources:
+    - pulp-origins-post
+    - orconf-2023-review
+  related:
+    - openrisc
 
 - id: orconf-2023-speakers
   on: "2023-08-14"
@@ -4868,27 +5009,40 @@
   milestone: true
 
 - id: ecos-pakistan-robot
-  on: "2026-03"
-  kind: "results"
-  entity: "ecos"
-  topics: ["community"]
-  title: {"zh":"ECOS 回顾在巴基斯坦展示机器人","en":"ECOS recalls a robot demonstration in Pakistan"}
+  on: 2026-03
+  kind: results
+  entity: ecos
+  topics:
+    - community
+  title:
+    zh: ECOS 回顾在巴基斯坦展示机器人
+    en: ECOS recalls a robot demonstration in Pakistan
   summary:
-    zh: "团队在 6 月发布的回顾中说，3 月参加巴基斯坦半导体峰会时展示了由 55 nm 芯片驱动的 XiaoXin Mambo 机器人。"
-    en: "In a June recap, the team reported showing its XiaoXin Mambo robot powered by a 55 nm chip at the Pakistan Semiconductor Summit in March."
-  sources: ["ecos-pakistan-robot-post"]
+    zh: 团队在 6 月发布的回顾中说，3 月参加巴基斯坦半导体峰会时展示了由 55 nm 芯片驱动的 XiaoXin Mambo 机器人。
+    en: In a June recap, the team reported showing its XiaoXin Mambo robot powered by a 55 nm chip at the Pakistan Semiconductor Summit in March.
+  sources:
+    - ecos-pakistan-robot-post
+    - ecos-pakistan-recap
+  location: place-ecos-pakistan-robot
 
 - id: shenzhen-meetup
-  on: "2026-11-11"
-  kind: "launch"
-  entity: "ecos"
-  topics: ["community"]
-  title: {"zh":"深圳举行首届开放芯片社区聚会","en":"Shenzhen holds its first Open Source Silicon Meetup"}
+  on: 2026-11-11
+  kind: launch
+  entity: ecos
+  topics:
+    - community
+  title:
+    zh: 深圳举行首届开放芯片社区聚会
+    en: Shenzhen holds its first Open Source Silicon Meetup
   summary:
-    zh: "据 ECOS 回顾，Outerfab 在柴火创客空间举办聚会，超过 60 人报名。活动涉及共享流片、芯片设计和引线键合。"
-    en: "According to ECOS, Outerfab organized the meetup at Chaihuo Maker Space. More than 60 people registered. Topics included shared fabrication, chip design and wire bonding."
-  sources: ["shenzhen-meetup-post", "ecos-meetup", "shenzhen-invite"]
+    zh: 据 ECOS 回顾，Outerfab 在柴火创客空间举办聚会，超过 60 人报名。活动涉及共享流片、芯片设计和引线键合。
+    en: According to ECOS, Outerfab organized the meetup at Chaihuo Maker Space. More than 60 people registered. Topics included shared fabrication, chip design and wire bonding.
+  sources:
+    - shenzhen-meetup-post
+    - ecos-meetup
+    - shenzhen-invite
   milestone: true
+  location: place-shenzhen-meetup
 
 - id: spasics-first-data
   on: "2026-01-10"
@@ -5057,26 +5211,38 @@
   sources: ["genyz-recap", "chipathon-2025-files"]
 
 - id: ecos-first-opens
-  on: "2025-09"
-  kind: "opening"
-  entity: "ecos"
-  topics: ["fabrication"]
-  title: {"zh":"ECOS 开放首批流片申请","en":"ECOS opens its first call for designs"}
+  on: 2025-09
+  kind: opening
+  entity: ecos
+  topics:
+    - fabrication
+  title:
+    zh: ECOS 开放首批流片申请
+    en: ECOS opens its first call for designs
   summary:
-    zh: "团队在后续回顾中将开放申请的时间记为 2025 年 9 月，未给出具体日期。"
-    en: "In a later account the team dated the call to September 2025 without specifying a day."
-  sources: ["ecos-first-recap"]
+    zh: 团队在后续回顾中将开放申请的时间记为 2025 年 9 月，未给出具体日期。
+    en: In a later account the team dated the call to September 2025 without specifying a day.
+  sources:
+    - ecos-first-recap
+  shuttle: ecos-55-first
 
 - id: ecos-first-gds
-  on: "2026-01"
-  kind: "tapeout"
-  entity: "ecos"
-  topics: ["fabrication", "pdk"]
-  title: {"zh":"ECOS 向 ICsprout 提交首批 GDSII 版图","en":"ECOS submits first GDSII layouts to ICsprout"}
+  on: 2026-01
+  kind: tapeout
+  entity: ecos
+  topics:
+    - fabrication
+    - pdk
+  title:
+    zh: ECOS 向 ICsprout 提交首批 GDSII 版图
+    en: ECOS submits first GDSII layouts to ICsprout
   summary:
-    zh: "团队称这一批包括四款数字芯片、两款模拟芯片和若干锁相环与存储器测试芯片。提交回顾和后续测试报告的处理器核统计口径不同，独立设计总数尚未确认。"
-    en: "The team reported four digital chips, two analog chips and several PLL and memory test chips. The submission recap and later test report count processor cores differently. The number of distinct core designs remains unresolved."
-  sources: ["ecos-first-recap", "ecos-results"]
+    zh: 团队称这一批包括四款数字芯片、两款模拟芯片和若干锁相环与存储器测试芯片。提交回顾和后续测试报告的处理器核统计口径不同，独立设计总数尚未确认。
+    en: The team reported four digital chips, two analog chips and several PLL and memory test chips. The submission recap and later test report count processor cores differently. The number of distinct core designs remains unresolved.
+  sources:
+    - ecos-first-recap
+    - ecos-results
+  shuttle: ecos-55-first
 
 - id: scl-shuttle-report
   on: "2026-12-06"
@@ -5171,3 +5337,549 @@
   summary:
     zh: 新版本为 prep 命令增加 -formal 选项，用于形式验证前的设计展开。新增的 pmux2bmux 可将特定解码形式的多路选择器转换为二进制选择器。
     en: The release adds a -formal option to prep for design elaboration before formal verification. The new pmux2bmux pass converts certain decoded multiplexer structures to binary multiplexers.
+
+- id: or1k-manual-public
+  on: 2001-04-07
+  kind: release
+  entity: openrisc
+  topics:
+    - architecture
+    - processor
+  milestone: true
+  title:
+    zh: OpenRISC 1000 架构手册首次公开
+    en: OpenRISC 1000 manual goes public
+  summary:
+    zh: 手册修订表将这一天列为首次公开版本。该日期只适用于架构手册。
+    en: The revision log identifies the first public edition of the architecture manual. The date applies to the document.
+  sources:
+    - or1k-manual
+  related:
+    - opencores
+
+- id: opensparc-t1-rtl
+  on: 2006-03
+  kind: release
+  entity: opensparc
+  topics:
+    - architecture
+    - processor
+  milestone: true
+  title:
+    zh: Sun 公开 OpenSPARC T1 设计
+    en: Sun releases the OpenSPARC T1 design
+  summary:
+    zh: Sun 将 UltraSPARC T1 的设计以 OpenSPARC T1 名义公开，资料包包含 Verilog RTL。
+    en: Sun made the UltraSPARC T1 design available as OpenSPARC T1. The package includes Verilog RTL.
+  sources:
+    - sparc-overview
+    - sparc-t1
+
+- id: or1k-linux-31
+  on: 2011-10-24
+  kind: release
+  entity: openrisc
+  topics:
+    - architecture
+    - processor
+  milestone: true
+  title:
+    zh: Linux 3.1 加入 OpenRISC 支持
+    en: Linux 3.1 adds OpenRISC support
+  summary:
+    zh: Linux 3.1 的版本回顾将 OpenRISC 列为新增支持的处理器架构。
+    en: The kernel release summary lists OpenRISC among the newly supported processor architectures.
+  sources:
+    - kernel-31
+
+- id: pulp-start
+  on: "2013"
+  kind: launch
+  entity: pulp-platform
+  topics:
+    - architecture
+    - processor
+  milestone: true
+  title:
+    zh: 苏黎世与博洛尼亚团队启动 PULP
+    en: Zurich and Bologna researchers start PULP
+  summary:
+    zh: 苏黎世联邦理工学院和博洛尼亚大学的研究团队合作探索低功耗计算架构。
+    en: Teams at ETH Zurich and the University of Bologna began a joint effort to investigate energy-efficient computing architectures.
+  sources:
+    - pulp-background
+
+- id: or1k-mor1kx-talk
+  on: "2014"
+  kind: release
+  entity: openrisc
+  topics:
+    - processor
+    - community
+  milestone: true
+  title:
+    zh: Julius Baxter 介绍 mor1kx 的重写思路
+    en: Julius Baxter presents the mor1kx redesign
+  summary:
+    zh: OpenRISC 项目收录了 Baxter 关于重写处理器核动机与架构的报告。年份指报告时间。
+    en: The OpenRISC project dates Baxter’s account of the reasons for the rewrite and the core architecture to this year.
+  sources:
+    - or1k-cores
+
+- id: pulpino-eth-report
+  on: 2016-03-30
+  kind: release
+  entity: pulp-platform
+  topics:
+    - architecture
+    - processor
+  milestone: true
+  title:
+    zh: 苏黎世联邦理工学院介绍 PULPino
+    en: ETH Zurich profiles PULPino
+  summary:
+    zh: 校方报道介绍了面向低能耗设备的 RISC-V 系统。这里标注的是报道日，设计已在此前公开。
+    en: The university described a RISC-V system for energy-constrained devices. This is the article date. The team had already released the design.
+  sources:
+    - pulpino-eth
+  related:
+    - risc-v
+  technologyLinks:
+    - target: risc-v
+      version: PULPino · 2016
+      source: pulpino-eth
+      relation: implements-isa
+
+- id: ysyx-second-cohort
+  on: "2020"
+  kind: launch
+  entity: ysyx
+  topics:
+    - education
+    - processor
+  milestone: true
+  title:
+    zh: 一生一芯第二期扩大高校参与范围
+    en: YSYX welcomes more universities in its second cohort
+  summary:
+    zh: 项目组回顾记载，第二期于秋季启动，共有来自多所高校的 11 名学生参加。
+    en: The program dates the start of its second cohort to the autumn and reports 11 students from several universities.
+  sources:
+    - ysyx-cohorts
+
+- id: ysyx-third-cohort
+  on: 2021-07-07
+  kind: launch
+  entity: ysyx
+  topics:
+    - education
+    - processor
+  milestone: true
+  title:
+    zh: 一生一芯第三期启动
+    en: YSYX starts its third cohort
+  summary:
+    zh: 项目组收到 760 人报名，并尝试由学生指导学生。报名人数不能用作流片数量。
+    en: The program recorded 760 applicants and introduced peer mentoring. Applications measure participation interest, not tapeouts.
+  sources:
+    - ysyx-cohorts
+
+- id: ieda-chip-001-tapeout
+  on: 2022-02-02
+  kind: tapeout
+  entity: ysyx
+  topics:
+    - eda
+    - education
+    - fabrication
+  milestone: true
+  title:
+    zh: iEDA 记录第1次一生一芯处理器流片
+    en: iEDA documents YSYX processor tapeout 1
+  summary:
+    zh: iEDA 的记录将两名学生设计的处理器列为 110 nm 工艺案例。日期采用项目页的流片记录。
+    en: The iEDA project lists a processor designed by two students as a 110 nm case study. The date follows the project’s tapeout record.
+  sources:
+    - ieda-chip-001
+  related:
+    - ieda
+
+- id: ieda-chip-002-tapeout
+  on: 2022-08-12
+  kind: tapeout
+  entity: ysyx
+  topics:
+    - eda
+    - education
+    - fabrication
+  milestone: true
+  title:
+    zh: iEDA 记录第2次一生一芯处理器流片
+    en: iEDA documents YSYX processor tapeout 2
+  summary:
+    zh: iEDA 的记录将第三期学生设计的处理器列为 110 nm 工艺案例。日期采用项目页的流片记录。
+    en: The iEDA project lists a processor from the third cohort as a 110 nm case study. The date follows the project’s tapeout record.
+  sources:
+    - ieda-chip-002
+  related:
+    - ieda
+
+- id: tampere-chip-course
+  on: 2025-11-07
+  kind: release
+  entity: tampere-implementation
+  topics:
+    - education
+  milestone: false
+  title:
+    zh: 坦佩雷大学介绍芯片实现课程
+    en: Tampere University introduces its Chip Implementation course
+  summary:
+    zh: 校方介绍了这门课程与 Edu4Chip 的联系，以及从系统设计延伸到芯片实现的教学安排。
+    en: The university described how this Edu4Chip course takes students from system design to chip implementation.
+  sources:
+    - tampere-course
+  related:
+    - edu4chip
+  location: place-tampere-chip-course
+
+- id: orconf-2012
+  entity: openrisc
+  on: 2012-10-13
+  end: 2012-10-14
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2012 在斯德哥尔摩举行
+    en: Stockholm hosts ORConf 2012
+  summary:
+    zh: 首届 OpenRISC 项目会议将开发板、LLVM 支持和项目协作放在同一份议程中。
+    en: The first OpenRISC project conference brought board design, LLVM support and project governance onto one agenda.
+  sources:
+    - fossi-venues
+    - orconf-2012-agenda
+  location: place-orconf-2012
+  related:
+    - opencores
+
+- id: orconf-2013
+  entity: openrisc
+  on: 2013-10-05
+  end: 2013-10-06
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2013 在剑桥举行
+    en: Cambridge hosts ORConf 2013
+  summary:
+    zh: 议程包括 OpenRISC 多核系统的 SystemC 模型和 mor1kx 进展演示。
+    en: The program paired a SystemC model of a multicore OpenRISC system with a mor1kx progress demo.
+  sources:
+    - fossi-venues
+    - orconf-2013-agenda
+  location: place-orconf-2013
+
+- id: orconf-2014
+  entity: openrisc
+  on: 2014-10-11
+  end: 2014-10-12
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2014 在慕尼黑举行
+    en: Munich hosts ORConf 2014
+  summary:
+    zh: 第三届项目会议安排了 OpenRISC 与 mor1kx 处理器核的进展报告。
+    en: The third annual meeting scheduled updates on OpenRISC and the mor1kx core.
+  sources:
+    - fossi-venues
+    - orconf-2014-agenda
+  location: place-orconf-2014
+
+- id: orconf-2016
+  entity: fossi
+  on: 2016-10-07
+  end: 2016-10-09
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2016 在博洛尼亚举行
+    en: Bologna hosts ORConf 2016
+  summary:
+    zh: 博洛尼亚大学承办的会议安排了超标量乱序 RISC-V 处理器 BOOM 的报告。
+    en: The program at the University of Bologna included a talk on BOOM, a superscalar out-of-order RISC-V processor.
+  sources:
+    - fossi-venues
+    - orconf-2016-agenda
+  location: place-orconf-2016
+  related:
+    - risc-v
+
+- id: orconf-2017
+  entity: fossi
+  on: 2017-09-08
+  end: 2017-09-10
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2017 在赫布登布里奇举行
+    en: Hebden Bridge hosts ORConf 2017
+  summary:
+    zh: 会议从 OpenRISC 社区拓展到更多开源数字设计。PULP 团队的议题包括芯片、演示与应用板。
+    en: The meeting expanded beyond its OpenRISC roots. The PULP update covered chips, demos and application boards.
+  sources:
+    - fossi-venues
+    - orconf-2017-agenda
+  location: place-orconf-2017
+  related:
+    - openrisc
+    - pulp-platform
+
+- id: orconf-2018
+  entity: fossi
+  on: 2018-09-21
+  end: 2018-09-23
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2018 在格但斯克举行
+    en: Gdańsk hosts ORConf 2018
+  summary:
+    zh: 格但斯克工业大学的会议议程涵盖 PULP 进展和用 OpenOCD 调试多核 RISC-V。
+    en: The Gdańsk University of Technology program covered PULP and multicore RISC-V debugging with OpenOCD.
+  sources:
+    - fossi-venues
+    - orconf-2018-agenda
+  location: place-orconf-2018
+  related:
+    - pulp-platform
+    - risc-v
+
+- id: orconf-2019
+  entity: fossi
+  on: 2019-09-27
+  end: 2019-09-29
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2019 在波尔多举行
+    en: Bordeaux hosts ORConf 2019
+  summary:
+    zh: 会议连续三天安排开源数字电路、半导体和嵌入式系统交流。
+    en: The three-day meeting connected developers and users of open digital hardware, semiconductor designs and embedded systems.
+  sources:
+    - fossi-venues
+    - orconf-2019-agenda
+  location: place-orconf-2019
+
+- id: orconf-2023
+  entity: fossi
+  on: 2023-09-15
+  end: 2023-09-17
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2023 在慕尼黑举行
+    en: Munich hosts ORConf 2023
+  summary:
+    zh: 慕尼黑会议安排了 OpenROAD 历程与路线图报告。演讲预告另有记录。
+    en: The Munich program included an OpenROAD retrospective and roadmap. The earlier speaker announcement has its own record.
+  sources:
+    - fossi-venues
+    - orconf-2023-agenda
+  location: place-orconf-2023
+  related:
+    - openroad
+
+- id: orconf-2024
+  entity: fossi
+  on: 2024-09-13
+  end: 2024-09-15
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2024 在哥德堡举行
+    en: Gothenburg hosts ORConf 2024
+  summary:
+    zh: 第十届会议分两地举办，议程包含开源 RISC-V 向量单元 Saturn。
+    en: The tenth meeting used two venues and featured the Saturn open RISC-V vector unit.
+  sources:
+    - fossi-venues
+    - orconf-2024-agenda
+  location: place-orconf-2024
+  related:
+    - risc-v
+
+- id: orconf-2025
+  entity: fossi
+  on: 2025-09-12
+  end: 2025-09-14
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: ORConf 2025 在瓦伦西亚举行
+    en: Valencia hosts ORConf 2025
+  summary:
+    zh: 第十一届会议安排了用 Verilator 改进设计验证的报告。
+    en: The eleventh meeting included a session on advancing design verification with Verilator.
+  sources:
+    - fossi-venues
+    - orconf-2025-agenda
+  location: place-orconf-2025
+  related:
+    - verilator
+
+- id: latch-up-2019
+  entity: fossi
+  on: 2019-05-04
+  end: 2019-05-05
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: Latch-Up 2019 在波特兰举行
+    en: Portland, Oregon hosts Latch-Up 2019
+  summary:
+    zh: FOSSi 的北美会议档案记录了在俄勒冈州波特兰举办的两天活动。
+    en: The FOSSi archive records two days of Latch-Up in Portland, Oregon.
+  sources:
+    - fossi-venues
+  location: place-latch-up-2019
+
+- id: latch-up-2023
+  entity: fossi
+  on: 2023-03-31
+  end: 2023-04-02
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: Latch-Up 2023 在圣巴巴拉举行
+    en: Santa Barbara hosts Latch-Up 2023
+  summary:
+    zh: FOSSi 将本届北美会议列在圣巴巴拉，会期从三月底延续至四月初。
+    en: The Santa Barbara meeting ran from the last day of March into April.
+  sources:
+    - fossi-venues
+  location: place-latch-up-2023
+
+- id: latch-up-2024
+  entity: fossi
+  on: 2024-04-19
+  end: 2024-04-21
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: Latch-Up 2024 在剑桥（麻省理工学院）举行
+    en: MIT in Cambridge, Massachusetts hosts Latch-Up 2024
+  summary:
+    zh: 麻省理工学院的议程涵盖 Verilator 的 RTL 验证与 RISC-V 容错。
+    en: The MIT program included RTL verification using Verilator and fault tolerance for RISC-V.
+  sources:
+    - fossi-venues
+    - latchup-program-2024
+  location: place-latch-up-2024
+  related:
+    - verilator
+    - risc-v
+
+- id: latch-up-2025
+  entity: fossi
+  on: 2025-05-02
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: Latch-Up 2025 在圣巴巴拉举行
+    en: Santa Barbara hosts Latch-Up 2025
+  summary:
+    zh: 议程包括一生一芯的 RISC-V 课程。总表与单届页的结束日期不同，仅列共同确认的开幕日。
+    en: The agenda included a YSYX session on learning RISC-V design. Only the opening date is shown because the archive and event page disagree on the end date.
+  sources:
+    - fossi-venues
+    - latchup-2025-schedule
+  location: place-latch-up-2025
+  related:
+    - ysyx
+    - risc-v
+
+- id: fossi-wosh-2019
+  entity: fossi
+  on: 2019-06-13
+  end: 2019-06-14
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: FOSSi @ WOSH 2019 在苏黎世举行
+    en: Zurich hosts FOSSi @ WOSH 2019
+  summary:
+    zh: FOSSi 档案记载团队在苏黎世参加 WOSH 的两天活动。
+    en: The FOSSi archive documents two days of involvement in WOSH in Zurich.
+  sources:
+    - fossi-venues
+  location: place-fossi-wosh-2019
+
+- id: fossi-fiesta-2018
+  entity: fossi
+  on: 2018-10-14
+  kind: opening
+  topics:
+    - community
+  title:
+    zh: FOSSi Fiesta 2018 在圣何塞举行
+    en: San Jose hosts FOSSi Fiesta 2018
+  summary:
+    zh: FOSSi 在加州圣何塞的活动另列为 FOSSi Fiesta，与当年欧洲的 ORConf 分开。
+    en: FOSSi lists its San Jose gathering separately from the European ORConf meeting that year.
+  sources:
+    - fossi-venues
+  location: place-fossi-fiesta-2018
+
+- id: fossi-riscv-2017
+  entity: fossi
+  on: 2017-03-23
+  kind: opening
+  topics:
+    - community
+    - architecture
+  title:
+    zh: Open Source Silicon with RISC-V 2017 在慕尼黑举行
+    en: Munich hosts Open Source Silicon with RISC-V 2017
+  summary:
+    zh: 这场慕尼黑活动聚焦 RISC-V 与开源芯片。
+    en: This Munich event focused on RISC-V and open silicon.
+  sources:
+    - fossi-venues
+  location: place-fossi-riscv-2017
+  related:
+    - risc-v
+
+- id: fossi-kickoff
+  on: 2015-10-10
+  entity: fossi
+  topics:
+    - community
+  milestone: true
+  kind: launch
+  title:
+    zh: FOSSi 在日内瓦 ORConf 期间宣布启动
+    en: FOSSi announces its launch at ORConf in Geneva
+  summary:
+    zh: 基金会在欢迎公告中说明，团队已启动工作，当时仍在办理法律设立手续。
+    en: The welcome post announced the start of the initiative while legal formation was still underway.
+  sources:
+    - fossi-launch
+    - fossi-venues
+  location: place-fossi-kickoff

@@ -1,16 +1,16 @@
 {
   "batch": "early-community-notes",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "4ae9c51c8ce7adf11372b942d76396273046cdcb523e8f0200943d38af989315",
-    "zh": "432c052df870a2cc9d794d2ae2c568062923eb6caa09d282074dd23c876bc261",
-    "en": "7e4bc3b59b9d31b11eab1129631c67286fc2f0eb00d7fdc078d3a1ed0381a3f2",
+    "facts": "a1a8dfeaa0e7bfb1161215b4bd717fb49c06bb7742a746885f2f49d3c806421d",
+    "zh": "e60163d8b2783c12f707d3c79aa9db8e8bd9f34d0ef223e64c9b747ecb2412a3",
+    "en": "338e575d700116074b2b9b689cab1572c67c15e0e9740c4774b34883d1581f9f",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:26.023Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -213,7 +213,25 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://github.com/olofk"
+    },
+    {
+      "id": "or1k-site",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "or1k-cores",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "or1k-manual",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 5d6ff1aa。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

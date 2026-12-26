@@ -1,16 +1,16 @@
 {
   "batch": "university-labs",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "1c173cd860c811b381be0ff2bef58f269fb660b5ea33ba75d93bfeeea8b65ce6",
-    "zh": "09b0e184f39b670148d20c854861686383201bb214ebd9d5030d3f9ec1651825",
-    "en": "14a55e0b2fbaebd189b47225c15e7dcde744e6467e50398ad419ab0ad3d71569",
+    "facts": "f0df27ecd462dcaf75faa2ab789c0395731f30c7dc4fbf1d07009eb6639fb902",
+    "zh": "f1d911e77d2468c9ad970117f84f2de25d69988127f992ecbfa5bf82bfeaac03",
+    "en": "63432ef1b2fa95f70b097111c4518f61dcd9dc63d2d5a98526ad7b3f174e6904",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:16.417Z",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -207,7 +207,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "kit-intro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 0f496fa2。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

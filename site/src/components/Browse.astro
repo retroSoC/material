@@ -8,6 +8,7 @@ import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Tracks from './Tracks.astro';
 import Badge from './Badge.astro';
+import HistoryTrails from './HistoryTrails.astro';
 
 const {section,lang}=Astro.props as {section:Section;lang:Language};
 const zh=lang==='zh';
@@ -36,6 +37,7 @@ const descriptions={
       <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
     </div>
   </header>
+  {timeline && <HistoryTrails {lang}/>}
   <form class="filter-panel interactive" aria-label={zh?'筛选档案':'Filter archive'}>
     {timeline && <fieldset class="track-mode">
       <legend class="sr-only">{zh?'时间线视图':'Timeline view'}</legend>

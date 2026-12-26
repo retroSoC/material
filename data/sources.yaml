@@ -6614,3 +6614,408 @@
   author: YosysHQ
   published: 2026-12-15
   consulted: 2026-12-26
+
+- id: or1k-manual
+  name:
+    zh: OpenRISC 1000 架构手册修订表
+    en: OpenRISC 1000 architecture manual revision log
+  author: OpenCores
+  url: https://opencores.org/websvn/filedetails?path=%2Fopenrisc%2Ftrunk%2Fdocs%2Fopenrisc-arch-1.0-rev0.pdf&repname=openrisc#page=11
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: or1k-site
+  name:
+    zh: OpenRISC 项目介绍
+    en: OpenRISC project overview
+  author: OpenRISC
+  url: https://openrisc.io/
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: or1k-cores
+  name:
+    zh: OR1200 与 mor1kx 实现
+    en: OR1200 and mor1kx implementations
+  author: OpenRISC
+  url: https://openrisc.io/implementations
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: kernel-31
+  name:
+    zh: Linux 3.1 的架构更新
+    en: Architecture changes in Linux 3.1
+  author: KernelNewbies
+  url: https://kernelnewbies.org/Linux_3.1
+  grade: B
+  verification: checked
+  published: 2011-10-24
+  consulted: 2026-12-26
+
+- id: sparc-overview
+  name:
+    zh: OpenSPARC 发布回顾
+    en: OpenSPARC release overview
+  author: Oracle
+  url: https://www.oracle.com/servers/technologies/opensparc.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: sparc-t1
+  name:
+    zh: OpenSPARC T1 设计包内容
+    en: OpenSPARC T1 design package
+  author: Oracle
+  url: https://www.oracle.com/servers/technologies/opensparc-t1-page.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: sparc-t2
+  name:
+    zh: OpenSPARC T2 技术资料
+    en: OpenSPARC T2 technical documentation
+  author: Oracle
+  url: https://www.oracle.com/servers/technologies/opensparc-t2-page.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: pulpino-eth
+  name:
+    zh: 苏黎世联邦理工学院介绍 PULPino
+    en: ETH Zurich describes PULPino
+  author: Fabio Bergamin, ETH Zurich
+  url: https://ethz.ch/en/news-and-events/eth-news/news/2016/03/open-source-microprocessor.html
+  grade: S
+  verification: checked
+  published: 2016-03-30
+  consulted: 2026-12-26
+
+- id: fossi-launch
+  name:
+    zh: FOSSi 基金会启动公告
+    en: FOSSi Foundation launch announcement
+  author: Stefan Wallentowitz, FOSSi Foundation
+  url: https://fossi-foundation.org/blog/2015-10-10-welcome
+  grade: S
+  verification: checked
+  published: 2015-10-10
+  consulted: 2026-12-26
+
+- id: fossi-venues
+  name:
+    zh: 历届会议地点与日程
+    en: Past conference venues and dates
+  author: FOSSi Foundation
+  url: https://fossi-foundation.org/events/archive
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: ysyx-cohorts
+  name:
+    zh: 一生一芯历期培养回顾
+    en: YSYX cohort retrospective
+  author: 一生一芯 · YSYX
+  url: https://ysyx.oscc.cc/project/intro-past.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: ieda-chip-001
+  name:
+    zh: iEDA 第1次流片记录
+    en: iEDA chip 001 tapeout record
+  author: iEDA
+  url: https://ieda.oscc.cc/en/activities/tape-out/iEDA-Chip-001.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: ieda-chip-002
+  name:
+    zh: iEDA 第2次流片记录
+    en: iEDA chip 002 tapeout record
+  author: iEDA
+  url: https://ieda.oscc.cc/en/activities/tape-out/iEDA-Chip-002.html
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: ecos-pakistan-recap
+  name:
+    zh: 一生一芯团队参加拉合尔峰会
+    en: YSYX at the summit in Lahore
+  author: ECOS
+  url: https://openecos.com/news/20260403_osoc_pss_2026/
+  grade: S
+  verification: checked
+  published: 2026-04-03
+  consulted: 2026-12-26
+
+- id: ll-classic-300
+  name:
+    zh: LibreLane 3.0.0 经典流程步骤
+    en: LibreLane 3.0.0 Classic flow steps
+  author: LibreLane
+  url: https://github.com/librelane/librelane/blob/3.0.0/librelane/flows/classic.py
+  grade: S
+  verification: checked
+  consulted: 2026-12-26
+
+- id: tt02-bench
+  name:
+    zh: TT02 回片后的上电和扫描链测试
+    en: TT02 bring-up and scan-chain checks
+  author: Tiny Tapeout
+  url: https://tinytapeout.com/news/tt02-silicon-bringup/
+  grade: S
+  verification: checked
+  published: 2023-10-21
+  consulted: 2026-12-26
+
+- id: ttihp27a-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTIHP27A 工艺配置 · ihp-sg13cmos5l
+    en: TTIHP27A process configuration · ihp-sg13cmos5l
+  url: https://github.com/TinyTapeout/tinytapeout-ihp-27a/blob/75dae81c17b5afe16bd8c8676a4dec9cbaa7a9fa/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttsky26b-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTSKY26B 工艺配置 · sky130A
+    en: TTSKY26B process configuration · sky130A
+  url: https://github.com/TinyTapeout/tinytapeout-sky-26b/blob/c075dd1b812306e35ef3cfba648749cd7ed95d62/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26a-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26A 工艺配置 · gf180mcuD
+    en: TTGF26A process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26a/blob/54f1b1c583cdfefc0ef5a4b8a446a14d0aa12c7e/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26b-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26B 工艺配置 · gf180mcuD
+    en: TTGF26B process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26b/blob/5ac6c66398e8dd1f80135dbf18060ab44f504ae5/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttsky26c-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTSKY26C 工艺配置 · sky130A
+    en: TTSKY26C process configuration · sky130A
+  url: https://github.com/TinyTapeout/tinytapeout-sky-26c/blob/ce7a1b2adcba3dc92c5c41676573393a46ac0d08/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttihp26b-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTIHP26B 工艺配置 · ihp-sg13g2
+    en: TTIHP26B process configuration · ihp-sg13g2
+  url: https://github.com/TinyTapeout/tinytapeout-ihp-26b/blob/28094c5d5b02f7719f4d56d134729448725c6020/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttsky26d-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTSKY26D 工艺配置 · sky130A
+    en: TTSKY26D process configuration · sky130A
+  url: https://github.com/TinyTapeout/tinytapeout-sky-26d/blob/f8eec323d271365fd41ab5fde21331254c493b8c/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttsky26e-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTSKY26E 工艺配置 · sky130A
+    en: TTSKY26E process configuration · sky130A
+  url: https://github.com/TinyTapeout/tinytapeout-sky-26e/blob/c341c75dc7c59e3403025e70dd4d33c5fc9cc3b1/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26c-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26C 工艺配置 · gf180mcuD
+    en: TTGF26C process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26c/blob/053f950fbf73d4c75c5c97174bd7360115573048/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26d-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26D 工艺配置 · gf180mcuD
+    en: TTGF26D process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26d/blob/b49cc4c7fb6043c681bb3062d5982589f9321446/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26e-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26E 工艺配置 · gf180mcuD
+    en: TTGF26E process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26e/blob/fd5b48931376d9d02019fd9f0bc3d8670c6eab6e/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26f-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26F 工艺配置 · gf180mcuD
+    en: TTGF26F process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26f/blob/c6f276a4541d3ba4d2cb13af91e76f0fa5557888/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttboat26-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTBOAT26 工艺配置 · gf180mcuD
+    en: TTBOAT26 process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-boat-26/blob/050594350566486df0e52ca6c511a4a3f5a08bb0/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: ttgf26g-pdk-config
+  author: Tiny Tapeout
+  name:
+    zh: TTGF26G 工艺配置 · gf180mcuD
+    en: TTGF26G process configuration · gf180mcuD
+  url: https://github.com/TinyTapeout/tinytapeout-gf-26g/blob/d08a3d524020eaa0a5eef6d11306e658633f43d3/config.yaml
+  consulted: 2026-12-26
+  grade: S
+  verification: checked
+
+- id: orconf-2012-agenda
+  url: https://archive.orconf.org/2012/
+  author: ORConf
+  name:
+    zh: ORConf 2012 会议议程
+    en: ORConf 2012 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2013-agenda
+  url: https://archive.orconf.org/2013/
+  author: ORConf
+  name:
+    zh: ORConf 2013 会议议程
+    en: ORConf 2013 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2014-agenda
+  url: https://archive.orconf.org/2014/
+  author: ORConf
+  name:
+    zh: ORConf 2014 会议议程
+    en: ORConf 2014 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2016-agenda
+  url: https://archive.orconf.org/2016/
+  author: ORConf
+  name:
+    zh: ORConf 2016 会议议程
+    en: ORConf 2016 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2017-agenda
+  url: https://archive.orconf.org/2017/
+  author: ORConf
+  name:
+    zh: ORConf 2017 会议议程
+    en: ORConf 2017 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2018-agenda
+  url: https://archive.orconf.org/2018/
+  author: ORConf
+  name:
+    zh: ORConf 2018 会议议程
+    en: ORConf 2018 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2019-agenda
+  url: https://archive.orconf.org/2019/
+  author: ORConf
+  name:
+    zh: ORConf 2019 会议议程
+    en: ORConf 2019 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2023-agenda
+  url: https://archive.orconf.org/2023/
+  author: ORConf
+  name:
+    zh: ORConf 2023 会议议程
+    en: ORConf 2023 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2024-agenda
+  url: https://fossi-foundation.org/orconf/2024
+  author: ORConf
+  name:
+    zh: ORConf 2024 会议议程
+    en: ORConf 2024 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26
+
+- id: orconf-2025-agenda
+  url: https://fossi-foundation.org/orconf/2025
+  author: ORConf
+  name:
+    zh: ORConf 2025 会议议程
+    en: ORConf 2025 program
+  verification: checked
+  grade: S
+  consulted: 2026-12-26

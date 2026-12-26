@@ -1,0 +1,29 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive } from '../lib/catalog';
+import { href } from '../lib/i18n';
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const paths=[
+  {name:zh?'从指令集到开源芯片社区':'From an ISA to a community',ids:['or1k-manual-public','opensparc-t1-rtl','or1k-linux-31','orconf-2012','pulp-start','fossi-kickoff','pulpino-eth-report']},
+  {name:zh?'从一生一芯到 55 nm 实测':'From YSYX to 55 nm board tests',ids:['ysyx-start','ysyx-guoke','ysyx-linux','ysyx-third-cohort','ieda-chip-001-tapeout','ieda-chip-002-tapeout','ics55-release','ecos-first-gds','ecos-first-results']},
+].filter(path=>path.ids.every(id=>archive.events.some(e=>e.id===id)));
+---
+{paths.length>0&&<div class="paths">
+  {paths.map(path=><details>
+    <summary>{path.name}</summary>
+    <ol>{path.ids.map(id=>{
+      const event=archive.events.find(e=>e.id===id)!;
+      return <li><time datetime={event.on}>{event.on}</time><a href={href(lang,'events/'+id)}>{event.title[lang]} ↗</a></li>;
+    })}</ol>
+  </details>)}
+</div>}
+<style>
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0;align-items:start}
+details{border:1px solid #cbded4;background:#f3f8f5;padding:12px 18px;border-radius:10px}
+summary{font-size:15px;cursor:pointer;font-weight:700;color:var(--green)}
+ol{padding:0;margin:10px 0 0;list-style:none}
+li{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+time{font:500 12px var(--mono);color:var(--muted);min-width:85px}
+@media(max-width:760px){.paths{grid-template-columns:1fr}li{display:grid;gap:5px}}
+</style>

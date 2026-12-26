@@ -1,16 +1,16 @@
 {
   "batch": "education",
-  "base": 0,
+  "base": 1,
   "versions": {
-    "facts": "479be7d3262d5b93ae739341f494c6f6053ba3e37aef38328d30c5f41644b6be",
-    "zh": "51e2a514e07ada8d303655def4ec0384448fd95e8c477586b12017c233e622da",
-    "en": "583afdf806fdf6f0d01c9c0d08ae19a604228d310015119d05573c35e3f94330",
+    "facts": "c124f5963e7207efb4311ba31a8c27ba33759a404b8df21fcc22e0b6e7cbfbee",
+    "zh": "727a9450fbae9a397b1611e03bb11d383f7e21118a85af9cd1bcaab59e9c00df",
+    "en": "a9f8a91262d7a53ed7115d6faf634f9245743dd63b638d2b8297cd16eafed067",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
   },
   "decision": "approve",
-  "editor": "maksyuki",
-  "reviewedAt": "2026-12-24T12:37:48Z",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-26T09:38:29.443Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -45,7 +45,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ecos-first-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
     }
   ],
-  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
 }

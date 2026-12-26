@@ -25,7 +25,7 @@ const draftSchema = z.strictObject({
 
 // Imported pages never supply Markdown or instructions to the review file.
 const escape = (s: string) => s.replace(/[\\`*_[\]<>#|!]/g, '\\$&').replace(/\s+/g, ' ');
-export function renderProofs(input: unknown, report: Report) {
+export function renderProofs(input: unknown, report: Pick<Report, 'revision' | 'groups'>) {
   const drafts = draftSchema.parse(input);
   if (drafts.revision !== report.revision) throw Error('Archive changed; compare again');
   const seen = new Set<string>();

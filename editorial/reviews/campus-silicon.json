@@ -1,16 +1,16 @@
 {
   "batch": "campus-silicon",
-  "base": 61,
+  "base": 67,
   "versions": {
-    "facts": "d07f56d3832f9fa26ef0be21402ce2c0a5d28d3e72eba24b17750ba624403d0a",
-    "zh": "3bfb49aa74ea5031db3d5e348a589225f9c18b2daefe48df36690cb8831cb98b",
-    "en": "aa7c5cbd9915d5c57b1923a3c4359a5f71343b888d245e9747fc1432d9f69226",
+    "facts": "101cc32c9f39ff455b833e85861578ca6177965c8023a01f37b8e421a1e34e41",
+    "zh": "0489877934b4a491d045b8a9e0a2f82b9d44ee43d4820fcd8c05aec763d0da0e",
+    "en": "3f9f47a6a638d0e9d965384c47eea356604464256baab9e836aed688aa2a2376",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-26T16:48:50.105Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -135,7 +135,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "librelane-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-followup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+    },
+    {
+      "id": "openlane-april",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/efabless"
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 62–65 · 048226456d。核对DTU 课程芯片所用工艺与流程、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
 }

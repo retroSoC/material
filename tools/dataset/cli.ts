@@ -25,12 +25,14 @@ if (command === 'replay') {
     console.log(json({ item, evidence }));
   } else if (command === 'events') {
     console.log(json(reader.events(arg === '-' ? undefined : arg, id)));
+  } else if (command === 'kits') {
+    console.log(json(reader.configurationIndex()));
   } else if (command === 'relations') {
     console.log(json(reader.relationshipIndex()));
   } else if (command === 'changes') {
     console.log(json(reader.changes()));
   } else {
-    throw new Error('Use replay | get GROUP ID | events YEAR|- [REGION] | relations | changes');
+    throw new Error('Use replay | get GROUP ID | events YEAR|- [REGION] | relations | kits | changes');
   }
   console.error(reader.reads.size, 'files,', [...reader.reads.values()].reduce((a, b) => a + b, 0), 'bytes');
 }

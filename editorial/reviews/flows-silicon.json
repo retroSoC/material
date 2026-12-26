@@ -1,16 +1,16 @@
 {
   "batch": "flows-silicon",
-  "base": 54,
+  "base": 67,
   "versions": {
-    "facts": "3a49ecd153bd62fb6cf21f7e44da8e94251b83d9f3665870d754dbfe34a8e14e",
-    "zh": "8eca8f7fe5d78aafb0a25f44824c156712f44f5c5956aec430b774510244d082",
-    "en": "fed32a9a3b9f63f8ac2573237a1a1e96fb9f62a1beabd60871dfd68799e15fb0",
+    "facts": "de523fb934e6222d40f42e62b66dde9c0a7a5c43e4ceca0087a5b4d260b5f7a6",
+    "zh": "d3fb1c94926538072a15da18f5bb238ef6934855f6c149faa86e7ceb2376f441",
+    "en": "b677c248b6d04725b90a50bc8049c1485d22fcc1523d8590f72616ba666a0cc9",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-26T16:48:50.059Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -171,7 +171,37 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fossi-maintainers",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "auc-lab",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ciel-authors",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 62–65 · d53db85f29。核对Greyhound 的两条技术证据、LibreLane 公告署名及 VLSI Korea 刊载角色、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
 }

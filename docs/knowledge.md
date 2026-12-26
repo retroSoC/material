@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 78 and 79'
+pnpm knowledge ask en 'Compare editions 81 and 82'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":78,"to":79,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":81,"to":82,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。
@@ -52,6 +52,7 @@ Configure a stdio client with the absolute path to this checkout as its working 
 | list_events | 筛选条件 | 按事件起始日期排序，日期精度保持不变 |
 | compare_editions | from、to | 只支持当前相邻版本。新增、直接修改、移除和引用失效分开计数，移除项只返回键 |
 | trace_evidence | ids，1–3 个记录 ID | 当前证据清单、事件时间与版本，合并重复来源。Current evidence and adjacent changes |
+| find_kits | kit 和 tool 均为可选 ID | 同一工艺的变体、范围和工具配置依据。Documented configurations and sources |
 | find_cases | targets，1–12 个目标 ID | 同一案例、同一版本的交集及每条关系的出处。Version-scoped technical links |
 | compare_tapeouts | ids，2–3 个批次 ID | 按 ID 去重，列出工艺、投稿、窗口与阶段限定。Measured runs only, unknowns remain null |
 | ask | question | 状态、带证据的事实、说明和候选 ID。支持项目释义、日期、时间线、投稿项目数和版本差异 |
@@ -117,3 +118,19 @@ pnpm test:unit tests/knowledge.test.ts tests/news-years.test.ts tests/knowledge-
 [双语题库](../tests/knowledge-cases.ts)固定第 64 版，共 40 对问题。每种语言包含 30 道可答题、5 道证据不足题和 5 道错误前提或需限定的题。[测试](../tests/knowledge.test.ts)检查候选记录、预期值、证据 ID 和原始链接，并通过官方客户端启动独立进程。该题库用于防止已知行为退化，不能代表自由提问的总体准确率。
 
 The regression set covers 80 queries in two languages at edition 64. It checks expected values, records and citation links, as well as a real stdio client. It is not an estimate of general question-answering accuracy.
+
+## 工艺与设计 · Configurations and design use
+
+```powershell
+pnpm knowledge ask zh 'OpenLane 支持哪些 PDK？'
+pnpm knowledge ask en 'Which tools are documented for ICS55?'
+'{"lang":"en","kit":"sg13g2","tool":"xschem"}' | pnpm --silent knowledge find_kits -
+```
+
+来源撤回后，相应配置随新版移除。缺少配置索引的旧包不会返回配置结论。技术案例仍只使用同一事件、同一版本的直接关系。[配置与补证说明](phase7-evidence.md)
+
+The web and MCP answers cite the same signed configuration index. For evidence of actual use, choose `find_cases`. Use `find_kits` for documented support and installation scope.
+
+版本日期要写明完整编号，例如“ngspice Rework 13 何时发布？”或 “When was ngspice Rework 13 released?”。没有已签核的对应版本时，问答不会借用其他版本的日期。
+
+Ask for one exact package number. The Rework series is distinct from ordinary numbered releases. A missing record yields insufficient evidence.

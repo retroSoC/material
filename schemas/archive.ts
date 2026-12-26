@@ -65,6 +65,9 @@ const event = z.strictObject({
   milestone: z.boolean().optional(),
   related: links.optional(),
   technologyLinks: z.array(technologyLink).min(1).optional(),
+  contributions: z.array(z.strictObject({
+    actor:id, role:localized, source:id,
+  })).min(1).optional(),
   on: date, end: date.optional(),
   entity: id, shuttle: id.optional(), sources: links,
   location: id.optional(),

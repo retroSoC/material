@@ -6,8 +6,8 @@ import { makeIndex, title } from './search';
 import { suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
-export function buildEngine({data,delta}:Verified) {
-  const db=knowledge(data,delta);
+export function buildEngine({data,delta,kits}:Verified) {
+  const db=knowledge(data,delta,undefined,kits);
   const index=makeIndex(db);
   function recordPath(id:string,lang:Language) {
     const {group,record:row}=db.record(id);
@@ -27,7 +27,7 @@ export function buildEngine({data,delta}:Verified) {
       links.push({kind:'selection',
         path:href(lang,tech?'landscape':'tapeouts')+'?'+key+'='+ids.join(',')+(tech?'#technical-links':''),
         label:tech?(lang==='zh'?'查看技术交集':'View matching cases'):(lang==='zh'?'对比所选批次':'Compare these runs')});
-    } else if (result.status!=='insufficient' && !('comparison' in result)) {
+    } else if (result.status!=='insufficient' && !result.comparison && !result.configuration) {
       links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
     }
     return {revision:db.revision,...result,claims:result.claims.map((c,i)=>{

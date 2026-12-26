@@ -1,3 +1,4 @@
+import type { Kit } from '../kits';
 import type { Archive, Language, Milestone } from '../../../../schemas/archive';
 import { eventFacet, matchesEvent, type YearBasis } from '../event-filter';
 import { queries, relations } from '../relations';
@@ -13,7 +14,7 @@ export type Filters = {
 export type Snapshot = Published & { wiki: Record<string, Record<Language,string>> };
 
 // Callers verify the current edition before handing this pure layer a snapshot.
-export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data.revision)) {
+export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data.revision), kits:Kit[]=[]) {
   const revision=data.revision;
   if (links.revision!==revision || (revision===1 ? !!delta :
       !delta || delta.from!==revision-1 || delta.revision!==revision)) throw Error('Mismatched knowledge edition');
@@ -73,7 +74,19 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
       isNews ? f.yearBasis ?? 'event' : 'event', f) &&
       (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status)));
   }
+  function configurations(lang:Language,filter:{kit?:string;tool?:string}={}) {
+    return kits.flatMap(k=>{
+      if (filter.kit && filter.kit!==k.id) return [];
+      const tools=k.tools.filter(t=>!filter.tool || filter.tool===t.id).map(t=>({
+        id:t.id, detail:t.detail[lang], source:t.source,
+      }));
+      if (filter.tool && !tools.length) return [];
+      const sources=new Set([...k.sources,...tools.map(t=>t.source)]);
+      return [{id:k.id,process:k.process,variants:k.variants,scope:k.scope[lang],tools,
+        evidence:[...sources].flatMap(id=>evidence(id,lang))}];
+    });
+  }
   const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
-  return { revision, data, entries, events, runs, region, record, evidence, compare, matches, trail, ...query };
+  return { revision, data, entries, events, runs, region, record, evidence, compare, matches, trail, configurations, ...query };
 }
 export type Library = ReturnType<typeof knowledge>;

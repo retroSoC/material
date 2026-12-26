@@ -1,16 +1,16 @@
 {
   "batch": "measured-silicon",
-  "base": 7,
+  "base": 61,
   "versions": {
-    "facts": "8fcae4aeb83e568f7d81f3cbb9d4a724a1d713c768d03ef74eb098469115ac47",
-    "zh": "34caa8a18df00e06c9d7f55034695e854b775e258d2e85e733d7c11dccfdcd65",
-    "en": "9f611f04284669d3cab3b34b393fb47f81207c9d8bf9f470f68ce54b11114dae",
+    "facts": "a97cc61496137989496f117e7309a31c5e415383171f0463ca95773344dc9590",
+    "zh": "a73195b1070cb2b821792835721504dba982d61472527babd217790237f8dbad",
+    "en": "4a736bab0ec79d83c712aab1be7e4ab488e9906c77896f15e1e8c2ae9d42ee51",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:14.720Z",
+  "reviewedAt": "2026-12-26T16:48:50.078Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -141,7 +141,25 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ocd-tools",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 10b5b716。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 62–65 · e6c3c35496。核对锁相环论文署名、SG13G2 设计证据和两期挑战的组织方、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
 }

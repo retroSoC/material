@@ -1,3 +1,4 @@
+import { kitIndex } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -40,7 +41,7 @@ export function eventIndexes(data: Archive) {
 }
 
 // Called only inside the fresh staging tree. No old edition bodies are copied.
-export function writeDataset(api: string, state: Replay, log: Entry[], base: string, archive: string) {
+export function writeDataset(api: string, state: Replay, log: Entry[], base: string, archive: string, profiles:string|null=null) {
   const { edition, reports, current } = state;
   const report = reports.at(-1);
   if (!report) return;
@@ -61,6 +62,8 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   files[snapshot] = fingerprint(archive);
   const links = prefix + 'relations.json';
   files[links] = save(links, relations(data,revision));
+  const configs = prefix+'kits.json';
+  files[configs] = save(configs,{kits:kitIndex(data,profiles)});
   for (const group of groups) {
     for (const row of data[group]) {
       const key = keyOf(group, row.id);

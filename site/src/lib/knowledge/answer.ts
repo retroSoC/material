@@ -12,6 +12,13 @@ function supports(q: string, event: Milestone) {
   // not establish a call for submissions. A commit does not date a product.
   // Publication of a manual, a paper or a partnership announcement
   // supplies no release or launch date for an implementation of that ISA.
+  if (event.id==='silicluster-article' || event.id==='spade-fpl-paper') {
+    const paper=event.id==='spade-fpl-paper';
+    const mentionsDocument=paper ? /论文|\bpaper\b/.test(q) : /文章|设计回顾|\barticle\b/.test(q);
+    return mentionsDocument && /发布|发表|刊登|刊载|\b(?:published|released|appeared)\b/.test(q)
+      && !/芯片发布|chip release|silicon release|hardware release/.test(q);
+  }
+  if (event.id==='spade-librelane' && !/流程|路径|帖子|post|flow/.test(q)) return false;
   if (event.entity === 'risc-v' && event.kind === 'release') {
     if (/芯片|处理器|代码|源码|内核|硬件|chip|processor|code|hardware|core|rtl|silicon/.test(topic)) return false;
     const report = event.summary.en.match(/\b20\d\d-\d+\b/)?.[0].replace('-', ' ');
@@ -51,6 +58,7 @@ type KnowledgeResult = {
   claims:{id:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
   note:string;
   candidates:string[];
+  configuration?:boolean;
   selection?:{key:'uses'|'compare'; ids:string[]};
   comparison?:{revision:number; from:number; counts:Record<string,number>; path:string; truncated:boolean};
   coverage?:{revision:number; known:number; total:number; scope:string; path:string};
@@ -74,6 +82,37 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Historical ng-spice-rework packages and numbered ngspice releases
+  // share a name. Never rank a shorter number as a substitute version.
+  if (/rework/.test(q) || (/ng ?spice/.test(q) && /\d/.test(q))) {
+    const topic=q.replace(/ng spice/g,'ngspice');
+    const match=topic.match(/^(?:when was (?:the )?|what was the release date of |what is the release date of |when did )?(?:ngspice\s*)?(rework\s*)?v?([1-9]\d*)(.*)$/);
+    if (!match || (!match[1] && !topic.includes('ngspice'))) return unsure();
+    const id=match[1]?'ngspice-rework-'+match[2]:'ngspice-v'+match[2];
+    const event=db.events.get(id);
+    const suffix=match[3].trim();
+    if (!event || event.entity!=='ngspice' || event.kind!=='release' ||
+        (suffix && !/^(?:released|come out|release|(?:版本)?(?:何时|哪天|哪年|什么时候)(?:发布|发行)|(?:的)?(?:发布|发行)日期(?:是什么)?)$/.test(suffix)))
+      return unsure();
+    return result('answered',[eventClaim(event)]);
+  }
+  // Configuration evidence has its own scope. Require whole predicates so
+  // an actual design-use question cannot be answered by an install option.
+  const tool = q.match(/^([a-z][a-z0-9]*)\s*(?:支持|可配置|列出)(?:哪些|什么)\s*(?:pdk|工艺套件)$/)?.[1]
+    ?? q.match(/^which (?:pdks|process kits) does ([a-z][a-z0-9]*) (?:support|document)$/)?.[1];
+  const kit = q.match(/^([a-z][a-z0-9]*)\s*(?:的)?(?:有|包含|列出|提供|支持)?哪些(?:工具|工具配置|变体|配置)$/)?.[1]
+    ?? q.match(/^which (?:tools|variants|configurations) (?:are (?:listed|documented) for|does) ([a-z][a-z0-9]*)(?: (?:document|list|support))?$/)?.[1];
+  if (tool || kit) {
+    const requireTool=!!tool || /工具|配置|tools|configurations/.test(q);
+    const rows=db.configurations(lang,{tool,kit}).filter(k=>!requireTool || k.tools.length>0);
+    if (!rows.length) return unsure();
+    const claims=rows.map(k=>({id:k.id,revision,evidence:k.evidence,
+      text:[k.process,k.variants,k.scope,...k.tools.map(t=>t.detail)].join(' · ')}));
+    return {...result('qualified',claims,zh?
+      '以下为本版收录的工艺与工具配置。联装或配置说明不能证明具体设计使用了该工具。':
+      'These are documented configurations. An installation option or setting does not establish use in a particular design.'),
+      configuration:true};
+  }
   // Project aliases can also name distinct chips made by one team.
   // Resolve only reviewed pairs, and recheck both members in this edition.
   const pair = q.match(/^(.+?)(?:的)?流片(?:与|和)回片(?:时间|日期)(?:分别)?(?:是什么|是何时|是什么时候)$/)
@@ -281,6 +320,16 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    // Search indexes participants for discovery. The event date belongs
+    // to its subject, not to a cited author, a related tool or its PDK.
+    if (normalize(e.id)!==q && (e.contributions || e.technologyLinks ||
+        /流片|回片|\btape(?:d)? ?out\b|\breturn(?:ed|s)?\b/.test(q.replace(/tiny tapeout/g,'')))) {
+      const subject=db.data.entities.find(p=>p.id===e.entity)!;
+      const names=[subject.id,...Object.values(subject.name),...subject.aliases].map(normalize);
+      const named=names.some(name=>name.length>=2 && (/[\u3400-\u9fff]/.test(name)
+        ? q.includes(name) : (' '+q.replace(/[\u3400-\u9fff]/g,' ')+' ').includes(' '+name+' ')));
+      if (!named && (!run || e.kind==='tapeout' || e.kind==='return')) return false;
+    }
     if (chips.length && /流片|回片|tape.?out|return/.test(q)) {
       const names = normalize(e.title.en+' '+e.summary.en);
       if (chips.some(chip=>!names.includes(chip))) return false;
@@ -312,9 +361,9 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const exact = normalize(e.id) === q;
   if (!exact && !/何时|什么时候|哪年|哪天|日期|几月|时间|何年|哪一年|when|what (year|date|day|month)|^date |是否|吗$|did |was |发布了什么|what changed/.test(q))
     return unsure();
+  if (!exact && !supports(q, e)) return unsure();
   if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
     return unsure([eventClaim(e)]);
-  if (!exact && !supports(q, e)) return unsure();
   if (!exact) {
     if (/流片|\btape(?:d)? ?out\b/.test(q.replace(/tiny tapeout/g, '')) && e.kind !== 'tapeout') return unsure();
     if (/回片|\breturn(?:ed|s)?\b/.test(q) && e.kind !== 'return') return unsure();

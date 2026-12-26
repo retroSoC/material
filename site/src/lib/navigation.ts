@@ -97,7 +97,7 @@ function linkContext() {
   if (!view && !retain) return;
   const area = view ?? details!;
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
-    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, [data-stop]',
+    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop]',
   )) {
     const target = new URL(link.href);
     const params = new URLSearchParams(query);

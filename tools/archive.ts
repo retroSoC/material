@@ -64,6 +64,18 @@ export function validateArchive(input: unknown): Archive {
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     const edges = new Set<string>();
+    const actors = new Set<string>();
+    for (const item of event.contributions ?? []) {
+      const path=at('events',i,'contributions');
+      const actor=data.entities.find(p=>p.id===item.actor);
+      if (!actor || !['person','organization'].includes(actor.kind) ||
+          ![event.entity,...(event.related??[])].includes(item.actor))
+        errors.push(path+': expected a participating person or organization');
+      if (!event.sources.includes(item.source))
+        errors.push(path+': contribution must cite this event’s evidence');
+      if (actors.has(item.actor)) errors.push(path+': duplicate contributor');
+      actors.add(item.actor);
+    }
     for (const link of event.technologyLinks ?? []) {
       const path = at('events', i, 'technologyLinks');
       if (!event.related?.includes(link.target) || link.target === event.entity)

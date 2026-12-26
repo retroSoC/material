@@ -1,0 +1,36 @@
+---
+import type { Language, Milestone } from '../../../schemas/archive';
+import { href } from '../lib/i18n';
+import { project, source } from '../lib/catalog';
+import Section from './Section.astro';
+interface Props { lang:Language; events:Milestone[]; actor?:string }
+const {lang,events,actor}=Astro.props;
+const zh=lang==='zh';
+const rows=events.flatMap(event=>(event.contributions??[])
+  .filter(item=>!actor || actor===item.actor).map(item=>({event,item,ref:source(item.source)})));
+---
+{rows.length>0&&<Section icon="book" title={zh?'参与与贡献':'Contributions'}>
+  <ul class="contributions">
+    {rows.map(({event,item,ref})=><li data-contributor={item.actor}>
+      <div>
+        <time datetime={event.on}>{event.on}{event.end?' – '+event.end:''}</time>
+        {actor?<a href={href(lang,'events/'+event.id)}>{event.title[lang]} ↗</a>:
+          <a href={href(lang,'wiki/'+item.actor)}>{project(item.actor).name[lang]} ↗</a>}
+      </div>
+      <p>{item.role[lang]}</p>
+      <a class="role-source" target="_blank" rel="noopener noreferrer" href={ref.url}>
+        {zh?'原始资料':'Source'} · {ref.name[lang]} ↗
+      </a>
+    </li>)}
+  </ul>
+</Section>}
+<style>
+.contributions{list-style:none;padding:0}
+li{padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+time{color:var(--muted);font:500 13px var(--mono)}
+a{font-size:16px;line-height:1.6;font-weight:700}
+a:hover{color:var(--green);text-decoration:underline}
+p{font-size:15px;line-height:1.7;margin:6px 0;color:var(--text)}
+.role-source{font-size:13px;color:var(--green)}
+</style>

@@ -68,6 +68,11 @@ export function createTools(db: Library) {
   tool('trace_evidence', 'Trace current records, dated versions and citations. Only adjacent changes are available.',
     z.strictObject({ ...common, ids:z.array(slug.max(150)).min(1).max(3) }),
     ({ids,lang})=>db.trail(ids,lang));
+  tool('find_kits', 'List approved PDK variants, configuration notes and sources. Configuration does not imply design use.',
+    z.strictObject({ ...common, kit:slug.optional(), tool:slug.optional() }), ({kit,tool,lang})=>{
+      const items=db.configurations(lang,{kit,tool});
+      return {total:items.length,items};
+    });
   tool('find_cases', 'Intersect direct tool, PDK or ISA targets in the same event and version.',
     z.strictObject({ ...common, ...paging, targets:z.array(slug.max(150)).min(1).max(12) }),
     ({targets,lang,offset,limit})=>{

@@ -25,10 +25,9 @@ import { writeDataset } from '../dataset/files';
 
 // Build from an allowlisted source tree. Astro and Vite can never glob the
 // draft Markdown, YAML, migration input or editorial forms during this build.
-function render(root: string, stage: string, edition: Edition) {
+function render(root: string, stage: string, edition: Edition, profiles:string|null) {
   if (!edition.active.size) return [];
   const copy = insightCopy(root);
-  const profiles = profileCopy(root);
   if (edition.approvedUI !== interfaceRevision(root, copy, profiles)) {
     throw new Error('Interface copy has changed since review. Review the interface with a current batch.');
   }
@@ -154,10 +153,11 @@ export async function materialize(root: string, action?: Action) {
     const nextLog = append ? [...log, append] : log;
     const dataset = replayDataset(nextLog);
     const result = dataset.edition;
-    const paths = render(root, stage, result);
+    const profiles = profileCopy(root);
+    const paths = render(root, stage, result, profiles);
     publicFiles(next, result, paths, nextLog);
     const api = join(next, 'api/v1');
-    writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')));
+    writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')), profiles);
     await indexPages(next, paths);
     if (history(root).at(-1)?.id !== log.at(-1)?.id)
       throw new Error('History changed during the build. Retry.');

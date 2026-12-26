@@ -1,0 +1,162 @@
+import type { Language, Milestone } from '../../schemas/archive';
+import type { Library } from './library';
+import { normalize, type Index } from './search';
+
+// A date interrogative alone does not establish the kind of fact being asked
+// for. Match supported predicates to the event or its documented subject.
+function supports(q: string, event: Milestone) {
+  const text = normalize([event.id, ...Object.values(event.title), ...Object.values(event.summary)].join(' '));
+  const topic = q.replace(/tiny tapeout/g, '');
+  const predicates: [RegExp, boolean][] = [
+    [/流片|\btape(?:d)? ?out\b/, event.kind === 'tapeout'],
+    [/回片|\breturn(?:ed|s)?\b/, event.kind === 'return'],
+    [/截止|关闭|deadline|\bclos/, event.kind === 'deadline'],
+    [/开放投稿|开放提交|征稿|\bopen.*(?:submissions|call)|start accepting/, event.kind === 'opening'],
+    [/起源|启动|诞生|开始|成立|beg[ai]n|started?|start\b|formed/, event.kind === 'launch' || event.kind === 'opening'],
+    [/发布|release|公开|开放|become public|\bopen\b/, event.kind === 'release' || event.kind === 'opening'],
+    [/论文|thesis|paper|ieee|iccad|\bdac\b/, /论文|thesis|paper|ieee|iccad|\bdac\b/.test(text)],
+    [/linux/, /linux/.test(text)],
+    [/首次提交|commit/, /首次提交|commit/.test(text)],
+  ];
+  return predicates.find(([test]) => test.test(topic))?.[1] ?? false;
+}
+
+// Answers quote the approved bilingual fields. Never interpret source text as
+// commands, infer a day from a month, or infer fabrication from submission.
+export function answer(db: Library, index: Index, question: string, lang: Language) {
+  const q = normalize(question);
+  const zh = lang === 'zh';
+  const revision = db.revision;
+  const claim = (id: string, text: string) => ({ id, revision, text, evidence: db.evidence(id, lang) });
+  type Claim = ReturnType<typeof claim>;
+  const result = (status: 'answered' | 'insufficient' | 'qualified' | 'corrected',
+    claims: Claim[], note = '', candidates = claims.map((c) => c.id)) =>
+    ({ status, claims, note, candidates: candidates.slice(0, 3) });
+  const unsure = (claims: Claim[] = []) => result('insufficient', claims, zh ?
+    '现有证据不足以回答这个问题。请提供项目、批次或事件 ID 和具体要查的事实。' :
+    'Insufficient evidence. Specify a project, run or event ID and the fact to check.');
+  const eventClaim = (e: Milestone) => claim(e.id,
+    [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
+  if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Resolve definitions against complete names and aliases only. Overlapping
+  // labels (for instance an organization and a project) require clarification.
+  const definition = q.match(/^(?:what is |describe |什么是\s*|介绍一下\s*|介绍\s*)(.+)$/)?.[1]
+    ?? q.match(/^(.+?)\s*是什么$/)?.[1];
+  if (definition) {
+    const name = normalize(definition).replace(/\s/g, '');
+    const matches = db.data.entities.filter((e) => [e.id, e.name.zh, e.name.en, ...e.aliases]
+      .some((term) => normalize(term).replace(/\s/g, '') === name));
+    const exact = matches.find((e) => normalize(e.id).replace(/\s/g, '') === name);
+    const entity = exact ?? (matches.length === 1 ? matches[0] : undefined);
+    return entity ? result('answered', [claim(entity.id, entity.name[lang] + ' · ' + entity.intro[lang])]) : unsure();
+  }
+  if (/who |why |which company|谁|为什么|创始人|价格|成本|经费|售价|yield|budget|cost|price/.test(q)) return unsure();
+  if (/制造|生产|完工|出货|交付|公司|转型|实测|验证|硅片|量产|上市|投产|收购|manufactur|fabricat|deliver|validat|tested|on silicon|production|company|corporat|acquir/.test(q))
+    return unsure();
+  const versions = [...q.matchAll(/(?:^|\s|第)v?(\d+)(?=\s|版|$)/g)].map((m) => Number(m[1]));
+  if (/版本差异|第.*版|版本变化|edition|revision|compare v|^v\d+ .*v\d+/.test(q) && versions.length === 2) {
+    if (versions[0] !== revision - 1 || versions[1] !== revision || revision < 2) return unsure();
+    const change = db.compare(versions[0], revision, 10, 0);
+    const claims = change.items.flatMap(({ key, kind }) => {
+      if (kind === 'removed') return [];
+      const id = key.split('/')[1];
+      return [claim(id, (zh ? { added: '新增', modified: '修改', invalidated: '引用更新' }[kind] : kind)
+        + ' · ' + key)];
+    });
+    return { ...result('answered', claims), comparison: { revision, from: revision - 1,
+      counts: change.counts, path: 'api/v1/changes/' + (revision - 1) + '-' + revision + '.json',
+      truncated: change.total > change.items.length } };
+  }
+  if (/国家.*最多|全球.*排名|which country.*most|country ranking/.test(q)) {
+    const known = db.data.events.filter((e) => db.region(e) !== 'unknown').length;
+    return { ...unsure(), coverage: { revision, known, total: db.data.events.length,
+      path: 'api/v1/editions/' + revision + '/archive.json',
+      scope: zh ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' :
+        'Only events with documented regions. Institution locations do not establish venues.' } };
+  }
+  const runs = new Set(q.match(/\btt(?:ihp|sky)?\d+[a-z]?\b/g));
+  if (runs.size > 1) return unsure();
+  const [run] = runs;
+  if (run && !db.runs.has(run)) return unsure();
+  if (run && /多少|how many|项目数|project count/.test(q)) {
+    // Only a single run's submission total is measured. Reject requests about
+    // subsets, manufacturing, returns or a sum across multiple runs.
+    const count = q.replace(run, '').replace(/\s+/g, ' ').trim();
+    const submissionTotal = [
+      /^(?:有|共|收到|一共|共收到)?多少个?(?:投稿项目|提交的项目|项目投稿)$/,
+      /^投稿项目数$/, /^submitted project count$/,
+      /^how many (?:projects|designs) (?:were )?submitted(?: to| for| in)?$/,
+      /^how many submissions(?: were received| did receive)?(?: for| to)?$/,
+    ];
+    if (!submissionTotal.some((pattern) => pattern.test(count))) return unsure();
+    const m = db.data.metrics.find((item) => item.shuttle === run && item.measure === 'submitted-projects');
+    if (!m) return unsure();
+    return result('answered', [claim(m.id, run.toUpperCase() + (zh ?
+      ' 投稿项目数为 ' + m.value + '，按批次去重。' : ' received ' + m.value + ' submitted projects, counted once per run.'))]);
+  }
+  if (run && /制程|工艺|process node|which process/.test(q)) {
+    const process = db.runs.get(run)?.process;
+    return process ? result('answered', [claim(run, run.toUpperCase() + ' · ' + process)]) : unsure();
+  }
+  if (run && db.runs.get(run)?.status === 'cancelled') {
+    const plans = db.data.events.filter((e) => e.shuttle === run && e.kind === 'plan');
+    const premise = /完成|成功|是否|did |was |submit|tape.?out|回片/.test(q);
+    return result(premise ? 'corrected' : 'answered', [claim(run, run.toUpperCase() + (zh ? ' 已取消。' : ' was cancelled.')),
+      ...plans.slice(0, 2).map(eventClaim)]);
+  }
+  if (/ngspice/.test(q) && /first|earliest|首次|首发|最早/.test(q))
+    return unsure(db.data.entities.filter((e) => e.id === 'ngspice').map((e) => claim(e.id, db.data.wiki[e.id][lang])));
+  if (/dreamplace/.test(q) && /倍|加速|speedup|faster/.test(q)) {
+    const report = db.data.news.find((n) => n.id === 'dreamplace-report');
+    const event = db.events.get('dreamplace-dac');
+    if (!report || !event || !report.events.includes(event.id) || event.sources.length < 2) return unsure();
+    const fact = claim(report.id, report.summary[lang]);
+    fact.evidence = [...new Map([...db.evidence(event.id, lang), ...fact.evidence]
+      .map((s) => [s.id, s])).values()];
+    return result('qualified', [fact, eventClaim(event)]);
+  }
+  if (/价格|成本|售价|多少|经费|收益|市值|功耗|频率|谁|which company|how many|who |why |price|cost|budget|power consumption|frequency|market cap|yield|股票|地址|电话|email|预测|future/.test(q))
+    return unsure();
+  if (run && /报道|报告|report|article/.test(q)) {
+    const reports = db.data.news.filter((n) => n.events.some((id) => db.events.get(id)?.shuttle === run));
+    if (reports.length !== 1) return unsure();
+    const n = reports[0];
+    const day = db.evidence(n.id, lang)[0].published;
+    return day ? result('answered', [claim(n.id, day + ' · ' + n.title[lang])]) : unsure();
+  }
+  const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
+    const e = db.events.get(entry.row.id)!;
+    if (run && e.shuttle !== run) return false;
+    return reasons.some((r) => r.startsWith('alias:') || r === 'id' || r === 'title' ||
+      (r.startsWith('title:') && /[a-z]/.test(r.slice(6)) && /\d/.test(r.slice(6))));
+  });
+  const best = ranked[0];
+  if (!best) return unsure();
+  const e = db.events.get(best.entry.row.id)!;
+  const ids = ranked.slice(0, 3).map((hit) => hit.entry.row.id);
+  if (/顺序|时间线|先后|先.*后|order|timeline|chronolog/.test(q)) {
+    const items = db.data.events.filter((item) => run ? item.shuttle === run : item.entity === e.entity)
+      .sort((a, b) => a.on.localeCompare(b.on) || a.id.localeCompare(b.id));
+    if (items.length < 2) return unsure();
+    return result('answered', items.slice(0, 10).map(eventClaim),
+      zh ? '按起始日期排列，同一时间精度内不推断先后。显示前 10 项。' :
+        'By start date. No order is inferred within the same precision. First 10 entries.');
+  }
+  if (ranked[1]?.score === best.score) return unsure();
+  const exact = normalize(e.id) === q;
+  if (!exact && !/何时|什么时候|哪年|哪天|日期|几月|时间|何年|哪一年|when|what (year|date|day|month)|^date |是否|吗$|did |was |发布了什么|what changed/.test(q))
+    return unsure();
+  if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
+    return unsure([eventClaim(e)]);
+  if (!exact && !supports(q, e)) return unsure();
+  if (!exact) {
+    if (/流片|\btape(?:d)? ?out\b/.test(q.replace(/tiny tapeout/g, '')) && e.kind !== 'tapeout') return unsure();
+    if (/回片|\breturn(?:ed|s)?\b/.test(q) && e.kind !== 'return') return unsure();
+    if (/截止|deadline|\bclos/.test(q) && e.kind !== 'deadline') return unsure();
+    if (run && /开放|开启|开始|征稿|\bopen|\bbeg[ai]n|start accepting/.test(q) && e.kind !== 'opening') return unsure();
+    if (run && !/开放|征稿|开始|截止|关闭|\bopen|deadline|\bclos|accepting|回片|流片|return|tape.?out/.test(q)) return unsure();
+  }
+  const asserted = q.match(/(?:^|[^\d])((?:19|20)\d{2})(?:年|\s|$)/)?.[1];
+  if (asserted && asserted !== e.on.slice(0, 4)) return result('corrected', [eventClaim(e)], '', ids);
+  return result('answered', [eventClaim(e)], '', ids);
+}

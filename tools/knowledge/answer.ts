@@ -9,6 +9,17 @@ function supports(q: string, event: Milestone) {
   const topic = q.replace(/tiny tapeout/g, '');
   // The broad event kind is a browsing category. An activity start does
   // not establish a call for submissions. A commit does not date a product.
+  // Publication of a manual, a paper or a partnership announcement
+  // supplies no release or launch date for an implementation of that ISA.
+  if (event.entity === 'risc-v' && event.kind === 'release') {
+    if (/芯片|处理器|代码|源码|内核|硬件|chip|processor|code|hardware|core|rtl|silicon/.test(topic)) return false;
+    const report = event.summary.en.match(/\b20\d\d-\d+\b/)?.[0].replace('-', ' ');
+    const manual = event.id === 'rv-vol-one' ? /第一版|初版|first|1\.0/ :
+      event.id === 'rv-vol-two-zero' ? /2\.0/ : undefined;
+    return (!!report && topic.includes(report) && /报告|report/.test(topic)) ||
+      (!!manual && /手册|manual/.test(topic) && manual.test(topic));
+  }
+  if (event.id === 'rv-bcn-partnership' && !/合作|partnership/.test(topic)) return false;
   if (event.kind === 'opening' && event.location && !event.shuttle && !event.topics?.includes('fabrication')) {
     return /(?:训练营|课程|研讨会|会议|bootcamp|workshop|conference)/.test(topic) &&
       /(?:何时|什么时候|哪年)(?:开始|开幕|举行|举办)$|^when did .+ (?:begin|start)$|^when was .+ held$/.test(topic) &&
@@ -228,6 +239,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    if (e.entity === 'risc-v' && e.kind==='launch' && !isaStart &&
+        /芯片|处理器|源码|源代码|硬件|chip|processor|source code|hardware|silicon/.test(q)) return false;
     if (isaStart && (e.entity !== 'risc-v' || e.kind !== 'launch' || !e.milestone)) return false;
     if (workshop && !/研讨会|workshop/i.test(e.title.zh + e.title.en)) return false;
     if (asksLaunch && e.kind === 'launch') {

@@ -24,11 +24,17 @@ test('edition 74 distinguishes meetings and record dates from calls and releases
       for (const [zh,en] of [
         ['UMSA 训练营何时开放投稿？','When did UMSA bootcamp open submissions?'],
         ['上海 RISC-V 研讨会何时开放投稿？','When did the Shanghai RISC-V workshop open submissions?'],
+        ['RISC-V 芯片何时发布？','When did the RISC-V code become public?'],
+        ['RISC-V 处理器何时发布？','When was the RISC-V processor released?'],
+        ['RISC-V 源代码何时公开？','When was the RISC-V chip released?'],
         ['Coriolis 何时发布？','When was Coriolis released?'],
         ['Coriolis 首次提交日期？','When was the first Coriolis commit?'],
         ['项目 1291 何时发布？','When was project 1291 released?'],
       ]) expect(ask(zh,en),zh).toMatchObject({status:'insufficient', claims:[]});
       for (const [id,zh,en] of [
+        ['rv-vol-one','rv-vol-one','rv-vol-one'],
+        ['rv-vol-two-zero','rv-vol-two-zero','rv-vol-two-zero'],
+        ['rv-free-isa','rv-free-isa','rv-free-isa'],
         ['riscv-start','RISC-V 项目何时开始？','When did RISC V begin?'],
         ['umsa-sessions','UMSA 训练营何时开始？','When did the UMSA bootcamp start?'],
         ['rv-shanghai','上海 RISC-V 研讨会何时开始？','When did the Shanghai RISC-V workshop begin?'],

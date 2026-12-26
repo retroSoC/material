@@ -12,6 +12,13 @@ function supports(q: string, event: Milestone) {
   // not establish a call for submissions. A commit does not date a product.
   // Publication of a manual, a paper or a partnership announcement
   // supplies no release or launch date for an implementation of that ISA.
+  if (event.id==='silicluster-article' || event.id==='spade-fpl-paper') {
+    const paper=event.id==='spade-fpl-paper';
+    const mentionsDocument=paper ? /论文|\bpaper\b/.test(q) : /文章|设计回顾|\barticle\b/.test(q);
+    return mentionsDocument && /发布|发表|刊登|刊载|\b(?:published|released|appeared)\b/.test(q)
+      && !/芯片发布|chip release|silicon release|hardware release/.test(q);
+  }
+  if (event.id==='spade-librelane' && !/流程|路径|帖子|post|flow/.test(q)) return false;
   if (event.entity === 'risc-v' && event.kind === 'release') {
     if (/芯片|处理器|代码|源码|内核|硬件|chip|processor|code|hardware|core|rtl|silicon/.test(topic)) return false;
     const report = event.summary.en.match(/\b20\d\d-\d+\b/)?.[0].replace('-', ' ');
@@ -82,7 +89,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const kit = q.match(/^([a-z][a-z0-9]*)\s*(?:的)?(?:有|包含|列出|提供|支持)?哪些(?:工具|工具配置|变体|配置)$/)?.[1]
     ?? q.match(/^which (?:tools|variants|configurations) (?:are (?:listed|documented) for|does) ([a-z][a-z0-9]*)(?: (?:document|list|support))?$/)?.[1];
   if (tool || kit) {
-    const rows=db.configurations(lang,{tool,kit});
+    const requireTool=!!tool || /工具|配置|tools|configurations/.test(q);
+    const rows=db.configurations(lang,{tool,kit}).filter(k=>!requireTool || k.tools.length>0);
     if (!rows.length) return unsure();
     const claims=rows.map(k=>({id:k.id,revision,evidence:k.evidence,
       text:[k.process,k.variants,k.scope,...k.tools.map(t=>t.detail)].join(' · ')}));
@@ -298,6 +306,16 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    // Search indexes participants for discovery. The event date belongs
+    // to its subject, not to a cited author, a related tool or its PDK.
+    if (normalize(e.id)!==q && (e.contributions || e.technologyLinks ||
+        /流片|回片|\btape(?:d)? ?out\b|\breturn(?:ed|s)?\b/.test(q.replace(/tiny tapeout/g,'')))) {
+      const subject=db.data.entities.find(p=>p.id===e.entity)!;
+      const names=[subject.id,...Object.values(subject.name),...subject.aliases].map(normalize);
+      const named=names.some(name=>name.length>=2 && (/[\u3400-\u9fff]/.test(name)
+        ? q.includes(name) : (' '+q.replace(/[\u3400-\u9fff]/g,' ')+' ').includes(' '+name+' ')));
+      if (!named && (!run || e.kind==='tapeout' || e.kind==='return')) return false;
+    }
     if (chips.length && /流片|回片|tape.?out|return/.test(q)) {
       const names = normalize(e.title.en+' '+e.summary.en);
       if (chips.some(chip=>!names.includes(chip))) return false;
@@ -329,9 +347,9 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const exact = normalize(e.id) === q;
   if (!exact && !/何时|什么时候|哪年|哪天|日期|几月|时间|何年|哪一年|when|what (year|date|day|month)|^date |是否|吗$|did |was |发布了什么|what changed/.test(q))
     return unsure();
+  if (!exact && !supports(q, e)) return unsure();
   if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
     return unsure([eventClaim(e)]);
-  if (!exact && !supports(q, e)) return unsure();
   if (!exact) {
     if (/流片|\btape(?:d)? ?out\b/.test(q.replace(/tiny tapeout/g, '')) && e.kind !== 'tapeout') return unsure();
     if (/回片|\breturn(?:ed|s)?\b/.test(q) && e.kind !== 'return') return unsure();

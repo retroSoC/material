@@ -17,7 +17,7 @@ afterEach(()=>vi.unstubAllGlobals());
 test('browser and MCP can only consult the current reviewed configuration index', {timeout:60000},async()=>{
   const dir=mkdtempSync(join(tmpdir(),'material-kits-'));
   try {
-    const log=history('.').slice(0,79);
+    const log=history('.').slice(0,80);
     const state=replayDataset(log);
     const revision=log.length;
     const api=join(dir,'api/v1');
@@ -62,12 +62,39 @@ test('browser and MCP can only consult the current reviewed configuration index'
         .status).toBe('insufficient');
       expect(buildEngine({...snapshot,kits:[]}).ask(q,lang).status).toBe('insufficient');
     }
+    for(const [zh,en] of [
+      ['Silicluster 何时发布？','When was Silicluster released?'],
+      ['Frans Skarman 何时发布 Spade？','When did Frans Skarman release Spade?'],
+      ['SG13G2 何时流片？','When did SG13G2 tape out?'],
+      ['LibreLane 何时流片？','When did LibreLane tape out?'],
+      ['FABulous 何时流片？','When did FABulous tape out?'],
+      ['CubeSat 团队何时成立？','When did the CubeSat team begin?'],
+      ['Open Circuit Design 的第三块芯片何时流片？','When did Open Circuit Design tape out its third chip?'],
+    ]) for (const lang of ['zh','en'] as const){
+      const question=lang==='zh'?zh:en;
+      expect(engine.ask(question,lang),question).toMatchObject({status:'insufficient',claims:[]});
+      expect(call('ask',{question,lang}),question).toMatchObject({status:'insufficient',claims:[]});
+    }
+    for(const [id,zh,en] of [
+      ['spade-fpl-paper','Spade 论文何时发表？','When was the Spade paper published?'],
+      ['silicluster-article','Silicluster 文章何时发表？','When was the Silicluster article published?'],
+      ['greyhound-tapeout','Greyhound 何时流片？','When did Greyhound tape out?'],
+    ]) for (const lang of ['zh','en'] as const) {
+      const question=lang==='zh'?zh:en;
+      expect(engine.ask(question,lang),question).toMatchObject({status:'answered',claims:[{id}]});
+    }
     const without=(id:string)=>({...data,sources:data.sources.filter(s=>s.id!==id)});
     expect(kitIndex(without('openlane-pdk-guide'),raw).map(k=>k.id)).toEqual(['sg13g2','ics55']);
     const partial=kitIndex(without('ecc-ics-toolchain'),raw);
     expect(partial.find(k=>k.id==='ics55')?.tools).toEqual([]);
-    expect(buildEngine({...snapshot,kits:partial}).ask('Which PDKs does Yosys support?','en').status)
-      .toBe('insufficient');
+    const retired=buildEngine({...snapshot,kits:partial});
+    expect(retired.ask('Which PDKs does Yosys support?','en').status).toBe('insufficient');
+    for(const lang of ['zh','en'] as const) {
+      expect(retired.ask(lang==='zh'?'ICS55 有哪些工具配置？':'Which tools are documented for ICS55?',lang))
+        .toMatchObject({status:'insufficient',claims:[]});
+      expect(retired.ask(lang==='zh'?'ICS55 有哪些变体？':'Which variants are listed for ICS55?',lang))
+        .toMatchObject({status:'qualified',claims:[{id:'ics55'}]});
+    }
     expect(()=>readKits(without('ecc-ics-toolchain'),revision,{schemaVersion:1,revision,kits})).toThrow();
     expect(()=>readKits(data,revision,{schemaVersion:1,revision:revision-1,kits})).toThrow();
     writeFileSync(join(api,'editions',String(revision),'kits.json'),'{}');

@@ -34,11 +34,19 @@ The seven archive groups and wiki text are unchanged across v76–79. Version 80
 3. 保留原有 80 对问题和预先冻结的 20 对改写题。历史版本的差异题在相应版本测试，当前版不会回放已退役的正文。比较两端的状态、事实 ID、限定语和每项原文链接。60 组年份筛选覆盖两种语言、两种年份依据和 15 种年份值。
 4. 在隔离发布测试中更改或撤回小样本，检查检索、关注提醒和不可用状态。对过期版本、摘要不符、断网、恢复和语言切换单独测试。真实发布历史保留。
 
-签核版 Chromium 本地回放中，每种语言的 100 次提问分别得到 66 次直接回答、7 次限定回答、4 次前提纠正、23 次证据不足和 146 条逐项引用。新增的 14 对可回答样本全部命中，6 对边界样本全部拒绝无依据的推断。配置说明和新增技术交集另测，未并入 100 对基准。
+第 80 版签核包的 Chromium 本地回放中，每种语言的 100 次提问分别得到 66 次直接回答、7 次限定回答、4 次前提纠正、23 次证据不足和 146 条逐项引用。新增的 14 对可回答样本全部命中，6 对边界样本全部拒绝无依据的推断。配置说明和新增技术交集另测，未并入 100 对基准。
 
 普通搜索和切换到提问时未请求问答数据。首问读取 1,268,214 字节，包含两次版本入口、清单、档案、配置和上版差异，未计脚本、字体或压缩效果。四次本机回环测量使用中文及英文的 1320 和 390 像素视口，首问 225–289 ms，复问 47–181 ms。复问重查入口，复用同版档案和配置。手机为模拟视口，时延仅代表本机样本。
 
-Local Chromium replay used 100 prompts per language, including 14 answerable holdouts and six boundary cases. All holdouts matched their expected records and sources. The first question read 1,268,214 raw data bytes. Four loopback samples took 225–289 ms for the initial request and 47–181 ms for the follow-up. These are local desktop and mobile emulation measurements.
+Local Chromium replay of v80 used 100 prompts per language, including 14 answerable holdouts and six boundary cases. All holdouts matched their expected records and sources. The first question read 1,268,214 raw data bytes. Four loopback samples took 225–289 ms for the initial request and 47–181 ms for the follow-up. These are local desktop and mobile emulation measurements.
+
+## v81　独立复审修正 · Review corrections
+
+本版只修正问答。档案新增、修改、撤回和引用刷新均为零。文章与论文日期限定于文献，设计的流片日期不能归给参与者、工具或工艺。若工具证据已撤回，变体资料仍可查询，工具问题返回证据不足。
+
+第 81 版两种语言的 100 对问题与 v80 的回答状态一致。中文保留 146 条引用，英文 145 条。英文查询 ICS55 文档的确切发布日期时去掉了不相关的工艺发布记录。新增反例与论文、设计的正例单独验证。四组本地签核版 Chromium 样本首问 205–295 ms，复问 79–100 ms，首问读取 1,266,758 字节。
+
+The archive delta is empty. The 100-pair replay retains all statuses and 146 Chinese citations. The English count drops to 145 because a documentation-date question no longer cites an unrelated PDK launch. Participant names and paper dates cannot establish chip milestones. Explicit tool questions require surviving tool evidence.
 
 ## 上线核查与回退 · Hosted checks and rollback
 

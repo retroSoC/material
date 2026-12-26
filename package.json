@@ -11,6 +11,7 @@
     "schema": "tsx tools/schema.ts",
     "migrate": "tsx tools/migrate.ts",
     "migrate:check": "tsx tools/migrate.ts --check",
+    "intake": "tsx tools/intake/cli.ts",
     "editorial": "tsx tools/editorial/cli.ts",
     "review:plan": "tsx tools/editorial/backlog.ts",
     "tapeouts:report": "tsx tools/tapeout-report.ts",

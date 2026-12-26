@@ -1,0 +1,46 @@
+# Public discovery endpoints only. Evidence grades are assigned per claim in editorial review.
+- id: yosys-releases
+  name: Yosys
+  adapter: github
+  entity: yosys
+  language: en
+  topics: [eda]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://api.github.com/repos/YosysHQ/yosys/releases
+
+- id: xiangshan-blog
+  name: XiangShan
+  adapter: xiangshan
+  entity: xiangshan
+  language: bilingual
+  topics: [processor]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://docs.xiangshan.cc/zh-cn/latest/feed_rss_created.xml
+  updates: https://docs.xiangshan.cc/zh-cn/latest/feed_rss_updated.xml
+  index: https://docs.xiangshan.cc/zh-cn/latest/blog/
+
+- id: tiny-news
+  name: Tiny Tapeout
+  adapter: website
+  entity: tiny-platform
+  language: en
+  topics: [fabrication, education]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://tinytapeout.com/news/
+
+- id: lowrisc-news
+  name: lowRISC
+  adapter: rss
+  entity: lowrisc
+  language: en
+  topics: [community]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://lowrisc.org/feed/

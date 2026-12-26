@@ -63,6 +63,9 @@ const rules: Array<[(typeof topics)[number], RegExp]> = [
 export function extract(group: Group): Facts {
   const titles = group.entries.map((e) => e.title).join(' ');
   const flags: string[] = [];
+  if (group.entries.some((e) => e.lead)) flags.push('check-original-and-identity');
+  if (group.entries.some((e) => e.upstreamVersion)) flags.push('verify-preprint-version');
+  if (group.entries.some((e) => e.feed === 'fossi-bulletin')) flags.push('confirm-canonical-article');
   if (group.route !== 'unmatched') flags.push(group.route);
   if (group.entities.length !== 1) flags.push('resolve-entity');
   if (group.entries.some((e) => e.prerelease)) flags.push('pre-release');

@@ -139,7 +139,9 @@ export function groupCandidates(
         ...archive.events.filter((e) => e.sources.some((s) => sources.includes(s))).map((e) => e.id),
       ]);
       const publisherHints = unique(
-        feeds.filter((f) => entries.some((e) => e.feed === f.id)).map((f) => f.entity),
+        feeds
+          .filter((f) => entries.some((e) => e.feed === f.id))
+          .flatMap((f) => (f.entity ? [f.entity] : [])),
       );
       // A publisher label can also be a historical alias for one particular run.
       const publishers = feeds.filter((f) => entries.some((e) => e.feed === f.id)).map((f) => fold(f.name));

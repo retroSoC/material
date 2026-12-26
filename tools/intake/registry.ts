@@ -7,7 +7,8 @@ export function registry(input: unknown, entities: Iterable<string>): Feed[] {
   const known = new Set(entities);
   const feeds = registrySchema.parse(input);
   for (const feed of feeds) {
-    if (!known.has(feed.entity)) throw new Error(feed.id + ': unknown published entity ' + feed.entity);
+    if (feed.entity !== null && !known.has(feed.entity))
+      throw new Error(feed.id + ': unknown published entity ' + feed.entity);
   }
   return feeds;
 }

@@ -76,7 +76,18 @@ export function applyBatch(state: State, feed: string, batch: Batch, at: string)
   const rows = new Map<string, Observation>();
   for (const item of batch.rows) {
     const key = identity(item);
-    if (item.feed !== feed || (rows.has(key) && rows.get(key)!.fingerprint !== item.fingerprint))
+    if (item.feed !== feed) throw Error('Mismatched source');
+    const incoming = rows.get(key);
+    const stored = state.candidates[key]?.revisions.at(-1);
+    // arXiv may send older revisions after a more recent version. Within one
+    // response take the highest revision, never rewind an existing record.
+    const rank = (o: Observation) => BigInt(o.upstreamVersion!.slice(1));
+    if (stored?.upstreamVersion && (!item.upstreamVersion || rank(item) < rank(stored))) continue;
+    if (incoming?.upstreamVersion && item.upstreamVersion && rank(incoming) !== rank(item)) {
+      if (rank(item) > rank(incoming)) rows.set(key, item);
+      continue;
+    }
+    if (incoming && incoming.fingerprint !== item.fingerprint)
       throw Error('Conflicting source identity in one response');
     rows.set(key, item);
   }
@@ -144,7 +155,9 @@ export async function runCollection(
       const counts = applyBatch(state, feed.id, batch, at);
       const note = batch.unchanged ? previous.note : batch.note;
       const through = previous.through && previous.through > window.until ? previous.through : window.until;
-      state.sources[feed.id] = { failures: 0, through, window, etag: batch.etag, note };
+      state.sources[feed.id] = batch.incomplete
+        ? { failures: 0, through: previous.through, note }
+        : { failures: 0, through, window, etag: batch.etag, note };
       run.sources.push({
         ...zero,
         ...counts,

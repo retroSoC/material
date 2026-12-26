@@ -1,5 +1,7 @@
 # 新闻采集试点 · Local news intake
 
+本文记录四源试点。当前已扩至十个登记入口，后续流程见[双语采编与内容 PR](intake-editorial.md)和[运营与恢复手册](intake-operations.md)。
+
 本地命令从[四个发布方](../editorial/feeds.yaml)发现线索，以已签核历史和原始素材索引作为比对基准。采集、候选报告和校样均与站点构建隔离。运行这些命令不会修改 data/、content/、editorial/history/ 或发布网站。
 
 Use the pinned toolchain at the repository root. Collection is manual. There is no background job, model invocation, repository write permission or automatic publication in the collector.

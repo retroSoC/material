@@ -1,3 +1,8 @@
+import { audit } from './audit';
+import { generateDigest, periods } from './digest';
+import { recordLeads, watchReport } from './signals';
+import { operate } from './operations';
+import { rehearse } from './drill';
 import { editNews } from './edit-news';
 import { join } from 'node:path';
 import { renameSync, writeFileSync } from 'node:fs';
@@ -17,6 +22,9 @@ const dir = '.intake';
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    period: { type: 'string' },
+    revision: { type: 'string' },
+    execute: { type: 'boolean' },
     head: { type: 'string' },
     apply: { type: 'boolean' },
     submit: { type: 'boolean' },
@@ -35,6 +43,12 @@ const { positionals, values } = parseArgs({
 const command = positionals.join(' ');
 const commands: Record<string, string[]> = {
   'sources check': [],
+  audit: ['batch'],
+  digest: ['period', 'revision', 'until', 'dry-run'],
+  leads: ['batch', 'apply'],
+  watch: ['until'],
+  tick: ['execute'],
+  drill: [],
   extract: ['batch', 'dry-run'],
   'check-facts': ['batch'],
   stage: ['batch', 'apply'],
@@ -48,9 +62,32 @@ const commands: Record<string, string[]> = {
 };
 if (!Object.hasOwn(commands, command) || Object.keys(values).some((k) => !commands[command].includes(k)))
   throw Error(
-    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr (see docs/intake.md)',
+    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr | tick | drill | leads | watch | digest | audit (see docs/intake.md)',
   );
-if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
+if (command === 'audit') console.log(JSON.stringify(audit(dir, slug.parse(values.batch)), null, 2));
+else if (command === 'digest')
+  console.log(
+    JSON.stringify(
+      generateDigest(
+        dir,
+        periods.parse(values.period),
+        Number(values.revision),
+        values.until,
+        !!values['dry-run'],
+      ),
+      null,
+      2,
+    ),
+  );
+else if (command === 'leads')
+  console.log(JSON.stringify(await recordLeads(dir, slug.parse(values.batch), !!values.apply), null, 2));
+else if (command === 'watch')
+  console.log(
+    JSON.stringify(watchReport(dir, values.until ?? new Date().toISOString().slice(0, 10)), null, 2),
+  );
+else if (command === 'tick') await operate(dir, !!values.execute);
+else if (command === 'drill') console.log(JSON.stringify(await rehearse(), null, 2));
+else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   editNews(dir, command, values);
 } else if (command === 'sources check') {
   console.table(
@@ -72,7 +109,10 @@ if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   const dryRun = values['dry-run'] === true;
   const run = await withState(dir, dryRun, async (state, save) => {
     const until = values.until ?? new Date().toISOString().slice(0, 10);
-    const oldest = [until, ...feeds.map((f) => state.sources[f.id]?.through ?? until)].sort()[0];
+    const enabled = feeds.filter(
+      (f) => f.enabled && (values.resume || (state.sources[f.id]?.failures ?? 0) < f.pauseAfter),
+    );
+    const oldest = [until, ...enabled.map((f) => state.sources[f.id]?.through ?? until)].sort()[0];
     const since = values.since ?? new Date(Date.parse(oldest) - 6 * 86400000).toISOString().slice(0, 10);
     return runCollection(feeds, windowSchema.parse({ since, until }), reader(), state, save, {
       dryRun,

@@ -9,13 +9,25 @@ export function articleUrl(feed: Feed, raw: string, base = feed.url as string) {
   if (url.username || url.password || url.port || url.protocol !== 'https:')
     throw Error('Unsafe article URL');
   const allowed = {
-    github: /^https:\/\/github\.com\/YosysHQ\/yosys\/releases\/tag\/[^?#]+$/,
+    ecos: /^https:\/\/openecos\.com\/news\/[\w-]+\/?$/,
+    papers: /^https:\/\/arxiv\.org\/abs\/\d{4}\.\d{4,5}(?:v\d+)?$/,
+    github: /^https:\/\/github\.com\/[\w-]+\/[\w-]+\/releases\/tag\/[^?#]+$/,
     website: /^https:\/\/tinytapeout\.com\/news\/[\w-]+(?:\.[\w-]+)*\/?$/,
     xiangshan: /^https:\/\/docs\.xiangshan\.cc\/zh-cn\/latest\/blog\/\d{4}\/\d{2}\/\d{2}\/[\w%-]+\/?$/,
-    rss: /^https:\/\/lowrisc\.org\/news\/[\w-]+\/?$/,
+    rss:
+      feed.url === 'https://riscv.org/feed/'
+        ? /^https:\/\/riscv\.org\/blog\/[\w-]+\/?$/
+        : feed.url === 'https://fossi-foundation.org/feed.xml'
+          ? /^https:\/\/(?:main--fossi-foundation\.netlify\.app|fossi-foundation\.org)\/blog\/[\w.-]+\/?$/
+          : /^https:\/\/lowrisc\.org\/news\/[\w-]+\/?$/,
   };
   url.hash = '';
   for (const name of [...url.searchParams.keys()]) if (name.startsWith('utm_')) url.searchParams.delete(name);
+  if (
+    feed.adapter === 'github' &&
+    !url.pathname.startsWith(new URL(feed.url).pathname.slice('/repos'.length) + '/tag/')
+  )
+    throw Error('Wrong release repository');
   if (!allowed[feed.adapter].test(url.href)) throw Error('Article outside registered scope');
   return url.href;
 }

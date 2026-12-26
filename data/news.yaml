@@ -1557,3 +1557,14 @@
   summary:
     zh: "@mosfetism 在介绍设计时链接了 MG 微电子模块生成器。工具仓库展示了模拟版图生成方法，无法独立确认该设计的流片日期或芯片性能。"
     en: "@mosfetism linked to the MG Microelectronic Block Generator. The repository illustrates analog layout generation but does not independently establish the tapeout date or silicon performance."
+
+- id: yosys-072-news
+  source: yosys-072-source
+  events:
+    - yosys-072-release
+  title:
+    zh: Yosys 0.72 增加形式验证准备选项
+    en: Yosys 0.72 adds a preparation option for formal verification
+  summary:
+    zh: Yosys 团队在 12 月 15 日发布 0.72 版。版本说明推荐使用 prep -formal 展开待验证设计，并列出了新增的 pmux2bmux 转换。
+    en: The Yosys team released version 0.72 on December 15. Its notes recommend prep -formal for elaborating designs for formal verification and introduce the pmux2bmux transformation.

@@ -59,6 +59,8 @@ test('v76: the site and paged MCP news search agree on both clocks in both langu
 
 test('legacy calls retain event years, publication dates never replace event dates',()=>{
   const args={query:'tt02-fab-news',group:'news',year:'2022'};
+  expect(search('search',{group:'news',query:'chipyard-news'}).items).toContainEqual(
+    expect.objectContaining({id:'chipyard-news',eventDates:[{id:'chipyard-micro',on:'2020-07',end:'2020-08'}]}));
   const legacy=search('search',args);
   expect(legacy.yearBasis).toBe('event');
   expect(legacy.items).toContainEqual(expect.objectContaining({id:'tt02-fab-news',published:'2023-01-02',

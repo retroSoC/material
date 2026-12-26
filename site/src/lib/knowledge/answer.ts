@@ -63,20 +63,31 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
-  // Match a named pair of milestones for a single entity. Only an
-  // unambiguous pair can support both dates, at their original precision.
+  // Project aliases can also name distinct chips made by one team.
+  // Resolve only reviewed pairs, and recheck both members in this edition.
   const pair = q.match(/^(.+?)(?:的)?流片(?:与|和)回片(?:时间|日期)(?:分别)?(?:是什么|是何时|是什么时候)$/)
     ?? q.match(/^when did (.+?) tape out and when did (?:its |the )?chips return$/);
   if (pair) {
     const name=pair[1].trim().replace(/\s/g,'');
-    const projects=db.data.entities.filter(p=>[p.id,p.name.zh,p.name.en,...p.aliases]
+    const projects=db.data.entities.filter(p=>p.kind==='project' && [p.id,p.name.zh,p.name.en,...p.aliases]
       .some(s=>normalize(s).replace(/\s/g,'')===name));
     if (projects.length!==1) return unsure();
-    const milestones=db.data.events.filter(e=>e.entity===projects[0].id);
-    const sent=milestones.filter(e=>e.kind==='tapeout'),returned=milestones.filter(e=>e.kind==='return');
-    if (sent.length!==1 || returned.length!==1) return unsure();
-    return result('answered',[eventClaim(sent[0]),eventClaim(returned[0])]);
+    const pairs=[
+      {project:'xiangshan',design:'yanqihu',names:['yanqihu','yqh','雁栖湖','香山','香山雁栖湖','xiangshan','xiangshanyanqihu']},
+      {project:'greyhound',design:'greyhound',names:['greyhound','greyhoundsoc','greyhound系统芯片']},
+    ];
+    const match=pairs.find(p=>p.project===projects[0].id && p.names.includes(name));
+    if (!match) return unsure();
+    const sent=db.events.get(match.design+'-tapeout');
+    const returned=db.events.get(match.design+'-return');
+    if (!sent || !returned || sent.kind!=='tapeout' || returned.kind!=='return' ||
+        sent.entity!==match.project || returned.entity!==match.project ||
+        sent.shuttle!==returned.shuttle || sent.on>returned.on) return unsure();
+    return result('answered',[eventClaim(sent),eventClaim(returned)]);
   }
+  // Do not fall back to a single date when the reader asks about both.
+  if (/流片|tape ?out/.test(q) && /回片|return/.test(q) &&
+      !/顺序|时间线|先后|order|timeline|chronolog/.test(q)) return unsure();
   const compared = comparison(db,question,lang);
   if (compared) return compared;
   // Resolve definitions against complete names and aliases only. Overlapping
@@ -253,9 +264,16 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   // from a later meeting or partnership. Require the requested scope.
   const isaStart = /^(?:risc ?v\s*(?:项目|指令集)?(?:何时|什么时候|哪年)(?:开始|启动|诞生)|when did (?:the )?risc ?v(?: project)? (?:begin|start))$/.test(q);
   const workshop = /研讨会|workshop/.test(q);
+  // A team entry indexes several chips. Require the named design in the
+  // event itself, including when only one stage is requested.
+  const chips = q.match(/\b(?:tinycgra|pcs lite|simproc|cv32e40x)\b/g) ?? [];
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    if (chips.length && /流片|回片|tape.?out|return/.test(q)) {
+      const names = normalize(e.title.en+' '+e.summary.en);
+      if (chips.some(chip=>!names.includes(chip))) return false;
+    }
     if (e.entity === 'risc-v' && e.kind==='launch' && !isaStart &&
         /芯片|处理器|源码|源代码|硬件|chip|processor|source code|hardware|silicon/.test(q)) return false;
     if (isaStart && (e.entity !== 'risc-v' || e.kind !== 'launch' || !e.milestone)) return false;

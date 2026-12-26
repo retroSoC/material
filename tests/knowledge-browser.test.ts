@@ -83,7 +83,27 @@ test('v76 browser and MCP have identical claims, evidence, scope and top candida
     expect(limits).toHaveLength(6);
     for (const item of limits) expect(browser.ask(item[lang],lang).status,item[lang]).toBe('insufficient');
   }
+  for (const lang of ['zh','en'] as const) {
+    const tool=browser.ask(lang==='zh'?'哪些案例同时使用 Yosys 和 OpenROAD？':
+      'Which cases use both Yosys and OpenROAD?',lang).claims.find(c=>c.id==='librelane-3')!;
+    expect(tool.date).toBeUndefined();
+    expect(tool.evidence.map(s=>s.id)).toEqual(['ll-classic-300']);
+    const event=browser.ask('librelane-3',lang).claims[0];
+    expect(event.date).toBe('2026-03-25');
+    expect(event.evidence.map(s=>s.id)).toContain('librelane-3-blog');
+  }
   expect(browser.ask('TT02 的 165 和 164 有何区别？','zh').claims[0].path).toMatch(/zh\/tapeouts\/tt02\/$/);
+  for(const subject of ['UofT ASIC','多伦多大学 ASIC 团队','tinyCGRA','SimProc','PCS Lite','CV32E40X']) {
+    for(const q of [subject+' 的流片与回片时间分别是什么？','When did '+subject+' tape out and when did the chips return?'])
+      expect(browser.ask(q,'zh'),q).toMatchObject({status:'insufficient',claims:[]});
+  }
+  for (const q of ['When did SimProc tape out?', 'SimProc 何时流片？','tinyCGRA 何时回片？',
+    'When did PCS Lite chips return?','When did CV32E40X tape out?'])
+    expect(browser.ask(q,'en'),q).toMatchObject({status:'insufficient',claims:[]});
+  expect(browser.ask('tinyCGRA 何时流片？','zh').claims[0]?.id).toBe('uoft-two-designs');
+  expect(browser.ask('When did SimProc chips return?','en').claims[0]?.id).toBe('simproc-received');
+  expect(browser.ask('Greyhound 的流片与回片时间分别是什么？','zh').claims.map(c=>c.id))
+    .toEqual(['greyhound-tapeout','greyhound-return']);
   expect(browser.ask('Compare editions 75 and 76','en')).toMatchObject({comparison:{counts:{added:0,modified:0,removed:0,invalidated:0}}});
   expect(browser.ask('Compare editions 63 and 64','en').status).toBe('insufficient');
   for (const q of ['TT02 的 166 和 165 有何区别？','Why do TT02 counts differ between 164 and 172?',

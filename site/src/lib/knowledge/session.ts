@@ -22,8 +22,12 @@ export function buildEngine({data,delta}:Verified) {
     return {revision:db.revision,...result,claims:result.claims.map(c=>{
       const entry=db.entries.get(c.id)!;
       const record=entry.row;
-      const date='on' in record?record.on+ (record.end?' – '+record.end:''):
-        'events' in record?db.evidence(c.id,lang)[0].published:undefined;
+      // A technical edge can cite just a source file. Only attach a date
+      // when this answer also carries the evidence for the dated record.
+      const refs=new Set(c.evidence.map(ref=>ref.id));
+      const date='on' in record && record.sources.every(id=>refs.has(id))
+        ? record.on+(record.end?' – '+record.end:'')
+        : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
       const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang==='zh'?' · 投稿指标':' · Submissions'):
         title(entry,lang);
       return {...c,path:recordPath(c.id,lang),date,group:entry.group,name};

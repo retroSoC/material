@@ -47,9 +47,15 @@ node --input-type=module -e "import {preview} from 'astro'; import {resolve} fro
 
 访问 [中文预览](http://127.0.0.1:4567/material/zh/) 或 [English preview](http://127.0.0.1:4567/material/en/)，按 Ctrl+C 停止预览。浏览器测试覆盖 [默认搜索与日期切换](../tests/e2e/search-ask.spec.ts) 及 [隔离签核、断网与撤回](../tests/e2e/publication.spec.ts)。
 
+## 第 78 版审查修正
+
+技术关系引用只有工具源码时，浏览器不再额外附上公告日期。项目下的多种设计不能共用一对流片与回片时间，只有经核对的同一设计可配对。多伦多大学 ASIC 团队的 tinyCGRA 与 PCS Lite 属于 TTSKY26b，SimProc 回片对应另一设计。新闻检索保留关联事件的起止日期。
+
+The answer panel shows an event date only with the event evidence. The paired milestones must identify the same design. The search response now retains both endpoints of dated intervals.
+
 ## 第 77 版本地验收
 
-第 76→77 版在七类档案和百科正文上的差异为零。新签核覆盖新闻过滤、问答规则及交互界面。未提交、推送、触发 GitHub CI 或部署。任务 39 与任务 45 的持续运营验收继续暂缓。
+第 76→77 版在七类档案和百科正文上的差异为零。新签核覆盖新闻过滤、问答规则及交互界面。[PR #98](https://github.com/retroSoC/material/pull/98) 包含本地基线及第 78 版复审修正。任务 39 与任务 45 的持续运营验收继续暂缓。
 
 - 本地 pnpm check 通过。267 项单元测试、94 项浏览器测试通过。公开构建校验 1,815 个数据文件、1,896 个页面、3,792 个视图、1,916 个站内链接与 3,564 个锚点，错误数为零。
 - 在签核版 Chromium 页面与独立只读 stdio MCP 客户端中分别重测 100 对问题。两端对每种语言的 100 个问题返回相同的状态、事实 ID 和 146 条引用。两种语言各有 66 次直接回答、7 次限定回答、4 次纠正前提、23 次证据不足。逐年查询的 60 组 ID 集合一致。

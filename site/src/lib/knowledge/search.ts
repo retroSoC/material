@@ -83,7 +83,10 @@ export function makeIndex(db: Library) {
       ? db.data.geography.find((g) => g.id === row.location) : undefined;
     const newsDates = 'events' in row ? {
       published:db.evidence(row.id,lang)[0].published ?? null,
-      eventDates:row.events.map(id=>({id,on:db.events.get(id)!.on})),
+      eventDates:row.events.map(id=>{
+        const {on,end}=db.events.get(id)!;
+        return {id,on,...(end?{end}:{})};
+      }),
     } : {};
     return { id: row.id, group, title: title(entry, lang), ...newsDates,
       on: 'on' in row ? row.on : undefined, end: 'end' in row ? row.end : undefined,

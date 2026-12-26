@@ -59,9 +59,17 @@ test('filters persist on reload and unknown records stay off the map', async ({p
 });
 
 test('an unrepresented country never falls back to all matching records', async ({page})=>{
-  await page.goto('en/atlas/?region=jp');
-  await expect(page.locator('[data-atlas-row]:visible')).toHaveCount(0);
-  await expect(page.locator('.atlas-empty')).toContainText('Insufficient data');
+  for (const query of ['region=jp','region=sg','region=hk','region=mt','year=9999']) {
+    const [field,value] = query.split('=');
+    await page.goto('en/atlas/?'+query);
+    await expect(page.locator('.atlas-empty')).toContainText('Insufficient data');
+    await expect(page.locator('[data-atlas-row]:visible')).toHaveCount(0);
+    await expect(page.locator('[name='+field+']')).toHaveValue(value);
+    await page.locator('.language').click();
+    await expect(page.locator('[name='+field+']')).toHaveValue(value);
+    await expect(page.locator('.atlas-empty')).toContainText('数据不足');
+    await expect(page.locator('[data-atlas-row]:visible')).toHaveCount(0);
+  }
   await page.goto('en/events/uoft-two-designs/');
   await page.locator('.aliases a[href*="/atlas/"]').click();
   await expect(page.locator('[name=region]')).toHaveValue('ca');

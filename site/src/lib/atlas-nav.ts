@@ -136,10 +136,12 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const query = atlasQuery(new URLSearchParams(location.search));
     for (const field of fields) {
       const value = query.get(field.name)??'';
-      if (field === region && /^[a-z]{2}$/.test(value) &&
-          !regions.some(b=>b.dataset.region===value) && shapes.some(s=>s.dataset.country===value) &&
-          ![...region.options].some(o=>o.value===value)) {
-        region.add(new Option(value.toUpperCase()+(zh?' · 数据不足':' · Insufficient data'),value));
+      // Never broaden a saved selection when a country has no outline or a
+      // withdrawal removed the last event in a year. Use the reviewed options.
+      const preserve = (field === region && /^[a-z]{2}$/.test(value)) ||
+        (field.name === 'year' && /^[1-9]\d{3}$/.test(value));
+      if (preserve && ![...field.options].some(o=>o.value===value)) {
+        field.add(new Option(value.toUpperCase()+(zh?' · 数据不足':' · Insufficient data'),value));
       }
       field.value = value;
       if (field.selectedIndex < 0) field.selectedIndex = 0;

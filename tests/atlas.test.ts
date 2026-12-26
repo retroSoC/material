@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { loadArchive } from '../tools/archive';
-import shapes from '../site/src/lib/atlas-geometry.json';
+import shapes from '../site/src/lib/atlas-geometry';
 import { groupEvents, locate, intensity } from '../site/src/lib/atlas';
 
 const data = loadArchive();

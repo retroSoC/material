@@ -3,7 +3,7 @@ import type { Language } from '../../../schemas/archive';
 import { archive, source, project } from '../lib/catalog';
 import { href, regionRoles, topicNames, grades } from '../lib/i18n';
 import { locate, groupEvents, intensity } from '../lib/atlas';
-import shapes from '../lib/atlas-geometry.json';
+import shapes from '../lib/atlas-geometry';
 import Icon from './Icon';
 import EventDate from './EventDate.astro';
 import '../styles/atlas.css';
@@ -20,7 +20,7 @@ const countries = [...counts.keys()].map(code=>{
 }).sort((a,b)=>b.count-a.count || a.code.localeCompare(b.code));
 const years = [...new Set(archive.events.map(e=>e.on.slice(0,4)))].sort().reverse();
 const roles = Object.keys(regionRoles) as (keyof typeof regionRoles)[];
-const topics = Object.entries(topicNames).filter(([key])=>archive.events.some(e=>e.topics?.some(t=>t===key)));
+const topics = Object.entries(topicNames);
 const unplaced = total-items.length;
 const percentage = total ? (100*items.length/total).toFixed(1)+'%' : '—';
 const europe = countries.filter(c=>c.shape?.europe);

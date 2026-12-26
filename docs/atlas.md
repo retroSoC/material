@@ -19,10 +19,10 @@ A shareable example is [Portuguese venues in 2026](https://retrosoc.github.io/ma
 
 The simplified basemap uses Natural Earth country polygons and label points. Each marker represents an entire country. No facility coordinates are used. The display uses longitude and latitude on a rectangular grid with layout-dependent scaling, rounded to 0.1 degrees. Antarctica is omitted. Boundaries follow this dataset at small scale. This is a directory of archive records, with no jurisdictional assertions.
 
-将上述源文件下载到本地缓存后，可在仓库根目录重新生成底图。生成脚本在写入前检查 SHA-256，输出仅保留轮廓、标签点及欧洲视图分组。新增国家需核对对应代码和标记排版，列表及国家选择器独立于标记位置。
+将上述源文件下载到本地缓存后，可在仓库根目录重新生成底图。生成脚本在写入前检查 SHA-256，输出仅保留轮廓、标签点及欧洲视图分组。新增国家需核对对应代码和标记排版，列表及国家选择器独立于标记位置。底图的 TypeScript 模块与界面一同签核。没有轮廓或没有记录的国家代码保留筛选条件，不能把其他地区的记录当作匹配结果。
 
 ```sh
 node tools/atlas-geometry.mjs .cache/ne-admin-110m-v5.1.2.json
-git diff -- site/src/lib/atlas-geometry.json
+git diff -- site/src/lib/atlas-geometry.ts
 pnpm test:unit tests/atlas.test.ts
 ```

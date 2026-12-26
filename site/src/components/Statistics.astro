@@ -1,0 +1,112 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, source } from '../lib/catalog';
+import { statistics } from '../lib/statistics';
+import { href, topicNames, grades, layerNames } from '../lib/i18n';
+import { runLabels } from '../lib/shuttles';
+import Icon from './Icon';
+import '../styles/statistics.css';
+
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const { annual, byTopic, byGrade, runs, measured, byLayer, projects, coverage }=statistics(archive);
+const dateMax=Math.max(1,...annual.flatMap(r=>[r.events,r.news]));
+const fmt=(n:number)=>n.toLocaleString('en-US');
+const pct=(n:number,m:number)=>m?Math.round(n/m*100)+'%':'—';
+const cards=[
+  ['events',zh?'历史事件':'Events',archive.events.length,'timeline'],
+  ['news',zh?'新闻报道':'Reports',archive.news.length,'news'],
+  ['projects',zh?'项目':'Projects',projects.length,'landscape'],
+  ['sources',zh?'证据来源':'Sources',archive.sources.length,'sources'],
+] as const;
+const series=['events','news'] as const;
+const completeness=[
+  [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',archive.events.filter(e=>e.location)],
+  [zh?'有发布日期的报道':'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
+  [zh?'有版本说明的项目':'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
+  [zh?'有硅验证阶段的项目':'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
+] as const;
+const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
+---
+<div class="stats">
+  <header class="page-heading">
+    <div><h1>{zh?'档案统计':'Archive statistics'}</h1>
+      <p>{zh?'按本站收录的记录统计。查看明细可核对每项数字的来源。':'Based on records in this archive. Follow the links to inspect the evidence.'}</p>
+    </div>
+    <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{zh?'下载数据':'Downloads'}</a>
+  </header>
+  <div class="stat-cards">{cards.map(([id,name,count,path])=>
+    <a href={href(lang,path)}><span>{name}<Icon name="arrow" size={16}/></span><b data-stat={id}>{fmt(count)}</b></a>
+  )}</div>
+  <div class="stat-columns">
+    <section class="stat-block annual">
+      <h2>{zh?'年度趋势':'Annual trends'}</h2>
+      <p>{zh?'事件按起始年、报道按原文发布年计数。仅列有记录的年份，两个系列使用相同刻度。':'Events use their start year. Reports use the original publication year. Only recorded years are shown, on one scale.'}</p>
+      <table>
+        <thead><tr><th scope="col">{zh?'年份':'Year'}</th><th scope="col">{zh?'事件':'Events'}</th><th scope="col">{zh?'报道':'Reports'}</th></tr></thead>
+        <tbody>{annual.map(row=><tr data-stat-year={row.year}>
+          <th scope="row">{row.year==='undated'?(zh?'未知':'Undated'):row.year}</th>
+          {series.map(kind=><td>{row[kind]?
+            <a class="stat-value" href={href(lang,kind==='news'?'news':'timeline')+'?year='+row.year}>
+              <i aria-hidden="true" style={bar(row[kind],dateMax)}></i>{row[kind]}</a>:<span>0</span>}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </section>
+    <div class="stat-stack">
+      <section class="stat-block">
+        <h2>{zh?'技术主题':'Event topics'}</h2>
+        <p>{zh?'以全部事件为分母。同一事件可以属于多个主题，各项不能相加。':'Share of all events. An event can span topics, so these counts overlap.'}</p>
+        {byTopic.map(({key,count})=><a class="stat-line" href={count?href(lang,'timeline')+'?topic='+key:undefined} data-stat-topic={key}>
+          <span>{topicNames[key][lang]}</span><b>{count}</b><small>{pct(count,archive.events.length)}</small>
+          <i aria-hidden="true" style={bar(count,archive.events.length)}></i>
+        </a>)}
+      </section>
+      <section class="stat-block">
+        <h2>{zh?'数据完整性':'Data coverage'}</h2>
+        <p>{zh?'各项使用对应类型的记录总数。未记录的属性保持未知。':'Each fraction uses the total for its record type. Missing fields remain unknown.'}</p>
+        {completeness.map(([label,n,total,path,items])=><details data-coverage>
+          <summary>{label} · <b>{n}/{total}</b> ({pct(n,total)})</summary>
+          <div class="stat-scroll" data-pagefind-ignore>{items.map(item=>
+            <a class="stat-item" href={href(lang,path+'/'+item.id)}>{('name' in item?item.name:item.title)[lang]}</a>)}</div>
+        </details>)}
+      </section>
+    </div>
+    <section class="stat-block">
+      <h2>{zh?'流片批次与投稿':'Shuttles and submissions'}</h2>
+      <p>{zh?'按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。':'Recorded status at review time. Check the schedule for current availability. Submission does not confirm fabrication.'}</p>
+      <div class="run-split">{(['host','submitted','open','cancelled'] as const).map(k=>
+        <details data-stat-run={k}><summary>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></summary>
+          {archive.tapeouts.filter(run=>run.status===k).map(run=>
+            <a class="stat-item" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a>)}
+        </details>)}</div>
+      <p>{zh?'仅汇总有计量记录的已提交批次，母批次不重复计数。':'Only measured submissions count. Hosts add no duplicate submissions.'}</p>
+      <details open><summary>{zh?'投稿项目合计':'Total submissions'} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {zh?'批':'runs'})</summary>
+        <div class="stat-scroll">{measured.map(({run,metric})=><a class="stat-value" href={href(lang,'tapeouts/'+run.id)}>
+          <span>{run.name}</span><i aria-hidden="true" style={bar(metric!.value,measured[0].metric!.value)}></i>{metric!.value}</a>)}</div>
+      </details>
+    </section>
+    <div class="stat-stack">
+      <section class="stat-block">
+        <h2>{zh?'项目开放范围':'Project openness'}</h2>
+        <p>{zh?'按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。':'Only layers marked open count as open. Partial, restricted and unknown access are excluded from that count.'}</p>
+        <table>
+          <thead><tr><th>{zh?'技术层':'Layer'}</th><th>{zh?'已开放':'Open'}</th><th>{zh?'有记录':'Documented'}</th><th>{zh?'未知':'Unknown'}</th></tr></thead>
+          <tbody>{byLayer.map(({key,documented,open})=><tr data-stat-layer={key}><th scope="row">
+            {documented?<a href={href(lang,'landscape')+'?layer='+key}>{layerNames[key][lang]}</a>:layerNames[key][lang]}</th>
+            <td>{open}</td><td>{documented}</td><td>{projects.length-documented}</td></tr>)}</tbody>
+        </table>
+      </section>
+      <section class="stat-block">
+        <h2>{zh?'来源等级':'Source grades'}</h2>
+        <p>{zh?'每个来源 ID 只计一次。等级表示证据类型，展开可查原文。':'Each source ID counts once. Grades indicate the type of evidence. Expand for original citations.'}</p>
+        <div class="grade-strip" aria-hidden="true">
+          {byGrade.map(({sources})=><i style={'flex:'+sources.length}></i>)}
+        </div>
+        {byGrade.map(({key,sources})=><details data-stat-grade={key}>
+          <summary>{key} · {grades[key][lang]} <b>{sources.length}</b> ({pct(sources.length,archive.sources.length)})</summary>
+          <div class="stat-scroll" data-pagefind-ignore>{sources.map(s=><a class="stat-item" href={href(lang,'sources')+'#'+s.id}>{s.name[lang]}</a>)}</div>
+        </details>)}
+      </section>
+    </div>
+  </div>
+</div>

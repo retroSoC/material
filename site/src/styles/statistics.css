@@ -1,0 +1,70 @@
+.stats { padding-bottom:48px; }
+.stat-cards, .stat-columns, .stat-stack, .run-split { display:grid; gap:20px; }
+.stat-cards, .run-split { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.stat-cards { margin:22px 0; border-radius:15px; border:1px solid var(--border); background:linear-gradient(115deg,#f2faf5,#e1f4ed); gap:0; padding:20px 0; }
+.stat-cards a { padding:0 24px; }
+.stat-cards a + a { border-left:1px solid #c8ded4; }
+.stat-cards span { display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--text); font-weight:700; }
+.stat-cards b { display:block; font:500 34px/1.3 var(--mono); color:var(--green); margin-top:6px; }
+.stat-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.stat-stack { align-content:start; }
+.stat-block { padding:22px 24px; background:white; border:1px solid var(--line); border-radius:15px; min-width:0; }
+.stat-block h2 { font-size:20px; }
+.stat-block p { font-size:14px; margin:6px 0 16px; color:var(--muted); }
+.stat-block table { border-collapse:collapse; width:100%; font-size:14px; text-align:right; }
+.stat-block tr { border-bottom:1px solid var(--line); }
+.stat-block thead { color:var(--muted); font-size:13px; }
+.stat-block th, .stat-block td { padding:8px 4px; }
+.stat-block th:first-child { text-align:left; }
+.stat-block td, .stats b { font-family:var(--mono); font-weight:500; }
+.stat-block a, .stat-block summary { color:var(--green); }
+.stat-block a:hover, .stat-block summary:hover, .stat-cards a:hover span { text-decoration:underline; text-underline-offset:3px; }
+.annual table { table-layout:fixed; }
+.annual tr:hover { background:var(--wash); }
+.annual th:first-child { width:78px; }
+.stat-value { display:flex; gap:10px; align-items:center; justify-content:flex-end; font:500 14px var(--mono); }
+.stat-value i, .stat-line i { height:9px; border-radius:3px; background:linear-gradient(to right,var(--green) var(--size),var(--wash) var(--size)); }
+.stat-value i { width:calc(100% - 4ch); margin-right:auto; }
+.annual td:last-child i { --green:#3765a3; }
+.annual td:last-child a { color:#28518c; }
+.stat-line { display:grid; grid-template-columns:1fr auto auto; gap:4px 12px; font-size:14px; margin-top:11px; align-items:center; }
+.stat-line span { color:var(--ink); }
+.stat-line i { grid-column:1/-1; height:6px; }
+.stat-line small { text-align:right; color:var(--muted); min-width:42px; }
+.grade-strip { display:flex; height:12px; gap:2px; border-radius:4px; overflow:hidden; }
+.grade-strip i, .stat-block [data-stat-grade] summary::marker { background:var(--tone); color:var(--tone); }
+.grade-strip i:nth-child(1), [data-stat-grade=S] { --tone:#006b51; }
+.grade-strip i:nth-child(2), [data-stat-grade=A] { --tone:#3765a3; }
+.grade-strip i:nth-child(3), [data-stat-grade=B] { --tone:#9e5712; }
+.grade-strip i:nth-child(4), [data-stat-grade=C] { --tone:#72559c; }
+.stat-block details { margin-top:14px; border-top:1px solid var(--line); padding-top:11px; font-size:14px; }
+.stat-block summary { cursor:pointer; font-weight:700; }
+.stat-scroll { max-height:370px; overflow:auto; padding:0 6px; margin-top:10px; }
+.stat-scroll .stat-value, .stat-item { border-bottom:1px solid var(--line); padding:9px 1px; }
+.stat-scroll .stat-value { display:grid; grid-template-columns:minmax(84px,1.1fr) 2fr 4ch; text-align:right; }
+.stat-scroll i { width:100%; }
+.stat-scroll span { text-align:left; }
+.stat-item { display:block; }
+.run-split { gap:6px; margin-bottom:14px; }
+.run-split summary { padding:12px 4px; background:var(--wash); text-align:center; font-size:13px; border-radius:8px; }
+.run-split details { margin-top:0; border:none; padding:0; }
+.run-split .stat-item { font:500 13px var(--mono); }
+.run-split b { display:block; font-size:20px; }
+@media(max-width:930px) {
+  .stat-columns { grid-template-columns:1fr; }
+}
+@media(max-width:650px) {
+  .stat-cards { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px; }
+  .stat-cards a { padding-inline:16px; }
+  .stat-cards a:nth-child(3) { border:0; }
+  .stat-cards b { font-size:26px; }
+  .stat-block { padding:16px 12px; }
+  .stat-block table, .stat-value { font-size:13px; }
+  .stat-block th, .stat-block td { padding:7px 2px; }
+  .stat-block thead { font-size:12px; }
+  .stat-value { gap:4px; }
+  .annual th:first-child { width:62px; }
+  .stats .page-heading { display:block; }
+  .stats .page-heading .outline { margin-top:10px; width:fit-content; }
+  .run-split { grid-template-columns:1fr 1fr; }
+}

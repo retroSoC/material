@@ -20,8 +20,8 @@
 }
 .nav-short { display: none; }
 @media(min-width:891px) {
-  html[lang="en"] .head nav { gap: clamp(10px,1.25vw,18px); }
-  .head nav { gap: clamp(12px,1.6vw,28px); }
+  html[lang="en"] .head nav { gap: clamp(9px,1vw,15px); }
+  .head nav { gap: clamp(10px,1.25vw,20px); }
 }
 @media(max-width:540px) {
   html[lang="en"] .head nav { gap: 5px; flex-wrap: wrap; justify-content: space-between; }
@@ -29,10 +29,18 @@
   .nav-short { display: inline; }
   .nav-long { display: none; }
 }
-@media(max-width:350px) {
+@media(max-width:455px) {
   html[lang="en"] .head nav { justify-content: center; gap: 0; }
   html[lang="en"] .head nav a { flex: 0 0 25%; font-size: 13px; padding: 6px 0; }
-  html[lang="en"] .head nav a:nth-child(n+5) { flex-basis: 33%; }
+  html[lang="en"] .head nav a[aria-current]::after { width: 60%; }
+  html[lang="zh"] .head nav { gap: 4px; }
+}
+@media(max-width: 1000px) and (min-width:891px) {
+  html[lang="en"] .head nav a { font-size: 13px; }
+  html[lang="en"] .head { gap: 12px; }
+}
+@media(min-width:1391px) {
+  html[lang="en"] .head { gap: 14px; }
 }
 .facts dd .run-link { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 

@@ -1,16 +1,16 @@
 {
   "batch": "tt01",
-  "base": 67,
+  "base": 69,
   "versions": {
     "facts": "ac040098f220ac46f0e1cdf608152f6407e0b877c076f005816cd49c314b1d5b",
     "zh": "6d1a911f485fe4d1aac9fb7e01c05068725fc3bfd9084d868234540152c073c4",
     "en": "a45edaff33791e4e7f64a9645c7f06d132c449303ab7cc6a9839cd9baff86e45",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "7e871b976afa5781d11ec8642ffe5518b11c51099f86eea7f92da2cd2d378589"
+    "ui": "157a0835e9b6c067b5b6694e6a4bac5c632cde5b1445d87250c8deed4c0d6c01"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:51:29.404Z",
+  "reviewedAt": "2026-12-26T11:17:26.132Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -35,5 +35,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Reviewed the bilingual explanation of the evidence date bound after a Pagefind prefix collision. The original publication and withdrawal tests pass. TT01 evidence, dates, terms, translations and illustration text are unchanged from v67."
+  "reason": "Reviewed bilingual Insights lookup and removal after correction on both viewports. Article content, TT01 facts, original citations, translations, dates, units, illustration text and glossary match v69."
 }

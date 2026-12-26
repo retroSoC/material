@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { languages, type Language } from '../../../../schemas/archive';
-import { shuttles } from '../../lib/catalog';
+import { insights, shuttles } from '../../lib/catalog';
 import { nav, href } from '../../lib/i18n';
 import { listing } from '../../lib/records';
 import { fold } from '../../lib/browse';
@@ -32,5 +32,15 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
     terms: fold([run.id,run.name,host?.name,run.process].join(' ')),
     aliases: [fold(run.id)],
   }));
-  return Response.json([...items,...records]);
+  // Include only active issues from the same reviewed input as the routes.
+  const features = insights.map((issue) => ({
+    url: href(lang,'insights/'+issue.id),
+    name: issue.title[lang],
+    kind: lang === 'zh' ? '专题与精选' : 'Insights',
+    info: issue.until,
+    aliases: [fold(issue.id), fold(issue.title.zh), fold(issue.title.en)],
+    terms: fold([issue.id, 'Insights 专题与精选', issue.title.zh, issue.title.en, issue.intro[lang],
+      ...issue.sections.flatMap((section) => [section.event, section.heading[lang], section.body[lang]])].join(' ')),
+  }));
+  return Response.json([...items,...records,...features]);
 };

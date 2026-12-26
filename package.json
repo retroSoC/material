@@ -12,6 +12,7 @@
     "migrate": "tsx tools/migrate.ts",
     "migrate:check": "tsx tools/migrate.ts --check",
     "intake": "tsx tools/intake/cli.ts",
+    "insights:proof": "tsx tools/insight-proofs.ts",
     "dataset": "tsx tools/dataset/cli.ts",
     "corrections": "tsx tools/corrections.ts",
     "knowledge": "tsx tools/knowledge/cli.ts",

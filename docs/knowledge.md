@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 67 and 68'
+pnpm knowledge ask en 'Compare editions 69 and 70'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":67,"to":68,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":69,"to":70,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。
@@ -65,6 +65,8 @@ All tools accept lang and revision. Search, event listing and edition comparison
 - 离线包由操作者在进程启动时同时指定 MATERIAL_API（指向 api/v1 目录）、MATERIAL_REVISION 和 MATERIAL_SHA256（可信渠道提供的 editions.json 字节摘要）。不可从未经验证的同一份副本取得信任依据。工具调用不能改路径和摘要。版本入口改变后会拒绝继续服务，离线状态无法检测远端新撤回。
 - Answers use templates and reviewed text. Check the status and follow each claim's evidence. Unknown facts, conflicting sources and cancellations need explicit qualification. Date precision is preserved. The latest delta identifies changes to the archive, not changes to a software package.
 - For an offline package, supply MATERIAL_API, MATERIAL_REVISION and the independently trusted MATERIAL_SHA256 for editions.json at startup. A changed local edition root invalidates the session. Offline copies cannot detect remote withdrawals.
+
+[独立问题与读者验收 · Independent checks](insights.md)
 
 ## 回归验证 · Regression checks
 

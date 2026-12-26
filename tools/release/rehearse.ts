@@ -6,7 +6,9 @@ import { chromium } from '@playwright/test';
 import { fixture } from '../../tests/editorial-fixture';
 import { history, replay } from '../editorial/history';
 import { materialize } from '../editorial/output';
-import { digest, groups } from '../editorial/batch';
+import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
+import { archiveSchema } from '../../schemas/archive';
+import { read, digest, groups } from '../editorial/batch';
 import { fileMap, fingerprint } from './bundle';
 
 // Exercise a switch and recovery without touching real approvals or a deployed site.
@@ -27,7 +29,11 @@ const retained = signed.filter((snapshot) => !affected.includes(snapshot));
 function expectedOutput(snapshots: typeof signed) {
   const ids = (group: (typeof groups)[number]) =>
     [...new Set(snapshots.flatMap(({ data }) => data[group].map((row) => row.id)))].sort();
+  const data = archiveSchema.parse(Object.fromEntries(groups.map((g) => [g,
+    [...new Map(snapshots.flatMap((s) => s.data[g].map((r) => [r.id,r] as const))).values()],
+  ])));
   const paths = [
+    ...insightPaths(approvedIssues(data, read('data/insights.yaml'))),
     '',
     'news/',
     'timeline/',
@@ -55,6 +61,7 @@ console.log('Affected batches:', affected.map(({ name }) => name).join(', '));
 const rehearsal = fixture();
 const records: { name: string; revision: number; files: number; artifact: string; pages: number }[] = [];
 try {
+  cpSync('data/insights.yaml', rehearsal.path('data/insights.yaml'));
   cpSync('editorial/history', rehearsal.path('editorial/history'), { recursive: true });
   const { out } = await materialize(rehearsal.root);
   const saved = rehearsal.path('candidate-a');

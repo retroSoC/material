@@ -19,6 +19,7 @@ export function startFollowing() {
   let baseline: Baseline | undefined;
   let ready = false;
   let visible = 6;
+  let changesOnly = false;
   const failure = () => { summary.textContent = zh ? '无法保存，请检查浏览器存储或订阅文件。' :
     'Could not save. Check storage or the subscription file.'; };
   function restore() {
@@ -88,7 +89,10 @@ export function startFollowing() {
       ...updates.corrected.map((id) => [id,zh?'更正':'Updated'] as const)]);
     const count = changes.size + updates.withdrawn.length;
     get('read').hidden = !ready || !count;
-    const rows = ready ? items.filter((i) => matches(i,rules))
+    get('changes').hidden = !ready || !count;
+    if (!count) changesOnly = false;
+    get('changes').setAttribute('aria-pressed', String(changesOnly));
+    const rows = ready ? items.filter((i) => matches(i,rules) && (!changesOnly || changes.has(i.id)))
       .sort((a,b) => Number(changes.has(b.id)) - Number(changes.has(a.id))) : [];
     summary.textContent = !rules.length ? (zh?'尚未添加关注':'No subscriptions yet') :
       !ready ? (zh?'暂不展示未核验的内容':'Waiting for a verified edition') :
@@ -107,7 +111,15 @@ export function startFollowing() {
       const link = document.createElement('a');
       link.href = href(lang, row.path + '/' + row.id);
       link.textContent = row.title;
-      line(changes.get(row.id) ?? row.date).append(link);
+      const li = line(changes.get(row.id) ?? row.date);
+      li.append(link);
+      if (updates.corrected.includes(row.id)) {
+        const check = document.createElement('a');
+        check.href = link.href + '#correction';
+        check.textContent = zh ? '核对来源' : 'Review source';
+        check.className = 'watch-review';
+        li.append(check);
+      }
     }
     get('more').hidden = visible >= rows.length;
   }
@@ -161,6 +173,7 @@ export function startFollowing() {
     change([...rules, rule]);
   };
   get('more').onclick = () => { visible += 10; draw(); };
+  get('changes').onclick = () => { changesOnly = !changesOnly; visible = 6; draw(); };
   get('read').onclick = () => {
     if (baseline && ready) try { save(rules, {...baseline, updates: emptyUpdates()}); draw(); } catch { failure(); }
   };

@@ -1,6 +1,6 @@
 ---
 import { languages, type Language } from '../../../../schemas/archive';
-import { archive, events, reports } from '../../lib/catalog';
+import { archive, events, reports, insights } from '../../lib/catalog';
 import { nav, grades } from '../../lib/i18n';
 import Frame from '../../components/Frame.astro';
 import { published } from '../../lib/edition';
@@ -10,6 +10,7 @@ import Landscape from '../../components/Landscape.astro';
 import Tapeouts from '../../components/Tapeouts.astro';
 import TapeoutDetail from '../../components/TapeoutDetail.astro';
 import Resources from '../../components/Resources.astro';
+import Insights from '../../components/Insights.astro';
 import Home from '../../components/Home.astro';
 import Browse from '../../components/Browse.astro';
 import Detail from '../../components/Detail.astro';
@@ -23,6 +24,8 @@ export function getStaticPaths() {
       return {params:{lang,path:path||undefined},props:{lang,path,title,id}};
     }
     return [
+      ...(insights.length ? [page('insights',lang==='zh'?'专题与精选':'Insights'),
+        ...insights.map((i)=>page('insights/'+i.id,i.title[lang],i.id))] : []),
       page('resources',lang==='zh'?'订阅与数据下载':'Feeds & downloads'),
       ...Object.entries(nav).map(([key,label])=>page(key==='home'?'':key,label[lang])),
       ...archive.tapeouts.map(r=>page('tapeouts/'+r.id,r.name,r.id)),
@@ -36,7 +39,7 @@ const {lang,path,title,id}=Astro.props;
 const zh=lang==='zh';
 ---
 <Frame {lang} {path} {title}>
-  {!path ? <Home {lang}/> : path==='resources' ? <Resources {lang}/> :
+  {!path ? <Home {lang}/> : path.startsWith('insights') ? <Insights {lang} {id}/> : path==='resources' ? <Resources {lang}/> :
     path==='atlas' ? <Atlas {lang}/> : path==='statistics' ? <Statistics {lang}/> : path==='landscape' ? <Landscape {lang}/> : path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
       <h1>{zh?'资料来源':'Sources'}</h1>

@@ -1,0 +1,143 @@
+- id: from-pdk-to-silicon
+  period: month
+  until: 2026-09-30
+  title:
+    zh: 从开放 PDK 到真实回片
+    en: From open PDKs to working silicon
+  intro:
+    zh: 一份工艺文件、一张投稿表、一块点亮的板卡，分别能证明什么？沿着 SKY130 和 ICsprout 55 nm 两条路径，看看芯片走到哪一步才有了实物证据。
+    en: What can a process kit, a submission list and a working board each prove? Follow SKY130 and ICsprout 55 nm to see where the evidence shifts from design files to physical chips.
+  sections:
+    - event: sky130-launch
+      news: sky130-news
+      sources:
+        - sky130-talk
+      heading:
+        zh: 第一步是读懂工艺
+        en: Start with the process
+      body:
+        zh: 2020 年 6 月的 FOSSi 讲座把 SKY130 工艺资料和共享制造计划放到了一起。前者让设计者知道版图需要遵守哪些规则，后者回答设计可以送到哪里。两项进展都还不能证明某颗芯片已经制成。
+        en: A June 2020 FOSSi talk brought SKY130 process data and plans for shared manufacturing together. One tells designers which rules to follow. The other points to a route to fabrication. Neither establishes that a particular chip came back.
+    - event: tt02-closes
+      news: tt02-fab-news
+      run: tt02
+      sources:
+        - shuttle-list
+        - tt02-manufacture
+      heading:
+        zh: 投稿与制造，各有一个数字
+        en: Two counts for one shuttle
+      body:
+        zh: TT02 的批次表记录了 165 份投稿，组织者在送制造报告中写的是 164 项设计。前一个数字用于统计参与量，后一个说明送交的版图中包含多少设计。现有资料没有解释差额。
+        en: The TT02 register counts 165 submissions. The organizer’s report counts 164 designs in the submitted layout. The first measures participation and the second describes what went to the foundry. The cited records do not explain the difference.
+    - event: tt02-boot-report
+      run: tt02
+      sources:
+        - tt02-bench
+        - tt02-working
+      heading:
+        zh: 一条扫描链能说明多少
+        en: What a scan-chain test tells us
+      body:
+        zh: 到 2023 年 10 月 21 日，TT02 的上电记录已能证明芯片回到团队手中，也记录了扫描链测试。这个日期给出了回片时间的上界。要判断某项用户设计是否正常，还需查看针对它的测试。
+        en: By 21 October 2023 the bring-up report placed TT02 chips in the team’s hands and described scan-chain tests. The report bounds the arrival date. A claim about an individual design still needs its own test evidence.
+    - event: ics55-release
+      sources:
+        - ics55-docs
+      heading:
+        zh: 另一条路径从 ICS55 开始
+        en: A second route through ICS55
+      body:
+        zh: ECOS 将 ICS55 首次发布记为 2025 年 10 月，应用范围包括教学和科研的小批量测试。月精度是这条记录的边界。
+        en: ECOS dates the first ICS55 release to October 2025. Its documentation describes small test runs for teaching and research. The record supports a month, without specifying a day.
+    - event: ecos-first-results
+      news: ecos-news
+      run: ecos-55-first
+      sources:
+        - ecos-results
+      heading:
+        zh: 把异常也写进测试结果
+        en: Include the exceptions
+      body:
+        zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
+        en: On 22 September ECOS reported board tests on its first 55 nm run. Packaged chips were available by mid-July. UART1 and I²C showed anomalies on C2 and C3. Recording those exceptions distinguishes a successful bring-up from passing every interface test.
+  pin: 61c87057820244fbea027c74e08ecb273c0e428dfb81b07d3af3c651b89ec8d0
+- id: verification-week
+  period: week
+  until: 2026-12-21
+  title:
+    zh: 验证从哪里开始？
+    en: Where does verification begin?
+  intro:
+    zh: 从设计展开、随机激励到布局布线对照实验，本周选出三个看似相邻、检验对象却不同的环节。
+    en: Three stops in a design flow, three distinct questions about evidence. This week covers elaboration, random stimulus and physical design comparisons.
+  sections:
+    - event: yosys-072-release
+      news: yosys-072-news
+      sources:
+        - yosys-072-source
+      heading:
+        zh: 准备待验证的设计
+        en: Prepare the design
+      body:
+        zh: Yosys 0.72 为 prep 加入 -formal 选项。复现实验时先记下工具版本与展开选项，再看验证结果。
+        en: Yosys 0.72 adds -formal to prep. Record the tool version and elaboration options before interpreting a verification result.
+    - event: verilator-sampling
+      sources:
+        - chips-verilator
+      heading:
+        zh: 确认随机激励的分布
+        en: Check the stimulus distribution
+      body:
+        zh: CHIPS Alliance 介绍了 Verilator 约束随机化的改进。这里关注满足约束的结果如何分布。时间线记的是分享日，技术文章发表于此前。
+        en: CHIPS Alliance described changes to constrained randomization in Verilator. The question is how the valid solutions are distributed. The timeline marks the share date, after the technical article appeared.
+    - event: agent-ppa
+      news: ppa-news
+      sources:
+        - ppa-study
+      heading:
+        zh: 先看比较范围
+        en: Read the comparison scope
+      body:
+        zh: 论文作者将七个设计分别放在 45 nm 和 7 nm 条件下比较。十四个案例来自这两组条件，不能当作十四个独立设计。
+        en: The authors evaluated seven designs at both 45 nm and 7 nm. Those two conditions produce fourteen cases from seven designs. Conclusions should stay within the reported evaluation setup.
+  pin: 9c0e5764553017e56c2c1c66cf6b9359c723f1ada957621dfa94e297b576aa76
+- id: learning-in-2025
+  period: year
+  until: 2025-12-31
+  title:
+    zh: 2025 回顾：从课堂到实现
+    en: 2025 in review · From class to implementation
+  intro:
+    zh: 从一生一芯的课程分享，到验证工具的交流，再到大学开设的实现课程，三个节点记录了开源芯片教学的一年。
+    en: Three events trace a year in open silicon education, from a YSYX course presentation to verification tools and a university implementation course.
+  sections:
+    - event: latch-up-2025
+      sources:
+        - latchup-2025-schedule
+        - fossi-venues
+      heading:
+        zh: 教学经验走进社区
+        en: Teaching meets the community
+      body:
+        zh: 圣巴巴拉的议程列出一生一芯的 RISC-V 课程分享。两份会议资料对闭幕日的记载不同，因此只采用共同确认的开幕日。
+        en: The Santa Barbara program included a YSYX session on RISC-V education. Two listings disagree about the closing day. This review uses the opening date they share.
+    - event: orconf-2025
+      sources:
+        - orconf-2025-agenda
+      heading:
+        zh: 把验证带进设计流程
+        en: Bring verification into the flow
+      body:
+        zh: 瓦伦西亚的 ORConf 议程安排了 Verilator 验证报告。议程可以证明课程与社区讨论的主题，不能据此推断工具性能。
+        en: The Valencia ORConf program included a Verilator verification session. An agenda establishes the topic of discussion, without establishing a performance result.
+    - event: tampere-chip-course
+      sources:
+        - tampere-course
+      heading:
+        zh: 从系统设计走向实现
+        en: From systems to implementation
+      body:
+        zh: 坦佩雷大学介绍了与 Edu4Chip 相关的芯片实现课程。校方把它与先前的系统设计课衔接起来，让学生继续探索如何实现自己的设计。
+        en: Tampere University described a Chip Implementation course within Edu4Chip. It follows an earlier system design course and takes students into the implementation of their designs.
+  pin: 15f971ba9e58cd01a1b3c2f8d242d846b0f1efafb171b5e92b0edcab89bb2ae8

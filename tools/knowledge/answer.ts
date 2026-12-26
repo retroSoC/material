@@ -53,10 +53,21 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
       scope: zh ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' :
         'Only events with documented regions. Institution locations do not establish venues.' } };
   }
-  const run = q.match(/\btt(?:ihp|sky)?\d+[a-z]?\b/)?.[0];
+  const runs = new Set(q.match(/\btt(?:ihp|sky)?\d+[a-z]?\b/g));
+  if (runs.size > 1) return unsure();
+  const [run] = runs;
   if (run && !db.runs.has(run)) return unsure();
   if (run && /多少|how many|项目数|project count/.test(q)) {
-    if (!/项目|project|投稿|submission|design/.test(q) || /完成|fabricat|returned|良率|成功/.test(q)) return unsure();
+    // Only a single run's submission total is measured. Reject requests about
+    // subsets, manufacturing, returns or a sum across multiple runs.
+    const count = q.replace(run, '').replace(/\s+/g, ' ').trim();
+    const submissionTotal = [
+      /^(?:有|共|收到|一共|共收到)?多少个?(?:投稿项目|提交的项目|项目投稿)$/,
+      /^投稿项目数$/, /^submitted project count$/,
+      /^how many (?:projects|designs) (?:were )?submitted(?: to| for| in)?$/,
+      /^how many submissions(?: were received| did receive)?(?: for| to)?$/,
+    ];
+    if (!submissionTotal.some((pattern) => pattern.test(count))) return unsure();
     const m = db.data.metrics.find((item) => item.shuttle === run && item.measure === 'submitted-projects');
     if (!m) return unsure();
     return result('answered', [claim(m.id, run.toUpperCase() + (zh ?
@@ -116,9 +127,13 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return unsure();
   if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
     return unsure([eventClaim(e)]);
-  if (!exact && /流片|tape out|taped out/.test(q) && e.kind !== 'tapeout') return unsure();
-  if (/回片|chips? return/.test(q) && e.kind !== 'return') return unsure();
-  if (/截止|deadline|clos/.test(q) && e.kind !== 'deadline') return unsure();
+  if (!exact) {
+    if (/流片|\btape(?:d)? ?out\b/.test(q.replace(/tiny tapeout/g, '')) && e.kind !== 'tapeout') return unsure();
+    if (/回片|\breturn(?:ed|s)?\b/.test(q) && e.kind !== 'return') return unsure();
+    if (/截止|deadline|\bclos/.test(q) && e.kind !== 'deadline') return unsure();
+    if (run && /开放|开启|开始|征稿|\bopen|\bbeg[ai]n|start accepting/.test(q) && e.kind !== 'opening') return unsure();
+    if (run && !/开放|征稿|开始|截止|关闭|\bopen|deadline|\bclos|accepting|回片|流片|return|tape.?out/.test(q)) return unsure();
+  }
   const asserted = q.match(/(?:^|[^\d])((?:19|20)\d{2})(?:年|\s|$)/)?.[1];
   if (asserted && asserted !== e.on.slice(0, 4)) return result('corrected', [eventClaim(e)], '', ids);
   return result('answered', [eventClaim(e)], '', ids);

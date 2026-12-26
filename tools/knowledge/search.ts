@@ -79,9 +79,13 @@ export function makeIndex(db: Library) {
 
   function describe(entry: Entry, lang: Language) {
     const { row, group } = entry;
+    const location = 'on' in row && row.location
+      ? db.data.geography.find((g) => g.id === row.location) : undefined;
     return { id: row.id, group, title: title(entry, lang),
       on: 'on' in row ? row.on : undefined, end: 'end' in row ? row.end : undefined,
       region: 'on' in row ? db.region(row) : undefined,
+      location: location && { id: location.id, role: location.role,
+        name: location.name[lang], evidence: db.evidence(location.id, lang) },
       evidence: db.evidence(row.id, lang) };
   }
   return { rank, describe };

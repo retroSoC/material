@@ -1,0 +1,29 @@
+import { test, expect } from '@playwright/test';
+import { loadArchive } from '../../tools/archive';
+
+test('the statistics tables reconcile to the archive and lead to their records', async ({page}) => {
+  const archive = loadArchive();
+  await page.goto('zh/');
+  await page.locator('nav a[href$="/statistics/"]').click();
+  for (const lang of ['zh','en']) {
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('[data-stat=events]')).toHaveText(String(archive.events.length));
+    const years = await page.locator('[data-stat-year]').evaluateAll(rows =>
+      rows.map(row=>[...row.querySelectorAll('td')].map(td=>Number(td.textContent))));
+    expect(years.reduce((n,row)=>n+row[0],0)).toBe(archive.events.length);
+    expect(years.reduce((n,row)=>n+row[1],0)).toBe(archive.news.length);
+    await expect(page.locator('[data-stat-grade] .stat-item')).toHaveCount(archive.sources.length);
+    await expect(page.locator('.stat-scroll a[href$="/tapeouts/tt01/"]')).toContainText('152');
+    await expect(page.locator('.stat-scroll a[href$="/tapeouts/tt10/"]')).toHaveCount(0);
+    const topic=page.locator('[data-stat-topic=eda]');
+    const count=Number(await topic.locator('b').textContent());
+    await topic.click();
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(count);
+    await page.goBack();
+    await page.locator('[data-stat-grade=S] summary').click();
+    await page.locator('[data-stat-grade=S] .stat-item').first().click();
+    await expect(page.locator('li:target .source-link')).toBeVisible();
+    await page.goto(lang+'/statistics/');
+    await page.locator('.language').click();
+  }
+});

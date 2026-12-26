@@ -70,6 +70,7 @@ function render(root: string, stage: string, edition: Edition) {
     'wiki/',
     'sources/',
     'resources/',
+    'statistics/',
     'landscape/',
     'tapeouts/',
     ...edition.data.tapeouts.map(r => 'tapeouts/' + r.id + '/'),

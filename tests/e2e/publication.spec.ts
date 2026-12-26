@@ -163,14 +163,20 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.change('site/src/lib/illustration.ts', "'TT10'", "'TT10 proposal'");
     f.decide('retrosoc');
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
-    // Both the trace and the correction form pin the current edition.
+    // Search Q&A, the trace and the correction form each pin this edition.
     expect(old).toContain('data-edition="1"');
     expect(old).toContain('tiny-tapeout · v1</small>');
     const updated = old.replace('data-edition="1"', 'data-edition="2"')
       .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>')
+      .replace('data-query-revision="1"', 'data-query-revision="2"')
       .replace('data-revision="1"', 'data-revision="2"')
       .replace('<small>v1</small>', '<small>v2</small>');
-    expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(updated);
+    const latest = read(file('en/wiki/tiny-tapeout/index.html'));
+    // A newly approved TT10 also enables its prompt in the site-wide dialog.
+    const stripPrompts=(html:string)=>html.replace(/<div class="ask-samples">[\s\S]*?<\/div>/,'');
+    expect(old).not.toContain('When will TT10 reopen?');
+    expect(latest).toContain('When will TT10 reopen?');
+    expect(stripPrompts(latest)).toBe(stripPrompts(updated));
     await trail.locator('summary').click();
     await expect(trail).toContainText('Cannot verify');
     await expect(trail.locator('[data-trace-source]')).toHaveCount(0);
@@ -199,6 +205,12 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await expect(trail.locator('[data-trace-record="tt01-projects"]')).toContainText('签核批次 v1');
     await expect(trail.locator('[data-trace-record="tt01-projects"]')).toContainText('152');
     await expect(trail.locator('[data-trace-source="tt01-report"]')).toHaveCount(1);
+    await page.keyboard.press('/');
+    await page.locator('#ask-mode').click();
+    const askInput=page.locator('#ask-query');
+    await askInput.fill('TT01 有多少个投稿项目？');
+    await askInput.press('Enter');
+    await expect(page.locator('[data-claim="tt01-projects"]')).toContainText('152');
     // Withdrawal of shared evidence must rebuild every derived surface.
     await materialize(f.root, {
       kind: 'withdraw',
@@ -209,6 +221,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(manifest().pages.length).toBe(28);
     expect(manifest().revision).toBe(3);
     await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+    await expect(page.locator('.ask-feedback')).toContainText('无法核实');
+    await expect(page.locator('#answer-body a')).toHaveCount(0);
+    await page.keyboard.press('Escape');
     await expect(trail).toContainText('无法核实');
     await expect(trail.locator('a')).toHaveCount(0);
     expect(read(file('api/v1/editions/3/relations.json'))).not.toContain('tt01');
@@ -231,6 +246,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(JSON.parse(read(file('api/v1/changes/2-3.json'))).removed).toContain('events/tt01-opens');
     expect(read(file('api/v1/editions/3/archive.json'))).not.toContain(sentinel);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
+    expect(read(file('en/wiki/xiangshan/index.html'))).not.toContain('When will TT10 reopen?');
     expect(read(file('sitemap.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tiny-tapeout|retrosoc/i);
     for (const filename of ['entities.csv', 'events.jsonl', 'projects.json', 'news.json']) {
       expect(read(file('api/v1/' + filename))).not.toMatch(/tt01|retrosoc|9876/i);
@@ -356,6 +372,39 @@ test('published search, subscription scopes and language links agree on the proj
       await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
       await expect(page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]')).toHaveCount(1);
       await expect(page.locator('#lookup a[href$="/news/tt01-on-mpw7/"]')).toHaveCount(1);
+      const requests:string[]=[];
+      page.on('request',r=>requests.push(r.url()));
+      await page.locator('#ask-mode').press('Enter');
+      const prompt=page.locator('#ask-query');
+      await expect(prompt).toBeFocused();
+      expect(requests.some(u=>u.includes('/api/v1/'))).toBe(false);
+      await prompt.fill(lang==='zh'?'TT01 有多少个投稿项目？':'How many projects were submitted to TT01?');
+      await prompt.press('Enter');
+      const answer=page.locator('[data-claim=tt01-projects]');
+      await expect(answer).toContainText('152');
+      await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+lang+'/tapeouts/tt01/');
+      await expect(answer.locator('[data-evidence=tt01-report] a')).toHaveAttribute('href',/tt01-launch/);
+      await page.locator('#answer-language').click();
+      await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+'/tapeouts/tt01/');
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
+        value:{writeText:async(value:string)=>{document.documentElement.dataset.recordCopy=value}}}));
+      await answer.locator('button').click();
+      expect(await page.locator('html').getAttribute('data-record-copy')).toBe(host+'/'+(lang==='zh'?'en':'zh')+'/tapeouts/tt01/');
+      await prompt.fill('secret-marker-1035');
+      await prompt.press('Enter');
+      await expect(page.locator('#ask-result')).toHaveAttribute('data-status','insufficient');
+      await expect(page.locator('#ask-result')).toBeVisible();
+      expect(requests.filter(u=>u.endsWith('archive.json'))).toHaveLength(1);
+      expect(requests.every(u=>!u.includes('secret-marker'))).toBe(true);
+      await page.route(host+'/api/v1/editions.json',r=>r.abort());
+      await prompt.fill('When did TT01 close?');
+      await prompt.press('Enter');
+      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh'?'无法核实':'Cannot verify');
+      await expect(page.locator('#answer-body a')).toHaveCount(0);
+      await page.unroute(host+'/api/v1/editions.json');
+      await page.locator('#search-mode').click();
+      await expect(page.locator('#lookup-query')).toHaveValue('TT01');
+      await page.keyboard.press('Escape');
     }
   } finally {
     f.cleanup();

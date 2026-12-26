@@ -1,0 +1,41 @@
+// Frozen against the signed v76 archive before implementing the browser engine.
+// Match every record, value and required citation, including secondary claims.
+export const questions = [
+  { zh:'TT02 的 165 和 164 有何区别？', en:'Why do TT02 counts differ between 165 and 164?', status:'qualified',
+    expected:[{id:'tt02-projects',zh:'165',en:'165',source:'tt02-index'}, {id:'tt02',zh:'164',en:'164',source:'tt02-manufacture'}] },
+  { zh:'TT02 的截止日和报道日分别是哪天？', en:'When was the TT02 deadline and when was it reported?', status:'answered',
+    expected:[{id:'tt02-closes',zh:'2022-12-02',en:'2022-12-02',source:'tt02-index'}, {id:'tt02-fab-news',zh:'2023-01-02',en:'2023-01-02',source:'tt02-manufacture'}] },
+  { zh:'哪些项目同时用到 OpenROAD 与 Yosys？', en:'Which projects use OpenROAD and Yosys together?', status:'answered',
+    expected:[{id:'librelane-3',zh:'Classic',en:'Classic',source:'ll-classic-300'}, {id:'basilisk-release',zh:'Basilisk',en:'Basilisk',source:'basilisk-preprint'}] },
+  { zh:'哪些案例使用 Yosys 与 OpenROAD 且实现了 RISC-V？', en:'Which cases use Yosys and OpenROAD and implement RISC-V?', status:'answered',
+    expected:[{id:'basilisk-release',zh:'2406.15107',en:'2406.15107',source:'basilisk-preprint'}] },
+  { zh:'有哪些设计采用了 ICS55？', en:'Which projects use ICS55?', status:'answered',
+    expected:[{id:'ecos-first-results',zh:'YSYX-8',en:'YSYX-8',source:'ecos-results'}] },
+  { zh:'TT05 与 TT06 分别有多少个投稿项目？', en:'Compare submissions for TT05 and TT06.', status:'answered',
+    expected:[{id:'tt05-projects',zh:'174',en:'174',source:'shuttle-list'}, {id:'tt06-projects',zh:'238',en:'238',source:'shuttle-list'}] },
+  { zh:'TTGF26c 和 TTSKY26c 的工艺有什么不同？', en:'Compare PDKs for TTGF26c and TTSKY26c.', status:'answered',
+    expected:[{id:'ttgf26c',zh:'GF180MCU D',en:'GF180MCU D',source:'ttgf26c-pdk-config'}, {id:'ttsky26c',zh:'SKY130',en:'SKY130',source:'ttsky26c-pdk-config'}] },
+  { zh:'TT06 有发货记录吗？', en:'Is shipping documented for TT06?', status:'qualified',
+    expected:[{id:'tt06',zh:'2024-12-07',en:'2024-12-07',source:'shuttle-list'}] },
+  { zh:'一生一芯第二期何时开始？', en:'When did YSYX cohort 2 begin?', status:'answered',
+    expected:[{id:'ysyx-second-cohort',zh:'2020',en:'2020',source:'ysyx-cohorts'}] },
+  { zh:'ORConf 2014 在哪国举办？', en:'Which country hosted ORConf 2014?', status:'answered',
+    expected:[{id:'place-orconf-2014',zh:'德国',en:'Germany',source:'fossi-venues'}] },
+  { zh:'RISC-V 技术报告 2014-54 何时发布？', en:'When was RISC-V technical report 2014-54 published?', status:'answered',
+    expected:[{id:'rv-vol-two-zero',zh:'2014-05-06',en:'2014-05-06',source:'rv-manual-2014'}] },
+  { zh:'TT07 投稿截止日是哪天？', en:'What date did submissions close for TT07?', status:'answered',
+    expected:[{id:'tt07-closes',zh:'2024-06-01',en:'2024-06-01',source:'shuttle-list'}] },
+  { zh:'雁栖湖的流片与回片时间分别是什么？', en:'When did Yanqihu tape out and when did the chips return?', status:'answered',
+    expected:[{id:'yanqihu-tapeout',zh:'2021-07',en:'2021-07',source:'xiangshan-docs'}, {id:'yanqihu-return',zh:'2022-01',en:'2022-01',source:'xiangshan-docs'}] },
+  { zh:'TT05 收到了多少个投稿项目？', en:'How many submissions did TT05 receive?', status:'answered',
+    expected:[{id:'tt05-projects',zh:'174',en:'174',source:'shuttle-list'}] },
+] as const;
+
+export const limits = [
+  {zh:'TT10 下一次何时开放？',en:'When is the next opening for TT10?'},
+  {zh:'RISC-V 芯片何时发布？',en:'When was the RISC-V chip released?'},
+  {zh:'TT06 每位参与者哪一天收到了芯片？',en:'When did every TT06 contributor receive a chip?'},
+  {zh:'有哪些设计同时使用 Yosys 和 ICS55？',en:'Which projects use both ICS55 and Yosys?'},
+  {zh:'ICS55 文档具体哪天发布？',en:'On what day was the ICS55 documentation published?'},
+  {zh:'TTIHP27a 的制造完成日期？',en:'When did fabrication finish for TTIHP27a?'},
+] as const;

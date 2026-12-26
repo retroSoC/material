@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 75 and 76'
+pnpm knowledge ask en 'Compare editions 76 and 77'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":75,"to":76,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":76,"to":77,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。
@@ -46,7 +46,7 @@ Configure a stdio client with the absolute path to this checkout as its working 
 
 | 工具 / Tool | 参数 / Arguments | 结果 / Result |
 | --- | --- | --- |
-| search | query，选填 group 与筛选条件 | 匹配原因、标题、记录 ID、原始证据。跨语言检索别名 |
+| search | query，或 group=news 并指定 year。支持 yearBasis 等筛选 | 匹配原因、标题、记录 ID、原始证据。跨语言检索别名 |
 | get_record | id，选填 group | 双语原始字段、批次、实体正文和来源 |
 | get_evidence | id，选填 group | 作者、链接、等级、日期和可用的原文位置 |
 | list_events | 筛选条件 | 按事件起始日期排序，日期精度保持不变 |
@@ -56,9 +56,29 @@ Configure a stdio client with the absolute path to this checkout as its working 
 | compare_tapeouts | ids，2–3 个批次 ID | 按 ID 去重，列出工艺、投稿、窗口与阶段限定。Measured runs only, unknowns remain null |
 | ask | question | 状态、带证据的事实、说明和候选 ID。支持项目释义、日期、时间线、投稿项目数和版本差异 |
 
-所有工具可传 lang 和 revision，指定其他版本会报错。search、list_events、find_cases、compare_editions 使用 offset 和 limit 分页，默认 5 条，最多 20 条。筛选字段为 project、year（四位字符串）、region、status、source。多项事件条件必须在同一事件上成立。报道的 source 是报道出处。region=unknown 表示没有地区依据。项目、原文和地理筛选分别使用稳定 ID、来源 ID、地区代码。
+所有工具可传 lang 和 revision，指定其他版本会报错。search、list_events、find_cases、compare_editions 使用 offset 和 limit 分页，默认 5 条，最多 20 条。筛选字段为 project、year、region、status、source、topic、milestone。年份为四位字符串，新闻还支持 undated。多项事件条件必须在同一事件上成立。报道的 source 是报道出处。region=unknown 表示没有地区依据。项目、原文和地理筛选分别使用稳定 ID、来源 ID、地区代码。
 
 All tools accept lang and revision. Search, case lookup, event listing and edition comparison accept offset and limit (default 5, maximum 20). Search and event filters use a stable project ID, year string, region code, run status and direct source ID. A missing region is unknown. Location roles are distinct. Search reasons identify matched titles, text, aliases and event types.
+
+## 新闻年份 · News years
+
+新闻列表按报道日期排序。默认用报道年筛选，旧链接保留原有含义。选择“按事件年”会在网址加入 `yearBasis=event`，按关联事件的开始年筛选，仍显示原文发布日期。例子是 tt02-fab-news，报道发表于 2023-01-02，相关投稿截止于 2022-12-02。MCP 旧调用默认使用事件年，新调用可显式指定年份依据。缺少报道日期时不会借用事件年份。
+
+For compatibility, MCP search defaults to the event year. To match the default news filter on the website, pass group=news and yearBasis=published. The response includes yearBasis plus published and eventDates for each report. Use year=undated with the publication basis for missing source dates. The event basis only tests actual event years. A report appears once even if several of its events match. All event filters must hold on one event.
+
+```powershell
+'{"group":"news","yearBasis":"published","year":"2023","query":"tt02-fab-news"}' | pnpm --silent knowledge search -
+'{"group":"news","yearBasis":"event","year":"2022","query":"tt02-fab-news"}' | pnpm --silent knowledge search -
+'{"group":"news","yearBasis":"published","year":"undated","lang":"en"}' | pnpm --silent knowledge search -
+```
+
+## 网站问答 · Ask in the browser
+
+在签核版本按 `/` 打开搜索，选择“提问”。可试“TT02 的 165 和 164 有何区别？”。按 Enter 提交，Shift+Enter 换行，Esc 关闭。原文与条目在新标签页打开。“English / 中文”切换本次答案的显示语言。复制操作只分享选中的规范条目地址。未签核草稿仍可搜索，问答需在签核站点验证。
+
+On the signed site press `/`, choose **Ask** and enter a question such as “Which cases use both Yosys and OpenROAD?” The rules run in the browser. Only the first question needs the full snapshot. Subsequent questions in that session recheck the edition. Changing tabs or leaving Ask clears the cached data. After a version change, failed integrity check or offline read, refresh online or switch back to Search. The site does not store prompts or send them to an external model.
+
+[第 76 版新增题库](../tests/knowledge-phase7.ts)含 14 对事实题和 6 对边界题。[一致性验证](../tests/knowledge-browser.test.ts)在同一签核版本上重放累计 100 对问题，分别检查状态、候选、限定语和逐项出处。历史版本回放和当前版相邻差异分别验收。
 
 ## 从问题追到原文 · From question to source
 
@@ -91,7 +111,7 @@ Case lookup requires direct evidence for all targets within one version of one e
 ## 回归验证 · Regression checks
 
 ```powershell
-pnpm test:unit tests/knowledge.test.ts
+pnpm test:unit tests/knowledge.test.ts tests/news-years.test.ts tests/knowledge-browser.test.ts
 ```
 
 [双语题库](../tests/knowledge-cases.ts)固定第 64 版，共 40 对问题。每种语言包含 30 道可答题、5 道证据不足题和 5 道错误前提或需限定的题。[测试](../tests/knowledge.test.ts)检查候选记录、预期值、证据 ID 和原始链接，并通过官方客户端启动独立进程。该题库用于防止已知行为退化，不能代表自由提问的总体准确率。

@@ -201,7 +201,7 @@ if (view && form) {
   function restore() {
     const params = listParams(new URLSearchParams(location.search));
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
-      const value = params.get(el.name) ?? '';
+      const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
         el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== 'tracks' ? '' : value);
       else {

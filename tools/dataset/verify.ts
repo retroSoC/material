@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { languages } from '../../schemas/archive';
+import { groups } from '../editorial/batch';
+import { stamps } from '../editorial/distribution';
+import type { Entry } from '../editorial/history';
+import { keyOf } from './contract';
+import { eventIndexes } from './files';
+import { openDataset } from './reader';
+import type { Replay } from './replay';
+
+export function verifyDataset(out: string, state: Replay, log: Entry[], pages: string[]) {
+  const { edition, reports, current } = state;
+  const { revision, contentHash, counts, changes } = reports.at(-1)!;
+  const api = join(out, 'api/v1');
+  const reader = openDataset(api, revision);
+  const paths = new Set(pages);
+  const versions = stamps(edition, log);
+  assert.equal(reader.manifest.total, current.size);
+  assert.equal(reader.manifest.contentHash, contentHash);
+  assert.deepEqual(reader.manifest.counts, counts);
+  assert.deepEqual(reader.snapshot(), {
+    revision, updatedAt: edition.last!.createdAt,
+    totals: { pages: pages.length, events: counts.events, news: counts.news, entities: counts.entities },
+    ...edition.data, wiki: edition.wiki, versions: Object.fromEntries(versions),
+  });
+  if (revision > 1)
+    assert.deepEqual(reader.changes(), { schemaVersion: 1, revision, from: revision - 1, ...changes });
+  for (const group of groups) {
+    for (const row of edition.data[group]) {
+      const key = keyOf(group, row.id);
+      const item = reader.get(group, row.id);
+      assert.deepEqual(item.record, row, key);
+      assert.deepEqual(item.batch, versions.get(row.id), key);
+      assert.deepEqual(item.wiki, group === 'entities' ? edition.wiki[row.id] : undefined, key);
+      assert.equal(item.contentHash, current.get(key)!.contentHash, key);
+      assert.deepEqual(item.references, current.get(key)!.references, key);
+      for (const lang of languages) assert(paths.has(item.pages[lang]), item.pages[lang]);
+    }
+  }
+  for (const [file, ids] of eventIndexes(edition.data)) {
+    const [type, value] = file.slice(0, -5).split('/');
+    assert.deepEqual(type === 'years' ? reader.events(value) : reader.events(undefined, value), ids.sort());
+  }
+  // A stale shard or past edition must not survive a withdrawal, even unlinked.
+  for (const file of readdirSync(api, { recursive: true, withFileTypes: true })) {
+    if (!file.isFile()) continue;
+    const path = join(file.parentPath, file.name).slice(api.length + 1).replaceAll('\\', '/');
+    if (path.includes('/')) assert(reader.reads.has(path), 'Unexpected dataset file ' + path);
+  }
+  return { files: reader.reads.size, bytes: [...reader.reads.values()].reduce((a, b) => a + b, 0) };
+}

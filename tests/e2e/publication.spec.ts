@@ -135,6 +135,10 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     });
     expect(manifest().pages.length).toBe(28);
     expect(manifest().revision).toBe(3);
+    expect(existsSync(file('api/v1/editions/2/archive.json'))).toBe(false);
+    expect(existsSync(file('api/v1/records/events/tt01-opens.json'))).toBe(false);
+    expect(JSON.parse(read(file('api/v1/changes/2-3.json'))).removed).toContain('events/tt01-opens');
+    expect(read(file('api/v1/editions/3/archive.json'))).not.toContain(sentinel);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
     expect(read(file('sitemap.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tiny-tapeout|retrosoc/i);
     for (const filename of ['entities.csv', 'events.jsonl', 'projects.json', 'news.json']) {

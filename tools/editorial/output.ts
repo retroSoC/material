@@ -19,6 +19,8 @@ import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
 
 import { json, publicFiles, siteAddress, write } from './distribution';
+import { replayDataset } from '../dataset/replay';
+import { writeDataset } from '../dataset/files';
 
 // Build from an allowlisted source tree. Astro and Vite can never glob the
 // draft Markdown, YAML, migration input or editorial forms during this build.
@@ -142,9 +144,12 @@ export async function materialize(root: string, action?: Action) {
     const log = history(root);
     const append = action ? issue(log.at(-1), action) : undefined;
     const nextLog = append ? [...log, append] : log;
-    const result = replay(nextLog);
+    const dataset = replayDataset(nextLog);
+    const result = dataset.edition;
     const paths = render(root, stage, result);
     publicFiles(next, result, paths, nextLog);
+    const api = join(next, 'api/v1');
+    writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')));
     await indexPages(next, paths);
     if (history(root).at(-1)?.id !== log.at(-1)?.id)
       throw new Error('History changed during the build. Retry.');

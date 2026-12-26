@@ -20,6 +20,7 @@ Resolve these paths against the project base, for example `/material/`. Use `zh`
 | 双语档案 / Bilingual archive | `api/v1/archive.json` |
 | 分组记录 / Datasets | `api/v1/{entities,projects,events,news,sources,metrics,tapeouts,geography}.json` |
 | 批量下载 / Bulk downloads | `api/v1/{entities,events}.csv`, `api/v1/{entities,events}.jsonl` |
+| [版本清单与静态查询 / Versioned datasets](dataset.md) | `api/v1/editions.json`, `api/v1/records/{group}/{id}.json` |
 
 ## 统计与版本 · Counts and versions
 

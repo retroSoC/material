@@ -1,0 +1,72 @@
+import { z } from 'zod';
+import { archiveSchema, type Archive } from '../../schemas/archive';
+import { digest, groups, slug, snapshotSchema } from '../editorial/batch';
+import type { Edition } from '../editorial/history';
+
+export const schemaVersion = 1;
+export const groupSchema = archiveSchema.keyof();
+export type Group = keyof Archive;
+type Row = Archive[Group][number];
+export type PublicData = Pick<Edition, 'data' | 'wiki'>;
+export type Key = `${Group}/${string}`;
+export const keyOf = (group: Group, id: string): Key => `${group}/${slug.parse(id)}`;
+
+export const stamp = z.strictObject({ revision: z.int().positive(), updatedAt: z.iso.datetime({ offset: true }) });
+export const wikiText = snapshotSchema.shape.wiki.valueType;
+export const sourceIds = (row: Row) =>
+  'sources' in row ? row.sources : 'source' in row ? [row.source] : [row.id];
+
+// Embedded disclosure, silicon and call evidence must already occur in sources
+// (validateArchive). Geography.region is a code, not another archive ID.
+function references(row: Row) {
+  const refs: Key[] = [];
+  if ('sources' in row || 'source' in row)
+    for (const id of sourceIds(row)) refs.push(keyOf('sources', id));
+  if ('entity' in row) {
+    for (const id of [row.entity, ...(row.related ?? [])]) refs.push(keyOf('entities', id));
+    if (row.location) refs.push(keyOf('geography', row.location));
+  }
+  if ('events' in row) for (const id of row.events) refs.push(keyOf('events', id));
+  if ('shuttle' in row && row.shuttle) refs.push(keyOf('tapeouts', row.shuttle));
+  if ('parent' in row && row.parent) refs.push(keyOf('tapeouts', row.parent));
+  return refs;
+}
+
+export type Catalog = Map<Key, { contentHash: string; references: Key[] }>;
+export function catalog({ data, wiki }: PublicData): Catalog {
+  const result: Catalog = new Map();
+  if (Object.keys(wiki).length !== data.entities.length) throw new Error('Wiki coverage mismatch');
+  for (const group of groups) {
+    for (const row of data[group]) {
+      const key = keyOf(group, row.id);
+      const body = group === 'entities' ? wikiText.parse(wiki[row.id]) : null;
+      if (result.has(key)) throw new Error('Repeated record ' + key);
+      result.set(key, { contentHash: digest([group, row, body]), references: references(row) });
+    }
+  }
+  for (const [key, item] of result)
+    for (const ref of item.references)
+      if (!result.has(ref)) throw new Error('Missing ' + ref + ' referenced by ' + key);
+  return result;
+}
+
+export function compare(before: Catalog, after: Catalog) {
+  const added = [...after.keys()].filter((key) => !before.has(key)).sort();
+  const removed = [...before.keys()].filter((key) => !after.has(key)).sort();
+  const modified = [...after.keys()].filter((key) =>
+    before.has(key) && before.get(key)!.contentHash !== after.get(key)!.contentHash,
+  ).sort();
+
+  // Invalidate indirect readers without counting them as rewritten facts.
+  const dirty = new Set([...modified, ...removed]);
+  const invalidated: Key[] = [];
+  for (let previous = -1; previous !== dirty.size;) {
+    previous = dirty.size;
+    for (const [key, item] of after) {
+      if (!before.has(key) || dirty.has(key) || !item.references.some((id) => dirty.has(id))) continue;
+      dirty.add(key);
+      invalidated.push(key);
+    }
+  }
+  return { added, modified, removed, invalidated: invalidated.sort() };
+}

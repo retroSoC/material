@@ -54,6 +54,31 @@ test('v74 UI-only delta, checked static index, comparison tools and independent 
     expect(staticIndex.cases).toHaveLength(5);
     expect(staticIndex.runs).toHaveLength(56);
     expect(staticIndex.schemaVersion).toBe(1);
+    const refs=new Set(staticIndex.sources.map((s:{id:string})=>s.id));
+    for (const item of staticIndex.cases) {
+      const event=data.events.find(e=>e.id===item.eventId)!;
+      expect(item.sources).toEqual(event.sources);
+      for (const id of event.sources) expect(refs.has(id)).toBe(true);
+    }
+    for(const {run,dates,events} of staticIndex.runs) {
+      const linked=data.events.filter(e=>e.shuttle===run.id && e.kind!=='plan');
+      expect(events.map((e:{id:string})=>e.id).sort()).toEqual(linked.map(e=>e.id).sort());
+      const known=new Set(run.call?[run.call.opens,run.call.deadline]:[]);
+      for (const event of events) {
+        expect(linked.find(e=>e.id===event.id)).toMatchObject(event);
+        for (const id of event.sources) expect(refs.has(id)).toBe(true);
+        known.add(event.on);
+        if(event.end) known.add(event.end);
+      }
+      expect(dates).toEqual([...known].sort());
+    }
+    const classic=db.findCases(['yosys','openroad'],'en').find(c=>c.eventId==='librelane-3')!;
+    expect(classic.evidence.map(s=>s.id)).toEqual(['librelane-3-post','librelane-3-blog','ll-classic-300']);
+    expect(classic.edges.find(e=>e.target==='yosys')?.sources).toEqual(['ll-classic-300']);
+    const tt02=db.compareRuns(['tt01','tt02'],'zh').items[1];
+    const shipment=tt02.events.find(e=>e.on==='2023-10-19')!;
+    expect(shipment.sources.length).toBeGreaterThan(0);
+    for (const id of shipment.sources) expect(tt02.evidence.some(s=>s.id===id)).toBe(true);
     expect(call('find_cases',{targets:['yosys','openroad']})).toMatchObject({
       total:2,items:[{eventId:'librelane-3'},{eventId:'basilisk-release'}],
     });
@@ -88,6 +113,7 @@ test('v74 UI-only delta, checked static index, comparison tools and independent 
     }
     for(const bad of ['Which cases implement Yosys?','Which designs use Yosys and unknown?',
       'Which cases use Yosys and implement OpenROAD?','哪些案例使用 Magic 和 ICS55？',
+      'Compare submissions for TT01 and TT02 and run','Compare the processes of run and TT01 and TT02',
       'Compare submissions for TT01 and TT10','Compare submissions for TT01 and TT01',
       'TT02 与 TT03 的实测结果相同吗？','RISC-V 技术报告 2014-999 何时发布？'])
       expect(call('ask',{question:bad}),bad).toMatchObject({status:'insufficient'});

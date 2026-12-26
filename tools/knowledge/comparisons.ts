@@ -42,15 +42,16 @@ export function comparison(db: Library, question: string, lang: Language) {
           e.relation==='uses-pdk'?(zh?'使用工艺套件 ':'uses PDK '):(zh?'使用工具 ':'uses tool ');
         return verb+e.target;
       });
-      return [claim(item.eventId,[item.version,item.on,...links].join(' · '),edges.flatMap(e=>e.sources))];
+      return [claim(item.eventId,[item.version,...links].join(' · '),edges.flatMap(e=>e.sources))];
     }));
   }
 
   const runs=q.match(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g)??[];
-  const request=q.replace(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g,'run');
+  // Normalize strips @ from user input, so only a matched shuttle can fill a slot.
+  const request=q.replace(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g,'@');
   if (runs.length>=2) {
-    const metric=/^run(?:\s*[和与]\s*run){1,2}\s*(?:分别|各)有多少(?:个)?投稿项目$|^compare submissions for run(?: and run){1,2}$/.test(request);
-    const process=/^run(?:\s*[和与]\s*run){1,2}\s*(?:使用的)?工艺有什么不同$|^compare (?:the )?(?:processes|pdks) (?:of|for) run(?: and run){1,2}$/.test(request);
+    const metric=/^@(?:\s*[和与]\s*@){1,2}\s*(?:分别|各)有多少(?:个)?投稿项目$|^compare submissions for @(?: and @){1,2}$/.test(request);
+    const process=/^@(?:\s*[和与]\s*@){1,2}\s*(?:使用的)?工艺有什么不同$|^compare (?:the )?(?:processes|pdks) (?:of|for) @(?: and @){1,2}$/.test(request);
     if ((!metric&&!process) || new Set(runs).size!==runs.length || runs.some(id=>!db.runs.has(id))) return done([]);
     const {items}=db.compareRuns(runs,lang);
     if(items.some(r=>metric?!r.metric:!r.process)) return done([]);
@@ -60,7 +61,7 @@ export function comparison(db: Library, question: string, lang: Language) {
   }
   if (runs.length===1) {
     const id=runs[0];
-    if (/^run\s*的投稿数与送制设计数有何区别$|^how do run submissions differ from designs sent for fabrication$/.test(request)) {
+    if (/^@\s*的投稿数与送制设计数有何区别$|^how do @ submissions differ from designs sent for fabrication$/.test(request)) {
       const metric=db.data.metrics.find(m=>m.shuttle===id);
       const stage=db.runs.get(id)?.progress?.find(s=>s.stage==='submitted' && /版图/.test(s.note.zh) && /fabrication|manufacture/.test(s.note.en));
       if (!metric || !stage) return done([]);
@@ -68,7 +69,7 @@ export function comparison(db: Library, question: string, lang: Language) {
         claim(id,(zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
         zh?'送制记录与投稿指标分别列示，不能相加。':'The layout count and submission metric have different scopes. Do not add them.');
     }
-    if (/^run\s*的投稿截止日和报道日期分别是什么$|^what were the run deadline and report date$/.test(request)) {
+    if (/^@\s*的投稿截止日和报道日期分别是什么$|^what were the @ deadline and report date$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');
       if (deadlines.length!==1) return done([]);
       const [event]=deadlines;

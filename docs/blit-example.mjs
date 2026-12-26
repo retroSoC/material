@@ -49,7 +49,7 @@ if (Object.hasOwn(manifest.files,path)) {
     ['yosys','openroad','risc-v'].every(target=>item.edges.some(e=>e.target===target)));
   const lead = selected.find(c=>c.eventId==='basilisk-release');
   assert(lead, 'Historical Blit lead unavailable in this edition');
-  const refs = new Set(lead.edges.flatMap(e=>e.sources));
+  const refs = new Set([...lead.sources, ...lead.edges.flatMap(e=>e.sources)]);
   const citations = links.sources.filter(s=>refs.has(s.id));
   assert.equal(citations.length,refs.size);
   for (const ref of citations)

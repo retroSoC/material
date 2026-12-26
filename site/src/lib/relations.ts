@@ -6,16 +6,17 @@ export function relations(data: Archive, revision: number) {
   const index=evidenceIndex(data,revision);
   const cases=index.cases.map(({event,version,edges})=>({
     eventId:event.id, subject:event.entity, version, on:event.on, end:event.end,
-    shuttle:event.shuttle, summary:event.summary,
+    shuttle:event.shuttle, summary:event.summary, sources:event.sources,
     edges:edges.map(({target,relation,citations})=>({target,relation,sources:citations.map(s=>s.id)})),
   }));
   const runs=[...index.runs.values()].map(({run,dates,metric,events})=>({
-    run,dates,metric,window:events.filter(e=>e.kind==='opening'||e.kind==='deadline')
-      .map(({id,kind,on,sources})=>({id,kind,on,sources})),
+    run,dates,metric,
+    // Every non-call date in dates must resolve to an event and its evidence.
+    events:events.filter(e=>e.kind!=='plan').map(({id,kind,on,end,sources})=>({id,kind,on,end,sources})),
   }));
   const refs=new Set([
-    ...cases.flatMap(c=>c.edges.flatMap(e=>e.sources)),
-    ...runs.flatMap(({run,metric,window})=>[...run.sources,...(metric?.sources??[]),...window.flatMap(e=>e.sources)]),
+    ...cases.flatMap(c=>c.sources),
+    ...runs.flatMap(({run,metric,events})=>[...run.sources,...(metric?.sources??[]),...events.flatMap(e=>e.sources)]),
   ]);
   const sources=data.sources.filter(s=>refs.has(s.id)).map(({id,url,grade,name,published})=>({id,url,grade,name,published}));
   if (sources.length!==refs.size) throw Error('Missing relationship evidence');
@@ -35,7 +36,7 @@ export function queries(index:Relations) {
   function findCases(targets:string[],lang:Language) {
     return lookup.matching(targets).map(({summary,edges,...item})=>({
       ...item,summary:summary[lang],edges,
-      evidence:citation(edges.flatMap(e=>e.sources),lang),
+      evidence:citation(item.sources,lang),
     }));
   }
   function compareRuns(ids:string[],lang:Language) {
@@ -49,11 +50,12 @@ export function queries(index:Relations) {
     return {measured,submissions,
       note:lang==='zh'?'仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。':
         'Only measured runs count. Stage dates are evidence cutoffs. Unlisted stages remain unknown.',
-      items:selected.map(({run,metric,window})=>({
+      items:selected.map(({run,metric,events})=>({
         id:run.id,name:run.name,status:run.status,host:run.parent??null,
-        process:run.process??null,processSource:run.processSource??null,call:run.call??null,window,
+        process:run.process??null,processSource:run.processSource??null,call:run.call??null,events,
+        window:events.filter(e=>e.kind==='opening'||e.kind==='deadline'),
         metric:metric??null,progress:(run.progress??[]).map(({note,...s})=>({...s,note:note[lang]})),
-        sources:run.sources,evidence:citation([...run.sources,...(metric?.sources??[]),...window.flatMap(e=>e.sources)],lang),
+        sources:run.sources,evidence:citation([...run.sources,...(metric?.sources??[]),...events.flatMap(e=>e.sources)],lang),
       })),
     };
   }

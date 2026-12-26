@@ -1,0 +1,105 @@
+import { expect, test } from '@playwright/test';
+
+test('follow confirmed tool links, intersect an ISA, share and return',async({page,browser})=>{
+  await page.goto('zh/wiki/yosys/');
+  await page.locator('a[href*="uses=yosys"]').click();
+  const visible=page.locator('.network:visible');
+  await expect(visible).toHaveCount(2);
+  await page.locator('[data-uses="openroad"]').click();
+  await expect(visible).toHaveCount(2);
+  await expect(visible.first()).toContainText('LibreLane 3.0.0');
+  await expect(visible.last()).toContainText('Basilisk');
+  const shared=await browser.newPage();
+  try {
+    await shared.goto(page.url());
+    await expect(shared.locator('.network:visible .matched')).toHaveCount(4);
+  } finally { await shared.close() }
+  await page.locator('[data-uses="risc-v"]').press('Enter');
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toContainText('Basilisk');
+  await page.reload();
+  await page.locator('.language').click();
+  await expect(visible).toHaveAttribute('data-case','basilisk-release');
+  await visible.locator('a[href*="/events/"]').click();
+  await page.locator('.crumb').click();
+  await expect(visible).toHaveCount(1);
+  await page.locator('[data-uses="ics55"]').click();
+  await expect(visible).toHaveCount(0);
+  await expect(page.locator('[data-match]')).toContainText('No single case');
+  await page.goBack();
+  await expect(visible).toHaveCount(1);
+  await page.locator('[data-clear-uses]').click();
+  await expect(page.locator('#tech-case')).toBeVisible();
+});
+
+test('keep evidence qualifications on the ICS55 route and fail closed on obsolete targets',async({page})=>{
+  await page.goto('en/landscape/?uses=ics55,withdrawn');
+  await expect(page.locator('.network:visible')).toHaveCount(0);
+  await expect(page.locator('[data-match]')).toContainText('unavailable');
+  await page.goto('en/wiki/ics55/');
+  await page.locator('a[href*="uses=ics55"]').click();
+  const item=page.locator('.network:visible');
+  await expect(item).toHaveAttribute('data-case','ecos-first-results');
+  await expect(item).toContainText('YSYX-8');
+  await item.locator('a[href*="/tapeouts/ecos-55-first/"]').click();
+  await expect(page.locator('[data-stage="tested"]')).toContainText('anomalies');
+  await page.locator('.crumb').click();
+  await expect(item).toHaveAttribute('data-case','ecos-first-results');
+});
+
+test('compare a child and host once, keep directory filters and edit with keyboard',async({page})=>{
+  await page.goto('zh/tapeouts/tt01/');
+  await page.locator('[data-add-run]').click();
+  const picker=page.locator('#compare select');
+  await expect(page.locator('#compare [role=status]')).toContainText('再选一个');
+  await picker.focus();
+  await picker.press('g');
+  await expect(page.locator('.compare-total')).toContainText('152');
+  await expect(page.locator('[data-field=name]')).toContainText('Google MPW7');
+  await page.locator('.run-select input').fill('TT02');
+  await page.locator('#run-tt02').click();
+  await page.locator('[data-add-run]').click();
+  await expect(page.locator('.compare-total')).toContainText('317');
+  await expect(picker).toBeDisabled();
+  await page.locator('.language').click();
+  await expect(page.locator('.run-select input')).toHaveValue('TT02');
+  await page.getByRole('button',{name:'Remove Google MPW7'}).press('Enter');
+  await expect(picker).toBeFocused();
+  await page.locator('#compare button').filter({hasText:'Clear'}).press('Space');
+  await expect(page.locator('#compare dl')).toHaveCount(0);
+  await expect(page.locator('.run-select input')).toHaveValue('TT02');
+});
+
+test('replicate a comparison across browsers, preserve unknowns and stage evidence',async({page,browser})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{
+    value:{writeText:async(text:string)=>{document.documentElement.dataset.copied=text}},
+  }));
+  await page.goto('zh/tapeouts/?compare=tt01,tt02,ecos-55-first');
+  await expect(page.locator('.compare-total')).toContainText('317');
+  await page.locator('.language').click();
+  await page.reload();
+  await page.locator('#compare [data-share]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-copied',page.url());
+  const shared=await browser.newPage();
+  try {
+    await shared.goto(page.url());
+    const count=shared.locator('[data-field=submissions]');
+    await expect(count.locator('[data-column=tt02] strong')).toHaveText('165');
+    await expect(count.locator('[data-column=ecos-55-first]')).toContainText('Unknown');
+    await expect(shared.locator('[data-field=stages] [data-column=tt02]')).toContainText('164');
+    await expect(shared.locator('[data-field=stages] [data-column=ecos-55-first]')).toContainText('anomalies');
+    await expect(shared.locator('[data-field=process] a')).toHaveAttribute('href',/^https:/);
+  } finally { await shared.close() }
+  await page.goto('en/tapeouts/tt02/?compare=tt01,tt01,obsolete&viewkey=private');
+  await page.locator('[data-add-run]').click();
+  await expect(page.locator('.compare-total')).toContainText('317');
+  await page.goto('en/tapeouts/?compare=tt10,tt10,withdrawn,tt01,mpw7,tt02&viewkey=private#ignored');
+  await page.locator('#compare [data-share]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-copied',/tapeouts\/\?compare=tt10%2Ctt01%2Cmpw7$/);
+  await expect(page.locator('#compare [role=status]')).toContainText('Duplicate');
+  await expect(page.locator('#compare [role=status]')).toContainText('unavailable');
+  await expect(page.locator('#compare [role=status]')).toContainText('first three');
+  await expect(page.locator('[data-field=status] [data-column=tt10]')).toContainText('Cancelled');
+  await expect(page.locator('[data-field=window] [data-column=tt10]')).toContainText('Unknown');
+  await expect(page.locator('.compare-total')).toContainText('152');
+});

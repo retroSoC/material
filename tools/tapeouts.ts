@@ -27,7 +27,7 @@ export function tapeoutIndex(data: Archive) {
 
 // A selection may contain repeated hits via multiple reports or events.
 // Host rows provide context only. Missing measurements never mean zero.
-export function tapeoutSummary(rows: RunRecord[]) {
+export function tapeoutSummary(rows: Pick<RunRecord, 'run'|'dates'|'metric'>[]) {
   const unique = new Map(rows.map(row => [row.run.id, row]));
   const statuses: Record<RunStatus, number> = { host: 0, submitted: 0, open: 0, cancelled: 0 };
   const gaps = { process: [] as string[], submissions: [] as string[], dates: [] as string[] };

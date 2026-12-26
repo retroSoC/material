@@ -1,13 +1,15 @@
+import { retainSelection } from './selections';
 import type { Language } from '../../../schemas/archive';
 import { href, nav } from './i18n';
 import { inLandscape, type LandscapeMeta } from './landscape';
 
-function parameters(input: URLSearchParams) {
+export function landscapeParams(input: URLSearchParams) {
   const query = new URLSearchParams();
   for (const key of ['topic','layer','stage','linked','q','layout']) {
     const value = input.get(key)?.trim();
     if (value && (key === 'q' || /^[a-z0-9-]+$/.test(value))) query.set(key,value.slice(0,120));
   }
+  retainSelection(query, 'uses', input);
   return query;
 }
 
@@ -16,7 +18,7 @@ export function landscapeLinks(lang: Language, peer: string) {
   const current = new URL(location.href);
   const returning = current.searchParams.get('from') === 'landscape' && document.querySelector('.detail');
   if (!page && !returning) return false;
-  const selected = parameters(current.searchParams);
+  const selected = landscapeParams(current.searchParams);
   const anchor = current.searchParams.get('at');
   const translated = new URL(peer);
   if (returning) {
@@ -30,6 +32,15 @@ export function landscapeLinks(lang: Language, peer: string) {
     selected.set('from','landscape');
     back.href = target.href;
     back.querySelector('span')!.textContent = (lang === 'zh' ? '返回' : 'Back to ') + nav.landscape[lang];
+  }
+  if (page) {
+    const query = new URLSearchParams(selected);
+    query.set('from','landscape');
+    for (const link of page.querySelectorAll<HTMLAnchorElement>('#technical-links a[data-context]')) {
+      const target = new URL(link.href);
+      target.search = query.toString();
+      link.href = target.href;
+    }
   }
   translated.search = selected.toString();
   translated.hash = current.hash;
@@ -50,7 +61,8 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
   function refresh(update: boolean) {
     const fields = new URLSearchParams();
     new FormData(form).forEach((v,k) => fields.set(k,String(v)));
-    const params = parameters(fields);
+    const params = landscapeParams(fields);
+    retainSelection(params,'uses');
     grid.dataset.layout = params.get('layout') ?? 'cards';
     let total = 0;
     for (const {node,meta} of rows) {
@@ -85,7 +97,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     }
   }
   function restore() {
-    const query = parameters(new URLSearchParams(location.search));
+    const query = landscapeParams(new URLSearchParams(location.search));
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
       if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.value === value;
@@ -118,6 +130,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     form.reset();
     form.querySelector<HTMLInputElement>('input[type=search]')?.focus();
   };
+  window.addEventListener('archivechange',()=>refresh(false));
   window.addEventListener('pageshow',restore);
   window.addEventListener('popstate',restore);
   restore();

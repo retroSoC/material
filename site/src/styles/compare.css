@@ -1,0 +1,34 @@
+#compare { margin: 20px 0 26px; padding: 18px 22px; background: #f3f8f6; border: 1px solid #ccdfd5; border-radius: 12px; scroll-margin-top: 96px; overflow-wrap: anywhere; }
+.compare-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.compare-bar h2 { font-size: 18px; margin-right: 8px; }
+.compare-bar h2 small { display: inline; margin-left: 6px; font: 13px var(--mono); }
+.compare-bar select, .compare-bar button { padding: 8px 12px; border-radius: 8px; max-width: 100%; font-size: 14px; }
+.compare-bar select { border: 1px solid #b8cfc5; background: white; color: var(--ink); }
+.compare-bar button { color: var(--green); font-weight: 700; background: #dfeee7; }
+.compare-bar button:hover { color: white; background: var(--green); }
+#compare p { margin-top: 7px; color: var(--text); font-size: 14px; line-height: 1.6; }
+#compare .compare-total { margin-top: 16px; }
+.compare-total strong { font: 500 19px var(--mono); color: var(--green); }
+#compare dl { margin-top: 14px; background: white; border: 1px solid var(--line); border-radius: 10px; }
+.compare-field { display: grid; grid-template-columns: 16% repeat(2,minmax(0,1fr)); font-size: 14px; line-height: 1.55; }
+[data-size="3"] .compare-field { grid-template-columns: 16% repeat(3,minmax(0,1fr)); }
+.compare-field + .compare-field { border-top: 1px solid var(--line); }
+.compare-field dt, .compare-field dd { padding: 13px 16px; }
+.compare-field dt { color: var(--text); font-weight: 700; }
+.compare-field dd { border-left: 1px solid var(--line); }
+.compare-field a { display: block; color: var(--green); font-weight: 700; }
+.compare-field a:hover { text-decoration: underline; }
+.compare-field .reference, .compare-field small { display: block; font-size: 12px; margin-top: 4px; font-weight: 500; }
+.compare-field small { color: var(--muted); }
+.column-label { display: none; }
+.step + .step { margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 12px; }
+@media(max-width: 800px) {
+  #compare { padding: 14px; }
+  .compare-bar select { width: 100%; font-size: 16px; }
+  #compare .compare-field { display: block; }
+  .compare-field dt { background: var(--wash); }
+  .compare-field dd { border-left: 0; }
+  .compare-field dd + dd { border-top: 1px dashed var(--line); }
+  .column-label { display: block; margin-bottom: 5px; font: 500 13px var(--mono); color: var(--green); }
+  [data-field="name"] .column-label { display: none; }
+}

@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 69 and 70'
+pnpm knowledge ask en 'Compare editions 71 and 72'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":69,"to":70,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":71,"to":72,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。

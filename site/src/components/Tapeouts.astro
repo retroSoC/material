@@ -1,7 +1,8 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { tapeoutSummary } from '../../../tools/tapeouts';
-import { shuttles } from '../lib/catalog';
+import CompareRuns from './CompareRuns';
+import { shuttles, source } from '../lib/catalog';
 import { href } from '../lib/i18n';
 import { series, processLabel, runLabels } from '../lib/shuttles';
 import Icon from './Icon';
@@ -15,6 +16,14 @@ const rows = [...shuttles].sort((a,b) =>
   (b.dates.at(-1) ?? '').localeCompare(a.dates.at(-1) ?? '') || a.run.name.localeCompare(b.run.name));
 const unique = (values:string[]) => [...new Set(values.filter(Boolean))].sort();
 const totals = tapeoutSummary(rows);
+const comparison = rows.map(({run,host,metric,dates,events})=>({
+  run, host:host?.name, metric, dates,
+  window:events.filter(e=>e.kind==='opening'||e.kind==='deadline').map(({id,kind,on})=>({id,kind,on})),
+}));
+const citations = unique(rows.flatMap(r=>r.sources)).map(id=>{
+  const {url,grade,name}=source(id);
+  return {id,url,grade,name:name[lang]};
+});
 const years = unique(rows.flatMap(r=>r.years)).reverse();
 const platforms = unique(rows.map(series));
 const processes = unique(rows.map(r=>r.run.process ?? ''));
@@ -52,6 +61,7 @@ const fields = [
   </dl>
   <p class="count-note">{zh?'投稿总数按有记录的 '+totals.measured+' 个批次汇总。母批次不重复计数，已提交不代表已制成。':
     'Submissions across '+totals.measured+' measured runs. Hosts add no extra submissions. Submission does not confirm fabrication.'}</p>
+  <CompareRuns client:load {lang} rows={comparison} {citations}/>
   <form class="run-select interactive" data-pagefind-ignore>
     <label><span>{zh?'查找批次':'Find a run'}</span>
       <input name="q" type="search" placeholder={zh?'批次或母批次名称':'Run or host name'} maxlength="80"/>

@@ -1,5 +1,6 @@
 import { approvedIssues } from './insights';
-import { tapeoutIndex } from '../../../tools/tapeouts';
+import { evidenceIndex } from './evidence';
+import { publicRevision } from './edition';
 import { loadArchive } from '../../../tools/archive';
 import type { Milestone, Report } from '../../../schemas/archive';
 
@@ -7,7 +8,8 @@ import type { Milestone, Report } from '../../../schemas/archive';
 const yamlFiles = import.meta.glob<string>('/data/*.yaml', { eager: true, query: '?raw', import: 'default' });
 export const archive = loadArchive((file) => yamlFiles['/' + file]);
 export const insights = approvedIssues(archive, yamlFiles['/data/insights.yaml'] ?? '[]');
-export const shuttles = tapeoutIndex(archive);
+export const evidence = evidenceIndex(archive, publicRevision);
+export const shuttles = [...evidence.runs.values()];
 export const events = [...archive.events].sort((a, b) => b.on.localeCompare(a.on));
 export const source = (id: string) => archive.sources.find((s) => s.id === id)!;
 export const project = (id: string) => archive.entities.find((p) => p.id === id)!;

@@ -1,6 +1,7 @@
 import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
-import { setupLandscape, landscapeLinks } from './landscape-nav';
+import { selection } from './selections';
+import { setupLandscape, landscapeLinks, landscapeParams } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
 import { href, nav } from './i18n';
@@ -26,13 +27,28 @@ function linkContext() {
     const anchor = original && /^[a-z0-9-]+$/.test(original) ? original : location.pathname.split('/').at(-2);
     const context = new URLSearchParams(params);
     if (detail && anchor && params.size) context.set('at', anchor);
+    const add = detail?.querySelector<HTMLAnchorElement>('[data-add-run]');
+    if (add) {
+      const {ids} = selection(params,'compare',new Set(add.dataset.runs!.split(',')),3);
+      const id = add.dataset.addRun!;
+      const target = new URL(add.href);
+      target.search = params.toString();
+      const included = ids.includes(id);
+      const full = ids.length >= 3;
+      if (!included && !full) ids.push(id);
+      target.searchParams.set('compare',ids.join(','));
+      add.textContent = included ? (zh?'查看批次对比':'View comparison') :
+        full ? (zh?'已选 3 个批次，前往调整':'Three selected · edit comparison') :
+        (zh?'加入批次对比':'Add to comparison');
+      add.href = target.href;
+    }
     const translated = new URL(peer);
     translated.search = detail && original ? context.toString() : params.toString();
     translated.hash = hash;
     language.href = translated.href;
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.run-detail .crumb, .run-detail .run-link')) {
       const target = new URL(link.href);
-      if (target.origin !== location.origin) continue;
+      if (link === add || target.origin !== location.origin) continue;
       const back = link.classList.contains('crumb');
       target.search = (back ? params : context).toString();
       if (back && params.size && anchor) target.hash = 'run-' + anchor;
@@ -219,22 +235,43 @@ if (view && form) {
   restore();
 } else linkContext();
 
+window.addEventListener('popstate', linkContext);
+window.addEventListener('pageshow', linkContext);
 window.addEventListener('archivechange', linkContext);
 window.addEventListener('hashchange', linkContext);
+
+function shareAddress() {
+  const url = new URL(location.href);
+  const landscape = document.querySelector('.landscape');
+  const detail = document.querySelector<HTMLElement>('[data-runs]');
+  if (!landscape && !detail && !document.querySelector('.run-index')) return url.href;
+  const params = landscape ? landscapeParams(url.searchParams) : runParams(url.searchParams);
+  const key = landscape ? 'uses' : 'compare';
+  const available = detail ? detail.dataset.runs!.split(',') : landscape
+    ? [...document.querySelectorAll<HTMLElement>('[data-uses]')].map(el=>el.dataset.uses!)
+    : [...document.querySelectorAll('.run-line')].map(el=>el.id.slice(4));
+  const {ids} = selection(params,key,new Set(available),landscape ? Infinity : 3);
+  if (ids.length) params.set(key,ids.join(','));
+  else params.delete(key);
+  url.search = params.toString();
+  url.hash = '';
+  return url.href;
+}
 
 document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) => {
   let timer: number;
   button.addEventListener('click', async () => {
     const label = button.querySelector('span')!;
+    const address = shareAddress();
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(address);
       label.textContent = zh ? '已复制' : 'Copied';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         label.textContent = zh ? '复制链接' : 'Copy link';
       }, 2000);
     } catch {
-      window.prompt(zh ? '复制以下链接' : 'Copy this link', location.href);
+      window.prompt(zh ? '复制以下链接' : 'Copy this link', address);
     }
   });
 });

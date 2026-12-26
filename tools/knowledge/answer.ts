@@ -186,13 +186,34 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   // A project launch and the start of a later cohort can share a label and
   // event kind. Require an explicit cohort match before using its date.
   const asksLaunch = /起源|启动|诞生|开始|成立|beg[ai]n|start|origin|found|formed/.test(q);
-  const cohort = /第[一二三四五六七八九十0-9]+期|(?:first|second|third|fourth|fifth|[0-9]+(?:st|nd|rd|th)?) cohort/.exec(q)?.[0];
+  if (asksLaunch && /一生一芯|\bysyx\b|one student one chip/.test(q)) {
+    // Parse the whole subject. A range, "latest", an unknown ordinal or
+    // another milestone must never fall back to the project's start.
+    const subject = q.replace(/one student one chip|一生一芯/g, 'ysyx')
+      .replace(/^when did |^when was |^what year did /, '')
+      .replace(/ (?:begin|start|launch|started|launched)$/, '')
+      .replace(/(?:何时|什么时候|哪年|哪一年|具体哪天)(?:启动|开始|成立)$/, '')
+      .replace(/\s+/g, ' ').trim();
+    if (!/^(?:ysyx|ysyx(?:项目|计划|教学计划))$/.test(subject)) {
+      const cohort = /^(?:ysyx(?: s)? ?(?:第二期|第2期|second cohort|2nd cohort|cohort 2)|(?:the )?(?:second|2nd) cohort of ysyx)$/.test(subject)
+        ? '第二期'
+        : /^(?:ysyx(?: s)? ?(?:第三期|第3期|third cohort|3rd cohort|cohort 3)|(?:the )?(?:third|3rd) cohort of ysyx)$/.test(subject)
+          ? '第三期' : undefined;
+      if (!cohort) return unsure();
+      const launches = db.data.events.filter((e) => e.entity === 'ysyx' &&
+        e.kind === 'launch' && e.title.zh.includes(cohort));
+      if (launches.length !== 1) return unsure();
+      if (/具体|精确|哪天|exact|what day/.test(q) && launches[0].on.length < 10)
+        return unsure([eventClaim(launches[0])]);
+      return result('answered', [eventClaim(launches[0])]);
+    }
+  }
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
     if (asksLaunch && e.kind === 'launch') {
       const titles = normalize(e.title.zh + ' ' + e.title.en);
-      if (cohort ? !titles.includes(cohort) : /第[一二三四五六七八九十0-9]+期|\bcohort\b/.test(titles)) return false;
+      if (/第[一二三四五六七八九十0-9]+期|\bcohort\b/.test(titles)) return false;
     }
     return reasons.some((r) => r.startsWith('alias:') || r === 'id' || r === 'title' ||
       (r.startsWith('title:') && /[a-z]/.test(r.slice(6)) && /\d/.test(r.slice(6))));

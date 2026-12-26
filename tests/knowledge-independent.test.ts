@@ -51,7 +51,13 @@ test('independent v68 sample: 14 factual and 6 boundary questions per language',
       const third = ask(lang === 'zh' ? '一生一芯第三期何时启动？' : 'When did the third cohort of YSYX start?');
       expect(third.status).toBe('answered');
       expect(third.claims[0]).toMatchObject({ id:'ysyx-third-cohort', text:expect.stringContaining('2021-07-07') });
+      const numbered = ask(lang === 'zh' ? '一生一芯第3期何时启动？' : 'When did YSYX cohort 3 start?');
+      expect(numbered.claims[0]?.id).toBe('ysyx-third-cohort');
       for (const [zh, en] of [
+        ['一生一芯最新一期何时启动？','When did the latest cohort of YSYX begin?'],
+        ['一生一芯第十二期何时启动？','When did YSYX cohort 12 start?'],
+        ['一生一芯第六期何时启动？','When did the sixth cohort of YSYX start?'],
+        ['一生一芯第二期和第三期何时启动？','When did YSYX cohorts 2 and 3 start?'],
         ['ORConf 2012 参会者来自哪个国家？','Where did the ORConf 2012 attendees come from?'],
         ['ORConf 2012 的处理器在哪里生产？','Where was the processor at ORConf 2012 made?'],
         ['TTIHP27a 的 PDK 发布日期是什么？','What is the release date of the TTIHP27a PDK?'],

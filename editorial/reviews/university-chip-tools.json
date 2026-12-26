@@ -1,16 +1,16 @@
 {
   "batch": "university-chip-tools",
-  "base": 30,
+  "base": 53,
   "versions": {
-    "facts": "46aed3d7705f2da8401a714242cddad0cd41e8f30728bea8bf5bae0ddea7fab6",
-    "zh": "f591d10d0531fdde2e3b1651182776d1479ec2b653df2dc88d433a1af31e3a05",
-    "en": "437d99e0aa0453351952e16367a2c830ea51e3dd260e0bc930c5a45112c9bf72",
+    "facts": "0caab17f9379af9afc850a4ae6ac76201066fb03238086e4c1cabfcfeb3299d1",
+    "zh": "962c3ce6777793bdc68a80e0d37cd12051a4425200d096d9d89825a8bcda194a",
+    "en": "02afd1f4e1894f865219e0179547ba127632c4ea335464487881b102c663ebad",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-26T00:31:20.519Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "glayout-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "edwards-bio",
       "original": true,
@@ -203,5 +209,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C07 校样 36098907。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "任务 14，校样 4990581b。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

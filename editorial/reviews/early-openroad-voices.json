@@ -1,16 +1,16 @@
 {
   "batch": "early-openroad-voices",
-  "base": 32,
+  "base": 54,
   "versions": {
-    "facts": "75dc2916c69546871e2ba77223dd3df0cacd0bf9a38f1aa6834e963d50319954",
-    "zh": "2eb6d49eeaeff9dc108ef3576bbc05c7af79e750a795c562d6a391eb6eeb61f8",
-    "en": "75ca12698943f4620919d11eee909175494dc46f8b61a1445827b87f982b751f",
+    "facts": "3c92e2f507d67ad9655b4133e193ebd4c5d01ed9f0a7227d9563101afb4f6733",
+    "zh": "77a74010fcb5412e679e5a6feaeaad0e74695f3a635b10c3329431728a96c483",
+    "en": "5739e4786f4bf78782f8832e7330066bb3ebb534ff4a4221961d257c1a59c83c",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:13.700Z",
+  "reviewedAt": "2026-12-26T00:31:21.128Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "xschem-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "siliconcompiler-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "opendb-terms",
       "original": true,
@@ -179,5 +191,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "D01 校样 30cc176d。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 c1ed8042。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

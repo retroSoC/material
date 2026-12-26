@@ -1167,6 +1167,7 @@
   summary:
     zh: "首期课程共有 27 名学生参与。课程仓库另列了 2022 年秋季的试验工作坊。"
     en: "The first class enrolled 27 students. The course repository separately records an experimental workshop in fall 2022."
+  location: "place-cmu-course"
   sources: ["cmu-ece-story", "cmu-labs"]
 
 - id: cornell-chip-project
@@ -1178,6 +1179,7 @@
   summary:
     zh: "团队希望为鸟类研究提供轻便的声音记录设备。事件时间采用报道日期。"
     en: "The project aimed to provide a lightweight sound recorder for bird research. The date marks the university report."
+  location: "place-cornell-chip-project"
   sources: ["cornell-report"]
 
 - id: chile-riscv
@@ -1224,6 +1226,7 @@
   summary:
     zh: "DTU Compute 和 Tiny Tapeout 在周六组织了动手设计活动，参加者超过 80 人。"
     en: "More than 80 people attended the Saturday workshop organized by DTU Compute and Tiny Tapeout."
+  location: "place-dtu-workshop"
   sources: ["dtu-workshop-report"]
 
 - id: croc-course
@@ -1270,6 +1273,7 @@
   summary:
     zh: "据 Martin Schoeberl 在 FSiC 的报告，学生用 LibreLane 和 SKY130 在 13 周的课程内完成了从 RTL 到 GDSII 的流程。"
     en: "Martin Schoeberl reported at FSiC that students used LibreLane and SKY130 to complete an RTL-to-GDSII flow in a 13-week course."
+  location: "place-dtu-soc"
   sources: ["dtu-course-slides", "dtu-project"]
   milestone: true
 
@@ -1294,6 +1298,7 @@
   summary:
     zh: "76 名学生组成 15 个小组，14 个小组完成可制造的 GDS 版图。"
     en: "The 76 students formed 15 groups, of which 14 completed fabrication-ready GDS layouts."
+  location: "place-munich-course"
   sources: ["aemy-report"]
   end: "2026-02-20"
 
@@ -1318,6 +1323,7 @@
   summary:
     zh: "校方报道，来自十所英国大学的 120 多名学生参加了活动。这里记录校方发文日期，活动的确切日期未标明。"
     en: "The university reported participation by more than 120 students from ten UK universities. The date is the publication date. The exact workshop day was unspecified."
+  location: "place-sheffield-workshop"
   sources: ["sheffield-report"]
 
 - id: lacss-panama
@@ -1330,6 +1336,7 @@
   summary:
     zh: "主办方报告，来自八个国家的 41 名参与者全部完成了设计。"
     en: "The organizers reported that all 41 participants from eight countries finished their designs."
+  location: "place-lacss-panama"
   sources: ["lacss-report", "lacss-day-one", "lacss-followup"]
   end: "2026-10-02"
 
@@ -1342,6 +1349,7 @@
   summary:
     zh: "巴塞罗那超级计算中心与市议会合作组织活动，共有 64 人参加。"
     en: "The Barcelona Supercomputing Center and the city council organized the event for 64 participants."
+  location: "place-bsc-workshop"
   sources: ["bsc-report"]
 
 - id: guatemala-workshop
@@ -1366,6 +1374,7 @@
   summary:
     zh: "实验室画廊将四个模块和集成设计列入已制造一栏，时间精度为年。"
     en: "The lab gallery lists four blocks and the integrated design as fabricated, with dates given to the year."
+  location: "place-iitd-sky130"
   sources: ["iitd-chips"]
 
 - id: eecs151-class
@@ -1388,6 +1397,7 @@
   summary:
     zh: "KIT Chipdesign House 组织活动，Matt Venn 现场指导学生设计电路。"
     en: "KIT Chipdesign House organized the event and Matt Venn guided students through circuit design."
+  location: "place-kit-workshop"
   sources: ["kit-tt"]
 
 - id: swisschips-tt
@@ -1410,6 +1420,7 @@
   summary:
     zh: "IQonIC Works 报告，31 名参与者完成了 21 个不同设计。主办方资助了其中部分项目的制造。"
     en: "IQonIC Works reports that 31 participants completed 21 distinct designs. The organizer sponsored fabrication for a subset of the projects."
+  location: "place-down-underflow"
   sources: ["australia-tt"]
 
 - id: sscs-2026-deadline
@@ -1433,6 +1444,7 @@
   summary:
     zh: "tinyCGRA 和 PCS Lite 通过 TTSKY26b 进入制造，均采用 SKY130。"
     en: "Both tinyCGRA and PCS Lite entered fabrication on TTSKY26b using SKY130."
+  location: "place-uoft-two-designs"
   sources: ["uoft-pair"]
 
 - id: croc-teaching-study
@@ -1477,6 +1489,7 @@
   summary:
     zh: "Tiny Tapeout 报告，90 名参与者提交了 75 个设计，计划随 TTSKY26d 制造。"
     en: "Tiny Tapeout reported 75 submissions from 90 participants, with fabrication planned on TTSKY26d."
+  location: "place-riga-workshop"
   sources: ["riga-tt", "riga-recap"]
   end: "2026-10-18"
 
@@ -1489,6 +1502,7 @@
   summary:
     zh: "日期范围对应帕萨迪纳大会。29 名参与者参加了工作坊，可自行决定是否提交设计。"
     en: "The dates cover the Pasadena conference. The workshop drew 29 participants, who could choose whether to submit a design."
+  location: "place-supercon-workshop"
   sources: ["supercon-tt"]
   end: "2026-11-08"
 
@@ -1501,6 +1515,7 @@
   summary:
     zh: "里斯本工程学院等高校的代表参加了五小时实践。"
     en: "Representatives from several institutions including ISEL joined the five-hour session."
+  location: "place-lisbon-workshop"
   sources: ["portugal-tt", "isel-workshop"]
 
 - id: porto-workshop
@@ -1512,6 +1527,7 @@
   summary:
     zh: "葡萄牙系列活动的第二场同样安排了五小时，目标是让学生能够准备自己的设计提交。"
     en: "The second Portuguese session also lasted five hours and aimed to help students prepare their own submissions."
+  location: "place-porto-workshop"
   sources: ["portugal-tt"]
 
 - id: simproc-received
@@ -1849,6 +1865,7 @@
   summary:
     zh: "会议在奥得河畔法兰克福举行，议题包括数字和模拟电路设计、射频仿真和工艺设计套件。"
     en: "The meeting in Frankfurt (Oder) covered digital and analog design, RF simulation and process design kits."
+  location: "place-fsic-2025"
   sources: ["fsic-ihp"]
   end: "2025-07-04"
   milestone: true
@@ -1896,6 +1913,7 @@
   summary:
     zh: "FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。"
     en: "The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday."
+  location: "place-down-underflow-sydney"
   sources: ["underflow-schedule", "australia-tt"]
   end: "2026-03-01"
 
@@ -1921,6 +1939,7 @@
   summary:
     zh: "据校方统计，超过 120 名专家参加了这届会议。这是斯洛文尼亚首次承办该会议。"
     en: "The university reported more than 120 experts at the meeting, the first edition held in Slovenia."
+  location: "place-fsic-2026"
   sources: ["fsic-ljubljana"]
   end: "2026-07-08"
   milestone: true
@@ -4146,6 +4165,7 @@
   summary:
     zh: "7 月 10 日至 12 日的会议讨论开放的数字和模拟芯片工具。Thomas Benz 在首日介绍了 Iguana 的综合流程。"
     en: "The July 10 to 12 meeting covered open digital and analog design tools. Thomas Benz presented the Iguana synthesis flow on the first day."
+  location: "place-fsic-2023"
   sources: ["fsic-2023-post", "fsic-paris-2023", "fsic-paris-notice"]
   end: "2023-07-12"
 

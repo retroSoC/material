@@ -1,16 +1,16 @@
 {
   "batch": "campus-silicon",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "e5b9eefaebf7ef4282295b982d6796e3d8a93084033b439746fb5e46ab8c36aa",
-    "zh": "1b271f7b6cb477f73b52c9f52a6c5e57c89f119e0eef8382da0a8bbac7b0b628",
-    "en": "2610afb09be71aef07a26a76b829590e66357d85112a2ef1cb0e8eaa6e98838a",
+    "facts": "9f727012ca5095abfd36772fbfa3b01681fb414a30cfd6c59bb0e174dfc8d477",
+    "zh": "964e71ff3c776ddebc0473442801cb720ea04abb70beb7b45c7dbce136a8d92d",
+    "en": "f1f2d08bc3d7f380bbb31d4d0b6617f1f847efbc40dbedd4a5094e59875b9b5a",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:11.591Z",
+  "reviewedAt": "2026-12-26T00:31:15.705Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "cornell-ece-address",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "croc-paper",
       "original": true,
@@ -125,5 +131,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A09 校样 d50001ef。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 2f35bfb0。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

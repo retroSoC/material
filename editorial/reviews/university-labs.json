@@ -1,16 +1,16 @@
 {
   "batch": "university-labs",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "74b4f910571711d176c089d48c0b89cf22a5137492aee08e53eeea5eb08e83f8",
-    "zh": "6d139f5c413200250a447e02c02c3895251fede74277e9b73400424efc1b5107",
-    "en": "36fa1d9e542f0c53ee2c242437c4ec0316eebc59cd1d782d0c95ff8a4c215a70",
+    "facts": "1c173cd860c811b381be0ff2bef58f269fb660b5ea33ba75d93bfeeea8b65ce6",
+    "zh": "09b0e184f39b670148d20c854861686383201bb214ebd9d5030d3f9ec1651825",
+    "en": "14a55e0b2fbaebd189b47225c15e7dcde744e6467e50398ad419ab0ad3d71569",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:11.895Z",
+  "reviewedAt": "2026-12-26T00:31:16.417Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,24 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "kit-campus-address",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iitd-contacts",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "toronto-contacts",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "riga-tt",
       "original": true,
@@ -191,5 +209,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A11 校样 7f1649a8。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 0f496fa2。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

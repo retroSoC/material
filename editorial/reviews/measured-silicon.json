@@ -1,16 +1,16 @@
 {
   "batch": "measured-silicon",
-  "base": 0,
+  "base": 7,
   "versions": {
-    "facts": "84849715444a755f7eed3d690b6e41b9b3e476120f39fc3613b47c220aef09a2",
-    "zh": "e11382c2cb9ec531acc636d4d05f4668f36c92a85be363c8316d37d703c682d2",
-    "en": "8a029de6b90cbb84d27c7db1295cd98c6f22289d1c9e284351190046b5fd5777",
+    "facts": "8fcae4aeb83e568f7d81f3cbb9d4a724a1d713c768d03ef74eb098469115ac47",
+    "zh": "34caa8a18df00e06c9d7f55034695e854b775e258d2e85e733d7c11dccfdcd65",
+    "en": "9f611f04284669d3cab3b34b393fb47f81207c9d8bf9f470f68ce54b11114dae",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
-  "editor": "maksyuki",
-  "reviewedAt": "2026-12-24T23:37:28Z",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-26T00:31:14.720Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "glayout-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "basilisk-hello",
       "original": true,
@@ -137,5 +143,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A05 校样 4de06412 已逐项核对原始证据、双语、术语、日期、单位、归因与界面，同意发布。已复核原帖与作者身份，同意全站采用新版双语日期区间显示。"
+  "reason": "任务 14，校样 10b5b716。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

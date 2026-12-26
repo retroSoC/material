@@ -1,16 +1,16 @@
 {
   "batch": "open-silicon-systems",
-  "base": 17,
+  "base": 53,
   "versions": {
-    "facts": "edbb9817ee895c1a656a3502e47c45012b4745bbd85722e44fb48c6e61d9057c",
-    "zh": "973718f9431fa49f9cf92a3406f0e3a687b759d8121041e136e71fb480bc544b",
-    "en": "9e5dbba9d1f39db14e33f28593e138a853cfb8636fac567a45c1513c4fff9652",
+    "facts": "0d30e7f80d908ef204c27331c303eef4dc21a77110601fe65f0cfcaba4407072",
+    "zh": "1021b5b19a9ec468c175aac12e7629492d4412a7b9b72f704cfcf919e3f95cb2",
+    "en": "4fb673c3b5cecf972b7e762d892fc0b7929f9bbb9bfa83d659a45d4918835f9d",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-26T00:31:17.596Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "opentitan-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ot-history",
       "original": true,
@@ -101,5 +107,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A14 校样 1664206a。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "任务 14，校样 53833ec4。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

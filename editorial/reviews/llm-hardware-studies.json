@@ -1,16 +1,16 @@
 {
   "batch": "llm-hardware-studies",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "1a3377cb6def79934257cf8cb2a91d7853563695e963f01feff27075df286cbe",
-    "zh": "0028672317804ed4b3ac565917c79572fc5a2a59c1045f6afadadeb55d5221c1",
-    "en": "88e98be379fb10406ef50da808ece5dca552fd42ae4962534c31ddc3f33b5c7a",
+    "facts": "a57f3711a719393646fe4a5d26d793193a64c9fa90fe2ae91c682f89faeea6d2",
+    "zh": "01c9c728ea2415a0710b5e324f680ef0e8b86c4dbc56f527a98399f068a5b51a",
+    "en": "fe3f8cf6bdd4866e134d4811f5a8c94a318273107f4965e92a55366a8c811d81",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.059Z",
+  "reviewedAt": "2026-12-26T00:31:16.708Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "verilogeval-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "chipchat-preprint",
       "original": true,
@@ -83,5 +89,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A12 校样 7a7db32a。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 3ec58491。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

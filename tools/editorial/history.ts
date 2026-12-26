@@ -168,7 +168,10 @@ export function reviewBase(
   return base;
 }
 
-export function replay(entries: Entry[]) {
+export function replay(
+  entries: Entry[],
+  onEdition?: (revision: number, snapshot: ReturnType<typeof combine>) => void,
+) {
   const active = new Map<string, Approved>();
   const bases = new Map<string, number>();
   const withdrawals = new Map<string, number>();
@@ -205,7 +208,6 @@ export function replay(entries: Entry[]) {
         active.set(name, { snapshot, review });
         bases.set(name, current.sequence);
       }
-      combine(active);
     } else {
       // Each batch contains its entire reference closure, so source withdrawal
       // also removes every indirect consumer. A fresh review is needed to return.
@@ -218,6 +220,11 @@ export function replay(entries: Entry[]) {
         active.delete(name);
         bases.set(name, current.sequence);
       }
+    }
+    // Expose only validated public fields, never decisions or draft batches.
+    if (change.kind === 'publish' || onEdition) {
+      const snapshot = combine(active);
+      onEdition?.(current.sequence, snapshot);
     }
     last = current;
   }

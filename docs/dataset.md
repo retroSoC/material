@@ -1,0 +1,68 @@
+# 版本化数据集与静态查询 · Versioned data and static queries
+
+## 本地复现 · Local reproduction
+
+从仓库根目录运行。首次构建会从空目录重放已签核版本，替换本地公开预览，不发布到网上。PowerShell 示例使用项目子路径。
+
+Run from the repository root. The public build uses a clean staging directory and replaces only the local published preview. These commands do not deploy.
+
+```powershell
+$env:SITE_BASE='/material/'
+$env:SITE_ORIGIN='https://retrosoc.github.io'
+pnpm dataset replay
+pnpm build:public
+pnpm dataset get events tt01-opens
+pnpm dataset get events yosys-072-release
+pnpm dataset events 2022 unknown
+pnpm dataset events - cn
+pnpm dataset changes
+```
+
+本地回放报告位于 `.cache/dataset/replay.json`，只供核对。公开文件位于 `.cache/editorial/public/api/v1/`。保留[既有下载、订阅及路径](data-services.md)。静态主机按文件名查询，组合筛选由客户端取交集。
+
+Keep the full replay report private. Resolve API paths against the site base, e.g. `/material/api/v1/`. Use the client to intersect event IDs across static indexes.
+
+## 读取顺序与校验 · Reading and integrity
+
+1. 从当前可信站点的 `manifest.json` 取得整站版本，再取 API 下的 `editions.json`。只接受 `schemaVersion=1` 且 `revision` 与预期一致、列在 `available` 中的版本。旧版范围 `superseded` 只提供当前替代版本，历史内容不对外提供。
+2. 按 `manifest.bytes` 与 `manifest.sha256` 核对 `editions/{revision}/manifest.json` 的原始字节。清单含七类 `counts`、总数 `total`、时间 `updatedAt`、内容摘要和文件表。读取文件时逐级核对长度、SHA-256 和版本。完整快照 `editions/{revision}/archive.json` 与当前 `archive.json` 内容相同，沿用原始格式。
+3. 单条查询使用键 `{group}/{id}`。对 JSON 字符串形式的键（含双引号）以 UTF-8 求 SHA-256，取首个小写十六进制字符作为 `catalog/{字符}.json` 文件名。先按清单校验该分片，再按其 `records[key]` 校验 `records/{group}/{id}.json`。沿 `sourceIds` 以同一方式查询来源。
+4. `years/{year}.json` 按事件起始年份索引，`regions/{code}.json` 仅使用事件明确关联的地理对象。缺失位置或代码放在 `regions/unknown.json`。保留地理角色，机构所在地不等于举办地。索引只列有记录的键，未知文件、缺字段、错误摘要或混用版本均停止读取。对有效索引取交集可以得到空数组。
+5. `changes/{previous}-{revision}.json` 仅覆盖最近一次相邻变更，首版没有该文件。`added`、`modified`、`removed` 和 `invalidated` 都是键数组。最后一类记录自身未修改，因引用变化需要刷新。删除只保留键。跳过多个版本时重新拉取完整当前快照，清理不再有效的缓存。
+
+Pin the current trusted site revision before reading the API. Check the edition root, then the byte length and SHA-256 of the version manifest, each requested catalog shard and each record. Use the first hex digit of SHA-256 over the UTF-8 bytes of JSON.stringify(group + '/' + id) for the shard. Follow sourceIds through the same checked reader. The latest adjacent diff distinguishes direct edits from dependent records needing a refresh. After missing a revision, replace the entire snapshot. Index by start year and explicit geography only.
+
+离线样例可将需要的文件按相对路径放入空目录，目录根是 `api/v1/`。第 64 版 TT01 示例需要版本入口、清单、事件及两条来源的分片和记录。可用 [openDataset](../tools/dataset/reader.ts) 的 `reads` 获取文件列表。示例命令使用已核对的第 64 版。
+
+For an offline subset, copy just the relative paths in the reader’s `reads` map. Supply a previously verified revision. File checksums detect corruption, they do not authenticate a replaced catalog. Offline copies cannot detect later withdrawals until refreshed.
+
+```powershell
+pnpm dataset get events tt01-opens --api .cache/editorial/public/api/v1 --revision 64
+```
+
+## 字段与来源 · Contract and evidence
+
+[档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。中英文文本使用非空 `{zh,en}`。稳定 ID 在全库唯一。
+
+| 组 / Group | 字段及语义 / Fields |
+| --- | --- |
+| sources | name、author、authorUrl?、url、grade、verification、published?、consulted?、lines?。原文日期、查阅日与素材行号分开 |
+| entities | name、intro、aliases、kind、sources、disclosure?、silicon?。工艺为 nm，频率为 GHz，技术层与芯片状态各有证据。项目为 kind=project 子集 |
+| events | title、summary、kind、topics?、milestone?、on、end?、entity、related?、shuttle?、location?、sources。日期区间不补造日 |
+| news | title、summary、source、events。报道日期取对应来源的 published |
+| tapeouts | name、parent?、status、call?、process?、sources。征稿起止和截至日期与真实流片进度分开 |
+| metrics | shuttle、measure、value、sources。submitted-projects 为投稿项目数，以批次和指标去重 |
+| geography | name、region?、role、sources。角色为场地、机构、作者或制造厂 |
+
+单条文件另含 `schemaVersion`、整站 `revision`、`group`、`record`、最新有效批次 `batch.{revision,updatedAt}`、`references`、`sourceIds`、双语 `pages` 和 `contentHash`。只有实体包含 `wiki`。来源的 sourceIds 指向自身。没有独立详情的来源、指标和地理对象分别链接到来源、统计和地图页。
+
+内容摘要使用 [digest](../tools/editorial/batch.ts) 对 `[group,record,wiki或null]` 求值，递归按键名排序，保留数组次序。整站摘要取记录键到内容摘要的映射。批次、构建时间及页面地址不影响事实变化。版本号改变时应更新缓存，即使差异为空。
+
+Each record follows the generated schema. Optional properties are omitted. Dates retain year, month or day precision. Batch stamps identify the latest active batch carrying the ID. Content hashes cover the group, raw facts and paired wiki text, ignoring batch stamps, build times and page routes. Object keys are sorted recursively and array order is significant.
+
+## 边界与验收 · Scope and checks
+
+- 62→63 无事实变化。63→64 新增 Yosys 的来源、事件和新闻共 3 条。TT01 开放投稿为 2022-08-17，原报道为 2022-09-04。2021-07 的雁栖湖事件保持月精度。
+- `pnpm check` 覆盖签核回放、证据更正、旧版或损坏包、撤回后重建、双语链接及全部有效记录。已下载副本无法远程撤回。重新联网须先刷新版本入口。
+- 参照[署名说明](credits.md)区分代码、原创说明与第三方资料。此试点未改变 LICENSE 或授予新的再分发权。批量转载原创说明或复用第三方内容前，需分别确认授权。
+- The pilot adds no license grant. Check the existing credits and obtain appropriate permission for redistribution. Keep intake, drafts, review records and historical reports out of the public package.

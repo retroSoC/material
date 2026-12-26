@@ -42,7 +42,7 @@ export function csvCell(value: unknown) {
 }
 
 type Stamp = { revision: number; updatedAt: string };
-function stamps(edition: Edition, log: Entry[]) {
+export function stamps(edition: Edition, log: Entry[]) {
   const versions = new Map<string, Stamp>();
   for (const [name, { snapshot }] of edition.active) {
     const revision = edition.bases.get(name)!;

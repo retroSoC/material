@@ -7,7 +7,9 @@ import { preview } from 'astro';
 import { languages } from '../../schemas/archive';
 import { digest, groups, read } from '../editorial/batch';
 import { json, siteAddress, write } from '../editorial/distribution';
-import { history, replay } from '../editorial/history';
+import { history } from '../editorial/history';
+import { replayDataset } from '../dataset/replay';
+import { verifyDataset } from '../dataset/verify';
 import { readingCopy } from '../editorial/reading-copy';
 import { materialize } from '../editorial/output';
 import { assertLaunch, inventory } from './audit';
@@ -17,7 +19,9 @@ const audit = join(root, '.cache/release');
 process.env.SITE_BASE ??= '/material/';
 process.env.SITE_ORIGIN ??= 'https://retrosoc.github.io';
 const { origin, base, site } = siteAddress();
-const edition = replay(history(root));
+const log = history(root);
+const dataset = replayDataset(log);
+const { edition } = dataset;
 const initial = process.argv.includes('--launch');
 const report = inventory(root, edition, initial);
 if (initial) assertLaunch(report);
@@ -37,6 +41,7 @@ assert.equal(new Set(manifest.records).size, manifest.records.length);
 const published = JSON.parse(read(join(out, 'api/v1/archive.json')));
 for (const group of groups) assert.deepEqual(published[group], edition.data[group]);
 assert.deepEqual(published.wiki, edition.wiki);
+console.log('DATASET_CHECK', JSON.stringify(verifyDataset(out, dataset, log, paths)));
 const index = JSON.parse(read(join(out, 'pagefind/pagefind-entry.json')));
 for (const lang of languages) assert.equal(index.languages[lang].page_count, paths.length / 2);
 const known = new Set(
@@ -98,6 +103,22 @@ try {
           };
         });
         assert.equal(info.lang, lang, url);
+        if (route === '/events/tt01-opens/' || route === '/events/yosys-072-release/') {
+          const id = route.split('/')[2];
+          const endpoint = base + '/api/v1/records/events/' + id + '.json';
+          const api = await page.request.get(local + endpoint);
+          assert(api.ok(), endpoint);
+          const item = await api.json();
+          assert.equal(item.revision, manifest.revision);
+          assert.equal(item.pages[lang], url);
+          assert.deepEqual(item.record, edition.data.events.find((event) => event.id === id));
+          assert.equal(await page.locator('h1').textContent(), item.record.title[lang]);
+          assert.equal(await page.locator('main time').first().getAttribute('datetime'), item.record.on);
+          for (const key of item.sourceIds) {
+            const source = edition.data.sources.find((row) => row.id === key)!;
+            assert(info.links.includes(new URL(source.url).href), source.url);
+          }
+        }
         assert.equal(info.headings, 1, url);
         assert(info.overflow <= 1, 'Horizontal overflow ' + width + ' ' + url);
         assert.equal(info.canonical, origin + url, url);

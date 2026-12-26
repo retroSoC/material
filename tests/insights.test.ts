@@ -4,8 +4,26 @@ import { history, replay } from '../tools/editorial/history';
 import { approvedIssues, parseIssues, stats } from '../site/src/lib/insights';
 import { bounds, classify } from '../tools/intake/digest';
 
-const data = replay(history('.').slice(0, 68)).data;
-const text = read('data/insights.yaml');
+const log = history('.');
+const data = replay(log.slice(0, 68)).data;
+const currentText = read('data/insights.yaml');
+// v80 adds the Nanjing affiliation to agent-ppa. Keep the published v68
+// fingerprint with the v68 snapshot, never recompute it from the test input.
+const legacy = parseIssues(currentText);
+legacy.find(issue=>issue.id==='verification-week')!.pin =
+  '9c0e5764553017e56c2c1c66cf6b9359c723f1ada957621dfa94e297b576aa76';
+const text = JSON.stringify(legacy);
+
+test('the weekly insight requires the matching evidence on both sides of the v80 change',()=>{
+  const current = replay(log.slice(0, 80)).data;
+  for (const [snapshot,mismatched] of [[data,currentText],[current,text]] as const)
+    expect(approvedIssues(snapshot,mismatched).map(i=>i.period)).toEqual(['month','year']);
+  const issues=approvedIssues(current,currentText);
+  expect(issues.map(i=>i.period)).toEqual(['month','week','year']);
+  expect(stats(current,issues[0])).toMatchObject({events:11,news:4});
+  expect(stats(current,issues[1])).toMatchObject({events:20,news:8});
+  expect(stats(current,issues[2])).toMatchObject({events:87,news:34});
+});
 
 test('all three editorial windows use digest precision and count background separately', () => {
   const issues = approvedIssues(data, text);

@@ -1,16 +1,16 @@
 {
   "batch": "design-agent-studies",
-  "base": 16,
+  "base": 54,
   "versions": {
-    "facts": "45cd703cc7142c342900d8d216493bd66f023d13f16208dd876440cd0c2be2b4",
-    "zh": "5c90d115f408b9d273eba1027f83b6d593cac2adbd09db6332fc8cf627e3f232",
-    "en": "c1d98706a751bac7cb50ca8aaa62251303141bc041ab9ef06c92cada4f251446",
+    "facts": "2044b049e3a5750def1531c3108725f92f9edfe4d23010f80e891935dcec5ac6",
+    "zh": "25f7645deebcffdfe8ba17697f92b9a61bfe4b983ae52d6a4bb9ec30ec7bbbea",
+    "en": "e67e918f81fca753cba3d2539b45f26d101a7926d43b3328a2c5e46f3e12635c",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:12.218Z",
+  "reviewedAt": "2026-12-26T00:31:17.117Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "verilogeval-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "analogcoder-study",
       "original": true,
@@ -107,5 +113,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "A13 校样 3aa5da6a。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 f324a860。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

@@ -1,16 +1,16 @@
 {
   "batch": "workshops-and-awards",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "1c990dd691eb82403e024c79a8394cf48fde6e8ec93a0313a41372abb4e850af",
-    "zh": "dd4c937c16e45cfa2e92239e0ead075852b5dee0e2118e3b5b35fe103d2dceec",
-    "en": "8750bd66461ae78e75f653a9adc1f30cf26d35912b0b909f5baaf2324a7bf702",
+    "facts": "749e7b9b3aacc1ed2f7a9c0387c844a0c2b678b8f1e41a10f24a1f357c06fd32",
+    "zh": "af85294e8208933d7ed019c55cbf144e568b63123fdf086d7fbb19286ed9fa27",
+    "en": "8af5527cd63240a5f433fd26aa5258689b80f89d875fdd95be052e3c7d03eaed",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:15.611Z",
+  "reviewedAt": "2026-12-26T00:31:25.229Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "pulp-platform-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "singapore-schedule",
       "original": true,
@@ -173,5 +179,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "D12 校样 23ace6b9。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 3a4b5c4a。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

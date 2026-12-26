@@ -445,7 +445,11 @@
   intro:
     zh: "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。"
     en: "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
-  sources: ["glayout-paper", "glayout-proceedings", "glayout-repo"]
+  sources: ["glayout-paper", "glayout-proceedings", "glayout-repo", "glayout-snapshot"]
+  disclosure:
+    version: "GLayout · 426c17025c"
+    layers:
+      - { layer: tools, access: open, source: glayout-snapshot }
 
 - id: tt-sdr
   kind: "project"
@@ -748,7 +752,11 @@
   intro:
     zh: "VerilogEval 通过比较仿真输出，判断模型生成的 Verilog 是否实现了指定功能。"
     en: "VerilogEval checks whether generated Verilog implements a requested function by comparing simulation outputs."
-  sources: ["verilogeval-study"]
+  sources: ["verilogeval-study", "verilogeval-snapshot"]
+  disclosure:
+    version: "VerilogEval V2 · c498220d0a"
+    layers:
+      - { layer: tools, access: open, source: verilogeval-snapshot }
 
 - id: chipnemo-models
   kind: "project"
@@ -830,7 +838,12 @@
   intro:
     zh: "OpenTitan 将硅信任根设计用于独立芯片和更大系统中的安全执行环境。"
     en: "OpenTitan provides a silicon root of trust both as a discrete chip and within a larger system."
-  sources: ["ot-history", "ot-intro", "ot-discrete", "ot-integrated", "ot-commercial"]
+  sources: ["ot-history", "ot-intro", "ot-discrete", "ot-integrated", "ot-commercial", "opentitan-snapshot"]
+  disclosure:
+    version: "OpenTitan UART · 33741b2936"
+    layers:
+      - { layer: rtl, access: open, source: opentitan-snapshot }
+      - { layer: verification, access: open, source: opentitan-snapshot }
 
 - id: hazard3
   kind: "project"
@@ -1103,7 +1116,11 @@
   intro:
     zh: "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。"
     en: "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
-  sources: ["pulp-background"]
+  sources: ["pulp-background", "pulp-platform-snapshot"]
+  disclosure:
+    version: "PULP SoC · c496e05a02"
+    layers:
+      - { layer: rtl, access: open, source: pulp-platform-snapshot }
 
 - id: wladek-grabinski
   kind: "person"
@@ -1184,7 +1201,11 @@
   intro:
     zh: "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。"
     en: "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
-  sources: ["xschem-repo"]
+  sources: ["xschem-repo", "xschem-snapshot"]
+  disclosure:
+    version: "Xschem · e21a076c3f"
+    layers:
+      - { layer: tools, access: open, source: xschem-snapshot }
 
 - id: tinywhisper
   kind: "project"
@@ -1193,7 +1214,11 @@
   intro:
     zh: "TinyWhisper 是一款用于业余无线电的开源发射机，支持弱信号传播报告协议。"
     en: "TinyWhisper is an open transmitter for amateur radio that supports the Weak Signal Propagation Reporter protocol."
-  sources: ["tinywhisper-repo"]
+  sources: ["tinywhisper-repo", "tinywhisper-snapshot"]
+  disclosure:
+    version: "TinyWhisper IHP130 · fef492849a"
+    layers:
+      - { layer: gds, access: open, source: tinywhisper-snapshot }
 
 - id: leo-moser
   kind: "person"
@@ -1247,7 +1272,11 @@
   intro:
     zh: "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。"
     en: "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
-  sources: ["coriolis-lip6"]
+  sources: ["coriolis-lip6", "coriolis-snapshot"]
+  disclosure:
+    version: "Hurricane · 03d27aef89"
+    layers:
+      - { layer: tools, access: open, source: coriolis-snapshot }
 
 - id: lowrisc
   kind: "organization"
@@ -1400,7 +1429,11 @@
   intro:
     zh: "OpenFASoC 提供基于可综合单元的模拟电路生成器。"
     en: "OpenFASoC provides generators for analog circuits built from synthesizable cells."
-  sources: ["openfasoc-upstream"]
+  sources: ["openfasoc-upstream", "openfasoc-snapshot"]
+  disclosure:
+    version: "OpenFASOC · 426c17025c"
+    layers:
+      - { layer: tools, access: open, source: openfasoc-snapshot }
 
 - id: siliconcompiler
   kind: "project"
@@ -1409,7 +1442,11 @@
   intro:
     zh: "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。"
     en: "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
-  sources: ["sc-site", "sc-code", "zero-history"]
+  sources: ["sc-site", "sc-code", "zero-history", "siliconcompiler-snapshot"]
+  disclosure:
+    version: "SiliconCompiler · 3794279ae1"
+    layers:
+      - { layer: tools, access: open, source: siliconcompiler-snapshot }
 
 - id: andreas-olofsson
   kind: "person"
@@ -1636,7 +1673,11 @@
   intro:
     zh: "KlayoutClaw 通过 MCP 接口把设计助手连接到 KLayout 的图形环境。"
     en: "KlayoutClaw connects design assistants to the KLayout graphical environment through MCP."
-  sources: ["klayoutclaw-code"]
+  sources: ["klayoutclaw-code", "klayoutclaw-snapshot"]
+  disclosure:
+    version: "KlayoutClaw · 26d9c3d21c"
+    layers:
+      - { layer: tools, access: open, source: klayoutclaw-snapshot }
 
 - id: tsumiki
   kind: "project"

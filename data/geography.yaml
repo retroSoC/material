@@ -13,3 +13,123 @@
   name: { zh: 中国, en: China }
   role: institution
   sources: [ysyx-intro, ucas-linux]
+
+- id: place-fsic-2023
+  name: {"zh":"法国", "en":"France"}
+  region: "fr"
+  role: "venue"
+  sources: ["fsic-paris-2023"]
+
+- id: place-fsic-2025
+  name: {"zh":"德国", "en":"Germany"}
+  region: "de"
+  role: "venue"
+  sources: ["fsic-ihp"]
+
+- id: place-fsic-2026
+  name: {"zh":"斯洛文尼亚", "en":"Slovenia"}
+  region: "si"
+  role: "venue"
+  sources: ["fsic-ljubljana"]
+
+- id: place-dtu-workshop
+  name: {"zh":"丹麦", "en":"Denmark"}
+  region: "dk"
+  role: "venue"
+  sources: ["dtu-workshop-report"]
+
+- id: place-munich-course
+  name: {"zh":"德国", "en":"Germany"}
+  region: "de"
+  role: "venue"
+  sources: ["aemy-report"]
+
+- id: place-sheffield-workshop
+  name: {"zh":"英国", "en":"United Kingdom"}
+  region: "gb"
+  role: "venue"
+  sources: ["sheffield-report"]
+
+- id: place-lacss-panama
+  name: {"zh":"巴拿马", "en":"Panama"}
+  region: "pa"
+  role: "venue"
+  sources: ["lacss-report"]
+
+- id: place-bsc-workshop
+  name: {"zh":"西班牙", "en":"Spain"}
+  region: "es"
+  role: "venue"
+  sources: ["bsc-report"]
+
+- id: place-kit-workshop
+  name: {"zh":"德国", "en":"Germany"}
+  region: "de"
+  role: "venue"
+  sources: ["kit-tt", "kit-campus-address"]
+
+- id: place-riga-workshop
+  name: {"zh":"拉脱维亚", "en":"Latvia"}
+  region: "lv"
+  role: "venue"
+  sources: ["riga-tt"]
+
+- id: place-lisbon-workshop
+  name: {"zh":"葡萄牙", "en":"Portugal"}
+  region: "pt"
+  role: "venue"
+  sources: ["portugal-tt"]
+
+- id: place-porto-workshop
+  name: {"zh":"葡萄牙", "en":"Portugal"}
+  region: "pt"
+  role: "venue"
+  sources: ["portugal-tt"]
+
+- id: place-supercon-workshop
+  name: {"zh":"美国", "en":"United States"}
+  region: "us"
+  role: "venue"
+  sources: ["supercon-tt"]
+
+- id: place-down-underflow
+  name: {"zh":"澳大利亚", "en":"Australia"}
+  region: "au"
+  role: "venue"
+  sources: ["australia-tt"]
+
+- id: place-down-underflow-sydney
+  name: {"zh":"澳大利亚", "en":"Australia"}
+  region: "au"
+  role: "venue"
+  sources: ["underflow-schedule"]
+
+- id: place-cmu-course
+  name: {"zh":"美国", "en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["cmu-ece-story"]
+
+- id: place-cornell-chip-project
+  name: {"zh":"美国", "en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["cornell-report", "cornell-ece-address"]
+
+- id: place-iitd-sky130
+  name: {"zh":"印度", "en":"India"}
+  region: "in"
+  role: "institution"
+  sources: ["iitd-chips", "iitd-contacts"]
+
+- id: place-uoft-two-designs
+  name: {"zh":"加拿大", "en":"Canada"}
+  region: "ca"
+  role: "institution"
+  sources: ["uoft-pair", "toronto-contacts"]
+
+- id: place-dtu-soc
+  name: {"zh":"丹麦", "en":"Denmark"}
+  region: "dk"
+  role: "institution"
+  sources: ["dtu-course-slides"]

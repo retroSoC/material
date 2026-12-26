@@ -1,16 +1,16 @@
 {
   "batch": "analog-and-foundry-updates",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "17cafda892118c264515a8685056b1bcf8f4df7fec150c51468adf04bb20e49c",
-    "zh": "2b1aa78b79ae3bae08cfb38fc28d8edbcb85d0b77a2c9a0bc78017ce85dafa54",
-    "en": "f8b683df5de2604cff68cc2c57ef889cf0f3950505515b2aec053d6d3423b52c",
+    "facts": "8a8f759e758c3a2fe0fd1cddd074498627a346c35b96fe2cda77ef3c489a4860",
+    "zh": "0cad1c9027ef674df412a4684130b9293eaaba56cf6c059895c71a3f1d2675ec",
+    "en": "8710b242a6bc1896138ad0ec78d46a829334e62497a589e2423ac5a44d583c5c",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:14.762Z",
+  "reviewedAt": "2026-12-26T00:31:24.282Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "tinywhisper-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "dorrer-submissions",
       "original": true,
@@ -257,5 +263,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "D07 校样 07736401。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 97719b20。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

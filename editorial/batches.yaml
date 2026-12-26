@@ -177,6 +177,7 @@
 
 - name: open-processes
   records:
+    - glayout-snapshot
     - gf180-announcement
     - gf180-code
     - mpw-report-2023
@@ -217,6 +218,7 @@
 
 - name: measured-silicon
   records:
+    - glayout-snapshot
     - basilisk-hello
     - basilisk-linux-demo
     - basilisk-measurements
@@ -356,6 +358,7 @@
 
 - name: open-ic-education
   records:
+    - place-cmu-course
     - pico-timeline
     - pico-slides
     - pico-2022-column
@@ -391,6 +394,10 @@
 
 - name: campus-silicon
   records:
+    - place-dtu-workshop
+    - place-cornell-chip-project
+    - cornell-ece-address
+    - place-dtu-soc
     - croc-paper
     - croc-source
     - chile-repost
@@ -434,6 +441,10 @@
 
 - name: design-workshops
   records:
+    - place-munich-course
+    - place-sheffield-workshop
+    - place-lacss-panama
+    - place-bsc-workshop
     - lacss-report
     - lacss-day-one
     - lacss-followup
@@ -468,6 +479,17 @@
 
 - name: university-labs
   records:
+    - place-kit-workshop
+    - kit-campus-address
+    - place-riga-workshop
+    - place-lisbon-workshop
+    - place-porto-workshop
+    - place-supercon-workshop
+    - place-down-underflow
+    - place-iitd-sky130
+    - iitd-contacts
+    - place-uoft-two-designs
+    - toronto-contacts
     - riga-tt
     - supercon-tt
     - iitd-chips
@@ -530,6 +552,7 @@
 
 - name: llm-hardware-studies
   records:
+    - verilogeval-snapshot
     - chipchat-preprint
     - chipchat-prize-report
     - efabless-prize-note
@@ -565,6 +588,7 @@
 
 - name: design-agent-studies
   records:
+    - verilogeval-snapshot
     - analogcoder-study
     - verilogeval-update
     - openllm-rtl-study
@@ -607,6 +631,7 @@
 
 - name: open-silicon-systems
   records:
+    - opentitan-snapshot
     - ot-history
     - ot-intro
     - ot-discrete
@@ -642,6 +667,9 @@
 
 - name: silicon-in-use
   records:
+    - place-fsic-2025
+    - place-fsic-2026
+    - place-down-underflow-sydney
     - hunity-interview
     - fsic-ihp
     - tropic-shipping
@@ -955,6 +983,7 @@
 
 - name: european-chip-builders
   records:
+    - pulp-platform-snapshot
     - tt-people
     - matt-venn-site
     - kianv-tt06
@@ -995,6 +1024,10 @@
 
 - name: european-design-labs
   records:
+    - xschem-snapshot
+    - coriolis-snapshot
+    - tinywhisper-snapshot
+    - pulp-platform-snapshot
     - wulff-ntnu
     - xschem-repo
     - tinywhisper-repo
@@ -1075,6 +1108,8 @@
 
 - name: american-silicon-projects
   records:
+    - openfasoc-snapshot
+    - siliconcompiler-snapshot
     - tiny-vga-share
     - tiny-platform
     - ihp-pilot-report
@@ -1128,6 +1163,7 @@
 
 - name: university-chip-tools
   records:
+    - glayout-snapshot
     - edwards-bio
     - ocd-tools
     - kinget-columbia
@@ -1208,6 +1244,8 @@
 
 - name: early-openroad-voices
   records:
+    - xschem-snapshot
+    - siliconcompiler-snapshot
     - opendb-terms
     - opendb-repo
     - xschem-spice
@@ -1264,6 +1302,8 @@
 
 - name: design-flow-reports
   records:
+    - xschem-snapshot
+    - siliconcompiler-snapshot
     - xschem-waves-article
     - openroad-dpo-post
     - openroad-access-video-post
@@ -1337,6 +1377,8 @@
 
 - name: design-workflow-updates
   records:
+    - siliconcompiler-snapshot
+    - pulp-platform-snapshot
     - latchup-2025-schedule
     - iic-202507-note
     - sc-single-command-post
@@ -1418,6 +1460,7 @@
 
 - name: tool-releases-2026
   records:
+    - pulp-platform-snapshot
     - librelane-3-blog
     - iic-april-notes
     - ecos-meetup
@@ -1501,6 +1544,7 @@
 
 - name: open-pdk-discussions
   records:
+    - openfasoc-snapshot
     - asap7-code
     - dialup-2020
     - openram-reminder
@@ -1567,6 +1611,7 @@
 
 - name: analog-layout-and-testing
   records:
+    - glayout-snapshot
     - tt07-nunes
     - springer-layout
     - latchup-program-2024
@@ -1637,6 +1682,7 @@
 
 - name: analog-and-foundry-updates
   records:
+    - tinywhisper-snapshot
     - dorrer-submissions
     - chipalooza-three-start
     - chip-openness-essay
@@ -1916,6 +1962,8 @@
 
 - name: early-education-reports
   records:
+    - place-fsic-2023
+    - pulp-platform-snapshot
     - rafique-serv
     - fsic-paris-2023
     - fsic-paris-notice
@@ -1974,6 +2022,7 @@
 
 - name: workshops-and-awards
   records:
+    - pulp-platform-snapshot
     - singapore-schedule
     - bari-schedule
     - singapore-attendee
@@ -2023,6 +2072,7 @@
 
 - name: ai-assisted-circuits
   records:
+    - klayoutclaw-snapshot
     - klayoutclaw-code
     - codex-ic-flow
     - tsumiki-study
@@ -2145,6 +2195,7 @@
 
 - name: early-community-notes
   records:
+    - pulp-platform-snapshot
     - qamcom-serv
     - orconf-2023-review
     - venn-tag
@@ -2201,6 +2252,7 @@
 
 - name: community-and-orbit
   records:
+    - pulp-platform-snapshot
     - venn-year-recap
     - bme-launch
     - teardown-recap
@@ -2264,6 +2316,7 @@
 
 - name: community-and-prototypes
   records:
+    - pulp-platform-snapshot
     - open-silicon-request
     - chip-design-disclosure
     - chip-openness-essay
@@ -2368,6 +2421,7 @@
 
 - name: remaining-catalog-evidence
   records:
+    - coriolis-snapshot
     - tt03-projects-list
     - tt03-recap
     - tt08-projects-list

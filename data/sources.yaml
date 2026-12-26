@@ -6491,3 +6491,115 @@
   grade: "S"
   verification: "checked"
   lines: ["1486-1488"]
+
+- id: xschem-snapshot
+  name: {"zh":"Xschem 编辑器源码", "en":"Xschem editor sources"}
+  author: "StefanSchippers"
+  url: "https://github.com/StefanSchippers/xschem/tree/e21a076c3f2de0c9360264219c7241e476522c87/src"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: coriolis-snapshot
+  name: {"zh":"Coriolis 的 Hurricane 核心源码", "en":"Hurricane core sources in Coriolis"}
+  author: "lip6"
+  url: "https://github.com/lip6/coriolis/tree/03d27aef89e68ebc25a71994f0c5a0a00faaa52e/hurricane/src"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: openfasoc-snapshot
+  name: {"zh":"OpenFASOC 生成器源码", "en":"OpenFASOC generator sources"}
+  author: "idea-fasoc"
+  url: "https://github.com/idea-fasoc/OpenFASOC/tree/426c17025c7c01d6e7d4d259fb7f9e7d741cc5c4/openfasoc/generators"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: glayout-snapshot
+  name: {"zh":"GLayout Python 工具源码", "en":"GLayout Python package sources"}
+  author: "idea-fasoc"
+  url: "https://github.com/idea-fasoc/OpenFASOC/tree/426c17025c7c01d6e7d4d259fb7f9e7d741cc5c4/openfasoc/generators/glayout/glayout"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: siliconcompiler-snapshot
+  name: {"zh":"SiliconCompiler 工具源码", "en":"SiliconCompiler package sources"}
+  author: "siliconcompiler"
+  url: "https://github.com/siliconcompiler/siliconcompiler/tree/3794279ae18f56b448dad8212430ea2dfa56bdd8/siliconcompiler"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: klayoutclaw-snapshot
+  name: {"zh":"KlayoutClaw 插件源码", "en":"KlayoutClaw plug-in sources"}
+  author: "caidish"
+  url: "https://github.com/caidish/KlayoutClaw/tree/26d9c3d21cce7e7f5653dedd494b0d021905576b/plugin"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: opentitan-snapshot
+  name: {"zh":"OpenTitan UART 的 RTL 与验证文件", "en":"OpenTitan UART RTL and verification files"}
+  author: "lowRISC"
+  url: "https://github.com/lowRISC/opentitan/tree/33741b2936d0e9f2f9b5394cabd9daf6dc861fe0/hw/ip/uart"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: tinywhisper-snapshot
+  name: {"zh":"TinyWhisper IHP130 顶层版图文件", "en":"TinyWhisper IHP130 top-level layout files"}
+  author: "iic-jku"
+  url: "https://github.com/iic-jku/TinyWhisper/tree/fef492849a00dcef4131a521c1c025411b5aa68d/ihp130/layout"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: pulp-platform-snapshot
+  name: {"zh":"PULP SoC 设计源码", "en":"PULP SoC RTL sources"}
+  author: "pulp-platform"
+  url: "https://github.com/pulp-platform/pulp/tree/c496e05a02d06802f94063e49a8601f80ab474e5/rtl/pulp"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: verilogeval-snapshot
+  name: {"zh":"VerilogEval 第二版评估脚本", "en":"VerilogEval V2 evaluation scripts"}
+  author: "NVlabs"
+  url: "https://github.com/NVlabs/verilog-eval/tree/c498220d0a52248f8e3fdffe279075215bde2da6/scripts"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: cornell-ece-address
+  name: {"zh":"康奈尔大学电子与计算机工程学院地址", "en":"Cornell Engineering ECE addresses"}
+  author: "Cornell University"
+  url: "https://www.duffield.cornell.edu/ece/about/"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: kit-campus-address
+  name: {"zh":"卡尔斯鲁厄理工学院校区地址", "en":"KIT campus addresses"}
+  author: "Karlsruhe Institute of Technology"
+  url: "https://www.kit.edu/kit/english/947.php"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: toronto-contacts
+  name: {"zh":"多伦多大学校区联系地址", "en":"University of Toronto campus addresses"}
+  author: "University of Toronto"
+  url: "https://www.utoronto.ca/contacts"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"
+
+- id: iitd-contacts
+  name: {"zh":"印度理工学院德里分校联系地址", "en":"IIT Delhi contact details"}
+  author: "IIT Delhi"
+  url: "https://home.iitd.ac.in/contact.php"
+  consulted: "2026-12-26"
+  grade: "S"
+  verification: "checked"

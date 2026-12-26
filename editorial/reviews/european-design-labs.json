@@ -1,16 +1,16 @@
 {
   "batch": "european-design-labs",
-  "base": 27,
+  "base": 53,
   "versions": {
-    "facts": "860f1d8f5695e6a645a4f3ac12e2217e8d9904d16b5a242f8d69edd592ad977a",
-    "zh": "f3dca633344ab0f82e4747116b96b04160710872073cba2e08495cadcec1df9c",
-    "en": "119b8deed37c0e95961152d807c5c05264a798bda443208ae2774d846de4126c",
+    "facts": "700b4e562c24fba66bb31fd10da9b54b57f8ac004f7124e4719cf4f16db5caee",
+    "zh": "9ec7dc2e559d5cd64958dc18d61703079a3d60eb256d42eac6a9a4c1d7507784",
+    "en": "22a9e3de45dcf28fad4cfb297f254ede6fb5f916e49969fa2e882fa577a835ee",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T13:47:17Z",
+  "reviewedAt": "2026-12-26T00:31:19.060Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,30 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "xschem-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "coriolis-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tinywhisper-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pulp-platform-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "wulff-ntnu",
       "original": true,
@@ -137,5 +161,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C04 校样 351661b9。按维护者授权复核并自动批准。经维护者预先授权，联合补齐已核实的存档位置及 SHaRC 和数字芯片训练营两处来源日期。未将原始行的日期分歧视为已确认信息，未改变公开正文或各行关联范围。 复核双语、事实、作者、术语、日期单位、归因、界面与图注，保留原有公开范围和留档决定。"
+  "reason": "任务 14，校样 8d7b5e41。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

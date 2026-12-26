@@ -1,16 +1,16 @@
 {
   "batch": "remaining-catalog-evidence",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "006d5367b74e038db7a3e0677157bc8f24eb3e805531dfe1ac8391d6f9816a07",
-    "zh": "e4151eb77972be08dec035bed620a3944b728d34308f2411fc6a3057e4cf6985",
-    "en": "20414aefee1c6ce03daaa95e7edeebfa145a786a898882c65582191a57063d4d",
+    "facts": "0663af7eae22e73dc5a87aa17fbd7e6456fe9dd6e42ba20c77b455a115b0beba",
+    "zh": "248ba36d5ac232d5a8d8630a2a514fdde70ad99d928d605415aaef0b68beb7f9",
+    "en": "c6b18721ebce5397ffe441ac885975478be37f4f15cbb28864c985bffefa0552",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:16.804Z",
+  "reviewedAt": "2026-12-26T00:31:27.072Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "coriolis-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "tt03-projects-list",
       "original": true,
@@ -107,5 +113,5 @@
       "identityEvidence": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html"
     }
   ],
-  "reason": "E02 校样 c384058f。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 72ff2a91。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

@@ -1,16 +1,16 @@
 {
   "batch": "early-community-notes",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "334eda988b8db51da4942c9c15c0d6603a5276713c4f5e3475040d6625e42029",
-    "zh": "fdab6d7a7ca78d0f9670275f3623e105fc66b0ef3e82604e3660d51728cbd95f",
-    "en": "38eb5b8253f7490378bcd380b4f8ae57c776734dc97d00d2e573488015357d27",
+    "facts": "4ae9c51c8ce7adf11372b942d76396273046cdcb523e8f0200943d38af989315",
+    "zh": "432c052df870a2cc9d794d2ae2c568062923eb6caa09d282074dd23c876bc261",
+    "en": "7e4bc3b59b9d31b11eab1129631c67286fc2f0eb00d7fdc078d3a1ed0381a3f2",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:16.107Z",
+  "reviewedAt": "2026-12-26T00:31:26.023Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "pulp-platform-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "qamcom-serv",
       "original": true,
@@ -209,5 +215,5 @@
       "identityEvidence": "https://github.com/olofk"
     }
   ],
-  "reason": "D15 校样 c5131cbf。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 5d6ff1aa。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

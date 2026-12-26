@@ -1,16 +1,16 @@
 {
   "batch": "american-silicon-projects",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "9208d11934aa8baea15301eb8eadd5c6ad308941f9becea08f2f045a732ed6d2",
-    "zh": "e829e753fb7b9aa7e6c687b16fcfd3e8048bd64e2b233bfdcd8d38123b022696",
-    "en": "fae50d8f24bc89d88864d8b8195a742226be8efc26aff4bdbb1dfcaf3904c9be",
+    "facts": "36dcfb69706ad11060580fd40128e3dfb0eb6e709797d07b61f2d097975f6e03",
+    "zh": "d07935f0cc4f349fc98ed0fbd9e7438b10ce0a412a2535e3b6e83f9eeedcfa3e",
+    "en": "1ffa789195a2f9c550ac45e6743c69681741000cf560b57c1df0b2e983d4bee8",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:13.371Z",
+  "reviewedAt": "2026-12-26T00:31:19.792Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "openfasoc-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "siliconcompiler-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ihp-pilot-report",
       "original": true,
@@ -215,5 +227,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "C06 校样 bdc83a7a。按本次补证与发布委托复核，保留此前各版签核。两位作者分别分享链接、介绍学习计划，不推断共同所在地或开发者身份。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 e90b94d9。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

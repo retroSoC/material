@@ -1,16 +1,16 @@
 {
   "batch": "design-workflow-updates",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "a023f4648267fae7e341fc43d483776ab00dbb002cfbd006f1adca529d565780",
-    "zh": "246e0d242b0595c9d71ad978bcb8e44c40e821f707f3eefb6562b19c79d54330",
-    "en": "89d32d79e7e5b2761b410d03ab9cacd22998793db842c9697bd4d1304608524f",
+    "facts": "481deeb31edb3ad555d6ea39f6bac3f8c3e202fbab3a65fa0453bae2708f1a47",
+    "zh": "032a0b3a3cb70b2bcce42269fe008da37036e8c535487bfedf24425920e46bc9",
+    "en": "18da1f129443e1dbc27f493e481301a433f9a832bb810761d71a053deca31307",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:14.050Z",
+  "reviewedAt": "2026-12-26T00:31:22.338Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "siliconcompiler-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "pulp-platform-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "latchup-2025-schedule",
       "original": true,
@@ -287,5 +299,5 @@
       "identityEvidence": "https://github.com/efabless"
     }
   ],
-  "reason": "D03 校样 6d8d72ca。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 21b639bf。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

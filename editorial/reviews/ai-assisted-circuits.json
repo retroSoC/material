@@ -1,16 +1,16 @@
 {
   "batch": "ai-assisted-circuits",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "4f8153169da0356235eaffd229d44798813a6491acf3b56b8ccd1ddb7db50593",
-    "zh": "9b01fecfcaf4c7edad7530579ac73a2fecef3ec37734d56e9aefba6a33db7157",
-    "en": "a85296082fe008574300c41be3340d11b89e877023878e26b0a7654d40465de3",
+    "facts": "61a386722270576dee8af5573eec5d69d6df224df148281c6618bad08c64cc59",
+    "zh": "400d8c0283708da2a4254dbea043757f123101fe3df5341514f1641614b928ac",
+    "en": "7fe8a20111b574a146f656a04954c804eec0a0c883bcdbc9878a2398bda3e11c",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:15.780Z",
+  "reviewedAt": "2026-12-26T00:31:25.644Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "klayoutclaw-snapshot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "klayoutclaw-code",
       "original": true,
@@ -203,5 +209,5 @@
       "identityEvidence": "https://x.com/nikhilrdev"
     }
   ],
-  "reason": "D13 校样 e78851f7。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "任务 14，校样 0132ec5c。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
 }

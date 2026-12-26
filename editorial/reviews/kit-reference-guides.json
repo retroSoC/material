@@ -1,0 +1,57 @@
+{
+  "batch": "kit-reference-guides",
+  "base": 0,
+  "versions": {
+    "facts": "c143c450e15a15b9c199d3b8af3a119fbf951badc924931ed0616ccfe66c75b7",
+    "zh": "d3f36650fa4b06677f541dc0eeaacb608da3d1fe0662e7c7b783eabe833ea0d9",
+    "en": "2aff83dada144f4b4295201e984a51052ddb71dd2e06ae5f564bad3b73a4d20a",
+    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-26T13:06:07.455Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true
+  },
+  "evidence": [
+    {
+      "id": "ics55-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ecc-ics-toolchain",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky-preview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-tech-folders",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "openlane-pdk-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "受托复核 49–52 · 56eef7fff1。核对四个工艺套件、工具配置、设计实例和批次范围、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+}

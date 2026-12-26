@@ -68,7 +68,12 @@ export function insightCopy(root: string) {
   return existsSync(path) ? read(path) : null;
 }
 
-export function interfaceRevision(root: string, copy = insightCopy(root)) {
+export function profileCopy(root: string) {
+  const path = join(root,'data/profiles.yaml');
+  return existsSync(path) ? read(path) : null;
+}
+
+export function interfaceRevision(root: string, copy = insightCopy(root), profiles = profileCopy(root)) {
   const dir = join(root, 'site/src');
   const paths = readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .map((path) => path.replaceAll('\\', '/'))
@@ -76,6 +81,7 @@ export function interfaceRevision(root: string, copy = insightCopy(root)) {
     .sort();
   const files = paths.map((path) => [path, read(join(dir, path))]);
   if (copy !== null) files.push(['data/insights.yaml',copy]);
+  if (profiles !== null) files.push(['data/profiles.yaml',profiles]);
   return digest(files);
 }
 

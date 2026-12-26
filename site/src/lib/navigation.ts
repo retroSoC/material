@@ -118,7 +118,9 @@ if (view && form) {
 
   function refresh(update: boolean) {
     const values = new URLSearchParams();
-    new FormData(form!).forEach((value, key) => values.set(key, String(value)));
+    new FormData(form!).forEach((value, key) => values.append(key, String(value)));
+    const roles = values.getAll('role');
+    if (roles.length) values.set('role',roles.join(','));
     const params = listParams(values);
     tracks?.(params);
     const oldest = params.get('order') === 'oldest';
@@ -201,7 +203,7 @@ if (view && form) {
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
       const value = params.get(el.name) ?? '';
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
-        el.checked = el.value === (el.name === 'view' && value !== 'tracks' ? '' : value);
+        el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== 'tracks' ? '' : value);
       else {
         el.value = value;
         if (el instanceof HTMLSelectElement && el.selectedIndex < 0) el.selectedIndex = 0;

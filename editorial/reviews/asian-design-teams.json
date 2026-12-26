@@ -1,16 +1,16 @@
 {
   "batch": "asian-design-teams",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "dbe5beddad094356de068959f4baf2bb88263a6a107db6bd316df1b583985335",
-    "zh": "1061111d5bdd5f590fe7123dd32f28d45bbb52b4f3043a2641bf17c60de7d26c",
-    "en": "2725dceaad7617866fb7623a20820f42a812ea12f4ebdbdc9f382e1e246c7228",
+    "facts": "2913c115dc3c21df7a8cba2ad80e8b8a709c343d76c8938326dd73f973901da8",
+    "zh": "71adb631d11b989c025c6842405895e282910d786d441f172a3780d08edeec03",
+    "en": "d071f40c1c80da5441517ff2bb2e8e689becda07e3c567aa2893ab416c615404",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:13.026Z",
+  "reviewedAt": "2026-12-26T13:06:07.420Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -189,7 +189,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "xiangshan-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analogcoder-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "C02 校样 236fdf40。按本次补证与发布委托复核，保留此前各版签核。仅关联工具评论及截止日后补录的 ADC 自述，不推定地域或学籍。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 49–52 · a8168edba6。核对处理器源代码、放大器检查及验证评测、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
 }

@@ -1,16 +1,16 @@
 {
   "batch": "shuttle-expansion",
-  "base": 10,
+  "base": 54,
   "versions": {
-    "facts": "8e18262b587d3eb9c9bef965269f895184c8d57f9692ae95405c13c6e14a1649",
-    "zh": "bf36ce47140359af91b74b70522aa23e8276b03deb2b0d492cf3d9ee3d4a7ec3",
-    "en": "afae8fac478a63fe3b1f87ad5d56ffea257abfe4ccfdc9a847475b53a0271e9d",
+    "facts": "d12396533f176dedd6af6944a8d00e78736cd896418bf3961477d8abcb0ee5e1",
+    "zh": "548f784e54f496deb33ddb688055d8f205f78f435192ce911ee37a593bfe7d3a",
+    "en": "464086c0a8bcc203a4c71f01f1596a1b113ac68afd667c908b96cb71da692423",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:11.427Z",
+  "reviewedAt": "2026-12-26T13:06:07.377Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -129,7 +129,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tinyqv-layer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "A07 校样 1cfde948。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 49–52 · 3806df77fe。核对TinyQV 顶层 RTL、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
 }

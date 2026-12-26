@@ -1,5 +1,5 @@
-import { archive, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
-import { entityKinds, formatDate, href, kinds, nav, topicNames } from './i18n';
+import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
+import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
 import type { Language, Milestone, Project, Report } from '../../../schemas/archive';
 import type { Facet, FilterRow, Section } from './browse';
 
@@ -47,7 +47,7 @@ export function metadata(item: Milestone | Report | Project): FilterRow {
   }
   if (!facets.length)
     facets.push({ year: 'undated', region: 'unknown', topics: [], projects: [], milestone: false });
-  return { text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
+  return { roles: 'name' in item ? profiles.byEntity.get(item.id) : undefined, text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
 }
 
 export function listing(section: Section, lang: Language) {
@@ -60,7 +60,7 @@ export function listing(section: Section, lang: Language) {
       'name' in item
         ? entityKinds[item.kind][lang]
         : 'on' in item
-          ? kinds[item.kind][lang]
+          ? eventLabel(item,lang)
           : formatDate(date, lang);
     return {
       id: item.id,

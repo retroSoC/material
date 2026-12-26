@@ -1,0 +1,61 @@
+# Curated navigation and case notes. Original IDs and signed source records remain authoritative.
+roles:
+  pdk: [sky130, gf180mcu, sg13g2, ics55]
+  eda: [openlane, librelane, yosys, openroad, magic, xschem, ngspice, ghdl, verilator, coriolis, chateda, autochip-flow, analogcoder]
+  ip: [leon, xiangshan, shakti-iris, tinyqv, chip-chat, openrisc, sg13-pll]
+  soc: [tinyqv, dtu-teaching, greyhound, basilisk]
+  shuttle: [tiny-platform, open-mpw, wafer-space]
+  analog: [sg13g2, xschem, ngspice, sg13-pll, analogcoder, tt-sdr]
+  hdl: [spade, ghdl, verilator, rtllm, autochip-flow, openllm-rtl]
+  ai: [chip-chat, rtllm, openllm-rtl, analogcoder, autochip-flow, chateda]
+
+kits:
+  - id: sky130
+    process: SKY130
+    variants: sky130A / sky130B
+    steward: {zh: "Google 与 SkyWater 联合发布，当前维护分工未核实。", en: "Google and SkyWater collaborated on the release. Current maintenance roles are unconfirmed."}
+    scope:
+      zh: "公开套件仍标记为实验性预览。A 为默认变体，B 增加阻变存储层。未注明变体的批次只按工艺族列出。"
+      en: "The public kit is an experimental preview. A is the default and B adds a ReRAM layer. A family label alone does not identify a run’s variant."
+    sources: [sky-preview, openlane-pdk-guide]
+    tools:
+      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档列出 A 和 B 两种配置。", en: "OpenLane 2 documents configurations for both A and B."}}
+    design: dtu-soc
+    evidence: dtu-course-slides
+  - id: gf180mcu
+    process: GF180MCU D
+    variants: gf180mcuA / B / C / D
+    steward: {zh: "Google 与 GlobalFoundries 联合发布，当前维护分工未核实。", en: "Google and GlobalFoundries collaborated on the release. Current maintenance roles are unconfirmed."}
+    scope:
+      zh: "公开版用于试验和初步验证。C 与 D 均为五层金属，D 的顶层更厚。下列批次只匹配 D 版记录。"
+      en: "The public kit targets experiments and initial verification. C and D have five metal layers, with thicker top metal on D. Only records marked D appear below."
+    sources: [gf180-code, openlane-pdk-guide]
+    tools:
+      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档说明 C 和 D 的区别，明确不支持 A 和 B。", en: "OpenLane 2 describes C and D and explicitly excludes A and B."}}
+    design: tinyqv-gf02
+    evidence: tinyqv-layout
+  - id: sg13g2
+    process: IHP SG13G2
+    variants: ihp-sg13g2
+    steward: {zh: "IHP 维护公开仓库。", en: "IHP maintains the public repository."}
+    scope:
+      zh: "SG13G2 处于早期访问阶段。SG13CMOS5L 是独立的预览套件，其批次单独统计。"
+      en: "SG13G2 is in early access. SG13CMOS5L is a separate preview kit and its runs are excluded."
+    sources: [ihp-repo, ihp-tech-folders]
+    tools:
+      - {id: ngspice, source: ihp-tech-folders, detail: {zh: "SG13G2 配置目录含 ngspice 仿真文件。", en: "The SG13G2 tree includes ngspice simulation files."}}
+      - {id: xschem, source: ihp-tech-folders, detail: {zh: "SG13G2 提供 Xschem 配置和器件符号。", en: "SG13G2 includes Xschem settings and device symbols."}}
+    design: greyhound-tapeout
+    evidence: greyhound-fsic
+  - id: ics55
+    process: ICsprout 55 nm
+    variants: ICS55
+    steward: {zh: "浙江创芯与浙江大学集成电路学院研发，ECOS 负责维护和发布。", en: "Developed by ICsprout and Zhejiang University’s School of Integrated Circuits. ECOS maintains and publishes the kit."}
+    scope:
+      zh: "文档列出设计规则、模型和标准单元。可靠性认证尚未完成，禁止商业量产。首次发布月份不能作为文档发布日期。"
+      en: "The documentation covers rules, models and standard cells. Qualification is incomplete and commercial mass production is prohibited. The kit launch month does not date the documentation."
+    sources: [ics55-docs]
+    tools:
+      - {id: yosys, source: ecc-ics-toolchain, detail: {zh: "ECC 提供同时安装 Yosys 和 ICS55 的选项，具体设计使用的工具版本仍需另查。", en: "ECC offers a joint Yosys and ICS55 installation. Check each design for its actual tool versions."}}
+    design: ecos-first-results
+    evidence: ecos-results

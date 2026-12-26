@@ -5883,3 +5883,278 @@
     - fossi-launch
     - fossi-venues
   location: place-fossi-kickoff
+
+- id: rv-vol-one
+  entity: risc-v
+  kind: release
+  on: 2011-05-13
+  topics:
+    - architecture
+  location: place-rv-vol-one
+  title:
+    zh: 伯克利发布 RISC-V 用户级指令集手册
+    en: Berkeley publishes the RISC-V user ISA manual
+  summary:
+    zh: 技术报告 2011-62 记录基础用户级指令集。日期取自报告封面。
+    en: Report 2011-62 documents the base user ISA. The report date marks publication.
+  sources:
+    - rv-manual-2011
+
+- id: rv-vol-two-zero
+  entity: risc-v
+  kind: release
+  on: 2014-05-06
+  topics:
+    - architecture
+  location: place-rv-vol-two-zero
+  title:
+    zh: RISC-V 用户级指令集手册更新至 2.0
+    en: The RISC-V user ISA manual reaches version 2.0
+  summary:
+    zh: 伯克利的第 2014-54 号技术报告列出第一卷的 2.0 版本。
+    en: Berkeley records version 2.0 of Volume I in technical report 2014-54.
+  sources:
+    - rv-manual-2014
+
+- id: rv-free-isa
+  entity: risc-v
+  kind: release
+  on: 2014-08-06
+  topics:
+    - architecture
+  location: place-rv-free-isa
+  title:
+    zh: 伯克利研究者论述开放指令集的意义
+    en: Berkeley researchers make the case for an open ISA
+  summary:
+    zh: Asanović 与 Patterson 在技术报告 2014-146 中以 RISC-V 为例讨论指令集的开放。
+    en: Asanović and Patterson argue for freely available instruction sets using RISC-V as their example in report 2014-146.
+  sources:
+    - rv-case-2014
+
+- id: rv-hot-chips
+  entity: risc-v
+  kind: opening
+  on: 2014-08-10
+  end: 2014-08-12
+  topics:
+    - architecture
+    - community
+  location: place-rv-hot-chips
+  title:
+    zh: RISC-V 团队参加 Hot Chips 26
+    en: The RISC-V team attends Hot Chips 26
+  summary:
+    zh: 团队回顾在美国库比蒂诺与产业界的交流。区间为会议日期。
+    en: The team recalled industry interest at the Cupertino symposium. The dates cover the conference.
+  sources:
+    - rv-fifteen
+    - rv-ten-photos
+
+- id: rv-monterey
+  entity: risc-v
+  kind: opening
+  on: 2015-01
+  topics:
+    - architecture
+    - community
+  location: place-rv-monterey
+  title:
+    zh: 首届 RISC-V 研讨会在蒙特雷举行
+    en: Monterey hosts the first RISC-V workshop
+  summary:
+    zh: 据团队回忆，原本面向学界的活动吸引了来自 40 家公司的参与者。
+    en: The team recalled participants from 40 companies at an event it had expected to draw mostly academics.
+  sources:
+    - rv-ten-photos
+    - rv-fifteen
+
+- id: rv-berkeley
+  entity: risc-v
+  kind: opening
+  on: 2015-06
+  topics:
+    - architecture
+    - community
+  location: place-rv-berkeley
+  title:
+    zh: 第二届 RISC-V 研讨会来到伯克利
+    en: Berkeley hosts the second RISC-V workshop
+  summary:
+    zh: 十周年回顾的照片图注给出届次、城市和月份。
+    en: A photograph in the tenth anniversary retrospective identifies the second meeting, its city and month.
+  sources:
+    - rv-ten-photos
+
+- id: rv-redwood
+  entity: risc-v
+  kind: opening
+  on: 2016-01
+  topics:
+    - architecture
+    - community
+  location: place-rv-redwood
+  title:
+    zh: 甲骨文总部举办第三届 RISC-V 研讨会
+    en: Oracle headquarters hosts the third RISC-V workshop
+  summary:
+    zh: 官方回顾将会场标注为加州 Redwood Shores 的甲骨文总部。
+    en: The anniversary photo caption places the meeting at Oracle headquarters in Redwood Shores, California.
+  sources:
+    - rv-ten-photos
+
+- id: rv-fourth
+  entity: risc-v
+  kind: opening
+  on: 2016-07
+  topics:
+    - architecture
+    - community
+  location: place-rv-fourth
+  title:
+    zh: 第四届 RISC-V 研讨会讨论产业应用
+    en: Industry plans at the fourth RISC-V workshop
+  summary:
+    zh: lowRISC 记录了美国波士顿地区的会议。英伟达在会上介绍以 RISC-V 替换 Falcon 内核的计划。
+    en: lowRISC covered the Boston-area meeting. NVIDIA outlined plans to replace Falcon cores with RISC-V.
+  sources:
+    - rv-w4-notes
+    - rv-fifteen
+
+- id: rv-mountain-view
+  entity: risc-v
+  kind: opening
+  on: 2016-11-29
+  end: 2016-11-30
+  topics:
+    - architecture
+    - community
+  location: place-rv-mountain-view
+  title:
+    zh: 谷歌园区举办第五届 RISC-V 研讨会
+    en: Google hosts the fifth RISC-V workshop
+  summary:
+    zh: lowRISC 首日笔记确认会场在芒廷维尤，会议为期两天。
+    en: The lowRISC day-one account places the two-day meeting at the Quad Campus in Mountain View.
+  sources:
+    - rv-w5-notes
+    - rv-w4-notes
+
+- id: rv-shanghai
+  entity: risc-v
+  kind: opening
+  on: 2017-05-08
+  end: 2017-05-11
+  topics:
+    - architecture
+    - community
+  location: place-rv-shanghai
+  title:
+    zh: 第六届 RISC-V 研讨会在上海举行
+    en: Shanghai hosts the sixth RISC-V workshop
+  summary:
+    zh: 英伟达与上海交通大学联合主办。四天日程包含入门课、技术交流和会员会议。
+    en: NVIDIA and Shanghai Jiao Tong University co-hosted four days of tutorials, technical sessions and member meetings.
+  sources:
+    - rv-w6-record
+
+- id: rv-milpitas
+  entity: risc-v
+  kind: opening
+  on: 2017-11
+  topics:
+    - architecture
+    - community
+  location: place-rv-milpitas
+  title:
+    zh: 西部数据在米尔皮塔斯举办第七届 RISC-V 研讨会
+    en: Western Digital hosts the seventh RISC-V workshop in Milpitas
+  summary:
+    zh: lowRISC 记录了首日的指令集路线图讨论。这里保留会议月份。
+    en: The lowRISC day-one notes cover the ISA roadmap. The event is dated to the month.
+  sources:
+    - rv-w7-notes
+    - rv-w6-record
+
+- id: rv-bcn-partnership
+  entity: risc-v
+  kind: launch
+  on: 2018-05-08
+  topics:
+    - architecture
+    - community
+  location: place-rv-bcn-partnership
+  title:
+    zh: Antmicro 与 Thales 公布 RISC-V 合作
+    en: Antmicro and Thales announce a RISC-V partnership
+  summary:
+    zh: Antmicro 在巴塞罗那研讨会上介绍了采用三模冗余的演示系统。此处采用公告日。
+    en: Antmicro described a triple modular redundancy demonstrator at the Barcelona workshop. The date marks the announcement.
+  sources:
+    - rv-bcn-demo
+
+- id: iris-boot
+  entity: shakti-iris
+  kind: results
+  on: 2025-02-11
+  topics:
+    - processor
+  location: place-iris-boot
+  title:
+    zh: 印度理工学院马德拉斯分校报告 IRIS 成功启动
+    en: IIT Madras reports a successful IRIS boot
+  summary:
+    zh: 校方报道引述 SCL 对 IRIS-LV 处理器的说明。日期为报道日，地点为学校所在地。
+    en: The institute quoted SCL on the IRIS-LV processor. The date marks the report and the country identifies the institute.
+  sources:
+    - iris-boot-report
+    - iitm-address
+    - shakti-chips
+
+- id: umsa-sessions
+  entity: umsa-bootcamp
+  kind: opening
+  on: 2026-09-02
+  end: 2026-09-09
+  topics:
+    - education
+  location: place-umsa-sessions
+  title:
+    zh: 拉巴斯举办 Tiny Tapeout 混合式训练营
+    en: La Paz hosts a hybrid Tiny Tapeout bootcamp
+  summary:
+    zh: IEEE 活动记录列出 9 月 2、4、7、9 日四次课程。课程结束后还有设计环节，未据此认定流片。
+    en: IEEE lists four sessions on September 2, 4, 7 and 9. Design work followed the course. Fabrication remains unconfirmed.
+  sources:
+    - bolivia-bootcamp
+
+- id: coriolis-timing-tests
+  entity: coriolis
+  kind: release
+  on: 2026-12-22
+  topics:
+    - eda
+  title:
+    zh: Coriolis 增加时序表和时钟树测试
+    en: Coriolis adds timing table and clock tree tests
+  summary:
+    zh: 提交 03d27aef 增加 NLDM 读取与时钟树辅助函数的单元测试。日期为提交日。
+    en: Commit 03d27aef adds unit tests for the NLDM reader and clock tree helpers. The date is the commit date.
+  sources:
+    - coriolis-test-change
+
+- id: mpw-1291-listing
+  entity: jaramillo-test-design
+  kind: release
+  on: 2023-02-21
+  topics:
+    - eda
+  title:
+    zh: OpenLane MPW 名录收录测试项目 1291
+    en: The OpenLane MPW register lists test project 1291
+  summary:
+    zh: 目录快照将该项目署名给 Uriel Jaramillo Toral。日期来自目录提交，首次登记和实际流片时间未知。
+    en: The directory snapshot credits Uriel Jaramillo Toral. Its commit dates the record. First registration and fabrication dates remain unknown.
+  sources:
+    - mpw-register-2023
+    - mpw-ci-list

@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs';
+import { profilesFor } from '../site/src/lib/profiles';
+import { profileCopy } from './editorial/batch';
 import { schemaText } from '../schemas/archive';
 import { loadArchive, readWiki, reviewKey } from './archive';
 
 const data = loadArchive();
+profilesFor(data, profileCopy('.'), true);
 const articles = readWiki(data);
 if (readFileSync('schemas/archive.schema.json', 'utf8').replaceAll('\r\n', '\n') !== schemaText()) {
   throw new Error('schemas/archive.schema.json is stale. Run pnpm schema and review the diff.');

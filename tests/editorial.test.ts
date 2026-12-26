@@ -187,7 +187,11 @@ describe('independent versioned releases', () => {
   it('prevents contradictory shared sources and invalidates old approvals after withdrawal', () => {
     const v1 = first('tt01', 'retrosoc', 'yanqihu');
     const state = replay([v1]);
-    expect(state.data.sources).toHaveLength(4);
+    // Both Tiny Tapeout batches share one register. The core snapshot is
+    // independent of the Yanqihu silicon report and must survive with it.
+    expect(state.data.sources.map(s=>s.id).sort()).toEqual([
+      'shuttle-list','tt01-report','tt10-post','xiangshan-docs','xiangshan-layer',
+    ]);
     f.change('data/sources.yaml', 'Tiny Tapeout shuttle register', 'Updated register');
     f.decide('tt01', 'approve', state);
     const changed = issue(v1, candidates(f.root, state, ['tt01'], 'revise shared source'));
@@ -200,6 +204,7 @@ describe('independent versioned releases', () => {
     });
     const after = replay([v1, withdrawal]);
     expect([...after.active.keys()]).toEqual(['yanqihu']);
+    expect(after.data.sources.map(s=>s.id).sort()).toEqual(['xiangshan-docs','xiangshan-layer']);
     expect(() => candidates(f.root, after, ['tt01'], 'reuse')).toThrow('stale review');
   });
 });

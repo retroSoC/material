@@ -1,6 +1,6 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive, participants, shuttles, source } from '../lib/catalog';
+import { archive, profiles, participants, shuttles, source } from '../lib/catalog';
 import { href, nav, formatDate } from '../lib/i18n';
 import { series, processLabel, stageNames } from '../lib/shuttles';
 import EventList from './EventList.astro';
@@ -21,6 +21,7 @@ const {run,host,children,events,reports,metric,sources}=row;
 const projects=archive.entities.filter(p=>events.some(e=>participants(e).includes(p.id)));
 const unknown=zh?'未注明':'Unknown';
 const call=run.call;
+const kit=profiles.kits.find(k=>k.runs.some(r=>r.id===id));
 const stages = stageNames(zh);
 ---
 <article class="detail run-detail">
@@ -45,6 +46,9 @@ const stages = stageNames(zh);
       </dl>
       {run.status==='submitted' && <p class="run-info">{zh?'已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。':'Submission records a design handoff. Fabrication, chip delivery and testing each require separate evidence.'}</p>}
       {run.status==='cancelled' && <p class="run-info">{zh?'此批次已取消。投稿意向不计入实际投稿或完成流片。':'This run was cancelled. Proposals do not count as submissions or completed tapeouts.'}</p>}
+      {kit && <p class="run-info"><a class="run-link" href={href(lang,'wiki/'+kit.id)+'#kit'}>
+        {zh?'工艺套件、工具与设计案例':'Process kit, tools and design cases'} · {run.process} ↗
+      </a></p>}
       {run.processSource && <a class="run-link" href={source(run.processSource).url}>
         {zh?'核对工艺依据':'Check process evidence'} · {source(run.processSource).name[lang]} ↗
       </a>}

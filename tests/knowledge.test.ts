@@ -79,7 +79,10 @@ test('edition 64: 30 answerable and 10 boundary cases per language', () => {
   expect(index.describe(db.entries.get('uoft-two-designs')!, 'en').location).toMatchObject({
     role: 'institution', evidence: [{ id: 'uoft-pair' }, { id: 'toronto-contacts' }],
   });
-  for (const q of ['TT02 最终制造了多少个项目？', 'How many TT02 projects were manufactured?',
+  for (const q of ['When was Yosys 0.72 manufactured?', 'Yosys 0.72 何时制造？',
+    'Was Yosys 0.72 validated on silicon?', 'Yosys 0.72 是否经过硅片实测？',
+    'When did XiangShan become a company?', 'When did Yosys 0.72 disappear?',
+    'TT02 最终制造了多少个项目？', 'How many TT02 projects were manufactured?',
     'TT01 与 TT02 合计有多少投稿项目？', 'How many projects were submitted to TT01 and TT02?',
     'TT03 何时开放投稿？', 'When did TT03 open for submissions?', 'When did TT03 submit designs?',
     'When was the Yosys 0.72 tapeout?', 'When did Yosys 0.72 return?', 'Who is the founder of TT10?', 'TT01 已成功流片多少个项目？',

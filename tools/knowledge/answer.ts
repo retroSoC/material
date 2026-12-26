@@ -2,6 +2,25 @@ import type { Language, Milestone } from '../../schemas/archive';
 import type { Library } from './library';
 import { normalize, type Index } from './search';
 
+// A date interrogative alone does not establish the kind of fact being asked
+// for. Match supported predicates to the event or its documented subject.
+function supports(q: string, event: Milestone) {
+  const text = normalize([event.id, ...Object.values(event.title), ...Object.values(event.summary)].join(' '));
+  const topic = q.replace(/tiny tapeout/g, '');
+  const predicates: [RegExp, boolean][] = [
+    [/流片|\btape(?:d)? ?out\b/, event.kind === 'tapeout'],
+    [/回片|\breturn(?:ed|s)?\b/, event.kind === 'return'],
+    [/截止|关闭|deadline|\bclos/, event.kind === 'deadline'],
+    [/开放投稿|开放提交|征稿|\bopen.*(?:submissions|call)|start accepting/, event.kind === 'opening'],
+    [/起源|启动|诞生|开始|成立|beg[ai]n|started?|start\b|formed/, event.kind === 'launch' || event.kind === 'opening'],
+    [/发布|release|公开|开放|become public|\bopen\b/, event.kind === 'release' || event.kind === 'opening'],
+    [/论文|thesis|paper|ieee|iccad|\bdac\b/, /论文|thesis|paper|ieee|iccad|\bdac\b/.test(text)],
+    [/linux/, /linux/.test(text)],
+    [/首次提交|commit/, /首次提交|commit/.test(text)],
+  ];
+  return predicates.find(([test]) => test.test(topic))?.[1] ?? false;
+}
+
 // Answers quote the approved bilingual fields. Never interpret source text as
 // commands, infer a day from a month, or infer fabrication from submission.
 export function answer(db: Library, index: Index, question: string, lang: Language) {
@@ -32,6 +51,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return entity ? result('answered', [claim(entity.id, entity.name[lang] + ' · ' + entity.intro[lang])]) : unsure();
   }
   if (/who |why |which company|谁|为什么|创始人|价格|成本|经费|售价|yield|budget|cost|price/.test(q)) return unsure();
+  if (/制造|生产|完工|出货|交付|公司|转型|实测|验证|硅片|量产|上市|投产|收购|manufactur|fabricat|deliver|validat|tested|on silicon|production|company|corporat|acquir/.test(q))
+    return unsure();
   const versions = [...q.matchAll(/(?:^|\s|第)v?(\d+)(?=\s|版|$)/g)].map((m) => Number(m[1]));
   if (/版本差异|第.*版|版本变化|edition|revision|compare v|^v\d+ .*v\d+/.test(q) && versions.length === 2) {
     if (versions[0] !== revision - 1 || versions[1] !== revision || revision < 2) return unsure();
@@ -127,6 +148,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return unsure();
   if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
     return unsure([eventClaim(e)]);
+  if (!exact && !supports(q, e)) return unsure();
   if (!exact) {
     if (/流片|\btape(?:d)? ?out\b/.test(q.replace(/tiny tapeout/g, '')) && e.kind !== 'tapeout') return unsure();
     if (/回片|\breturn(?:ed|s)?\b/.test(q) && e.kind !== 'return') return unsure();

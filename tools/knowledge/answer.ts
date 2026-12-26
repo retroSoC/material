@@ -183,9 +183,17 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     const day = db.evidence(n.id, lang)[0].published;
     return day ? result('answered', [claim(n.id, day + ' · ' + n.title[lang])]) : unsure();
   }
+  // A project launch and the start of a later cohort can share a label and
+  // event kind. Require an explicit cohort match before using its date.
+  const asksLaunch = /起源|启动|诞生|开始|成立|beg[ai]n|start|origin|found|formed/.test(q);
+  const cohort = /第[一二三四五六七八九十0-9]+期|(?:first|second|third|fourth|fifth|[0-9]+(?:st|nd|rd|th)?) cohort/.exec(q)?.[0];
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    if (asksLaunch && e.kind === 'launch') {
+      const titles = normalize(e.title.zh + ' ' + e.title.en);
+      if (cohort ? !titles.includes(cohort) : /第[一二三四五六七八九十0-9]+期|\bcohort\b/.test(titles)) return false;
+    }
     return reasons.some((r) => r.startsWith('alias:') || r === 'id' || r === 'title' ||
       (r.startsWith('title:') && /[a-z]/.test(r.slice(6)) && /\d/.test(r.slice(6))));
   });

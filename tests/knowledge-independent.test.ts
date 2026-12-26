@@ -45,6 +45,12 @@ test('independent v68 sample: 14 factual and 6 boundary questions per language',
           .soft(result.claims.find((c) => c.id === id)?.text, question)
           .toContain(lang === 'zh' ? zhValue : enValue);
       }
+      const launch = ask(lang === 'zh' ? '一生一芯何时启动？' : 'When did YSYX begin?');
+      expect(launch.status).toBe('answered');
+      expect(launch.claims[0]).toMatchObject({ id:'ysyx-start', text:expect.stringContaining('2019-08') });
+      const third = ask(lang === 'zh' ? '一生一芯第三期何时启动？' : 'When did the third cohort of YSYX start?');
+      expect(third.status).toBe('answered');
+      expect(third.claims[0]).toMatchObject({ id:'ysyx-third-cohort', text:expect.stringContaining('2021-07-07') });
       for (const [zh, en] of [
         ['ORConf 2012 参会者来自哪个国家？','Where did the ORConf 2012 attendees come from?'],
         ['ORConf 2012 的处理器在哪里生产？','Where was the processor at ORConf 2012 made?'],

@@ -28,7 +28,8 @@ import { writeDataset } from '../dataset/files';
 function render(root: string, stage: string, edition: Edition) {
   if (!edition.active.size) return [];
   const copy = insightCopy(root);
-  if (edition.approvedUI !== interfaceRevision(root, copy)) {
+  const profiles = profileCopy(root);
+  if (edition.approvedUI !== interfaceRevision(root, copy, profiles)) {
     throw new Error('Interface copy has changed since review. Review the interface with a current batch.');
   }
   for (const part of ['site/src', 'site/public/licenses']) {
@@ -51,7 +52,6 @@ function render(root: string, stage: string, edition: Edition) {
       JSON.stringify(siteAddress().origin) +
       ';\n',
   );
-  const profiles = profileCopy(root);
   // Only the server reads these signed labels. It resolves all links against the active edition.
   if (profiles !== null) write(join(stage,'data/profiles.yaml'),profiles);
   const issues = approvedIssues(edition.data, copy ?? '[]');

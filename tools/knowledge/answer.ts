@@ -7,6 +7,19 @@ import { normalize, type Index } from './search';
 function supports(q: string, event: Milestone) {
   const text = normalize([event.id, ...Object.values(event.title), ...Object.values(event.summary)].join(' '));
   const topic = q.replace(/tiny tapeout/g, '');
+  // The broad event kind is a browsing category. An activity start does
+  // not establish a call for submissions. A commit does not date a product.
+  if (event.kind === 'opening' && event.location && !event.shuttle && !event.topics?.includes('fabrication')) {
+    return /(?:训练营|课程|研讨会|会议|bootcamp|workshop|conference)/.test(topic) &&
+      /(?:何时|什么时候|哪年)(?:开始|开幕|举行|举办)$|^when did .+ (?:begin|start)$|^when was .+ held$/.test(topic) &&
+      !/投稿|提交|征稿|开放|报名|注册|发布|submit|submission|registration|release|call for|accept/.test(topic);
+  }
+  if (event.id === 'coriolis-timing-tests' || event.id === 'mpw-1291-listing') {
+    if (/首次|最早|发布|开放|公开|first|earliest|release|public|open/.test(topic)) return false;
+    return event.id === 'coriolis-timing-tests'
+      ? /测试提交|测试.*提交日期|test commit/.test(topic)
+      : /目录提交|名录快照|directory snapshot|register snapshot/.test(topic);
+  }
   const predicates: [RegExp, boolean][] = [
     [/流片|\btape(?:d)? ?out\b/, event.kind === 'tapeout'],
     [/回片|\breturn(?:ed|s)?\b/, event.kind === 'return'],
@@ -208,9 +221,15 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
       return result('answered', [eventClaim(launches[0])]);
     }
   }
+  // A participant label alone cannot distinguish the start of an ISA
+  // from a later meeting or partnership. Require the requested scope.
+  const isaStart = /^(?:risc ?v\s*(?:项目|指令集)?(?:何时|什么时候|哪年)(?:开始|启动|诞生)|when did (?:the )?risc ?v(?: project)? (?:begin|start))$/.test(q);
+  const workshop = /研讨会|workshop/.test(q);
   const ranked = index.rank(question, {}, 'events').filter(({ entry, reasons }) => {
     const e = db.events.get(entry.row.id)!;
     if (run && e.shuttle !== run) return false;
+    if (isaStart && (e.entity !== 'risc-v' || e.kind !== 'launch' || !e.milestone)) return false;
+    if (workshop && !/研讨会|workshop/i.test(e.title.zh + e.title.en)) return false;
     if (asksLaunch && e.kind === 'launch') {
       const titles = normalize(e.title.zh + ' ' + e.title.en);
       if (/第[一二三四五六七八九十0-9]+期|\bcohort\b/.test(titles)) return false;

@@ -1,5 +1,6 @@
 import type { Language, Milestone } from '../../schemas/archive';
 import type { Library } from './library';
+import { comparison } from './comparisons';
 import { normalize, type Index } from './search';
 
 // A date interrogative alone does not establish the kind of fact being asked
@@ -62,6 +63,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  const compared = comparison(db,question,lang);
+  if (compared) return compared;
   // Resolve definitions against complete names and aliases only. Overlapping
   // labels (for instance an organization and a project) require clarification.
   const runs = new Set(q.match(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g));

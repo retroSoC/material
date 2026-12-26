@@ -1,3 +1,5 @@
+import { queries } from '../../site/src/lib/relations';
+import { trace } from '../../site/src/lib/trace';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
@@ -30,6 +32,7 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   check();
   const reader = openDataset(api, revision);
   const data = reader.snapshot();
+  const query = queries(reader.relationshipIndex());
   const delta = revision > 1 ? reader.changes() : undefined;
   check();
   const entries = new Map<string, Entry>();
@@ -85,6 +88,7 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
       (!f.project || e.entity === f.project || e.related?.includes(f.project)) &&
       (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status)));
   }
-  return { revision, data, entries, events, runs, region, check, record, evidence, compare, matches };
+  const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
+  return { revision, data, entries, events, runs, region, check, record, evidence, compare, matches, trail, ...query };
 }
 export type Library = ReturnType<typeof library>;

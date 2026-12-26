@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 73 and 74'
+pnpm knowledge ask en 'Compare editions 74 and 75'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":73,"to":74,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":74,"to":75,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。
@@ -51,11 +51,31 @@ Configure a stdio client with the absolute path to this checkout as its working 
 | get_evidence | id，选填 group | 作者、链接、等级、日期和可用的原文位置 |
 | list_events | 筛选条件 | 按事件起始日期排序，日期精度保持不变 |
 | compare_editions | from、to | 只支持当前相邻版本。新增、直接修改、移除和引用失效分开计数，移除项只返回键 |
+| trace_evidence | ids，1–3 个记录 ID | 当前证据清单、事件时间与版本，合并重复来源。Current evidence and adjacent changes |
+| find_cases | targets，1–12 个目标 ID | 同一案例、同一版本的交集及每条关系的出处。Version-scoped technical links |
+| compare_tapeouts | ids，2–3 个批次 ID | 按 ID 去重，列出工艺、投稿、窗口与阶段限定。Measured runs only, unknowns remain null |
 | ask | question | 状态、带证据的事实、说明和候选 ID。支持项目释义、日期、时间线、投稿项目数和版本差异 |
 
-所有工具可传 lang 和 revision，指定其他版本会报错。search、list_events、compare_editions 使用 offset 和 limit 分页，默认 5 条，最多 20 条。筛选字段为 project、year（四位字符串）、region、status、source。多项事件条件必须在同一事件上成立。报道的 source 是报道出处。region=unknown 表示没有地区依据。项目、原文和地理筛选分别使用稳定 ID、来源 ID、地区代码。
+所有工具可传 lang 和 revision，指定其他版本会报错。search、list_events、find_cases、compare_editions 使用 offset 和 limit 分页，默认 5 条，最多 20 条。筛选字段为 project、year（四位字符串）、region、status、source。多项事件条件必须在同一事件上成立。报道的 source 是报道出处。region=unknown 表示没有地区依据。项目、原文和地理筛选分别使用稳定 ID、来源 ID、地区代码。
 
-All tools accept lang and revision. Search, event listing and edition comparison accept offset and limit (default 5, maximum 20). Search and event filters use a stable project ID, year string, region code, run status and direct source ID. A missing region is unknown. Location roles are distinct. Search reasons identify matched titles, text, aliases and event types.
+All tools accept lang and revision. Search, case lookup, event listing and edition comparison accept offset and limit (default 5, maximum 20). Search and event filters use a stable project ID, year string, region code, run status and direct source ID. A missing region is unknown. Location roles are distinct. Search reasons identify matched titles, text, aliases and event types.
+
+## 从问题追到原文 · From question to source
+
+```powershell
+'{"lang":"zh","targets":["yosys","openroad"]}' | pnpm --silent knowledge find_cases -
+'{"lang":"en","ids":["tt01","tt02","ecos-55-first"]}' | pnpm --silent knowledge compare_tapeouts -
+'{"lang":"zh","ids":["tt01-on-mpw7"]}' | pnpm --silent knowledge trace_evidence -
+pnpm knowledge ask zh '哪些案例同时使用 Yosys 和 OpenROAD？'
+pnpm knowledge ask en 'Compare the processes of TTIHP26b and TTIHP27a.'
+pnpm knowledge ask zh 'TT02 的投稿数与送制设计数有何区别？'
+```
+
+关系求交只读取明确列出的同版关系。批次比较按提交项目指标计数，母批次不贡献第二份项目数。每条阶段记录的 asOf 表示截至该时已有相应证据。回答中的 qualified 需连同限定语展示。版本清单和静态关系索引见[静态接口](dataset.md)。
+
+Case lookup requires direct evidence for all targets within one version of one event. A host contributes no extra submissions. Keep the asOf cutoff, notes and source IDs alongside each stage. Display qualification notes in full. Trace output separates event dates, technical versions, publication dates, batch revisions and the current edition.
+
+[新增 20 对双语问题](../tests/knowledge-phase6.ts)固定第 74 版。每个必要事实都需同时命中记录、值和指定出处。原 40 对及 20 对题目分别保留在第 64、68 版回放。当前包遇到过期的版本比较必须拒绝，不能改用旧快照回答。
 
 ## 证据与限制 · Evidence and limitations
 

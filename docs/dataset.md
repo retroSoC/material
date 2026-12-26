@@ -40,6 +40,16 @@ For an offline subset, copy just the relative paths in the reader’s `reads` ma
 pnpm dataset get events tt01-opens --api .cache/editorial/public/api/v1 --revision 64
 ```
 
+## 关系索引 · Relationship index
+
+第 75 版起，`editions/{revision}/relations.json` 随版本清单一同校验。运行 `pnpm dataset relations` 可读取。七类归档记录保持不变。
+
+- cases 中的每一项对应一个主体、事件及技术版本。edges 中的 target、relation 和 sources 指向明确的技术关系与原始证据。不得合并两个版本或用共同出现代替直接证据。
+- runs 按批次列出状态、工艺、阶段记录、指标与明确的开放或截止事件。只按唯一批次的 metric.value 合计，保留未知值。sources 为引用的原始出处。
+- 旧版清单未列出该文件时，本地读取器从通过核验的快照推导相同结构。已列出的文件若缺失、损坏或与快照矛盾则停止。
+
+The manifest covers the compact relation index. Each case has one subject, event and technical version. Intersect direct targets within that case. Count submitted-project metrics once per run. A missing measurement remains unknown. A missing file advertised by the manifest is an error. Check [the Blit example](blit-example.mjs) for a read-only client.
+
 ## 字段与来源 · Contract and evidence
 
 [档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。中英文文本使用非空 `{zh,en}`。稳定 ID 在全库唯一。

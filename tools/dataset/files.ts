@@ -1,3 +1,4 @@
+import { relations } from '../../site/src/lib/relations';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { languages, type Archive } from '../../schemas/archive';
@@ -58,6 +59,8 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const snapshot = prefix + 'archive.json';
   write(join(api, snapshot), archive);
   files[snapshot] = fingerprint(archive);
+  const links = prefix + 'relations.json';
+  files[links] = save(links, relations(data,revision));
   for (const group of groups) {
     for (const row of data[group]) {
       const key = keyOf(group, row.id);

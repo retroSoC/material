@@ -1,4 +1,5 @@
 ---
+import Trace from './Trace';
 import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
@@ -66,6 +67,7 @@ const Content = story && (await render(story)).Content;
         {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
+      <Trace ids={[id]} {lang}/>
       {silicon && <dl class="facts">
         <div><dt>{zh ? '制造工艺' : 'Process node'}</dt><dd>{silicon.processNm} nm</dd></div>
         <div><dt>{zh ? '主频' : 'Clock speed'}</dt><dd>{silicon.frequencyGHz} GHz</dd></div>

@@ -1,3 +1,4 @@
+import Trace from './Trace';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Language, Milestone } from '../../../schemas/archive';
 import { tapeoutSummary, type RunRecord } from '../../../tools/tapeouts';
@@ -84,6 +85,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
     {ids.length>=2 && <>
       <p>{zh?'阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。':
         'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
+      <Trace key={ids.join(',')} ids={ids} lang={lang}/>
       <dl data-size={ids.length}>
         {field('name',zh?'批次':'Run',({run})=>
           <a href={href(lang,'tapeouts/'+run.id)+'?'+params.toString()}>{run.name} ↗</a>)}

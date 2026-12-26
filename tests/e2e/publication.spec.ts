@@ -140,6 +140,12 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await page.unroute(endpoint);
     await page.goto(host + '/en/events/tt01-opens/');
     await page.locator('#correction summary').click();
+    const trail = page.locator('details[data-trace]');
+    await trail.locator('summary').press('Enter');
+    await expect(trail.locator('[data-trace-record="tt01-opens"]')).toContainText('2022-08-17');
+    await expect(trail.locator('[data-trace-source="tt01-report"]')).toContainText('2022-09-04');
+    await expect(trail.locator('[data-trace-source]')).toHaveCount(2);
+    await trail.locator('summary').press('Space');
     await page.locator('#correct-note').fill('Please check the date.');
     await page.locator('#correct-url').fill('https://example.org/updated');
     await page.locator('#correction form button').click();
@@ -157,12 +163,17 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.change('site/src/lib/illustration.ts', "'TT10'", "'TT10 proposal'");
     f.decide('retrosoc');
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
-    // Only the edition pinned in the correction form changes on this page.
+    // Both the trace and the correction form pin the current edition.
     expect(old).toContain('data-edition="1"');
     expect(old).toContain('tiny-tapeout · v1</small>');
     const updated = old.replace('data-edition="1"', 'data-edition="2"')
-      .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>');
+      .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>')
+      .replace('data-revision="1"', 'data-revision="2"')
+      .replace('<small>v1</small>', '<small>v2</small>');
     expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(updated);
+    await trail.locator('summary').click();
+    await expect(trail).toContainText('Cannot verify');
+    await expect(trail.locator('[data-trace-source]')).toHaveCount(0);
     // The open v1 page may not label a suggestion as v2, even when IDs and URLs still match.
     await page.locator('#correction form button').click();
     await expect(page.locator('#correct-status')).toContainText('Refresh');
@@ -182,6 +193,12 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     }
     expect(manifest().records.filter((id: string) => id === 'shuttle-list')).toHaveLength(1);
 
+    await page.goto(host + '/zh/tapeouts/tt01/');
+    await trail.locator('summary').click();
+    await expect(trail).toContainText('v1 → v2');
+    await expect(trail.locator('[data-trace-record="tt01-projects"]')).toContainText('签核批次 v1');
+    await expect(trail.locator('[data-trace-record="tt01-projects"]')).toContainText('152');
+    await expect(trail.locator('[data-trace-source="tt01-report"]')).toHaveCount(1);
     // Withdrawal of shared evidence must rebuild every derived surface.
     await materialize(f.root, {
       kind: 'withdraw',
@@ -191,6 +208,10 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     });
     expect(manifest().pages.length).toBe(28);
     expect(manifest().revision).toBe(3);
+    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+    await expect(trail).toContainText('无法核实');
+    await expect(trail.locator('a')).toHaveCount(0);
+    expect(read(file('api/v1/editions/3/relations.json'))).not.toContain('tt01');
     await page.goto(host + '/en/resources/');
     await expect(page.locator('#watch-items')).toContainText('Withdrawn');
     await expect(page.locator('#watch-items a')).toHaveCount(0);

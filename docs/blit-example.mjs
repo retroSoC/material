@@ -40,6 +40,24 @@ const event = archive.events.find((row) => report.events.includes(row.id) && row
 assert(event, 'Event unavailable');
 const source = archive.sources.find((row) => row.id === report.source && event.sources.includes(row.id));
 assert(source && source.verification === 'checked', 'Recheck the evidence');
+const path = prefix + 'relations.json';
+if (Object.hasOwn(manifest.files,path)) {
+  const links = await file(path);
+  assert.equal(links.schemaVersion, 1);
+  assert.equal(links.revision, v);
+  const selected = links.cases.filter(item =>
+    ['yosys','openroad','risc-v'].every(target=>item.edges.some(e=>e.target===target)));
+  const lead = selected.find(c=>c.eventId==='basilisk-release');
+  assert(lead, 'Historical Blit lead unavailable in this edition');
+  const refs = new Set(lead.edges.flatMap(e=>e.sources));
+  const citations = links.sources.filter(s=>refs.has(s.id));
+  assert.equal(citations.length,refs.size);
+  for (const ref of citations)
+    assert(archive.sources.some(s=>s.id===ref.id && s.url===ref.url && s.verification==='checked'));
+  await checked('editions.json', {sha256:pin});
+  for(const lang of ['zh','en']) console.log(lead.eventId, lead.version, lead.on,
+    lead.summary[lang], citations.map(s=>s.url).join(' '));
+}
 await checked('editions.json', {sha256:pin});
 console.log('v' + v, 'added', delta.added.length, 'modified', delta.modified.length, 'removed', delta.removed.length);
 for (const lang of ['zh','en']) console.log([

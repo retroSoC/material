@@ -1,0 +1,61 @@
+import type { Archive, Language } from '../../../schemas/archive';
+import { tapeoutSummary } from '../../../tools/tapeouts';
+import { evidenceIndex, reverseIndex } from './evidence';
+
+export function relations(data: Archive, revision: number) {
+  const index=evidenceIndex(data,revision);
+  const cases=index.cases.map(({event,version,edges})=>({
+    eventId:event.id, subject:event.entity, version, on:event.on, end:event.end,
+    shuttle:event.shuttle, summary:event.summary,
+    edges:edges.map(({target,relation,citations})=>({target,relation,sources:citations.map(s=>s.id)})),
+  }));
+  const runs=[...index.runs.values()].map(({run,dates,metric,events})=>({
+    run,dates,metric,window:events.filter(e=>e.kind==='opening'||e.kind==='deadline')
+      .map(({id,kind,on,sources})=>({id,kind,on,sources})),
+  }));
+  const refs=new Set([
+    ...cases.flatMap(c=>c.edges.flatMap(e=>e.sources)),
+    ...runs.flatMap(({run,metric,window})=>[...run.sources,...(metric?.sources??[]),...window.flatMap(e=>e.sources)]),
+  ]);
+  const sources=data.sources.filter(s=>refs.has(s.id)).map(({id,url,grade,name,published})=>({id,url,grade,name,published}));
+  if (sources.length!==refs.size) throw Error('Missing relationship evidence');
+  return {revision,cases,runs,sources};
+}
+
+export type Relations=ReturnType<typeof relations>;
+
+export function queries(index:Relations) {
+  const bySource=new Map(index.sources.map(s=>[s.id,s]));
+  const lookup=reverseIndex(index.cases);
+  const byId=new Map(index.runs.map(r=>[r.run.id,r]));
+  const citation=(ids:string[],lang:Language)=>[...new Set(ids)].map(id=>{
+    const {name,...s}=bySource.get(id)!;
+    return {...s,title:name[lang]};
+  });
+  function findCases(targets:string[],lang:Language) {
+    return lookup.matching(targets).map(({summary,edges,...item})=>({
+      ...item,summary:summary[lang],edges,
+      evidence:citation(edges.flatMap(e=>e.sources),lang),
+    }));
+  }
+  function compareRuns(ids:string[],lang:Language) {
+    const selected=[...new Set(ids)].map(id=>{
+      const item=byId.get(id);
+      if (!item) throw Error('Shuttle unavailable in this edition');
+      return item;
+    });
+    if (selected.length<2 || selected.length>3) throw Error('Choose two or three distinct shuttles');
+    const {measured,submissions}=tapeoutSummary(selected);
+    return {measured,submissions,
+      note:lang==='zh'?'仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。':
+        'Only measured runs count. Stage dates are evidence cutoffs. Unlisted stages remain unknown.',
+      items:selected.map(({run,metric,window})=>({
+        id:run.id,name:run.name,status:run.status,host:run.parent??null,
+        process:run.process??null,processSource:run.processSource??null,call:run.call??null,window,
+        metric:metric??null,progress:(run.progress??[]).map(({note,...s})=>({...s,note:note[lang]})),
+        sources:run.sources,evidence:citation([...run.sources,...(metric?.sources??[]),...window.flatMap(e=>e.sources)],lang),
+      })),
+    };
+  }
+  return {findCases,compareRuns};
+}

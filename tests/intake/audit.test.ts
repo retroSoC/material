@@ -15,6 +15,15 @@ it('uses unique URL samples, keeps misses visible and refuses to overstate small
       ),
     );
   applyBatch(state, 'sample', { rows, holds: [] }, new Date().toISOString());
+  const partial = emptyState();
+  applyBatch(partial, 'sample', { rows: rows.slice(0, 37), holds: [] }, new Date().toISOString());
+  applyBatch(
+    partial,
+    'manual-social',
+    { rows: [{ ...rows[37], feed: 'manual-social' }], holds: [] },
+    new Date().toISOString(),
+  );
+  expect(measure(partial, sample)).toMatchObject({ detected: 37, discoveryGate: 'below-target' });
   expect(measure(state, sample)).toMatchObject({
     detected: 38,
     expected: 40,

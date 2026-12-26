@@ -29,7 +29,8 @@ export function leads(input: unknown) {
     .parse(input)
     .map((item) => {
       const u = new URL(item.url);
-      if (item.url === item.identity) throw Error('Provide a separate identity reference');
+      if (sourceKey(item.url) === sourceKey(item.identity))
+        throw Error('Provide a separate identity reference');
       if (item.channel === 'social') {
         const post = sourceKey(item.url);
         if (!/^(x|linkedin):\d+$/.test(post)) throw Error('Unsupported post URL');
@@ -79,8 +80,16 @@ export function watch(data: Archive, state: State, today: string) {
       .filter((c) => c.status === 'pending')
       .flatMap((c) => {
         const o = c.revisions.at(-1)!;
-        const tokens = (o.title + ' ' + new URL(o.url).pathname).toLowerCase().split(/[^a-z0-9]+/);
-        if (!tokens.includes(run.id) && !tokens.includes(run.name.toLowerCase())) return [];
+        const text = (o.title + ' ' + new URL(o.url).pathname).toLowerCase();
+        const words = (value: string) =>
+          value
+            .toLowerCase()
+            .split(/[^a-z0-9]+/)
+            .filter(Boolean)
+            .join(' ');
+        const haystack = ' ' + words(text) + ' ';
+        if (![run.id, run.name].some((key) => words(key) && haystack.includes(' ' + words(key) + ' ')))
+          return [];
         const action = /cancel|取消/i.test(o.title)
           ? 'check-cancellation'
           : /return|received|回片/i.test(o.title)

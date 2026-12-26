@@ -76,17 +76,20 @@ export function selectEntries(log: Entry[], revision: number, period: Period, un
     if (step.action.kind !== 'publish') continue;
     for (const { snapshot } of step.action.batches) {
       for (const row of [...snapshot.data.news, ...snapshot.data.events]) {
-        const hash = digest(row),
-          previous = seen.get(row.id);
+        // The report date belongs to its source in this historical snapshot.
+        const date =
+          'on' in row ? row.on : snapshot.data.sources.find((ref) => ref.id === row.source)?.published;
+        const hash = digest([row, date ?? null]);
+        const active = current.get(row.id);
+        const previous = seen.get(row.id);
         seen.set(row.id, hash);
         if (
           previous === hash ||
           classify(step.createdAt.slice(0, 10), range) !== 'in' ||
-          !current.has(row.id) ||
-          digest(current.get(row.id)) !== hash
+          !active ||
+          digest([active, ('on' in active ? active.on : articleDay(active.source)) ?? null]) !== hash
         )
           continue;
-        const date = 'on' in row ? row.on : articleDay(row.source);
         if (previous || classify(date, range) === 'past')
           changes.push({ id: row.id, revision: step.sequence, type: previous ? 'correction' : 'backfill' });
       }

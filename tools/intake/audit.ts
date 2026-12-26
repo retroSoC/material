@@ -26,8 +26,9 @@ export function measure(state: State, input: unknown) {
   if (expected.size !== verified.urls.length) throw Error('Duplicate reference in benchmark');
   const found = new Set<string>();
   for (const c of Object.values(state.candidates)) {
+    if (c.feed.startsWith('manual-')) continue;
     for (const o of c.revisions) {
-      if ([o.published, o.updated].some((d) => d && d >= verified.since && d <= verified.until))
+      if (!o.lead && [o.published, o.updated].some((d) => d && d >= verified.since && d <= verified.until))
         found.add(normalize(o.url));
     }
   }

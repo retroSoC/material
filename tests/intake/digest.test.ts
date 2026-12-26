@@ -15,6 +15,9 @@ it('keeps imprecise and unknown dates separate from the reporting window', () =>
 
 it('separates publication dates from late additions and respects withdrawal of the latest release', () => {
   const week = selectEntries(log, 64, 'week', '2026-12-26');
+  expect(week.changes.filter((c) => c.id === 'rvce-course-news')).toEqual([
+    { id: 'rvce-course-news', revision: 43, type: 'correction' },
+  ]);
   expect(week.news.some((n) => n.id === 'yosys-072-news')).toBe(false);
   expect(week.changes.filter((c) => c.id === 'yosys-072-news')).toHaveLength(1);
   const month = selectEntries(log, 64, 'month', '2026-12-31');

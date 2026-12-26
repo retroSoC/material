@@ -109,7 +109,10 @@ else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   const dryRun = values['dry-run'] === true;
   const run = await withState(dir, dryRun, async (state, save) => {
     const until = values.until ?? new Date().toISOString().slice(0, 10);
-    const oldest = [until, ...feeds.map((f) => state.sources[f.id]?.through ?? until)].sort()[0];
+    const enabled = feeds.filter(
+      (f) => f.enabled && (values.resume || (state.sources[f.id]?.failures ?? 0) < f.pauseAfter),
+    );
+    const oldest = [until, ...enabled.map((f) => state.sources[f.id]?.through ?? until)].sort()[0];
     const since = values.since ?? new Date(Date.parse(oldest) - 6 * 86400000).toISOString().slice(0, 10);
     return runCollection(feeds, windowSchema.parse({ since, until }), reader(), state, save, {
       dryRun,

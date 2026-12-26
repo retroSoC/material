@@ -110,13 +110,15 @@ export function prepare(root: string, selection: Batch, requireChecked = true): 
   return selectDraft(root, selection, requireChecked, drafts(root));
 }
 
-// Reuse only the parsed YAML within one synchronous status scan. A later scan
+// Reuse the YAML, glossary and UI fingerprints within one synchronous scan. A later scan
 // and every review or publication must observe the files on disk again.
 export function draftInspector(root: string) {
   let rows: ReadonlyMap<string, Draft> | undefined;
+  let shared: Pick<Snapshot, 'glossary' | 'ui'> | undefined;
   return (selection: Batch) => {
     rows ??= drafts(root);
-    return selectDraft(root, selection, false, rows);
+    shared ??= { glossary: digest(glossary(root)), ui: interfaceRevision(root) };
+    return selectDraft(root, selection, false, rows, shared);
   };
 }
 
@@ -125,6 +127,7 @@ function selectDraft(
   selection: Batch,
   requireChecked: boolean,
   rows: ReadonlyMap<string, Draft>,
+  shared?: Pick<Snapshot, 'glossary' | 'ui'>,
 ): Snapshot {
   const selected = selection.records.map((id) => {
     const item = rows.get(id);
@@ -147,8 +150,8 @@ function selectDraft(
     name: selection.name,
     data,
     wiki,
-    glossary: digest(glossary(root)),
-    ui: interfaceRevision(root),
+    glossary: shared?.glossary ?? digest(glossary(root)),
+    ui: shared?.ui ?? interfaceRevision(root),
   });
   checkSnapshot(snapshot, requireChecked);
   return snapshot;

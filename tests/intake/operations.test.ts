@@ -9,6 +9,9 @@ const feeds = registrySchema.parse(parse(read('editorial/feeds.yaml')));
 it('previews a daily +08:00 tick and a weekly overlap without an installed scheduler', () => {
   const before = schedule(new Date('2026-01-04T23:59:59Z'), [], emptyState(), feeds, false);
   const due = schedule(new Date('2026-01-05T00:00:00Z'), [], emptyState(), feeds, false);
+  const stale = emptyState();
+  stale.sources[feeds[0].id] = { through: '2024-01-01', failures: feeds[0].pauseAfter };
+  expect(schedule(new Date('2026-01-06T00:00:00Z'), [], stale, feeds, false).window.since).toBe('2025-12-31');
   expect(before.reason).toBe('before-window');
   expect(due).toMatchObject({
     reason: 'due',

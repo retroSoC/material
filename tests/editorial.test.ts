@@ -123,6 +123,18 @@ describe('independent versioned releases', () => {
     expect(batchStatus(f.root, f.state(), f.select('tt01')).status).toBe('outdated');
   });
 
+  it('does not carry the UI fingerprint or glossary into a later status scan', () => {
+    const state = replay([first('tt01')]);
+    const scan = () => batchStatuses(f.root, state, [f.select('tt01')])[0].status;
+    expect(scan()).toBe('published');
+    f.change('site/src/lib/illustration.ts', "'TT10'", "'TT10 changed'");
+    expect(scan()).toBe('outdated');
+    f.change('site/src/lib/illustration.ts', "'TT10 changed'", "'TT10'");
+    expect(scan()).toBe('published');
+    f.change('editorial/glossary.yaml', 'Tiny Tapeout', 'Tiny Tapeout revised');
+    expect(scan()).toBe('outdated');
+  }, 30000);
+
   it('isolates invalid batches and rereads YAML after each status scan', () => {
     const state = replay([first('tt01', 'yanqihu')]);
     const list = [f.select('tt01'), f.select('yanqihu')];

@@ -39,7 +39,7 @@ it('keeps the paper checkpoint on an empty daily edition and still rejects malfo
 it('treats an arXiv revision as a new version, not a second work', async () => {
   const f = get('arxiv-architecture');
   const state = emptyState();
-  for (const version of ['v1', 'v2', 'v2']) {
+  for (const version of ['v1', 'v2', 'v2', 'v1']) {
     const batch = await collect(f, period, async () => ({
       text:
         '<feed><entry><title>Design</title><id>oai:arXiv.org:2612.12345' +
@@ -73,11 +73,16 @@ it('preserves attribution and cancelled runs while flagging leads for review', (
   };
   expect(() => leads([{ ...post, author: 'unknown' }])).toThrow();
   expect(() => leads([{ ...post, identity: undefined }])).toThrow();
-  const rows = leads([post]);
+  expect(() => leads([{ ...post, identity: post.url.replace('x.com', 'twitter.com') }])).toThrow('separate');
+  const rows = leads([
+    post,
+    { ...post, url: 'https://x.com/example/status/1234567890123456788', title: 'IHP-2504 deadline' },
+  ]);
   const state = emptyState();
   applyBatch(state, rows[0].feed, { rows, holds: [] }, new Date().toISOString());
   const data = loadArchive();
   const result = watch(data, state, '2027-03-09');
+  expect(result.find((r) => r.id === 'ihp-2504')?.signals.map((s) => s.action)).toEqual(['check-deadline']);
   expect(result.find((r) => r.id === 'tt10')).toMatchObject({
     status: 'cancelled',
     submittedProjects: null,

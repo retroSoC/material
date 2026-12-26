@@ -40,7 +40,9 @@ export function schedule(at: Date, days: Ledger, state: State, feeds: Feed[], st
       state.sources[f.id].through! <= offset(date, -7),
   );
   const earliest = offset(date, weekly ? -29 : -6);
-  const since = [earliest, ...due.map((f) => state.sources[f.id]?.through ?? earliest)].sort()[0];
+  // Report paused feeds, but do not let their stale cursor expand other requests.
+  const runnable = due.filter((f) => (state.sources[f.id]?.failures ?? 0) < f.pauseAfter);
+  const since = [earliest, ...runnable.map((f) => state.sources[f.id]?.through ?? earliest)].sort()[0];
   const missing: string[] = [];
   if (days.length)
     for (let d = days[0].date; d < lastDue; d = offset(d, 1)) {

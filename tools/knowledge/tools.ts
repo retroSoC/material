@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/server';
+import { yearBases } from '../../site/src/lib/event-filter';
 import { languages } from '../../schemas/archive';
 import { slug } from '../editorial/batch';
 import { groupSchema } from '../dataset/contract';
@@ -39,11 +40,18 @@ export function createTools(db: Library) {
       }
     });
   }
-  tool('search', 'Search approved records in Chinese or English. Dates and regions filter events.',
-    z.strictObject({ ...common, ...paging, ...filters, query, group: groupSchema.optional() }),
-    ({ query, lang, group, offset, limit, ...f }) => {
-      const hits = index.rank(query, f, group);
-      return { total: hits.length, items: hits.slice(offset, offset + limit)
+  tool('search', 'Search approved records. For news specify yearBasis: published (source date) or event (legacy default). With group=news and year, query may be omitted.',
+    z.strictObject({ ...common, ...paging, ...filters, query:query.optional(), group: groupSchema.optional(),
+      year:z.union([filters.year.unwrap(),z.literal('undated')]).optional(), yearBasis:z.enum(yearBases).optional() }),
+    ({ query, lang, group, offset, limit, yearBasis='event', ...f }) => {
+      if (yearBasis==='published' && group!=='news') throw Error('Publication year requires group=news');
+      if (f.year==='undated' && group!=='news') throw Error('Undated requires group=news');
+      if (!query && (group!=='news' || !f.year)) throw Error('Provide a query or a news year');
+      const scope={...f,yearBasis};
+      const hits = query ? index.rank(query, scope, group) :
+        [...db.entries.values()].filter(entry=>entry.group==='news' && db.matches(entry,scope))
+          .map(entry=>({entry,reasons:['year:'+yearBasis]}));
+      return { yearBasis, total: hits.length, items: hits.slice(offset, offset + limit)
         .map(({ entry, reasons }) => ({ ...index.describe(entry, lang), reasons })) };
     });
   tool('get_record', 'Read one stable record ID with bilingual fields and batch version.', byId,

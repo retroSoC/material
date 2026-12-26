@@ -1,0 +1,48 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive } from '../lib/catalog';
+import { publicRevision } from '../lib/edition';
+import Icon from './Icon';
+import '../styles/ask.css';
+
+const {lang}=Astro.props as {lang:Language};
+const zh=lang==='zh';
+const examples=[
+  {available:archive.tapeouts.some(t=>t.id==='tt02' && t.progress?.some(p=>p.stage==='submitted')) &&
+    archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:zh?'投稿与送制':'Counting designs',
+    zh:'TT02 的 165 和 164 有何区别？', en:'Why do TT02 counts differ between 165 and 164?'},
+  {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:zh?'技术关系':'Design tools',
+    zh:'哪些案例同时使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?'},
+  {available:archive.tapeouts.some(t=>t.id==='tt10' && t.status==='cancelled'),title:zh?'批次状态':'Shuttle status',
+    zh:'TT10 何时重开？',en:'When will TT10 reopen?'},
+].filter(e=>e.available);
+---
+<section id="ask-view" hidden data-query-revision={publicRevision} aria-label={zh?'向档案提问':'Ask the archive'}>
+  <form class="ask-form" autocomplete="off" method="dialog">
+    <label for="ask-query" class="sr-only">{zh?'输入问题':'Your question'}</label>
+    <textarea id="ask-query" rows="2" maxlength="240" spellcheck="false" required
+      placeholder={zh?'想了解哪个项目、事件或流片批次？':'Ask about a project, event or shuttle…'}></textarea>
+    <div class="ask-actions">
+      <span>{zh?'问题仅在此浏览器中处理':'Questions stay in this browser'}</span>
+      <button type="submit" id="ask-submit">{zh?'查找答案':'Find answer'}<Icon name="arrow" size={16}/></button>
+    </div>
+  </form>
+  <div class="ask-scroll">
+    <div class="ask-feedback" aria-live="polite"></div>
+    <div id="ask-result" hidden>
+      <div class="answer-heading">
+        <strong id="answer-status"></strong>
+        <span id="answer-version"></span>
+        <button type="button" id="answer-language"></button>
+      </div>
+      <div id="answer-body"></div>
+    </div>
+    {examples.length>0 && <div class="ask-samples">
+      <h3>{zh?'试试这些问题':'Try a question'}</h3>
+      {examples.map(e=><button type="button" data-example={e[lang]}>
+        <small>{e.title}</small><span>{e[lang]}</span><Icon name="arrow" size={15}/>
+      </button>)}
+    </div>}
+    <div class="ask-caption">{zh?'根据已审核的双语档案和固定规则回答。请核对每项结论的原文。':'Answers use rules and reviewed records. Check the sources for each claim.'}</div>
+  </div>
+</section>

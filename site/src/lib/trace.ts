@@ -1,11 +1,12 @@
 import type { Archive, Language } from '../../../schemas/archive';
+import { groups } from './record-keys';
 import { evidenceIndex } from './evidence';
 
 type Stamp = { revision: number; updatedAt: string };
 export type Published = Archive & Stamp & {versions: Record<string,Stamp>};
 export type Delta = {from:number; revision:number; added:string[]; modified:string[]; invalidated:string[]; removed:string[]};
 type Row = {group:keyof Archive; id:string; label:string; notes:string[]; batch:Stamp; dates:string[]; versions:string[]; sources:string[]};
-const groups = ['events','entities','news','tapeouts','metrics','geography','sources'] as const;
+
 
 // Expand only evidence relevant to the selection. Never follow arbitrary URLs,
 // use withdrawn bodies or treat a new batch stamp as a factual correction.

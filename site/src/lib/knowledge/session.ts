@@ -1,0 +1,77 @@
+import type { Language } from '../../../../schemas/archive';
+import { readEdition, type Verified } from '../read-edition';
+import { knowledge } from './library';
+import { answer } from './answer';
+import { makeIndex, title } from './search';
+import { href } from '../i18n';
+
+export function buildEngine({data,delta}:Verified) {
+  const db=knowledge(data,delta);
+  const index=makeIndex(db);
+  function recordPath(id:string,lang:Language) {
+    const {group,record:row}=db.record(id);
+    if ('measure' in row) return href(lang,'tapeouts/'+row.shuttle);
+    if (group==='geography') return href(lang,'atlas')+('region' in row && row.region?'?region='+row.region:'');
+    if (group==='sources') return href(lang,'sources')+'#'+id;
+    return href(lang,(group==='entities'?'wiki':group)+'/'+id);
+  }
+  function ask(question:string,lang:Language) {
+    const q=question.trim();
+    if (!q || q.length>240) throw Error('Invalid question length');
+    const result=answer(db,index,q,lang);
+    return {revision:db.revision,...result,claims:result.claims.map(c=>{
+      const entry=db.entries.get(c.id)!;
+      const record=entry.row;
+      // A technical edge can cite just a source file. Only attach a date
+      // when this answer also carries the evidence for the dated record.
+      const refs=new Set(c.evidence.map(ref=>ref.id));
+      const date='on' in record && record.sources.every(id=>refs.has(id))
+        ? record.on+(record.end?' – '+record.end:'')
+        : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
+      const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang==='zh'?' · 投稿指标':' · Submissions'):
+        title(entry,lang);
+      return {...c,path:recordPath(c.id,lang),date,group:entry.group,name};
+    })};
+  }
+  return {ask};
+}
+export type Answer = ReturnType<ReturnType<typeof buildEngine>['ask']>;
+
+// A session owns at most one verified snapshot and one in-flight read.
+// Neither prompts nor results are cached. Each subsequent question checks
+// the root again, and a failed check evicts all in-memory edition data.
+export function createSession(revision:number) {
+  type Ready={snapshot:Verified; engine:ReturnType<typeof buildEngine>};
+  let ready:Ready|undefined;
+  let pending:Promise<Ready>|undefined;
+  let current:AbortController|undefined;
+  function clear() {
+    current?.abort();
+    current=undefined;
+    pending=undefined;
+    ready=undefined;
+  }
+  function prepare() {
+    if (pending) return pending;
+    const ctrl=new AbortController();
+    current=ctrl;
+    const timer=setTimeout(()=>ctrl.abort(),15000);
+    pending=readEdition(revision,ctrl.signal,ready?.snapshot).then(snapshot=>{
+      if (ctrl.signal.aborted || current!==ctrl) throw Error('Cancelled');
+      return ready ??= {snapshot,engine:buildEngine(snapshot)};
+    }).catch(error=>{
+      if(current===ctrl) clear();
+      throw error;
+    }).finally(()=>{
+      clearTimeout(timer);
+      if(current===ctrl) pending=undefined;
+    });
+    return pending;
+  }
+  async function ask(question:string,lang:Language) {
+    const verified=await prepare();
+    if (ready!==verified) throw Error('Cancelled');
+    return verified.engine.ask(question,lang);
+  }
+  return {ask,clear};
+}

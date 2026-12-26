@@ -1,3 +1,4 @@
+import { sourceIds } from '../../site/src/lib/record-keys';
 import { z } from 'zod';
 import { archiveSchema, type Archive } from '../../schemas/archive';
 import { digest, groups, slug, snapshotSchema } from '../editorial/batch';
@@ -13,8 +14,7 @@ export const keyOf = (group: Group, id: string): Key => `${group}/${slug.parse(i
 
 export const stamp = z.strictObject({ revision: z.int().positive(), updatedAt: z.iso.datetime({ offset: true }) });
 export const wikiText = snapshotSchema.shape.wiki.valueType;
-export const sourceIds = (row: Row) =>
-  'sources' in row ? row.sources : 'source' in row ? [row.source] : [row.id];
+export { sourceIds } from '../../site/src/lib/record-keys';
 
 // Embedded disclosure, silicon and call evidence must already occur in sources
 // (validateArchive). Geography.region is a code, not another archive ID.

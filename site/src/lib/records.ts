@@ -1,3 +1,4 @@
+import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
 import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
 import type { Language, Milestone, Project, Report } from '../../../schemas/archive';
@@ -14,13 +15,7 @@ export function location(event: Milestone) {
 
 function facet(event: Milestone): Facet {
   const place = location(event);
-  return {
-    year: event.on.slice(0, 4),
-    topics: event.topics ?? [],
-    projects: participants(event).filter((id) => project(id).kind === 'project'),
-    region: place?.region ?? place?.id ?? 'unknown',
-    milestone: event.milestone ?? false,
-  };
+  return eventFacet(event, place?.region ?? place?.id ?? 'unknown');
 }
 
 export function metadata(item: Milestone | Report | Project): FilterRow {
@@ -33,7 +28,7 @@ export function metadata(item: Milestone | Report | Project): FilterRow {
   if ('events' in item) {
     const ref = source(item.source);
     labels.push(ref.author, ...Object.values(ref.name));
-    for (const f of facets) f.year = ref.published?.slice(0, 4) ?? 'undated';
+    for (const f of facets) f.publishedYear = ref.published?.slice(0, 4) ?? 'undated';
   }
   if (!('name' in item)) {
     for (const id of new Set(related.flatMap(participants))) {

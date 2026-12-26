@@ -2,30 +2,43 @@
 import type { Language } from '../../../schemas/archive';
 import {base,href} from '../lib/i18n';
 import {published} from '../lib/edition';
+import Ask from './Ask.astro';
 import Icon from './Icon';
 const {lang}=Astro.props as {lang:Language};
 const zh=lang==='zh';
 ---
-<button type="button" class="launch-search" aria-label={zh?'搜索全站':'Search archive'} aria-haspopup="dialog" aria-controls="lookup">
-  <Icon name="search" size={17}/><span>{zh?'搜索档案':'Search archive'}</span><kbd>/</kbd>
+<button type="button" class="launch-search" aria-label={zh?'搜索全站或提问':'Search archive or ask a question'} aria-haspopup="dialog" aria-controls="lookup">
+  <Icon name="search" size={17}/><span>{zh?'搜索 / 提问':'Search / Ask'}</span><kbd>/</kbd>
 </button>
-<dialog id="lookup" aria-labelledby="lookup-title" data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
+<dialog id="lookup" aria-label={zh?'搜索与提问':'Search and ask'} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
+  <div class="lookup-modes">
+    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view"><Icon name="search" size={16}/>{zh?'搜索':'Search'}</button>
+    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view"><Icon name="book" size={16}/>{zh?'提问':'Ask'}</button>
+    <button id="lookup-close" type="button" aria-label={zh?'关闭':'Close'}><Icon name="close" size={18}/></button>
+  </div>
+  <div id="search-view">
   <form method="dialog" class="search-input">
     <Icon name="search" size={21}/>
-    <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站':'Search archive'}</label>
+    <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站或提问':'Search archive or ask a question'}</label>
     <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={zh?'搜索项目、别名、新闻和历史事件':'Search names, aliases, news and events'}/>
-    <button aria-label={zh?'关闭搜索':'Close search'}><Icon name="close"/></button>
   </form>
   <p role="status" aria-live="polite"></p>
   <ul></ul>
   <div class="shortcut">{zh?'↑ ↓ 选择　Enter 打开　Esc 关闭':'↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
+  </div>
+  <Ask {lang}/>
 </dialog>
 <script>
+  import {setupAsk} from '../lib/ask-panel';
   import {fold} from '../lib/browse';
   type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[]};
   const launch=document.querySelector<HTMLButtonElement>('.launch-search')!;
   const panel=document.querySelector<HTMLDialogElement>('#lookup')!;
-  const input=panel.querySelector('input')!;
+  const input=panel.querySelector<HTMLInputElement>('#lookup-query')!;
+  const searchView=panel.querySelector<HTMLElement>('#search-view')!;
+  const searchMode=panel.querySelector<HTMLButtonElement>('#search-mode')!;
+  const askMode=panel.querySelector<HTMLButtonElement>('#ask-mode')!;
+  const ask=setupAsk(panel);
   const list=panel.querySelector('ul')!;
   const status=panel.querySelector('p')!;
   const zh=document.documentElement.lang==='zh';
@@ -51,7 +64,7 @@ const zh=lang==='zh';
     }
   }
   function draw() {
-    if(!entries)return;
+    if(!entries || searchView.hidden || !panel.open)return;
     const token=++generation;
     delete status.dataset.engine;
     window.clearTimeout(timer);
@@ -101,15 +114,35 @@ const zh=lang==='zh';
       status.textContent=zh?'搜索暂不可用，请关闭后重试。':'Search unavailable. Close and reopen to retry.';
     } finally {loading=undefined}
   }
-  function show(){
-    input.value='';
-    panel.showModal();input.focus();
+  function switchMode(asking:boolean) {
+    ++generation;
+    window.clearTimeout(timer);
+    searchMode.setAttribute('aria-pressed',String(!asking));
+    askMode.setAttribute('aria-pressed',String(asking));
+    searchView.hidden=asking;
+    ask.show(asking);
+    if (asking) return;
+    input.focus();
     if(entries)draw();
     else loading??=load();
   }
+  function show(){
+    input.value='';
+    panel.showModal();
+    switchMode(false);
+  }
+  searchMode.onclick=()=>switchMode(false);
+  askMode.onclick=()=>switchMode(true);
+  panel.querySelector<HTMLButtonElement>('#lookup-close')!.onclick=()=>panel.close();
+  panel.querySelector('form')!.addEventListener('submit',e=>e.preventDefault());
   launch.addEventListener('click',show);
   panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
-  panel.addEventListener('close',()=>launch.focus({preventScroll:true}));
+  panel.addEventListener('close',()=>{
+    ++generation;
+    window.clearTimeout(timer);
+    ask.show(false);
+    launch.focus({preventScroll:true});
+  });
   input.addEventListener('input',draw);
   document.addEventListener('keydown',async e=>{
     if(e.isComposing)return;
@@ -119,11 +152,12 @@ const zh=lang==='zh';
       return;
     }
     if(e.key==='Escape') {e.preventDefault();panel.close();return;}
-    if(e.key==='Enter'&&e.target===input){e.preventDefault();await loading;if(panel.open) list.querySelector('a')?.click()}
+    if(searchView.hidden)return;
+    if(e.key==='Enter'&&e.target===input){e.preventDefault();await loading;if(panel.open&&!searchView.hidden) list.querySelector('a')?.click()}
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault();
       await loading;
-      if(!panel.open)return;
+      if(!panel.open||searchView.hidden)return;
       const links=Array.from(list.querySelectorAll('a'));
       const next=links.indexOf(document.activeElement as HTMLAnchorElement)+(e.key==='ArrowDown'?1:-1);
       (next<0 ? input : links[next]??input).focus();

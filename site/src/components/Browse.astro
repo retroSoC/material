@@ -16,7 +16,7 @@ const zh=lang==='zh';
 const timeline=section==='timeline', wiki=section==='wiki', news=section==='news';
 const items=listing(section,lang);
 const facets=items.flatMap(row=>row.meta.facets);
-const years=[...new Set(facets.map(f=>f.year))].sort().reverse();
+const years=[...new Set(facets.flatMap(f=>f.publishedYear?[f.year,f.publishedYear]:[f.year]))].sort().reverse();
 const projects=archive.entities.filter(p=>p.kind==='project'&&facets.some(f=>f.projects.includes(p.id)));
 const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
 const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
@@ -36,6 +36,15 @@ const descriptions={
 .role-options input:checked+span{background:#135842;color:white;border-color:#135842}
 .role-options input:focus-visible+span{outline:3px solid #278463;outline-offset:2px}
 .record-meta .role-tag{color:var(--green);font-weight:700}
+.date-basis{display:inline-flex;gap:3px;border:1px solid var(--border);border-radius:10px;padding:3px;margin:0 0 14px;background:var(--wash)}
+.date-basis label{position:relative}
+.date-basis input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.date-basis span{display:block;padding:7px 13px;border-radius:7px;font-weight:700;font-size:13px;color:var(--text)}
+.date-basis :checked+span{background:var(--green);color:white}
+.date-basis :focus-visible+span{outline:3px solid #39a985;outline-offset:2px}
+.news .record-top{overflow-wrap:anywhere}
+.event-dates{font-size:12px;font-weight:500}
+@media(max-width:480px){.date-basis span{padding:7px 9px}}
 </style>
 <div class="browse" data-section={section}>
   <header class="page-heading">
@@ -65,6 +74,11 @@ const descriptions={
       <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
       {roleKeys.filter(role=>items.some(i=>i.meta.roles?.includes(role))).map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
+    </fieldset>}
+    {news && <fieldset class="date-basis">
+      <legend class="sr-only">{zh?'年份依据':'Year basis'}</legend>
+      <label><input type="radio" name="yearBasis" value="published" checked/><span>{zh?'按报道年':'Publication year'}</span></label>
+      <label><input type="radio" name="yearBasis" value="event"/><span>{zh?'按事件年':'Event year'}</span></label>
     </fieldset>}
     <div class="filter-row">
       <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>
@@ -123,7 +137,9 @@ const descriptions={
               {timeline && 'on' in item && <div class="event-date"><EventDate on={item.on} end={item.end} {lang} timeline/></div>}
               <div class="record-copy">
                 {!wiki && <div class="record-top">
-                  {news?<><time datetime={date}>{label}</time><i></i><span>{ref.author}</span></>:
+                  {news?<><time datetime={date}>{date?(zh?'报道 · ':'Published · ')+date:label}</time>
+                    <span class="event-dates">{zh?'事件 · ':'Event · '}{[...new Set(linked.map(e=>e.on+(e.end?' – '+e.end:'')))].join(' / ')}</span>
+                    <span>{ref.author}</span></>:
                     <><span class="tag">{label}</span><span>{project(linked[0].entity).name[lang]}</span></>}
                   {timeline&&linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
                 </div>}

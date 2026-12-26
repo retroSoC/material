@@ -48,7 +48,7 @@ The v63→64 delta has three records for one story. The v64→65 and v65→66 de
 Use the current edition for a retrospective June 2024 Blit brief. The example verifies the manifest and traces the Basilisk milestone to a version-specific tool chain and its paper.
 
 ```powershell
-pnpm intake digest --period blit --revision 78 --until 2024-06-30 --dry-run
+pnpm intake digest --period blit --revision 79 --until 2024-06-30 --dry-run
 node docs/blit-example.mjs
 '{"lang":"en","targets":["yosys","openroad","risc-v"]}' | pnpm --silent knowledge find_cases -
 ```
@@ -60,7 +60,7 @@ pnpm knowledge get_record zh yosys-072-news
 pnpm knowledge get_record en yosys-072-release
 pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask en 'When was Yosys 0.72 released?'
-pnpm intake digest --period blit --revision 78 --until 2026-12-31 --dry-run
+pnpm intake digest --period blit --revision 79 --until 2026-12-31 --dry-run
 ```
 
 以 Yosys 为例。报道的 events 指向 yosys-072-release，事件的 sources 与报道的 source 共同指向 yosys-072-source。对照 [YosysHQ 发布说明](https://github.com/YosysHQ/yosys/releases/tag/v0.72)核对版本、日期和命令拼写。Blit 可以提出“prep 的新选项如何影响形式验证前的设计展开？”这个问题。性能提升需要另找测试证据。样例展示追溯方法，不保证该篇自动入选当月前五。演练用完整月份，实际使用时调整版本和截止日。

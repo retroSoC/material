@@ -3,6 +3,7 @@ import { readEdition, type Verified } from '../read-edition';
 import { knowledge } from './library';
 import { answer } from './answer';
 import { makeIndex, title } from './search';
+import { suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
 export function buildEngine({data,delta}:Verified) {
@@ -19,7 +20,17 @@ export function buildEngine({data,delta}:Verified) {
     const q=question.trim();
     if (!q || q.length>240) throw Error('Invalid question length');
     const result=answer(db,index,q,lang);
-    return {revision:db.revision,...result,claims:result.claims.map(c=>{
+    const links:ReadingLink[]=[];
+    if ('selection' in result && result.selection) {
+      const {key,ids}=result.selection;
+      const tech=key==='uses';
+      links.push({kind:'selection',
+        path:href(lang,tech?'landscape':'tapeouts')+'?'+key+'='+ids.join(',')+(tech?'#technical-links':''),
+        label:tech?(lang==='zh'?'查看技术交集':'View matching cases'):(lang==='zh'?'对比所选批次':'Compare these runs')});
+    } else if (result.status!=='insufficient' && !('comparison' in result)) {
+      links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
+    }
+    return {revision:db.revision,...result,claims:result.claims.map((c,i)=>{
       const entry=db.entries.get(c.id)!;
       const record=entry.row;
       // A technical edge can cite just a source file. Only attach a date
@@ -30,7 +41,7 @@ export function buildEngine({data,delta}:Verified) {
         : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
       const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang==='zh'?' · 投稿指标':' · Submissions'):
         title(entry,lang);
-      return {...c,path:recordPath(c.id,lang),date,group:entry.group,name};
+      return {...c,links:i===0?links:[],path:recordPath(c.id,lang),date,group:entry.group,name};
     })};
   }
   return {ask};

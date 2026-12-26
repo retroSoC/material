@@ -41,6 +41,13 @@ function render(result:Answer, lang:Language) {
     note.append(link(base+'/'+path,known+' / '+total));
     fragment.append(note);
   }
+  for (const option of result.claims[0]?.links ?? []) {
+    const label=option.kind==='preview' ? (zh?'预览关注 · ':'Preview subscription · ')+option.label : option.label;
+    const action=link(option.path,label);
+    action.className='answer-option';
+    action.dataset.action=option.kind;
+    fragment.append(action);
+  }
   for (const claim of result.claims) {
     const article=element('article','','answer-claim');
     article.dataset.claim=claim.id;

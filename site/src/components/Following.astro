@@ -32,6 +32,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     </label>
     <button class="save" type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
   </form>
+  <p id="watch-preview" aria-live="polite" hidden></p>
   <div id="watch-rules"></div>
   <div class="watch-bar">
     <span id="watch-summary" role="status"></span>
@@ -55,6 +56,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   .watch-heading {justify-content:space-between}
   small {font:500 12px/1.6 var(--mono);color:var(--green)}
   p {margin:10px 0 20px;color:var(--muted);line-height:1.75;font-size:15px}
+  #watch-preview {margin:12px 0 16px;padding-left:12px;border-left:3px solid var(--green);font-size:14px;color:var(--text)}
   form {display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
   label {min-width:0;font-size:13px;font-weight:700}
   select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:6px;font-size:14px}

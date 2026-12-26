@@ -35,7 +35,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       }
     }
     const cases=db.findCases([...requested.keys()],lang);
-    return done(cases.flatMap(item=>{
+    const result=done(cases.flatMap(item=>{
       const edges=item.edges.filter(e=>requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
@@ -46,6 +46,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       });
       return [claim(item.eventId,[item.version,...links].join(' · '),edges.flatMap(e=>e.sources))];
     }));
+    return result.claims.length ? {...result,selection:{key:'uses' as const,ids:[...requested.keys()]}} : result;
   }
 
   const runs=q.match(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g)??[];
@@ -57,9 +58,10 @@ export function comparison(db: Library, question: string, lang: Language) {
     if ((!metric&&!process) || new Set(runs).size!==runs.length || runs.some(id=>!db.runs.has(id))) return done([]);
     const {items}=db.compareRuns(runs,lang);
     if(items.some(r=>metric?!r.metric:!r.process)) return done([]);
-    return done(items.map(row=>metric?
+    const result=done(items.map(row=>metric?
       claim(row.metric!.id,row.name+(zh?' 投稿项目 · ':' submissions · ')+row.metric!.value):
       claim(row.id,row.name+' · '+row.process,row.processSource?[row.processSource]:row.sources)));
+    return result.claims.length ? {...result,selection:{key:'compare' as const,ids:runs}} : result;
   }
   if (runs.length===1) {
     const id=runs[0];

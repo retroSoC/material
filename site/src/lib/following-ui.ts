@@ -1,3 +1,4 @@
+import { readOffer } from './follow-links';
 import { base, href } from './i18n';
 import { advance, emptyUpdates, matches, parseRules, ruleKey, type Baseline, type Item, type Rule } from './follows';
 
@@ -11,6 +12,14 @@ export function startFollowing() {
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
   const project = get<HTMLSelectElement>('project');
   const topic = get<HTMLSelectElement>('topic');
+  const preview = get('preview');
+  const offer = readOffer(new URLSearchParams(location.search),
+    [...project.options].map(o=>o.value), [...topic.options].map(o=>o.value));
+  let invalid=offer===null;
+  if (offer) {
+    project.value=offer.project;
+    topic.value=offer.topic;
+  }
   const sync = get('sync');
   const summary = get('summary');
   const file = get<HTMLInputElement>('file');
@@ -69,6 +78,32 @@ export function startFollowing() {
   function label(select: HTMLSelectElement, value: string) {
     return [...select.options].find((o) => o.value === value)?.text ?? value;
   }
+  function showPreview() {
+    const rule = {project:project.value,topic:topic.value};
+    preview.hidden=!invalid && !rule.project && !rule.topic;
+    if (invalid) preview.textContent = zh?'链接中的组合无效或已撤回。请重新选择。':
+      'This selection is invalid or withdrawn. Choose again.';
+    else if (!ready) preview.textContent=zh?'等待核对版本。':'Waiting for edition verification.';
+    else if (!preview.hidden) {
+      const scope=[rule.project && label(project,rule.project),rule.topic && label(topic,rule.topic)].filter(Boolean).join(' · ');
+      const count=items.filter(i=>matches(i,[rule])).length;
+      const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
+      preview.textContent=zh ? scope+' · '+count+' 条动态。'+(saved?'已关注。':'点击“添加关注”后生效。') :
+        scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
+    }
+    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid;
+  }
+  for (const input of [project,topic]) input.addEventListener('change',()=>{
+    invalid=false;
+    showPreview();
+    const url=new URL(location.href);
+    url.search='';
+    if (project.value) url.searchParams.set('project',project.value);
+    if (topic.value) url.searchParams.set('topic',topic.value);
+    url.hash='following';
+    history.replaceState(null,'',url);
+    window.dispatchEvent(new Event('archivechange'));
+  });
   function draw() {
     get('rules').replaceChildren();
     for (const r of rules) {
@@ -80,7 +115,7 @@ export function startFollowing() {
       button.onclick = () => change(rules.filter((x) => ruleKey(x) !== ruleKey(r)));
       get('rules').append(button);
     }
-    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready;
+    showPreview();
     get<HTMLButtonElement>('import').disabled = !ready;
     for (const id of ['export','clear']) get<HTMLButtonElement>(id).disabled = !rules.length;
     list.replaceChildren();
@@ -153,6 +188,7 @@ export function startFollowing() {
   }
   get('form').onsubmit = (e) => {
     e.preventDefault();
+    if (invalid || !ready) return;
     const rule = { project: project.value, topic: topic.value };
     if (!rule.project && !rule.topic) {
       summary.textContent = zh?'请选择项目或技术分类。':'Choose a project or topic.';

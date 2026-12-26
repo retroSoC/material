@@ -3,7 +3,7 @@ export type { Facet } from './event-filter';
 
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis'] as const;
+export const filters = ['year', 'project', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface FilterRow {
@@ -43,6 +43,10 @@ export function listParams(raw: URLSearchParams) {
   const clean = new URLSearchParams();
   for (const name of filters) {
     const value = raw.get(name);
+    if (name==='trail') {
+      if (value && ['origins','community','china'].includes(value)) clean.set(name,value);
+      continue;
+    }
     if (name==='yearBasis') {
       // The publication default stays implicit in existing shared URLs.
       if (value==='event') clean.set(name, value);

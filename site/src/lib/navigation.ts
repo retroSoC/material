@@ -1,3 +1,4 @@
+import { setupCoverage } from './coverage';
 import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
 import { selection } from './selections';
@@ -56,7 +57,23 @@ function linkContext() {
     }
     return;
   }
+  if (document.querySelector('#following') && searchParams.size) {
+    const next=new URL(peer);
+    // A malformed or repeated condition must stay invalid across translation.
+    for (const [key,value] of searchParams)
+      if (key==='project' || key==='topic') next.searchParams.append(key,value);
+      else next.searchParams.set('invalid','1');
+    next.hash='following';
+    language.href=next.href;
+    return;
+  }
   const query = listParams(searchParams);
+  const guides = view?.querySelectorAll<HTMLDetailsElement>('[data-trail]');
+  if (guides?.length) {
+    const open=[...guides].find(g=>g.open);
+    if (open) query.set('trail',open.dataset.trail!);
+    else query.delete('trail');
+  }
   const from = searchParams.get('from');
   const anchor = searchParams.get('at');
   const retain = details && allowed(from);
@@ -80,13 +97,18 @@ function linkContext() {
   if (!view && !retain) return;
   const area = view ?? details!;
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
-    '.record, .event-row, .report-list a, .projects a, .source-list-link',
+    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, [data-stop]',
   )) {
     const target = new URL(link.href);
     const params = new URLSearchParams(query);
-    if (view && params.size) {
+    if (view && link.dataset.stop) {
+      params.set('trail',link.dataset.stop);
+      params.set('from','timeline');
+      params.set('at',link.id.slice(6));
+    } else if (view && params.size) {
       params.set('from', view.dataset.section!);
-      params.set('at', link.closest<HTMLElement>('[data-entry]')!.dataset.entry!);
+      const group=link.closest<HTMLElement>('[data-coverage]');
+      params.set('at', group ? 'coverage-'+group.dataset.coverage : link.closest<HTMLElement>('[data-entry]')!.dataset.entry!);
     }
     target.search = params.toString();
     link.href = target.href;
@@ -114,6 +136,19 @@ if (view && form) {
   const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
   more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
 
+  const coverage = setupCoverage(view,entries,lang);
+  const guides = [...view.querySelectorAll<HTMLDetailsElement>('[data-trail]')];
+  for (const guide of guides) guide.addEventListener('toggle',()=>{
+    if (guide.open) for (const other of guides) if (guide!==other) other.open=false;
+    const url=new URL(location.href);
+    const trail=guides.find(g=>g.open)?.dataset.trail;
+    if (trail=== (url.searchParams.get('trail') ?? undefined)) return;
+    if (trail) url.searchParams.set('trail',trail);
+    else url.searchParams.delete('trail');
+    url.hash='';
+    history.replaceState(null,'',url);
+    linkContext();
+  });
   const tracks = setupTracks(form, entries.map(entry => entry.meta), () => refresh(true));
 
   function refresh(update: boolean) {
@@ -122,6 +157,8 @@ if (view && form) {
     const roles = values.getAll('role');
     if (roles.length) values.set('role',roles.join(','));
     const params = listParams(values);
+    const trail=guides.find(g=>g.open)?.dataset.trail;
+    if (trail) params.set('trail',trail);
     tracks?.(params);
     const oldest = params.get('order') === 'oldest';
     let count = 0;
@@ -157,12 +194,17 @@ if (view && form) {
           const link = view!.querySelector<HTMLElement>('[data-year="' + group.dataset.period + '"]')!;
           link.parentElement!.append(link);
         });
-    empty.hidden = !!count;
-    results.hidden = !count;
-    form!.querySelector('[data-count]')!.textContent = zh
+    const summary=coverage?.(params);
+    const grouped=summary!==undefined;
+    view!.querySelector<HTMLElement>('[data-list-summary]')!.hidden=grouped;
+    const description=view!.querySelector<HTMLElement>('[data-group-summary]');
+    if (description) description.hidden=!grouped;
+    empty.hidden = grouped ? !view!.querySelector<HTMLElement>('.coverage')!.hidden : !!count;
+    results.hidden = grouped || !count;
+    form!.querySelector('[data-count]')!.textContent = summary ?? (zh
       ? '共 ' + count + ' 条记录'
-      : count + (count === 1 ? ' result' : ' results');
-    form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view');
+      : count + (count === 1 ? ' result' : ' results'));
+    form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view' && key !== 'trail');
     const chips = form!.querySelector<HTMLElement>('.active-filters')!;
     chips.replaceChildren();
     for (const input of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
@@ -200,10 +242,12 @@ if (view && form) {
 
   function restore() {
     const params = listParams(new URLSearchParams(location.search));
+    for(const g of guides) g.open=g.dataset.trail===params.get('trail');
+    const alternate = coverage ? 'events' : 'tracks';
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
       const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
-        el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== 'tracks' ? '' : value);
+        el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== alternate ? '' : value);
       else {
         el.value = value;
         if (el instanceof HTMLSelectElement && el.selectedIndex < 0) el.selectedIndex = 0;
@@ -211,7 +255,7 @@ if (view && form) {
     }
     refresh(false);
     const id = location.hash.slice(1);
-    if (id.startsWith('entry-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
+    if (id.startsWith('entry-') || id.startsWith('guide-') || id.startsWith('year-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
   }
   form.addEventListener('input', () => refresh(true));
   form.addEventListener('submit', (e) => {

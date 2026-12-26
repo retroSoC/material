@@ -384,8 +384,12 @@ test('published search, subscription scopes and language links agree on the proj
       await expect(answer).toContainText('152');
       await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+lang+'/tapeouts/tt01/');
       await expect(answer.locator('[data-evidence=tt01-report] a')).toHaveAttribute('href',/tt01-launch/);
+      const subscription=page.locator('#answer-body [data-action=preview][href*="topic=fabrication"]');
+      const target='/resources/?project=tiny-tapeout&topic=fabrication#following';
+      await expect(subscription).toHaveAttribute('href',base+'/'+lang+target);
       await page.locator('#answer-language').click();
       await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+'/tapeouts/tt01/');
+      await expect(subscription).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+target);
       await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
         value:{writeText:async(value:string)=>{document.documentElement.dataset.recordCopy=value}}}));
       await answer.locator('button').click();

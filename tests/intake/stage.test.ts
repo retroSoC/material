@@ -18,6 +18,7 @@ it('limits a supported story to a new source, event, report and explicit batch c
       {
         feed: 'yosys-releases',
         nativeId: '9',
+        prerelease: false,
         title: 'Yosys v91.0',
         language: 'en',
         url: 'https://github.com/YosysHQ/yosys/releases/tag/v91.0',
@@ -58,6 +59,13 @@ it('limits a supported story to a new source, event, report and explicit batch c
     }
     expect(() => stage()).toThrow('Unresolved');
     record.claims[0].confidence = 'supported';
+    const entry = context.groups[0].entries[0];
+    delete entry.prerelease;
+    expect(() => stage()).toThrow();
+    entry.prerelease = false;
+    entry.nativeId = 'not-a-release';
+    expect(() => stage()).toThrow();
+    entry.nativeId = '9';
     const plan = stage();
     const files = proposedFiles(plan, () => '- id: demo');
     expect(Object.keys(files)).toHaveLength(4);

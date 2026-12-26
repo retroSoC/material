@@ -39,6 +39,32 @@ export function ensureBranch(batch: string) {
   return branch;
 }
 
+export function verifyAppend(
+  changes: string[],
+  baseTip: { sequence: number; id: string },
+  next: { sequence: number; previous: string | null } | undefined,
+  batch: string,
+) {
+  const expected = new Map(
+    ['data/sources.yaml', 'data/events.yaml', 'data/news.yaml', 'editorial/batches.yaml'].map((name) => [
+      name,
+      'M',
+    ]),
+  );
+  if (next) {
+    if (next.sequence !== baseTip.sequence + 1 || next.previous !== baseTip.id)
+      throw Error('History must extend the base edition');
+    expected.set('editorial/history/' + String(next.sequence).padStart(6, '0') + '.json', 'A');
+    expected.set('editorial/reviews/' + batch + '.json', 'A');
+  }
+  for (const change of changes) {
+    const [kind, file, ...rest] = change.split('\t');
+    if (rest.length || expected.get(file) !== kind) throw Error('Unexpected operation: ' + change);
+    expected.delete(file);
+  }
+  if (expected.size) throw Error('Incomplete change set');
+}
+
 export function checkHandoff(dir: string, batch: string, head: string) {
   const branch = ensureBranch(batch);
   if (!/^[a-f0-9]{40}$/.test(head) || git('rev-parse', 'HEAD') !== head) throw Error('Head changed');
@@ -48,7 +74,18 @@ export function checkHandoff(dir: string, batch: string, head: string) {
   const log = history('.');
   const last = log.at(-1)!;
   const signed = last.action.kind === 'publish' && last.action.batches.some((b) => b.snapshot.name === batch);
-  const context = editorialContext(dir, signed ? log.slice(0, -1) : log);
+  const historyPaths = git('ls-tree', '-r', '--name-only', base, '--', 'editorial/history').split('\n');
+  const baseTip = JSON.parse(git('show', base + ':' + historyPaths.at(-1)));
+  const previous = signed ? log.slice(0, -1) : log;
+  if (previous.length !== historyPaths.length || previous.at(-1)?.id !== baseTip.id)
+    throw Error('Review base changed');
+  verifyAppend(
+    git('diff', '--name-status', '--no-renames', base, head).split('\n'),
+    baseTip,
+    signed ? last : undefined,
+    batch,
+  );
+  const context = editorialContext(dir, previous);
   const plan = proposal(dir, batch, context);
   const files = proposedFiles(plan, (p) => git('show', base + ':' + p));
   if (signed) {

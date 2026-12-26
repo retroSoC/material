@@ -56,7 +56,9 @@ export function proposal(dir: string, batch: string, context: Context) {
     facts.group !== draft.group ||
     g.entries.length !== 1 ||
     g.route !== 'unmatched' ||
-    g.entries[0].prerelease
+    g.entries[0].prerelease !== false ||
+    !/^[1-9]\d*$/.test(g.entries[0].nativeId) ||
+    !/^https:\/\/github\.com\/YosysHQ\/yosys\/releases\/tag\/v\d+(?:\.\d+)+$/.test(g.entries[0].url)
   )
     throw Error('Requires separate editorial reconciliation');
   const entry = g.entries[0];
@@ -83,7 +85,12 @@ export function proposal(dir: string, batch: string, context: Context) {
     facts.flags.length ||
     !facts.claims.length ||
     extract(g).flags.length ||
-    !facts.claims.some((c) => c.locator.includes('tag_name') && c.locator.includes('published_at')) ||
+    !facts.claims.some(
+      (c) =>
+        c.locator === extract(g).claims[0]?.locator &&
+        c.statement === extract(g).claims[0]?.statement &&
+        c.locator.includes('published_at'),
+    ) ||
     facts.claims.some((c) => c.confidence !== 'supported' || c.negated || c.kind !== 'announcement')
   )
     throw Error('Unresolved subject, classification or claim');

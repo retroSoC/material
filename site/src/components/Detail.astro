@@ -3,7 +3,7 @@ import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
 import { href, nav, kinds, formatDate } from '../lib/i18n';
-import { archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
+import { archive, evidence, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Section from './Section.astro';
 import Disclosure from './Disclosure.astro';
 import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
@@ -86,6 +86,11 @@ const Content = story && (await render(story)).Content;
         </dl>
       )}
       {Content && <div class="prose"><Content /></div>}
+      {entity && evidence.byTarget.has(id) && <p class="run-info">
+        <a class="outline" href={href(lang,'landscape')+'?uses='+id+'#technical-links'}>
+          {zh?'反查技术案例与共同使用的工具':'Find cases and tools used together'} · {evidence.byTarget.get(id)!.size} ↗
+        </a>
+      </p>}
       {entity && (entity.kind==='project'||entity.kind==='technology') && <Disclosure {entity} {lang}/>}
       {!event && selected.length > 0 && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} expanded={!!report} />

@@ -1,4 +1,5 @@
 import type { Language } from '../../../schemas/archive';
+import { retainSelection } from './selections';
 import { fold } from './browse';
 import { displayState, runLabels } from './shuttles';
 
@@ -10,6 +11,7 @@ export function runParams(search: URLSearchParams) {
     const value = search.get(key)?.trim();
     if (value) query.set(key, value.slice(0, 80));
   }
+  retainSelection(query, 'compare', search);
   return query;
 }
 
@@ -29,6 +31,7 @@ export function setupRuns(lang: Language) {
     const values = new URLSearchParams();
     new FormData(form).forEach((v,k) => values.set(k,String(v)));
     const params = runParams(values);
+    retainSelection(params,'compare');
     const words = fold(params.get('q') ?? '').split(/\s+/);
     let count = 0;
     for (const line of lines) {
@@ -74,6 +77,7 @@ export function setupRuns(lang: Language) {
     form?.reset();
     form?.querySelector('input')?.focus();
   });
+  window.addEventListener('archivechange',()=>refresh());
   window.addEventListener('pageshow',restore);
   window.addEventListener('popstate',restore);
   document.addEventListener('visibilitychange',()=>refresh());

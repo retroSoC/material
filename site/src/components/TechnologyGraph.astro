@@ -1,6 +1,6 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive, project, source } from '../lib/catalog';
+import { evidence, project } from '../lib/catalog';
 import { href } from '../lib/i18n';
 const { lang } = Astro.props as { lang:Language };
 const zh = lang === 'zh';
@@ -9,53 +9,103 @@ const labels = {
   'uses-pdk': zh ? '使用工艺套件' : 'Uses PDK',
   'implements-isa': zh ? '实现指令集' : 'Implements ISA',
 };
-const groups = archive.events.filter((e) => e.technologyLinks?.length)
-  .sort((a,b) => b.technologyLinks!.length - a.technologyLinks!.length || a.id.localeCompare(b.id));
-const count = groups.reduce((n,e) => n + e.technologyLinks!.length,0);
+const {cases, byTarget, runs} = evidence;
+const count = cases.reduce((n,item) => n + item.edges.length,0);
+const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)===i ? event.id : event.id+':'+i);
 ---
-{groups.length>0 && <section class="tech" id="technical-links">
+<section class="tech" id="technical-links" hidden={!count} data-pagefind-ignore>
   <header>
     <div>
       <h2>{zh?'技术关系图':'Technology map'} <small>{count}</small></h2>
-      <p>{zh?'从使用方沿箭头查看工具、工艺套件或指令集。每条关系只适用于所列版本与资料。':
-        'Follow the arrows from a design or flow to its tools, process kit or ISA. Each link applies to the cited version.'}</p>
+      <p>{zh?'选择工具、工艺套件或指令集，反查同一事件、同一版本中同时具备这些关系的案例。':
+        'Select tools, process kits or ISAs. All selected links must appear in the same event and version.'}</p>
     </div>
-    <label>{zh?'选择案例':'Case study'}
-      <select id="tech-case" class="interactive">{groups.map((e)=>
-        <option value={e.id}>{e.technologyLinks![0].version}</option>)}</select>
+    <label class="chooser">{zh?'选择案例':'Case study'}
+      <select id="tech-case" class="interactive">{cases.map(({version},i)=>
+        <option value={keys[i]}>{version}</option>)}</select>
     </label>
   </header>
-  {groups.map((e,i)=><div class="network" data-case={e.id} hidden={i!==0}>
+  <div class="targets interactive">
+    {[...byTarget].map(([id,items])=><button type="button" data-uses={id} aria-pressed="false">
+      {project(id).name[lang]} <b>{items.size}</b>
+    </button>)}
+    <button type="button" data-clear-uses hidden>{zh?'清空':'Clear'}</button>
+  </div>
+  <p role="status" data-match></p>
+  {cases.map(({event:e,edges,version},i)=><div class="network" data-case={keys[i]} hidden={i!==0}>
     <div class="origin-node">
-      <div>{e.on} · {e.technologyLinks![0].version}</div>
-      <a href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}</a>
-      <a class="context" href={href(lang,'events/'+e.id)}>{zh?'查看事件':'View event'} ↗</a>
+      <div>{e.on}{e.end && ' – '+e.end} · {version}</div>
+      <a data-context href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}</a>
+      <a data-context class="context" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>
+      {e.shuttle && runs.has(e.shuttle) && <>
+        <p>{e.summary[lang]}</p>
+        <a data-context class="context" href={href(lang,'tapeouts/'+e.shuttle)}>{runs.get(e.shuttle)!.run.name} ↗</a>
+      </>}
     </div>
-    <ul>{e.technologyLinks!.map((link)=>
+    <ul>{edges.map((link)=>
       <li data-edge={link.target}>
         <div class="edge"><span>{labels[link.relation]}</span></div>
-        <div class="node"><a href={href(lang,'wiki/'+link.target)}>{project(link.target).name[lang]}</a>
-          <a class="citation" href={source(link.source).url} target="_blank" rel="noopener noreferrer">
-            {source(link.source).grade} · {source(link.source).name[lang]} ↗
-          </a>
+        <div class="node"><a data-context href={href(lang,'wiki/'+link.target)}>{project(link.target).name[lang]}</a>
+          {link.citations.map(c=><a class="citation" href={c.url} target="_blank" rel="noopener noreferrer">
+            {c.grade} · {c.name[lang]} ↗
+          </a>)}
         </div>
       </li>)}
     </ul>
   </div>)}
-</section>}
+</section>
 <script>
-  const select = document.querySelector<HTMLSelectElement>('#tech-case');
-  if (select) {
-    const choose = () => {
-      for(const graph of document.querySelectorAll<HTMLElement>('#technical-links [data-case]'))
-        graph.hidden = graph.dataset.case !== select.value;
-    };
+  import { reverseIndex } from '../lib/evidence';
+  import { changeSelection, selection } from '../lib/selections';
+  const map = document.querySelector<HTMLElement>('#technical-links');
+  if (map) {
+    const zh = document.documentElement.lang==='zh';
+    const select = map.querySelector<HTMLSelectElement>('#tech-case')!;
+    const clear = map.querySelector<HTMLButtonElement>('[data-clear-uses]')!;
+    const buttons = [...map.querySelectorAll<HTMLButtonElement>('[data-uses]')];
+    const cases = [...map.querySelectorAll<HTMLElement>('[data-case]')].map(node=>({
+      node, edges:[...node.querySelectorAll<HTMLElement>('[data-edge]')].map(el=>({target:el.dataset.edge!,el})),
+    }));
+    const index = reverseIndex(cases);
+    const available = new Set(index.byTarget.keys());
+    function choose() {
+      const params = new URLSearchParams(location.search);
+      const {ids,unavailable} = selection(params,'uses',available);
+      const filtered = params.has('uses');
+      map!.hidden = !filtered && !cases.length;
+      const results = unavailable ? [] : index.matching(ids);
+      clear.hidden = !filtered;
+      select.parentElement!.hidden = filtered || !cases.length;
+      for (const button of buttons) {
+        const id = button.dataset.uses!;
+        const pressed = ids.includes(id);
+        button.setAttribute('aria-pressed',String(pressed));
+        button.onclick = () => changeSelection('uses', pressed ? ids.filter(v=>v!==id) : [...ids,id]);
+      }
+      map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
+        (zh?'部分目标无效或本版已无相关证据，请重新选择。':'Invalid target or evidence unavailable in this edition. Choose again.') :
+        results.length ? (zh?'匹配 '+results.length+' 个案例':results.length+(results.length===1?' matching case':' matching cases')) :
+        (zh?'本版没有同一案例、同一版本的组合证据。':'No single case and version documents this combination in this edition.');
+      for (const item of cases) {
+        item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;
+        for (const {target,el} of item.edges) el.classList.toggle('matched',ids.includes(target));
+      }
+    }
+    clear.onclick = () => {changeSelection('uses',[]); buttons[0]?.focus()};
     select.addEventListener('change', choose);
-    window.addEventListener('pageshow',choose);
+    for (const name of ['pageshow','popstate','archivechange']) window.addEventListener(name,choose);
     choose();
   }
 </script>
 <style>
+  .targets{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 8px}
+  .targets button{padding:7px 12px;font-size:13px;font-weight:700;border-radius:20px;background:white;border:1px solid #bad4c8;color:#155849}
+  .targets b{margin-left:5px;font:12px var(--mono)}
+  .targets button[aria-pressed=true]{color:white;background:#126047;border-color:#126047}
+  .targets button:hover,.matched .node{border-color:#16725b;background:#e1f7ea;color:#15493b}
+  .origin-node p{color:#e0eee7;font-weight:400;font-size:13px}
+  .network+.network{border-top:1px solid #c9dfd4;padding-top:20px}
+  #technical-links{scroll-margin-top:90px;overflow-wrap:anywhere}
   .tech{margin:22px 0 30px;background:#f3f7f5;border:1px solid #d4e4dd;border-radius:14px;padding:clamp(16px,2.2vw,28px)}
   header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   h2{font-size:20px;display:flex;align-items:center;gap:9px}
@@ -86,9 +136,9 @@ const count = groups.reduce((n,e) => n + e.technologyLinks!.length,0);
     .network:not([hidden]){grid-template-columns:1fr;margin-top:6px}
     .origin-node{font-size:16px;padding:12px 16px}
     ul::before{display:none}
-    li{grid-template-columns:32% 1fr}
+    li{grid-template-columns:max(35%,100px) minmax(0,1fr)}
     li::before,li:first-child::before{content:'';position:absolute;left:4%;top:0;bottom:0;border-left:1px solid #60947b}
-    .edge span{font-size:11px;max-width:80%;line-height:1.35;text-align:center}
+    .edge span{font-size:11px;max-width:90%;overflow-wrap:normal;line-height:1.35;text-align:center}
     .node{padding:8px 10px;font-size:14px}
   }
 </style>

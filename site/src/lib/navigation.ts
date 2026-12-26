@@ -26,13 +26,25 @@ function linkContext() {
     const anchor = original && /^[a-z0-9-]+$/.test(original) ? original : location.pathname.split('/').at(-2);
     const context = new URLSearchParams(params);
     if (detail && anchor && params.size) context.set('at', anchor);
+    const add = detail?.querySelector<HTMLAnchorElement>('[data-add-run]');
+    if (add) {
+      const ids = params.get('compare')?.split(',') ?? [];
+      const id = add.dataset.addRun!;
+      const target = new URL(add.href);
+      target.search = params.toString();
+      if (!ids.includes(id) && ids.length < 3) target.searchParams.set('compare',[...ids,id].join(','));
+      add.textContent = ids.includes(id) ? (zh?'查看批次对比':'View comparison') :
+        ids.length>=3 ? (zh?'已选 3 个批次，前往调整':'Three selected · edit comparison') :
+        (zh?'加入批次对比':'Add to comparison');
+      add.href = target.href;
+    }
     const translated = new URL(peer);
     translated.search = detail && original ? context.toString() : params.toString();
     translated.hash = hash;
     language.href = translated.href;
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.run-detail .crumb, .run-detail .run-link')) {
       const target = new URL(link.href);
-      if (target.origin !== location.origin) continue;
+      if (link === add || target.origin !== location.origin) continue;
       const back = link.classList.contains('crumb');
       target.search = (back ? params : context).toString();
       if (back && params.size && anchor) target.hash = 'run-' + anchor;
@@ -219,6 +231,8 @@ if (view && form) {
   restore();
 } else linkContext();
 
+window.addEventListener('popstate', linkContext);
+window.addEventListener('pageshow', linkContext);
 window.addEventListener('archivechange', linkContext);
 window.addEventListener('hashchange', linkContext);
 

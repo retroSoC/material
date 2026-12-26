@@ -33,7 +33,14 @@ export function series({run, host}: RunRecord) {
   }
 }
 
-export function processLabel({run}: RunRecord, lang: Language) {
+export function stageNames(zh: boolean) {
+  return {
+    planned:zh?'计划':'Plan', submitted:zh?'提交':'Submission', fabricated:zh?'制造':'Fabrication',
+    returned:zh?'回片':'Chip return', tested:zh?'实测':'Testing', shipped:zh?'发货':'Shipping', cancelled:zh?'取消':'Cancellation',
+  };
+}
+
+export function processLabel({run}: Pick<RunRecord,'run'>, lang: Language) {
   if (run.process) return run.process;
   if (run.status === 'host') return lang === 'zh' ? '不适用' : 'N/A';
   return lang === 'zh' ? '未注明' : 'Unknown';

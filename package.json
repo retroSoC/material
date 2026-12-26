@@ -19,6 +19,7 @@
     "mcp": "tsx tools/knowledge/cli.ts mcp",
     "editorial": "tsx tools/editorial/cli.ts",
     "review:plan": "tsx tools/editorial/backlog.ts",
+    "evidence:report": "tsx tools/evidence-report.ts",
     "tapeouts:report": "tsx tools/tapeout-report.ts",
     "build:public": "tsx tools/editorial/cli.ts build",
     "release:verify": "tsx tools/release/verify.ts",

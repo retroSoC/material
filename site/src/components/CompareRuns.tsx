@@ -1,0 +1,109 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { Language, Milestone } from '../../../schemas/archive';
+import { tapeoutSummary, type RunRecord } from '../../../tools/tapeouts';
+import { href } from '../lib/i18n';
+import { displayState, processLabel, runLabels, stageNames } from '../lib/shuttles';
+import { changeSelection, selection } from '../lib/selections';
+import { runParams } from '../lib/run-filters';
+import '../styles/compare.css';
+
+type Row = Pick<RunRecord,'run'|'dates'|'metric'> & {
+  host?: string;
+  window: Pick<Milestone,'id'|'kind'|'on'>[];
+};
+type Citation = {id:string; name:string; grade:string; url:string};
+
+export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations:Citation[]; lang:Language}) {
+  const zh = lang==='zh';
+  const [query,setQuery] = useState('');
+  const chooser = useRef<HTMLSelectElement>(null);
+  useEffect(()=>{
+    const restore=()=>setQuery(location.search);
+    const events=['pageshow','popstate','archivechange'];
+    events.forEach(event=>window.addEventListener(event,restore));
+    restore();
+    return ()=>events.forEach(event=>window.removeEventListener(event,restore));
+  },[]);
+  const params = runParams(new URLSearchParams(query));
+  const available = new Map(rows.map(row=>[row.run.id,row]));
+  const {ids,duplicate,unavailable,excess} = selection(params,'compare',new Set(available.keys()),3);
+  const selected = ids.map(id=>available.get(id)!);
+  const {submissions,measured} = tapeoutSummary(selected);
+  const unknown = zh?'未知':'Unknown';
+  const na = zh?'不适用':'N/A';
+  const stages = stageNames(zh);
+
+  function update(next:string[]) {
+    changeSelection('compare',next);
+    requestAnimationFrame(()=>chooser.current?.focus());
+  }
+  function cite(id:string) {
+    const item=citations.find(s=>s.id===id);
+    return item && <a className="reference" href={item.url} key={id} target="_blank" rel="noopener noreferrer">
+      {item.grade} · {item.name} ↗
+    </a>;
+  }
+  function field(key:string,label:string,render:(row:Row)=>ReactNode) {
+    return <div className="compare-field" data-field={key}>
+      <dt>{label}</dt>
+      {selected.map(row=><dd key={row.run.id} data-column={row.run.id}>
+        <span className="column-label">{row.run.name}</span>{render(row)}
+      </dd>)}
+    </div>;
+  }
+  return <section id="compare" className="interactive" data-pagefind-ignore="">
+    <div className="compare-bar">
+      <h2>{zh?'批次对比':'Compare runs'} <small>{ids.length} / 3</small></h2>
+      <select ref={chooser} aria-label={zh?'添加批次':'Add a run'} value="" disabled={ids.length===3}
+        onChange={e=>update([...ids,e.target.value])}>
+        <option value="" disabled>{ids.length===3 ? (zh?'已选满':'Selection full') :
+          (zh?'添加批次（可选 2–3 个）':'Add a run (choose 2–3)')}</option>
+        {rows.map(({run})=><option key={run.id} value={run.id} disabled={ids.includes(run.id)}>{run.name}</option>)}
+      </select>
+      {selected.map(({run})=><button key={run.id} type="button" aria-label={(zh?'移除 ':'Remove ')+run.name}
+        onClick={()=>update(ids.filter(id=>id!==run.id))}>{run.name} ×</button>)}
+      {params.has('compare') && <button type="button" onClick={()=>update([])}>{zh?'清空':'Clear'}</button>}
+      <button type="button" data-share="" hidden={ids.length<2}><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+    </div>
+    <div role="status">
+      {duplicate && <p>{zh?'重复批次只计一次。':'Duplicate runs count once.'}</p>}
+      {unavailable && <p>{zh?'已跳过无效或本版不再收录的批次。':'Invalid or unavailable runs in this edition were skipped.'}</p>}
+      {excess && <p>{zh?'仅显示前 3 个有效批次。':'Only the first three available runs are shown.'}</p>}
+      {ids.length===1 && <p>{zh?'再选一个批次即可对比。':'Select another run to compare.'}</p>}
+      {ids.length>=2 && <p className="compare-total">{zh?'有记录的投稿合计':'Recorded submissions'} <strong>{submissions ?? unknown}</strong>
+        {zh?' · 仅汇总有指标的 '+measured+' 个批次，母批次不重复计数。':' · Measured runs only ('+measured+'). Hosts add no submissions.'}</p>}
+    </div>
+    {ids.length>=2 && <>
+      <p>{zh?'阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。':
+        'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
+      <dl data-size={ids.length}>
+        {field('name',zh?'批次':'Run',({run})=>
+          <a href={href(lang,'tapeouts/'+run.id)+'?'+params.toString()}>{run.name} ↗</a>)}
+        {field('status',zh?'状态':'Status',({run})=>{
+          const state=displayState(run.status,run.call?.opens??'',run.call?.deadline??'',new Date().toISOString().slice(0,10));
+          return <span className="run-state" data-state={state}>{runLabels[state][lang]}</span>;
+        })}
+        {field('host',zh?'母批次':'Host',({run,host})=>host ?? (run.status==='host'?na:unknown))}
+        {field('process',zh?'工艺与依据':'Process & evidence',row=><>
+          {processLabel(row,lang)}
+          {row.run.processSource ? cite(row.run.processSource) : row.run.process &&
+            <small>{zh?'未单列工艺出处':'No separate process citation'}</small>}
+        </>)}
+        {field('window',zh?'征集窗口':'Call window',({run,window})=>run.call ? <>
+          {run.call.opens} – {run.call.deadline}
+          <small>{zh?'核对日期 ':'Checked '}{run.call.asOf}</small>{cite(run.call.source)}
+        </> : window.length ? window.map(e=><a key={e.id} href={href(lang,'events/'+e.id)}>
+          {e.kind==='opening'?(zh?'开放 ':'Opens '):(zh?'截止 ':'Deadline ')}{e.on} ↗
+        </a>) : run.status==='host' ? na : unknown)}
+        {field('submissions',zh?'投稿项目':'Submissions',({metric,run})=>metric ?
+          <><strong>{metric.value}</strong>{metric.sources.map(cite)}</> : run.status==='submitted'?unknown:na)}
+        {field('stages',zh?'阶段与限定':'Stages & limits',({run})=>run.progress?.map(step=>
+          <div className="step" key={step.stage+step.asOf+step.source}>
+            <strong>{stages[step.stage]}</strong> · {zh?'截至 ':'By '}{step.asOf}
+            <p>{step.note[lang]}</p>{cite(step.source)}
+          </div>) ?? (run.status==='host'?na:unknown))}
+        {field('sources',zh?'批次来源':'Run sources',({run})=>run.sources.map(cite))}
+      </dl>
+    </>}
+  </section>;
+}

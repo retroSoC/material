@@ -2,7 +2,7 @@
 import type { Language } from '../../../schemas/archive';
 import { archive, participants, shuttles, source } from '../lib/catalog';
 import { href, nav, formatDate } from '../lib/i18n';
-import { series, processLabel } from '../lib/shuttles';
+import { series, processLabel, stageNames } from '../lib/shuttles';
 import EventList from './EventList.astro';
 import ProjectList from './ProjectList.astro';
 import ReportList from './ReportList.astro';
@@ -21,10 +21,7 @@ const {run,host,children,events,reports,metric,sources}=row;
 const projects=archive.entities.filter(p=>events.some(e=>participants(e).includes(p.id)));
 const unknown=zh?'未注明':'Unknown';
 const call=run.call;
-const stages = {
-  planned:zh?'计划':'Plan', submitted:zh?'提交':'Submission', fabricated:zh?'制造':'Fabrication',
-  returned:zh?'回片':'Chip return', tested:zh?'实测':'Testing', shipped:zh?'发货':'Shipping', cancelled:zh?'取消':'Cancellation',
-};
+const stages = stageNames(zh);
 ---
 <article class="detail run-detail">
   <div class="detail-actions">
@@ -35,6 +32,9 @@ const stages = {
     <div class="story">
       <div class="eyebrow"><Icon name="chip" size={18}/>{zh?'流片批次':'Shuttle record'}</div>
       <div class="run-title"><h1>{run.name}</h1><RunStatus {run} {lang}/></div>
+      <a data-add-run={id} class="run-link interactive" href={href(lang,'tapeouts')+'?compare='+id+'#compare'}>
+        {zh?'加入批次对比':'Add to comparison'} ↗
+      </a>
       <dl class="facts">
         <div><dt>{zh?'平台系列':'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>
         {host && <div><dt>{zh?'母批次':'Host shuttle'}</dt>

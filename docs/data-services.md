@@ -22,6 +22,8 @@ Resolve these paths against the project base, for example `/material/`. Use `zh`
 | 批量下载 / Bulk downloads | `api/v1/{entities,events}.csv`, `api/v1/{entities,events}.jsonl` |
 | [版本清单与静态查询 / Versioned datasets](dataset.md) | `api/v1/editions.json`, `api/v1/records/{group}/{id}.json` |
 
+[本地双语检索、MCP 和证据问答 · Local search, MCP and answers](knowledge.md)
+
 ## 统计与版本 · Counts and versions
 
 - `totals.pages` 统计两种语言的内容和导航页，省略根目录跳转与错误页。`events` 按事实 ID 计数，`news` 按报道 ID 计数。关联多个事件的报道在每个匹配频道各出现一次。

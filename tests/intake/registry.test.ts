@@ -5,10 +5,20 @@ import { registry } from '../../tools/intake/registry';
 import { candidateSchema, observationSchema, windowSchema } from '../../schemas/intake';
 
 const feeds = parse(read('editorial/feeds.yaml'));
-const ids = ['yosys', 'xiangshan', 'lowrisc', 'tiny-platform'];
+const ids = [
+  'yosys',
+  'xiangshan',
+  'lowrisc',
+  'tiny-platform',
+  'risc-v',
+  'fossi',
+  'ecos',
+  'librelane',
+  'siliconcompiler',
+];
 
-it('declares four pilot feeds with bounded endpoints and valid entities', () => {
-  expect(registry(feeds, ids)).toHaveLength(4);
+it('declares ten registered feeds with bounded endpoints and valid entities', () => {
+  expect(registry(feeds, ids)).toHaveLength(10);
   expect(() => registry([...feeds, feeds[0]], ids)).toThrow('Duplicate id');
   expect(() => registry([{ ...feeds[0], id: 'new-name' }, feeds[0]], ids)).toThrow('Duplicate url');
   expect(() => registry(feeds, [])).toThrow('unknown published entity');

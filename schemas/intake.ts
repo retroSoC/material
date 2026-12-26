@@ -24,9 +24,28 @@ export const feedSchema = z.discriminatedUnion('adapter', [
   z.strictObject({
     ...common,
     adapter: z.literal('github'),
-    url: z.literal('https://api.github.com/repos/YosysHQ/yosys/releases'),
+    url: z.enum([
+      'https://api.github.com/repos/YosysHQ/yosys/releases',
+      'https://api.github.com/repos/librelane/librelane/releases',
+      'https://api.github.com/repos/siliconcompiler/siliconcompiler/releases',
+    ]),
   }),
-  z.strictObject({ ...common, adapter: z.literal('rss'), url: z.literal('https://lowrisc.org/feed/') }),
+  z.strictObject({
+    ...common,
+    adapter: z.literal('rss'),
+    url: z.enum([
+      'https://lowrisc.org/feed/',
+      'https://fossi-foundation.org/feed.xml',
+      'https://riscv.org/feed/',
+    ]),
+  }),
+  z.strictObject({ ...common, adapter: z.literal('ecos'), url: z.literal('https://openecos.com/news/') }),
+  z.strictObject({
+    ...common,
+    adapter: z.literal('papers'),
+    url: z.literal('https://rss.arxiv.org/atom/cs.AR'),
+    entity: z.null(),
+  }),
   z.strictObject({
     ...common,
     adapter: z.literal('website'),
@@ -71,6 +90,11 @@ export const observationSchema = z
     updated: z.iso.date().optional(),
     fingerprint: sha,
     prerelease: z.boolean().optional(),
+    lead: z.strictObject({ author: label, identity: link }).optional(),
+    upstreamVersion: z
+      .string()
+      .regex(/^v[1-9]\d*$/)
+      .optional(),
   })
   .refine((o) => !!(o.published || o.updated), 'Missing source date');
 export const holdSchema = z.strictObject({

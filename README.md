@@ -4,6 +4,8 @@
 
 Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后的增量内容见[逐批审核记录](docs/batch-log.md)。[当前发布清单](https://retrosoc.github.io/material/manifest.json)列出有效版本、记录 ID 和页面数。
 
+[新闻采集](docs/intake.md) · [双语采编与内容 PR](docs/intake-editorial.md) · [运营与恢复手册](docs/intake-operations.md) · [试点验收](docs/phase3-acceptance.md)
+
 ## 浏览档案
 
 - [首页](http://127.0.0.1:4321/zh/)展示精选项目、最新报道、流片日程和里程碑。按 `/` 或 `Ctrl+K` 打开搜索框，使用方向键选择、回车打开、Esc 关闭。
@@ -57,6 +59,8 @@ pnpm preview
 默认站点路径为 `/`。若要模拟项目站点，在构建和预览时同时设置 `SITE_BASE=/material/`。PR 仅检查与预览。`main` 推送通过后，独立部署工作流会校验并发布同一份公开产物。预览可包含待审稿，禁止将 `dist/` 当作正式发布包。
 
 ## English
+
+[Local intake](docs/intake.md) · [Editorial handoff](docs/intake-editorial.md) · [News operations](docs/intake-operations.md) · [Pilot evidence](docs/phase3-acceptance.md)
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 

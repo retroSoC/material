@@ -1,3 +1,8 @@
+import { audit } from './audit';
+import { generateDigest, periods } from './digest';
+import { recordLeads, watchReport } from './signals';
+import { operate } from './operations';
+import { rehearse } from './drill';
 import { editNews } from './edit-news';
 import { join } from 'node:path';
 import { renameSync, writeFileSync } from 'node:fs';
@@ -17,6 +22,9 @@ const dir = '.intake';
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    period: { type: 'string' },
+    revision: { type: 'string' },
+    execute: { type: 'boolean' },
     head: { type: 'string' },
     apply: { type: 'boolean' },
     submit: { type: 'boolean' },
@@ -35,6 +43,12 @@ const { positionals, values } = parseArgs({
 const command = positionals.join(' ');
 const commands: Record<string, string[]> = {
   'sources check': [],
+  audit: ['batch'],
+  digest: ['period', 'revision', 'until', 'dry-run'],
+  leads: ['batch', 'apply'],
+  watch: ['until'],
+  tick: ['execute'],
+  drill: [],
   extract: ['batch', 'dry-run'],
   'check-facts': ['batch'],
   stage: ['batch', 'apply'],
@@ -48,9 +62,32 @@ const commands: Record<string, string[]> = {
 };
 if (!Object.hasOwn(commands, command) || Object.keys(values).some((k) => !commands[command].includes(k)))
   throw Error(
-    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr (see docs/intake.md)',
+    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr | tick | drill | leads | watch | digest | audit (see docs/intake.md)',
   );
-if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
+if (command === 'audit') console.log(JSON.stringify(audit(dir, slug.parse(values.batch)), null, 2));
+else if (command === 'digest')
+  console.log(
+    JSON.stringify(
+      generateDigest(
+        dir,
+        periods.parse(values.period),
+        Number(values.revision),
+        values.until,
+        !!values['dry-run'],
+      ),
+      null,
+      2,
+    ),
+  );
+else if (command === 'leads')
+  console.log(JSON.stringify(await recordLeads(dir, slug.parse(values.batch), !!values.apply), null, 2));
+else if (command === 'watch')
+  console.log(
+    JSON.stringify(watchReport(dir, values.until ?? new Date().toISOString().slice(0, 10)), null, 2),
+  );
+else if (command === 'tick') await operate(dir, !!values.execute);
+else if (command === 'drill') console.log(JSON.stringify(await rehearse(), null, 2));
+else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
   editNews(dir, command, values);
 } else if (command === 'sources check') {
   console.table(

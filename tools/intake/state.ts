@@ -144,7 +144,9 @@ export async function runCollection(
       const counts = applyBatch(state, feed.id, batch, at);
       const note = batch.unchanged ? previous.note : batch.note;
       const through = previous.through && previous.through > window.until ? previous.through : window.until;
-      state.sources[feed.id] = { failures: 0, through, window, etag: batch.etag, note };
+      state.sources[feed.id] = batch.incomplete
+        ? { failures: 0, through: previous.through, note }
+        : { failures: 0, through, window, etag: batch.etag, note };
       run.sources.push({
         ...zero,
         ...counts,

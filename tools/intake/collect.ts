@@ -18,6 +18,7 @@ export interface Batch {
   holds: Hold[];
   etag?: string;
   unchanged?: boolean;
+  incomplete?: boolean;
   note?: string;
 }
 
@@ -85,7 +86,23 @@ async function releases(feed: Feed, window: Window, read: Read): Promise<Batch> 
 async function syndication(feed: Feed, window: Window, read: Read, etag?: string): Promise<Batch> {
   const result = await read(feed.url, etag);
   if (result.unchanged) return { rows: [], holds: [], etag, unchanged: true };
-  const entries = xmlItems(result.text);
+  const header: { id?: string; updated?: string } = {};
+  const entries = xmlItems(result.text, header);
+  // A daily Atom channel may have a valid envelope but no announcements.
+  // Keep its successful cursor for catch-up. This is not evidence of coverage.
+  if (
+    !entries.length &&
+    feed.adapter === 'papers' &&
+    /^https?:\/\/rss\.arxiv\.org\/atom\/cs\.AR$/.test(header.id?.trim() ?? '') &&
+    header.updated
+  ) {
+    return {
+      rows: [],
+      holds: [],
+      incomplete: true,
+      note: 'No announcements in arXiv envelope dated ' + day(header.updated) + '; cursor retained',
+    };
+  }
   if (!entries.length) throw Error('Empty syndication feed');
   const batch: Batch = { rows: [], holds: [], etag: result.etag };
   const days: string[] = [];
@@ -112,18 +129,27 @@ async function syndication(feed: Feed, window: Window, read: Read, etag?: string
       continue;
     }
     const url = articleUrl(feed, clean(entry.link));
+    const paper =
+      feed.adapter === 'papers' ? entry.id?.match(/^oai:arXiv\.org:(\d{4}\.\d{4,5})(v[1-9]\d*)$/) : null;
+    if (
+      feed.adapter === 'papers' &&
+      (!paper || ![paper[1], paper[1] + paper[2]].includes(new URL(url).pathname.split('/').at(-1)!))
+    )
+      throw Error('Paper identity mismatch');
     batch.rows.push(
       observation(
         {
           feed: feed.id,
-          nativeId: clean(entry.guid || entry.id || sourceKey(url)),
+          nativeId: paper ? 'arxiv:' + paper[1] : clean(entry.guid || entry.id || sourceKey(url)),
+          upstreamVersion: paper?.[2],
           url,
           title,
           language: 'en',
           published,
           updated,
         },
-        entry['content:encoded'] || entry.content || entry.description || entry.summary || '',
+        (paper ? paper[2] + ' ' : '') +
+          (entry['content:encoded'] || entry.content || entry.description || entry.summary || ''),
       ),
     );
   }
@@ -207,6 +233,32 @@ export async function collect(source: Feed, period: Window, read: Read, etag?: s
   switch (feed.adapter) {
     case 'github':
       return releases(feed, window, read);
+    case 'ecos': {
+      const result = await read(feed.url, etag);
+      if (result.unchanged) return { rows: [], holds: [], unchanged: true, etag };
+      const posts = blogPage(feed, result.text, feed.url);
+      return {
+        rows: posts
+          .filter((p) => inside(p.published, window))
+          .map((p) =>
+            observation(
+              {
+                feed: feed.id,
+                nativeId: sourceKey(p.url),
+                url: p.url,
+                title: p.title,
+                language: 'zh',
+                published: p.published,
+              },
+              p.snippet,
+            ),
+          ),
+        holds: [],
+        etag: result.etag,
+        note: 'Index excerpts only. Confirm full articles before editing.',
+      };
+    }
+    case 'papers':
     case 'rss':
       return syndication(feed, window, read, etag);
     case 'xiangshan':

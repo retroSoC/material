@@ -33,7 +33,7 @@ export function day(raw: string) {
   return new Date(time).toISOString().slice(0, 10);
 }
 
-export function xmlItems(xml: string) {
+export function xmlItems(xml: string, header: { id?: string; updated?: string } = {}) {
   const parser = new SaxesParser();
   const fields = new Set([
     'title',
@@ -75,6 +75,10 @@ export function xmlItems(xml: string) {
       current.link = tag.attributes.href;
   });
   const append = (s: string) => {
+    const field = stack[1];
+    if (stack.length === 2 && stack[0] === 'feed' && (field === 'id' || field === 'updated')) {
+      header[field] = (header[field] ?? '') + s;
+    }
     if (current && stack.length > start && fields.has(stack[start])) {
       const key = stack[start];
       current[key] = (current[key] ?? '') + s;
@@ -150,6 +154,7 @@ export function blogPage(feed: Feed, raw: string, page: string) {
   const posts = find(doc, '.md-post').map((post) => {
     const anchor = required(required(post, 'h2'), 'a');
     return {
+      snippet: clean(text(find(post, '.md-post__content')[0] ?? post)),
       title: clean(text(anchor)),
       url: articleUrl(feed, attr(anchor, 'href'), page),
       published: day(attr(required(post, 'time'), 'datetime').slice(0, 10)),

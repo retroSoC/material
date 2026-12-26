@@ -44,3 +44,69 @@
   enabled: true
   pauseAfter: 3
   url: https://lowrisc.org/feed/
+
+- id: fossi-bulletin
+  name: FOSSi Foundation
+  adapter: rss
+  entity: fossi
+  language: en
+  topics: [community]
+  interval: weekly
+  enabled: true
+  pauseAfter: 3
+  url: https://fossi-foundation.org/feed.xml
+
+- id: riscv-news
+  name: RISC-V International
+  adapter: rss
+  entity: risc-v
+  language: en
+  topics: [architecture, community]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://riscv.org/feed/
+
+- id: ecos-cn
+  name: ECOS
+  adapter: ecos
+  entity: ecos
+  language: zh
+  topics: [education, fabrication]
+  interval: weekly
+  enabled: true
+  pauseAfter: 3
+  url: https://openecos.com/news/
+
+- id: arxiv-architecture
+  name: arXiv cs.AR
+  adapter: papers
+  entity: null
+  language: en
+  topics: [architecture]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://rss.arxiv.org/atom/cs.AR
+
+- id: librelane-releases
+  name: LibreLane
+  adapter: github
+  entity: librelane
+  language: en
+  topics: [eda]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://api.github.com/repos/librelane/librelane/releases
+
+- id: siliconcompiler-releases
+  name: SiliconCompiler
+  adapter: github
+  entity: siliconcompiler
+  language: en
+  topics: [eda]
+  interval: daily
+  enabled: true
+  pauseAfter: 3
+  url: https://api.github.com/repos/siliconcompiler/siliconcompiler/releases

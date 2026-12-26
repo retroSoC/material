@@ -45,6 +45,19 @@ test('independent v68 sample: 14 factual and 6 boundary questions per language',
           .soft(result.claims.find((c) => c.id === id)?.text, question)
           .toContain(lang === 'zh' ? zhValue : enValue);
       }
+      for (const [zh, en] of [
+        ['ORConf 2012 参会者来自哪个国家？','Where did the ORConf 2012 attendees come from?'],
+        ['ORConf 2012 的处理器在哪里生产？','Where was the processor at ORConf 2012 made?'],
+        ['TTIHP27a 的 PDK 发布日期是什么？','What is the release date of the TTIHP27a PDK?'],
+        ['TTIHP27a 工艺费用？','Which process license applies to TTIHP27a?'],
+        ['TT10 确切是哪一天取消？','When exactly was TT10 cancelled?'],
+        ['TT10 哪年取消的？','What is the TT10 cancellation date?'],
+      ]) {
+        const q = lang === 'zh' ? zh : en;
+        const result = ask(q);
+        expect(result.status,q).toBe('insufficient');
+        expect(result.claims.some((c) => c.id === 'retrosoc-plan')).toBe(false);
+      }
       for (const [status, zh, en] of edgeCases) {
         const question = lang === 'zh' ? zh : en;
         const result = ask(question);

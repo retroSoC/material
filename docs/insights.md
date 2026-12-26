@@ -2,9 +2,9 @@
 
 ## 读者入口 · Reader paths
 
-首页和页脚均可打开 /zh/insights/ 与 /en/insights/。归档按截止日期降序排列。编辑指定第一篇为首页推荐，列表顺序与推荐位置分开。中英文共用文章 ID、时间窗、引用和版本。
+首页和页脚均可打开 /zh/insights/ 与 /en/insights/。归档按截止日期降序排列。编辑指定第一篇为首页推荐，列表顺序与推荐位置分开。中英文共用文章 ID、时间窗、引用和版本。全站搜索可用任一语言的标题找到当前语言的专题。
 
-Open Insights from the homepage or footer. The archive sorts by cutoff, with a separately featured lead. Switching languages keeps the issue and its evidence IDs.
+Open Insights from the homepage or footer. The archive sorts by cutoff, with a separately featured lead. Switching languages keeps the issue and its evidence IDs. Search with either title to open the local-language article.
 
 | 期次 / Issue | 截止 / Through | 事件 / Events | 报道 / Reports | 未标日期 / Undated | 日期跨界 / Uncertain |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -43,6 +43,6 @@ pnpm test:unit tests/knowledge.test.ts tests/knowledge-independent.test.ts tests
 pnpm check
 ```
 
-保留第 64 版的[原 40 对问题](../tests/knowledge-cases.ts)，用第 68 版的[另 20 对问题](../tests/knowledge-independent.ts)独立检查。新题包含 14 对可答题和 6 对需要保留未知或加限定语的问题。TT10 取消记录不能回答未来日期。TT02 回片报告只能给出已知上界。地点问题仅按有活动场地证据的记录回答，工艺配置不证明制造完成。两套结果分开报告，不能用于推断自由提问的总体准确率。
+保留第 64 版的[原 40 对问题](../tests/knowledge-cases.ts)，用第 68 版的[另 20 对问题](../tests/knowledge-independent.ts)独立检查。新题包含 14 对可答题和 6 对需要保留未知或加限定语的问题。TT10 取消记录不能回答未来日期。TT02 回片报告只能给出已知上界。地点问题仅按有活动场地证据的记录回答。会址不能证明参会者来源或制造地点，工艺配置不能确定 PDK 发布日期，取消记录也不能代替取消日期。两套结果分开报告，不能用于推断自由提问的总体准确率。
 
 Keep the 40 original pairs at revision 64 separate from the 20 new pairs at revision 68. Check expected values, IDs, source URLs, language and status. A cancellation does not establish a future opening. A bring-up report can bound the return date without identifying the precise delivery day. Run the correction and withdrawal scenarios in disposable fixtures only.

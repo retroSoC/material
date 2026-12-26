@@ -1,0 +1,284 @@
+{
+  "sequence": 70,
+  "previous": "dd278b909aba4aca09be517ce62b02637f25577b4e9e86aabf0993923ccee587",
+  "createdAt": "2026-12-26T11:17:30.639Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tt01",
+          "data": {
+            "sources": [
+              {
+                "id": "tt01-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首批投稿报告",
+                  "en": "Tiny Tapeout’s first submission report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt01-launch/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-09-04",
+                "lines": [
+                  "39",
+                  "113",
+                  "556-558"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "40",
+                  "57",
+                  "60",
+                  "91",
+                  "143",
+                  "147",
+                  "148",
+                  "149",
+                  "150",
+                  "151",
+                  "152",
+                  "153",
+                  "154",
+                  "155",
+                  "156",
+                  "157",
+                  "158",
+                  "159",
+                  "160",
+                  "161",
+                  "162",
+                  "163",
+                  "164",
+                  "165",
+                  "166",
+                  "167",
+                  "168",
+                  "169",
+                  "170",
+                  "171",
+                  "172",
+                  "173",
+                  "174",
+                  "175",
+                  "176",
+                  "177",
+                  "178",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-tapeout",
+                "name": {
+                  "zh": "Tiny Tapeout 01",
+                  "en": "Tiny Tapeout 01"
+                },
+                "intro": {
+                  "zh": "首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。",
+                  "en": "The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle."
+                },
+                "aliases": [
+                  "TT01",
+                  "Tiny Tapeout"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT01 / MPW7",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "tt01-report"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "tt01-report"
+                  }
+                },
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt01-opens",
+                "title": {
+                  "zh": "Tiny Tapeout 首次开放项目提交",
+                  "en": "Tiny Tapeout opens its first call for designs"
+                },
+                "summary": {
+                  "zh": "参与者可以通过云端工具完成数字设计，无需先在本地安装整套芯片设计软件。",
+                  "en": "Participants could design digital circuits in the cloud without first installing a local chip design toolchain."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2022-08-17",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              },
+              {
+                "id": "tt01-closes",
+                "title": {
+                  "zh": "Tiny Tapeout 01 截止投稿",
+                  "en": "Tiny Tapeout 01 closes for submissions"
+                },
+                "summary": {
+                  "zh": "首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。",
+                  "en": "The submission window closed. The team assembled the designs for the Google MPW7 shuttle through Efabless."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2022-09-01",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "news": [
+              {
+                "id": "tt01-on-mpw7",
+                "title": {
+                  "zh": "Tiny Tapeout 首批设计提交至 MPW7",
+                  "en": "Tiny Tapeout sends its first designs to MPW7"
+                },
+                "summary": {
+                  "zh": "团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。",
+                  "en": "The team shared the results of its first call. Designers used tools including Wokwi, Verilog and Chisel to build circuits that occupied separate tiles on a shared chip."
+                },
+                "source": "tt01-report",
+                "events": [
+                  "tt01-opens",
+                  "tt01-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "mpw7",
+                "name": "Google MPW7",
+                "status": "host",
+                "sources": [
+                  "tt01-report"
+                ]
+              },
+              {
+                "id": "tt01",
+                "name": "TT01",
+                "parent": "mpw7",
+                "status": "submitted",
+                "process": "SKY130",
+                "progress": [
+                  {
+                    "stage": "submitted",
+                    "asOf": "2022-09-04",
+                    "source": "tt01-report",
+                    "note": {
+                      "zh": "团队报告已向 MPW7 提交设计。152 是投稿项目数。",
+                      "en": "The team reported submission to MPW7. The count of 152 refers to contributed projects."
+                    }
+                  }
+                ],
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt01-projects",
+                "shuttle": "tt01",
+                "measure": "submitted-projects",
+                "value": 152,
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "geography": []
+          },
+          "wiki": {
+            "tiny-tapeout": {
+              "zh": "Tiny Tapeout 把一颗芯片划分为许多小块，每块容纳一项设计。第一次征集时，参与者既可以在浏览器中画出逻辑电路，也可以编写硬件描述语言。\n\n团队将各自独立的设计拼到同一块版图中，通过 Efabless 参加 Google 的多项目晶圆计划。一块共享芯片容纳了来自不同设计者的电路。",
+              "en": "Tiny Tapeout divides a chip into small tiles, each holding a design. In the first run, participants could draw logic circuits in a browser or write a hardware description language.\n\nThe team combined the designs into one layout and joined Google’s multi-project wafer program through Efabless. Circuits by many designers shared a single chip."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "157a0835e9b6c067b5b6694e6a4bac5c632cde5b1445d87250c8deed4c0d6c01"
+        },
+        "review": {
+          "batch": "tt01",
+          "base": 69,
+          "versions": {
+            "facts": "ac040098f220ac46f0e1cdf608152f6407e0b877c076f005816cd49c314b1d5b",
+            "zh": "6d1a911f485fe4d1aac9fb7e01c05068725fc3bfd9084d868234540152c073c4",
+            "en": "a45edaff33791e4e7f64a9645c7f06d132c449303ab7cc6a9839cd9baff86e45",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "157a0835e9b6c067b5b6694e6a4bac5c632cde5b1445d87250c8deed4c0d6c01"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-26T11:17:26.132Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "tt01-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Reviewed bilingual Insights lookup and removal after correction on both viewports. Article content, TT01 facts, original citations, translations, dates, units, illustration text and glossary match v69."
+        }
+      }
+    ],
+    "reason": "Include only active bilingual Insights issues in local-language lookup."
+  },
+  "id": "3f86016fd28549d3833d87ccdd41cece7170996c26a44920b5e2fd1f01b51923"
+}

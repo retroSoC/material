@@ -53,10 +53,28 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return result('insufficient', [fact], zh ? '当前版本没有可核实的重新开放日期。' :
       'This edition has no verified reopening date.');
   }
+  // A cancellation is evidence for status only. Neither the proposal date
+  // nor the date on which the cancellation was checked dates the decision.
+  if (shuttle && shuttle.status === 'cancelled' &&
+      /取消|cancel/.test(q) && /日期|时间|哪天|何时|哪一?年|哪一?天|几月|什么时候|when|date|day|month|year|time|[12]\d{3}/.test(q)) {
+    const fact = claim(shuttle.id, shuttle.name + (zh ? ' 已取消。' : ' was cancelled.'));
+    const source = shuttle.progress?.find((p) => p.stage === 'cancelled')?.source;
+    if (source) fact.evidence = fact.evidence.filter((s) => s.id === source);
+    return result('insufficient', [fact], zh ? '当前资料没有记录取消的确切日期。' :
+      'The sources do not establish the cancellation date.');
+  }
   const meeting = q.match(/\b(orconf|latch up)\s*(20\d{2})\b/);
   if (meeting && /哪国|哪个国家|在哪里|在哪个地区|举办地|which country|where/.test(q)) {
     const [key, series, year] = meeting;
-    if (q.replace(key, '').match(/20\d{2}|orconf|latch up|制造|fabricat|manufactur/)) return unsure();
+    const venueQuery = q.replace(key, 'meeting').replace(/\s+/g, ' ').trim();
+    const asksVenue = [
+      /^meeting\s*(?:的)?(?:举办地|会址)(?:在哪里|在哪个国家)?$/,
+      /^meeting\s*(?:在(?:哪国|哪个国家|哪里|哪个地区))(?:举行|举办|召开|开幕)?$/,
+      /^(?:where|in which country) (?:was|is) meeting(?: held| hosted| located)?$/,
+      /^which country hosted meeting$/,
+      /^where did meeting take place$/,
+    ];
+    if (!asksVenue.some((pattern) => pattern.test(venueQuery))) return unsure();
     const matches = db.data.events.filter((e) => e.on.startsWith(year) &&
       normalize(e.title.en).includes(series) && e.location);
     if (matches.length !== 1) return unsure();
@@ -115,8 +133,15 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return result('answered', [claim(m.id, run.toUpperCase() + (zh ?
       ' 投稿项目数为 ' + m.value + '，按批次去重。' : ' received ' + m.value + ' submitted projects, counted once per run.'))]);
   }
-  if (shuttle && /制程|工艺|\bpdk\b|process node|which process|what process/.test(q)) {
-    if (!shuttle.process || /support|compatib|when|何时|兼容|支持|下一|will |哪天/.test(q)) return unsure();
+  if (shuttle && /制程|工艺|pdk|process node|which process|what process/.test(q)) {
+    const processQuery = q.replace(shuttle.id,'run').replace(/\s+/g,' ').trim();
+    const asksProcess = [
+      /^run\s*(?:使用|采用|用)?(?:的)?(?:哪种|什么|哪个)?\s*(?:工艺|制程|pdk)(?:节点)?(?:是什么|是哪种|是哪个)?$/,
+      /^(?:which|what) (?:process(?: node)?|pdk) (?:does|did) run use$/,
+      /^(?:which|what) (?:process(?: node)?|pdk) is (?:listed )?for run$/,
+      /^what is the (?:process(?: node)?|pdk) (?:of|for) run$/,
+    ];
+    if (!shuttle.process || !asksProcess.some((pattern) => pattern.test(processQuery))) return unsure();
     const fact = claim(shuttle.id, shuttle.name + ' · ' + shuttle.process);
     if (shuttle.processSource) fact.evidence = fact.evidence.filter((s) => s.id === shuttle.processSource);
     return result('answered', [fact]);
@@ -132,6 +157,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return result('qualified', [fact], zh ? '这是证据时间上界。' : 'This is an evidence cutoff.');
   }
   if (run && db.runs.get(run)?.status === 'cancelled') {
+    if (!/取消|cancel|状态|status|提交|投稿|流片|回片|submit|tape.?out/.test(q)) return unsure();
     const plans = db.data.events.filter((e) => e.shuttle === run && e.kind === 'plan');
     const premise = /完成|成功|是否|did |was |submit|tape.?out|回片/.test(q);
     return result(premise ? 'corrected' : 'answered', [claim(run, run.toUpperCase() + (zh ? ' 已取消。' : ' was cancelled.')),

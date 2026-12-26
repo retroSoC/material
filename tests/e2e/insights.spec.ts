@@ -19,6 +19,18 @@ test('the homepage leads to a bilingual archive and cited monthly feature', asyn
   await expect(page.locator('[data-stage=tested]')).toContainText('anomalies');
 });
 
+test('quick lookup opens the current language issue from either title', async ({page}) => {
+  for (const [lang, query] of [['zh', 'From open PDKs to working silicon'], ['en', '从开放 PDK 到真实回片']]) {
+    await page.goto(lang + '/');
+    await page.locator('.launch-search').click();
+    await page.locator('#lookup-query').fill(query);
+    const link = page.locator('#lookup a[href$="/' + lang + '/insights/from-pdk-to-silicon/"]');
+    await expect(link).toHaveCount(1);
+    await link.click();
+    await expect(page.locator('[data-insight-stats]')).toBeVisible();
+  }
+});
+
 test('archive entry metadata and linked records survive language switches', async ({ page }) => {
   for (const id of ['verification-week', 'learning-in-2025']) {
     await page.goto('en/insights/' + id + '/');

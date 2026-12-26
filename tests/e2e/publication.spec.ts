@@ -359,6 +359,7 @@ test('a submitted correction needs editorial review and yields one bilingual upd
     await materialize(f.root,candidates(f.root,f.state(),['tt01'],'Initial edition'));
     await serve(page,out);
     expect(existsSync(join(out,'en/insights/fixture/index.html'))).toBe(true);
+    expect(read(join(out,'en/search.json'))).toContain('insights/fixture');
     await page.goto(host + '/en/resources/');
     await page.selectOption('#watch-project','tiny-tapeout');
     await page.click('#watch-form button');
@@ -391,6 +392,7 @@ test('a submitted correction needs editorial review and yields one bilingual upd
       expect(existsSync(join(out,lang,'insights/fixture/index.html'))).toBe(false);
       expect(read(join(out,lang,'index.html'))).not.toContain('class="insight-launch"');
       expect(read(join(out,lang,'sitemap.xml'))).not.toContain('insights/fixture');
+      expect(read(join(out,lang,'search.json'))).not.toContain('insights/fixture');
     }
     await page.goto(host + '/en/resources/');
     await expect(page.locator('#watch-summary')).toContainText('1 change');

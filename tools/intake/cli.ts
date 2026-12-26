@@ -1,3 +1,4 @@
+import { editNews } from './edit-news';
 import { join } from 'node:path';
 import { renameSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
@@ -16,6 +17,9 @@ const dir = '.intake';
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    head: { type: 'string' },
+    apply: { type: 'boolean' },
+    submit: { type: 'boolean' },
     batch: { type: 'string' },
     status: { type: 'string' },
     fixture: { type: 'string' },
@@ -31,6 +35,10 @@ const { positionals, values } = parseArgs({
 const command = positionals.join(' ');
 const commands: Record<string, string[]> = {
   'sources check': [],
+  extract: ['batch', 'dry-run'],
+  'check-facts': ['batch'],
+  stage: ['batch', 'apply'],
+  pr: ['batch', 'head', 'submit'],
   collect: ['source', 'since', 'until', 'resume', 'dry-run'],
   queue: ['status', 'json'],
   template: ['batch', 'dry-run'],
@@ -40,9 +48,11 @@ const commands: Record<string, string[]> = {
 };
 if (!Object.hasOwn(commands, command) || Object.keys(values).some((k) => !commands[command].includes(k)))
   throw Error(
-    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose (see docs/intake.md)',
+    'Usage: pnpm intake sources check | collect | queue | replay | report | template | propose | extract | check-facts | stage | pr (see docs/intake.md)',
   );
-if (command === 'sources check') {
+if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
+  editNews(dir, command, values);
+} else if (command === 'sources check') {
   console.table(
     sources().map(({ id, entity, adapter, language, enabled, interval, pauseAfter }) => ({
       id,

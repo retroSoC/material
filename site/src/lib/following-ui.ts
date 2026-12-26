@@ -23,13 +23,23 @@ export function startFollowing() {
     'Could not save. Check storage or the subscription file.'; };
   function restore() {
     if (!revision) return;
-    const stored = JSON.parse(localStorage.getItem(key) ?? 'null');
-    rules = parseRules(stored?.rules ?? []);
-    baseline = stored?.baseline;
-    if (baseline && (!Number.isSafeInteger(baseline.revision) ||
-      !baseline.seen || typeof baseline.seen !== 'object' ||
-      !['added', 'corrected', 'withdrawn'].every((k) => Array.isArray(stored.baseline.updates?.[k]))))
-      throw new Error('Invalid local state');
+    const raw = localStorage.getItem(key);
+    try {
+      const stored = JSON.parse(raw ?? 'null');
+      const nextRules = parseRules(stored?.rules ?? []);
+      const next = stored?.baseline;
+      if (next && (!Number.isSafeInteger(next.revision) || next.revision < 1 ||
+        !next.seen || typeof next.seen !== 'object' || Array.isArray(next.seen) ||
+        !['added', 'corrected', 'withdrawn'].every((k) =>
+          Array.isArray(next.updates?.[k]) && next.updates[k].every((id: unknown) => typeof id === 'string'))))
+        throw new Error('Invalid local state');
+      rules = nextRules;
+      baseline = next;
+    } catch {
+      // Leave the stored value untouched until the reader explicitly saves again.
+      rules = [];
+      baseline = undefined;
+    }
   }
   function save(next: Rule[], nextBaseline?: Baseline) {
     if (revision) {

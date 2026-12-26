@@ -1,11 +1,11 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { source } from '../lib/catalog';
-import { published } from '../lib/edition';
+import { published, publicRevision } from '../lib/edition';
 const { lang, id, group, refs } = Astro.props as { lang:Language; id:string; group:string; refs:string[] };
 const zh = lang === 'zh';
 ---
-<details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-published={String(published)}>
+<details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-edition={publicRevision}>
   <summary>{zh?'建议更正':'Suggest a correction'}</summary>
   <p>{zh?'先在本机生成双语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。':'Draft locally in both languages. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
   <form>
@@ -52,9 +52,10 @@ const zh = lang === 'zh';
     const token = request;
     const id = box.dataset.id!;
     const source = box.querySelector<HTMLSelectElement>('select')!;
-    const preview = box.dataset.published !== 'true';
+    const revision = Number(box.dataset.edition);
+    const preview = revision === 0;
     try {
-      const draft = parseCorrection({ id, revision: 1, source: source.value,
+      const draft = parseCorrection({ id, revision: preview ? 1 : revision, source: source.value,
         suggestion: form.querySelector('textarea')!.value, evidence: form.querySelector('input')!.value });
       if (preview) {
         text.value = correctionDraft(draft, true);
@@ -66,23 +67,26 @@ const zh = lang === 'zh';
           return r.json();
         };
         status.textContent = zh?'正在核对版本…':'Checking edition…';
+        const ref = source.selectedOptions[0].dataset.ref;
         const [item, original] = await Promise.all([
           fetchJson('records/' + box.dataset.group + '/' + id + '.json'),
-          fetchJson('records/sources/' + source.selectedOptions[0].dataset.ref + '.json'),
+          fetchJson('records/sources/' + ref + '.json'),
         ]);
         const live = await fetchJson('editions.json');
         if (token !== request) return;
-        if (!Number.isSafeInteger(live.revision) || live.revision < 1 || live.available?.[0] !== live.revision ||
+        if (live.revision !== revision || live.available?.length !== 1 || live.available[0] !== revision ||
+            [live, item, original].some((data) => data.schemaVersion !== 1) ||
+            original.group !== 'sources' || original.record.id !== ref ||
             item.revision !== live.revision || original.revision !== live.revision || item.record.id !== id ||
             item.group !== box.dataset.group || original.record.url !== draft.source ||
             !item.sourceIds.includes(original.record.id)) throw new Error();
-        text.value = correctionDraft({ ...draft, revision: live.revision });
+        text.value = correctionDraft(draft);
         status.textContent = zh?'草稿已生成，尚未发送。':'Draft ready. Nothing has been sent.';
       }
       result.hidden = false;
     } catch {
-      if (token === request) status.textContent = zh?'请核对建议和 HTTPS 证据链接，并联网刷新版本。':
-        'Check your suggestion and HTTPS link, then reconnect and refresh.';
+      if (token === request) status.textContent = zh?'请核对建议和 HTTPS 链接。若页面已过期，请刷新后重试。':
+        'Check your suggestion and HTTPS link. Refresh if the page is out of date.';
     }
   };
   box.querySelector('#correct-copy')?.addEventListener('click', async () => {

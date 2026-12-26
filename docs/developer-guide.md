@@ -39,9 +39,9 @@ $pin = (Get-Content .cache/release/files.json -Raw | ConvertFrom-Json).'api/v1/e
 node docs/blit-example.mjs --online $pin
 ```
 
-第 63→64 版新增 3 条记录，分别为来源、事件和新闻。第 64→65 版只有界面变动。两次都没有直接修改或删除事实。需要查询更早版本时，请在受控的本地环境运行 pnpm dataset replay。旧正文不通过公开 API 提供。
+第 63→64 版新增 3 条记录，分别为来源、事件和新闻。第 64→65 版和第 65→66 版只有界面变动。三次都没有直接修改或删除事实。需要查询更早版本时，请在受控的本地环境运行 pnpm dataset replay。旧正文不通过公开 API 提供。
 
-The v63→64 delta has three records for one story. The v64→65 delta has no fact changes. Compare IDs and content hashes, not batch timestamps. A missed revision requires a verified full snapshot. Keep replay reports private.
+The v63→64 delta has three records for one story. The v64→65 and v65→66 deltas have no fact changes. Compare IDs and content hashes, not batch timestamps. A missed revision requires a verified full snapshot. Keep replay reports private.
 
 ## 3　从 Blit 选题追到原文 · Trace a Blit lead
 
@@ -50,7 +50,7 @@ pnpm knowledge get_record zh yosys-072-news
 pnpm knowledge get_record en yosys-072-release
 pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask en 'When was Yosys 0.72 released?'
-pnpm intake digest --period blit --revision 65 --until 2026-12-31 --dry-run
+pnpm intake digest --period blit --revision 66 --until 2026-12-31 --dry-run
 ```
 
 以 Yosys 为例。报道的 events 指向 yosys-072-release，事件的 sources 与报道的 source 共同指向 yosys-072-source。对照 [YosysHQ 发布说明](https://github.com/YosysHQ/yosys/releases/tag/v0.72)核对版本、日期和命令拼写。Blit 可以提出“prep 的新选项如何影响形式验证前的设计展开？”这个问题。性能提升需要另找测试证据。样例展示追溯方法，不保证该篇自动入选当月前五。演练用完整月份，实际使用时调整版本和截止日。
@@ -69,9 +69,9 @@ Open Feeds & downloads. A project and topic must match the same event. Reports a
 
 ## 5　纠错与移交 · Submit and review a correction
 
-在新闻、事件、百科或流片详情的原始出处下展开“建议更正”。选原出处、填写建议和公开 HTTPS 证据链接。生成的草稿含双语标签，建议保留读者原文。复制后由读者自己粘贴并提交到 GitHub。公开提交前去掉私密信息。页面不会发送内容，也不会代替编辑签核。
+在新闻、事件、百科或流片详情的原始出处下展开“建议更正”。页面版本与当前发布版本不同时，先刷新并核对原文。选原出处、填写建议和公开 HTTPS 证据链接。生成的草稿含双语标签，建议保留读者原文。复制后由读者自己粘贴并提交到 GitHub。公开提交前去掉私密信息。页面不会发送内容，也不会代替编辑签核。
 
-On a detail page select Suggest a correction. Pick the original source and supply a proposed change and a public HTTPS link. The bilingual form preserves the contributor's wording. Nothing is posted automatically. Review the draft for private information before choosing to paste it into a public issue.
+On a detail page select Suggest a correction. Refresh an outdated page and review the current record before drafting. Pick the original source and supply a proposed change and a public HTTPS link. The bilingual form preserves the contributor's wording. Nothing is posted automatically. Review the draft for private information before choosing to paste it into a public issue.
 
 编辑只将每份草稿末尾的单行 JSON 放入本地文件，一行一份。以下命令读取标准输入、核对当前版本和原出处，不请求新链接、不修改档案。重复识别范围为本次输入。先检查同类旧反馈，再核对作者、原始材料和双语变动，通过编辑流程重新签核。对有害或错误信息可先撤回，再处理更正。
 

@@ -49,7 +49,7 @@ pnpm intake triage --batch example
 pnpm intake triage --batch example --apply
 ```
 
-第一条只预览。第二条在写入锁内重读候选，核对版本并追加决定。只有 link-event 需要现有 event ID。new-event 表示新事件，need-evidence 表示待补证，reject 表示驳回，correction 表示更正交接。补证后可再次分流，同一版本仅首次分流计入时效。驳回和待补证的组不能生成新校样。退役出处须单独核对。非空 reason 只供编辑使用，不写入公开文件。
+第一条只预览。第二条在写入锁内重读候选，核对版本并追加决定。只有 link-event 需要现有 event ID。new-event 表示新事件，need-evidence 表示待补证，reject 表示驳回，correction 表示更正交接。补证后可再次分流，同一版本仅首次分流计入时效。驳回和待补证的组不能生成新校样。退役出处须单独核对。关联事件、引用来源发生更正或撤回时，旧回执保留，候选重新进入优先队列。无法确认重新入队时间时不计算逾期。非空 reason 只供编辑使用，不写入公开文件。
 
 - firstSeen 保留原始入库时间。queuedAt 是当前组最后一个成员的当前修订入队时间。重抓相同指纹不延后计时，新修订保留原决定并重新排队。旧记录的多次修订缺少可靠时间时保留 null。
 - workload 是整个队列的统计。pending 仅含尚未分流的新工作，known-source 单独保留；routed 包括已分流工作。overdue 使用等待时间大于或等于 48 小时的已知项，unknown 另列。oldestWaitMs 不用优先级队首代替。suggested 最多列 20 项。

@@ -84,6 +84,41 @@ it('prioritizes withdrawn source URLs and rejects reintroduction as new work', (
   ).toThrow();
 });
 
+it('requeues a broken link without deleting its earlier decision or inventing a wait time', () => {
+  const s = emptyState();
+  const item = observation(
+    {
+      feed: 'ecos-cn',
+      nativeId: 'ics',
+      title: 'PDK',
+      url: 'https://openecos.com/news/ics/',
+      language: 'zh',
+      published: '2025-10-20',
+    },
+    'original',
+  );
+  applyBatch(s, item.feed, { rows: [item], holds: [] }, first);
+  const g = analyze(s, refs).groups[0];
+  const form = { ...note, group: g.id, version: g.version };
+  const at = new Date(first);
+  decide(s, { ...form, outcome: 'link-event', event: 'ics55-release' }, at, refs);
+  expect(reviewStats(s, analyze(s, refs).groups, at).pending).toBe(0);
+  const current = { ...refs, archive: structuredClone(refs.archive) };
+  const event = current.archive.events.find((e) => e.id === 'ics55-release')!;
+  event.on = '2025-09';
+  expect(analyze(s, current).groups[0].staleLink).toBe(true);
+  event.on = '2025-10';
+  current.archive.sources.find((source) => source.id === event.sources[0])!.name.zh += '修订';
+  expect(analyze(s, current).groups[0].staleLink).toBe(true);
+  current.archive.events = current.archive.events.filter((e) => e.id !== event.id);
+  const groups = analyze(s, current).groups;
+  expect(groups[0].decision).toBeUndefined();
+  expect(reviewStats(s, groups, at)).toMatchObject({ pending: 1, unknown: 1, overdue: 0 });
+  decide(s, { ...form, outcome: 'need-evidence' }, at, current);
+  expect(s.decisions?.map((d) => d.outcome)).toEqual(['link-event', 'need-evidence']);
+  expect(analyze(s, refs).groups[0].decision?.outcome).toBe('need-evidence');
+});
+
 it('routes both languages together, requires an event for linkage and retains follow-up decisions', () => {
   const s = emptyState();
   const rows = pilotRows(refs).filter((o) => o.feed === 'xiangshan-blog');

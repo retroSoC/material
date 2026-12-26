@@ -142,7 +142,7 @@ else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
     if (values.status === 'routed') return !!g.decision;
     return (
       g.status === values.status &&
-      (values.status !== 'pending' || (!g.decision && g.route !== 'known-source'))
+      (values.status !== 'pending' || (!g.decision && (g.staleLink || g.route !== 'known-source')))
     );
   });
   if (values.json) console.log(JSON.stringify({ ...report, groups, workload }, null, 2));

@@ -113,6 +113,7 @@ export const triageInput = z.strictObject({
   minutes: z.int().min(0).max(1440).nullable(),
 });
 export const triageReceipt = triageInput.extend({
+  targetHash: sha.optional(),
   at: z.iso.datetime(),
   queuedAt: z.iso.datetime().nullable(),
   sources: z.array(z.strictObject({ id: sha, feed: id, fingerprint: sha })).min(1),

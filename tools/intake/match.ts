@@ -1,7 +1,7 @@
 import type { Archive } from '../../schemas/archive';
 import type { Candidate, Feed, Observation } from '../../schemas/intake';
 import { digest, sourceKey } from '../migration/parse';
-import { read } from '../editorial/batch';
+import { digest as contentDigest, read } from '../editorial/batch';
 import { history, replay, type Entry } from '../editorial/history';
 import { registry } from './registry';
 import { parse } from 'yaml';
@@ -128,6 +128,15 @@ function possibleEvents(items: Observation[], entityIds: string[], archive: Arch
   });
 }
 
+// Bind a linkage to the event and the evidence actually relied on. An
+// unrelated UI release need not invalidate editorial routing.
+export function targetHash(archive: Archive, id?: string) {
+  const event = archive.events.find((e) => e.id === id);
+  if (!event) return undefined;
+  const sources = event.sources.map((ref) => archive.sources.find((s) => s.id === ref));
+  return sources.every(Boolean) ? contentDigest({ event, sources }) : undefined;
+}
+
 export function groupCandidates(
   records: State['candidates'],
   archive: Archive,
@@ -183,7 +192,11 @@ export function groupCandidates(
         JSON.stringify(members.map((m) => [m.id, m.status, m.revisions.length, m.revisions.at(-1)])),
       );
       const version = inactive ? digest('retired:' + fingerprint) : fingerprint;
-      const decision = decisions.findLast((d) => d.group === id && d.version === version);
+      const last = decisions.findLast((d) => d.group === id && d.version === version);
+      const staleLink =
+        last?.outcome === 'link-event' &&
+        (!last.targetHash || last.targetHash !== targetHash(archive, last.event));
+      const decision = staleLink ? undefined : last;
       const status =
         decision?.outcome === 'reject'
           ? 'rejected'
@@ -209,6 +222,7 @@ export function groupCandidates(
         key.startsWith('xiangshan:')
           ? 'Publisher, issue, permalink and publication day agree'
           : 'Canonical article URL',
+        ...(staleLink ? ['Linked event or its evidence changed; review the link again'] : []),
         ...(inactive ? ['Withdrawn or replaced evidence; require editorial reconciliation'] : []),
         ...(revised ? ['Original content changed; compare revisions'] : []),
         ...(sources.length ? ['Published citation matched; inspect for corrections'] : []),
@@ -219,6 +233,7 @@ export function groupCandidates(
       return {
         id,
         decision,
+        staleLink,
         status,
         route,
         entries,

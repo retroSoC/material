@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { read, slug } from '../editorial/batch';
 import { triageInput, triageReceipt } from '../../schemas/intake';
-import { analyze, referenceData, type Group } from './match';
+import { analyze, referenceData, targetHash, type Group } from './match';
 import { identity, withState, type State } from './state';
 
 const limit = 48 * 3600000;
@@ -11,7 +11,7 @@ function timing(state: State, g: Group) {
   const firstSeen = members.map((m) => m.firstSeen).sort()[0];
   const stamps = members.map((m) => (m.revisions.length === 1 ? m.firstSeen : m.revisionTimes?.at(-1)));
   // The exact membership/version becomes actionable when its last part arrives.
-  const queuedAt = stamps.some((t) => !t) ? null : stamps.sort().at(-1)!;
+  const queuedAt = g.staleLink || stamps.some((t) => !t) ? null : stamps.sort().at(-1)!;
   return { firstSeen, queuedAt };
 }
 
@@ -33,6 +33,7 @@ export function decide(state: State, input: unknown, now: Date, refs = reference
   if (queuedAt && Date.parse(queuedAt) > now.getTime()) throw Error('Decision precedes the observation');
   const receipt = triageReceipt.parse({
     ...d,
+    targetHash: d.event ? targetHash(refs.archive, d.event) : undefined,
     at: now.toISOString(),
     queuedAt,
     sources: group.entries.map((e) => ({ id: identity(e), feed: e.feed, fingerprint: e.fingerprint })),
@@ -42,11 +43,14 @@ export function decide(state: State, input: unknown, now: Date, refs = reference
 }
 
 export function reviewStats(state: State, groups: Group[], now: Date) {
-  const pending = groups.filter((g) => !g.decision && g.status === 'pending' && g.route !== 'known-source');
+  const pending = groups.filter(
+    (g) => !g.decision && g.status === 'pending' && (g.staleLink || g.route !== 'known-source'),
+  );
   const queued = pending
     .map((g) => {
       const { firstSeen, queuedAt } = timing(state, g);
       const priority =
+        g.staleLink ||
         g.route === 'revision' ||
         g.route === 'retired-source' ||
         g.entries.some((e) => /deadlin|closing|cancel|retract|withdraw|截止|取消|撤回/i.test(e.title))

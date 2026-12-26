@@ -1,5 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
-import { existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { evidencePin, type Issue } from '../../site/src/lib/insights';
+import { parseCorrection, triage } from '../../site/src/lib/correction';
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fixture } from '../editorial-fixture';
 import { candidates } from '../../tools/editorial/review';
@@ -157,7 +159,10 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
     // Only the edition pinned in the correction form changes on this page.
     expect(old).toContain('data-edition="1"');
-    expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old.replace('data-edition="1"', 'data-edition="2"'));
+    expect(old).toContain('tiny-tapeout · v1</small>');
+    const updated = old.replace('data-edition="1"', 'data-edition="2"')
+      .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>');
+    expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(updated);
     // The open v1 page may not label a suggestion as v2, even when IDs and URLs still match.
     await page.locator('#correction form button').click();
     await expect(page.locator('#correct-status')).toContainText('Refresh');
@@ -334,4 +339,72 @@ test('published search, subscription scopes and language links agree on the proj
   } finally {
     f.cleanup();
   }
+});
+
+test('a submitted correction needs editorial review and yields one bilingual update', async ({page}) => {
+  test.setTimeout(120000);
+  const f = fixture();
+  const out = f.path('.cache/editorial/public');
+  try {
+    const data = f.snapshot('tt01').data;
+    const original = data.sources.find((s) => s.id === 'tt01-report')!;
+    const pair = { zh:'示例专题', en:'Fixture perspective' };
+    const issue: Issue = {
+      id:'fixture', period:'year', until:'2022-12-31', title:pair, intro:pair,
+      sections:[{event:'tt01-opens', sources:[original.id], heading:pair, body:pair}], pin:'',
+    };
+    issue.pin = evidencePin(data,issue)!;
+    writeFileSync(f.path('data/insights.yaml'), JSON.stringify([issue]));
+    f.decide('tt01');
+    await materialize(f.root,candidates(f.root,f.state(),['tt01'],'Initial edition'));
+    await serve(page,out);
+    expect(existsSync(join(out,'en/insights/fixture/index.html'))).toBe(true);
+    await page.goto(host + '/en/resources/');
+    await page.selectOption('#watch-project','tiny-tapeout');
+    await page.click('#watch-form button');
+    await page.selectOption('#watch-topic','pdk');
+    await page.click('#watch-form button');
+    await expect(page.locator('#watch-items li')).toHaveCount(1);
+    await page.goto(host + '/en/events/tt01-opens/#correction');
+    await expect(page.locator('#correct-original')).toHaveAttribute('href',original.url);
+    const proposed = 'https://example.org/updated-citation';
+    await page.fill('#correct-note','Please update this source.');
+    await page.fill('#correct-url','https://user:password@example.org/');
+    await page.click('#correction form button');
+    await expect(page.locator('#correct-status')).toContainText('without credentials');
+    await expect(page.locator('#correct-result')).toBeHidden();
+    await page.fill('#correct-url',proposed);
+    await page.click('#correction form button');
+    await expect(page.locator('#correct-result')).toBeVisible();
+    const draft = await page.inputValue('#correct-result textarea');
+    const proposedCorrection = parseCorrection(JSON.parse(draft.split('\n').at(-1)!));
+    const seen = new Set<string>();
+    expect(triage(proposedCorrection,1,[original.url],seen)).toBe('needs-editor');
+    expect(triage(proposedCorrection,1,[original.url],seen)).toBe('duplicate');
+    f.change('data/sources.yaml',original.url,proposed);
+    f.decide('tt01','changes-requested');
+    expect(()=>candidates(f.root,f.state(),['tt01'],'Rejected')).toThrow();
+    expect(read(join(out,'api/v1/archive.json'))).not.toContain(proposed);
+    f.decide('tt01');
+    await materialize(f.root,candidates(f.root,f.state(),['tt01'],'Editor checked replacement'));
+    for (const lang of ['zh','en']) {
+      expect(existsSync(join(out,lang,'insights/fixture/index.html'))).toBe(false);
+      expect(read(join(out,lang,'index.html'))).not.toContain('class="insight-launch"');
+      expect(read(join(out,lang,'sitemap.xml'))).not.toContain('insights/fixture');
+    }
+    await page.goto(host + '/en/resources/');
+    await expect(page.locator('#watch-summary')).toContainText('1 change');
+    await page.click('#watch-changes');
+    await expect(page.locator('#watch-items li')).toHaveCount(1);
+    await expect(page.locator('#watch-items')).toContainText('Updated');
+    await page.locator('.language').click();
+    await expect(page.locator('#watch-summary')).toContainText('1 条变更');
+    await expect(page.locator('#watch-items li')).toHaveCount(1);
+    await page.locator('.watch-review').click();
+    await expect(page.locator('#correct-original')).toHaveAttribute('href',proposed);
+    await page.goto(host + '/zh/resources/');
+    await page.click('#watch-read');
+    await page.locator('.language').click();
+    await expect(page.locator('#watch-summary')).toContainText('0 changes');
+  } finally { f.cleanup(); }
 });

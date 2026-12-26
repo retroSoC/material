@@ -35,6 +35,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   <div id="watch-rules"></div>
   <div class="watch-bar">
     <span id="watch-summary" role="status"></span>
+    <button id="watch-changes" aria-pressed="false" hidden>{zh?'只看变更':'Changes only'}</button>
     <button id="watch-read" hidden>{zh?'标记已读':'Mark read'}</button>
     <button id="watch-export">{zh?'导出':'Export'}</button>
     <button id="watch-import">{zh?'导入':'Import'}</button>
@@ -64,9 +65,11 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   #watch-rules:not(:empty) {margin-top:18px}
   #watch-rules :global(button) {border:1px solid #bed6c7;background:white;border-radius:20px;padding:7px 14px;text-align:left;overflow-wrap:anywhere}
   .watch-bar {gap:16px;margin-top:14px;font-size:13px;color:var(--muted)}
+  #watch-changes[aria-pressed=true]{background:var(--green);color:white;padding:6px 10px;border-radius:6px}
   #watch-summary {margin-right:auto}
   ul {list-style:none;padding:0;margin:0}
   ul :global(li){display:flex;align-items:baseline;gap:16px;border-top:1px solid #d6e4db;padding:13px 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
   ul :global(span){font:500 12px/1.6 var(--mono);color:var(--green);min-width:90px}
+  #watch-items :global(.watch-review){color:var(--green);font-weight:700;white-space:nowrap;margin-left:auto;font-size:13px}
   @media(max-width:680px){form{grid-template-columns:1fr;gap:10px}.watch-bar{gap:12px}#watch-summary{width:100%}ul :global(li){display:grid;gap:3px}}
 </style>

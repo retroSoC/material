@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test('the homepage leads to a bilingual archive and cited monthly feature', async ({ page }) => {
+  await page.goto('zh/');
+  await page.locator('.insight-launch').click();
+  await expect(page).toHaveURL(/zh\/insights\/$/);
+  await expect(page.locator('[data-issue]')).toHaveCount(3);
+  await page.locator('[data-issue=from-pdk-to-silicon]').click();
+  await expect(page.locator('h1')).toContainText('从开放 PDK');
+  await expect(page.locator('[data-insight-stats] dd')).toHaveText(['10', '4']);
+  await expect(page.locator('[data-insight-event=tt02-closes]')).toContainText('164');
+  await page.locator('.language').click();
+  await expect(page).toHaveURL(/en\/insights\/from-pdk-to-silicon\/$/);
+  await expect(page.locator('[data-insight-event=tt02-closes]')).toContainText('Background');
+  const section = page.locator('[data-insight-event=ecos-first-results]');
+  await expect(section).toContainText('UART1');
+  await expect(section.locator('li a')).toHaveAttribute('href', /openecos.com/);
+  await section.locator('a[href*="/tapeouts/"]').click();
+  await expect(page.locator('[data-stage=tested]')).toContainText('anomalies');
+});
+
+test('archive entry metadata and linked records survive language switches', async ({ page }) => {
+  for (const id of ['verification-week', 'learning-in-2025']) {
+    await page.goto('en/insights/' + id + '/');
+    await expect(page.locator('[data-insight-event]')).toHaveCount(3);
+    const ids = await page
+      .locator('[data-insight-event]')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-insight-event')));
+    await page.locator('.language').click();
+    expect(
+      await page
+        .locator('[data-insight-event]')
+        .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-insight-event'))),
+    ).toEqual(ids);
+    await page.locator('.insight-nav a').click();
+    await expect(page).toHaveURL(/zh\/insights\/$/);
+  }
+});

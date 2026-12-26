@@ -3,6 +3,7 @@ import type { Language } from '../../../schemas/archive';
 import { base, href, nav } from '../lib/i18n';
 import Icon from './Icon';
 import { published, publicOrigin } from '../lib/edition';
+import { insights } from '../lib/catalog';
 import { formats } from '../lib/subscriptions';
 import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-500.css';
@@ -59,6 +60,7 @@ const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || '
     <footer class="wrap">
       {published ? <span>{zh ? '开源芯片档案 · 中文与英文' : 'Open Silicon · Chinese and English'}</span> :
         <span><span class="led"></span> {zh ? '本地双语预览 · 内容待编辑审核' : 'Local bilingual preview · Editorial review pending'}</span>}
+      {insights.length>0 && <a href={href(lang,'insights')}>{zh?'专题与精选':'Insights'}</a>}
       <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅与数据下载':'Feeds & downloads'}</a>
       <a href={href(lang,'sources')}>{zh ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
     </footer>

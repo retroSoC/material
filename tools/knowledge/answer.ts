@@ -40,9 +40,34 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
   // Resolve definitions against complete names and aliases only. Overlapping
   // labels (for instance an organization and a project) require clarification.
+  const runs = new Set(q.match(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g));
+  if (runs.size > 1) return unsure();
+  const [run] = runs;
+  const shuttle = run && db.runs.get(run);
+  if (run && !shuttle) return unsure();
+  if (shuttle && shuttle.status === 'cancelled' &&
+      /再开|再次|重新|重开|重启|恢复|何时.*开|下次|未来|何时.*投稿|什么时候.*开|re ?open|restart|resume|again|\bwill\b|future|next |when .*open/.test(q)) {
+    const fact = claim(shuttle.id, shuttle.name + (zh ? ' 已取消。' : ' was cancelled.'));
+    const cancellation = shuttle.progress?.find((p) => p.stage === 'cancelled');
+    if (cancellation) fact.evidence = fact.evidence.filter((s) => s.id === cancellation.source);
+    return result('insufficient', [fact], zh ? '当前版本没有可核实的重新开放日期。' :
+      'This edition has no verified reopening date.');
+  }
+  const meeting = q.match(/\b(orconf|latch up)\s*(20\d{2})\b/);
+  if (meeting && /哪国|哪个国家|在哪里|在哪个地区|举办地|which country|where/.test(q)) {
+    const [key, series, year] = meeting;
+    if (q.replace(key, '').match(/20\d{2}|orconf|latch up|制造|fabricat|manufactur/)) return unsure();
+    const matches = db.data.events.filter((e) => e.on.startsWith(year) &&
+      normalize(e.title.en).includes(series) && e.location);
+    if (matches.length !== 1) return unsure();
+    const [e] = matches;
+    const venue = db.data.geography.find((g) => g.id === e.location && g.role === 'venue');
+    if (!venue) return unsure();
+    return result('answered', [eventClaim(e), claim(venue.id, (zh ? '活动举办地 · ' : 'Venue · ') + venue.name[lang])]);
+  }
   const definition = q.match(/^(?:what is |describe |什么是\s*|介绍一下\s*|介绍\s*)(.+)$/)?.[1]
     ?? q.match(/^(.+?)\s*是什么$/)?.[1];
-  if (definition) {
+  if (definition && !run) {
     const name = normalize(definition).replace(/\s/g, '');
     const matches = db.data.entities.filter((e) => [e.id, e.name.zh, e.name.en, ...e.aliases]
       .some((term) => normalize(term).replace(/\s/g, '') === name));
@@ -74,17 +99,13 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
       scope: zh ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' :
         'Only events with documented regions. Institution locations do not establish venues.' } };
   }
-  const runs = new Set(q.match(/\btt(?:ihp|sky)?\d+[a-z]?\b/g));
-  if (runs.size > 1) return unsure();
-  const [run] = runs;
-  if (run && !db.runs.has(run)) return unsure();
   if (run && /多少|how many|项目数|project count/.test(q)) {
     // Only a single run's submission total is measured. Reject requests about
     // subsets, manufacturing, returns or a sum across multiple runs.
     const count = q.replace(run, '').replace(/\s+/g, ' ').trim();
     const submissionTotal = [
       /^(?:有|共|收到|一共|共收到)?多少个?(?:投稿项目|提交的项目|项目投稿)$/,
-      /^投稿项目数$/, /^submitted project count$/,
+      /^投稿项目数$/, /^submitted project count$/, /^新投稿项目数是多少$/, /^how many new projects were submitted to$/,
       /^how many (?:projects|designs) (?:were )?submitted(?: to| for| in)?$/,
       /^how many submissions(?: were received| did receive)?(?: for| to)?$/,
     ];
@@ -94,9 +115,21 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     return result('answered', [claim(m.id, run.toUpperCase() + (zh ?
       ' 投稿项目数为 ' + m.value + '，按批次去重。' : ' received ' + m.value + ' submitted projects, counted once per run.'))]);
   }
-  if (run && /制程|工艺|process node|which process/.test(q)) {
-    const process = db.runs.get(run)?.process;
-    return process ? result('answered', [claim(run, run.toUpperCase() + ' · ' + process)]) : unsure();
+  if (shuttle && /制程|工艺|\bpdk\b|process node|which process|what process/.test(q)) {
+    if (!shuttle.process || /support|compatib|when|何时|兼容|支持|下一|will |哪天/.test(q)) return unsure();
+    const fact = claim(shuttle.id, shuttle.name + ' · ' + shuttle.process);
+    if (shuttle.processSource) fact.evidence = fact.evidence.filter((s) => s.id === shuttle.processSource);
+    return result('answered', [fact]);
+  }
+  if (shuttle && shuttle.status === 'submitted' && /回片|芯片到货|发货|shipp|chip.*arriv|silicon.*return/.test(q) &&
+      !/顺序|timeline|chronolog|时间线|哪家|向谁|where|future|will /.test(q)) {
+    const stage = /发货|shipp/.test(q) ? 'shipped' : 'returned';
+    const step = shuttle.progress?.find((p) => p.stage === stage);
+    if (!step) return unsure();
+    const fact = claim(shuttle.id, (zh ? '截至 ' : 'By ') + step.asOf + ' · ' + step.note[lang]);
+    fact.evidence = fact.evidence.filter((s) => s.id === step.source);
+    if (/具体|精确|确切|exact|what day/.test(q)) return unsure([fact]);
+    return result('qualified', [fact], zh ? '这是证据时间上界。' : 'This is an evidence cutoff.');
   }
   if (run && db.runs.get(run)?.status === 'cancelled') {
     const plans = db.data.events.filter((e) => e.shuttle === run && e.kind === 'plan');

@@ -8,12 +8,16 @@ const zh = lang === 'zh';
 <details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-edition={publicRevision}>
   <summary>{zh?'建议更正':'Suggest a correction'}</summary>
   <p>{zh?'先在本机生成双语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。':'Draft locally in both languages. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
+  <small class="correction-id">{id} · {published ? 'v' + publicRevision : zh?'预览':'Preview'}</small>
   <form>
     <label>{zh?'原出处':'Original source'}
       <select id="correct-source" required>
         {refs.map(source).map((s)=><option value={s.url} data-ref={s.id}>{s.name[lang]}</option>)}
       </select>
     </label>
+    <a id="correct-original" target="_blank" rel="noopener noreferrer" href={source(refs[0]).url}>
+      {zh?'打开原出处核对':'Check the original source'} ↗
+    </a>
     <label>{zh?'建议如何修改？':'What should change?'}
       <textarea id="correct-note" rows="3" required maxlength="1200"></textarea>
     </label>
@@ -44,6 +48,13 @@ const zh = lang === 'zh';
   const zh = document.documentElement.lang === 'zh';
   let request = 0;
   const reset = () => { ++request; result.hidden = true; text.value = ''; status.textContent = ''; };
+  const selector = form.querySelector<HTMLSelectElement>('select')!;
+  const originalLink = form.querySelector<HTMLAnchorElement>('#correct-original')!;
+  const syncSource = () => { originalLink.href = selector.value; };
+  if (location.hash === '#correction') box.open = true;
+  window.addEventListener('hashchange', () => { if (location.hash === '#correction') box.open = true; });
+  selector.addEventListener('change', syncSource);
+  window.addEventListener('pageshow', syncSource);
   form.addEventListener('input', reset);
   window.addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
   form.onsubmit = async (ev) => {
@@ -51,12 +62,14 @@ const zh = lang === 'zh';
     reset();
     const token = request;
     const id = box.dataset.id!;
-    const source = box.querySelector<HTMLSelectElement>('select')!;
+    const source = selector;
     const revision = Number(box.dataset.edition);
     const preview = revision === 0;
+    let valid = false;
     try {
       const draft = parseCorrection({ id, revision: preview ? 1 : revision, source: source.value,
         suggestion: form.querySelector('textarea')!.value, evidence: form.querySelector('input')!.value });
+      valid = true;
       if (preview) {
         text.value = correctionDraft(draft, true);
         status.textContent = zh?'预览草稿，未关联发布版本。':'Preview only. No published revision.';
@@ -85,8 +98,10 @@ const zh = lang === 'zh';
       }
       result.hidden = false;
     } catch {
-      if (token === request) status.textContent = zh?'请核对建议和 HTTPS 链接。若页面已过期，请刷新后重试。':
-        'Check your suggestion and HTTPS link. Refresh if the page is out of date.';
+      if (token !== request) return;
+      status.textContent = valid
+        ? (zh ? '版本核对失败。请保留建议，联网刷新页面后重试。' : 'Version check failed. Refresh after saving your note and reconnecting.')
+        : (zh ? '请填写建议及不含账号密码的 HTTPS 证据链接。' : 'Enter a suggestion and an HTTPS link without credentials.');
     }
   };
   box.querySelector('#correct-copy')?.addEventListener('click', async () => {
@@ -103,5 +118,6 @@ const zh = lang === 'zh';
   select,input,textarea{display:block;min-width:0;width:100%;background:white;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;font-weight:400;line-height:1.6;margin-top:6px}
   textarea{resize:vertical}
   .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .correction-id{font:500 12px/1.5 var(--mono);color:var(--muted)}
   a{color:var(--green);font-size:13px;font-weight:700;text-decoration:underline}
 </style>

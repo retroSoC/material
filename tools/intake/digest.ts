@@ -1,42 +1,12 @@
 import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { z } from 'zod';
 import { history, replay } from '../editorial/history';
 import { digest } from '../editorial/batch';
 import type { Archive, Language } from '../../schemas/archive';
-import { offset } from './operations';
-
-export const periods = z.enum(['week', 'month', 'year', 'blit']);
-export type Period = z.infer<typeof periods>;
-type Window = { since: string; until: string };
+import { bounds, classify, type Period } from '../../site/src/lib/report-period';
+export { periods, bounds, classify, type Period } from '../../site/src/lib/report-period';
 type Entry = ReturnType<typeof history>[number];
-export function bounds(period: Period, day: string): Window {
-  const until = z.iso.date().parse(day);
-  const since =
-    period === 'week'
-      ? offset(day, -6)
-      : period === 'year'
-        ? day.slice(0, 4) + '-01-01'
-        : day.slice(0, 7) + '-01';
-  return { since, until };
-}
-
-// Use the entire uncertainty interval for a year- or month-only start date.
-export function classify(date: string | undefined, window: Window) {
-  if (!date) return 'undated';
-  const start = date.length === 4 ? date + '-01-01' : date.length === 7 ? date + '-01' : date;
-  let end = date;
-  if (date.length === 4) end = date + '-12-31';
-  if (date.length === 7) {
-    const next = new Date(start);
-    next.setUTCMonth(next.getUTCMonth() + 1);
-    end = offset(next.toISOString().slice(0, 10), -1);
-  }
-  if (end < window.since) return 'past';
-  if (start > window.until) return 'future';
-  return start < window.since || end > window.until ? 'uncertain' : 'in';
-}
 
 function index(data: Archive) {
   return new Map([...data.news, ...data.events].map((item) => [item.id, item]));

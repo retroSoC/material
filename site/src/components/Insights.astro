@@ -1,0 +1,103 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { archive, insights, source } from '../lib/catalog';
+import { href } from '../lib/i18n';
+import { published, publicRevision } from '../lib/edition';
+import { stats, type Issue } from '../lib/insights';
+import { classify } from '../lib/report-period';
+import '../styles/insights.css';
+
+const { lang, id } = Astro.props as {lang:Language; id?:string};
+const zh = lang === 'zh';
+const labels = zh ? {week:'周选',month:'月度专题',year:'年度回顾'} :
+  {week:'Weekly picks',month:'Monthly feature',year:'Year in review'};
+const current = insights.find((a) => a.id === id);
+const lead = current ?? insights[0];
+const path = (row:Issue) => href(lang, 'insights/' + row.id);
+const figures = stats(archive, lead);
+const number = (n:number) => String(n).padStart(2,'0');
+const ordered = [...insights].sort((a,b) => b.until.localeCompare(a.until));
+const version = published ? 'v' + publicRevision : zh?'待审预览':'Draft preview';
+---
+<div class="insight">
+  <header class="insight-nav">
+    {current ? <a href={href(lang,'insights')}>← {zh?'专题与精选':'All insights'}</a> :
+      <h1>{zh?'专题与精选':'Insights'}</h1>}
+    <span>{zh?'开源芯片档案':'Open Silicon'} · {version}</span>
+  </header>
+  <div class="insight-hero">
+    <div>
+      <div class="issue-meta">{labels[lead.period]} <span> / </span> {zh?'截至':'Through'} {lead.until}</div>
+      {current ? <h1>{lead.title[lang]}</h1> : <h2><a href={path(lead)}>{lead.title[lang]}</a></h2>}
+      <p>{lead.intro[lang]}</p>
+      {!current && <a class="issue-cta" href={path(lead)}>{zh?'阅读专题':'Read the feature'} →</a>}
+    </div>
+    <svg class="issue-art" viewBox="0 0 360 246" aria-hidden="true">
+      <defs>
+        <pattern id="pads" width="18" height="18" patternUnits="userSpaceOnUse">
+          <rect x="2" y="2" width="13" height="13" fill="#70cfaf" opacity=".24" rx="1"/>
+        </pattern>
+        <clipPath id="wafer"><circle cx="162" cy="120" r="108"/></clipPath>
+      </defs>
+      <circle cx="162" cy="120" r="108" fill="url(#pads)" stroke="#78c5ac"/>
+      <g clip-path="url(#wafer)" stroke="#90dfbc" fill="none">
+        {Array.from({length:7},(_,i)=><path d={'M28 '+(57+i*8)+' H'+(90-i*5)+' l38 38 h55'} />)}
+        {Array.from({length:6},(_,i)=><path d={'M'+(125+i*9)+' 248 v-'+(37+i*4)+' l34 -34 V99'} />)}
+      </g>
+      <g transform="translate(143 72)">
+        <rect width="100" height="100" fill="#123a33" stroke="#c0efba" rx="4"/>
+        <rect x="9" y="9" width="82" height="82" fill="#79dbaf" opacity=".3"/>
+        {Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>
+          <rect x={14+x*19} y={14+y*19} width="15" height="15" rx="1" fill={(x+y)%3===0?'#e9d58b':'#a1e8c3'}/>))}
+      </g>
+      {Array.from({length:7},(_,i)=><g stroke="#acf1d4" fill="none">
+        <path d={'M243 '+(88+i*11)+' H'+(263+i*3)+' l21 -21 h'+(24+i*3)}/>
+        <circle cx={308+i*6} cy={67+i*11} r="3" fill="#a1e8c3"/>
+      </g>)}
+    </svg>
+  </div>
+  {current ? <>
+    <section class="issue-scope" data-insight-stats>
+      <div>
+        <h2>{zh?'统计范围':'Coverage'} · {figures.range.since} — {figures.range.until}</h2>
+        <p>{zh?'按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。':
+          'Archive totals use event start dates and original report dates. Only dates wholly within the window count. Earlier examples are marked as background.'}</p>
+        <small>{zh?'全库未标日期':'Undated in archive'} {figures.undated} · {zh?'日期跨界':'Uncertain at boundary'} {figures.uncertain} · {version}</small>
+      </div>
+      <dl>
+        <div><dt>{zh?'事件':'Events'}</dt><dd>{figures.events}</dd></div>
+        <div><dt>{zh?'报道':'Reports'}</dt><dd>{figures.news}</dd></div>
+      </dl>
+    </section>
+    <div class="issue-layout">
+      <aside><h2>{zh?'本篇目录':'In this issue'}</h2>
+        {current.sections.map((part,i)=><a href={'#case-'+part.event}>{number(i+1)} · {part.heading[lang]}</a>)}
+      </aside>
+      <article>{current.sections.map((part,i)=>{
+        const event = archive.events.find((e)=>e.id===part.event)!;
+        const context = classify(event.on,figures.range)==='past';
+        return <section id={'case-'+part.event} data-insight-event={event.id}>
+          <div class="issue-meta">{number(i+1)} <span>/</span> {event.on} · {context ? (zh?'背景':'Background') : (zh?'本期':'In this issue')}</div>
+          <h2>{part.heading[lang]}</h2>
+          <p>{part.body[lang]}</p>
+          <div class="issue-links">
+            <a href={href(lang,'events/'+event.id)}>{zh?'事件':'Event'} · {event.id} ↗</a>
+            {part.news && <a href={href(lang,'news/'+part.news)}>{zh?'报道':'Report'} · {part.news} ↗</a>}
+            {part.run && <a href={href(lang,'tapeouts/'+part.run)}>{zh?'批次':'Run'} · {part.run} ↗</a>}
+          </div>
+          <ul>{part.sources.map((key)=>{
+            const s=source(key);
+            return <li><a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.grade} · {s.name[lang]} ↗</a><small>{s.id} · {s.author}{s.published?' · '+s.published:''}</small></li>;
+          })}</ul>
+        </section>;
+      })}</article>
+    </div>
+  </> : <section class="issue-archive">
+    <h2>{zh?'全部期次':'Archive'}</h2>
+    {ordered.map((issue)=><a data-issue={issue.id} href={path(issue)}>
+      <div class="issue-meta">{labels[issue.period]}<time datetime={issue.until}>{issue.until}</time></div>
+      <div><h3>{issue.title[lang]}</h3><p>{issue.intro[lang]}</p></div><span aria-hidden="true">↗</span>
+    </a>)}
+  </section>}
+</div>

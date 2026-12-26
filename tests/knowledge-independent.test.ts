@@ -1,0 +1,63 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, test } from 'vitest';
+import { history } from '../tools/editorial/history';
+import { publicFiles } from '../tools/editorial/distribution';
+import { fingerprint, writeDataset } from '../tools/dataset/files';
+import { replayDataset } from '../tools/dataset/replay';
+import { library } from '../tools/knowledge/library';
+import { makeIndex } from '../tools/knowledge/search';
+import { answer } from '../tools/knowledge/answer';
+import { cases, edgeCases } from './knowledge-independent';
+
+test('independent v68 sample: 14 factual and 6 boundary questions per language', { timeout: 60000 }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'material-independent-'));
+  try {
+    const api = join(dir, 'api/v1');
+    const log = history('.').slice(0, 68);
+    const state = replayDataset(log);
+    publicFiles(dir, state.edition, [], log);
+    writeDataset(api, state, log, '/material', readFileSync(join(api, 'archive.json'), 'utf8'));
+    const db = library(api, {
+      revision: 68,
+      sha256: fingerprint(readFileSync(join(api, 'editions.json'))).sha256,
+    });
+    const index = makeIndex(db);
+    expect(cases.length + edgeCases.length).toBe(20);
+    for (const lang of ['zh', 'en'] as const) {
+      function ask(question: string) {
+        const result = answer(db, index, question, lang);
+        for (const claim of result.claims) {
+          expect(claim.revision).toBe(68);
+          expect(claim.evidence.length, question).toBeGreaterThan(0);
+          const refs = db.evidence(claim.id, lang);
+          for (const ref of claim.evidence) expect(refs).toContainEqual(ref);
+        }
+        return result;
+      }
+      for (const [id, zhValue, enValue, zh, en] of cases) {
+        const question = lang === 'zh' ? zh : en;
+        const result = ask(question);
+        expect.soft(result.status, question).toBe('answered');
+        expect.soft(result.candidates.slice(0, 3), question).toContain(id);
+        expect
+          .soft(result.claims.find((c) => c.id === id)?.text, question)
+          .toContain(lang === 'zh' ? zhValue : enValue);
+      }
+      for (const [status, zh, en] of edgeCases) {
+        const question = lang === 'zh' ? zh : en;
+        const result = ask(question);
+        expect.soft(result.status, question).toBe(status);
+        if (zh.includes('重新')) {
+          expect(result.claims[0].text).toMatch(/取消|cancelled/);
+          expect(result.claims[0].evidence.map((s) => s.id)).toEqual(['shuttle-list']);
+          expect(result.note).toMatch(/重新开放日期|reopening date/);
+        }
+        if (status === 'qualified') expect(result.claims[0].evidence[0].id).toBe('tt02-bench');
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

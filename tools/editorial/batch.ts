@@ -63,13 +63,20 @@ export function digest(value: unknown) {
 }
 
 // UI copy (including accessibility labels) participates in the review revision.
-export function interfaceRevision(root: string) {
+export function insightCopy(root: string) {
+  const path = join(root,'data/insights.yaml');
+  return existsSync(path) ? read(path) : null;
+}
+
+export function interfaceRevision(root: string, copy = insightCopy(root)) {
   const dir = join(root, 'site/src');
   const paths = readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .map((path) => path.replaceAll('\\', '/'))
     .filter((path) => /\.(astro|tsx|ts)$/.test(path))
     .sort();
-  return digest(paths.map((path) => [path, read(join(dir, path))]));
+  const files = paths.map((path) => [path, read(join(dir, path))]);
+  if (copy !== null) files.push(['data/insights.yaml',copy]);
+  return digest(files);
 }
 
 export const snapshotSchema = z.strictObject({

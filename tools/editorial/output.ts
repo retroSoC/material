@@ -12,9 +12,10 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { rename } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
+import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
 import { createIndex, close } from 'pagefind';
 import { languages } from '../../schemas/archive';
-import { digest, groups, interfaceRevision, read } from './batch';
+import { digest, groups, interfaceRevision, insightCopy, read } from './batch';
 import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
 
@@ -26,7 +27,8 @@ import { writeDataset } from '../dataset/files';
 // draft Markdown, YAML, migration input or editorial forms during this build.
 function render(root: string, stage: string, edition: Edition) {
   if (!edition.active.size) return [];
-  if (edition.approvedUI !== interfaceRevision(root)) {
+  const copy = insightCopy(root);
+  if (edition.approvedUI !== interfaceRevision(root, copy)) {
     throw new Error('Interface copy has changed since review. Review the interface with a current batch.');
   }
   for (const part of ['site/src', 'site/public/licenses']) {
@@ -49,6 +51,8 @@ function render(root: string, stage: string, edition: Edition) {
       JSON.stringify(siteAddress().origin) +
       ';\n',
   );
+  const issues = approvedIssues(edition.data, copy ?? '[]');
+  write(join(stage, 'data/insights.yaml'), json(issues));
   for (const group of groups) write(join(stage, 'data', group + '.yaml'), json(edition.data[group]));
   for (const [id, body] of Object.entries(edition.wiki)) {
     for (const lang of languages) write(join(stage, 'content/wiki', id, lang + '.md'), body[lang] + '\n');
@@ -76,6 +80,7 @@ function render(root: string, stage: string, edition: Edition) {
     'statistics/',
     'landscape/',
     'tapeouts/',
+    ...insightPaths(issues),
     ...edition.data.tapeouts.map(r => 'tapeouts/' + r.id + '/'),
     ...edition.data.entities.map((r) => 'wiki/' + r.id + '/'),
     ...edition.data.events.map((r) => 'events/' + r.id + '/'),

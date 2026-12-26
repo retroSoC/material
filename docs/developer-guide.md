@@ -50,7 +50,7 @@ pnpm knowledge get_record zh yosys-072-news
 pnpm knowledge get_record en yosys-072-release
 pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask en 'When was Yosys 0.72 released?'
-pnpm intake digest --period blit --revision 68 --until 2026-12-31 --dry-run
+pnpm intake digest --period blit --revision 69 --until 2026-12-31 --dry-run
 ```
 
 以 Yosys 为例。报道的 events 指向 yosys-072-release，事件的 sources 与报道的 source 共同指向 yosys-072-source。对照 [YosysHQ 发布说明](https://github.com/YosysHQ/yosys/releases/tag/v0.72)核对版本、日期和命令拼写。Blit 可以提出“prep 的新选项如何影响形式验证前的设计展开？”这个问题。性能提升需要另找测试证据。样例展示追溯方法，不保证该篇自动入选当月前五。演练用完整月份，实际使用时调整版本和截止日。
@@ -60,6 +60,8 @@ Follow the report to its event and common upstream source. A useful editorial qu
 在 MCP 客户端按[配置示例](knowledge.md)启动 stdio。先用 search 搜索 Yosys，再用 get_record 和 get_evidence 查同一 ID。compare_editions 的 from 和 to 必须是当前相邻版本。ask 返回的状态、证据、来源日期与资料库版本需要一起展示。
 
 Start the stdio server using the linked configuration. Use search, get_record and get_evidence on the same stable ID. Pass the pinned revision to each tool. Reload the verified package and restart on a changed edition root. Display the answer status and source precision, including partial dates and uncertainty.
+
+[专题、订阅变更与纠错操作 · Insights and reader feedback](insights.md)
 
 ## 4　浏览器关注 · Follow projects and topics
 

@@ -6,6 +6,8 @@ Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英�
 
 [新闻采集](docs/intake.md) · [双语采编与内容 PR](docs/intake-editorial.md) · [运营与恢复手册](docs/intake-operations.md) · [试点验收](docs/phase3-acceptance.md)
 
+[开发者指南 · Developer walkthrough](docs/developer-guide.md) · [数据接口 · Datasets](docs/dataset.md) · [MCP 与双语问答 · MCP and bilingual answers](docs/knowledge.md)
+
 ## 浏览档案
 
 - [首页](http://127.0.0.1:4321/zh/)展示精选项目、最新报道、流片日程和里程碑。按 `/` 或 `Ctrl+K` 打开搜索框，使用方向键选择、回车打开、Esc 关闭。

@@ -1,0 +1,49 @@
+// Run with node from the repository root. The live example requires an
+// independently verified digest of api/v1/editions.json from that release.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+
+const live = process.argv[2] === '--online';
+const sha256 = (body) => createHash('sha256').update(body).digest('hex');
+const pin = live ? process.argv[3] :
+  JSON.parse(await readFile('.cache/release/files.json', 'utf8'))['api/v1/editions.json'];
+assert.match(pin ?? '', /^[a-f0-9]{64}$/, 'Provide the trusted root digest');
+async function checked(path, expected) {
+  let body;
+  if (live) {
+    const res = await fetch('https://retrosoc.github.io/material/api/v1/' + path,
+      { redirect: 'error', signal: AbortSignal.timeout(15000) });
+    assert(res.ok, path + ' ' + res.status);
+    body = Buffer.from(await res.arrayBuffer());
+  } else body = await readFile('.cache/editorial/public/api/v1/' + path);
+  assert.equal(sha256(body), expected.sha256, 'Digest mismatch. Refresh the release: ' + path);
+  if (expected.bytes !== undefined) assert.equal(body.length, expected.bytes);
+  return JSON.parse(body.toString('utf8'));
+}
+const root = await checked('editions.json', { sha256: pin });
+const v = root.revision;
+assert(Number.isSafeInteger(v) && v > 1 && root.schemaVersion === 1);
+assert.deepEqual(root.available, [v]);
+const prefix = 'editions/' + v + '/';
+const manifest = await checked(prefix + 'manifest.json', root.manifest);
+assert.equal(manifest.revision, v);
+const file = (path) => checked(path, manifest.files[path]);
+const archive = await file(prefix + 'archive.json');
+const delta = await file('changes/' + (v - 1) + '-' + v + '.json');
+assert.equal(archive.revision, v);
+assert.equal(delta.revision, v);
+assert.equal(delta.from, v - 1);
+const report = archive.news.find((row) => row.id === 'yosys-072-news');
+assert(report, 'Report is no longer in this edition');
+const event = archive.events.find((row) => report.events.includes(row.id) && row.id === 'yosys-072-release');
+assert(event, 'Event unavailable');
+const source = archive.sources.find((row) => row.id === report.source && event.sources.includes(row.id));
+assert(source && source.verification === 'checked', 'Recheck the evidence');
+await checked('editions.json', {sha256:pin});
+console.log('v' + v, 'added', delta.added.length, 'modified', delta.modified.length, 'removed', delta.removed.length);
+for (const lang of ['zh','en']) console.log([
+  report.id + ' · ' + report.title[lang],
+  event.id + ' · ' + event.on + ' · ' + event.summary[lang],
+  source.id + ' · ' + source.author + ' · ' + source.published + ' · ' + source.url,
+].join('\n'));

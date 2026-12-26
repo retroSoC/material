@@ -9,6 +9,7 @@ import Disclosure from './Disclosure.astro';
 import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
 import {location as eventPlace} from '../lib/records';
 import Icon from './Icon';
+import Correction from './Correction.astro';
 import ProjectList from './ProjectList.astro';
 import ReportList from './ReportList.astro';
 import EventList from './EventList.astro';
@@ -100,6 +101,7 @@ const Content = story && (await render(story)).Content;
       <Section icon="source" title={zh ? '原始来源' : 'Original sources'} more={zh ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
         <SourceList items={citations} lang={lang}/>
       </Section>
+      <Correction {id} {lang} group={entity?'entities':event?'events':'news'} refs={entity?.sources ?? event?.sources ?? (report ? [report.source] : [])} />
     </aside>
   </div>
 </article>

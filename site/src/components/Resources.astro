@@ -5,6 +5,7 @@ import { base,href } from '../lib/i18n';
 import { published } from '../lib/edition';
 import { channels,formats } from '../lib/subscriptions';
 import Icon from './Icon';
+import Following from './Following.astro';
 const {lang}=Astro.props as {lang:Language};
 const zh=lang==='zh';
 const list=channels(archive,lang);
@@ -23,6 +24,7 @@ const datasets=[
     <p>{zh?'选择关注的内容，或下载保留原始出处的双语数据。':'Follow a topic or download bilingual records with their sources.'}</p>
   </div></header>
   {!published && <p class="notice">{zh?'这是编辑预览。以下为待审内容，正式订阅地址和数据下载将在审核发布后开放。':'Editorial preview. Feed addresses and downloads become available after approval and publication.'}</p>}
+  <Following {lang} />
   <div class="resources-grid">
     <section>
       <h2><Icon name="feed"/>{zh?'新闻订阅':'News feeds'}</h2>

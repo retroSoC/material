@@ -13,6 +13,7 @@
     "migrate:check": "tsx tools/migrate.ts --check",
     "intake": "tsx tools/intake/cli.ts",
     "dataset": "tsx tools/dataset/cli.ts",
+    "corrections": "tsx tools/corrections.ts",
     "knowledge": "tsx tools/knowledge/cli.ts",
     "mcp": "tsx tools/knowledge/cli.ts mcp",
     "editorial": "tsx tools/editorial/cli.ts",

@@ -27,8 +27,8 @@ kits:
     variants: gf180mcuA / B / C / D
     steward: {zh: "Google 与 GlobalFoundries 联合发布，当前维护分工未核实。", en: "Google and GlobalFoundries collaborated on the release. Current maintenance roles are unconfirmed."}
     scope:
-      zh: "公开版用于试验和初步验证。C 与 D 均为五层金属，D 的顶层更厚。下列批次只匹配 D 版记录。"
-      en: "The public kit targets experiments and initial verification. C and D have five metal layers, with thicker top metal on D. Only records marked D appear below."
+      zh: "公开版用于试验和初步验证。C 与 D 均为五层金属，D 的顶层更厚。批次列表仅包含明确标注 D 版的记录。"
+      en: "The public kit targets experiments and initial verification. C and D have five metal layers, with thicker top metal on D. The run list covers only records marked D."
     sources: [gf180-code, openlane-pdk-guide]
     tools:
       - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档说明 C 和 D 的区别，明确不支持 A 和 B。", en: "OpenLane 2 describes C and D and explicitly excludes A and B."}}

@@ -1,16 +1,16 @@
 {
   "batch": "open-processes",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "1505a11ccf7b8af0ac7d516a503431b7c3f4c69af81d930734ed8581f8d0bc73",
-    "zh": "8bd45dcc1693aaae7ee5f4d56e952f4cb7aac9d48935125674232b8e38443e6b",
-    "en": "5ef2844b6fbf4c7c027d8f00db3ce78f0cd705068dcab2188005332dea289c9d",
+    "facts": "330a794b62674ffeaf401c323b4bbab322d3bc13cf2d52c27eac6f27fbc0957f",
+    "zh": "de8dc2a54e2eed5169c3978478465fadc16bef146560b9d5942a1f8926359f60",
+    "en": "2564457dbd9b8b108a2fe170ac0793a7ef45c202ee35a795f21ed1d74089ccf7",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:14.234Z",
+  "reviewedAt": "2026-12-26T16:48:50.068Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -129,7 +129,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "gilbert-design",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 26f295b0。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 62–65 · e5a99a6546。核对无线电演示者与 TT07 混频器设计者分工、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
 }

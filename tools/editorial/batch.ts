@@ -206,6 +206,12 @@ export function revisions(snapshot: Snapshot) {
         for (const lang of languages) copy[lang].push([row.id, field, pair[lang]]);
         delete facts[field];
       }
+      if (group === 'events' && 'contributions' in row && row.contributions) {
+        facts.contributions = row.contributions.map(({ role, ...entry }) => {
+          for (const lang of languages) copy[lang].push([row.id, 'role.'+entry.actor, role[lang]]);
+          return entry;
+        });
+      }
       if (group === 'tapeouts' && 'progress' in row && row.progress) {
         facts.progress = row.progress.map(({ note, ...stage }) => {
           for (const lang of languages) copy[lang].push([row.id, stage.stage, note[lang]]);

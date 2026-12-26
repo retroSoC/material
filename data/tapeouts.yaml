@@ -219,18 +219,36 @@
   sources: ["shuttle-list"]
 
 - id: ttihp0p2
-  name: "TTIHP0p2"
-  parent: "ihp-2504"
-  status: "submitted"
-  process: "IHP SG13G2"
-  sources: ["shuttle-list", "ttihp0p2-directory"]
+  name: TTIHP0p2
+  parent: ihp-2504
+  status: submitted
+  process: IHP SG13G2
+  sources:
+    - shuttle-list
+    - ttihp0p2-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttihp0p2-directory
+      note:
+        zh: TTIHP0p2 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTIHP0p2 page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ttihp25a
-  name: "TTIHP25a"
-  parent: "ihp-2504"
-  status: "submitted"
-  process: "IHP SG13G2"
-  sources: ["shuttle-list", "ttihp25a-directory"]
+  name: TTIHP25a
+  parent: ihp-2504
+  status: submitted
+  process: IHP SG13G2
+  sources:
+    - shuttle-list
+    - ttihp25a-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttihp25a-directory
+      note:
+        zh: TTIHP25a 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTIHP25a page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ihp-2509
   name: "IHP-2509"
@@ -238,11 +256,20 @@
   sources: ["shuttle-list"]
 
 - id: ttihp25b
-  name: "TTIHP25b"
-  parent: "ihp-2509"
-  status: "submitted"
-  process: "IHP SG13G2"
-  sources: ["shuttle-list", "ttihp25b-directory"]
+  name: TTIHP25b
+  parent: ihp-2509
+  status: submitted
+  process: IHP SG13G2
+  sources:
+    - shuttle-list
+    - ttihp25b-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttihp25b-directory
+      note:
+        zh: TTIHP25b 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTIHP25b page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ci-2509
   name: "CI-2509"
@@ -250,11 +277,20 @@
   sources: ["shuttle-list"]
 
 - id: ttsky25a
-  name: "TTSKY25a"
-  parent: "ci-2509"
-  status: "submitted"
-  process: "SKY130"
-  sources: ["shuttle-list", "ttsky25a-directory"]
+  name: TTSKY25a
+  parent: ci-2509
+  status: submitted
+  process: SKY130
+  sources:
+    - shuttle-list
+    - ttsky25a-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttsky25a-directory
+      note:
+        zh: TTSKY25a 的批次页确认已向 ChipFoundry CI2509 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTSKY25a page confirms submission to ChipFoundry CI2509. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ci-2511
   name: "CI-2511"
@@ -262,11 +298,20 @@
   sources: ["shuttle-list"]
 
 - id: ttsky25b
-  name: "TTSKY25b"
-  parent: "ci-2511"
-  status: "submitted"
-  process: "SKY130"
-  sources: ["shuttle-list", "ttsky25b-directory"]
+  name: TTSKY25b
+  parent: ci-2511
+  status: submitted
+  process: SKY130
+  sources:
+    - shuttle-list
+    - ttsky25b-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttsky25b-directory
+      note:
+        zh: TTSKY25b 的批次页确认已向 ChipFoundry CI2511 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTSKY25b page confirms submission to ChipFoundry CI2511. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ws-2512
   name: "WS-2512"
@@ -274,11 +319,20 @@
   sources: ["shuttle-list"]
 
 - id: ttgf0p2
-  name: "TTGF0p2"
-  parent: "ws-2512"
-  status: "submitted"
-  process: "GF180MCU D"
-  sources: ["shuttle-list", "ttgf0p2-directory"]
+  name: TTGF0p2
+  parent: ws-2512
+  status: submitted
+  process: GF180MCU D
+  sources:
+    - shuttle-list
+    - ttgf0p2-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttgf0p2-directory
+      note:
+        zh: TTGF0p2 的批次页确认已向 wafer.space 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTGF0p2 page confirms submission to wafer.space. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ihp-2603
   name: "IHP-2603"
@@ -286,11 +340,20 @@
   sources: ["shuttle-list"]
 
 - id: ttihp26a
-  name: "TTIHP26a"
-  parent: "ihp-2603"
-  status: "submitted"
-  process: "IHP SG13G2"
-  sources: ["shuttle-list", "ttihp26a-directory"]
+  name: TTIHP26a
+  parent: ihp-2603
+  status: submitted
+  process: IHP SG13G2
+  sources:
+    - shuttle-list
+    - ttihp26a-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttihp26a-directory
+      note:
+        zh: TTIHP26a 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTIHP26a page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ci-2605
   name: "CI-2605"
@@ -298,11 +361,20 @@
   sources: ["shuttle-list"]
 
 - id: ttsky26a
-  name: "TTSKY26a"
-  parent: "ci-2605"
-  status: "submitted"
-  process: "SKY130"
-  sources: ["shuttle-list", "ttsky26a-directory"]
+  name: TTSKY26a
+  parent: ci-2605
+  status: submitted
+  process: SKY130
+  sources:
+    - shuttle-list
+    - ttsky26a-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttsky26a-directory
+      note:
+        zh: TTSKY26a 的批次页确认已向 ChipFoundry CI2605 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTSKY26a page confirms submission to ChipFoundry CI2605. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ttsky26b
   name: TTSKY26b
@@ -346,11 +418,20 @@
   processSource: ttgf26b-pdk-config
 
 - id: ttgf0p3
-  name: "TTGF0p3"
-  parent: "ws-2606"
-  status: "submitted"
-  process: "GF180MCU D"
-  sources: ["shuttle-list", "ttgf0p3-directory"]
+  name: TTGF0p3
+  parent: ws-2606
+  status: submitted
+  process: GF180MCU D
+  sources:
+    - shuttle-list
+    - ttgf0p3-directory
+  progress:
+    - stage: submitted
+      asOf: 2026-12-27
+      source: ttgf0p3-directory
+      note:
+        zh: TTGF0p3 的批次页确认已向 wafer.space 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
+        en: The TTGF0p3 page confirms submission to wafer.space. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
 
 - id: ci-2609
   name: "CI-2609"

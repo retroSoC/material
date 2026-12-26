@@ -253,6 +253,13 @@
               "$ref": "#/$defs/__schema7"
             }
           },
+          "contributions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema8"
+            }
+          },
           "on": {
             "$ref": "#/$defs/__schema3"
           },
@@ -378,7 +385,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema8"
+              "$ref": "#/$defs/__schema9"
             }
           },
           "sources": {
@@ -570,6 +577,26 @@
       "additionalProperties": false
     },
     "__schema8": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "role": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "actor",
+        "role",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
       "type": "object",
       "properties": {
         "stage": {

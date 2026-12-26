@@ -48,7 +48,7 @@ The v63→64 delta has three records for one story. The v64→65 and v65→66 de
 Use the current edition for a retrospective June 2024 Blit brief. The example verifies the manifest and traces the Basilisk milestone to a version-specific tool chain and its paper.
 
 ```powershell
-pnpm intake digest --period blit --revision 79 --until 2024-06-30 --dry-run
+pnpm intake digest --period blit --revision 80 --until 2024-06-30 --dry-run
 node docs/blit-example.mjs
 '{"lang":"en","targets":["yosys","openroad","risc-v"]}' | pnpm --silent knowledge find_cases -
 ```
@@ -60,7 +60,7 @@ pnpm knowledge get_record zh yosys-072-news
 pnpm knowledge get_record en yosys-072-release
 pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask en 'When was Yosys 0.72 released?'
-pnpm intake digest --period blit --revision 79 --until 2026-12-31 --dry-run
+pnpm intake digest --period blit --revision 80 --until 2026-12-31 --dry-run
 ```
 
 以 Yosys 为例。报道的 events 指向 yosys-072-release，事件的 sources 与报道的 source 共同指向 yosys-072-source。对照 [YosysHQ 发布说明](https://github.com/YosysHQ/yosys/releases/tag/v0.72)核对版本、日期和命令拼写。Blit 可以提出“prep 的新选项如何影响形式验证前的设计展开？”这个问题。性能提升需要另找测试证据。样例展示追溯方法，不保证该篇自动入选当月前五。演练用完整月份，实际使用时调整版本和截止日。
@@ -113,3 +113,9 @@ The fixtures exercise rejected changes, corrected evidence, withdrawal, truncate
 引用资料注明稳定 ID、版本、作者、原文链接和查阅时间。原始资料沿用各自权利条款。代码许可不代替第三方转载授权。
 
 Cite the record ID, edition, author, original URL and consultation date. Check the rights for each source before redistribution. The repository code license does not grant rights to third-party material.
+
+## 版本化工艺查询 · Versioned process queries
+
+[工艺与证据](phase7-evidence.md)说明 `editions/{revision}/kits.json` 的证据边界。按同版清单校验此文件，结合该版归档中的来源 ID 查询。人物与机构在事件中的贡献见可选字段 `events[].contributions[]`，其中 `actor` 为参与者 ID，`role` 为中英文说明，`source` 为事件引用的来源。
+
+Check the [configuration guide](phase7-evidence.md) before using `find_kits`. Match the file against the edition manifest and resolve citations only in that snapshot. Each optional event contribution names its actor, bilingual role and a source listed on the same event.

@@ -1,6 +1,6 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive } from '../lib/catalog';
+import { archive, profiles } from '../lib/catalog';
 import { publicRevision } from '../lib/edition';
 import Icon from './Icon';
 import '../styles/ask.css';
@@ -13,6 +13,8 @@ const examples=[
     zh:'TT02 的 165 和 164 有何区别？', en:'Why do TT02 counts differ between 165 and 164?'},
   {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:zh?'技术关系':'Design tools',
     zh:'哪些案例同时使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?'},
+  {available:profiles.kits.some(k=>k.tools.some(t=>t.id==='openlane')),title:zh?'工艺配置':'PDK configurations',
+    zh:'OpenLane 支持哪些 PDK？',en:'Which PDKs does OpenLane support?'},
   {available:archive.tapeouts.some(t=>t.id==='tt10' && t.status==='cancelled'),title:zh?'批次状态':'Shuttle status',
     zh:'TT10 何时重开？',en:'When will TT10 reopen?'},
 ].filter(e=>e.available);

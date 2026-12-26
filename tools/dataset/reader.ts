@@ -1,3 +1,4 @@
+import { readKits } from '../../site/src/lib/kits';
 import { relations } from '../../site/src/lib/relations';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -128,5 +129,10 @@ export function openDataset(api: string, expected: number) {
     }
     return expected;
   }
-  return { manifest, get, events, snapshot, changes, reads, relationshipIndex };
+  function configurationIndex() {
+    const path=prefix+'kits.json';
+    return Object.hasOwn(manifest.files,path)
+      ? readKits(snapshot(),revision,checked(path,manifest.files[path])) : [];
+  }
+  return { manifest, get, events, snapshot, changes, reads, relationshipIndex, configurationIndex };
 }

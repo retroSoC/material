@@ -51,6 +51,7 @@ type KnowledgeResult = {
   claims:{id:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
   note:string;
   candidates:string[];
+  configuration?:boolean;
   selection?:{key:'uses'|'compare'; ids:string[]};
   comparison?:{revision:number; from:number; counts:Record<string,number>; path:string; truncated:boolean};
   coverage?:{revision:number; known:number; total:number; scope:string; path:string};
@@ -74,6 +75,22 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Configuration evidence has its own scope. Require whole predicates so
+  // an actual design-use question cannot be answered by an install option.
+  const tool = q.match(/^([a-z][a-z0-9]*)\s*(?:支持|可配置|列出)(?:哪些|什么)\s*(?:pdk|工艺套件)$/)?.[1]
+    ?? q.match(/^which (?:pdks|process kits) does ([a-z][a-z0-9]*) (?:support|document)$/)?.[1];
+  const kit = q.match(/^([a-z][a-z0-9]*)\s*(?:的)?(?:有|包含|列出|提供|支持)?哪些(?:工具|工具配置|变体|配置)$/)?.[1]
+    ?? q.match(/^which (?:tools|variants|configurations) (?:are (?:listed|documented) for|does) ([a-z][a-z0-9]*)(?: (?:document|list|support))?$/)?.[1];
+  if (tool || kit) {
+    const rows=db.configurations(lang,{tool,kit});
+    if (!rows.length) return unsure();
+    const claims=rows.map(k=>({id:k.id,revision,evidence:k.evidence,
+      text:[k.process,k.variants,k.scope,...k.tools.map(t=>t.detail)].join(' · ')}));
+    return {...result('qualified',claims,zh?
+      '以下为本版收录的工艺与工具配置。联装或配置说明不能证明具体设计使用了该工具。':
+      'These are documented configurations. An installation option or setting does not establish use in a particular design.'),
+      configuration:true};
+  }
   // Project aliases can also name distinct chips made by one team.
   // Resolve only reviewed pairs, and recheck both members in this edition.
   const pair = q.match(/^(.+?)(?:的)?流片(?:与|和)回片(?:时间|日期)(?:分别)?(?:是什么|是何时|是什么时候)$/)

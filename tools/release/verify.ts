@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { chromium } from '@playwright/test';
 import { preview } from 'astro';
 import { languages } from '../../schemas/archive';
-import { digest, groups, read } from '../editorial/batch';
+import { digest, groups, read, profileCopy } from '../editorial/batch';
 import { json, siteAddress, write } from '../editorial/distribution';
 import { history } from '../editorial/history';
 import { replayDataset } from '../dataset/replay';
@@ -41,7 +41,7 @@ assert.equal(new Set(manifest.records).size, manifest.records.length);
 const published = JSON.parse(read(join(out, 'api/v1/archive.json')));
 for (const group of groups) assert.deepEqual(published[group], edition.data[group]);
 assert.deepEqual(published.wiki, edition.wiki);
-console.log('DATASET_CHECK', JSON.stringify(verifyDataset(out, dataset, log, paths)));
+console.log('DATASET_CHECK', JSON.stringify(verifyDataset(out, dataset, log, paths, profileCopy(root))));
 const index = JSON.parse(read(join(out, 'pagefind/pagefind-entry.json')));
 for (const lang of languages) assert.equal(index.languages[lang].page_count, paths.length / 2);
 const known = new Set(

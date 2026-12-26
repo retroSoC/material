@@ -15,6 +15,10 @@ export function save(file: string, text: string) {
 
 // Text supplied to an agent is an isolated work order. The importer never
 // accepts data IDs, references or shared measurements back from a translation.
+const roleFields=z.array(z.object({actor:slug,role:z.object({
+  zh:z.string().optional(), en:z.string().optional(),
+})})).default([]);
+
 function material(root: string, id: string, to: Language) {
   const { group, row, index } = drafts(root).get(slug.parse(id)) ?? {};
   if (!row || !group || index === undefined) throw new Error('Unknown translation record ' + id);
@@ -27,6 +31,8 @@ function material(root: string, id: string, to: Language) {
       const pair = row[key] as Partial<Record<Language, string>>;
       copy[key] = pair?.[lang] ?? '';
     }
+    if (group==='events')
+      for (const item of roleFields.parse(row.contributions)) copy['role.'+item.actor]=item.role[lang]??'';
     if (group === 'entities') copy.body = article(root, id, lang);
     return copy;
   };
@@ -77,9 +83,12 @@ export function applyTranslation(root: string, id: string, to: Language) {
   const document = parseDocument(previous);
   if (document.errors.length || digest(document.toJS()[index]) !== digest(context.record))
     throw new Error(id + ': draft changed while importing translation');
-  const metadataChanged = fields.some((key) => target[key] !== original[key]);
+  const roles = context.group==='events' ? roleFields.parse(context.record.contributions) : [];
+  const metadataChanged = fields.some((key) => target[key] !== original[key]) ||
+    roles.some(item=>target['role.'+item.actor]!==original['role.'+item.actor]);
   if (metadataChanged) {
     for (const key of fields) document.setIn([index, key, to], target[key]);
+    roles.forEach((item,i)=>document.setIn([index,'contributions',i,'role',to],target['role.'+item.actor]));
     archiveSchema.shape[context.group].element.parse(document.toJS()[index]);
   }
 

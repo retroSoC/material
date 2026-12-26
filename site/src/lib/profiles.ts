@@ -56,3 +56,10 @@ export function profilesFor(data:Archive, raw:string|null, strict=false) {
   if (strict && config && kits.length!==config.roles.pdk.length) throw Error('Incomplete kit profiles');
   return {byEntity,kits};
 }
+
+// Only approved, edition-visible profile rows are eligible. Deliberately
+// omit design examples, role inventories, steward text and the raw input.
+export function kitIndex(data:Archive, raw:string|null) {
+  return profilesFor(data,raw).kits.map(({id,process,variants,scope,sources,tools})=>
+    ({id,process,variants,scope,sources,tools}));
+}

@@ -28,8 +28,9 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   const reader = openDataset(api, revision);
   const data = reader.snapshot();
   const links = reader.relationshipIndex();
+  const kits = reader.configurationIndex();
   const delta = revision > 1 ? reader.changes() : undefined;
   check();
-  return { ...knowledge(data,delta,links), check };
+  return { ...knowledge(data,delta,links,kits), check };
 }
 export type Library = ReturnType<typeof library>;

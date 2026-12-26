@@ -1,16 +1,16 @@
 {
   "batch": "design-agent-studies",
-  "base": 61,
+  "base": 73,
   "versions": {
-    "facts": "ac5036a05c34d94cc9e7fce242e9dbab4eac8f46e23bf77c52aa75cd914b3119",
-    "zh": "e2e7614064baf49da671343982f88504ecc5101554cd634d797dc38bbae89499",
-    "en": "563005f48613086ad6c04190b9a6bbe6bca4807924d7d8a306f25582e13ec480",
+    "facts": "429ec1df5fb4fb0b34bd33c155e553b16f4e40506a28274a8ac8e367b84fddc6",
+    "zh": "09f0c2134b7c6626a04e2a1428a0d7260d99617f6d5f5a7c1e38d219c5bdfe8a",
+    "en": "84b457ddcd7cb2a0cc1e99363b11901c8c800e3aa754ab3a7309115e774d1726",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T13:06:07.392Z",
+  "reviewedAt": "2026-12-26T16:48:50.115Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -123,7 +123,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "aion-paper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilogeval-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 49–52 · 3022f33cb4。核对模拟电路检查、RTL 与验证评测、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+  "reason": "受托复核 62–65 · c7a24d045b。核对AION 的作者单位与工艺、VerilogEval 及南京大学参与者、专题证据更新、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
 }

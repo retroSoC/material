@@ -29,9 +29,12 @@
   .nav-short { display: inline; }
   .nav-long { display: none; }
 }
-@media(max-width:455px) {
+@media(max-width:540px) {
   html[lang="en"] .head nav { justify-content: center; gap: 0; }
   html[lang="en"] .head nav a { flex: 0 0 25%; font-size: 13px; padding: 6px 0; }
+  html[lang="en"] .head nav a:nth-child(n+5) { flex-basis: 17%; }
+  html[lang="en"] .head nav a:nth-child(5) { flex-basis: 28%; }
+  html[lang="en"] .head nav a:last-child { flex-basis: 21%; }
   html[lang="en"] .head nav a[aria-current]::after { width: 60%; }
   html[lang="zh"] .head nav { gap: 4px; }
 }
@@ -39,8 +42,15 @@
   html[lang="en"] .head nav a { font-size: 13px; }
   html[lang="en"] .head { gap: 12px; }
 }
+@media(max-width:960px) and (min-width:891px) {
+  html[lang="en"] .head .repo, html[lang="en"] .head .divider { display:none; }
+}
 @media(min-width:1391px) {
   html[lang="en"] .head { gap: 14px; }
+  html[lang="en"] .head nav { gap: 10px; }
+}
+@media(max-width:360px) {
+  html[lang="zh"] .head nav a { font-size: 12px; }
 }
 .facts dd .run-link { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 

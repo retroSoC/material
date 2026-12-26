@@ -70,6 +70,7 @@ function render(root: string, stage: string, edition: Edition) {
     'wiki/',
     'sources/',
     'resources/',
+    'atlas/',
     'statistics/',
     'landscape/',
     'tapeouts/',

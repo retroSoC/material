@@ -63,7 +63,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.decide('yanqihu');
     const first = candidates(f.root, f.state(), ['tt01', 'yanqihu'], 'Fixture release');
     await materialize(f.root, first);
-    expect(manifest().pages.length).toBe(38);
+    expect(manifest().pages.length).toBe(40);
     expect(manifest().records).not.toContain('retrosoc');
     expect(existsSync(file('illustrations/retrosoc.svg'))).toBe(false);
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
@@ -118,7 +118,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await materialize(f.root, candidates(f.root, f.state(), ['retrosoc'], 'Independent release'));
     expect(read(file('en/wiki/tiny-tapeout/index.html'))).toBe(old);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
-    expect(manifest().pages.length).toBe(46);
+    expect(manifest().pages.length).toBe(48);
     for (const lang of ['zh', 'en']) {
       expect(
         (await browserSearch(page, lang, sentinel)).some((path) => path.endsWith('/news/retrosoc-tt10/')),
@@ -133,7 +133,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       editor: 'Fixture editor',
       reason: 'Source retracted',
     });
-    expect(manifest().pages.length).toBe(26);
+    expect(manifest().pages.length).toBe(28);
     expect(manifest().revision).toBe(3);
     expect(read(file('api/v1/archive.json'))).not.toMatch(/tt01|retrosoc|9876/i);
     expect(read(file('sitemap.xml')).replaceAll(siteAddress().origin, '')).not.toMatch(/tiny-tapeout|retrosoc/i);
@@ -154,6 +154,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
           markup: root.innerHTML,
         };
       }, read(file(lang + '/landscape/index.html')));
+      const atlas = read(file(lang + '/atlas/index.html'));
+      expect(atlas).toContain('data-coverage-count>0 / 2<');
+      expect(atlas).not.toMatch(/data-atlas-row=|class="map-pin"|tt01-opens|retrosoc-plan/);
       const stats = read(file(lang + '/statistics/index.html'));
       expect(stats).toContain('data-stat="events">2<');
       expect(stats).not.toContain('/tapeouts/tt01/');

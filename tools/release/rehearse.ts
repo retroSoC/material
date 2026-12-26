@@ -34,6 +34,7 @@ function expectedOutput(snapshots: typeof signed) {
     'wiki/',
     'sources/',
     'resources/',
+    'atlas/',
     'statistics/',
     'landscape/',
     'tapeouts/',

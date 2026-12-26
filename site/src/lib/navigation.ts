@@ -1,3 +1,4 @@
+import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
 import { setupLandscape, landscapeLinks } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
@@ -15,6 +16,7 @@ const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 
 function linkContext() {
+  if (atlasLinks(lang, peer)) return;
   if (landscapeLinks(lang, peer)) return;
   const { searchParams, hash } = new URL(location.href);
   if (document.querySelector('.run-index, .run-detail')) {
@@ -75,6 +77,8 @@ function linkContext() {
   }
 }
 
+const atlas = document.querySelector<HTMLElement>('.atlas');
+if (atlas) setupAtlas(atlas,lang);
 const landscapeFilter = document.querySelector<HTMLFormElement>('.land-filters');
 if (landscapeFilter) setupLandscape(landscapeFilter, lang);
 const activeLink = document.querySelector<HTMLElement>('nav a[aria-current]');

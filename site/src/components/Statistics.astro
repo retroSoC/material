@@ -62,7 +62,7 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
         </a>)}
       </section>
       <section class="stat-block">
-        <h2>{zh?'数据完整性':'Data coverage'}</h2>
+        <h2>{zh?'数据完整性':'Data coverage'} <a href={href(lang,'atlas')} class="more">{zh?'地图':'Atlas'} ↗</a></h2>
         <p>{zh?'各项使用对应类型的记录总数。未记录的属性保持未知。':'Each fraction uses the total for its record type. Missing fields remain unknown.'}</p>
         {completeness.map(([label,n,total,path,items])=><details data-coverage>
           <summary>{label} · <b>{n}/{total}</b> ({pct(n,total)})</summary>

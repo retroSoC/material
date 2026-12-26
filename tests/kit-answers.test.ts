@@ -63,6 +63,9 @@ test('browser and MCP can only consult the current reviewed configuration index'
       expect(buildEngine({...snapshot,kits:[]}).ask(q,lang).status).toBe('insufficient');
     }
     for(const [zh,en] of [
+      ['ngspice Rework 14 何时发布？','When was ngspice Rework 14 released?'],
+      ['ngspice Rework 140 何时发布？','When was Rework 140 released?'],
+      ['ngspice Rework 13 和 15 何时发布？','When were ngspice Rework 13 and 15 released?'],
       ['Silicluster 何时发布？','When was Silicluster released?'],
       ['Frans Skarman 何时发布 Spade？','When did Frans Skarman release Spade?'],
       ['SG13G2 何时流片？','When did SG13G2 tape out?'],
@@ -76,6 +79,11 @@ test('browser and MCP can only consult the current reviewed configuration index'
       expect(call('ask',{question,lang}),question).toMatchObject({status:'insufficient',claims:[]});
     }
     for(const [id,zh,en] of [
+      ['ngspice-rework-4','ng-spice-rework-4 何时发布？','When was ng-spice-rework-4 released?'],
+      ['ngspice-rework-13','ngspice Rework 13 何时发布？','When was ngspice Rework 13 released?'],
+      ['ngspice-rework-15','Rework 15 的发布日期是什么？','When was Rework 15 released?'],
+      ['ngspice-rework-16','ngspice Rework 16 什么时候发行？','What is the release date of ngspice Rework 16?'],
+      ['ngspice-v47','ngspice 47 何时发布？','When was ngspice 47 released?'],
       ['spade-fpl-paper','Spade 论文何时发表？','When was the Spade paper published?'],
       ['silicluster-article','Silicluster 文章何时发表？','When was the Silicluster article published?'],
       ['greyhound-tapeout','Greyhound 何时流片？','When did Greyhound tape out?'],

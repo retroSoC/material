@@ -82,6 +82,20 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Historical ng-spice-rework packages and numbered ngspice releases
+  // share a name. Never rank a shorter number as a substitute version.
+  if (/rework/.test(q) || (/ng ?spice/.test(q) && /\d/.test(q))) {
+    const topic=q.replace(/ng spice/g,'ngspice');
+    const match=topic.match(/^(?:when was (?:the )?|what was the release date of |what is the release date of |when did )?(?:ngspice\s*)?(rework\s*)?v?([1-9]\d*)(.*)$/);
+    if (!match || (!match[1] && !topic.includes('ngspice'))) return unsure();
+    const id=match[1]?'ngspice-rework-'+match[2]:'ngspice-v'+match[2];
+    const event=db.events.get(id);
+    const suffix=match[3].trim();
+    if (!event || event.entity!=='ngspice' || event.kind!=='release' ||
+        (suffix && !/^(?:released|come out|release|(?:版本)?(?:何时|哪天|哪年|什么时候)(?:发布|发行)|(?:的)?(?:发布|发行)日期(?:是什么)?)$/.test(suffix)))
+      return unsure();
+    return result('answered',[eventClaim(event)]);
+  }
   // Configuration evidence has its own scope. Require whole predicates so
   // an actual design-use question cannot be answered by an install option.
   const tool = q.match(/^([a-z][a-z0-9]*)\s*(?:支持|可配置|列出)(?:哪些|什么)\s*(?:pdk|工艺套件)$/)?.[1]

@@ -17,9 +17,9 @@ pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask zh 'TT01 有多少个投稿项目？'
 pnpm knowledge ask en 'When did Yanqihu chips return?'
 pnpm knowledge ask zh 'retroSoC 是否在 TT10 完成流片？'
-pnpm knowledge ask en 'Compare editions 80 and 81'
+pnpm knowledge ask en 'Compare editions 81 and 82'
 '{"lang":"en","region":"cn","project":"ysyx","limit":2}' | pnpm --silent knowledge list_events -
-'{"from":80,"to":81,"limit":10}' | pnpm --silent knowledge compare_editions -
+'{"from":81,"to":82,"limit":10}' | pnpm --silent knowledge compare_editions -
 ```
 
 末尾的短横线从标准输入读取一个 JSON 对象，适合复杂筛选。也可直接将 JSON 作为第二个参数传给 node --import tsx tools/knowledge/cli.ts。PowerShell 的部分版本会在经由 pnpm 传递参数时移除内层引号。
@@ -130,3 +130,7 @@ pnpm knowledge ask en 'Which tools are documented for ICS55?'
 来源撤回后，相应配置随新版移除。缺少配置索引的旧包不会返回配置结论。技术案例仍只使用同一事件、同一版本的直接关系。[配置与补证说明](phase7-evidence.md)
 
 The web and MCP answers cite the same signed configuration index. For evidence of actual use, choose `find_cases`. Use `find_kits` for documented support and installation scope.
+
+版本日期要写明完整编号，例如“ngspice Rework 13 何时发布？”或 “When was ngspice Rework 13 released?”。没有已签核的对应版本时，问答不会借用其他版本的日期。
+
+Ask for one exact package number. The Rework series is distinct from ordinary numbered releases. A missing record yields insufficient evidence.

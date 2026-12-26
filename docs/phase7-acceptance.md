@@ -48,6 +48,12 @@ Local Chromium replay of v80 used 100 prompts per language, including 14 answera
 
 The archive delta is empty. The 100-pair replay retains all statuses and 146 Chinese citations. The English count drops to 145 because a documentation-date question no longer cites an unrelated PDK launch. Participant names and paper dates cannot establish chip milestones. Explicit tool questions require surviving tool evidence.
 
+## v82　版本号回归 · Release-number regression
+
+复审时发现 ngspice 的历史发行包可能按部分数字命中其他版本。现在按系列和完整编号查询。正例覆盖 Rework 4、13、15、16 以及 ngspice 47。对缺少签核条目的 Rework 14 和 140 及一次请求多个版本的问法，返回证据不足。此项仅修正查询，保留 v80 的全部资料。历史版本的完整正文不会随新版数据包重新发布。
+
+The query requires a complete package identifier. Rework 14 cannot inherit the date of Rework 4. The change leaves the archive and subscriptions intact. Consumers with strict field validation should adopt the current [archive schema](../schemas/archive.schema.json) for optional event contributions.
+
 ## 上线核查与回退 · Hosted checks and rollback
 
 按当前 PR 的基线、提交、独立审查、预览和受保护复核逐项核对。合并后另查 main 推送、Pages 来源及线上双语文件。以已核验的线上清单和归档运行本地只读 MCP，再与同版浏览器对照。部署结果另存交付记录。本地检查不代替线上结果。

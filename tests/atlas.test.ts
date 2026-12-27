@@ -39,7 +39,9 @@ it('counts distinct events across shared place IDs, topics and repeated hits', (
 });
 
 it('does not manufacture a location or infer an industry score', () => {
-  const noHits = groupEvents(points,{...all,year:'1983'});
+  expect(groupEvents(points,{...all,year:'1983',role:'institution',region:'us'}).visible)
+    .toEqual(new Set(['magic-start']));
+  const noHits = groupEvents(points,{...all,year:'1994'});
   expect(noHits.total).toBe(0);
   expect(noHits.counts.size).toBe(0);
   expect(groupEvents(points,{...all,role:'foundry'}).visible.has('uoft-two-designs')).toBe(false);

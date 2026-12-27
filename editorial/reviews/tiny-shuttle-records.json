@@ -1,16 +1,16 @@
 {
   "batch": "tiny-shuttle-records",
-  "base": 67,
+  "base": 73,
   "versions": {
-    "facts": "183e3ea262e8a04fce62e0a212d56dbe3fdf2bd6998bbe65d9ea7e724e35baa7",
-    "zh": "900e0b337b0b70eb5ff1f4c43c5c871022c2ced1962b1d94194760a9da1c168e",
-    "en": "67fd17fdc74ed9c403086419a6bd4f7b4832ab658d5fab5d9d0c93cb7fcb4dfa",
+    "facts": "40baf9360a3210021c8e294849abb3d8eccb4128fa73f72b07212330093e6086",
+    "zh": "12d627a8d4459862242e294f9eb7ed37783bd7cbc46e31ac958cb834b3d717d4",
+    "en": "f928a1d19ad8ef81e537012c31f537abc8b02ffef2c8f10497a7dc639ae6f14d",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T13:06:07.401Z",
+  "reviewedAt": "2026-12-27T01:42:01.645Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -111,7 +111,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 49–52 · 323ec1cb75。核对TT04–07 发货记录及 TT09 投稿上界、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+  "reason": "受托复核 72–75 · 3b4dd6b2aa。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

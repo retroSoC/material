@@ -104,7 +104,8 @@ test('the chosen homepage project survives language switches', async ({ page }) 
   await page.locator('.language').click();
   await expect(page.locator('h1')).toHaveText('XiangShan Yanqihu');
   await page.locator('.secondary').click();
-  await expect(page.locator('[data-entry]:visible')).toHaveCount(2);
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(3);
+  await expect(page.locator('#entry-xiangshan-forks-1000')).toBeVisible();
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'clipboard', {
       value: {

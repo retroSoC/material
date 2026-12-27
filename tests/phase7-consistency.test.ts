@@ -25,7 +25,9 @@ test('v76 and v80 reproduce every technical intersection, role filter and run', 
   expect(changes.modified).toHaveLength(23);
   expect(changes.removed).toEqual([]);
   expect(edition.data.metrics).toEqual(baseline.metrics);
-  const raw=readFileSync('data/profiles.yaml','utf8');
+  // Replay the original function assignments alongside the frozen v76/v80 archives.
+  const raw=JSON.stringify({...parse(readFileSync('data/profiles.yaml','utf8')),functionSources:undefined,
+    roles:{"pdk":["sky130","gf180mcu","sg13g2","ics55"],"eda":["openlane","librelane","yosys","openroad","magic","xschem","ngspice","ghdl","verilator","coriolis","chateda","autochip-flow","analogcoder"],"ip":["leon","xiangshan","shakti-iris","tinyqv","chip-chat","openrisc","sg13-pll"],"soc":["tinyqv","dtu-teaching","greyhound","basilisk"],"shuttle":["tiny-platform","open-mpw","wafer-space"],"analog":["sg13g2","xschem","ngspice","sg13-pll","analogcoder","tt-sdr"],"hdl":["spade","ghdl","verilator","rtllm","autochip-flow","openllm-rtl"],"ai":["chip-chat","rtllm","openllm-rtl","analogcoder","autochip-flow","chateda"]}});
   const config=parse(raw);
   for (const revision of [76,80]) {
     const data=revision===76?baseline:edition.data;

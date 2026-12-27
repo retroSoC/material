@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 
 test('a group survives its two reports, language switch and keyboard return',async({page})=>{
   await page.goto('en/news/');
-  await expect(page.locator('[data-count]')).toContainText('196');
+  await expect(page.locator('[data-count]')).toContainText('198');
   await page.locator('[value=events]').check();
-  await expect(page.locator('[data-count]')).toHaveText('212 events · 196 distinct reports');
+  await expect(page.locator('[data-count]')).toHaveText('214 events · 198 distinct reports');
   const group=page.locator('[data-coverage=basilisk-release]');
   await expect(group.locator('li')).toHaveCount(2);
   await group.locator('a[href*="basilisk-paper-news"]').press('Enter');

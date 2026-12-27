@@ -24,7 +24,7 @@ test('a rule needs one occurrence and one version, preserving update and withdra
   const targets=['yosys','openroad'];
   const rules=parseRules([{uses:targets},{uses:[...targets].reverse()},{entity:'risc-v',scope:'related'}]);
   expect(rules).toHaveLength(2);
-  expect(caseCount(items,targets)).toBe(2);
+  expect(caseCount(items,targets)).toBe(4);
   expect(caseCount(items,[...targets,'risc-v'])).toBe(1);
   const basilisk=items.find(i=>i.id==='basilisk-paper-news')!;
   expect(matches(basilisk,rules)).toBe(true);

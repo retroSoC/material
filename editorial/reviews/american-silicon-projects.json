@@ -1,16 +1,16 @@
 {
   "batch": "american-silicon-projects",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "36dcfb69706ad11060580fd40128e3dfb0eb6e709797d07b61f2d097975f6e03",
-    "zh": "d07935f0cc4f349fc98ed0fbd9e7438b10ce0a412a2535e3b6e83f9eeedcfa3e",
-    "en": "1ffa789195a2f9c550ac45e6743c69681741000cf560b57c1df0b2e983d4bee8",
+    "facts": "4455167db4bf32471475a18a71d62c574e956f7c09867670ecdd4644189d3b0c",
+    "zh": "72fd2c929bd842abf328d60f31a8291cadae4fa33ecf8345cbda757c28577e23",
+    "en": "8638800a5306e9a601d5c6f4b0c887e1674be2ea97708784cf57184cb24a10e5",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:19.792Z",
+  "reviewedAt": "2026-12-27T01:42:01.699Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -225,7 +225,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 e90b94d9。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 72–75 · 4216770393。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

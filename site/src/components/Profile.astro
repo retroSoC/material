@@ -6,6 +6,7 @@ import { href } from '../lib/i18n';
 const {entity,lang}=Astro.props as {entity:Project;lang:Language};
 const {id}=entity;
 const zh=lang==='zh';
+const basis=profiles.functionSources.get(id);
 const tags=profiles.byEntity.get(id) ?? [];
 const kit=profiles.kits.find(k=>k.id===id);
 const using=profiles.kits.filter(k=>k.tools.some(t=>t.id===id) || k.design?.entity===id);
@@ -20,6 +21,7 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
 ---
 {(tags.length>0 || using.length>0) && <section class="profile" data-pagefind-ignore>
   <div class="tags">{tags.map(tag=><a href={href(lang,'wiki')+'?role='+tag}>{roles[tag][lang]}</a>)}</div>
+  {basis&&<a class="proof" data-function-source href={source(basis).url} rel="noopener noreferrer" target="_blank">{zh?'功能依据':'Function evidence'} · {cite(basis)}</a>}
   {kit && <div id="kit">
     <h2>{zh?'工艺与适用范围':'Process and scope'}</h2>
     <dl>

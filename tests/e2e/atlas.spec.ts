@@ -42,6 +42,8 @@ test('the map and country controls reconcile to the evidence list in both langua
 
 test('filters persist on reload and unknown records stay off the map', async ({page})=>{
   await page.goto('en/atlas/?year=1983');
+  await expect(page.locator('#atlas-magic-start')).toBeVisible();
+  await page.goto('en/atlas/?year=1994');
   await expect(page.locator('.atlas-empty')).toBeVisible();
   await expect(page.locator('.atlas-land:not([data-level="0"])')).toHaveCount(0);
   await page.locator('.atlas-filters button').click();

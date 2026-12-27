@@ -1,16 +1,16 @@
 {
   "batch": "community-and-prototypes",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "2500fa99aed9bfa59ec3a49e591ef5b67df4377eb7ab739ae50cb3ddd5169bbc",
-    "zh": "d9f0831a573268a8c27682b3dcace284b6c3ae9a0e9ae1747ac654e61e214123",
-    "en": "52a1b30162fdc4f43d9ba2815e0c75caf6057cdf3a2267dde76a7f5383031a2f",
+    "facts": "7b5c06099d0244dccfdebb3bc2ee84bfd603c8b5b702f8a0733c7d52acd6b6c2",
+    "zh": "4a01b3b769030b8d50da1ad135a1108d9335f348b774481fbe956af331048cab",
+    "en": "5c58237b4fb6873f8dacd26fc56ee60c25bf676bad2ef0726044618a3bf3f32e",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:26.743Z",
+  "reviewedAt": "2026-12-27T01:42:01.956Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -225,7 +225,31 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://x.com/Amaar_Ali12"
+    },
+    {
+      "id": "kianv-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 6d3362f7。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 72–75 · b7e6817dd0。核对 kianv、tiny-platform 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

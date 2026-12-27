@@ -1,16 +1,16 @@
 {
   "batch": "shuttle-expansion",
-  "base": 73,
+  "base": 80,
   "versions": {
-    "facts": "5adbbacc91f0bd9b63e3122f3085fd69b5f091fa8ee956030a01e1bc244d9d31",
-    "zh": "d97ef7eac42f2758f23d4ab590acc1a8ac441ebb883be5eb1eb5e899bcc0b8e7",
-    "en": "b5f56b500a14d89072820ed2c667e720b5c3739d7046041d0b0ad1d9a5d15800",
+    "facts": "752ba8534a348e6896742935585577383880505e48a27f4b59d3d91d66df6a31",
+    "zh": "e256e4c9caed56b072c8bc7578e0d2e62675c4e3ae9e57e1296f621aa43439bf",
+    "en": "4acf377af1bda7adf7fe77e5aeaa10e79982b4808d3eaeb1e84aca17ec5d039c",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T16:48:50.088Z",
+  "reviewedAt": "2026-12-27T01:42:01.578Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -159,7 +159,19 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 62–65 · 191980972a。核对TinyQV 的 TTP2 第 039 项及 LibreLane 版本和工艺、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
+  "reason": "受托复核 72–75 · 54d982354f。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

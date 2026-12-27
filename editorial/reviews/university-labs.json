@@ -1,16 +1,16 @@
 {
   "batch": "university-labs",
-  "base": 61,
+  "base": 67,
   "versions": {
-    "facts": "f0df27ecd462dcaf75faa2ab789c0395731f30c7dc4fbf1d07009eb6639fb902",
-    "zh": "f1d911e77d2468c9ad970117f84f2de25d69988127f992ecbfa5bf82bfeaac03",
-    "en": "63432ef1b2fa95f70b097111c4518f61dcd9dc63d2d5a98526ad7b3f174e6904",
+    "facts": "450cbb702afa7baa43686aa9d6d56e828e374b05e6a95365ae70675d3091dae9",
+    "zh": "d478a3bf51e50bf244eefb9e24f6aaae0074b44c402c6691d978dae89404015e",
+    "en": "ee2656c5964fb19e246ae5f6f708b7dd952775f8dec97370ccd2e5084a31ebfd",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:42:01.607Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -213,7 +213,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · b545c524fc。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

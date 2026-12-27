@@ -25,7 +25,7 @@ test('function filters survive a project visit and switch languages independentl
 test('one precise intersection, bilingual preview, deliberate save and safe import',async({page})=>{
   await page.goto('zh/landscape/?uses=yosys,openroad');
   await page.locator('[data-follow-uses]').click();
-  await expect(page.locator('#watch-preview')).toContainText('2 个案例');
+  await expect(page.locator('#watch-preview')).toContainText('4 个案例');
   await expect(page.locator('#watch-samples a')).toHaveCount(2);
   await page.locator('.language').click();
   await expect(page.locator('#watch-mode')).toHaveValue('uses');

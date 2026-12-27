@@ -44,16 +44,35 @@
 
 - id: retrosoc
   kind: project
-  name: { zh: retroSoC, en: retroSoC }
-  aliases: [retroSoC, TT10]
+  name:
+    zh: retroSoC
+    en: retroSoC
+  aliases:
+    - retroSoC
+    - TT10
   disclosure:
-    version: TT10
-    layers: []
-    silicon: { stage: proposed, source: tt10-post }
+    version: TT10 · 707d40eeca
+    layers:
+      - layer: rtl
+        access: open
+        source: retrosoc-files-p8
+    silicon:
+      stage: proposed
+      source: tt10-post
+    repository:
+      name: retroSoC/retroSoC
+      revision: 707d40eecab0285dbc16f49299b53e887f45b9fc
+      source: retrosoc-files-p8
+      license: MulanPSL-2.0
+      licenseSource: retrosoc-license-p8
   intro:
     zh: 开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。
     en: A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled.
-  sources: [tt10-post, shuttle-list]
+  sources:
+    - tt10-post
+    - shuttle-list
+    - retrosoc-files-p8
+    - retrosoc-license-p8
 
 - id: opencores
   kind: organization
@@ -155,16 +174,37 @@
 
 - id: tiny-platform
   kind: project
-  name: { zh: Tiny Tapeout, en: Tiny Tapeout }
-  aliases: [TT, Multi-project chip, 共享流片, IHP]
+  name:
+    zh: Tiny Tapeout
+    en: Tiny Tapeout
+  aliases:
+    - TT
+    - Multi-project chip
+    - 共享流片
+    - IHP
   intro:
     zh: Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。
     en: Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status.
   disclosure:
-    version: IHP SG13G2 / 2024
-    layers: []
-    silicon: { stage: submitted, source: ihp-pilot-report }
-  sources: [ihp-pilot-report, shuttle-list]
+    version: IHP SG13G2 / 2024 · 18d837117b
+    layers:
+      - layer: tools
+        access: open
+        source: tiny-platform-files-p8
+    silicon:
+      stage: submitted
+      source: ihp-pilot-report
+    repository:
+      name: TinyTapeout/tt-support-tools
+      revision: 18d837117bb87eb958fb0bd8702b498aed1652f7
+      source: tiny-platform-files-p8
+      license: Apache-2.0
+      licenseSource: tiny-platform-license-p8
+  sources:
+    - ihp-pilot-report
+    - shuttle-list
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - id: magic
   kind: project
@@ -253,27 +293,60 @@
 
 - id: cocotb
   kind: project
-  name: { zh: "cocotb 验证框架", en: "cocotb verification framework" }
-  aliases: ["cocotb", "Python RTL 验证"]
+  name:
+    zh: cocotb 验证框架
+    en: cocotb verification framework
+  aliases:
+    - cocotb
+    - Python RTL 验证
   intro:
     zh: cocotb 让工程师用 Python 编写测试平台，驱动仿真器中的 VHDL 或 Verilog 设计，并检查输出信号。
     en: cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs.
   disclosure:
     version: cocotb
-    layers: [{ layer: tools, access: open, source: cocotb-code }]
-  sources: [cocotb-code, cocotb-ten]
+    layers:
+      - layer: tools
+        access: open
+        source: cocotb-code
+    maintainers:
+      names:
+        - Kaleb Barrett
+        - Tomasz Hemperek
+        - Marlon James
+        - Colin Marquardt
+        - Philipp Wagner
+        - Eric Wieser
+      source: cocotb-maintainers
+  sources:
+    - cocotb-code
+    - cocotb-ten
+    - cocotb-maintainers
 
 - id: openram
   kind: project
-  name: { zh: "OpenRAM 存储器编译器", en: "OpenRAM memory compiler" }
-  aliases: ["OpenRAM", "SRAM 编译器", "SRAM compiler"]
+  name:
+    zh: OpenRAM 存储器编译器
+    en: OpenRAM memory compiler
+  aliases:
+    - OpenRAM
+    - SRAM 编译器
+    - SRAM compiler
   intro:
     zh: OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。
     en: OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models.
   disclosure:
     version: OpenRAM
-    layers: [{ layer: tools, access: open, source: openram-project }]
-  sources: [openram-project, openram-paper]
+    layers:
+      - layer: tools
+        access: open
+        source: openram-project
+    maintainers:
+      names:
+        - VLSIDA
+      source: openram-project
+  sources:
+    - openram-project
+    - openram-paper
 
 - id: openroad
   kind: project
@@ -497,13 +570,32 @@
   sources: ["chipalooza-site", "chipalooza-schedule"]
 
 - id: jku-gallery-project
-  kind: "project"
-  name: {"zh":"JKU 开源芯片画廊","en":"JKU open chip gallery"}
-  aliases: ["Open Source Chip Gallery", "IIC JKU"]
+  kind: project
+  name:
+    zh: JKU 开源芯片画廊
+    en: JKU open chip gallery
+  aliases:
+    - Open Source Chip Gallery
+    - IIC JKU
   intro:
-    zh: "约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。"
-    en: "The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions."
-  sources: ["jku-gallery"]
+    zh: 约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。
+    en: The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions.
+  sources:
+    - jku-gallery
+    - jku-gallery-project-files-p8
+    - jku-gallery-project-license-p8
+  disclosure:
+    version: iic-jku/open-source-chip-gallery · ff5c1a5644
+    repository:
+      name: iic-jku/open-source-chip-gallery
+      revision: ff5c1a5644382de01253145f490a0342780f9bc0
+      source: jku-gallery-project-files-p8
+      license: Apache-2.0
+      licenseSource: jku-gallery-project-license-p8
+    layers:
+      - layer: gds
+        access: open
+        source: jku-gallery-project-files-p8
 
 - id: sg13-pll
   kind: "project"
@@ -933,13 +1025,32 @@
   sources: ["ppa-study", "ppa-full", "ppa-discussion", "ppa-author-note"]
 
 - id: npu-array
-  kind: "project"
-  name: {"zh":"对话式设计的 NPU 阵列","en":"Conversationally designed NPU array"}
-  aliases: ["NPU array", "ASAP7"]
+  kind: project
+  name:
+    zh: 对话式设计的 NPU 阵列
+    en: Conversationally designed NPU array
+  aliases:
+    - NPU array
+    - ASAP7
   intro:
-    zh: "研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。"
-    en: "The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure."
-  sources: ["npu-conversation"]
+    zh: 研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。
+    en: The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure.
+  sources:
+    - npu-conversation
+    - npu-array-files-p8
+    - npu-array-license-p8
+  disclosure:
+    version: AnonymousR2021/chip-design-by-conversation · 4cfd8883ac
+    repository:
+      name: AnonymousR2021/chip-design-by-conversation
+      revision: 4cfd8883ac70bc4e0271b6ce88d1e8d5b99661ef
+      source: npu-array-files-p8
+      license: Apache-2.0
+      licenseSource: npu-array-license-p8
+    layers:
+      - layer: rtl
+        access: open
+        source: npu-array-files-p8
 
 - id: opentitan
   kind: "project"
@@ -995,13 +1106,34 @@
   sources: ["tropic-guide", "tropic-hw", "tropic-shipping"]
 
 - id: as2650
-  kind: "project"
-  name: {"zh":"AS2650 系列","en":"AS2650 family"}
-  aliases: ["AS2650", "AS2650-2", "Signetics 2650", "Avalon Semiconductors"]
+  kind: project
+  name:
+    zh: AS2650 系列
+    en: AS2650 family
+  aliases:
+    - AS2650
+    - AS2650-2
+    - Signetics 2650
+    - Avalon Semiconductors
   intro:
-    zh: "Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。"
-    en: "Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor."
-  sources: ["as2650-feature"]
+    zh: Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。
+    en: Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor.
+  sources:
+    - as2650-feature
+    - as2650-files-p8
+    - as2650-license-p8
+  disclosure:
+    version: AvalonSemiconductors/AS2650 · 24ec9dd956
+    repository:
+      name: AvalonSemiconductors/AS2650
+      revision: 24ec9dd95697673f914f2aa230d992afeb634d65
+      source: as2650-files-p8
+      license: Apache-2.0
+      licenseSource: as2650-license-p8
+    layers:
+      - layer: rtl
+        access: open
+        source: as2650-files-p8
 
 - id: yuchi-miao
   kind: "person"
@@ -1211,13 +1343,36 @@
   sources: ["tt-people", "matt-venn-site"]
 
 - id: kianv
-  kind: "project"
-  name: {"zh":"KianV 系列","en":"KianV family"}
-  aliases: ["Hirosh Dabui", "KianV Legacy", "KianV uLinux", "@splinedrive"]
+  kind: project
+  name:
+    zh: KianV 系列
+    en: KianV family
+  aliases:
+    - Hirosh Dabui
+    - KianV Legacy
+    - KianV uLinux
+    - "@splinedrive"
   intro:
-    zh: "KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。"
-    en: "The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space."
-  sources: ["kianv-tt06", "kianv-boot", "kianv-legacy"]
+    zh: KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。
+    en: The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space.
+  sources:
+    - kianv-tt06
+    - kianv-boot
+    - kianv-legacy
+    - kianv-files-p8
+    - kianv-license-p8
+  disclosure:
+    version: splinedrive/KianV-RV32IMA-RISC-V-uLinux-SoC · e6f0d3f5a9
+    repository:
+      name: splinedrive/KianV-RV32IMA-RISC-V-uLinux-SoC
+      revision: e6f0d3f5a993a98d58ac7218903bd57402c3b31f
+      source: kianv-files-p8
+      license: Apache-2.0
+      licenseSource: kianv-license-p8
+    layers:
+      - layer: rtl
+        access: open
+        source: kianv-files-p8
 
 - id: pulp-platform
   kind: "project"
@@ -1722,13 +1877,33 @@
   sources: ["ecos-studio-intro-post", "ecos-meetup"]
 
 - id: tmrx
-  kind: "project"
-  name: {"zh":"TMRX","en":"TMRX"}
-  aliases: ["Triple Modular Redundancy", "三模冗余"]
+  kind: project
+  name:
+    zh: TMRX
+    en: TMRX
+  aliases:
+    - Triple Modular Redundancy
+    - 三模冗余
   intro:
-    zh: "TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。"
-    en: "TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist."
-  sources: ["tmrx-paper", "tmrx-demo-post"]
+    zh: TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。
+    en: TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist.
+  sources:
+    - tmrx-paper
+    - tmrx-demo-post
+    - tmrx-files-p8
+    - tmrx-license-p8
+  disclosure:
+    version: Xelef2000/TMRX · 438484b6b9
+    repository:
+      name: Xelef2000/TMRX
+      revision: 438484b6b922bfc99e412d861c773455509b66ef
+      source: tmrx-files-p8
+      license: Apache-2.0
+      licenseSource: tmrx-license-p8
+    layers:
+      - layer: tools
+        access: open
+        source: tmrx-files-p8
 
 - id: asap7
   kind: "project"
@@ -1799,22 +1974,53 @@
   sources: ["tsumiki-study"]
 
 - id: analog-design-bench
-  kind: "project"
-  name: {"zh":"Analog Design Bench","en":"Analog Design Bench"}
-  aliases: ["Chip First Exam"]
+  kind: project
+  name:
+    zh: Analog Design Bench
+    en: Analog Design Bench
+  aliases:
+    - Chip First Exam
   intro:
-    zh: "Analog Design Bench 用 50 道模拟与混合信号电路设计题评估自动化设计能力。"
-    en: "Analog Design Bench evaluates automated design on 50 analog and mixed-signal circuit problems."
-  sources: ["analog-bench-docs", "analog-bench-report"]
+    zh: Analog Design Bench 用 50 道模拟与混合信号电路设计题评估自动化设计能力。
+    en: Analog Design Bench evaluates automated design on 50 analog and mixed-signal circuit problems.
+  sources:
+    - analog-bench-docs
+    - analog-bench-report
+    - analog-design-bench-files-p8
+    - analog-design-bench-license-p8
+  disclosure:
+    version: MiniMax-AI/Chip-First-Exam · 6c6e2c2ce8
+    repository:
+      name: MiniMax-AI/Chip-First-Exam
+      revision: 6c6e2c2ce8e755e1c7c7d630aba15302fcfa5e37
+      source: analog-design-bench-files-p8
+      license: Apache-2.0 (software) / CC BY-NC 4.0 (benchmark content)
+      licenseSource: analog-design-bench-license-p8
+    layers:
+      - layer: verification
+        access: open
+        source: analog-design-bench-files-p8
 
 - id: agent-ic-flow
-  kind: "project"
-  name: {"zh":"Agent-Based IC Flow","en":"Agent-Based IC Flow"}
-  aliases: ["ic-eda-flow"]
+  kind: project
+  name:
+    zh: Agent-Based IC Flow
+    en: Agent-Based IC Flow
+  aliases:
+    - ic-eda-flow
   intro:
-    zh: "这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。"
-    en: "These guides for Codex cover analog design, digital verification and physical implementation."
-  sources: ["codex-ic-flow"]
+    zh: 这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。
+    en: These guides for Codex cover analog design, digital verification and physical implementation.
+  sources:
+    - codex-ic-flow
+    - agent-ic-flow-files-p8
+  disclosure:
+    version: TwilightXQY/agent-based-ic-flow · 5a9a7ba902
+    repository:
+      name: TwilightXQY/agent-based-ic-flow
+      revision: 5a9a7ba90271d654400b2a551d3be2e31472d598
+      source: agent-ic-flow-files-p8
+    layers: []
 
 - id: montebianco
   kind: "project"

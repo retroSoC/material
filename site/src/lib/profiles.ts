@@ -10,6 +10,7 @@ const pair = z.strictObject({zh:text,en:text});
 const unique = (values:string[])=>new Set(values).size===values.length;
 const ids = z.array(text).refine(unique);
 const shape = z.strictObject({
+  functionSources:z.record(text,text).optional(),
   roles:z.record(z.enum(roleKeys),ids),
   kits:z.array(z.strictObject({
     id:text, process:text, variants:text, steward:pair, scope:pair, sources:ids.refine(s=>s.length>0),
@@ -24,12 +25,21 @@ export function profilesFor(data:Archive, raw:string|null, strict=false) {
   const config = raw ? shape.parse(parse(raw)) : null;
   const entities = new Map(data.entities.map(item=>[item.id,item]));
   const sources = new Set(data.sources.filter(s=>s.verification==='checked').map(s=>s.id));
+  const functionSources=new Map<string,string>();
   const byEntity = new Map<string,Role[]>();
   for (const role of roleKeys) for (const id of config?.roles[role] ?? []) {
     const entity=entities.get(id);
     if (!entity || !['technology','project'].includes(entity.kind)) {
       if (strict) throw Error('Unknown profile entity '+id);
       continue;
+    }
+    const ref=config?.functionSources?.[id];
+    if(ref) {
+      if(!sources.has(ref)||!entity.sources.includes(ref)) {
+        if (strict) throw Error('Missing function evidence '+id);
+        continue;
+      }
+      functionSources.set(id,ref);
     }
     byEntity.set(id,[...(byEntity.get(id) ?? []),role]);
   }
@@ -45,7 +55,9 @@ export function profilesFor(data:Archive, raw:string|null, strict=false) {
     return [{...kit, tools, design, runs}];
   });
   if (strict && config && kits.length!==config.roles.pdk.length) throw Error('Incomplete kit profiles');
-  return {byEntity,kits};
+  if(strict && Object.keys(config?.functionSources??{}).some(id=>!functionSources.has(id)))
+    throw Error('Unassigned function evidence');
+  return {byEntity,kits,functionSources};
 }
 
 // Only approved, edition-visible profile rows are eligible. Deliberately

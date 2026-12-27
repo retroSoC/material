@@ -1,16 +1,16 @@
 {
   "batch": "community-and-orbit",
-  "base": 61,
+  "base": 67,
   "versions": {
-    "facts": "0cdc0fd7ccac8fb10aee1bcddbaafe172783faabd6d10117f501a21b769bbf39",
-    "zh": "28868de83705b10babcf3cddd333f1fe11ef0dd727382e9f2078b426399e56cd",
-    "en": "cf7691b507489854eb3597c6f2b4e27735a7322b4a038b4f653a9b786acc126f",
+    "facts": "68f75f23370075148f61ba90a1ee4629ac54d48de3218a293b90a7c9c836eb8e",
+    "zh": "778e391c841864e8bc8f5f510811795a05a0db7658a69dbb08a1e129d2b87a84",
+    "en": "34fe2e96ebed0293faf91df0520f8d4b341a20bb1aa295c3c20da76d2ec76cd8",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:42:01.945Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -237,7 +237,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · d7767f5705。核对 tiny-platform、kianv 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

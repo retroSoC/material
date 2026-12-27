@@ -1,16 +1,16 @@
 {
   "batch": "shuttle-plans-and-tests",
-  "base": 53,
+  "base": 54,
   "versions": {
-    "facts": "46f492d81a7ceaa24958bdecd01ab3a9f21e29eb2a8959f6880cbf85fbf28e94",
-    "zh": "b2ecb13151310cdfe4b9e2ce5494831757820b08b8bf8eee5ce25f4068260c0a",
-    "en": "748fa38bce0c9065f70e8a6532edfd051802f433a37f212a26636381a70b58a4",
+    "facts": "3b40747d27836772a12e2a674b04f1726dbe1d1d901b342be9fcecdc759ec569",
+    "zh": "7293a61c935fcda56acf09bb2cccb142bd0b4c68aff945bfae88ae5d4331f46a",
+    "en": "e3d128becb61fa362a66224e0c435d03fac96f65f43ac5a7808265507d44c1ac",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:15.276Z",
+  "reviewedAt": "2026-12-27T01:42:01.876Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -213,7 +213,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "D10 校样 038df372。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 72–75 · c3614e0b6a。核对 tiny-platform、kianv 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

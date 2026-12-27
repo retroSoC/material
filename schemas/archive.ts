@@ -30,6 +30,11 @@ export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
 const disclosure = z.strictObject({
   version: text,
+  repository: z.strictObject({
+    name:text, revision:z.string().regex(/^[0-9a-f]{40}$/), source:id,
+    license:text.optional(), licenseSource:id.optional(),
+  }).optional(),
+  maintainers: z.strictObject({names:z.array(text).min(1),source:id}).optional(),
   layers: z.array(z.strictObject({
     layer: z.enum(layers),
     access: z.enum(['open','partial','restricted','closed']),

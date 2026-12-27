@@ -35,8 +35,9 @@ test('month precision and cancellation are preserved in both languages', async (
   for (const lang of ['zh','en']) {
     await page.goto(lang + '/wiki/xiangshan/');
     await expect(page.locator('.facts dd')).toHaveText(['28 nm','1.3 GHz']);
-    await expect(page.locator('time')).toHaveCount(2);
-    await expect(page.locator('time').first()).toHaveAttribute('datetime','2022-01');
+    await expect(page.locator('time')).toHaveCount(3);
+    await expect(page.locator('time').first()).toHaveAttribute('datetime','2026-12-14');
+    await expect(page.locator('time').nth(1)).toHaveAttribute('datetime','2022-01');
     await expect(page.locator('time').last()).toHaveAttribute('datetime','2021-07');
     await page.goto(lang + '/events/retrosoc-plan/');
     await expect(page.locator('.notice')).toHaveCount(0);

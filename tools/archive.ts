@@ -51,6 +51,19 @@ export function validateArchive(input: unknown): Archive {
   data.entities.forEach((entity, i) => {
     const access = entity.disclosure;
     if (access) {
+      const repo=access.repository;
+      const path=at('entities',i,'disclosure');
+      if (repo) {
+        if (!!repo.license!==!!repo.licenseSource) errors.push(path+': license and citation must be paired');
+        for (const sid of [repo.source,repo.licenseSource].filter(Boolean)){
+          const ref=data.sources.find(s=>s.id===sid);
+          if (!ref || !entity.sources.includes(ref.id) ||
+            !ref.url.startsWith('https://github.com/'+repo.name+'/blob/'+repo.revision+'/'))
+            errors.push(path+': expected repository evidence pinned to this revision');
+        }
+      }
+      if(access.maintainers && !entity.sources.includes(access.maintainers.source))
+        errors.push(path+': missing maintainer evidence');
       const labels = access.layers.map(item => item.layer);
       if (new Set(labels).size !== labels.length) errors.push(at('entities',i,'disclosure')+': duplicate layer');
       for (const claim of [...access.layers, ...(access.silicon ? [access.silicon] : [])]) {

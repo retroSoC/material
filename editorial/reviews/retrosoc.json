@@ -1,16 +1,16 @@
 {
   "batch": "retrosoc",
-  "base": 54,
+  "base": 67,
   "versions": {
-    "facts": "d7f53c556b7a741c8e23d3d220647ccc2bcb9cf0fce4b2e2bcb2fe7648e4d6ce",
-    "zh": "c3b6c772028096017baf897e400553b0413a2c21256b674003f6de41b8f32260",
-    "en": "8171d342a97ba94e3116af5ba7e63e88c49225b131739969bbd6c7697a87416a",
+    "facts": "634af1439bf7fb3015eab179c526934e54bdaed3a4c8224a4f6397e308c1589b",
+    "zh": "feab5416e2168fbbf92ff5b063b8907f2797b8d5db454e5fa56c2632c507d6fe",
+    "en": "751d798a60130d23516ce1eea4a54578682ad565956d3656ee635a881b39ca32",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:42:01.503Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -33,7 +33,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "retrosoc-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "retrosoc-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · 4e1b0bd559。核对 retrosoc 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

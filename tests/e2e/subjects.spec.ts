@@ -48,3 +48,34 @@ test('news scope, unavailable IDs, conflicting conditions and retroSoC proposal'
   await expect(page.locator('.cancelled')).toHaveCount(1);
   await expect(page.locator('h1')).toContainText('计划');
 });
+
+test('opening the selected entry returns to the same control, year, scope and mode',async({page})=>{
+  for (const [section,filters] of [
+    ['timeline','year=2024&entity=risc-v&scope=related'],
+    ['news','entity=risc-v&scope=related&view=events'],
+  ]) {
+    await page.goto('zh/'+section+'/?'+filters);
+    const open=page.locator('#entry-subject-link');
+    await expect(open).toBeVisible();
+    await open.press('Enter');
+    await expect(page.locator('.language')).toHaveAttribute('href',/at=subject-link/);
+    await page.locator('.language').click();
+    await expect(page.locator('.crumb')).toHaveAttribute('href',new RegExp('en/'+section+'/\\?'+filters+'#entry-subject-link$'));
+    await page.locator('.crumb').click();
+    await expect(open).toBeFocused();
+    await expect(page.locator('select[name=scope]')).toHaveValue('related');
+    if(section==='timeline') await expect(page.locator('[data-entry]:visible')).toHaveCount(3);
+    else await expect(page.locator('.coverage')).toBeVisible();
+  }
+});
+
+test('missing, invalid or repeated refinements cannot broaden a subject query',async({page})=>{
+  for(const extra of ['year=9999','topic=invalid','region=retired','year=2024&year=2025','yearBasis=unknown']){
+    await page.goto('zh/news/?entity=risc-v&scope=related&'+extra);
+    await expect(page.locator('.invalid-subject')).toBeVisible();
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
+    await page.locator('.language').click();
+    await expect(page.locator('.invalid-subject')).toBeVisible();
+    await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
+  }
+});

@@ -61,6 +61,17 @@ test('v82 object filters, evidence, questions, supplementary file integrity', {t
         expect(call('search',{lang,entity,group:'news'}).total).toBe(sets.reports.length);
       }
     }
+    for(const [label,id,total] of [['Tiny Tapeout','tiny-platform',92],['tiny-tapeout','tiny-tapeout',2],['Tiny Tapeout 01','tiny-tapeout',2]] as const)
+      for (const q of ['How many events involve '+label+'?','与 '+label+' 相关的事件有多少个？'])
+        expect(engine.ask(q,'en'),q).toMatchObject({subject:{entity:id,scope:'all'},total});
+    for(const name of ['SimProc','tinyCGRA','PCS Lite','CV32E40X','TT10']){
+      for(const question of ['How many events involve '+name+'?','与 '+name+' 相关的事件有多少个？'])
+        expect(engine.ask(question,'en'),question).toMatchObject({status:'insufficient',claims:[]});
+    }
+    for(const id of ['Yosys','OpenROAD','RISC-V','LibreLane']) {
+      const question=id+' 是哪些案例实际使用的工艺？';
+      expect(call('ask',{question}),question).toMatchObject({status:'insufficient',claims:[]});
+    }
     expect(call('search',{group:'entities',kind:'project',roles:['ip','soc']}).total).toBeGreaterThan(0);
     expect(()=>call('search',{group:'news',entity:'ecos',project:'yosys'})).toThrow();
     expect(()=>call('list_events',{scope:'related'})).toThrow();

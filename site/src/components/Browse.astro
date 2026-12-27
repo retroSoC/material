@@ -93,10 +93,10 @@ const descriptions={
         {[['',zh?'全部':'All'], ...Object.entries(entityKinds).map(([k,value])=>[k,value[lang]])].map(([k,label])=>
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
-    {wiki && profiles.byEntity.size>0 && <fieldset class="role-options" data-pagefind-ignore>
+    {wiki && <fieldset class="role-options" data-pagefind-ignore>
       <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
       <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
-      {roleKeys.filter(role=>items.some(i=>i.meta.roles?.includes(role))).map(role=>
+      {roleKeys.map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
     </fieldset>}
     {news && <div class="news-switches">

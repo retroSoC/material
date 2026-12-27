@@ -94,8 +94,16 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   for (const [scope,pattern] of patterns) {
     const name=q.match(pattern)?.slice(1).find(Boolean)?.trim();
     if (!name) continue;
-    const entries=db.data.entities.filter(p=>[p.id,...Object.values(p.name),...p.aliases].some(s=>normalize(s)===name));
-    const subject=entries.find(p=>normalize(p.id)===name) ?? (entries.length===1?entries[0]:undefined);
+    // Search aliases can name a team's chips or a technology used by a
+    // project. They must never silently subscribe a reader to the whole team.
+    const entries=db.data.entities.filter(p=>[p.id,...Object.values(p.name)].some(s=>normalize(s)===name));
+    const named=entries.filter(p=>Object.values(p.name).some(label=>normalize(label)===name));
+    // Normalization removes punctuation. "Tiny Tapeout" names the platform,
+    // while the literal ID "tiny-tapeout" selects its first shuttle entry.
+    const raw=question.normalize('NFKC').toLowerCase().split(/[^a-z0-9-]+/);
+    const literal=entries.filter(p=>raw.includes(p.id) && normalize(p.id)===name);
+    const subject=entries.length===1 ? entries[0] : literal.length===1 ? literal[0] :
+      named.length===1 ? named[0] : undefined;
     if (!subject) return unsure();
     const entity=subject.id;
     const matching=db.data.events.filter(e=>db.matches(db.entries.get(e.id)!,{entity,scope}))

@@ -6,7 +6,9 @@ import { normalize } from './search';
 // must not silently turn an intersection into a broader lookup.
 export function comparison(db: Library, question: string, lang: Language) {
   const zh=lang==='zh';
-  const q=normalize(question).replace(/\.$/,'')
+  const original=normalize(question).replace(/\.$/,'');
+  const pdkOnly=/是哪些案例实际使用的工艺$/.test(original);
+  const q=original
     .replace(/^which (designs|projects|cases) have (?:direct )?evidence of using (.+)$/,'which $1 use $2')
     .replace(/^which (designs|projects|cases) have (?:direct )?evidence of implementing (.+)$/,'which $1 implement $2')
     .replace(/^哪些(?:设计|项目|案例)有(使用|实现)\s*(.+?)\s*的(?:直接)?证据$/,'哪些案例$1 $2')
@@ -40,7 +42,8 @@ export function comparison(db: Library, question: string, lang: Language) {
     }
     const cases=db.findCases([...requested.keys()],lang);
     const result=done(cases.flatMap(item=>{
-      const edges=item.edges.filter(e=>requested.get(e.target)===(e.relation==='implements-isa'));
+      const edges=item.edges.filter(e=>(!pdkOnly || e.relation==='uses-pdk') &&
+        requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
         const verb=e.relation==='implements-isa'?(zh?'实现 ':'implements '):

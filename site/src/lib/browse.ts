@@ -55,7 +55,7 @@ export function listParams(raw: URLSearchParams) {
       continue;
     }
     if (name==='role') {
-      if (value) clean.set(name,roleParams(raw));
+      if (raw.has(name)) clean.set(name,roleParams(raw));
       continue;
     }
     if (value && (name === 'q' || /^[a-z0-9-]+$/.test(value))) clean.set(name, value.slice(0, 120));

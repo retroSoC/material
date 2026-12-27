@@ -63,3 +63,12 @@ test('a selected event role follows just that entry',async({page})=>{
   await page.locator('#watch-form button').click();
   await expect(page.locator('#watch-rules')).toContainText('作为主体');
 });
+
+test('malformed function combinations stay empty across languages',async({page})=>{
+  for(const [section,rows] of [['wiki','[data-entry]'],['landscape','.land-card']]){
+    await page.goto('zh/'+section+'/?role=&role=eda');
+    await expect(page.locator(rows+':visible')).toHaveCount(0);
+    await page.locator('.language').click();
+    await expect(page.locator(rows+':visible')).toHaveCount(0);
+  }
+});

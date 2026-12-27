@@ -1,16 +1,16 @@
 {
   "batch": "tt01",
-  "base": 81,
+  "base": 82,
   "versions": {
     "facts": "ac040098f220ac46f0e1cdf608152f6407e0b877c076f005816cd49c314b1d5b",
     "zh": "6d1a911f485fe4d1aac9fb7e01c05068725fc3bfd9084d868234540152c073c4",
     "en": "a45edaff33791e4e7f64a9645c7f06d132c449303ab7cc6a9839cd9baff86e45",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "240b0f1808ee0a5c4b682671443be879006aca2dfc2fee44812882c9969ce010"
+    "ui": "1ff9bbad6ca147896f2a47e0f0a97287d2052087cebce5f1c28193990ea27d92"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T17:04:49.745Z",
+  "reviewedAt": "2026-12-27T00:35:50.723Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -35,5 +35,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 62–65 · 240b0f18。核对 TT01 来源、双语事实和日期，确认 ngspice 按完整版本号匹配，核对 Rework 13 及缺少 14 的中英文结果、出处和桌面及手机模拟。未改动档案。"
+  "reason": "受托复核 Phase 8 任务 66–68 · 1ff9bbad。核对 TT01 官方报告和批次表、中英文事实、日期精度、数量、归因和界面。验证 184 个条目的主体、参与、直接案例、报道去重及切换语言返回，桌面和手机模拟通过。沿用原档案。"
 }

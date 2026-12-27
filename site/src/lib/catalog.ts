@@ -1,3 +1,4 @@
+import { subjectIndex } from './subjects';
 import { profilesFor } from './profiles';
 import { approvedIssues } from './insights';
 import { evidenceIndex } from './evidence';
@@ -11,6 +12,7 @@ export const archive = loadArchive((file) => yamlFiles['/' + file]);
 export const profiles = profilesFor(archive, yamlFiles['/data/profiles.yaml'] ?? null);
 export const insights = approvedIssues(archive, yamlFiles['/data/insights.yaml'] ?? '[]');
 export const evidence = evidenceIndex(archive, publicRevision);
+export const subjects=subjectIndex(archive,evidence);
 export const shuttles = [...evidence.runs.values()];
 export const events = [...archive.events].sort((a, b) => b.on.localeCompare(a.on));
 export const source = (id: string) => archive.sources.find((s) => s.id === id)!;

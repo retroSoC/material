@@ -18,6 +18,10 @@ const items=listing(section,lang);
 const facets=items.flatMap(row=>row.meta.facets);
 const years=[...new Set(facets.flatMap(f=>f.publishedYear?[f.year,f.publishedYear]:[f.year]))].sort().reverse();
 const projects=archive.entities.filter(p=>p.kind==='project'&&facets.some(f=>f.projects.includes(p.id)));
+const objects=Object.entries(entityKinds).map(([kind,names])=>({
+  label:names[lang], items:archive.entities.filter(e=>e.kind===kind)
+    .sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)),
+}));
 const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
 const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
 const grouped=timeline?years.map(y=>({year:y,rows:items.filter(row=>row.date?.startsWith(y))})):[{year:'',rows:items}];
@@ -36,6 +40,10 @@ const descriptions={
 .role-options input:checked+span{background:#135842;color:white;border-color:#135842}
 .role-options input:focus-visible+span{outline:3px solid #278463;outline-offset:2px}
 .record-meta .role-tag{color:var(--green);font-weight:700}
+.subject-line:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;padding:12px 0 2px;font-weight:650;font-size:14px}
+.subject-line select{margin-left:10px;max-width:195px}
+.subject-wiki{color:var(--green)}
+.invalid-subject{color:#93431b;font-size:14px;margin:14px 0}
 .news-switches{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}
 .coverage :global(section){padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2fr 3fr;gap:24px;overflow-wrap:anywhere}
 .coverage :global(h2){display:block;font-size:18px;line-height:1.5}
@@ -113,8 +121,12 @@ const descriptions={
           </select>
         </label>
         <label><span class="sr-only">{zh?'项目':'Project'}</span>
-          <select name="project"><option value="">{zh?'全部项目':'All projects'}</option>
-            {projects.map(p=><option value={p.id}>{p.name[lang]}</option>)}
+          <select name="project" aria-label={wiki?(zh?'项目':'Project'):(zh?'百科对象':'Wiki entry')}>
+            <option value="">{wiki?(zh?'全部项目':'All projects'):(zh?'全部对象':'All entries')}</option>
+            {wiki?projects.map(p=><option value={p.id}>{p.name[lang]}</option>):
+              objects.map(group=><optgroup label={group.label}>
+                {group.items.map(p=><option data-kind={p.kind} value={p.id}>{p.name[lang]}</option>)}
+              </optgroup>)}
           </select>
         </label>
         <label><span class="sr-only">{zh?'技术分类':'Topic'}</span>
@@ -131,6 +143,17 @@ const descriptions={
         <label class="only"><input type="checkbox" name="milestone" value="1"/>{zh?'仅里程碑':'Milestones only'}</label>
       </div>
     </div>
+    {!wiki&&<div class="subject-line" hidden>
+      <label>{zh?'事件关系':'Event role'}
+        <select name="scope" aria-label={zh?'事件关系':'Event role'}>
+          <option value="">{zh?'全部关联':'All links'}</option>
+          <option value="primary">{zh?'作为主体':'Main subject'}</option>
+          <option value="related">{zh?'关联参与':'Related participant'}</option>
+        </select>
+      </label>
+      <a class="subject-wiki" href={href(lang,'wiki')}>{zh?'查看百科':'Open entry'} ↗</a>
+    </div>}
+    {!wiki&&<p role="alert" class="invalid-subject" hidden>{zh?'对象已撤回或条件冲突。请重新选择对象或清空筛选。':'Entry unavailable or conflicting filters. Choose an entry again or reset.'}</p>}
     <div class="active-filters" aria-label={zh?'已选条件':'Selected filters'}></div>
     <div class="results-status">
       <span aria-live="polite" data-count></span>

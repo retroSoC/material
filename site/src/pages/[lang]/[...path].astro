@@ -48,13 +48,15 @@ const zh=lang==='zh';
        {!published && (zh?'内容仍须独立审核。':' Editorial approval is separate.')}</p>
       <div class="legend">{Object.entries(grades).map(([key,label])=><span><b class="grade">{key}</b><strong>{archive.sources.filter(item=>item.grade===key).length}</strong><span class="grade-name">{label[lang]}</span></span>)}</div>
       <form class="source-filters interactive" role="search">
-        <input type="search" aria-label={zh?'查找来源':'Find a source'} placeholder={zh?'查找来源或署名':'Find a source or author'}/>
+        <input type="search" name="q" aria-label={zh?'查找来源':'Find a source'} placeholder={zh?'查找来源或署名':'Find a source or author'}/>
         <select aria-label={zh?'来源等级':'Grade'} name="grade">
           <option value="">{zh?'全部等级':'All grades'}</option>
+          <option value="invalid" disabled hidden>{zh?'等级无效':'Invalid grade'}</option>
           {Object.entries(grades).map(([key,label])=><option value={key}>{key} · {label[lang]}</option>)}
         </select>
         <select aria-label={zh?'查阅状态':'Review status'} name="state">
           <option value="">{zh?'全部查阅状态':'All states'}</option>
+          <option value="invalid" disabled hidden>{zh?'状态无效':'Invalid status'}</option>
           <option value="checked">{zh?'已查阅':'Consulted'}</option>
           <option value="pending">{zh?'待复核':'Pending'}</option>
         </select>

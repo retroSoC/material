@@ -10,7 +10,7 @@ test('all projects remain discoverable with or without events', async ({ page })
   await page.locator('nav a[href$="/landscape/"]').click();
   const visible = page.locator('.land-card:visible');
   await expect(visible).toHaveCount(projects.length);
-  await page.locator('input[value=unclassified]').check();
+  await page.locator('input[name=topic][value=unclassified]').check();
   const unlinked = projects.filter(item =>
     !archive.events.some(e => (e.entity===item.id || e.related?.includes(item.id)) && e.topics?.length));
   await expect(visible).toHaveCount(unlinked.length);

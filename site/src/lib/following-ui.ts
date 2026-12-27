@@ -1,6 +1,7 @@
-import { readOffer } from './follow-links';
+import { scopes, type Scope } from './subjects';
+import { followRequest } from './follow-links';
 import { base, href } from './i18n';
-import { advance, emptyUpdates, matches, parseRules, ruleKey, type Baseline, type Item, type Rule } from './follows';
+import { caseCount, advance, emptyUpdates, matches, parseRules, ruleKey, type Baseline, type Item, type Rule } from './follows';
 
 export function startFollowing() {
   const root = document.querySelector<HTMLElement>('#following')!;
@@ -13,10 +14,25 @@ export function startFollowing() {
   const project = get<HTMLSelectElement>('project');
   const topic = get<HTMLSelectElement>('topic');
   const preview = get('preview');
-  const offer = readOffer(new URLSearchParams(location.search),
-    [...project.options].map(o=>o.value), [...topic.options].map(o=>o.value));
+  const mode=get<HTMLSelectElement>('mode');
+  const entity=get<HTMLSelectElement>('entity');
+  const scope=get<HTMLSelectElement>('scope');
+  const targets=[...get('uses').querySelectorAll<HTMLInputElement>('input')];
+  const values=(s:HTMLSelectElement)=>[...s.options].map(o=>o.value).filter(Boolean);
+  const available=(rule:Rule)=>'uses' in rule ?
+      rule.uses.every(id=>targets.some(t=>t.value===id)) && caseCount(items,rule.uses)>0 :
+    'entity' in rule ? values(entity).includes(rule.entity) :
+      (!rule.project||values(project).includes(rule.project)) && (!rule.topic||values(topic).includes(rule.topic));
+  const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value));
   let invalid=offer===null;
-  if (offer) {
+  if (offer && 'uses' in offer) {
+    mode.value='uses';
+    targets.forEach(t=>t.checked=offer.uses.includes(t.value));
+  } else if (offer && 'entity' in offer) {
+    mode.value='entity';
+    entity.value=offer.entity;
+    scope.value=offer.scope;
+  } else if (offer) {
     project.value=offer.project;
     topic.value=offer.topic;
   }
@@ -78,28 +94,65 @@ export function startFollowing() {
   function label(select: HTMLSelectElement, value: string) {
     return [...select.options].find((o) => o.value === value)?.text ?? value;
   }
+  function selected():Rule|null {
+    if (mode.value==='uses') {
+      const uses=targets.filter(t=>t.checked).map(t=>t.value);
+      return uses.length ? {uses} : null;
+    }
+    if (mode.value==='entity') {
+      if (!entity.value || !scopes.some(s=>s===scope.value)) return null;
+      return {entity:entity.value,scope:scope.value as Scope};
+    }
+    return project.value||topic.value ? {project:project.value,topic:topic.value} : null;
+  }
+  function describe(rule:Rule) {
+    if ('entity' in rule) return label(entity,rule.entity)+' · '+label(scope,rule.scope);
+    if ('uses' in rule) return rule.uses.map(id=>targets.find(t=>t.value===id)?.parentElement?.textContent?.trim()||id).join(' + ');
+    return [rule.project&&label(project,rule.project),rule.topic&&label(topic,rule.topic)].filter(Boolean).join(' · ');
+  }
   function showPreview() {
-    const rule = {project:project.value,topic:topic.value};
-    preview.hidden=!invalid && !rule.project && !rule.topic;
+    const rule=selected();
+    for(const el of [project,topic]) el.parentElement!.hidden=mode.value!=='legacy';
+    for(const el of [entity,scope]) el.parentElement!.hidden=mode.value!=='entity';
+    get('uses').hidden=mode.value!=='uses';
+    const samples=get('samples');
+    samples.replaceChildren();
+    preview.hidden=!invalid && !rule;
     if (invalid) preview.textContent = zh?'链接中的组合无效或已撤回。请重新选择。':
       'This selection is invalid or withdrawn. Choose again.';
     else if (!ready) preview.textContent=zh?'等待核对版本。':'Waiting for edition verification.';
-    else if (!preview.hidden) {
-      const scope=[rule.project && label(project,rule.project),rule.topic && label(topic,rule.topic)].filter(Boolean).join(' · ');
-      const count=items.filter(i=>matches(i,[rule])).length;
+    else if (rule && !available(rule)) preview.textContent=zh?'该组合没有有效的直接案例，无法保存。':'No documented matching case. Adjust the selection to save.';
+    else if (rule) {
+      const rows=items.filter(i=>matches(i,[rule]));
+      const count=rows.length;
+      const cases='uses' in rule ? caseCount(items,rule.uses) : null;
+      const scope=describe(rule)+(cases===null?'':' · '+cases+(zh?' 个案例':cases===1?' case':' cases'));
+      for (const row of rows.slice(0,2)){
+        const example=document.createElement('a');
+        example.href=href(lang,row.path+'/'+row.id);
+        example.textContent=row.title+' ↗';
+        samples.append(example);
+      }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
       preview.textContent=zh ? scope+' · '+count+' 条动态。'+(saved?'已关注。':'点击“添加关注”后生效。') :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
-    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid;
+    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || !!rule && !available(rule);
   }
-  for (const input of [project,topic]) input.addEventListener('change',()=>{
+  for (const input of [mode,entity,scope,...targets,project,topic]) input.addEventListener('change',()=>{
     invalid=false;
     showPreview();
     const url=new URL(location.href);
     url.search='';
-    if (project.value) url.searchParams.set('project',project.value);
-    if (topic.value) url.searchParams.set('topic',topic.value);
+    const rule=selected();
+    if (rule && 'uses' in rule) url.searchParams.set('uses',rule.uses.join(','));
+    else if (rule && 'entity' in rule) {
+      url.searchParams.set('entity',rule.entity);
+      url.searchParams.set('scope',rule.scope);
+    } else if (rule) {
+      if (rule.project) url.searchParams.set('project',rule.project);
+      if (rule.topic) url.searchParams.set('topic',rule.topic);
+    }
     url.hash='following';
     history.replaceState(null,'',url);
     window.dispatchEvent(new Event('archivechange'));
@@ -108,7 +161,7 @@ export function startFollowing() {
     get('rules').replaceChildren();
     for (const r of rules) {
       const button = document.createElement('button');
-      const title = [r.project && label(project,r.project), r.topic && label(topic,r.topic)].filter(Boolean).join(' · ');
+      const title = describe(r)+(available(r)?'':(zh?' · 已失效':' · Unavailable'));
       button.textContent = title + '  ×';
       button.ariaLabel = (zh ? '移除 ' : 'Remove ') + title;
       button.disabled = !ready;
@@ -189,8 +242,8 @@ export function startFollowing() {
   get('form').onsubmit = (e) => {
     e.preventDefault();
     if (invalid || !ready) return;
-    const rule = { project: project.value, topic: topic.value };
-    if (!rule.project && !rule.topic) {
+    const rule=selected();
+    if (!rule || !available(rule)) {
       summary.textContent = zh?'请选择项目或技术分类。':'Choose a project or topic.';
       return;
     }
@@ -198,7 +251,7 @@ export function startFollowing() {
       summary.textContent = zh?'已关注这个组合。':'Already following this selection.';
       return;
     }
-    if (!rule.project || !rule.topic) {
+    if ('project' in rule && (!rule.project || !rule.topic)) {
       const feeds = document.querySelector<HTMLSelectElement>('#channel')!;
       const path = href(lang, 'feeds/' + (rule.project ? 'project/' + rule.project : 'topic/' + rule.topic));
       if ([...feeds.options].some((o) => o.value === path)) {
@@ -218,7 +271,7 @@ export function startFollowing() {
   };
   get('export').onclick = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:1,rules})], {type:'application/json'}));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:rules.every(r=>'project' in r)?1:2,rules})], {type:'application/json'}));
     a.download = 'material-following.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -229,8 +282,10 @@ export function startFollowing() {
       const selected = file.files?.[0];
       if (!selected || selected.size > 32000) throw new Error();
       const data = JSON.parse(await selected.text());
-      if (data.version !== 1 || !Array.isArray(data.rules)) throw new Error();
-      change([...rules, ...parseRules(data.rules)]);
+      if (![1,2].includes(data.version) || !Array.isArray(data.rules)) throw new Error();
+      const imported=parseRules(data.rules);
+      if(imported.some(r=>!available(r) || (data.version===1 && !('project' in r)))) throw Error('Invalid selection');
+      change([...rules,...imported]);
     } catch { failure(); } finally { file.value = ''; }
   };
   window.addEventListener('pageshow', (e) => { if (e.persisted) void refresh(); });

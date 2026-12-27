@@ -1,4 +1,5 @@
-import { kitIndex } from '../../site/src/lib/profiles';
+import { subjectRows } from '../../site/src/lib/subject-file';
+import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -30,6 +31,7 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   assert(reader.manifest.files['editions/'+revision+'/relations.json'], 'Missing relationship index');
   assert.deepEqual(reader.relationshipIndex(), relations(edition.data, revision));
   assert(reader.manifest.files['editions/'+revision+'/kits.json'], 'Missing configuration index');
+  assert.deepEqual(reader.subjects(),subjectRows(edition.data,revision,profilesFor(edition.data,profiles).byEntity));
   assert.deepEqual(reader.configurationIndex(),kitIndex(edition.data,profiles));
   if (revision > 1)
     assert.deepEqual(reader.changes(), { schemaVersion: 1, revision, from: revision - 1, ...changes });

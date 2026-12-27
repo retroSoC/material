@@ -6,8 +6,8 @@ import { makeIndex, title } from './search';
 import { suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
-export function buildEngine({data,delta,kits}:Verified) {
-  const db=knowledge(data,delta,undefined,kits);
+export function buildEngine({data,delta,kits,subjects}:Verified) {
+  const db=knowledge(data,delta,undefined,kits,subjects);
   const index=makeIndex(db);
   function recordPath(id:string,lang:Language) {
     const {group,record:row}=db.record(id);
@@ -21,12 +21,16 @@ export function buildEngine({data,delta,kits}:Verified) {
     if (!q || q.length>240) throw Error('Invalid question length');
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
-    if ('selection' in result && result.selection) {
+    if (result.subject) {
+      const p=new URLSearchParams(result.subject).toString();
+      links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang==='zh'?'查看全部事件':'View events'},
+        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang==='zh'?'此对象和关系':'This entry and role'});
+    } else if ('selection' in result && result.selection) {
       const {key,ids}=result.selection;
       const tech=key==='uses';
       links.push({kind:'selection',
         path:href(lang,tech?'landscape':'tapeouts')+'?'+key+'='+ids.join(',')+(tech?'#technical-links':''),
-        label:tech?(lang==='zh'?'查看技术交集':'View matching cases'):(lang==='zh'?'对比所选批次':'Compare these runs')});
+        label:tech?(lang==='zh'?'查看技术交集':'View matching cases')+' · '+result.total:(lang==='zh'?'对比所选批次':'Compare these runs')});
     } else if (result.status!=='insufficient' && !result.comparison && !result.configuration) {
       links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
     }

@@ -1,9 +1,13 @@
 import type { Archive, Language, Milestone } from '../../../schemas/archive';
 
-export type Rule = { project: string; topic: string };
+import { involves, scopes, type Scope } from './subjects';
+
+export type LegacyRule = { project:string; topic:string };
+export type Rule = LegacyRule | {entity:string;scope:Scope} | {uses:string[]};
+export type CaseLink={event:string;version:string;targets:string[]};
 export type Item = {
   id: string; path: string; title: string; date: string; hash: string;
-  eventIds: string[]; conditions: { projects: string[]; topics: string[] }[];
+  eventIds: string[]; conditions: { projects: string[]; topics: string[]; cases?:CaseLink[] }[];
 };
 export type Seen = Record<string, string>;
 export type Updates = { added: string[]; corrected: string[]; withdrawn: string[] };
@@ -13,7 +17,18 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
   const sources = new Map(data.sources.map((s) => [s.id, s]));
   const events = new Map(data.events.map((e) => [e.id, e]));
   const covered = new Set(data.news.flatMap((n) => n.events));
-  const condition = (e: Milestone) => ({ projects: [e.entity, ...(e.related ?? [])], topics: e.topics ?? [] });
+  const entities=new Set(data.entities.map(e=>e.id));
+  const condition = (e: Milestone) => {
+    const groups = new Map<string,Set<string>>();
+    for(const link of e.technologyLinks??[]) {
+      if (!entities.has(link.target) || !e.sources.includes(link.source) ||
+        sources.get(link.source)?.verification!=='checked') continue;
+      if(!groups.has(link.version)) groups.set(link.version,new Set());
+      groups.get(link.version)!.add(link.target);
+    }
+    return { projects:[e.entity,...(e.related??[])], topics:e.topics??[],
+      cases:[...groups].map(([version,ids])=>({event:e.id,version,targets:[...ids]})) };
+  };
   function make(row: Milestone | Archive['news'][number], related: Milestone[]) {
     const report = 'source' in row;
     const ids = new Set([...related.flatMap((e) => e.sources), ...(report ? [row.source] : [])]);
@@ -32,16 +47,42 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
 }
 
 export function matches(item: Item, rules: Rule[]) {
-  return rules.some((r) => item.conditions.some((c) =>
-    (!r.project || c.projects.includes(r.project)) && (!r.topic || c.topics.includes(r.topic))));
+  return rules.some(r=>item.conditions.some(c=>{
+    if ('entity' in r) return involves(c.projects[0],c.projects,r.entity,r.scope);
+    if ('uses' in r) return r.uses.length>0 && c.cases?.some(v=>r.uses.every(t=>v.targets.includes(t)));
+    return (!r.project || c.projects.includes(r.project)) && (!r.topic || c.topics.includes(r.topic));
+  }));
 }
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-export const ruleKey = (r: Rule) => r.project + '/' + r.topic;
+export const ruleKey = (r:Rule) => 'entity' in r ? 'entity:'+r.entity+'/'+r.scope :
+  'uses' in r ? 'uses:'+r.uses.slice().sort().join(',') : r.project+'/'+r.topic;
+
+export function caseCount(items:Item[],targets:string[]) {
+  const cases=new Set<string>();
+  for(const item of items) for(const c of item.conditions) for(const v of c.cases??[])
+    if(targets.length && targets.every(id=>v.targets.includes(id))) cases.add(v.event+'/'+v.version);
+  return cases.size;
+}
+
+const validId=(value:unknown):value is string=>typeof value==='string' && value.length<=120 && slug.test(value);
 export function parseRules(input: unknown): Rule[] {
   if (!Array.isArray(input) || input.length > 60) throw new Error('Invalid list');
   const rules = new Map<string, Rule>();
   for (const row of input) {
+    if (!row || typeof row!=='object' || Array.isArray(row)) throw Error('Invalid rule');
+    if (Object.hasOwn(row,'entity')) {
+      if(Object.keys(row).length!==2 || !validId(row.entity) || !scopes.includes(row.scope))
+        throw Error('Invalid entity scope');
+      rules.set(ruleKey(row),{entity:row.entity,scope:row.scope});
+      continue;
+    }
+    if (Object.hasOwn(row,'uses')) {
+      if(Object.keys(row).length!==1 || !Array.isArray(row.uses) || !row.uses.length || row.uses.length>12 ||
+        !row.uses.every(validId) || new Set(row.uses).size!==row.uses.length) throw Error('Invalid intersection');
+      rules.set(ruleKey(row),{uses:[...row.uses].sort()});
+      continue;
+    }
     if (!row || Object.keys(row).length !== 2 || ![row.project, row.topic].every((s) =>
       typeof s === 'string' && s.length <= 120 && (!s || slug.test(s))) || (!row.topic && !row.project))
       throw new Error('Invalid subscription');

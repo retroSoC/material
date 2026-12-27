@@ -1,4 +1,5 @@
-import { kitIndex } from '../../site/src/lib/profiles';
+import { subjectRows } from '../../site/src/lib/subject-file';
+import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -64,6 +65,8 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   files[links] = save(links, relations(data,revision));
   const configs = prefix+'kits.json';
   files[configs] = save(configs,{kits:kitIndex(data,profiles)});
+  const subjects=prefix+'subjects.json';
+  files[subjects]=save(subjects,{subjects:subjectRows(data,revision,profilesFor(data,profiles).byEntity)});
   for (const group of groups) {
     for (const row of data[group]) {
       const key = keyOf(group, row.id);

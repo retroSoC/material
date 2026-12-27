@@ -1,3 +1,4 @@
+import { readSubjects,type SubjectRows } from './subject-file';
 import { readKits, type Kit } from './kits';
 import type { Delta } from './trace';
 import type { Snapshot } from './knowledge/library';
@@ -10,7 +11,7 @@ const digest=async (body:ArrayBuffer) => Array.from(new Uint8Array(await crypto.
 
 // Resolve only fixed paths on this origin. No persistent or offline fallback.
 // Only data whose manifest still matches the live root can be reused.
-export type Verified = { data:Snapshot; kits?:Kit[]; delta?:Delta; manifest:Info };
+export type Verified = { data:Snapshot; kits?:Kit[]; subjects?:SubjectRows; delta?:Delta; manifest:Info };
 export async function readEdition(revision:number,signal:AbortSignal,cached?:Verified): Promise<Verified> {
   if (!Number.isSafeInteger(revision) || revision<1) throw Error('Unpublished');
   const prefix='editions/'+revision+'/';
@@ -41,14 +42,16 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   const file=(path:string)=>get(path,manifest.files[path]);
   const kitsPath=prefix+'kits.json';
   const advertised=Object.hasOwn(manifest.files,kitsPath);
-  const [data,delta,raw]:[Snapshot,Delta|undefined,unknown]=await Promise.all([
+  const subjectPath=prefix+'subjects.json';
+  const withSubjects=Object.hasOwn(manifest.files,subjectPath);
+  const [data,delta,raw,rows]:[Snapshot,Delta|undefined,unknown,unknown]=await Promise.all([
     file(prefix+'archive.json'), revision>1?file('changes/'+(revision-1)+'-'+revision+'.json'):undefined,
-    advertised?file(kitsPath):undefined,
+    advertised?file(kitsPath):undefined,withSubjects?file(subjectPath):undefined,
   ]);
   const kits=advertised ? readKits(data,revision,raw) : [];
   if (data.updatedAt!==manifest.updatedAt || groups.some(g=>data[g].length!==manifest.counts[g]) ||
       data.sources.some(s=>s.verification!=='checked' || !s.url.startsWith('https://')) ||
       (revision>1 && delta?.from!==revision-1)) throw Error('Invalid edition');
   if((await root()).sha256!==first.sha256 || signal.aborted) throw Error('Edition changed');
-  return {data,delta,kits,manifest:first};
+  return {data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:first};
 }

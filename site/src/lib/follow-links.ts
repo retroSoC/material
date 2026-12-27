@@ -1,6 +1,6 @@
 import type { Archive, Language, Milestone, Project } from '../../../schemas/archive';
 import { href, topicNames } from './i18n';
-import { ruleKey, type Rule } from './follows';
+import { ruleKey, parseRules, type LegacyRule, type Rule } from './follows';
 
 export type ReadingLink = { path:string; label:string; kind:'preview'|'selection' };
 
@@ -43,7 +43,7 @@ export function suggestions(data:Archive, ids:string[], lang:Language):ReadingLi
   return offers(data.entities,[{...events[0],topics}],lang);
 }
 
-export function readOffer(params:URLSearchParams, projects:string[], topics:string[]):Rule|null|undefined {
+export function readOffer(params:URLSearchParams, projects:string[], topics:string[]):LegacyRule|null|undefined {
   if (!params.size) return undefined;
   const read=(key:string, allowed:string[])=>{
     if (!params.has(key)) return '';
@@ -55,4 +55,22 @@ export function readOffer(params:URLSearchParams, projects:string[], topics:stri
   if ([...params.keys()].some(k=>!['project','topic'].includes(k)) ||
     project===null || topic===null || (!project && !topic)) return null;
   return {project,topic};
+}
+
+export function followRequest(params:URLSearchParams,projects:string[],topics:string[],
+  entities:string[],targets:string[]):Rule|null|undefined {
+  try {
+    if (params.has('uses')) {
+      if (params.size!==1) return null;
+      const ids=params.get('uses')!.split(',');
+      return ids.every(t=>targets.includes(t)) ? parseRules([{uses:ids}])[0] : null;
+    }
+    if (params.has('entity')) {
+      if(params.getAll('entity').length!==1 || params.getAll('scope').length>1 ||
+         [...params.keys()].some(k=>k!=='entity' && k!=='scope')) return null;
+      const entity=params.get('entity')!;
+      return entities.includes(entity) ? parseRules([{entity,scope:params.get('scope')??'all'}])[0] : null;
+    }
+    return readOffer(params,projects,topics);
+  } catch {return null}
 }

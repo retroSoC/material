@@ -33,6 +33,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     <button type="button" data-clear-uses hidden>{zh?'清空':'Clear'}</button>
   </div>
   <p role="status" data-match></p>
+  <a data-follow-uses href={href(lang,'resources')} hidden>{zh?'预览关注这个技术交集':'Preview a subscription to this intersection'} →</a>
   {cases.map(({event:e,edges,version},i)=><div class="network" data-case={keys[i]} hidden={i!==0}>
     <div class="origin-node">
       <div>{e.on}{e.end && ' – '+e.end} · {version}</div>
@@ -79,6 +80,12 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
       map!.hidden = !filtered && !cases.length;
       const results = unavailable ? [] : index.matching(ids);
       clear.hidden = !filtered;
+      const offer=map!.querySelector<HTMLAnchorElement>('[data-follow-uses]')!;
+      offer.hidden=!filtered || unavailable || !results.length || ids.length>12;
+      const target=new URL(offer.href);
+      target.search='?uses='+ids.join(',');
+      target.hash='following';
+      offer.href=target.href;
       const share = document.querySelector<HTMLButtonElement>('.land-share');
       if (share) share.disabled = unavailable;
       select.parentElement!.hidden = filtered || !cases.length;
@@ -111,6 +118,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
   .targets button:hover,.matched .node{border-color:#16725b;background:#e1f7ea;color:#15493b}
   .origin-node p{color:#e0eee7;font-weight:400;font-size:13px}
   .network+.network{border-top:1px solid #c9dfd4;padding-top:20px}
+  [data-follow-uses]:not([hidden]){display:block;margin:10px 0;color:var(--green);font-weight:700;font-size:14px}
   #technical-links{scroll-margin-top:90px;overflow-wrap:anywhere}
   .tech{margin:22px 0 30px;background:#f3f7f5;border:1px solid #d4e4dd;border-radius:14px;padding:clamp(16px,2.2vw,28px)}
   header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}

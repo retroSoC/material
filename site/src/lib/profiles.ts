@@ -2,18 +2,9 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import type { Archive } from '../../../schemas/archive';
 
-export const roles = {
-  pdk:{zh:'工艺套件',en:'PDK'},
-  eda:{zh:'设计工具',en:'EDA'},
-  ip:{zh:'处理器与 IP',en:'Processors & IP'},
-  soc:{zh:'片上系统',en:'SoC'},
-  shuttle:{zh:'流片平台',en:'Shuttles'},
-  analog:{zh:'模拟与混合信号',en:'Analog & mixed signal'},
-  hdl:{zh:'硬件描述语言',en:'HDL'},
-  ai:{zh:'AI 与芯片设计',en:'AI + IC'},
-};
-export type Role = keyof typeof roles;
-export const roleKeys = Object.keys(roles) as Role[];
+import {roleKeys,type Role} from './functions';
+export {roles,roleKeys,type Role} from './functions';
+
 const text = z.string().trim().min(1);
 const pair = z.strictObject({zh:text,en:text});
 const unique = (values:string[])=>new Set(values).size===values.length;

@@ -1,3 +1,4 @@
+import { roleMatch, roleParams } from './functions';
 import { scopes } from './subjects';
 import { matchesEvent, type Facet } from './event-filter';
 export type { Facet } from './event-filter';
@@ -24,7 +25,7 @@ export const fold = (value: string) =>
 export function matches(row: FilterRow, params: URLSearchParams) {
   const choice = (key: Filter) => params.get(key) || '';
   if (choice('type') && row.kind !== choice('type')) return false;
-  if (choice('role') && !choice('role').split(',').every(role=>row.roles?.includes(role))) return false;
+  if (!roleMatch(row.roles??[],choice('role'))) return false;
   const text = fold(row.text);
   if (
     !fold(choice('q'))
@@ -54,7 +55,7 @@ export function listParams(raw: URLSearchParams) {
       continue;
     }
     if (name==='role') {
-      if (value && /^[a-z]+(,[a-z]+)*$/.test(value) && value.length<=120) clean.set(name,value);
+      if (value) clean.set(name,roleParams(raw));
       continue;
     }
     if (value && (name === 'q' || /^[a-z0-9-]+$/.test(value))) clean.set(name, value.slice(0, 120));

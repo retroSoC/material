@@ -68,6 +68,11 @@ function linkContext() {
     return;
   }
   const query = listParams(searchParams);
+  if (view?.querySelector('.invalid-subject:not([hidden])')) {
+    query.delete('project');
+    query.delete('scope');
+    query.set('entity','!invalid');
+  }
   const guides = view?.querySelectorAll<HTMLDetailsElement>('[data-trail]');
   if (guides?.length) {
     const open=[...guides].find(g=>g.open);
@@ -96,6 +101,17 @@ function linkContext() {
   language.href = translated.href;
   if (!view && !retain) return;
   const area = view ?? details!;
+  // This control sits outside any individual row, including in event view.
+  const open=view?.querySelector<HTMLAnchorElement>('.subject-wiki');
+  if (open && !open.parentElement!.hidden) {
+    const params=new URLSearchParams(query);
+    params.set('from',view!.dataset.section!);
+    params.set('at','subject-link');
+    const target=new URL(open.href);
+    target.search=params.toString();
+    open.id='entry-subject-link';
+    open.href=target.href;
+  }
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
     '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop]',
   )) {
@@ -136,6 +152,10 @@ if (view && form) {
   const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
   more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
 
+  const picker = form.querySelector<HTMLSelectElement>('select[name=project]')!;
+  const scope = form.querySelector<HTMLSelectElement>('select[name=scope]');
+  let invalid=false;
+  let entityMode=false;
   const coverage = setupCoverage(view,entries,lang);
   const guides = [...view.querySelectorAll<HTMLDetailsElement>('[data-trail]')];
   for (const guide of guides) guide.addEventListener('toggle',()=>{
@@ -156,6 +176,20 @@ if (view && form) {
     new FormData(form!).forEach((value, key) => values.append(key, String(value)));
     const roles = values.getAll('role');
     if (roles.length) values.set('role',roles.join(','));
+    if (scope) {
+      const current=picker.value;
+      if (!current) scope.value='';
+      view!.querySelector<HTMLElement>('.subject-line')!.hidden=!current || invalid;
+      view!.querySelector<HTMLElement>('.invalid-subject')!.hidden=!invalid;
+      view!.querySelector<HTMLAnchorElement>('.subject-wiki')!.href=href(lang,current?'wiki/'+current:'wiki');
+      if (invalid) {
+        values.set('entity','!invalid');
+      } else if (current && (entityMode || scope.value || picker.selectedOptions[0]?.dataset.kind!=='project')) {
+        values.delete('project');
+        values.set('entity',current);
+      }
+      if (!scope.value) values.delete('scope');
+    }
     const params = listParams(values);
     const trail=guides.find(g=>g.open)?.dataset.trail;
     if (trail) params.set('trail',trail);
@@ -210,7 +244,8 @@ if (view && form) {
     for (const input of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
       '#filters select, #filters input',
     )) {
-      if (!params.has(input.name) || (input instanceof HTMLSelectElement && input.selectedIndex < 0)) continue;
+      const field=input===picker && params.has('entity') ? 'entity' : input.name;
+      if (!params.has(field) || invalid && input===picker || (input instanceof HTMLSelectElement && input.selectedIndex < 0)) continue;
       const chip = document.createElement('button');
       chip.type = 'button';
       const text =
@@ -220,6 +255,7 @@ if (view && form) {
       chip.textContent = text;
       chip.setAttribute('aria-label', (zh ? '移除筛选条件 ' : 'Remove filter ') + text);
       chip.onclick = () => {
+        if (input===picker) { entityMode=false; invalid=false; }
         if (input instanceof HTMLSelectElement) input.value = '';
         else input.checked = false;
         refresh(true);
@@ -241,7 +277,26 @@ if (view && form) {
   }
 
   function restore() {
-    const params = listParams(new URLSearchParams(location.search));
+    const raw=new URLSearchParams(location.search);
+    const params = listParams(raw);
+    const idFilter=params.get('entity') ?? params.get('project');
+    entityMode=params.has('entity');
+    const found=[...picker.options].find(o=>o.value===idFilter);
+    invalid=!!scope && !!idFilter && (!found || (params.has('project') && found.dataset.kind!=='project'));
+    // A navigation link can outlive a year, topic or region. Validate
+    // against actual options before a native select can drop a constraint.
+    if (scope && idFilter) {
+      for (const name of ['year','topic','region','yearBasis','milestone','type','role','q','view','order']) {
+        if (!raw.has(name)) continue;
+        const value=raw.get(name)!;
+        const fields=[...form!.querySelectorAll<HTMLInputElement|HTMLSelectElement>('[name="'+name+'"]')];
+        if(raw.getAll(name).length!==1 || !fields.length || !fields.some(el=>
+          el instanceof HTMLSelectElement ? [...el.options].some(o=>o.value===value) :
+          el.type==='search' ? value.length<=120 : el.value===value)) invalid=true;
+      }
+    }
+    if (scope && !invalid && idFilter) params.set('project',idFilter);
+    if (invalid) params.delete('project');
     for(const g of guides) g.open=g.dataset.trail===params.get('trail');
     const alternate = coverage ? 'events' : 'tracks';
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
@@ -257,12 +312,17 @@ if (view && form) {
     const id = location.hash.slice(1);
     if (id.startsWith('entry-') || id.startsWith('guide-') || id.startsWith('year-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
   }
-  form.addEventListener('input', () => refresh(true));
+  form.addEventListener('input', event => {
+    if (event.target===picker) { invalid=false; entityMode=false; }
+    refresh(true);
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     refresh(true);
   });
   form.addEventListener('reset', () => {
+    invalid=false;
+    entityMode=false;
     const mode = form.querySelector<HTMLInputElement>('input[name=view]:checked');
     window.setTimeout(() => {
       if (mode) mode.checked = true;

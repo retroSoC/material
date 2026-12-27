@@ -1,9 +1,10 @@
+import { scopes } from './subjects';
 import { matchesEvent, type Facet } from './event-filter';
 export type { Facet } from './event-filter';
 
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
+export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface FilterRow {
@@ -32,7 +33,7 @@ export function matches(row: FilterRow, params: URLSearchParams) {
   )
     return false;
   const criteria = {
-    year:choice('year'), project:choice('project'), topic:choice('topic'),
+    entity:choice('entity'), scope:choice('scope'), year:choice('year'), project:choice('project'), topic:choice('topic'),
     region:choice('region'), milestone:choice('milestone')==='1',
   };
   return row.facets.some(f => matchesEvent(f,
@@ -57,6 +58,16 @@ export function listParams(raw: URLSearchParams) {
       continue;
     }
     if (value && (name === 'q' || /^[a-z0-9-]+$/.test(value))) clean.set(name, value.slice(0, 120));
+  }
+  if (['project','entity','scope'].some(k=>raw.getAll(k).length>1 ||
+      (raw.has(k) && raw.get(k)!=='' && raw.get(k)!==clean.get(k))) ||
+      (raw.has('entity') && !raw.get('entity')) ||
+      (raw.has('project') && !raw.get('project') && !!raw.get('entity')) ||
+      (clean.has('scope') && (!scopes.some(s=>s===clean.get('scope')) || !clean.has('entity'))) ||
+      (clean.has('entity') && clean.has('project') && clean.get('entity')!==clean.get('project'))) {
+    clean.delete('scope');
+    clean.delete('project');
+    clean.set('entity','!invalid');
   }
   return clean;
 }

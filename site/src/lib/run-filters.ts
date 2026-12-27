@@ -1,5 +1,5 @@
 import type { Language } from '../../../schemas/archive';
-import { retainSelection } from './selections';
+import { changeSelection, selection, retainSelection } from './selections';
 import { fold } from './browse';
 import { displayState, runLabels } from './shuttles';
 
@@ -19,6 +19,22 @@ export function setupRuns(lang: Language) {
   const form = document.querySelector<HTMLFormElement>('.run-select');
   const lines = [...document.querySelectorAll<HTMLAnchorElement>('.run-line')];
   const empty = document.querySelector<HTMLElement>('.run-empty');
+  const choices=[...document.querySelectorAll<HTMLInputElement>('[data-compare-run]')];
+  const available=new Set(choices.map(input=>input.dataset.compareRun!));
+  for (const input of choices) input.onchange=()=>{
+    const params=runParams(new URLSearchParams(location.search));
+    const {ids}=selection(params,'compare',available,3);
+    const id=input.dataset.compareRun!;
+    const next=input.checked ? [...ids,id] : ids.filter(item=>item!==id);
+    changeSelection('compare',next.slice(0,3),params);
+  };
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-run-status]')];
+  const status = form?.querySelector<HTMLSelectElement>('[name=status]');
+  for (const tab of tabs) tab.onclick=()=>{
+    if (!status) return;
+    status.value=tab.dataset.runStatus!;
+    refresh(true);
+  };
   const zh = lang === 'zh';
   function refresh(update = false) {
     const today = new Date().toISOString().slice(0,10);
@@ -28,10 +44,22 @@ export function setupRuns(lang: Language) {
       badge.textContent = runLabels[state][lang];
     }
     if (!form || !empty) return;
+    for (const tab of tabs) {
+      tab.setAttribute('aria-pressed',String(tab.dataset.runStatus===status?.value));
+      if (tab.dataset.runStatus==='open') {
+        const open=lines.filter(row=>row.querySelector('[data-state="open"], [data-state="deadline"]'));
+        tab.querySelector('b')!.textContent=String(open.length);
+      }
+    }
     const values = new URLSearchParams();
     new FormData(form).forEach((v,k) => values.set(k,String(v)));
     const params = runParams(values);
     retainSelection(params,'compare');
+    const {ids}=selection(params,'compare',available,3);
+    for(const input of choices){
+      input.checked=ids.includes(input.dataset.compareRun!);
+      input.disabled=!input.checked && ids.length===3;
+    }
     const words = fold(params.get('q') ?? '').split(/\s+/);
     let count = 0;
     for (const line of lines) {

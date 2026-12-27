@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { roles,roleKeys } from '../lib/functions';
-import { archive, profiles, source } from '../lib/catalog';
+import { archive, evidence, profiles, source } from '../lib/catalog';
 import { href, layerNames, stageNames, accessNames, topicNames } from '../lib/i18n';
 import { landscape } from '../lib/landscape';
 import Icon from './Icon';
@@ -11,6 +11,7 @@ import '../styles/landscape.css';
 const {lang}=Astro.props as {lang: Language};
 const zh=lang==='zh';
 const items=landscape(archive,profiles.byEntity);
+const pdks = [...new Set(items.flatMap(item=>item.meta.pdks))];
 const categories = [
   ['',zh?'全部项目':'All projects'],
   ...Object.entries(topicNames).map(([id,label])=>[id,label[lang]]),
@@ -21,18 +22,26 @@ const unknown=zh?'未记录':'Not documented';
 <div class="landscape">
   <header class="land-head">
     <div>
-      <div class="eyebrow"><Icon name="layers" size={18}/>{zh?'开源芯片生态':'Open silicon ecosystem'}</div>
+      <div class="folio">{zh?'探索 / 项目':'Explore / Projects'}</div>
       <h1>{zh?'项目全景':'Project landscape'}</h1>
-      <p>{zh?'按关联事件的技术主题探索项目，核对开放范围和硅验证进展。':
-      'Explore projects by the topics of their events. Check what is open and how far the silicon has progressed.'}</p>
+      <p>{zh?'按同一事件和版本核对使用的工具、工艺套件与指令集。':
+      'Trace the tools, process kits and ISAs documented for one event and version.'}</p>
     </div>
-    <dl>
+    {evidence.cases.length>0 && <div class="land-jump">
+      <a href="#technical-links">{zh?'技术关系':'Technology'}</a>
+      <a href="#directory">{zh?'项目目录':'Directory'}</a>
+    </div>}
+  </header>
+  <TechnologyGraph {lang}/>
+  <div class="section-heading" id="directory">
+    <h2>{zh?'项目目录':'Project directory'} · {items.length}</h2>
+    {evidence.cases.length>0 && <a class="more" href="#technical-links">{zh?'技术关系图':'Technology map'} ↑</a>}
+  </div>
+    <dl class="directory-stats">
       {[[zh?'项目':'Projects',items.length],[zh?'有事件记录':'With events',items.filter(i=>i.events.length).length],
       [zh?'有版本说明':'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
-  </header>
-  <TechnologyGraph {lang}/>
   <div class="land-body">
     <form class="land-filters interactive" aria-label={zh?'筛选项目':'Filter projects'}>
       <fieldset class="land-topics">
@@ -64,6 +73,12 @@ const unknown=zh?'未记录':'Not documented';
             <select name="stage"><option value="">{zh?'全部验证阶段':'All stages'}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
               <option value="unknown">{unknown}</option>
+            </select>
+          </label>
+          <label><span class="sr-only">{zh?'有直接使用记录的工艺套件':'PDK used by project'}</span>
+            <select name="pdk">
+              <option value="">{zh?'全部工艺套件':'All PDKs'}</option>
+              {pdks.map(id=><option value={id}>{archive.entities.find(e=>e.id===id)!.name[lang]}</option>)}
             </select>
           </label>
           <button type="reset">{zh?'重置':'Reset'}</button>
@@ -146,9 +161,9 @@ const unknown=zh?'未记录':'Not documented';
 .land-roles legend{font-weight:650;color:var(--muted);font-size:13px;margin:0 0 8px}
 .land-roles label{position:relative;cursor:pointer}
 .land-roles input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
-.land-roles span,.function-labels span{display:block;font-size:13px;padding:6px 11px;border:1px solid #bad5ca;border-radius:20px;color:var(--green);font-weight:650}
+.land-roles span,.function-labels span{display:block;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:6px;color:var(--green);font-weight:650}
 .land-roles input:checked+span{color:white;background:var(--green);border-color:var(--green)}
-.land-roles input:focus-visible+span{outline:3px solid #359571;outline-offset:2px}
+.land-roles input:focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
 .function-labels{margin:10px 0 0}
 .function-labels span{font-size:12px;border:none;padding:3px 7px;border-radius:5px;background:var(--soft)}
 .function-labels .untagged{color:var(--muted);background:transparent;padding-left:0;font-weight:500}

@@ -1,11 +1,20 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function chooseTechnology(page:Page,id:string) {
+  const target=page.locator('[data-uses="'+id+'"]');
+  const picker=page.locator('.targets details').filter({has:target});
+  await picker.locator('summary').press('Enter');
+  await expect(target).toBeVisible();
+  await target.press('Enter');
+  await expect(picker.locator('summary')).toBeFocused();
+}
 
 test('follow confirmed tool links, intersect an ISA, share and return',async({page,browser})=>{
   await page.goto('zh/wiki/yosys/');
   await page.locator('a[href*="uses=yosys"]').click();
   const visible=page.locator('.network:visible');
   await expect(visible).toHaveCount(5);
-  await page.locator('[data-uses="openroad"]').click();
+  await chooseTechnology(page,'openroad');
   await expect(visible).toHaveCount(4);
   await expect(visible.first()).toContainText('LibreLane 3.0.0');
   await expect(visible.filter({hasText:'Basilisk'})).toHaveCount(1);
@@ -15,7 +24,7 @@ test('follow confirmed tool links, intersect an ISA, share and return',async({pa
     await shared.goto(page.url());
     await expect(shared.locator('.network:visible .matched')).toHaveCount(8);
   } finally { await shared.close() }
-  await page.locator('[data-uses="risc-v"]').press('Enter');
+  await chooseTechnology(page,'risc-v');
   await expect(visible).toHaveCount(1);
   await expect(visible).toContainText('Basilisk');
   await page.reload();
@@ -24,7 +33,7 @@ test('follow confirmed tool links, intersect an ISA, share and return',async({pa
   await visible.locator('a[href*="/events/"]').click();
   await page.locator('.crumb').click();
   await expect(visible).toHaveCount(1);
-  await page.locator('[data-uses="ics55"]').click();
+  await chooseTechnology(page,'ics55');
   await expect(visible).toHaveCount(0);
   await expect(page.locator('[data-match]')).toContainText('No single case');
   await page.goBack();

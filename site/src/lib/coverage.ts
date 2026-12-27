@@ -37,6 +37,8 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
     return a;
   }
   return (params:URLSearchParams)=>{
+    const multi=root.querySelector<HTMLElement>('.group-count')!;
+    multi.hidden=true;
     area.replaceChildren();
     area.hidden = true;
     if (params.get('view')!=='events') return;
@@ -64,6 +66,8 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
       area.append(block);
     }
     area.hidden = !groups.length;
+    multi.querySelector('b')!.textContent=String(groups.filter(group=>group.stories.size>1).length);
+    multi.hidden=!groups.length;
     return zh ? groups.length+' 个事件 · '+count+' 篇报道（去重）' :
       groups.length+(groups.length===1?' event · ':' events · ')+count+(count===1?' distinct report':' distinct reports');
   };

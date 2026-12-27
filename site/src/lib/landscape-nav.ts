@@ -6,10 +6,11 @@ import { inLandscape, type LandscapeMeta } from './landscape';
 
 export function landscapeParams(input: URLSearchParams) {
   const query = new URLSearchParams();
-  for (const key of ['topic','layer','stage','linked','q','layout']) {
+  for (const key of ['topic','layer','pdk','stage','linked','q','layout']) {
     const value = input.get(key)?.trim();
     if (value && (key === 'q' || /^[a-z0-9-]+$/.test(value))) query.set(key,value.slice(0,120));
   }
+  if (input.has('pdk') && (!query.has('pdk') || input.getAll('pdk').length !== 1)) query.set('pdk','invalid');
   if (input.has('role')) query.set('role',roleParams(input));
   retainSelection(query, 'uses', input);
   return query;
@@ -64,7 +65,10 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
 
   function refresh(update: boolean) {
     const fields = new URLSearchParams();
-    new FormData(form).forEach((v,k) => fields.append(k,String(v)));
+    new FormData(form).forEach((v,k) => {
+      // The empty select means all kits. An explicit invalid URL stays restrictive.
+      if (k !== 'pdk' || v) fields.append(k,String(v));
+    });
     if (invalid) fields.set('role','invalid');
     const params = landscapeParams(fields);
     retainSelection(params,'uses');
@@ -104,6 +108,10 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
   function restore() {
     const query = landscapeParams(new URLSearchParams(location.search));
     invalid=query.get('role')==='invalid';
+    const kits=form.querySelector<HTMLSelectElement>('[name=pdk]')!;
+    const pdk=query.get('pdk');
+    if(pdk && ![...kits.options].some(option=>option.value===pdk))
+      kits.add(new Option(lang==='zh'?'不可用的工艺套件':'Unavailable PDK',pdk));
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
       if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.name==='role'?value.split(',').includes(field.value):field.value === value;

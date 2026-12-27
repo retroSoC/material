@@ -38,6 +38,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
   const {ids,duplicate,unavailable,excess} = selection(params,'compare',new Set(available.keys()),3);
   const selected = ids.map(id=>available.get(id)!);
   const {submissions,measured} = tapeoutSummary(selected);
+  const peak=Math.max(1,...selected.map(row=>row.metric?.value ?? 0));
   const unknown = zh?'未知':'Unknown';
   const na = zh?'不适用':'N/A';
   const stages = stageNames(zh);
@@ -60,9 +61,9 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       </dd>)}
     </div>;
   }
-  return <section id="compare" className="interactive" data-pagefind-ignore="">
+  return <section id="compare" data-picked={ids.length} className="interactive" data-pagefind-ignore="">
     <div className="compare-bar">
-      <h2>{zh?'批次对比':'Compare runs'} <small>{ids.length} / 3</small></h2>
+      <h2><span>{zh?'批次对比':'Compare runs'}</span> <small>{ids.length} / 3</small></h2>
       <select ref={chooser} aria-label={zh?'添加批次':'Add a run'} value="" disabled={ids.length===3}
         onChange={e=>update([...ids,e.target.value])}>
         <option value="" disabled>{ids.length===3 ? (zh?'已选满':'Selection full') :
@@ -72,41 +73,65 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       {selected.map(({run})=><button key={run.id} type="button" aria-label={(zh?'移除 ':'Remove ')+run.name}
         onClick={()=>update(ids.filter(id=>id!==run.id))}>{run.name} ×</button>)}
       {params.has('compare') && <button type="button" onClick={()=>update([])}>{zh?'清空':'Clear'}</button>}
-      <button type="button" data-share="" hidden={ids.length<2}><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+      <button type="button" data-share="" hidden={ids.length<2}><span aria-live="polite">{zh?'复制对比链接':'Copy comparison link'}</span></button>
     </div>
     <div role="status">
       {duplicate && <p>{zh?'重复批次只计一次。':'Duplicate runs count once.'}</p>}
       {unavailable && <p>{zh?'已跳过无效或本版不再收录的批次。':'Invalid or unavailable runs in this edition were skipped.'}</p>}
       {excess && <p>{zh?'仅显示前 3 个有效批次。':'Only the first three available runs are shown.'}</p>}
       {ids.length===1 && <p>{zh?'再选一个批次即可对比。':'Select another run to compare.'}</p>}
-      {ids.length>=2 && <p className="compare-total">{zh?'有记录的投稿合计':'Recorded submissions'} <strong>{submissions ?? unknown}</strong>
-        {zh?' · 仅汇总有指标的 '+measured+' 个批次，母批次不重复计数。':' · Measured runs only ('+measured+'). Hosts add no submissions.'}</p>}
+      {ids.length>=2 && <p className="compare-total">{zh?'投稿合计':'Total submissions'} <strong>{submissions ?? unknown}</strong></p>}
     </div>
     {ids.length>=2 && <>
-      <p>{zh?'阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。':
-        'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
-      <Trace key={ids.join(',')} ids={ids} lang={lang}/>
+      <div className="compare-summary" role="region" aria-label={zh?'批次对比表':'Run comparison table'}>
       <dl data-size={ids.length}>
         {field('name',zh?'批次':'Run',({run})=>
           <a href={href(lang,'tapeouts/'+run.id)+'?'+params.toString()}>{run.name} ↗</a>)}
+        {field('submissions',zh?'投稿项目':'Submissions',({metric,run})=>metric ?
+          <><strong>{metric.value}</strong><span className="compare-meter" aria-hidden="true">
+            <i style={{width: (100 * metric.value / peak) + '%'}}/></span></> : run.status==='submitted'?unknown:na)}
         {field('status',zh?'状态':'Status',({run})=>{
           const state=displayState(run.status,run.call?.opens??'',run.call?.deadline??'',today);
           return <span className="run-state" data-state={state}>{runLabels[state][lang]}</span>;
         })}
         {field('host',zh?'母批次':'Host',({run,host})=>host ?? (run.status==='host'?na:unknown))}
-        {field('process',zh?'工艺与依据':'Process & evidence',row=><>
+        {field('process',zh?'工艺':'Process',row=><>
           {processLabel(row,lang)}
-          {row.run.processSource ? cite(row.run.processSource) : row.run.process &&
-            <small>{zh?'未单列工艺出处':'No separate process citation'}</small>}
+          {row.run.processSource && cite(row.run.processSource)}
         </>)}
+        {(['submitted','fabricated','returned','tested','shipped'] as const).map(stage=>(
+          <div className="compare-field" data-field={'by-'+stage} key={stage}>
+            <dt>{stages[stage]}<span className="cutoff">{zh?'依据日期':' · Evidence by'}</span></dt>
+            {selected.map(({run})=>{
+              const steps=run.progress?.filter(step=>step.stage===stage);
+              return <dd key={run.id} data-column={run.id}>
+                {steps?.length ? steps.map(step=>
+                  <a key={step.source+step.asOf} href={href(lang,'tapeouts/'+run.id)+'?'+params.toString()+'#progress-'+stage}>
+                    {step.asOf}
+                  </a>) : run.status==='host' ? na : unknown}
+              </dd>;
+            })}
+          </div>
+        ))}
+      </dl>
+      </div>
+      <div className="compare-explanation">
+        <b>{zh?'统计口径':'Counting rules'}</b> {zh?'仅汇总有指标的 '+measured+' 个批次，母批次不重复计数。':'Measured runs only ('+measured+'). Hosts add no submissions.'}
+        <p>{zh?'阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。':
+          'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
+      </div>
+      <div className="compare-notes">
+      <dl data-size={ids.length}>
+        {field('metric-evidence',zh?'投稿依据':'Submission sources',({metric,run})=>
+          metric ? metric.sources.map(cite) : run.status==='submitted'?unknown:na)}
+        {field('process-notes',zh?'工艺依据':'Process sources',({run})=>
+          run.processSource ? cite(run.processSource) : run.process ? (zh?'未单列工艺出处':'No separate process citation') : run.status==='host'?na:unknown)}
         {field('window',zh?'征集窗口':'Call window',({run,window})=>run.call ? <>
           {run.call.opens} – {run.call.deadline}
           <small>{zh?'核对日期 ':'Checked '}{run.call.asOf}</small>{cite(run.call.source)}
         </> : window.length ? window.map(e=><a key={e.id} href={href(lang,'events/'+e.id)}>
           {e.kind==='opening'?(zh?'开放 ':'Opens '):(zh?'截止 ':'Deadline ')}{e.on} ↗
         </a>) : run.status==='host' ? na : unknown)}
-        {field('submissions',zh?'投稿项目':'Submissions',({metric,run})=>metric ?
-          <><strong>{metric.value}</strong>{metric.sources.map(cite)}</> : run.status==='submitted'?unknown:na)}
         {field('stages',zh?'阶段与限定':'Stages & limits',({run})=>run.progress?.map(step=>
           <div className="step" key={step.stage+step.asOf+step.source}>
             <strong>{stages[step.stage]}</strong> · {zh?'截至 ':'By '}{step.asOf}
@@ -114,6 +139,8 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
           </div>) ?? (run.status==='host'?na:unknown))}
         {field('sources',zh?'批次来源':'Run sources',({run})=>run.sources.map(cite))}
       </dl>
+      </div>
+      <Trace key={ids.join(',')} ids={ids} lang={lang}/>
     </>}
   </section>;
 }

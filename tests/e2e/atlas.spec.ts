@@ -1,3 +1,4 @@
+import { navigate } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -6,7 +7,7 @@ const located = data.events.filter(e=>e.location && data.geography.find(g=>g.id=
 
 test('the map and country controls reconcile to the evidence list in both languages', async ({page})=>{
   await page.goto('zh/');
-  await page.locator('nav a[href$="/atlas/"]').click();
+  await navigate(page, 'atlas');
   await expect(page.locator('[data-coverage-count]')).toHaveText(located.length+' / '+data.events.length);
   const visible = page.locator('[data-atlas-row]:visible');
   await expect(visible).toHaveCount(located.length);

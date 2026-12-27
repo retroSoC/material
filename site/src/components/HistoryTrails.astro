@@ -1,37 +1,107 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive } from '../lib/catalog';
+import { archive, featured, source } from '../lib/catalog';
 import { trails } from '../lib/trails';
+import cover from '../assets/chip-768.webp?url';
+import Icon from './Icon';
 import { href } from '../lib/i18n';
 const {lang}=Astro.props as {lang:Language};
 const zh=lang==='zh';
-const paths=trails(archive.events,lang);
+const paths=trails(archive.events,lang).map(path=>({
+  ...path,
+  chapters:path.stops.filter((stop,i,all)=>all.findIndex(e=>e.on.slice(0,4)===stop.on.slice(0,4))===i),
+  project:featured.find(item=>path.stops.some(e=>e.entity===item.id)),
+}));
+const number=(value:number)=>String(value).padStart(2,'0');
 ---
 {paths.length>0&&<div class="paths">
+  <h2><span>{zh?'时间线':'Timeline'}　/　</span>{zh?'历史导读':'History guides'}</h2>
   {paths.map(path=><details data-trail={path.id}>
-    <summary id={'guide-'+path.id}>{path.title}</summary>
-    {path.id==='origins'&&<p>{zh?'1999 年两项记录的日期精度不同，无法确定先后。':'The two records for 1999 do not establish which came first.'}</p>}
-    <ol>{path.stops.map(event=>
-      <li>
-        <a class="jump" href={href(lang,'timeline')+'?trail='+path.id+'#year-'+event.on.slice(0,4)}
-          aria-label={(zh?'跳至 ':'Jump to ')+event.on.slice(0,4)}><time datetime={event.on}>{event.on}</time> ↓</a>
-        <a data-stop={path.id} id={'entry-stop-'+path.id+'-'+event.id} href={href(lang,'events/'+event.id)}>{event.title[lang]} ↗</a>
-      </li>)}</ol>
+    <summary id={'guide-'+path.id} data-close={zh?'全部导读':'All guides'}>{path.title}</summary>
+    <p class="guide-intro">{zh?'沿着 '+path.stops.length+' 个节点阅读事件和出处。':'Explore '+path.stops.length+' events and their sources.'}
+      {path.id==='origins' && (zh?'1999 年两项记录的日期精度不同，无法确定先后。':' The two records for 1999 do not establish which came first.')}
+    </p>
+    <div class="guide-layout">
+      <div>
+        <div class="guide-dates">
+          {path.chapters.map(stop=><a href={'#entry-stop-'+path.id+'-'+stop.id}>
+            <b>{stop.on.slice(0,4)}</b><span>{stop.title[lang]}</span>
+          </a>)}
+        </div>
+        <ol>{path.stops.map((event,i)=>
+          <li>
+            <a class="jump folio" href={href(lang,'timeline')+'?trail='+path.id+'#year-'+event.on.slice(0,4)}
+              aria-label={(zh?'跳至 ':'Jump to ')+event.on.slice(0,4)}>{number(i+1)}　 /　 <time datetime={event.on}>{event.on}</time></a>
+            <a data-stop={path.id} id={'entry-stop-'+path.id+'-'+event.id} href={href(lang,'events/'+event.id)}>
+              <strong>{event.title[lang]}</strong><span>{event.summary[lang]}</span>
+            </a>
+            {event.sources.map(source).map(ref=>
+              <a class="guide-source" href={ref.url} target="_blank" rel="noopener noreferrer">
+                <Icon name="book" size={15}/>{ref.name[lang]} ↗
+              </a>)}
+          </li>)}</ol>
+      </div>
+      <aside>
+        {path.project && <a class="guide-cover" href={href(lang,'wiki/'+path.project.id)}>
+          <img src={cover} width="768" height="512" loading="lazy" alt=""/>
+          <small>{zh?'AI 概念图':'AI illustration'}</small>
+          <span class="folio">{zh?'精选档案':'Featured archive'}</span>{path.project.name[lang]}
+        </a>}
+        <h3>{zh?'阅读路径':'Chapters'}</h3>
+        {path.stops.map((event,i)=>
+          <a class="chapter" href={'#entry-stop-'+path.id+'-'+event.id}>
+            <span>{number(i+1)}</span>{event.title[lang]}<Icon name="arrow" size={16}/>
+          </a>)}
+      </aside>
+    </div>
     {path.id==='origins'&&paths.some(p=>p.id==='china')&&
       <a class="next-guide" href={href(lang,'timeline')+'?trail=china#guide-china'}>{zh?'继续阅读国内路径':'Continue with the story in China'} →</a>}
   </details>)}
 </div>}
 <style>
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;align-items:start}
-details{border:1px solid #cbded4;background:#f3f8f5;padding:14px 16px;border-radius:10px}
-details[open]{background:#f9fcfa;border-color:#86b99e}
-summary,.next-guide{font-size:15px;cursor:pointer;font-weight:700;color:var(--green);scroll-margin-top:115px}
-ol{padding:0;margin:10px 0 0;list-style:none}
-p{font-size:13px;line-height:1.6;color:var(--muted);margin-top:12px}
-li{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding:12px 0;font-size:14px;line-height:1.6}
-.jump{font:500 12px var(--mono);color:var(--green);min-width:90px;white-space:nowrap}
-.next-guide{display:block;padding:10px 0}
-a{scroll-margin-top:110px}
-a:hover{color:var(--green);text-decoration:underline}
-@media(max-width:950px){.paths{grid-template-columns:1fr}li{display:grid;gap:5px}}
+.paths { grid-column:2; grid-row:1; align-self:start; counter-reset:guide; }
+h2, h3 { padding-bottom:14px; border-bottom:1px solid var(--ink); margin:0; font-size:22px; font-weight:750; }
+h2 span { display:none; }
+details { border-bottom:1px solid var(--line); counter-increment:guide; }
+summary,.next-guide,.chapter { display:flex; gap:18px; align-items:center; padding:21px 0; font-weight:700; cursor:pointer; }
+summary::before, .chapter span { color:var(--action); font:500 13px var(--mono); }
+summary::before { content:counter(guide,decimal-leading-zero); white-space:nowrap; }
+summary::after { content:'→'; margin-left:auto; }
+.paths:has(details[open]) h2 span { display:inline; }
+.paths:has(details[open]) h2::before { content:''; height:8px; width:8px; background:var(--spot); }
+details[open] summary { font-size:clamp(27px,3vw,40px); line-height:1.23; padding:14px 0 8px; letter-spacing:-.042em; font-weight:780; }
+details[open] summary::before { display:none; }
+details[open] summary::after { content:attr(data-close) '　⌄'; font:650 14px/40px var(--sans); letter-spacing:normal; padding:0 16px; text-align:center; border:1px solid var(--line); border-radius:6px; flex:none; }
+.guide-intro { font-size:15px; color:var(--mid); margin-bottom:30px; }
+.guide-layout { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:44px; }
+.guide-dates { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 0; background:var(--panel); border-radius:8px; padding:25px 26px; }
+.guide-dates b { display:block; font-size:36px; letter-spacing:-.045em; position:relative; border-bottom:1px solid #bdb9ac; padding-bottom:10px; margin-bottom:14px; }
+.guide-dates b::after { content:''; width:9px; height:9px; position:absolute; bottom:-5px; left:0; background:var(--spot); box-shadow:0 0 0 3px var(--bg); border-radius:50%; }
+.guide-dates span { display:block; padding-right:14px; font-size:14px; text-wrap:balance; }
+li { display:grid; gap:8px; border-bottom:1px solid var(--line); padding:22px 0; }
+li span { display:block; font-size:15px; line-height:1.8; color:var(--mid); margin-top:8px; max-width:72ch; }
+li strong { font-size:20px; }
+.jump { margin:0; width:fit-content; }
+.guide-source { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--mid); width:fit-content; margin-top:6px; }
+.guide-cover { display:flex; flex-direction:column; justify-content:end; position:relative; overflow:hidden; isolation:isolate; background:#1b140f; color:white; font-size:23px; font-weight:750; padding:24px; min-height:188px; border-radius:10px; margin-bottom:24px; }
+.guide-cover img { position:absolute; z-index:-1; inset:0; width:100%; height:100%; object-fit:cover; opacity:.58; mask-image:linear-gradient(black,#0005); }
+.guide-cover small { position:absolute; top:14px; right:14px; background:#21180dc2; padding:2px 7px; border-radius:4px; font-size:12px; }
+.guide-cover span { margin-bottom:6px; color:#fff1d7; }
+.chapter { border-bottom:1px solid var(--line); font-size:15px; }
+.chapter :global(svg) { margin-left:auto; }
+.next-guide { color:var(--action); }
+summary,a { scroll-margin-top:36px; }
+a:hover { text-decoration:underline; text-underline-offset:3px; }
+.guide-cover:hover { color:white; }
+@media(max-width:900px){
+  .paths { margin-bottom:18px; }
+  .guide-layout { grid-template-columns:1fr; gap:20px; }
+  .guide-intro { margin-bottom:22px; }
+  details[open] summary { display:block; }
+  details[open] summary::after { display:block; margin:12px 0 0; width:fit-content; }
+  .guide-dates { padding:20px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .guide-dates b { font-size:28px; }
+  .guide-dates span { font-size:13px; }
+  .guide-cover { display:none; }
+}
 </style>

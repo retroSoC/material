@@ -97,7 +97,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       await page.locator('.launch-search').click();
       await page.locator('#lookup-query').fill('1889856202001273007');
       await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
-      await expect(page.locator('#lookup a')).toHaveCount(0);
+      await expect(page.locator('#lookup li')).toHaveCount(0);
+      await expect(page.locator('#lookup a')).toHaveCount(1);
+      await expect(page.locator('#lookup a')).toHaveAttribute('href',base+'/'+lang+'/wiki/');
       const hits = await browserSearch(page, lang, 'TT01');
       expect(hits.some((url) => url.includes(lang + '/wiki/tiny-tapeout/'))).toBe(true);
       const alias = await browserSearch(page, lang, 'YQH');
@@ -139,13 +141,13 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await expect(page.locator('#watch-items a')).toHaveCount(0);
     await page.unroute(endpoint);
     await page.goto(host + '/en/events/tt01-opens/');
-    await page.locator('#correction summary').click();
     const trail = page.locator('details[data-trace]');
     await trail.locator('summary').press('Enter');
     await expect(trail.locator('[data-trace-record="tt01-opens"]')).toContainText('2022-08-17');
     await expect(trail.locator('[data-trace-source="tt01-report"]')).toContainText('2022-09-04');
     await expect(trail.locator('[data-trace-source]')).toHaveCount(2);
     await trail.locator('summary').press('Space');
+    await page.locator('#correction summary').click();
     await page.locator('#correct-note').fill('Please check the date.');
     await page.locator('#correct-url').fill('https://example.org/updated');
     await page.locator('#correction form button').click();
@@ -170,7 +172,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>')
       .replace('data-query-revision="1"', 'data-query-revision="2"')
       .replace('data-revision="1"', 'data-revision="2"')
-      .replace('<small>v1</small>', '<small>v2</small>');
+      .replaceAll('<small>v1</small>', '<small>v2</small>');
     const latest = read(file('en/wiki/tiny-tapeout/index.html'));
     // A newly approved TT10 also enables its prompt in the site-wide dialog.
     // Astro adds its scoped style marker. Exclude only this optional prompt block.
@@ -178,9 +180,12 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     expect(old).not.toContain('When will TT10 reopen?');
     expect(latest).toContain('When will TT10 reopen?');
     expect(stripPrompts(latest)).toBe(stripPrompts(updated));
+    await page.keyboard.press('Escape');
     await trail.locator('summary').click();
     await expect(trail).toContainText('Cannot verify');
     await expect(trail.locator('[data-trace-source]')).toHaveCount(0);
+    await page.locator('#correction summary').click();
+    await expect(page.locator('#correct-note')).toHaveValue('Revised note');
     // The open v1 page may not label a suggestion as v2, even when IDs and URLs still match.
     await page.locator('#correction form button').click();
     await expect(page.locator('#correct-status')).toContainText('Refresh');

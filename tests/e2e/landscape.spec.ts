@@ -1,3 +1,4 @@
+import { navigate } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 import { landscape } from '../../site/src/lib/landscape';
@@ -7,7 +8,7 @@ const projects = archive.entities.filter(item => item.kind === 'project');
 
 test('all projects remain discoverable with or without events', async ({ page }) => {
   await page.goto('zh/');
-  await page.locator('nav a[href$="/landscape/"]').click();
+  await navigate(page, 'landscape');
   const visible = page.locator('.land-card:visible');
   await expect(visible).toHaveCount(projects.length);
   await page.locator('input[name=topic][value=unclassified]').check();

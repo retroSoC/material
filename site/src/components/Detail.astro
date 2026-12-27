@@ -1,13 +1,16 @@
 ---
+import { stageNames as runStages } from '../lib/shuttles';
 import { offers } from '../lib/follow-links';
 import SubjectLinks from './SubjectLinks.astro';
+import RunFacts from './RunFacts.astro';
 import Trace from './Trace';
 import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
-import { href, nav, eventLabel, formatDate } from '../lib/i18n';
-import { archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
+import { base, href, nav, eventLabel, formatDate, stageNames } from '../lib/i18n';
+import { featured, profiles, archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Contributions from './Contributions.astro';
+import '../styles/details.css';
 import Section from './Section.astro';
 import Profile from './Profile.astro';
 import Disclosure from './Disclosure.astro';
@@ -37,20 +40,36 @@ const silicon = entity?.silicon ?? (report && projects.length===1 &&
   projects[0].silicon?.source===report.source &&
   selected.some(e=>e.entity===projects[0].id && e.sources.includes(report.source))
   ? projects[0].silicon : undefined);
+const reportSteps = report ? runs.flatMap(run=>
+  (run.progress ?? []).filter(step=>step.source===report.source && step.stage==='tested')
+    .map(step=>({run,step}))) : [];
+const returnEvidence = event?.kind==='return' && projects.find(p=>
+  p.id===event.entity && p.silicon && event.sources.includes(p.silicon.source))?.silicon;
 const references = new Set([
   ...(entity?.sources ?? []), ...(report ? [report.source] : []),
   ...selected.flatMap(e => e.sources), ...runs.flatMap(r => r.sources),
   ...(silicon ? [silicon.source] : []), ...(place?.sources??[]),
 ]);
 const citations = Array.from(references,source);
+const illustrated = featured.find(item=>item.id === (event?.entity ?? entity?.id));
+const kit = entity && profiles.kits.find(item=>item.id===id);
+const first = entity?.kind==='organization' && selected.filter(row=>row.entity===id).at(-1);
+const initials = entity?.kind==='person' && entity.name.en.split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase();
+const sequence = event?.kind==='return' && event.sources.length
+  ? events.find(row=>row.entity===event.entity && row.kind==='tapeout' && row.on<event.on && row.shuttle===event.shuttle &&
+      row.sources.some(ref=>event.sources.includes(ref))) : undefined;
 const section = event ? 'timeline' : report ? 'news' : 'wiki';
+const recordType=entity ? (zh?entityKinds[entity.kind].zh:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind])
+  : event ? (zh?'事件详情':'Event') : (zh?'报道详情':'Report');
+const siliconStage=entity?.disclosure?.silicon;
 const story = entity && await getEntry('wiki', id + '/' + lang);
 if (entity && !story) throw new Error('Missing wiki page: ' + id + '/' + lang);
 const Content = story && (await render(story)).Content;
 ---
-<article class="detail">
+<article class="detail" data-kind={entity?.kind??section}>
   <div class="detail-actions">
     <a class="crumb" href={href(lang,section)}><Icon name="back" size={17}/><span>{nav[section][lang]}</span></a>
+    <span class="crumb-type">{recordType}</span>
     <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
   </div>
   <div class="detail-grid">
@@ -58,13 +77,18 @@ const Content = story && (await render(story)).Content;
       <div class="eyebrow">
         {event && <>{eventLabel(event,lang)}<span class="rule"/><EventDate on={event.on} end={event.end} {lang}/></>}
         {report && <>{zh ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
-        {entity && <><Icon name="layers" />{zh?entityKinds[entity.kind].zh:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind]}</>}
+        {entity && recordType}
       </div>
+      <div class="record-heading">
+      {initials && <b class="monogram" aria-hidden="true">{initials}</b>}
+      <div class="record-name">
       <h1 data-pagefind-meta={entity ? 'aliases[data-aliases]' : undefined}
         data-aliases={entity && [...new Set([entity.name.zh,entity.name.en,...entity.aliases])].join(' ')}>{title}</h1>
+      {entity && <div class="aliases">{entity.aliases.filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
+      </div>
+      </div>
       {report && <div class="byline-report"><span>{source(report.source).author}</span>
         <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{zh?'阅读原文':'Read original'} <Icon name="external" size={14}/></a></div>}
-      {entity && <div class="aliases">{entity.aliases.filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
       {event && <div class="aliases">
         {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
         {place && (place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
@@ -75,34 +99,31 @@ const Content = story && (await render(story)).Content;
         {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
-      {entity && <SubjectLinks {id} {lang}/>}
-      <Trace ids={[id]} {lang}/>
-      {silicon && <dl class="facts">
-        <div><dt>{zh ? '制造工艺' : 'Process node'}</dt><dd>{silicon.processNm} nm</dd></div>
-        <div><dt>{zh ? '主频' : 'Clock speed'}</dt><dd>{silicon.frequencyGHz} GHz</dd></div>
-      </dl>}
-      {runs.map(run =>
+      {event && sequence && <div class="sequence">
+        {[sequence,event].map(step=><a class="record" href={href(lang,'events/'+step.id)}><b>{step.on.replaceAll('-','.')}</b>{eventLabel(step,lang)}</a>)}
+      </div>}
+      {returnEvidence && <Section icon="chip" title={zh?'项目实测依据':'Project measurements'}>
         <dl class="facts">
-          <div>
-            <dt>{zh ? '流片批次' : 'Shuttle'}</dt>
-            <dd><a class="run-link" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a></dd>
-          </div>
-          <div>
-            <dt>{run.call ? (zh?'投稿截止':'Submission deadline') : (zh ? '批次状态' : 'Run status')}</dt>
-            <dd class:list={{cancelled: run.status === 'cancelled'}}>{run.call ? formatDate(run.call.deadline, lang) : run.status === 'cancelled' ?
-              (zh ? '已取消' : 'Cancelled') : run.status === 'submitted' ? (zh ? '已提交' : 'Submitted') : (zh ? '母批次' : 'Host')}</dd>
-          </div>
-          {run.host && <div><dt>{zh ? '母批次' : 'Host shuttle'}</dt><dd><a class="run-link" href={href(lang,'tapeouts/'+run.host.id)}>{run.host.name}</a></dd></div>}
-          {run.process && <div><dt>{zh ? '工艺' : 'Process'}</dt><dd>{run.process}</dd></div>}
-          {run.count !== undefined && <div><dt>{zh ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={run.id}>{run.count}</dd></div>}
+          <div><dt>{zh?'制造工艺':'Process'}</dt><dd>{returnEvidence.processNm} nm</dd></div>
+          <div><dt>{zh?'实测主频':'Measured clock'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
         </dl>
-      )}
-      {entity && <Profile {entity} {lang}/>}
+        <a class="source-by" href={'#'+returnEvidence.source}>{source(returnEvidence.source).name[lang]} ↘</a>
+      </Section>}
+      {silicon && <div class="spec-strip"><dl class="facts">
+        <div><dt>{zh ? '制造工艺' : 'Process node'}</dt><dd><a href={'#'+silicon.source}>{silicon.processNm} nm</a></dd></div>
+        <div><dt>{zh ? '主频' : 'Clock speed'}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
+      </dl>
+      {siliconStage && <dl class="stage-summary"><div><dt>{zh?'硅验证':'Silicon stage'}</dt>
+        <dd><a href={'#'+siliconStage.source}>{stageNames[siliconStage.stage][lang]}</a></dd></div></dl>}
+      </div>}
+      {!report && <RunFacts {lang} {runs}/>}
+      {entity && kit && <Profile {entity} {lang}/>}
+      {entity && (entity.kind==='project'||entity.kind==='technology') && <Disclosure {entity} {lang}/>}
+      {entity && !kit && <Profile {entity} {lang}/>}
       {Content && <div class="prose"><Content /></div>}
       {(event || entity?.kind==='person' || entity?.kind==='organization') &&
         <Contributions {lang} events={selected} actor={entity?.id}/>}
 
-      {entity && (entity.kind==='project'||entity.kind==='technology') && <Disclosure {entity} {lang}/>}
       {entity && [true,false].map(primary=>{
         const rows=selected.filter(e=>(e.entity===id)===primary);
         if (!rows.length) return null;
@@ -115,6 +136,14 @@ const Content = story && (await render(story)).Content;
       {report && selected.length > 0 && <Section icon="clock" title={zh ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
+      {reportSteps.map(({run,step})=><Section icon="chip" title={zh?'样片与测试':'Samples and tests'}>
+        <div class="prose"><p>{step.note[lang]}</p></div>
+        <a class="source-by" href={href(lang,'tapeouts/'+run.id)}>
+          {run.name} · {runStages(zh)[step.stage]} · {zh?'截至':'By'} {step.asOf} ↗
+        </a>
+        <a class="source-by" href={'#'+step.source}>{source(step.source).name[lang]} ↘</a>
+      </Section>)}
+      {report && <RunFacts {lang} {runs}/>}
       {peers.length>0 && <Section icon="feed" title={zh?'同一事件的其他报道':'Other reports on the same event'}>
         {peers.map(peer=><div class="peer-report">
           {selected.filter(e=>peer.events.includes(e.id)).map(e=>
@@ -127,6 +156,28 @@ const Content = story && (await render(story)).Content;
       </Section>}
     </div>
     <aside>
+      {illustrated && <figure class="profile-plate">
+        <span>{illustrated.disclosure?.version}</span>
+        <img src={base+'/illustrations/'+illustrated.id+'.svg'} width="640" height="422" alt={illustrated.name[lang]}/>
+        <figcaption>{zh?'芯片概念图':'Chip illustration'}</figcaption>
+      </figure>}
+      {first && <div class="fact-plate light">
+        {zh?'最早收录的主体事件':'Earliest recorded subject event'}<b>{first.on.slice(0,4)}</b>
+        <a class="record" href={href(lang,'events/'+first.id)}>{first.title[lang]} ↗</a>
+      </div>}
+      {kit && <div class="fact-plate kit-plate">{zh?'工艺':'Process'}<b>{kit.process}</b><a href="#kit">{kit.variants} ↗</a></div>}
+      {report && runs.length===1 && runs[0].process && <div class="fact-plate">
+        {zh?'关联批次工艺':'Related process'}<b>{runs[0].process}</b>
+        <a href={href(lang,'tapeouts/'+runs[0].id)}>{runs[0].name} ↗</a>
+      </div>}
+      {entity?.kind==='person' && projects.length>0 && <Section icon="book" title={zh?'关联条目':'Related entries'}>
+        <ProjectList items={projects} lang={lang}/>
+      </Section>}
+      <Section icon="source" title={zh ? '原始来源' : 'Original sources'} more={zh ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
+        <SourceList items={citations} lang={lang}/>
+      </Section>
+      {entity && <SubjectLinks {id} {lang}/>}
+      <Trace ids={[id]} {lang}/>
       {report&&projects.length>0&&<details class="watch-actors">
         <summary>{zh?'关注报道中的对象':'Follow an entry in this story'}</summary>
         <div class="offer-list">{projects.map(p=>
@@ -135,13 +186,10 @@ const Content = story && (await render(story)).Content;
       {suggested.length>0&&<Section icon="feed" title={zh?'预览关注':'Preview a subscription'}>
         <div class="offer-list">{suggested.map(item=><a href={item.path}>{item.label} →</a>)}</div>
       </Section>}
-      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
+      {entity?.kind!=='person' && projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
         <ProjectList items={projects} lang={lang}/>
       </Section>}
-      <Section icon="source" title={zh ? '原始来源' : 'Original sources'} more={zh ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
-        <SourceList items={citations} lang={lang}/>
-      </Section>
-      <Correction {id} {lang} group={entity?'entities':event?'events':'news'} refs={entity?.sources ?? event?.sources ?? (report ? [report.source] : [])} />
+      <Correction {id} {lang} {title} group={entity?'entities':event?'events':'news'} refs={entity?.sources ?? event?.sources ?? (report ? [report.source] : [])} />
     </aside>
   </div>
 </article>

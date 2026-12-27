@@ -28,23 +28,40 @@ const stages = stageNames(zh);
 <article class="detail run-detail">
   <div class="detail-actions">
     <a class="crumb" href={href(lang,'tapeouts')}><Icon name="back" size={17}/><span>{nav.tapeouts[lang]}</span></a>
+    <span class="crumb-type">{zh?'批次详情':'Run'}</span>
     <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
   </div>
   <div class="detail-grid">
     <div class="story">
-      <div class="eyebrow"><Icon name="chip" size={18}/>{zh?'流片批次':'Shuttle record'}</div>
-      <div class="run-title"><h1>{run.name}</h1><RunStatus {run} {lang}/></div>
+      <div class="eyebrow">{zh?'流片批次':'Shuttle record'}</div>
+      <div class="run-title"><h1>{run.name}</h1></div>
+      <div class="aliases"><RunStatus {run} {lang}/>{series(row) && <span>{series(row)}</span>}</div>
       <a data-runs={shuttles.map(r=>r.run.id).join(',')} data-add-run={id} class="run-link interactive" href={href(lang,'tapeouts')+'?compare='+id+'#compare'}>
         {zh?'加入批次对比':'Add to comparison'} ↗
       </a>
       <dl class="facts">
-        <div><dt>{zh?'平台系列':'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>
+        {!host && <div><dt>{zh?'平台系列':'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>}
         {host && <div><dt>{zh?'母批次':'Host shuttle'}</dt>
           <dd><a class="run-link" href={href(lang,'tapeouts/'+host.id)}>{host.name} ↗</a></dd></div>}
         {run.status!=='host' && <div><dt>{zh?'工艺':'Process'}</dt><dd>{processLabel(row,lang)}</dd></div>}
         {run.status==='submitted' && <div><dt>{zh?'投稿项目':'Submissions'}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
         {run.status==='host' && <div><dt>{zh?'已收录子批次':'Listed child runs'}</dt><dd>{children.length}</dd></div>}
       </dl>
+      {events.length>0 && <Section icon="clock" title={zh?'关联事件':'Related events'}>
+        <EventList {lang} items={events}/>
+      </Section>}
+      {run.progress && <section class="stage-trail">
+        <h2>{zh?'阶段与证据':'Stages and evidence'}</h2>
+        <p>{zh?'按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。':
+          'Each date is an upper bound for the recorded stage. Other stages remain unconfirmed.'}</p>
+        <ol>{run.progress.map((step,index,steps)=><li data-stage={step.stage}
+          id={steps.findIndex(s=>s.stage===step.stage)===index?'progress-'+step.stage:undefined}>
+          <strong>{stages[step.stage]}</strong>
+          <time datetime={step.asOf}>{formatDate(step.asOf,lang)}</time>
+          <p>{step.note[lang]}</p>
+          <a class="run-link" href={source(step.source).url}>{source(step.source).grade} · {source(step.source).name[lang]} ↗</a>
+        </li>)}</ol>
+      </section>}
       <Trace ids={[id]} {lang}/>
       {run.status==='submitted' && <p class="run-info">{zh?'已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。':'Submission records a design handoff. Fabrication, chip delivery and testing each require separate evidence.'}</p>}
       {run.status==='cancelled' && <p class="run-info">{zh?'此批次已取消。投稿意向不计入实际投稿或完成流片。':'This run was cancelled. Proposals do not count as submissions or completed tapeouts.'}</p>}
@@ -54,17 +71,6 @@ const stages = stageNames(zh);
       {run.processSource && <a class="run-link" href={source(run.processSource).url}>
         {zh?'核对工艺依据':'Check process evidence'} · {source(run.processSource).name[lang]} ↗
       </a>}
-      {run.progress && <section class="stage-trail">
-        <h2>{zh?'阶段与证据':'Stages and evidence'}</h2>
-        <p>{zh?'按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。':
-          'Each date is an upper bound for the recorded stage. Other stages remain unconfirmed.'}</p>
-        <ol>{run.progress.map((step)=><li data-stage={step.stage}>
-          <strong>{stages[step.stage]}</strong>
-          <time datetime={step.asOf}>{formatDate(step.asOf,lang)}</time>
-          <p>{step.note[lang]}</p>
-          <a class="run-link" href={source(step.source).url}>{source(step.source).grade} · {source(step.source).name[lang]} ↗</a>
-        </li>)}</ol>
-      </section>}
       {call && <section class="run-window">
         <h2>{zh?'投稿窗口':'Submission window'}</h2>
         <p><time datetime={call.opens}>{formatDate(call.opens,lang)}</time> – <time datetime={call.deadline}>{formatDate(call.deadline,lang)}</time></p>
@@ -76,27 +82,30 @@ const stages = stageNames(zh);
           <RunStatus run={child} {lang}/>
         </li>)}</ul>
       </Section>}
-      {events.length>0 && <Section icon="clock" title={zh?'关联事件':'Related events'}>
-        <EventList {lang} items={events} expanded/>
-      </Section>}
       {reports.length>0 && <Section icon="feed" title={zh?'相关报道':'Related coverage'}>
         <ReportList {lang} items={reports}/>
       </Section>}
     </div>
     <aside>
-      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
-        <ProjectList items={projects} {lang}/>
-      </Section>}
+      {metric && <figure class="submission-plate">
+        <figcaption>{run.name} / {zh?'投稿项目':'Submissions'} <b>{metric.value}</b></figcaption>
+        <div aria-hidden="true">{Array.from({length:metric.value},()=><i/>)}</div>
+        <small>{zh?'每格代表一个投稿项目，与物理布局无关。':'One square per submission. This is not a die layout.'}</small>
+        {metric.sources.map(id=><a href={'#'+id}>{source(id).name[lang]} ↘</a>)}
+      </figure>}
       <Section icon="source" title={zh?'批次来源':'Shuttle sources'} more={zh?'等级说明':'Grades'} href={href(lang,'sources')}>
         <SourceList items={sources.map(source)} {lang}/>
       </Section>
-      <Correction {id} {lang} group="tapeouts" refs={run.sources}/>
+      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
+        <ProjectList items={projects} {lang}/>
+      </Section>}
+      <Correction {id} {lang} title={run.name} group="tapeouts" refs={run.sources}/>
     </aside>
   </div>
 </article>
 <style>
-.stage-trail{margin:30px 0}
-.stage-trail h2{font-size:20px;margin-bottom:8px}
+.stage-trail{margin:34px 0}
+.stage-trail h2{font-size:21px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:12px}
 .stage-trail p{font-size:14px;line-height:1.65;color:var(--muted);margin:6px 0}
 .stage-trail ol{list-style:none;margin:20px 0 0 5px;padding:0}
 .stage-trail li{padding:0 0 22px 22px;position:relative;border-left:2px solid var(--line)}
@@ -104,4 +113,12 @@ const stages = stageNames(zh);
 .stage-trail li::before{content:'';position:absolute;top:6px;left:-6px;background:var(--green);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px var(--soft)}
 .stage-trail time{margin-left:12px;font-size:13px;color:var(--muted)}
 .stage-trail a{font-size:13px;overflow-wrap:anywhere}
+@media(min-width:701px) {
+  .stage-trail ol { margin:10px 0 0; }
+  .stage-trail li { display:grid; grid-template-columns:minmax(105px,22%) minmax(0,1fr); padding:14px 0; border-left:0; border-bottom:1px solid var(--line); gap:6px 16px; align-items:baseline; }
+  .stage-trail li::before { display:none; }
+  .stage-trail time { margin:0; grid-area:2/1; }
+  .stage-trail li p { margin:0; color:var(--ink); }
+  .stage-trail li strong { font-size:14px; color:var(--mid); }
+}
 </style>

@@ -1,3 +1,4 @@
+import { navigate } from './navigation';
 import { expect, test } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -5,7 +6,7 @@ const data = loadArchive();
 
 test('filter the directory, visit a child and host, and return to the same bilingual selection', async ({ page }) => {
   await page.goto('zh/');
-  await page.locator('nav a[href$="/zh/tapeouts/"]').click();
+  await navigate(page, 'tapeouts');
   // The server-rendered rows exist before the filter listeners run.
   await page.waitForURL(/zh\/tapeouts\/$/,{waitUntil:'load'});
   const lines = page.locator('.run-line:visible');

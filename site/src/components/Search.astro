@@ -12,8 +12,10 @@ const zh=lang==='zh';
 </button>
 <dialog id="lookup" aria-label={zh?'搜索与提问':'Search and ask'} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
   <div class="lookup-modes">
-    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view"><Icon name="search" size={16}/>{zh?'搜索':'Search'}</button>
-    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view"><Icon name="book" size={16}/>{zh?'提问':'Ask'}</button>
+    <div class="lookup-tabs">
+    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{zh?'搜索':'Search'}</button>
+    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view">{zh?'提问':'Ask'}</button>
+    </div>
     <button id="lookup-close" type="button" aria-label={zh?'关闭':'Close'}><Icon name="close" size={18}/></button>
   </div>
   <div id="search-view">
@@ -22,7 +24,15 @@ const zh=lang==='zh';
     <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站或提问':'Search archive or ask a question'}</label>
     <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={zh?'搜索项目、别名、新闻和历史事件':'Search names, aliases, news and events'}/>
   </form>
+  <div class="empty-icon"><Icon name="search" size={40}/></div>
   <p role="status" aria-live="polite"></p>
+  <div class="lookup-recovery" hidden>
+    <div class="empty-help">{zh?'试试项目全名、别名，或缩短关键词。':'Try a project name, alias or a shorter search.'}</div>
+    <div class="suggestions" aria-label={zh?'搜索建议':'Suggestions'}></div>
+    <button class="outline" type="button" data-retry hidden>{zh?'重新加载索引':'Retry search'}</button>
+    <button class="outline" type="button" data-clear-search>{zh?'清空搜索':'Clear search'}</button>
+    <a class="outline lookup-wiki" href={href(lang,'wiki')}>{zh?'浏览百科':'Browse wiki'} <Icon name="arrow" size={16}/></a>
+  </div>
   <ul></ul>
   <div class="shortcut">{zh?'↑ ↓ 选择　Enter 打开　Esc 关闭':'↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
   </div>
@@ -42,6 +52,16 @@ const zh=lang==='zh';
   const list=panel.querySelector('ul')!;
   const status=panel.querySelector('p')!;
   const zh=document.documentElement.lang==='zh';
+  const recovery=panel.querySelector<HTMLElement>('.lookup-recovery')!;
+  const suggestions=panel.querySelector<HTMLElement>('.suggestions')!;
+  const retry=panel.querySelector<HTMLButtonElement>('[data-retry]')!;
+  retry.onclick=()=>{input.focus();loading??=load()};
+  panel.querySelector<HTMLButtonElement>('[data-clear-search]')!.onclick=()=>{
+    input.value='';
+    input.focus();
+    if(entries)draw();
+    else loading??=load();
+  };
   let entries: Hit[]|undefined;
   let loading:Promise<void>|undefined;
   type Index={search:(query:string)=>Promise<{results:{data:()=>Promise<{url:string;content:string}>}[]}>};
@@ -49,9 +69,25 @@ const zh=lang==='zh';
   let generation=0;
   let timer:number;
   function render(hits:Hit[],q:string,restricted=false){
-    status.textContent=(!hits.length?(zh?'没有找到结果，请换一个名称或缩写。':'No matches. Try a different name or acronym.') :
+    status.textContent=(!hits.length?(zh?'没有找到匹配的档案':'No matches found') :
       q ? (zh?'找到 '+hits.length+' 条记录':hits.length+(hits.length===1?' result':' results')):(zh?'浏览档案':'Browse the archive'))+
       (restricted?(zh?' · 全文索引不可用，显示快速检索结果':' · Full text unavailable, showing quick matches'):'');
+    recovery.hidden=!!hits.length && !restricted;
+    recovery.classList.toggle('restricted',restricted && hits.length>0);
+    retry.hidden=!restricted;
+    suggestions.replaceChildren();
+    if (!hits.length && !restricted && entries) {
+      const prefix = q.match(/^[a-z]+[0-9]+|^[a-z]{3,}|^[\u3400-\u9fff]{2}/)?.[0];
+      const matches = prefix && entries.filter(item=>[item.name,...item.aliases].some(name=>fold(name).startsWith(prefix)));
+      const choices = matches && matches.length ? matches : entries;
+      for (const name of new Set(choices.slice(0,2).map(item=>item.name))) {
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=name;
+        button.onclick=()=>{input.value=name;input.focus();draw();};
+        suggestions.append(button);
+      }
+    }
     list.replaceChildren();
     list.scrollTop=0;
     for (const item of hits) {
@@ -103,6 +139,8 @@ const zh=lang==='zh';
     },120);
   }
   async function load() {
+    recovery.hidden=true;
+    suggestions.replaceChildren();
     status.textContent=zh?'正在加载…':'Loading…';
     try {
       const response=await fetch(panel.dataset.url!,{cache:'no-cache'});
@@ -111,7 +149,10 @@ const zh=lang==='zh';
       draw();
     } catch {
       entries=undefined;
-      status.textContent=zh?'搜索暂不可用，请关闭后重试。':'Search unavailable. Close and reopen to retry.';
+      list.replaceChildren();
+      recovery.hidden=false;
+      retry.hidden=false;
+      status.textContent=zh?'搜索暂不可用，请重试。':'Search unavailable. Please retry.';
     } finally {loading=undefined}
   }
   function switchMode(asking:boolean) {
@@ -127,7 +168,7 @@ const zh=lang==='zh';
     else loading??=load();
   }
   function show(){
-    input.value='';
+    if(entries)input.value='';
     panel.showModal();
     switchMode(false);
   }
@@ -145,7 +186,7 @@ const zh=lang==='zh';
   });
   input.addEventListener('input',draw);
   document.addEventListener('keydown',async e=>{
-    if(e.isComposing)return;
+    if(e.isComposing || document.querySelector('dialog[open]:not(#lookup)'))return;
     if(!panel.open){
       if(e.target instanceof HTMLElement && (e.target.closest('input,select,textarea')||e.target.isContentEditable))return;
       if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')) {e.preventDefault();show()}

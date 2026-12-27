@@ -77,21 +77,21 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
   </div>)}
 </section>}
 <style>
-.profile{margin:22px 0;padding:clamp(15px,2.2vw,26px);border-radius:14px;background:#f3f8f6;border:1px solid #cee1d8;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.profile{margin:22px 0;padding-top:18px;border-top:1px solid var(--ink);overflow-wrap:anywhere;font-size:14px;line-height:1.6}
 #kit{scroll-margin-top:118px}
-.profile h2{font-size:21px;margin:16px 0 10px}
+.profile h2{font-size:21px;margin:16px 0 0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
 .profile h3{font-size:16px;margin:14px 0 6px}
 .profile p{color:var(--text);margin:7px 0}
-.profile dl div{display:grid;grid-template-columns:minmax(95px,21%) 1fr;gap:10px;padding:9px 0;border-top:1px solid #d6e6de}
+.profile dl div{display:grid;grid-template-columns:minmax(95px,21%) 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
 .profile dt{font-weight:700;color:var(--muted)}
-.profile dd{font-size:14px;font-weight:500;color:var(--ink)}
+.profile dd{font-size:14px;font-weight:650;color:var(--ink)}
 .profile a{color:var(--green);font-weight:700}
 .profile a:hover{text-decoration:underline}
 .profile .proof{display:block;font-size:13px;font-weight:500;margin:4px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags a{padding:5px 11px;background:white;border:1px solid #c2dbce;border-radius:18px;font-size:13px}
-.case{padding:12px 0;border-top:1px solid #cce1d6;margin-top:10px}
+.tags a{padding:5px 11px;background:white;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.case{padding:12px 0;border-top:1px solid var(--line);margin-top:10px}
 .case h3{margin-top:0}
 .case .tags{margin-bottom:10px}
-@media(max-width:550px){.profile dl div{display:block}.profile dt{margin-bottom:3px}}
+@media(max-width:550px){.profile dl div{grid-template-columns:minmax(85px,27%) minmax(0,1fr)}.profile dt{font-size:13px}.profile dd{font-size:14px}.profile h2{font-size:19px}}
 </style>

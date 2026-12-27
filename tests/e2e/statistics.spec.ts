@@ -1,10 +1,11 @@
+import { navigate } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
 test('the statistics tables reconcile to the archive and lead to their records', async ({page}) => {
   const archive = loadArchive();
   await page.goto('zh/');
-  await page.locator('nav a[href$="/statistics/"]').click();
+  await navigate(page, 'statistics');
   for (const lang of ['zh','en']) {
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('[data-stat=events]')).toHaveText(String(archive.events.length));

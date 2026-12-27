@@ -19,6 +19,7 @@ const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 
 function linkContext() {
+  if (document.querySelector('.source-filters')) return;
   if (atlasLinks(lang, peer)) return;
   if (landscapeLinks(lang, peer)) return;
   const { searchParams, hash } = new URL(location.href);
@@ -137,10 +138,6 @@ const atlas = document.querySelector<HTMLElement>('.atlas');
 if (atlas) setupAtlas(atlas,lang);
 const landscapeFilter = document.querySelector<HTMLFormElement>('.land-filters');
 if (landscapeFilter) setupLandscape(landscapeFilter, lang);
-const activeLink = document.querySelector<HTMLElement>('nav a[aria-current]');
-if (activeLink && activeLink.parentElement!.scrollWidth > activeLink.parentElement!.clientWidth) {
-  activeLink.parentElement!.scrollLeft = activeLink.offsetLeft - activeLink.parentElement!.clientWidth / 2;
-}
 if (document.querySelector('.run-index, .run-detail')) setupRuns(lang);
 
 if (view && form) {
@@ -151,8 +148,45 @@ if (view && form) {
   const empty = view.querySelector<HTMLElement>('.no-results')!;
   const results = view.querySelector<HTMLElement>('.directory')!;
   const more = form.querySelector<HTMLButtonElement>('.filter-toggle')!;
-  const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
-  more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
+  // The live form owns one set of controls and URL state, including inside the dialog.
+  const panel = form.querySelector<HTMLDialogElement>('#filter-dialog')!;
+  const fields = form.querySelector<HTMLElement>('.filter-fields')!;
+  const order = form.querySelector<HTMLElement>('.order');
+  const status = form.querySelector<HTMLElement>('.results-status')!;
+  const heading = form.querySelector<HTMLElement>('.view-control')!;
+  const modeControl = heading.firstElementChild!;
+  more.onclick = () => {
+    panel.querySelector('header')!.after(fields);
+    fields.prepend(modeControl);
+    if (order) fields.append(order);
+    more.setAttribute('aria-expanded','true');
+    panel.showModal();
+  };
+  // Restore synchronously. A queued close event could steal focus from the next link.
+  const closeFilters = () => {
+    if (!panel.open) return;
+    panel.close();
+    heading.append(modeControl);
+    panel.before(fields);
+    if (order) status.append(order);
+    more.setAttribute('aria-expanded','false');
+    more.focus({preventScroll:true});
+  };
+  panel.querySelectorAll('[data-finish]').forEach(button=>button.addEventListener('click', closeFilters));
+  panel.addEventListener('cancel',event=>{ event.preventDefault(); closeFilters(); });
+  panel.addEventListener('click',event=>{
+    if (event.target!==panel) return;
+    const rect=panel.getBoundingClientRect();
+    if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) closeFilters();
+  });
+  const year = form.querySelector<HTMLSelectElement>('select[name=year]')!;
+  const selector = view.querySelector<HTMLButtonElement>('[data-select-year]');
+  const bars = [...view.querySelectorAll<HTMLButtonElement>('[data-histogram]')];
+  if (selector) selector.onclick = () => { more.click(); year.focus(); };
+  for (const bar of bars) bar.onclick=()=>{
+    year.value=year.value===bar.dataset.histogram ? '' : bar.dataset.histogram!;
+    refresh(true);
+  };
 
   bindFunctions(form);
   let badRole=false;
@@ -201,6 +235,15 @@ if (view && form) {
     const trail=guides.find(g=>g.open)?.dataset.trail;
     if (trail) params.set('trail',trail);
     tracks?.(params);
+    if (selector) {
+      for (const bar of bars) bar.setAttribute('aria-pressed',String(bar.dataset.histogram===year.value));
+      const selected=bars.find(bar=>bar.dataset.histogram===year.value);
+      selector.firstChild!.textContent=year.selectedOptions[0].text+' ';
+      const total=Number(selected?.dataset.total ?? entries.length);
+      const marked=Number(selected?.dataset.marked ?? bars.reduce((n,b)=>n+Number(b.dataset.marked),0));
+      view!.querySelector('[data-year-description]')!.textContent=zh?
+        total+' 条事件 · '+marked+' 个里程碑':total+' events · '+marked+' milestones';
+    }
     const oldest = params.get('order') === 'oldest';
     let count = 0;
     for (const { node, meta } of entries) {
@@ -249,12 +292,13 @@ if (view && form) {
     const chips = form!.querySelector<HTMLElement>('.active-filters')!;
     chips.replaceChildren();
     for (const input of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
-      '#filters select, #filters input',
+      '#filters select, #filters input, .role-options input:checked',
     )) {
       const field=input===picker && params.has('entity') ? 'entity' : input.name;
       if (!params.has(field) || invalid && input===picker || (input instanceof HTMLSelectElement && input.selectedIndex < 0)) continue;
       const chip = document.createElement('button');
       chip.type = 'button';
+      chip.dataset.filterName = input.name;
       const text =
         input instanceof HTMLSelectElement
           ? input.selectedOptions[0].text
@@ -327,6 +371,7 @@ if (view && form) {
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    closeFilters();
     refresh(true);
   });
   form.addEventListener('reset', () => {

@@ -5,6 +5,7 @@ import { href } from '../lib/i18n';
 import { published, publicRevision } from '../lib/edition';
 import { stats, type Issue } from '../lib/insights';
 import { classify } from '../lib/report-period';
+import Wafer from './Wafer.astro';
 import '../styles/insights.css';
 
 const { lang, id } = Astro.props as {lang:Language; id?:string};
@@ -22,41 +23,22 @@ const version = published ? 'v' + publicRevision : zh?'待审预览':'Draft prev
 <div class="insight">
   <header class="insight-nav">
     {current ? <a href={href(lang,'insights')}>← {zh?'专题与精选':'All insights'}</a> :
-      <h1>{zh?'专题与精选':'Insights'}</h1>}
-    <span>{zh?'开源芯片档案':'Open Silicon'} · {version}</span>
+      <div><div class="folio">{zh?'编辑精选':'INSIGHTS'} / {number(insights.length)}</div><h1>{zh?'专题与精选':'Insights'}</h1></div>}
+    {current ? <span>Open Silicon / {version}</span> : <a class="insight-feed" href={href(lang,'resources')}>{zh?'订阅新闻':'News feeds'}　↗</a>}
   </header>
   <div class="insight-hero">
     <div>
       <div class="issue-meta">{labels[lead.period]} <span> / </span> {zh?'截至':'Through'} {lead.until}</div>
       {current ? <h1>{lead.title[lang]}</h1> : <h2><a href={path(lead)}>{lead.title[lang]}</a></h2>}
       <p>{lead.intro[lang]}</p>
-      {!current && <a class="issue-cta" href={path(lead)}>{zh?'阅读专题':'Read the feature'} →</a>}
+      {!current && <a class="issue-cta" data-issue={lead.id} href={path(lead)}>{zh?'阅读专题':'Read the feature'} →</a>}
     </div>
-    <svg class="issue-art" viewBox="0 0 360 246" aria-hidden="true">
-      <defs>
-        <pattern id="pads" width="18" height="18" patternUnits="userSpaceOnUse">
-          <rect x="2" y="2" width="13" height="13" fill="#70cfaf" opacity=".24" rx="1"/>
-        </pattern>
-        <clipPath id="wafer"><circle cx="162" cy="120" r="108"/></clipPath>
-      </defs>
-      <circle cx="162" cy="120" r="108" fill="url(#pads)" stroke="#78c5ac"/>
-      <g clip-path="url(#wafer)" stroke="#90dfbc" fill="none">
-        {Array.from({length:7},(_,i)=><path d={'M28 '+(57+i*8)+' H'+(90-i*5)+' l38 38 h55'} />)}
-        {Array.from({length:6},(_,i)=><path d={'M'+(125+i*9)+' 248 v-'+(37+i*4)+' l34 -34 V99'} />)}
-      </g>
-      <g transform="translate(143 72)">
-        <rect width="100" height="100" fill="#123a33" stroke="#c0efba" rx="4"/>
-        <rect x="9" y="9" width="82" height="82" fill="#79dbaf" opacity=".3"/>
-        {Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>
-          <rect x={14+x*19} y={14+y*19} width="15" height="15" rx="1" fill={(x+y)%3===0?'#e9d58b':'#a1e8c3'}/>))}
-      </g>
-      {Array.from({length:7},(_,i)=><g stroke="#acf1d4" fill="none">
-        <path d={'M243 '+(88+i*11)+' H'+(263+i*3)+' l21 -21 h'+(24+i*3)}/>
-        <circle cx={308+i*6} cy={67+i*11} r="3" fill="#a1e8c3"/>
-      </g>)}
-    </svg>
+    <Wafer {lang}/>
   </div>
   {current ? <>
+    <div class="issue-layout">
+      <aside><h2>{zh?'本篇目录':'In this issue'}</h2>
+        {current.sections.map((part,i)=><a href={'#case-'+part.event}><span>{number(i+1)}</span>{part.heading[lang]}</a>)}
     <section class="issue-scope" data-insight-stats>
       <div>
         <h2>{zh?'统计范围':'Coverage'} · {figures.range.since} — {figures.range.until}</h2>
@@ -69,9 +51,6 @@ const version = published ? 'v' + publicRevision : zh?'待审预览':'Draft prev
         <div><dt>{zh?'报道':'Reports'}</dt><dd>{figures.news}</dd></div>
       </dl>
     </section>
-    <div class="issue-layout">
-      <aside><h2>{zh?'本篇目录':'In this issue'}</h2>
-        {current.sections.map((part,i)=><a href={'#case-'+part.event}>{number(i+1)} · {part.heading[lang]}</a>)}
       </aside>
       <article>{current.sections.map((part,i)=>{
         const event = archive.events.find((e)=>e.id===part.event)!;
@@ -93,9 +72,9 @@ const version = published ? 'v' + publicRevision : zh?'待审预览':'Draft prev
         </section>;
       })}</article>
     </div>
-  </> : <section class="issue-archive">
-    <h2>{zh?'全部期次':'Archive'}</h2>
-    {ordered.map((issue)=><a data-issue={issue.id} href={path(issue)}>
+  </> : ordered.length>1 && <section class="issue-archive">
+    <h2>{zh?'更多专题':'More insights'}</h2>
+    {ordered.filter(issue=>issue!==lead).map((issue)=><a data-issue={issue.id} href={path(issue)}>
       <div class="issue-meta">{labels[issue.period]}<time datetime={issue.until}>{issue.until}</time></div>
       <div><h3>{issue.title[lang]}</h3><p>{issue.intro[lang]}</p></div><span aria-hidden="true">↗</span>
     </a>)}

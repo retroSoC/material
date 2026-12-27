@@ -1,3 +1,4 @@
+import {readSubjects} from '../../site/src/lib/subject-file';
 import { readKits } from '../../site/src/lib/kits';
 import { relations } from '../../site/src/lib/relations';
 import { readFileSync } from 'node:fs';
@@ -134,5 +135,10 @@ export function openDataset(api: string, expected: number) {
     return Object.hasOwn(manifest.files,path)
       ? readKits(snapshot(),revision,checked(path,manifest.files[path])) : [];
   }
-  return { manifest, get, events, snapshot, changes, reads, relationshipIndex, configurationIndex };
+  function subjects() {
+    const path=prefix+'subjects.json';
+    return Object.hasOwn(manifest.files,path)
+      ? readSubjects(snapshot(),revision,checked(path,manifest.files[path])) : undefined;
+  }
+  return { manifest, get, events, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

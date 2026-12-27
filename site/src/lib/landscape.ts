@@ -1,9 +1,10 @@
 import type { Archive } from '../../../schemas/archive';
+import { roleMatch } from './functions';
 import { fold } from './browse';
 
 // Topics describe documented activity. Co-participation is an undirected
 // link with the original event as evidence, never an inferred dependency.
-export function landscape(data: Archive) {
+export function landscape(data: Archive, functions:ReadonlyMap<string,readonly string[]>=new Map()) {
   const projects = data.entities.filter(p => p.kind === 'project');
   const byId = new Map(projects.map(p => [p.id,p]));
   return projects.map(project => {
@@ -21,6 +22,7 @@ export function landscape(data: Archive) {
     const relations = [...peers].map(([id, shared]) => ({ peer: byId.get(id)!, shared }));
     const layers = project.disclosure?.layers ?? [];
     const meta = {
+      roles: functions.get(project.id)??[],
       topics: topics.length ? topics : ['unclassified'],
       layers: layers.map(l => l.layer),
       stage: project.disclosure?.silicon?.stage ?? 'unknown',
@@ -38,7 +40,7 @@ export function inLandscape(meta: LandscapeMeta, params: URLSearchParams) {
   const topic = params.get('topic');
   const layer = params.get('layer');
   const stage = params.get('stage');
-  return (!topic || meta.topics.includes(topic)) &&
+  return roleMatch(meta.roles??[],params.get('role')??'') && (!topic || meta.topics.includes(topic)) &&
     (!layer || (layer === 'unknown' ? !meta.layers.length : meta.layers.some(key => key === layer))) &&
     (!stage || stage === meta.stage) &&
     (params.get('linked') !== '1' || meta.related) &&

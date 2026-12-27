@@ -93,9 +93,10 @@ const descriptions={
         {[['',zh?'全部':'All'], ...Object.entries(entityKinds).map(([k,value])=>[k,value[lang]])].map(([k,label])=>
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
-    {wiki && profiles.byEntity.size>0 && <fieldset class="role-options" data-pagefind-ignore>
+    {wiki && <fieldset class="role-options" data-pagefind-ignore>
       <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
-      {roleKeys.filter(role=>items.some(i=>i.meta.roles?.includes(role))).map(role=>
+      <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
+      {roleKeys.map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
     </fieldset>}
     {news && <div class="news-switches">
@@ -151,6 +152,7 @@ const descriptions={
           <option value="related">{zh?'关联参与':'Related participant'}</option>
         </select>
       </label>
+      <a class="follow-scope" href={href(lang,'resources')}>{zh?'只关注该对象和关系':'Follow just this entry and role'} →</a>
       <a class="subject-wiki" href={href(lang,'wiki')}>{zh?'查看百科':'Open entry'} ↗</a>
     </div>}
     {!wiki&&<p role="alert" class="invalid-subject" hidden>{zh?'对象已撤回或条件冲突。请重新选择对象或清空筛选。':'Entry unavailable or conflicting filters. Choose an entry again or reset.'}</p>}

@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import type { Language } from '../../../schemas/archive';
-import { archive } from '../lib/catalog';
+import { archive, evidence } from '../lib/catalog';
 import { topicNames } from '../lib/i18n';
 import { publicRevision } from '../lib/edition';
 import { feedItems } from '../lib/follows';
@@ -16,9 +16,16 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     <h2><Icon name="feed"/>{zh?'我的关注':'Following'}</h2>
     <small id="watch-sync" role="status"></small>
   </div>
-  <p>{zh?'选择项目或主题，也可以组合筛选。':'Follow a project, a topic or both.'} {publicRevision
+  <p>{zh?'选择项目与主题、对象的事件关系，或同一案例中的技术交集。':'Choose a project and topic, an entry’s role or a combination of technologies.'} {publicRevision
     ? (zh?'偏好仅保存在当前浏览器，中英文共用。':'Preferences stay in this browser and work in both languages.')
     : (zh?'预览时刷新页面会清空选择。':'Preview selections reset on reload.')}</p>
+  <label class="watch-type">{zh?'关注方式':'Follow by'}
+    <select id="watch-mode">
+      <option value="legacy">{zh?'项目与主题':'Project and topic'}</option>
+      <option value="entity">{zh?'对象与事件关系':'Entry and event role'}</option>
+      {evidence.byTarget.size>0 && <option value="uses">{zh?'技术交集':'Technical intersection'}</option>}
+    </select>
+  </label>
   <form id="watch-form">
     <label>{zh?'项目':'Project'}
       <select id="watch-project"><option value="">{zh?'所有项目':'All projects'}</option>
@@ -30,9 +37,28 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
         {Object.entries(topicNames).map(([id,name])=><option value={id}>{name[lang]}</option>)}
       </select>
     </label>
-    <button class="save" type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
+    <label hidden>{zh?'百科对象':'Wiki entry'}
+      <select id="watch-entity"><option value="">{zh?'选择对象':'Choose an entry'}</option>
+        {archive.entities.slice().sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)).map(e=>
+          <option value={e.id}>{e.name[lang]}</option>)}
+      </select>
+    </label>
+    <label hidden>{zh?'事件关系':'Event role'}
+      <select id="watch-scope">
+        <option value="all">{zh?'全部关联':'All links'}</option>
+        <option value="primary">{zh?'作为主体':'Main subject'}</option>
+        <option value="related">{zh?'关联参与':'Related participant'}</option>
+      </select>
+    </label>
+    <fieldset hidden id="watch-uses">
+      <legend>{zh?'同一案例和版本中同时使用或实现':'Used or implemented together in the same case and version'}</legend>
+      {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
+        <label><input type="checkbox" value={e.id}/><span>{e.name[lang]}</span></label>)}
+    </fieldset>
+    <button class="save" disabled type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
   </form>
   <p id="watch-preview" aria-live="polite" hidden></p>
+  <div id="watch-samples"></div>
   <div id="watch-rules"></div>
   <div class="watch-bar">
     <span id="watch-summary" role="status"></span>
@@ -57,6 +83,18 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   small {font:500 12px/1.6 var(--mono);color:var(--green)}
   p {margin:10px 0 20px;color:var(--muted);line-height:1.75;font-size:15px}
   #watch-preview {margin:12px 0 16px;padding-left:12px;border-left:3px solid var(--green);font-size:14px;color:var(--text)}
+.watch-type{display:block;max-width:360px;margin-bottom:15px}
+  fieldset{border:0;padding:0;margin:0;grid-column:1/-1;min-width:0}
+  fieldset:not([hidden]){display:flex;flex-wrap:wrap;gap:7px}
+  legend{font-size:14px;font-weight:650;margin-bottom:8px}
+  fieldset label{position:relative;cursor:pointer}
+  fieldset input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  fieldset span{display:block;padding:8px 10px;line-height:1.4;border:1px solid #a7c8bc;background:white;border-radius:9px;overflow-wrap:anywhere}
+  fieldset :checked+span{background:var(--green);color:white}
+  fieldset :focus-visible+span{outline:3px solid #359571;outline-offset:2px}
+  #watch-samples :global(a){display:block;font-size:14px;font-weight:650;line-height:1.7;color:var(--green);margin:3px 0}
+  #watch-samples :global(a:hover){text-decoration:underline}
+  #watch-form:has(fieldset:not([hidden])){grid-template-columns:minmax(0,1fr)}
   form {display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
   label {min-width:0;font-size:13px;font-weight:700}
   select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:6px;font-size:14px}

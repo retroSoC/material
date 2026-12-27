@@ -5,10 +5,16 @@ import { archiveSchema, topics } from '../../schemas/archive';
 import { hash, slug } from '../editorial/batch';
 import { fingerprint } from '../dataset/files';
 import { openDataset } from '../dataset/reader';
+import { scopes } from '../../site/src/lib/subjects';
+import { roleKeys } from '../../site/src/lib/functions';
 import { knowledge } from '../../site/src/lib/knowledge/library';
 export type { Entry, Filters } from '../../site/src/lib/knowledge/library';
 
 export const filters = {
+  entity:slug.optional(), scope:z.enum(scopes).optional(),
+  roles:z.array(z.enum([...roleKeys,'unclassified'] as const)).min(1).max(8)
+    .refine(a=>new Set(a).size===a.length && (!a.includes('unclassified')||a.length===1)).optional(),
+  kind:archiveSchema.shape.entities.element.shape.kind.optional(),
   project: slug.optional(), year: z.string().regex(/^\d{4}$/).optional(),
   region: slug.optional(), status: archiveSchema.shape.tapeouts.element.shape.status.optional(),
   source: slug.optional(), topic:z.enum(topics).optional(), milestone:z.boolean().optional(),
@@ -29,8 +35,9 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   const data = reader.snapshot();
   const links = reader.relationshipIndex();
   const kits = reader.configurationIndex();
+  const subjects=reader.subjects();
   const delta = revision > 1 ? reader.changes() : undefined;
   check();
-  return { ...knowledge(data,delta,links,kits), check };
+  return { ...knowledge(data,delta,links,kits,subjects), check };
 }
 export type Library = ReturnType<typeof library>;

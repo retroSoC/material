@@ -124,6 +124,11 @@ const Content = story && (await render(story)).Content;
       </Section>}
     </div>
     <aside>
+      {report&&projects.length>0&&<details class="watch-actors">
+        <summary>{zh?'关注报道中的对象':'Follow an entry in this story'}</summary>
+        <div class="offer-list">{projects.map(p=>
+          <a href={href(lang,'resources')+'?entity='+p.id+'&scope=all#following'}>{p.name[lang]} →</a>)}</div>
+      </details>}
       {suggested.length>0&&<Section icon="feed" title={zh?'预览关注':'Preview a subscription'}>
         <div class="offer-list">{suggested.map(item=><a href={item.path}>{item.label} →</a>)}</div>
       </Section>}
@@ -139,6 +144,7 @@ const Content = story && (await render(story)).Content;
 </article>
 
 <style>
+.watch-actors summary{cursor:pointer;font-weight:650;color:var(--green)}
 .offer-list{display:grid;gap:8px;margin:14px 0}
 .offer-list a{background:var(--soft);color:var(--green);border-radius:8px;font-weight:650;line-height:1.5;padding:10px 14px;font-size:14px;overflow-wrap:anywhere}
 .offer-list a:hover{text-decoration:underline}

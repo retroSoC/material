@@ -1,3 +1,6 @@
+import type { SubjectRows } from '../subject-file';
+import type { Scope } from '../subjects';
+import { roleMatch } from '../functions';
 import type { Kit } from '../kits';
 import type { Archive, Language, Milestone } from '../../../../schemas/archive';
 import { eventFacet, matchesEvent, type YearBasis } from '../event-filter';
@@ -8,17 +11,19 @@ import { groups, sourceIds, type Group } from '../record-keys';
 type Row = Archive[Group][number];
 export type Entry = { group: Group; row: Row };
 export type Filters = {
+  entity?:string; scope?:Scope; roles?:string[]; kind?:Archive['entities'][number]['kind'];
   project?:string; year?:string; yearBasis?:YearBasis; region?:string; source?:string;
   status?:Archive['tapeouts'][number]['status']; topic?:string; milestone?:boolean;
 };
 export type Snapshot = Published & { wiki: Record<string, Record<Language,string>> };
 
 // Callers verify the current edition before handing this pure layer a snapshot.
-export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data.revision), kits:Kit[]=[]) {
+export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data.revision), kits:Kit[]=[], subjects?:SubjectRows) {
   const revision=data.revision;
   if (links.revision!==revision || (revision===1 ? !!delta :
       !delta || delta.from!==revision-1 || delta.revision!==revision)) throw Error('Mismatched knowledge edition');
   const query=queries(links);
+  const directory=subjects && new Map(subjects.map(s=>[s.id,s]));
   const entries = new Map<string, Entry>();
   for (const group of groups) for (const row of data[group]) entries.set(row.id, { group, row });
   const sources = new Map(data.sources.map((s) => [s.id, s]));
@@ -59,8 +64,14 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
   }
   const region = (e: Milestone) => (e.location && places.get(e.location)?.region) || 'unknown';
   function matches({ row }: Entry, f: Filters) {
+    if (f.scope && !f.entity || f.entity && f.project && f.entity!==f.project) return false;
+    if (f.entity && !('on' in row || 'events' in row)) return false;
+    if (f.roles || f.kind) {
+      if (!('aliases' in row) || f.kind && row.kind!==f.kind) return false;
+      if (f.roles && (!directory || !roleMatch(directory.get(row.id)?.roles??[],f.roles.join(',')))) return false;
+    }
     if (f.source && !sourceIds(row).includes(f.source)) return false;
-    const extra = f.topic || f.milestone;
+    const extra = f.topic || f.milestone || f.entity;
     if (!extra && !f.year && !f.region && !f.project && !f.status) return true;
     if (!extra && !f.year && !f.region && !f.project && f.status) {
       if ('status' in row) return row.status === f.status;
@@ -87,6 +98,6 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     });
   }
   const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
-  return { revision, data, entries, events, runs, region, record, evidence, compare, matches, trail, configurations, ...query };
+  return { revision, data, entries, events, runs, region, record, evidence, compare, matches, trail, configurations, directory, ...query };
 }
 export type Library = ReturnType<typeof knowledge>;

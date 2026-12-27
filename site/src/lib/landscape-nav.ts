@@ -1,3 +1,4 @@
+import { bindFunctions,roleParams } from './functions';
 import { retainSelection } from './selections';
 import type { Language } from '../../../schemas/archive';
 import { href, nav } from './i18n';
@@ -9,6 +10,7 @@ export function landscapeParams(input: URLSearchParams) {
     const value = input.get(key)?.trim();
     if (value && (key === 'q' || /^[a-z0-9-]+$/.test(value))) query.set(key,value.slice(0,120));
   }
+  if (input.has('role')) query.set('role',roleParams(input));
   retainSelection(query, 'uses', input);
   return query;
 }
@@ -50,6 +52,8 @@ export function landscapeLinks(lang: Language, peer: string) {
 
 export function setupLandscape(form: HTMLFormElement, lang: Language) {
   const page = form.closest<HTMLElement>('.landscape')!;
+  bindFunctions(form);
+  let invalid=false;
   const rows = [...page.querySelectorAll<HTMLElement>('[data-land-item]')].map(node => ({
     node, meta: JSON.parse(node.dataset.landItem!) as LandscapeMeta,
   }));
@@ -60,7 +64,8 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
 
   function refresh(update: boolean) {
     const fields = new URLSearchParams();
-    new FormData(form).forEach((v,k) => fields.set(k,String(v)));
+    new FormData(form).forEach((v,k) => fields.append(k,String(v)));
+    if (invalid) fields.set('role','invalid');
     const params = landscapeParams(fields);
     retainSelection(params,'uses');
     grid.dataset.layout = params.get('layout') ?? 'cards';
@@ -98,9 +103,10 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
   }
   function restore() {
     const query = landscapeParams(new URLSearchParams(location.search));
+    invalid=query.get('role')==='invalid';
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
-      if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.value === value;
+      if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.name==='role'?value.split(',').includes(field.value):field.value === value;
       else {
         field.value = value;
         if (field instanceof HTMLSelectElement && field.selectedIndex < 0) field.selectedIndex = 0;
@@ -118,9 +124,13 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     const mark = location.hash.slice(1);
     if (mark.startsWith('project-')) requestAnimationFrame(() => document.getElementById(mark)?.focus());
   }
-  form.addEventListener('input',()=>refresh(true));
+  form.addEventListener('input',e=>{
+    if (e.target instanceof HTMLInputElement && e.target.name==='role') invalid=false;
+    refresh(true);
+  });
   form.addEventListener('submit',e=>{e.preventDefault();refresh(true)});
   form.addEventListener('reset',()=>{
+    invalid=false;
     const layout = form.querySelector<HTMLInputElement>('input[name=layout]:checked');
     window.setTimeout(()=>{ if (layout) layout.checked = true;
       form.querySelector<HTMLElement>('.land-topics')!.scrollLeft = 0;

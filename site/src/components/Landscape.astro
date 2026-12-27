@@ -1,6 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive, source } from '../lib/catalog';
+import { roles,roleKeys } from '../lib/functions';
+import { archive, profiles, source } from '../lib/catalog';
 import { href, layerNames, stageNames, accessNames, topicNames } from '../lib/i18n';
 import { landscape } from '../lib/landscape';
 import Icon from './Icon';
@@ -9,7 +10,7 @@ import '../styles/landscape.css';
 
 const {lang}=Astro.props as {lang: Language};
 const zh=lang==='zh';
-const items=landscape(archive);
+const items=landscape(archive,profiles.byEntity);
 const categories = [
   ['',zh?'全部项目':'All projects'],
   ...Object.entries(topicNames).map(([id,label])=>[id,label[lang]]),
@@ -43,6 +44,11 @@ const unknown=zh?'未记录':'Not documented';
         </label>)}
       </fieldset>
       <div class="land-actions">
+        <fieldset class="land-roles">
+          <legend>{zh?'项目功能 · 同时符合全部所选项':'Project functions · match all selected'}</legend>
+          {roleKeys.map(k=><label><input type="checkbox" name="role" value={k}/><span>{roles[k][lang]}</span></label>)}
+          <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
+        </fieldset>
         <div class="land-inputs">
           <label class="land-query"><Icon name="search" size={17}/>
             <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'搜索名称、别名或简介':'Search names, aliases or summaries'} placeholder={zh?'搜索项目或别名':'Find a project or alias'}/>
@@ -91,6 +97,10 @@ const unknown=zh?'未记录':'Not documented';
                 <h2>{p.name[lang]}</h2><Icon name="arrow" size={16}/>
               </a>
               <p>{p.intro[lang]}</p>
+              <div class="function-labels">
+                {profiles.byEntity.get(p.id)?.map(k=><span>{roles[k][lang]}</span>) ??
+                  <span class="untagged">{zh?'功能尚未分类':'Function not yet classified'}</span>}
+              </div>
             </div>
             <div class="land-meta">
               <div class="land-tags">
@@ -130,3 +140,16 @@ const unknown=zh?'未记录':'Not documented';
     </section>
   </div>
 </div>
+
+<style>
+.land-roles,.function-labels{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0 0 16px}
+.land-roles legend{font-weight:650;color:var(--muted);font-size:13px;margin:0 0 8px}
+.land-roles label{position:relative;cursor:pointer}
+.land-roles input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
+.land-roles span,.function-labels span{display:block;font-size:13px;padding:6px 11px;border:1px solid #bad5ca;border-radius:20px;color:var(--green);font-weight:650}
+.land-roles input:checked+span{color:white;background:var(--green);border-color:var(--green)}
+.land-roles input:focus-visible+span{outline:3px solid #359571;outline-offset:2px}
+.function-labels{margin:10px 0 0}
+.function-labels span{font-size:12px;border:none;padding:3px 7px;border-radius:5px;background:var(--soft)}
+.function-labels .untagged{color:var(--muted);background:transparent;padding-left:0;font-weight:500}
+</style>

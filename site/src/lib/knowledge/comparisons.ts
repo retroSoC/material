@@ -6,7 +6,13 @@ import { normalize } from './search';
 // must not silently turn an intersection into a broader lookup.
 export function comparison(db: Library, question: string, lang: Language) {
   const zh=lang==='zh';
-  const q=normalize(question).replace(/\.$/,'');
+  const original=normalize(question).replace(/\.$/,'');
+  const pdkOnly=/是哪些案例实际使用的工艺$/.test(original);
+  const q=original
+    .replace(/^which (designs|projects|cases) have (?:direct )?evidence of using (.+)$/,'which $1 use $2')
+    .replace(/^which (designs|projects|cases) have (?:direct )?evidence of implementing (.+)$/,'which $1 implement $2')
+    .replace(/^哪些(?:设计|项目|案例)有(使用|实现)\s*(.+?)\s*的(?:直接)?证据$/,'哪些案例$1 $2')
+    .replace(/^(.+?)\s*是哪些案例实际使用的工艺$/,'哪些案例使用 $1');
   const revision=db.revision;
   const claim=(id:string,text:string,refs?:string[])=>({
     id,text,revision,evidence:db.evidence(id,lang).filter(s=>!refs || refs.includes(s.id)),
@@ -36,7 +42,8 @@ export function comparison(db: Library, question: string, lang: Language) {
     }
     const cases=db.findCases([...requested.keys()],lang);
     const result=done(cases.flatMap(item=>{
-      const edges=item.edges.filter(e=>requested.get(e.target)===(e.relation==='implements-isa'));
+      const edges=item.edges.filter(e=>(!pdkOnly || e.relation==='uses-pdk') &&
+        requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
         const verb=e.relation==='implements-isa'?(zh?'实现 ':'implements '):
@@ -46,7 +53,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       });
       return [claim(item.eventId,[item.version,...links].join(' · '),edges.flatMap(e=>e.sources))];
     }));
-    return result.claims.length ? {...result,selection:{key:'uses' as const,ids:[...requested.keys()]}} : result;
+    return result.claims.length ? {...result,total:result.claims.length,selection:{key:'uses' as const,ids:[...requested.keys()]}} : result;
   }
 
   const runs=q.match(/\btt(?:ihp|sky|gf|boat)?\d+[a-z]?\b/g)??[];

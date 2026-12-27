@@ -1,3 +1,4 @@
+import { bindFunctions } from './functions';
 import { setupCoverage } from './coverage';
 import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
@@ -61,7 +62,7 @@ function linkContext() {
     const next=new URL(peer);
     // A malformed or repeated condition must stay invalid across translation.
     for (const [key,value] of searchParams)
-      if (key==='project' || key==='topic') next.searchParams.append(key,value);
+      if (['project','topic','entity','scope','uses'].includes(key)) next.searchParams.append(key,value);
       else next.searchParams.set('invalid','1');
     next.hash='following';
     language.href=next.href;
@@ -110,6 +111,7 @@ function linkContext() {
     const target=new URL(open.href);
     target.search=params.toString();
     open.id='entry-subject-link';
+    // Only the entry and role are offered for following. Other filters remain here.
     open.href=target.href;
   }
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
@@ -152,6 +154,8 @@ if (view && form) {
   const expand = (open: boolean) => more.setAttribute('aria-expanded', String(open));
   more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
 
+  bindFunctions(form);
+  let badRole=false;
   const picker = form.querySelector<HTMLSelectElement>('select[name=project]')!;
   const scope = form.querySelector<HTMLSelectElement>('select[name=scope]');
   let invalid=false;
@@ -174,6 +178,7 @@ if (view && form) {
   function refresh(update: boolean) {
     const values = new URLSearchParams();
     new FormData(form!).forEach((value, key) => values.append(key, String(value)));
+    if (badRole) values.set('role','invalid');
     const roles = values.getAll('role');
     if (roles.length) values.set('role',roles.join(','));
     if (scope) {
@@ -181,6 +186,8 @@ if (view && form) {
       if (!current) scope.value='';
       view!.querySelector<HTMLElement>('.subject-line')!.hidden=!current || invalid;
       view!.querySelector<HTMLElement>('.invalid-subject')!.hidden=!invalid;
+      const follow=view!.querySelector<HTMLAnchorElement>('.follow-scope')!;
+      follow.href=href(lang,'resources')+'?entity='+current+'&scope='+(scope.value||'all')+'#following';
       view!.querySelector<HTMLAnchorElement>('.subject-wiki')!.href=href(lang,current?'wiki/'+current:'wiki');
       if (invalid) {
         values.set('entity','!invalid');
@@ -279,6 +286,7 @@ if (view && form) {
   function restore() {
     const raw=new URLSearchParams(location.search);
     const params = listParams(raw);
+    badRole=params.get('role')==='invalid';
     const idFilter=params.get('entity') ?? params.get('project');
     entityMode=params.has('entity');
     const found=[...picker.options].find(o=>o.value===idFilter);
@@ -313,6 +321,7 @@ if (view && form) {
     if (id.startsWith('entry-') || id.startsWith('guide-') || id.startsWith('year-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
   }
   form.addEventListener('input', event => {
+    if (event.target instanceof HTMLInputElement && event.target.name==='role') badRole=false;
     if (event.target===picker) { invalid=false; entityMode=false; }
     refresh(true);
   });
@@ -321,6 +330,7 @@ if (view && form) {
     refresh(true);
   });
   form.addEventListener('reset', () => {
+    badRole=false;
     invalid=false;
     entityMode=false;
     const mode = form.querySelector<HTMLInputElement>('input[name=view]:checked');

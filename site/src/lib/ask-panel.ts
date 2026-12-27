@@ -47,6 +47,13 @@ function render(result:Answer, lang:Language) {
     action.className='answer-option';
     action.dataset.action=option.kind;
     fragment.append(action);
+    if (option.kind==='selection' && result.selection?.key==='uses') {
+      const target=base+'/'+lang+'/resources/?uses='+result.selection.ids.join(',')+'#following';
+      const follow=link(target,zh?'预览关注此技术交集':'Preview this intersection');
+      follow.className='answer-option';
+      follow.dataset.action='intersection';
+      fragment.append(follow);
+    }
   }
   for (const claim of result.claims) {
     const article=element('article','','answer-claim');

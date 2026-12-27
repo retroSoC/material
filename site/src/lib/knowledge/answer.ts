@@ -59,6 +59,8 @@ type KnowledgeResult = {
   note:string;
   candidates:string[];
   configuration?:boolean;
+  total?:number;
+  subject?:{entity:string;scope:'primary'|'related'|'all'};
   selection?:{key:'uses'|'compare'; ids:string[]};
   comparison?:{revision:number; from:number; counts:Record<string,number>; path:string; truncated:boolean};
   coverage?:{revision:number; known:number; total:number; scope:string; path:string};
@@ -82,6 +84,37 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Only an entire subject phrase can restrict a count. Do not discard
+  // unknown qualifiers, places or years, or combine events via a shared story.
+  const patterns = [
+    ['primary',/^(?:how many events (?:have (.+?) as (?:the|their) (?:main )?subject|are about (.+?) as the main subject)|(.+?)\s*(?:作为主体(?:的事件有多少个|有多少个事件)|是多少个事件的主体))$/],
+    ['related',/^(?:how many events list (.+?) as a participant|in how many events is (.+?) a related participant|(.+?)\s*(?:作为关联对象有多少个事件|参与了多少个非主体事件))$/],
+    ['all',/^(?:how many events involve (.+?)|与\s*(.+?)\s*相关的事件有多少个)$/],
+  ] as const;
+  // Preserve hyphens before candidate lookup, including when one member
+  // of a name/ID collision has been withdrawn from this edition.
+  const literal=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+  const input=literal(question).replace(/[?.!。！]+$/u,'').trim();
+  for (const [scope,pattern] of patterns) {
+    const name=input.match(pattern)?.slice(1).find(Boolean)?.trim();
+    if (!name) {
+      if (pattern.test(q)) return unsure();
+      continue;
+    }
+    const entries=db.data.entities.filter(p=>[p.id,...Object.values(p.name)].some(s=>literal(s)===name));
+    const subject=entries.length===1 ? entries[0] : undefined;
+    if (!subject) return unsure();
+    const entity=subject.id;
+    const matching=db.data.events.filter(e=>db.matches(db.entries.get(e.id)!,{entity,scope}))
+      .sort((a,b)=>b.on.localeCompare(a.on)||a.id.localeCompare(b.id));
+    if (!matching.length) return unsure();
+    const total=matching.length;
+    const label=zh?{primary:'主体事件',related:'关联参与',all:'全部关联事件'}[scope]:
+      {primary:'Main subject',related:'Related participant',all:'All linked events'}[scope];
+    const note=subject.name[lang]+' · '+label+' · '+total+(zh?' 个事件':total===1?' event':' events')+
+      (total>20?(zh?'，仅列出最近 20 个。':' · latest 20 shown'):'');
+    return {...result('answered',matching.slice(0,20).map(eventClaim),note),total,subject:{entity,scope}};
+  }
   // Historical ng-spice-rework packages and numbered ngspice releases
   // share a name. Never rank a shorter number as a substitute version.
   if (/rework/.test(q) || (/ng ?spice/.test(q) && /\d/.test(q))) {

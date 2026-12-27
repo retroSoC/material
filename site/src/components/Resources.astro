@@ -2,7 +2,7 @@
 import type { Language } from '../../../schemas/archive';
 import { archive } from '../lib/catalog';
 import { base,href } from '../lib/i18n';
-import { published } from '../lib/edition';
+import { published,publicRevision } from '../lib/edition';
 import { channels,formats } from '../lib/subscriptions';
 import Icon from './Icon';
 import Following from './Following.astro';
@@ -19,17 +19,15 @@ const datasets=[
 ];
 ---
 <div class="resources">
-  <header class="page-heading"><div>
+  <header class="page-heading" id="feeds"><div>
+    <span class="folio">Open Silicon / {published?'v'+publicRevision:zh?'预览':'Preview'}</span>
     <h1>{zh?'订阅与数据下载':'Feeds & downloads'}</h1>
     <p>{zh?'选择关注的内容，或下载保留原始出处的双语数据。':'Follow a topic or download bilingual records with their sources.'}</p>
-  </div></header>
-  {!published && <p class="notice">{zh?'这是编辑预览。以下为待审内容，正式订阅地址和数据下载将在审核发布后开放。':'Editorial preview. Feed addresses and downloads become available after approval and publication.'}</p>}
-  <Following {lang} />
+  </div><a class="outline" href="#following">{zh?'我的关注':'Following'} <Icon name="arrow"/></a></header>
   <div class="resources-grid">
     <section>
-      <h2><Icon name="feed"/>{zh?'新闻订阅':'News feeds'}</h2>
-      <p>{zh?'选择项目或技术分类，将订阅地址添加到阅读器。':'Choose a project or topic, then add the feed URL to your reader.'}</p>
-      <label for="channel">{zh?'订阅范围':'Coverage'}</label>
+      <span class="folio">{zh?'新闻订阅':'NEWS FEEDS'}</span>
+      <h2><label for="channel">{zh?'选择订阅范围':'Choose a feed'}</label></h2>
       <select id="channel">
         <option value={feeds[0].prefix} data-count={feeds[0].reports.length}>{feeds[0].label}</option>
         {['project','topic'].map(group=>
@@ -46,18 +44,25 @@ const datasets=[
         </li>)}
       </ul>
     </section>
-    <section>
-      <h2><Icon name="layers"/>{zh?'数据集':'Datasets'}</h2>
-      <p>{zh?'同一条记录的两种语言共用 ID。每份数据保留版本、更新时间和来源。':'Both languages share a stable ID. Exports include versions, update times and provenance.'}</p>
+    <a class="watch-link" href="#following">
+      <b>{zh?'我的关注':'Following'}</b>
+      <span>{zh?'按项目、主题或技术交集预览关注内容。':'Preview updates by project, topic or technology combination.'}</span>
+      <Icon name="arrow" size={22}/>
+    </a>
+    <section class="dataset-panel">
+      <h2>{zh?'双语数据集':'Bilingual datasets'}</h2>
+      <p>{published ? (zh?'双语版本共用 ID，保留更新时间和出处。':'Both languages share IDs, update times and provenance.') :
+        (zh?'当前为编辑预览，订阅和下载将在签核发布后开放。':'Editorial preview. Feeds and downloads become available after approval and publication.')}</p>
       <ul>
         {datasets.map(set=><li>
-          <strong>{set.title} <small>{set.count}</small></strong>
+          <strong>{set.title} <small>{set.count ?? (published?'v'+publicRevision:zh?'预览':'Preview')}</small></strong>
           {set.formats.map(ext=>published?<a download href={base+'/api/v1/'+set.name+'.'+ext}>{ext.toUpperCase()}</a>:<span>{ext.toUpperCase()}</span>)}
         </li>)}
       </ul>
       {published && <a class="more" href={base+'/manifest.json'}>{zh?'查看发布清单':'Release manifest'}<Icon name="arrow" size={15}/></a>}
     </section>
   </div>
+  <Following {lang} />
 </div>
 <script>
   const select=document.querySelector<HTMLSelectElement>('#channel')!;
@@ -83,17 +88,45 @@ const datasets=[
   }
 </script>
 <style>
-  .resources-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,90px); margin-top:40px }
-  section { min-width:0; border-top:2px solid var(--ink); padding-top:22px }
-  section p { color:var(--muted);margin:12px 0 22px;line-height:1.8;font-size:15px }
-  label { display:block;font-size:13px;font-weight:700;margin-bottom:6px }
-  select { width:100%;background:white;padding:11px 15px;border:1px solid var(--border);border-radius:8px }
-  small,li span { font-size:13px;color:var(--muted) }
-  select + small {display:block;margin:8px 0 18px}
-  li { min-height:65px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);flex-wrap:wrap;padding:12px 0 }
-  strong { margin-right:auto; font-size:16px }
-  strong small { margin-left:6px;font-family:var(--mono) }
-  li a { font-family:var(--mono);font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px }
-  .more {margin-top:22px}
-  @media(max-width:800px){.resources-grid{grid-template-columns:1fr}li{gap:10px}strong{font-size:14px}li a,li span{font-size:12px}}
+  #feeds { display:flex; flex-wrap:wrap; align-items:end; gap:14px; scroll-margin-top:24px; }
+  #feeds > div { min-width:0; display:block; }
+  #feeds a { flex:none; }
+  #feeds h1 { font-size:clamp(30px,3vw,40px); margin-bottom:8px; line-height:1.23; }
+  #feeds p { font-size:16px; }
+  .resources-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 32px; margin-top:30px; }
+  section,.watch-link { min-width:0; border-radius:9px; padding:25px; background:#fffefa; border:1px solid var(--border); }
+  section:first-child { background:var(--panel); border-color:transparent; }
+  section:first-child h2 { font-size:26px; margin:14px 0 16px; }
+  .dataset-panel { grid-area:1/2/3/3; }
+  .dataset-panel p,.watch-link span { font-size:14px; color:var(--mid); margin:10px 0; line-height:1.6; }
+  h2,.watch-link b { font-size:21px; letter-spacing:-.03em; }
+  .watch-link { display:grid; grid-template-columns:minmax(0,1fr) 26px; gap:6px 14px; align-items:center; }
+  .watch-link svg { grid-area:1/2/3/3; }
+  .watch-link span { grid-column:1; margin:0; }
+  select { min-width:0; max-width:100%; width:100%; background:var(--bg); padding:10px 13px; border:1px solid var(--border); border-radius:6px; font-size:14px; height:44px; }
+  small,li span { font-size:13px; color:var(--mid); }
+  select + small { display:block; margin:8px 0 6px; }
+  li { min-height:76px; display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:13px 0; }
+  li + li { border-top:1px solid var(--line); }
+  .dataset-panel li { min-height:92px; }
+  strong { margin-right:auto; font-size:16px; font-weight:720; }
+  strong small { display:block; font:500 13px var(--mono); margin-top:6px; }
+  li a,li span { display:inline-flex; align-items:center; gap:5px; font-size:14px; padding:8px 13px; min-height:40px; }
+  li span,.dataset-panel li a { border-radius:6px; border:1px solid var(--border); background:var(--bg); font-size:13px; }
+  li a:hover,.watch-link:hover { border-color:var(--action); }
+  .more { margin-top:18px; }
+  @media(max-width:900px){
+    .resources-grid { grid-template-columns:minmax(0,1fr); gap:18px; margin-top:22px; }
+    .dataset-panel { grid-area:auto; }
+    section,.watch-link { padding:19px; }
+    .dataset-panel li { gap:8px; min-height:72px; }
+    .dataset-panel li:has(:nth-child(4)) strong { width:100%; }
+    .dataset-panel strong { display:flex; align-items:baseline; gap:10px; }
+    li a { padding-inline:9px; }
+    li a,.outline { min-height:44px; }
+    #feeds p { font-size:14px; }
+    section:first-child h2 { font-size:22px; }
+    select { font-size:16px; }
+    li { min-height:64px; }
+  }
 </style>

@@ -41,44 +41,44 @@ const key = zh?'国家和地区':'Countries & regions';
 ---
 <div class="atlas">
   <header class="page-heading">
-    <div><h1>{zh?'全球生态地图':'Global atlas'}</h1>
-      <p>{zh?'按活动举办地或机构所在地查找开源芯片事件。':'Explore open silicon events by venue or institution location.'}</p>
+    <div><span class="folio">{zh?'探索 / 地图':'Explore / Atlas'}</span><h1>{zh?'事件地图':'Global atlas'}</h1>
+      <p>{zh?'按记录的机构、会场、制造地或作者所在地查找事件。':'Explore documented venues, institutions, fabrication sites and author locations.'}</p>
     </div>
     <div class="browse-actions"><button data-share class="outline interactive" type="button">
       <Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span>
     </button></div>
   </header>
-  <div class="atlas-overview">
-    <strong data-coverage-count>{items.length} / {total}</strong>
-    <span>{zh?'个事件有国家记录':'events with a country'} · {percentage}</span>
-    <span>{countries.length} {zh?'个国家或地区':'countries or regions'}</span>
-    {unplaced>0 && <a href={href(lang,'timeline')+'?region=unknown'}>{unplaced} {zh?'个事件地点未知':'events without a location'} ↗</a>}
-  </div>
+  <div class="atlas-strip">
   <form class="atlas-filters interactive" aria-label={zh?'筛选地图':'Filter map'}>
-    <label>{zh?'地点类型':'Location type'}<select name="role">
-      <option value="">{zh?'全部类型':'All types'}</option>
+    <label><span class="sr-only">{zh?'地点类型':'Location type'}</span><select name="role">
+      <option value="">{zh?'全部地点类型':'All location types'}</option>
       {roles.map(k=><option value={k}>{regionRoles[k][lang]} ({items.filter(i=>i.point.role===k).length})</option>)}
     </select></label>
-    <label>{zh?'起始年份':'Start year'}<select name="year">
+    <label><span class="sr-only">{zh?'起始年份':'Start year'}</span><select name="year">
       <option value="">{zh?'全部年份':'All years'}</option>
       {years.map(y=><option value={y}>{y}</option>)}
     </select></label>
-    <label>{zh?'技术主题':'Topic'}<select name="topic">
+    <label><span class="sr-only">{zh?'技术主题':'Topic'}</span><select name="topic">
       <option value="">{zh?'全部主题':'All topics'}</option>
       {topics.map(([k,label])=><option value={k}>{label[lang]}</option>)}
     </select></label>
-    <label>{key}<select name="region">
+    <label><span class="sr-only">{key}</span><select name="region">
       <option value="">{zh?'全部地区':'All regions'}</option>
       {countries.map(c=><option value={c.code}>{c.name}</option>)}
     </select></label>
     <button type="reset">{zh?'重置':'Reset'}</button>
   </form>
+    <div class="map-coverage">
+      <strong data-coverage-count>{items.length} / {total}</strong>
+      {zh?'个事件有地点记录':'events located'} · {percentage}
+    </div>
+  </div>
   <div class="atlas-grid">
     <section class="atlas-map" aria-label={zh?'按国家统计的事件分布':'Events by country'}>
       <div class="atlas-toolbar">
         <div class="atlas-zoom interactive">
           <button type="button" data-view="world" aria-pressed="true">{zh?'全球':'World'}</button>
-          {europe.length>0 && <button type="button" data-view="europe" aria-pressed="false">{zh?'放大欧洲':'Europe detail'}</button>}
+          {europe.length>0 && <button type="button" data-view="europe" aria-pressed="false">{zh?'欧洲':'Europe'}</button>}
         </div>
         <a href="#atlas-results" data-map-total>{items.length} {zh?'个事件':'events'} ↓</a>
       </div>
@@ -132,6 +132,9 @@ const key = zh?'国家和地区':'Countries & regions';
           <i aria-hidden="true" style={'--width:'+100*c.count/countries[0].count+'%'}/><b>{c.count}</b>
         </button>)}
       </div>
+      <div class="atlas-overview">
+    {unplaced>0 && <a href={href(lang,'timeline')+'?region=unknown'}>{unplaced} {zh?'个事件地点未知':'events without a location'} ↗</a>}
+  </div>
     </section>
   </div>
   <section class="atlas-records" id="atlas-results" tabindex="-1">

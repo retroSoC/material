@@ -1,6 +1,9 @@
 ---
 import {base,href} from '../lib/i18n';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
+import '../styles/fallback.css';
 ---
 <!doctype html>
 <html lang="zh">
@@ -18,20 +21,12 @@ import '../styles/global.css';
   </head>
   <body>
     <main class="wrap">
-      <img src={base+'/mark.svg'} width="46" height="46" alt="Open Silicon"/>
+      <header><img src={base+'/mark.svg'} width="34" height="34" alt=""/>Open Silicon</header>
       <strong>404</strong>
       <h1><span lang="zh">找不到这个页面</span><span lang="en">Page not found</span></h1>
       <p lang="zh">链接可能已变更，或相关内容暂时无法访问。</p>
       <p lang="en">The link may have changed, or the entry may be unavailable.</p>
-      <div><a class="primary" href={href('zh')}>返回中文首页</a><a class="primary" href={href('en')}>English home</a></div>
+      <div><a href={href('zh')}>返回中文首页</a><a href={href('en')}>English home</a></div>
     </main>
   </body>
 </html>
-<style>
-  main{max-width:740px;padding-top:16vh}
-  strong{display:block;font:500 15px var(--mono);color:var(--green);margin:32px 0 12px}
-  h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.03em}
-  p{color:var(--text);margin:14px 0}
-  a{margin-right:12px}
-  :global(html[lang="en"]) [lang="zh"],:global(html[lang="zh"]) [lang="en"]{display:none}
-</style>

@@ -99,7 +99,7 @@ export function setupTracks(form: HTMLFormElement, rows: FilterRow[], change: ()
         const count = totals.get(key + '/' + value) ?? 0;
         button.textContent = count ? String(count) : '·';
         button.disabled = !count;
-        button.dataset.level = String(!count ? 0 : count < 3 ? 1 : count < 10 ? 2 : count < 30 ? 3 : 4);
+        button.dataset.level = String(!count ? 0 : count < 4 ? 1 : count < 10 ? 2 : count < 20 ? 3 : count < 40 ? 4 : 5);
         button.setAttribute('aria-pressed', String(value === year.value && key === topic.value));
         button.setAttribute('aria-label', name + ' · ' + value + ' · ' + count + (zh ? ' 个事件' : count===1?' event':' events'));
       }

@@ -22,8 +22,9 @@ const examples=[
 <section id="ask-view" hidden data-query-revision={publicRevision} aria-label={zh?'向档案提问':'Ask the archive'}>
   <form class="ask-form" autocomplete="off" method="dialog">
     <label for="ask-query" class="sr-only">{zh?'输入问题':'Your question'}</label>
+    <div class="question-line"><Icon name="book" size={21}/>
     <textarea id="ask-query" rows="2" maxlength="240" spellcheck="false" required
-      placeholder={zh?'想了解哪个项目、事件或流片批次？':'Ask about a project, event or shuttle…'}></textarea>
+      placeholder={zh?'想了解哪个项目、事件或流片批次？':'Ask about a project, event or shuttle…'}></textarea></div>
     <div class="ask-actions">
       <span>{zh?'问题仅在此浏览器中处理':'Questions stay in this browser'}</span>
       <button type="submit" id="ask-submit">{zh?'查找答案':'Find answer'}<Icon name="arrow" size={16}/></button>

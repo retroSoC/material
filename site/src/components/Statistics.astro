@@ -19,6 +19,14 @@ const cards=[
   ['projects',zh?'项目':'Projects',projects.length,'landscape'],
   ['sources',zh?'证据来源':'Sources',archive.sources.length,'sources'],
 ] as const;
+const recent=annual.filter(row=>row.year!=='undated').slice(0,12).reverse();
+const tones=['#cf4a1b','#383a33','#ad7049','#ffb179'];
+let offset=0;
+const slices=byGrade.map(({sources},i)=>{
+  const start=offset;
+  offset+=100*sources.length/Math.max(1,archive.sources.length);
+  return tones[i]+' '+start+'% '+offset+'%';
+});
 const series=['events','news'] as const;
 const completeness=[
   [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',archive.events.filter(e=>e.location)],
@@ -30,8 +38,8 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
 <div class="stats">
   <header class="page-heading">
-    <div><h1>{zh?'档案统计':'Archive statistics'}</h1>
-      <p>{zh?'按本站收录的记录统计。查看明细可核对每项数字的来源。':'Based on records in this archive. Follow the links to inspect the evidence.'}</p>
+    <div><span class="folio">{zh?'探索 / 数据':'Explore / Data'}</span><h1>{zh?'档案统计':'Archive statistics'}</h1>
+      <p>{zh?'仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。':'Based on records in this archive. Follow the links to inspect the evidence.'}</p>
     </div>
     <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{zh?'下载数据':'Downloads'}</a>
   </header>
@@ -41,7 +49,20 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
   <div class="stat-columns">
     <section class="stat-block annual">
       <h2>{zh?'年度趋势':'Annual trends'}</h2>
+
+      {recent.length>0 && <>
+        <div class="chart-key">{zh?'事件':'Events'} <span>{zh?'报道':'Reports'}</span> <small>{recent[0].year} – {recent.at(-1)!.year}</small></div>
+        <div class="column-chart" role="group" aria-label={zh?'年度事件和报道对比':'Events and reports by year'}>
+          {recent.map(row=><div>
+            {series.map(kind=><a href={row[kind]?href(lang,kind==='news'?'news':'timeline')+'?year='+row.year:undefined}
+              title={row.year+' · '+(kind==='news'?cards[1][1]:cards[0][1])+' · '+row[kind]}
+              style={bar(row[kind],dateMax)} aria-label={row.year+' '+(kind==='news'?cards[1][1]:cards[0][1])+' '+row[kind]}><b>{row[kind]}</b></a>)}
+            <span>{row.year}</span>
+          </div>)}
+        </div>
+      </>}
       <p>{zh?'事件按起始年、报道按原文发布年计数。仅列有记录的年份，两个系列使用相同刻度。':'Events use their start year. Reports use the original publication year. Only recorded years are shown, on one scale.'}</p>
+      <details><summary>{zh?'查看全部年份与未标日期记录':'All years and undated records'}</summary>
       <table>
         <thead><tr><th scope="col">{zh?'年份':'Year'}</th><th scope="col">{zh?'事件':'Events'}</th><th scope="col">{zh?'报道':'Reports'}</th></tr></thead>
         <tbody>{annual.map(row=><tr data-stat-year={row.year}>
@@ -51,7 +72,20 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
               <i aria-hidden="true" style={bar(row[kind],dateMax)}></i>{row[kind]}</a>:<span>0</span>}</td>)}
         </tr>)}</tbody>
       </table>
+      </details>
     </section>
+      <section class="stat-block">
+        <h2>{zh?'来源等级':'Source grades'}</h2>
+
+        {archive.sources.length>0 && <div class="grade-ring" aria-hidden="true" style={'background:conic-gradient('+slices.join(',')+')'}>
+          <div><b>{archive.sources.length}</b>{zh?'个来源':'Sources'}</div>
+        </div>}
+        {byGrade.map(({key,sources})=><details data-stat-grade={key}>
+          <summary><span>{key} · {grades[key][lang]}</span><b>{sources.length} <small>({pct(sources.length,archive.sources.length)})</small></b></summary>
+          <div class="stat-scroll" data-pagefind-ignore>{sources.map(s=><a class="stat-item" href={href(lang,'sources')+'#'+s.id}>{s.name[lang]}</a>)}</div>
+        </details>)}
+        <p>{zh?'每个来源 ID 只计一次。等级表示证据类型，展开可查原文。':'Each source ID counts once. Grades indicate the type of evidence. Expand for original citations.'}</p>
+      </section>
     <div class="stat-stack">
       <section class="stat-block">
         <h2>{zh?'技术主题':'Event topics'}</h2>
@@ -96,17 +130,7 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
             <td>{open}</td><td>{documented}</td><td>{projects.length-documented}</td></tr>)}</tbody>
         </table>
       </section>
-      <section class="stat-block">
-        <h2>{zh?'来源等级':'Source grades'}</h2>
-        <p>{zh?'每个来源 ID 只计一次。等级表示证据类型，展开可查原文。':'Each source ID counts once. Grades indicate the type of evidence. Expand for original citations.'}</p>
-        <div class="grade-strip" aria-hidden="true">
-          {byGrade.map(({sources})=><i style={'flex:'+sources.length}></i>)}
-        </div>
-        {byGrade.map(({key,sources})=><details data-stat-grade={key}>
-          <summary>{key} · {grades[key][lang]} <b>{sources.length}</b> ({pct(sources.length,archive.sources.length)})</summary>
-          <div class="stat-scroll" data-pagefind-ignore>{sources.map(s=><a class="stat-item" href={href(lang,'sources')+'#'+s.id}>{s.name[lang]}</a>)}</div>
-        </details>)}
-      </section>
+
     </div>
   </div>
 </div>

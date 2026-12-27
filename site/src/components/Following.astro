@@ -1,11 +1,11 @@
 ---
 import { createHash } from 'node:crypto';
 import type { Language } from '../../../schemas/archive';
-import { archive, evidence } from '../lib/catalog';
-import { topicNames } from '../lib/i18n';
+import { archive, evidence, featured } from '../lib/catalog';
+import { href,topicNames } from '../lib/i18n';
 import { publicRevision } from '../lib/edition';
 import { feedItems } from '../lib/follows';
-import Icon from './Icon';
+import chip from '../assets/chip-768.webp?url';
 const { lang } = Astro.props as { lang: Language };
 const zh = lang === 'zh';
 const items = feedItems(archive, lang, (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'));
@@ -13,37 +13,42 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
 ---
 <section id="following" data-pagefind-ignore data-revision={publicRevision} data-items={JSON.stringify(items)}>
   <div class="watch-heading">
-    <h2><Icon name="feed"/>{zh?'我的关注':'Following'}</h2>
+    <div><span class="folio">Open Silicon / {publicRevision?'v'+publicRevision:zh?'预览':'Preview'}</span>
+    <h2>{zh?'我的关注':'Following'}</h2></div>
+    <a href="#feeds" class="outline">{zh?'订阅与下载':'Feeds & downloads'} →</a>
     <small id="watch-sync" role="status"></small>
   </div>
-  <p>{zh?'选择项目与主题、对象的事件关系，或同一案例中的技术交集。':'Choose a project and topic, an entry’s role or a combination of technologies.'} {publicRevision
+  <p>{publicRevision
     ? (zh?'偏好仅保存在当前浏览器，中英文共用。':'Preferences stay in this browser and work in both languages.')
     : (zh?'预览时刷新页面会清空选择。':'Preview selections reset on reload.')}</p>
-  <label class="watch-type">{zh?'关注方式':'Follow by'}
+  <div class="watch-layout">
+    <div class="watch-editor">
+    <h3>{zh?'新建关注':'Add a follow'}</h3>
+  <form id="watch-form">
+  <label class="watch-type"><span class="sr-only">{zh?'关注方式':'Follow by'}</span>
     <select id="watch-mode">
-      <option value="legacy">{zh?'项目与主题':'Project and topic'}</option>
+      <option value="legacy">{zh?'项目与主题':'Project & topic'}</option>
       <option value="entity">{zh?'对象与事件关系':'Entry and event role'}</option>
       {evidence.byTarget.size>0 && <option value="uses">{zh?'技术交集':'Technical intersection'}</option>}
     </select>
   </label>
-  <form id="watch-form">
-    <label>{zh?'项目':'Project'}
+    <label><span class="sr-only">{zh?'项目':'Project'}</span>
       <select id="watch-project"><option value="">{zh?'所有项目':'All projects'}</option>
         {projects.map((e)=><option value={e.id}>{e.name[lang]}</option>)}
       </select>
     </label>
-    <label>{zh?'技术分类':'Topic'}
+    <label><span class="sr-only">{zh?'技术分类':'Topic'}</span>
       <select id="watch-topic"><option value="">{zh?'所有分类':'All topics'}</option>
         {Object.entries(topicNames).map(([id,name])=><option value={id}>{name[lang]}</option>)}
       </select>
     </label>
-    <label hidden>{zh?'百科对象':'Wiki entry'}
+    <label hidden><span class="sr-only">{zh?'百科对象':'Wiki entry'}</span>
       <select id="watch-entity"><option value="">{zh?'选择对象':'Choose an entry'}</option>
         {archive.entities.slice().sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)).map(e=>
           <option value={e.id}>{e.name[lang]}</option>)}
       </select>
     </label>
-    <label hidden>{zh?'事件关系':'Event role'}
+    <label hidden><span class="sr-only">{zh?'事件关系':'Event role'}</span>
       <select id="watch-scope">
         <option value="all">{zh?'全部关联':'All links'}</option>
         <option value="primary">{zh?'作为主体':'Main subject'}</option>
@@ -58,8 +63,23 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     <button class="save" disabled type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
   </form>
   <p id="watch-preview" aria-live="polite" hidden></p>
-  <div id="watch-samples"></div>
-  <div id="watch-rules"></div>
+    </div>
+    <aside>
+      {featured.length>0 && <a class="watch-cover" href={href(lang,'wiki/'+featured[0].id)}>
+        <img src={chip} loading="lazy" alt="" width="768" height="512"/>
+        <small>{zh?'精选档案 · AI 概念图':'Featured archive · AI illustration'}</small>
+        <b>{featured[0].name[lang]} ↗</b>
+      </a>}
+      <div class="watch-saved">
+        <h3>{zh?'已关注':'Following'}</h3>
+        <div id="watch-rules"></div>
+      </div>
+    </aside>
+    <div class="watch-results">
+  <div class="watch-stories">
+    <h3>{zh?'匹配动态':'Matching stories'}</h3>
+    <div id="watch-samples"></div>
+  </div>
   <div class="watch-bar">
     <span id="watch-summary" role="status"></span>
     <button id="watch-changes" aria-pressed="false" hidden>{zh?'只看变更':'Changes only'}</button>
@@ -71,45 +91,99 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   </div>
   <ul id="watch-items"></ul>
   <button id="watch-more" hidden>{zh?'显示更多':'Show more'}</button>
+    </div>
+  </div>
 </section>
 <script>
   import { startFollowing } from '../lib/following-ui';
   startFollowing();
 </script>
 <style>
-  section {background: #f3f8f5;border:1px solid #cfdfd6; border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:30px}
+  section {border-top:1px solid var(--line);padding-top:36px;margin-top:48px;min-height:calc(100dvh - 155px);scroll-margin-top:80px}
+  .watch-layout {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:30px 44px;align-items:start}
+  .watch-editor {background:var(--panel);padding:clamp(18px,2.5vw,32px);border-radius:8px}
+  .watch-results {grid-column:1}
+  aside {grid-column:2;grid-row:1/3}
+  .watch-cover {display:flex;flex-direction:column;justify-content:end;gap:9px;position:relative;isolation:isolate;overflow:hidden;background:#1b120c;color:white;padding:24px;min-height:192px;border-radius:8px;font-size:22px}
+  .watch-cover img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.5}
+  .watch-cover small {color:white}
+  .watch-cover:hover {text-decoration:underline}
+  h2 {font-size:clamp(29px,3vw,40px);letter-spacing:-.04em}
+  h3 {margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid var(--ink);font-size:21px}
+  #watch-sync:empty {display:none}
+  @media(max-width:900px) {
+    .watch-layout {display:flex;flex-direction:column;gap:16px}
+    .watch-layout>* {width:100%}
+    aside {order:2}
+    .watch-cover {min-height:140px}
+  }
   h2,.watch-heading,.watch-bar,#watch-rules {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
   .watch-heading {justify-content:space-between}
   small {font:500 12px/1.6 var(--mono);color:var(--green)}
   p {margin:10px 0 20px;color:var(--muted);line-height:1.75;font-size:15px}
   #watch-preview {margin:12px 0 16px;padding-left:12px;border-left:3px solid var(--green);font-size:14px;color:var(--text)}
-.watch-type{display:block;max-width:360px;margin-bottom:15px}
+.watch-type{display:block;min-width:0}
   fieldset{border:0;padding:0;margin:0;grid-column:1/-1;min-width:0}
   fieldset:not([hidden]){display:flex;flex-wrap:wrap;gap:7px}
   legend{font-size:14px;font-weight:650;margin-bottom:8px}
   fieldset label{position:relative;cursor:pointer}
   fieldset input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
-  fieldset span{display:block;padding:8px 10px;line-height:1.4;border:1px solid #a7c8bc;background:white;border-radius:9px;overflow-wrap:anywhere}
+  fieldset span{display:block;min-height:44px;padding:8px 10px;line-height:1.4;border:1px solid var(--line);background:white;border-radius:9px;overflow-wrap:anywhere}
   fieldset :checked+span{background:var(--green);color:white}
-  fieldset :focus-visible+span{outline:3px solid #359571;outline-offset:2px}
-  #watch-samples :global(a){display:block;font-size:14px;font-weight:650;line-height:1.7;color:var(--green);margin:3px 0}
+  fieldset :focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
   #watch-samples :global(a:hover){text-decoration:underline}
   #watch-form:has(fieldset:not([hidden])){grid-template-columns:minmax(0,1fr)}
-  form {display:grid;grid-template-columns:1.4fr 1fr auto;gap:14px;align-items:end}
+  form {display:grid;grid-template-columns:1fr 1.25fr 1fr auto;gap:12px;align-items:end}
   label {min-width:0;font-size:13px;font-weight:700}
-  select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:6px;font-size:14px}
-  button, #watch-rules :global(button) {font-size:13px;font-weight:700;color:var(--green);background:transparent;border:none;cursor:pointer;padding:6px 2px}
+  select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:0;font-size:14px;text-overflow:ellipsis}
+  button, #watch-rules :global(button) {min-height:44px;font-size:13px;font-weight:700;color:var(--green);background:transparent;border:none;cursor:pointer;padding:6px 2px}
   button:hover {text-decoration:underline}
   button:disabled {opacity:.5;cursor:default}
-  button.save {height:44px;padding:0 24px;background:var(--green);color:white;border-radius:8px;font-size:14px}
+  button.save {height:44px;padding:0 18px;background:var(--ink);color:white;border-radius:8px;font-size:14px}
   #watch-rules:not(:empty) {margin-top:18px}
-  #watch-rules :global(button) {border:1px solid #bed6c7;background:white;border-radius:20px;padding:7px 14px;text-align:left;overflow-wrap:anywhere}
+  #watch-rules :global(button) {border:1px solid var(--line);background:white;border-radius:6px;padding:7px 14px;text-align:left;overflow-wrap:anywhere}
   .watch-bar {gap:16px;margin-top:14px;font-size:13px;color:var(--muted)}
   #watch-changes[aria-pressed=true]{background:var(--green);color:white;padding:6px 10px;border-radius:6px}
   #watch-summary {margin-right:auto}
   ul {list-style:none;padding:0;margin:0}
-  ul :global(li){display:flex;align-items:baseline;gap:16px;border-top:1px solid #d6e4db;padding:13px 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+  ul :global(li){display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:13px 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
   ul :global(span){font:500 12px/1.6 var(--mono);color:var(--green);min-width:90px}
   #watch-items :global(.watch-review){color:var(--green);font-weight:700;white-space:nowrap;margin-left:auto;font-size:13px}
-  @media(max-width:680px){form{grid-template-columns:1fr;gap:10px}.watch-bar{gap:12px}#watch-summary{width:100%}ul :global(li){display:grid;gap:3px}}
+  :global(html:has(#following:target) .mast) { position:sticky; top:0; }
+  .watch-heading { gap:10px 24px; }
+  .watch-heading h2 { line-height:1.25; }
+  .watch-heading > div { margin-right:auto; }
+  .watch-heading a { order:2; }
+  .watch-heading small { font-size:12px; }
+  .watch-layout .watch-editor { padding:clamp(20px,2vw,30px); }
+  .watch-editor h3 { margin-bottom:24px; padding-bottom:20px; font-size:22px; }
+  .watch-stories:has(#watch-samples:empty),.watch-saved:has(#watch-rules:empty) { display:none; }
+  .watch-saved { margin-top:28px; }
+  .watch-stories h3 { margin-bottom:0; }
+  #watch-samples :global(a) { font-size:16px; display:grid; grid-template-columns:1fr auto; gap:6px 12px; color:var(--ink); padding:16px 0; font-weight:700; margin:0; border-bottom:1px solid var(--line); }
+  #watch-samples :global(a::after) { content:'↗'; grid-area:1/2/3/3; align-self:center; }
+  #watch-samples :global(small) { grid-column:1; color:var(--mid); font:500 13px/1.5 var(--mono); }
+  #watch-preview { margin-block:18px 0; }
+  .watch-bar { padding-top:8px; border-top:1px solid var(--line); }
+  @media(max-width:1100px) {
+    form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    button.save { justify-self:start; }
+  }
+  @media(max-width:900px) {
+    section { scroll-margin-top:62px; min-height:calc(100dvh - 110px); padding-top:22px; }
+    .watch-layout { gap:26px; }
+    .watch-editor h3 { font-size:20px; }
+    .watch-heading small { font-size:12px; }
+    .watch-bar { gap:12px; }
+    #watch-summary { width:100%; }
+    ul :global(li) { display:grid; gap:3px; }
+  }
+  @media(max-width:400px) {
+    .watch-heading a { order:0; }
+    .watch-editor select { font-size:15px; padding-inline:5px; }
+  }
+  @media(max-width:365px){
+    #watch-form .watch-type, #watch-form label:has(#watch-project), #watch-form label:has(#watch-entity) { grid-column:1/-1; }
+    #watch-form button.save { width:100%; padding:0 8px; }
+  }
 </style>

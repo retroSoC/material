@@ -13,6 +13,8 @@ Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英�
 ## 浏览档案
 
 - [首页](http://127.0.0.1:4321/zh/)展示精选项目、最新报道、流片日程和里程碑。按 `/` 或 `Ctrl+K` 打开搜索框，使用方向键选择、回车打开、Esc 关闭。
+- 在桌面页头展开“探索”，或在手机上打开主菜单，可进入专题、技术全景、地图、统计、来源及订阅页。按 Esc 关闭菜单。精选封面和专题中的 AI 概念图仅作插图，详见[素材说明](docs/credits.md)。
+- [流片目录](http://127.0.0.1:4321/zh/tapeouts/)可勾选最多三个批次进行比较。投稿数只汇总有指标的批次。阶段记录和原始来源可逐项核对。
 - [新闻](http://127.0.0.1:4321/zh/news/)按报道日期排列，[时间线](http://127.0.0.1:4321/zh/timeline/)按发生日期排列。年份、项目、技术、地区、里程碑和排序可组合，并随链接分享。
 - [百科](http://127.0.0.1:4321/zh/wiki/)按项目、组织、人物或技术浏览。开放性表按证据给出设计各层的可用情况和硅验证阶段。点击有出处的状态可以定位原文。
 - 试试[国科大报道的筛选结果](http://127.0.0.1:4321/zh/news/?year=2020&project=ysyx&region=cn)。进入事件和百科后切换语言，再点返回新闻，仍能看到同一组结果。
@@ -75,3 +77,6 @@ Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then
 The [editorial workflow](docs/editorial.md#english-quick-reference) separates translations, human approvals and versioned local releases. Use `pnpm editorial status` to inspect the queue.
 
 Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). Only a verified main push can trigger automatic publication. See [deployment and recovery](docs/pages.md).
+
+
+Use **Explore** on desktop or the main menu on mobile to reach insights, the landscape, atlas, statistics, sources and feeds. Press Esc to close the menu. [Cover illustrations](docs/credits.md) are conceptual. Compare up to three runs in the [directory](http://127.0.0.1:4321/en/tapeouts/). Check stage evidence separately from submission totals.

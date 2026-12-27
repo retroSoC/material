@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react';
-import type { Language, Project } from '../../../schemas/archive';
+import type { Language } from '../../../schemas/archive';
 import { base, href } from '../lib/i18n';
+import chip from '../assets/chip-1536.webp?url';
+import small from '../assets/chip-768.webp?url';
 import Icon from './Icon';
 
 type Props = {
-  projects: Project[];
+  projects: { id: string; name: string; intro: string; labels: string[] }[];
   lang: Language;
 };
 
 export default function Feature({ projects, lang }: Props) {
   const [index, select] = useState(0);
   useEffect(() => {
-    const initial = new URL(location.href).searchParams.get('feature');
-    const found = projects.findIndex((p) => p.id === initial);
-    if (found >= 0) select(found);
+    const restore = () => {
+      const id = new URL(location.href).searchParams.get('feature');
+      select(Math.max(0, projects.findIndex((p) => p.id === id)));
+    };
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
   }, [projects]);
   const item = projects[index];
   function choose(i: number) {
@@ -29,58 +35,66 @@ export default function Feature({ projects, lang }: Props) {
   function move(step: number) {
     choose((index + step + projects.length) % projects.length);
   }
+  const illustrated = index === 0;
   return (
     <section className="feature" data-project={item.id} aria-label={zh ? '精选档案' : 'Featured projects'}>
-      <div className="feature-copy">
-        <div className="eyebrow">
-          <Icon name="layers" size={17} /> {zh ? '精选档案' : 'Featured archive'}
-          <span className="rule" />{' '}
-          <span className="serial">
-            {digits(index + 1)} / {digits(projects.length)}
-          </span>
-        </div>
-        <div aria-live="polite" aria-atomic="true" className="feature-story">
-          <h1>{item.name[lang]}</h1>
-          <p>{item.intro[lang]}</p>
-        </div>
-        <div className="feature-actions">
-          <a className="primary" href={href(lang, 'wiki/' + item.id)}>
-            {zh ? '查看项目' : 'View project'} <Icon name="arrow" size={18} />
-          </a>
-          <a className="secondary" href={href(lang, 'timeline') + '?project=' + item.id}>
-            <Icon name="clock" size={17} /> {zh ? '项目历程' : 'Project timeline'}
-          </a>
-        </div>
+      <img className="cover-art" key={item.id}
+        src={illustrated ? chip : base + '/illustrations/' + item.id + '.svg'}
+        srcSet={illustrated ? small + ' 768w, ' + chip + ' 1536w' : undefined}
+        sizes={illustrated ? '(max-width: 900px) 100vw, 770px' : undefined}
+        width={illustrated ? 1536 : 640} height={illustrated ? 1024 : 422}
+        fetchPriority={illustrated ? 'high' : 'auto'} loading={illustrated ? 'eager' : 'lazy'} alt="" />
+      <div className="feature-label">
+        <b>{zh ? '精选档案' : 'Featured archive'}</b>
+        <span>{illustrated ? (zh ? 'AI 概念图' : 'AI illustration') : (zh ? '概念图' : 'Illustration')}</span>
+        {projects.length > 1 && (
+          <details className="serial interactive"
+            onBlur={e=>{ if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open=false; }}
+            onKeyDown={e=>{
+              if (e.key === 'Escape') {
+                e.currentTarget.open=false;
+                e.currentTarget.querySelector('summary')?.focus();
+              }
+            }}>
+            <summary aria-label={zh?'选择精选项目':'Choose featured project'}>{digits(index + 1)} / {digits(projects.length)}</summary>
+            <div className="indicators">
+              {projects.map((project,i)=>
+                <button key={project.id} type="button" aria-pressed={i===index} onClick={e=>{
+                  const menu=e.currentTarget.closest('details')!;
+                  choose(i);
+                  menu.open=false;
+                  menu.querySelector('summary')?.focus();
+                }}>{digits(i+1)}　{project.name}</button>)}
+            </div>
+          </details>
+        )}
       </div>
-      <div className="artwork">
-        <img
-          key={item.id}
-          src={base + '/illustrations/' + item.id + '.svg'}
-          width="640"
-          height="422"
-          fetchPriority="high"
-          alt={item.name[lang] + (zh ? ' 芯片概念图' : ' chip illustration')}
-        />
+      <div aria-live="polite" aria-atomic="true" className="feature-story">
+        <div className="feature-spec">{item.labels.join('　 /　 ')}</div>
+        <h1>{item.name}</h1>
+        <p>{item.intro}</p>
+      </div>
+      <div className="feature-actions">
+        <a className="primary" href={href(lang, 'wiki/' + item.id)}>
+          {zh ? '阅读档案' : 'Read profile'} <Icon name="arrow" />
+        </a>
+        <a className="secondary" href={href(lang, 'timeline') + '?project=' + item.id}>
+          <Icon name="clock" size={16} /> {zh ? '项目历程' : <span><span className="long">Project </span>Timeline</span>}
+        </a>
       </div>
       {projects.length > 1 && (
-        <div className="switcher">
+        <div className="switcher" onKeyDown={event=>{
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            move(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        }}>
           <button type="button" onClick={() => move(-1)} aria-label={zh ? '上一个项目' : 'Previous project'}>
             <Icon name="prev" size={16} />
           </button>
           <button type="button" onClick={() => move(1)} aria-label={zh ? '下一个项目' : 'Next project'}>
             <Icon name="next" size={16} />
           </button>
-          <div className="indicators">
-            {projects.map((p, i) => (
-              <button
-                type="button"
-                key={p.id}
-                aria-label={p.name[lang]}
-                aria-pressed={index === i}
-                onClick={() => choose(i)}
-              />
-            ))}
-          </div>
         </div>
       )}
     </section>

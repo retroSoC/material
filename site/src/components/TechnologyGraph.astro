@@ -11,51 +11,68 @@ const labels = {
   'implements-isa': zh ? '实现指令集' : 'Implements ISA',
 };
 const {cases, byTarget, runs} = evidence;
-const count = cases.reduce((n,item) => n + item.edges.length,0);
+const groups = [
+  {relation:'uses-tool',label:zh?'全部工具':'All tools'},
+  {relation:'uses-pdk',label:zh?'全部工艺':'All PDKs'},
+  {relation:'implements-isa',label:zh?'全部指令集':'All ISAs'},
+].map(group=>({...group,targets:[...byTarget].filter(([id,items])=>
+  [...items].some(item=>item.edges.some(edge=>edge.target===id && edge.relation===group.relation))
+)})).filter(group=>group.targets.length);
 const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)===i ? event.id : event.id+':'+i);
 ---
-<section class="tech" id="technical-links" hidden={!count} data-pagefind-ignore>
-  <header>
-    <div>
-      <h2>{zh?'技术关系图':'Technology map'} <small>{count}</small></h2>
-      <p>{zh?'选择工具、工艺套件或指令集，反查同一事件、同一版本中同时具备这些关系的案例。':
-        'Select tools, process kits or ISAs. All selected links must appear in the same event and version.'}</p>
-    </div>
-    <label class="chooser">{zh?'选择案例':'Case study'}
-      <select id="tech-case" class="interactive">{cases.map(({version},i)=>
-        <option value={keys[i]}>{version}</option>)}</select>
-    </label>
-  </header>
+<section class="tech" id="technical-links" hidden={!cases.length} data-pagefind-ignore>
   <div class="targets interactive">
-    {[...byTarget].map(([id,items])=><button type="button" data-uses={id} aria-pressed="false">
-      {project(id).name[lang]} <b>{items.size}</b>
-    </button>)}
+    {groups.map(group=><details name="technology-filters">
+      <summary>{group.label}<span></span></summary>
+      <div>
+        {group.targets.map(([id,items])=><button type="button" data-uses={id} data-name={project(id).name[lang]} aria-pressed="false">
+          {project(id).name[lang]} <b>{items.size}</b>
+        </button>)}
+      </div>
+    </details>)}
     <button type="button" data-clear-uses hidden>{zh?'清空':'Clear'}</button>
+    <span class="case-count">{cases.length} {zh?'个案例':'cases'}　/　{byTarget.size} {zh?'个目标':'targets'}</span>
   </div>
   <p role="status" data-match></p>
   <a data-follow-uses href={href(lang,'resources')} hidden>{zh?'预览关注这个技术交集':'Preview a subscription to this intersection'} →</a>
+  <div class="networks">
+    <header>
+      <h2>{zh?'技术关系图':'Technology map'}</h2>
+      <label class="chooser"><span class="sr-only">{zh?'选择案例':'Case study'}</span>
+        <select id="tech-case" class="interactive">{cases.map(({version},i)=>
+          <option value={keys[i]}>{version}</option>)}</select>
+      </label>
+    </header>
   {cases.map(({event:e,edges,version},i)=><div class="network" data-case={keys[i]} hidden={i!==0}>
+    <div class="tech-plot">
     <div class="origin-node">
-      <div>{e.on}{e.end && ' – '+e.end} · {version}</div>
-      <a data-context href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}</a>
-      <a data-context class="context" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>
-      {e.shuttle && runs.has(e.shuttle) && <>
-        <p>{e.summary[lang]}</p>
-        <a data-context class="context" href={href(lang,'tapeouts/'+e.shuttle)}>{runs.get(e.shuttle)!.run.name} ↗</a>
-      </>}
+      <div>{e.on}{e.end && ' – '+e.end}</div>
+      <a data-context href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}<span>{zh?'查看项目':'View project'}　→</span></a>
     </div>
     <ul>{edges.map((link)=>
       <li data-edge={link.target}>
-        <div class="edge"><span>{labels[link.relation]}</span></div>
-        <div class="node"><a data-context href={href(lang,'wiki/'+link.target)}>{project(link.target).name[lang]}</a>
-          {link.citations.map(c=><a class="citation" href={c.url} target="_blank" rel="noopener noreferrer">
-            {c.grade} · {c.name[lang]} ↗
+        <div class="edge" aria-hidden="true"></div>
+        <div class="node"><small>{labels[link.relation]}</small><a data-context href={href(lang,'wiki/'+link.target)}>{project(link.target).name[lang]}</a>
+          {link.citations.map(c=><a class="citation" href={c.url} target="_blank" rel="noopener noreferrer" title={c.grade+' · '+c.name[lang]} aria-label={c.grade+' · '+c.name[lang]}>↗
           </a>)}
         </div>
       </li>)}
     </ul>
+    </div>
+    <div class="case-proof">
+      <h3>{zh?'案例依据':'Case evidence'}</h3>
+      <span>{e.on}{e.end && ' – '+e.end} · {version}</span>
+      <a data-context class="context" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>
+      <p>{e.summary[lang]}</p>
+      {e.shuttle && runs.has(e.shuttle) && <a data-context class="context" href={href(lang,'tapeouts/'+e.shuttle)}>{runs.get(e.shuttle)!.run.name} ↗</a>}
+      <div class="case-sources">
+        {Array.from(new Map(edges.flatMap(link=>link.citations.map(c=>[c.id,c] as const))).values()).map(c=>
+          <a href={c.url} target="_blank" rel="noopener noreferrer"><small>{zh?'原始来源':'Source'} / {c.grade}</small>{c.name[lang]} ↗</a>)}
+      </div>
+    </div>
     <Trace ids={[e.id]} {lang}/>
   </div>)}
+  </div>
 </section>
 <script>
   import { landscapeParams } from '../lib/landscape-nav';
@@ -67,6 +84,18 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     const select = map.querySelector<HTMLSelectElement>('#tech-case')!;
     const clear = map.querySelector<HTMLButtonElement>('[data-clear-uses]')!;
     const buttons = [...map.querySelectorAll<HTMLButtonElement>('[data-uses]')];
+    const groups = [...map.querySelectorAll<HTMLDetailsElement>('.targets details')];
+    function closeChoices(except?:EventTarget | null) {
+      for(const group of groups) if(group.open && !(except instanceof Node && group.contains(except))) group.open=false;
+    }
+    document.addEventListener('click',event=>closeChoices(event.target));
+    document.addEventListener('focusin',event=>closeChoices(event.target));
+    for (const group of groups) group.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && group.open){
+        closeChoices();
+        group.querySelector('summary')!.focus();
+      }
+    });
     const cases = [...map.querySelectorAll<HTMLElement>('[data-case]')].map(node=>({
       node, edges:[...node.querySelectorAll<HTMLElement>('[data-edge]')].map(el=>({target:el.dataset.edge!,el})),
     }));
@@ -93,66 +122,116 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
         const id = button.dataset.uses!;
         const pressed = ids.includes(id);
         button.setAttribute('aria-pressed',String(pressed));
-        button.onclick = () => update(pressed ? ids.filter(v=>v!==id) : [...ids,id]);
+        button.onclick = () => {
+          update(pressed ? ids.filter(v=>v!==id) : [...ids,id]);
+          closeChoices();
+          button.closest('details')!.querySelector('summary')!.focus();
+        };
+      }
+      for(const group of groups) {
+        const selected=[...group.querySelectorAll<HTMLButtonElement>('button[aria-pressed=true]')];
+        group.querySelector('summary span')!.textContent=selected.length?' · '+selected.length:'';
       }
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
         (zh?'部分目标无效或本版已无相关证据，请重新选择。':'Invalid target or evidence unavailable in this edition. Choose again.') :
         results.length ? (zh?'匹配 '+results.length+' 个案例':results.length+(results.length===1?' matching case':' matching cases')) :
         (zh?'本版没有同一案例、同一版本的组合证据。':'No single case and version documents this combination in this edition.');
+      if (filtered && !unavailable) map!.querySelector('[data-match]')!.append(' · '+buttons.filter(b=>ids.includes(b.dataset.uses!)).map(b=>b.dataset.name).join(' + '));
       for (const item of cases) {
         item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;
         for (const {target,el} of item.edges) el.classList.toggle('matched',ids.includes(target));
       }
     }
-    clear.onclick = () => {update([]); buttons[0]?.focus()};
+    clear.onclick = () => {update([]); groups[0]?.querySelector('summary')?.focus()};
     select.addEventListener('change', choose);
     for (const name of ['pageshow','popstate','archivechange']) window.addEventListener(name,choose);
     choose();
   }
 </script>
 <style>
-  .targets{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 8px}
-  .targets button{padding:7px 12px;font-size:13px;font-weight:700;border-radius:20px;background:white;border:1px solid #bad4c8;color:#155849}
-  .targets b{margin-left:5px;font:12px var(--mono)}
-  .targets button[aria-pressed=true]{color:white;background:#126047;border-color:#126047}
-  .targets button:hover,.matched .node{border-color:#16725b;background:#e1f7ea;color:#15493b}
-  .origin-node p{color:#e0eee7;font-weight:400;font-size:13px}
-  .network+.network{border-top:1px solid #c9dfd4;padding-top:20px}
-  [data-follow-uses]:not([hidden]){display:block;margin:10px 0;color:var(--green);font-weight:700;font-size:14px}
-  #technical-links{scroll-margin-top:90px;overflow-wrap:anywhere}
-  .tech{margin:22px 0 30px;background:#f3f7f5;border:1px solid #d4e4dd;border-radius:14px;padding:clamp(16px,2.2vw,28px)}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  h2{font-size:20px;display:flex;align-items:center;gap:9px}
-  small{font:500 13px var(--mono);background:#dbeee5;color:var(--green);border-radius:16px;padding:4px 9px}
-  p{font-size:14px;color:var(--muted);line-height:1.6;max-width:64ch;margin-top:5px}
-  label{display:grid;font-size:12px;font-weight:700;gap:4px;max-width:100%}
-  select{font:inherit;font-size:14px;min-width:0;max-width:100%;padding:10px;border:1px solid #b5cec2;background:white;border-radius:7px}
-  .network:not([hidden]){display:grid;grid-template-columns:36% 1fr;align-items:center;margin-top:18px;padding:8px 0}
-  .origin-node{background:#123d34;color:white;padding:20px;border-radius:10px;display:grid;gap:6px;font-size:18px;font-weight:700}
-  .origin-node div{font:500 12px/1.5 var(--mono);color:#b3e3cd}
-  .context{font-size:13px;color:#ccf7df}
-  a:hover{text-decoration:underline}
-  .origin-node a:hover{color:white}
-  li{display:grid;grid-template-columns:minmax(125px,32%) 1fr;position:relative;padding:4px 0}
-  li:not(:only-child)::before{content:'';position:absolute;left:4%;top:0;bottom:0;border-left:1px solid #60947b}
-  li:first-child::before{top:50%}
-  li:last-child::before{bottom:50%}
-  ul{position:relative}
-  ul::before{content:'';position:absolute;top:50%;width:4%;border-top:1px solid #60947b}
-  .edge{display:flex;align-items:center;justify-content:center;position:relative;margin-left:12%;color:var(--green)}
-  .edge::before{content:'';position:absolute;top:50%;right:0;left:-2%;border-top:1px solid #60947b}
-  .edge::after{content:'';position:absolute;right:0;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid #31775c;border-right:0}
-  .edge span{position:relative;background:#f3f7f5;padding:2px 5px;font-size:12px;font-weight:700}
-  .node{display:grid;padding:8px 14px;gap:3px;border:1px solid #c4d9ce;border-radius:8px;background:white;font-weight:700;overflow-wrap:anywhere}
-  .citation{font-size:12px;color:var(--green);font-weight:500}
-  @media(max-width:720px){
-    label{width:100%}
-    .network:not([hidden]){grid-template-columns:1fr;margin-top:6px}
-    .origin-node{font-size:16px;padding:12px 16px}
-    ul::before{display:none}
-    li{grid-template-columns:max(35%,100px) minmax(0,1fr)}
-    li::before,li:first-child::before{content:'';position:absolute;left:4%;top:0;bottom:0;border-left:1px solid #60947b}
-    .edge span{font-size:11px;max-width:90%;overflow-wrap:normal;line-height:1.35;text-align:center}
-    .node{padding:8px 10px;font-size:14px}
+.tech { margin-bottom:32px; scroll-margin-top:24px; }
+.targets { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:14px; }
+.targets details { position:relative; }
+.targets summary { list-style:none; display:flex; gap:5px; align-items:center; cursor:pointer; padding:8px 14px; min-height:41px; border-radius:6px; border:1px solid var(--line); font-weight:600; }
+.targets summary::after { content:''; width:6px; height:6px; transform:translateY(-2px) rotate(45deg); border:solid currentColor; border-width:0 1px 1px 0; margin-left:16px; }
+.targets summary:has(span:not(:empty)) { background:var(--soft); color:var(--action); }
+.targets details > div { position:absolute; z-index:3; left:0; top:calc(100% + 5px); width:min(310px,85vw); padding:6px; border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 30px #32230b20; background:var(--bg); max-height:55dvh; overflow:auto; }
+.targets details button { display:flex; justify-content:space-between; align-items:center; width:100%; padding:11px; gap:10px; min-height:44px; border-radius:5px; text-align:left; }
+.targets button:is(:hover,[aria-pressed=true]) { color:var(--action); background:var(--soft); }
+.targets button[aria-pressed=true]::before { content:'✓'; }
+.case-count { margin-left:auto; font:500 13px var(--mono); color:var(--mid); }
+[data-match]:not(:empty) { font-size:14px; margin:16px 0 6px; }
+[data-follow-uses], [data-clear-uses] { font-size:14px; color:var(--action); font-weight:700; }
+.networks { position:relative; margin-top:26px; }
+.networks:not(:has(.network:not([hidden]))) { display:none; }
+header { position:absolute; inset:24px auto auto 30px; width:calc((100% - 46px)*.653 - 60px); display:flex; align-items:center; justify-content:space-between; gap:12px; z-index:1; }
+header h2 { font-size:21px; }
+.chooser { min-width:0; width:50%; max-width:248px; }
+.chooser select { width:100%; text-overflow:ellipsis; min-height:41px; font-weight:600; font-size:14px; background:var(--bg); color:var(--ink); border:1px solid #cfc9bc; padding:8px; border-radius:6px; }
+.network { display:grid; grid-template-columns:minmax(0,1.88fr) minmax(0,1fr); align-items:start; gap:0 46px; margin-bottom:30px; }
+.tech-plot { display:grid; grid-template-columns:36% minmax(0,1fr); align-items:center; min-height:400px; padding:86px 36px 30px; border:1px solid var(--border); border-radius:11px; background:radial-gradient(#d8cebe .75px,transparent 1px) 0 0/14px 14px,var(--panel); }
+.network:not([hidden]) ~ .network .tech-plot { padding-top:30px; }
+.origin-node { display:grid; align-content:center; background:#272824; border-radius:9px; color:white; padding:24px; font-weight:750; line-height:1.25; font-size:26px; }
+.origin-node div { color:#ffcca7; font:500 13px var(--mono); margin-bottom:14px; }
+.origin-node span { display:block; font-size:13px; font-weight:600; margin-top:22px; }
+.origin-node a:hover { color:#ffd5aa; }
+ul { position:relative; }
+ul::before { content:''; position:absolute; left:0; top:50%; width:16%; border-top:1px solid var(--spot); }
+li { display:grid; grid-template-columns:32% minmax(0,1fr); position:relative; padding:4px 0; }
+.edge { margin-left:49%; position:relative; border-top:1px solid var(--spot); align-self:center; }
+li:not(:only-child)::before { content:''; position:absolute; left:15.7%; top:0; bottom:0; border-left:1px solid var(--spot); }
+li:first-child::before { top:50%; }
+li:last-child::before { bottom:50%; }
+ul::after { content:''; position:absolute; top:50%; left:15.7%; transform:translate(-50%,-50%); background:var(--spot); border-radius:50%; width:8px; height:8px; }
+.node { display:grid; grid-template-columns:minmax(0,1fr) 24px; gap:2px 6px; padding:9px 16px; min-height:72px; align-content:center; border:1px solid #d2cbba; background:var(--bg); border-radius:7px; font-weight:700; line-height:1.38; font-size:17px; }
+.node small { grid-column:1; font-size:12px; font-weight:500; color:var(--action); }
+.node a:not(.citation) { grid-column:1; }
+.node .citation { grid-column:2; grid-row:1/3; display:grid; place-items:center; font-size:18px; }
+.node .citation+.citation { grid-row:auto; }
+.matched .node { background:var(--soft); border-color:var(--spot); }
+.case-proof h3 { margin:0 0 18px; padding-bottom:12px; border-bottom:1px solid var(--ink); font-size:22px; letter-spacing:-.03em; }
+.case-proof > span,.case-proof small { display:block; font:500 13px/1.6 var(--mono); color:var(--action); }
+.context { display:block; margin:10px 0 14px; font-size:21px; line-height:1.45; font-weight:750; }
+.case-proof p { font-size:15px; color:var(--mid); line-height:1.75; }
+.case-proof p + a { font-size:15px; }
+.case-sources a { display:block; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-weight:700; font-size:15px; }
+.case-sources small { margin-bottom:7px; }
+@media(max-width:950px){
+  .network { grid-template-columns:1fr; gap:22px; }
+  header { left:15px; right:15px; top:16px; width:auto; }
+  .tech-plot { padding:74px 14px 18px; min-height:300px; }
+  .case-proof h3 { font-size:19px; }
+  .case-count { margin:4px 0 0; }
+}
+@media(max-width:600px){
+  .targets { gap:7px; position:relative; }
+  .targets details { position:static; }
+  .targets summary { padding:8px 9px; font-size:13px; min-height:44px; }
+  .targets summary::after { margin-left:2px; }
+  .targets details > div { width:100%; }
+  .case-count { width:100%; }
+  .networks { margin-top:18px; }
+  header h2 { font-size:16px; }
+  .chooser select { font-size:16px; height:44px; }
+  .origin-node { font-size:17px; padding:16px 10px; }
+  .origin-node div { font-size:12px; }
+  .origin-node span { font-size:12px; }
+  li { grid-template-columns:18% minmax(0,1fr); }
+  li:not(:only-child)::before { left:8.8%; }
+  ul::after { left:8.8%; }
+  .node { font-size:14px; padding:8px; grid-template-columns:minmax(0,1fr) 16px; }
+  .node .citation { font-size:16px; }
+}
+  @media(max-width:480px) {
+    .networks header { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; top:12px; }
+    .chooser { width:100%; max-width:none; }
+    .tech-plot { padding-top:96px; }
+    .node { min-height:64px; }
+  }
+  @media(max-width:365px) {
+    .tech-plot { grid-template-columns:38% minmax(0,1fr); }
+    .origin-node { font-size:15px; padding:12px 6px; }
+    .node { padding-inline:6px; }
+    .node .citation { font-size:14px; }
   }
 </style>

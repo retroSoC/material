@@ -1,22 +1,23 @@
 ---
 import type { Report, Language } from '../../../schemas/archive';
 import { source,relatedEvents,project } from '../lib/catalog';
-import { href, formatDate } from '../lib/i18n';
+import { href, formatDate, grades } from '../lib/i18n';
 import Icon from './Icon';
-interface Props { items: Report[]; lang: Language; }
-const { items, lang } = Astro.props;
+interface Props { compact?: boolean; items: Report[]; lang: Language; }
+const { items, lang, compact } = Astro.props;
 ---
-<ul class="report-list">
+<ul class:list={['report-list',{compact}]}>
   {items.map(item => {
     const ref = source(item.source);
     return <li><a href={href(lang,'news/' + item.id)}>
-      <div class="kicker"><span class="category">{project(relatedEvents(item)[0].entity).name[lang]}</span>{formatDate(ref.published,lang)}
+      {compact ? <div class="kicker"><time datetime={ref.published}>{ref.published?.replaceAll('-','.') ?? formatDate(undefined,lang)}</time> / {ref.author}</div> : <div class="kicker"><span class="category">{project(relatedEvents(item)[0].entity).name[lang]}</span>{formatDate(ref.published,lang)}
         {ref.verification === 'pending' && <small class="pending">{lang === 'zh' ? '待复核' : 'Pending'}</small>}
-      </div>
+      </div>}
       <strong>{item.title[lang]}</strong>
-      <p>{item.summary[lang]}</p>
-      <div class="report-source"><span class="report-grade">{ref.grade}</span>{ref.author}</div>
-      <Icon name="arrow" size={19}/>
+      {!compact && <p>{item.summary[lang]}</p>}
+      <div class="report-source"><span class="report-grade">{ref.grade}</span>{compact ? grades[ref.grade][lang] : ref.author}
+        {compact && ref.verification==='pending' && <span class="pending">{lang==='zh'?'待复核':'Pending'}</span>}</div>
+      <Icon name={compact?'external':'arrow'} size={17}/>
     </a></li>;
   })}
 </ul>

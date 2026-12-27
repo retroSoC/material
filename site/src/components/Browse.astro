@@ -1,14 +1,15 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { roles, roleKeys } from '../lib/profiles';
-import { archive,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
+import { archive,featured,events,insights,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
-import { href,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
+import { href,base,grades,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
 import { listing,location,hasPendingEvidence,metadata } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Tracks from './Tracks.astro';
-import Badge from './Badge.astro';
+import Wafer from './Wafer.astro';
+import '../styles/browse.css';
 import HistoryTrails from './HistoryTrails.astro';
 
 const {section,lang}=Astro.props as {section:Section;lang:Language};
@@ -25,10 +26,19 @@ const objects=Object.entries(entityKinds).map(([kind,names])=>({
 const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
 const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
 const grouped=timeline?years.map(y=>({year:y,rows:items.filter(row=>row.date?.startsWith(y))})):[{year:'',rows:items}];
+const title = timeline ? (zh?'开源芯片时间线':'Open silicon timeline') : wiki ? (zh?'开源芯片百科':'Open silicon wiki') : (zh?'开源芯片新闻':'Open silicon news');
+const start=Number(years.at(-1));
+const end=Number(years[0]);
+const periods=timeline && years.length ? Array.from({length:end-start+1},(_,i)=>{
+  const year=String(start+i);
+  const rows=grouped.find(group=>group.year===year)?.rows??[];
+  return {year,total:rows.length, marked:rows.filter(row=>'on' in row.item && row.item.milestone).length};
+}):[];
+const peak=Math.max(1,...periods.map(row=>row.total));
 const descriptions={
-  timeline:zh?'按事件发生时间浏览。日期仅精确到资料所支持的年、月或日。':'Browse by event date, with only the precision supported by the sources.',
-  news:zh?'按原始报道的发布时间排列。未标明发布日期的资料列在最后。':'Ordered by publication date. Undated reports appear last.',
-  wiki:zh?'从项目、人物、组织和技术条目追溯相关事件与原始资料。':'Follow the connections between projects, people, organizations and technologies.',
+  timeline:zh?'按事件发生时间浏览，保留原始资料的日期精度。':'Browse by event date, with only the precision supported by the sources.',
+  news:zh?'按原文发布日期排列，未标明日期的报道列在最后。':'Sorted by date, with undated reports last.',
+  wiki:zh?'查阅项目、人物、组织和技术，追溯事件与资料。':'Follow the connections between projects, people, organizations and technologies.',
 };
 ---
 <style>
@@ -36,92 +46,94 @@ const descriptions={
 .role-options legend{margin-bottom:9px;font-size:13px;font-weight:700;color:var(--muted)}
 .role-options label{position:relative;cursor:pointer}
 .role-options input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.role-options span{display:block;font-size:13px;line-height:1.5;color:var(--green);border:1px solid #bfd7cd;border-radius:18px;padding:6px 12px;font-weight:650}
-.role-options input:checked+span{background:#135842;color:white;border-color:#135842}
-.role-options input:focus-visible+span{outline:3px solid #278463;outline-offset:2px}
+.role-options span{display:block;font-size:13px;line-height:1.5;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:650}
+.role-options input:checked+span{background:var(--ink);color:white;border-color:var(--ink)}
+.role-options input:focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
 .record-meta .role-tag{color:var(--green);font-weight:700}
 .subject-line:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;padding:12px 0 2px;font-weight:650;font-size:14px}
 .subject-line select{margin-left:10px;max-width:195px}
 .subject-wiki{color:var(--green)}
 .invalid-subject{color:#93431b;font-size:14px;margin:14px 0}
-.news-switches{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}
-.coverage :global(section){padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2fr 3fr;gap:24px;overflow-wrap:anywhere}
+.coverage :global(section){padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:14px;overflow-wrap:anywhere}
 .coverage :global(h2){display:block;font-size:18px;line-height:1.5}
 .coverage :global(span){display:block;color:var(--muted);font:500 12px/1.6 var(--mono);margin-bottom:5px}
 .coverage :global(h2 span){color:var(--green);font-weight:700}
-.coverage :global(ul){padding:0;list-style:none;border-left:2px solid #cae2d6;padding-left:20px}
+.coverage :global(ul){padding:0;list-style:none;border-left:2px solid var(--soft);padding-left:20px}
 .coverage :global(li+li){border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
 .coverage :global(li a){font-size:15px;line-height:1.6;font-weight:600}
 .coverage :global(a:hover){color:var(--green);text-decoration:underline}
 @media(max-width:700px){.coverage :global(section){grid-template-columns:1fr;gap:13px}.coverage :global(ul){padding-left:13px}}
-.date-basis{display:inline-flex;gap:3px;border:1px solid var(--border);border-radius:10px;padding:3px;margin:0 0 14px;background:var(--wash)}
-.date-basis label{position:relative}
-.date-basis input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.date-basis span{display:block;padding:7px 13px;border-radius:7px;font-weight:700;font-size:13px;color:var(--text)}
-.date-basis :checked+span{background:var(--green);color:white}
-.date-basis :focus-visible+span{outline:3px solid #39a985;outline-offset:2px}
 .news .record-top{overflow-wrap:anywhere}
 .event-dates{font-size:12px;font-weight:500}
 @media(max-width:480px){
-  .date-basis span{padding:7px 9px}
-  [data-section=news] .results-status{flex-wrap:wrap;row-gap:4px}
-  [data-section=news] [data-count]{flex-basis:100%}
 }
 </style>
 <div class="browse" data-section={section}>
+  <form class="filter-panel" aria-label={zh?'筛选档案':'Filter archive'}>
   <header class="page-heading">
     <div>
-      <h1>{nav[section][lang]}</h1>
+      <span class="folio">{timeline?(zh?'历史档案':'HISTORY'):wiki?(zh?'条目索引':'INDEX'):(zh?'报道':'REPORTS')} / {periods.length?start+' – '+end:items.length}</span>
+      <h1>{timeline?<><span class="regular-title">{title}</span><span class="tracks-title">{zh?'多轨时间线':'Timeline by topic'}</span></>:title}</h1>
       <p data-list-summary>{descriptions[section]}</p>
-      {news&&<p data-group-summary hidden>{zh?'按事件日期排列。每组内按报道日期从新到旧列出，跨事件的报道只计一次。':'Ordered by event date. Each group lists the newest reports first. The total counts each report once.'}</p>}
+      {timeline&&<p class="track-description">{zh?'选择交叉格查看事件，同一事件可出现在多个主题中。':'Select a cell to review events. An event can appear in more than one topic.'}</p>}
+      {news&&<p data-group-summary hidden>{zh?'按事件日期排列，组内最新报道在前。跨事件报道只计一次。':'Sorted by event date, newest reports first in each group. Each report counts once.'}</p>}
     </div>
-    <div class="browse-actions">
-      {news&&<a class="outline" href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅':'Feeds'}</a>}
-      <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
-    </div>
-  </header>
-  {timeline && <HistoryTrails {lang}/>}
-  <form class="filter-panel interactive" aria-label={zh?'筛选档案':'Filter archive'}>
-    {timeline && <fieldset class="track-mode">
+    <div class="view-control interactive">
+    {timeline && <fieldset class="view-switch track-mode">
       <legend class="sr-only">{zh?'时间线视图':'Timeline view'}</legend>
       <label><input type="radio" name="view" value="" checked/><Icon name="clock" size={16}/>{zh?'列表':'List'}</label>
-      <label><input type="radio" name="view" value="tracks"/><Icon name="layers" size={16}/>{zh?'多轨时间线':'Tracks'}</label>
+      <label><input type="radio" name="view" value="tracks"/><Icon name="layers" size={16}/>{zh?'多轨':'Tracks'}</label>
     </fieldset>}
+    {news &&
+      <fieldset class="view-switch date-basis">
+        <legend class="sr-only">{zh?'新闻视图':'News view'}</legend>
+        <label><input type="radio" name="view" value="" checked/><span>{zh?'报道列表':'Reports'}</span></label>
+        <label><input type="radio" name="view" value="events"/><span>{zh?'按事件浏览':'By event'}</span></label>
+      </fieldset>
+    }
+
+      {wiki && <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索条目或别名':'Search entries or aliases'}/></label>}
+    </div>
+  </header>
+  {periods.length>0 && <section class="annual-chart interactive" aria-label={zh?'按起始年统计全部事件':'All events by start year'}>
+    <div>
+      <span>{zh?'按起始年统计全部事件':'All events by start year'}</span>
+      <button type="button" data-select-year>{zh?'全部年份':'All years'} <Icon name="down"/></button>
+      <span data-year-description></span>
+    </div>
+    <div class="histogram">
+      <div class="year-bars">{periods.map(({year,total,marked})=>
+        <button type="button" data-histogram={year} disabled={!total} data-total={total} data-marked={marked}
+          title={year+' · '+total} aria-label={year+' · '+total+(zh?' 条事件':' events')} aria-pressed="false"
+          style={'--height:'+100*total/peak+'%'}><span>{total}</span></button>)}</div>
+      <div class="axis"><span>{start}</span><span>{Math.round((start+end)/2)}</span><span>{end}</span></div>
+    </div>
+  </section>}
+  <div class="filter-tools interactive">
+    <button class="filter-toggle outline" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="filter-dialog"><Icon name="filters"/>{zh?'筛选':'Filters'}<span></span></button>
+    <div class="filter-fields">
     {wiki &&
       <fieldset class="kind-options">
         <legend class="sr-only">{zh?'条目类型':'Entry type'}</legend>
         {[['',zh?'全部':'All'], ...Object.entries(entityKinds).map(([k,value])=>[k,value[lang]])].map(([k,label])=>
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
-    {wiki && <fieldset class="role-options" data-pagefind-ignore>
-      <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
-      <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
-      {roleKeys.map(role=>
-        <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
-    </fieldset>}
-    {news && <div class="news-switches">
-      <fieldset class="date-basis">
-        <legend class="sr-only">{zh?'新闻视图':'News view'}</legend>
-        <label><input type="radio" name="view" value="" checked/><span>{zh?'报道列表':'Reports'}</span></label>
-        <label><input type="radio" name="view" value="events"/><span>{zh?'按事件浏览':'By event'}</span></label>
-      </fieldset>
-      <fieldset class="date-basis">
+    {news && <fieldset class="date-basis">
       <legend class="sr-only">{zh?'年份依据':'Year basis'}</legend>
       <label><input type="radio" name="yearBasis" value="published" checked/><span>{zh?'按报道年':'Publication year'}</span></label>
       <label><input type="radio" name="yearBasis" value="event"/><span>{zh?'按事件年':'Event year'}</span></label>
       </fieldset>
-    </div>}
+    }
     <div class="filter-row">
-      <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>
-      <button class="filter-toggle outline" type="button" aria-expanded="false" aria-controls="filters"><Icon name="filters"/>{zh?'筛选':'Filters'}<span></span></button>
+      {!wiki && <label class="list-query"><Icon name="search" size={17}/><input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'在当前栏目中搜索':'Search this section'} placeholder={zh?'搜索'+nav[section][lang]+'…':'Search '+nav[section][lang].toLowerCase()+'…'}/></label>}
       <div id="filters">
-        <label><span class="sr-only">{zh?'年份':'Year'}</span>
+        <label class="year-choice"><span class="sr-only">{zh?'年份':'Year'}</span>
           <select name="year"><option value="">{zh?'全部年份':'All years'}</option>
             {years.filter(y=>y!=='undated').map(y=><option value={y}>{y}</option>)}
             {years.includes('undated')&&<option value="undated">{zh?'日期未知':'Undated'}</option>}
           </select>
         </label>
-        <label><span class="sr-only">{zh?'项目':'Project'}</span>
+        <label class="entry-choice"><span class="sr-only">{wiki?(zh?'项目':'Project'):(zh?'相关对象':'Wiki entry')}</span>
           <select name="project" aria-label={wiki?(zh?'项目':'Project'):(zh?'百科对象':'Wiki entry')}>
             <option value="">{wiki?(zh?'全部项目':'All projects'):(zh?'全部对象':'All entries')}</option>
             {wiki?projects.map(p=><option value={p.id}>{p.name[lang]}</option>):
@@ -130,12 +142,12 @@ const descriptions={
               </optgroup>)}
           </select>
         </label>
-        <label><span class="sr-only">{zh?'技术分类':'Topic'}</span>
+        <label class="topic-choice"><span class="sr-only">{zh?'技术分类':'Topic'}</span>
           <select name="topic"><option value="">{zh?'全部分类':'All topics'}</option>
             {topics.map(([key,value])=><option value={key}>{value[lang]}</option>)}
           </select>
         </label>
-        <label><span class="sr-only">{zh?'地区':'Region'}</span>
+        <label class="region-choice"><span class="sr-only">{zh?'地区':'Region'}</span>
           <select name="region"><option value="">{zh?'全部地区':'All regions'}</option>
             {places.map(([key,value])=><option value={key}>{value}</option>)}
             {facets.some(f=>f.region==='unknown')&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
@@ -156,6 +168,21 @@ const descriptions={
       <a class="subject-wiki" href={href(lang,'wiki')}>{zh?'查看百科':'Open entry'} ↗</a>
     </div>}
     {!wiki&&<p role="alert" class="invalid-subject" hidden>{zh?'对象已撤回或条件冲突。请重新选择对象或清空筛选。':'Entry unavailable or conflicting filters. Choose an entry again or reset.'}</p>}
+    </div>
+    <dialog id="filter-dialog" class="reader-dialog" aria-labelledby="filter-title">
+      <header><h2 id="filter-title">{zh?'筛选'+nav[section][lang]:'Filter '+nav[section][lang].toLowerCase()}</h2>
+        <button type="button" data-finish aria-label={zh?'关闭':'Close'}><Icon name="close" size={22}/></button></header>
+    {wiki && <fieldset class="role-options" data-pagefind-ignore>
+      <legend>{zh?'按功能筛选 · 同时符合所选项':'Functions · match all selected'}</legend>
+      <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
+      {roleKeys.map(role=>
+        <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
+    </fieldset>}
+      <div class="filter-bottom">
+        <button type="reset" class="outline">{zh?'重置筛选':'Reset filters'}</button>
+        <button type="button" data-finish class="outline">{zh?'查看结果':'Show results'} <Icon name="arrow"/></button>
+      </div>
+    </dialog>
     <div class="active-filters" aria-label={zh?'已选条件':'Selected filters'}></div>
     <div class="results-status">
       <span aria-live="polite" data-count></span>
@@ -164,8 +191,16 @@ const descriptions={
         <select name="order"><option value="">{zh?'最新在前':'Newest first'}</option><option value="oldest">{zh?'最早在前':'Oldest first'}</option></select>
       </label>}
     </div>
+    <div class="browse-actions">
+      {news&&<a class="outline" title={zh?'订阅':'Feeds'} href={href(lang,'resources')}><Icon name="feed" size={16}/><span>{zh?'订阅':'Feeds'}</span></a>}
+      <button data-share title={zh?'复制链接':'Copy link'} type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+    </div>
+  </div>
   </form>
   {timeline && <Tracks {lang} {years} {topics}/>}
+  <div class="browse-layout">
+  {timeline && <HistoryTrails {lang}/>}
+  <div class="browse-body">
   {news&&<div class="coverage" hidden></div>}
   <div class:list={['directory',section]}>
     {timeline&&<aside class="years interactive">
@@ -183,15 +218,20 @@ const descriptions={
             links:linked.map(e=>({id:e.id,on:e.on,end:e.end,title:e.title[lang],text:metadata(item,e).text}))}:undefined;
           return <li data-story={story&&JSON.stringify(story)} data-entry={id} data-filter={JSON.stringify(meta)} data-date={date??''}>
             <a class="record" id={'entry-'+id} href={url} data-project={'name' in item?item.id:linked[0]?.entity}>
-              {wiki && <div class="record-icon"><Badge id={id}/><span>{label}</span><Icon name="external" size={17}/></div>}
-              {timeline && 'on' in item && <div class="event-date"><EventDate on={item.on} end={item.end} {lang} timeline/></div>}
-              <div class="record-copy">
-                {!wiki && <div class="record-top">
-                  {news?<><time datetime={date}>{date?(zh?'报道 · ':'Published · ')+date:label}</time>
-                    <span class="event-dates">{zh?'事件 · ':'Event · '}{[...new Set(linked.map(e=>e.on+(e.end?' – '+e.end:'')))].join(' / ')}</span>
-                    <span>{ref.author}</span></>:
-                    <><span class="tag">{label}</span><span>{project(linked[0].entity).name[lang]}</span></>}
-                  {timeline&&linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
+              {wiki && featured.some(p=>p.id===id) && <div class="entry-plate">
+                <img src={base+'/illustrations/'+id+'.svg'} width="640" height="422" alt=""/>
+                <small>{zh?'概念图':'Illustration'}</small>
+              </div>}
+              {wiki && <div class="record-icon"><span>{label}</span><Icon name="external" size={17}/></div>}
+              {timeline && 'on' in item && <div class="event-date"><EventDate on={item.on} end={item.end} {lang} timeline compact/></div>}
+              {timeline ? <>
+                <strong>{title} {hasPendingEvidence(item)&&<span class="pending">{zh?'待核实':'Pending'}</span>}</strong>
+                <span class="tag">{label}</span>
+              </> : <div class="record-copy">
+                {news && <div class="record-top">
+                  <time datetime={date}><span class="sr-only">{zh?'报道日期':'Published'}</span>{date?.replaceAll('-','.')??label}</time>
+                  <span class="news-author">{ref.author}</span>
+                  <span class="event-dates">{zh?'事件 · ':'Event · '}{[...new Set(linked.map(e=>e.on+(e.end?' – '+e.end:'')))].join(' / ')}</span>
                 </div>}
                 <strong>{title}</strong>
                 <p>{description}</p>
@@ -199,14 +239,26 @@ const descriptions={
                   {wiki && profiles.byEntity.get(id)?.map(role=><span class="role-tag">{roles[role][lang]}</span>)}
                   {wiki ? <><Icon name="clock" size={14}/>{linked.length} {zh?'个事件':linked.length===1?'event':'events'}</>:
                     <><span class="grade">{ref.grade}</span>
-                    {news&&<span>{project(linked[0].entity).name[lang]}</span>}
-                    {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}</>}
+                    {news&&<><span>{grades[ref.grade][lang]}</span>
+                      <span>{linked.length} {zh?'个关联事件':linked.length===1?'linked event':'linked events'}</span>
+                      <span class="meta-extra">{project(linked[0].entity).name[lang]}</span></>}
+                    </>}
                   {hasPendingEvidence(item)&&<span class="pending">{zh?'待核实':'Pending'}</span>}
-                  {[...new Set(linked.flatMap(e=>e.topics??[]))].slice(0,2).map(topic=><span>{topicNames[topic][lang]}</span>)}
+                  {[...new Set(linked.flatMap(e=>e.topics??[]))].slice(0,2).map(topic=><span class="meta-extra">{topicNames[topic][lang]}</span>)}
                 </div>
-              </div>
+              </div>}
               {!wiki && <Icon name="arrow" size={19}/>}
             </a>
+            {timeline && <details class="event-abstract">
+              <summary aria-label={(zh?'摘要 · ':'Summary · ')+title}><Icon name="down" size={16}/></summary>
+              <p>{description}</p>
+              <div class="record-meta">
+                <span class="grade">{ref.grade}</span><span>{project(linked[0].entity).name[lang]}</span>
+                {linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
+                {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}
+                {linked[0].topics?.map(topic=><span>{topicNames[topic][lang]}</span>)}
+              </div>
+            </details>}
           </li>
         })}</ul>
       </section>)}
@@ -218,4 +270,19 @@ const descriptions={
     <p>{zh?'请换个关键词，或减少筛选条件。':'Try another term or remove a filter.'}</p>
     <button type="button" class="outline" data-clear>{zh?'显示全部':'Show all'}</button>
   </section>
+  </div>
+  {news && <aside class="news-rail">
+    <div class="group-count" hidden>
+      <span class="folio">{zh?'多篇报道':'Multiple reports'}</span>
+      <b></b>{zh?'个事件':' events'}
+      <p>{zh?'每个事件均有两篇或以上报道。跨事件的报道只计一次。':'Each has two or more reports. The report total counts each story once.'}</p>
+    </div>
+    {insights.length>0 && <a class="issue-pick" href={href(lang,'insights/'+insights[0].id)}>
+      <Wafer {lang} compact/><span class="folio">{zh?'专题精选':'Insight'}</span>{insights[0].title[lang]}
+    </a>}
+    <div class="section-heading"><h2>{zh?'里程碑':'Milestones'}</h2><a class="more" href={href(lang,'timeline')+'?milestone=1'}>{zh?'时间线':'Timeline'} →</a></div>
+    {events.filter(e=>e.milestone).slice(0,4).map(event=>
+      <a class="recent-event" href={href(lang,'events/'+event.id)}><EventDate {lang} compact on={event.on} end={event.end}/>{event.title[lang]}<Icon name="arrow" size={16}/></a>)}
+  </aside>}
+  </div>
 </div>

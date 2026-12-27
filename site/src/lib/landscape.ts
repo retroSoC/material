@@ -25,6 +25,9 @@ export function landscape(data: Archive, functions:ReadonlyMap<string,readonly s
       roles: functions.get(project.id)??[],
       topics: topics.length ? topics : ['unclassified'],
       layers: layers.map(l => l.layer),
+      // Only the event subject can claim the cited PDK. Peers share no implied process.
+      pdks: [...new Set(events.filter(e=>e.entity===project.id).flatMap(e=>
+        (e.technologyLinks??[]).filter(edge=>edge.relation==='uses-pdk').map(edge=>edge.target)))],
       stage: project.disclosure?.silicon?.stage ?? 'unknown',
       related: peers.size > 0,
       text: fold([project.id, ...Object.values(project.name), ...project.aliases,
@@ -42,6 +45,7 @@ export function inLandscape(meta: LandscapeMeta, params: URLSearchParams) {
   const stage = params.get('stage');
   return roleMatch(meta.roles??[],params.get('role')??'') && (!topic || meta.topics.includes(topic)) &&
     (!layer || (layer === 'unknown' ? !meta.layers.length : meta.layers.some(key => key === layer))) &&
+    (!params.get('pdk') || meta.pdks.includes(params.get('pdk')!)) &&
     (!stage || stage === meta.stage) &&
     (params.get('linked') !== '1' || meta.related) &&
     fold(params.get('q') ?? '').split(/\s+/).every(word => meta.text.includes(word));

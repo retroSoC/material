@@ -15,6 +15,7 @@ const definitions=layers.map(key=>{
   return {name:layerNames[key][lang],value:claim&&accessNames[claim.access][lang],ref:claim?.source};
 });
 definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
+definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 ---
 <section class="disclosure">
   <div class:list={['section-heading',{'repo-title':!!repo}]}>

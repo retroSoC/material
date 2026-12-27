@@ -19,7 +19,7 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
       url: row.url,
       name: row.title,
       kind: row.section,
-      info: row.label,
+      info: 'on' in row.item ? [row.label, [row.date,row.item.end].filter(Boolean).join(' – ')].join(' · ') : row.label,
       terms: fold(row.meta.text + ' ' + (section === 'wiki' ? (bodies.get(row.id + '/' + lang) ?? '') : '')),
       aliases: 'name' in row.item ? row.item.aliases.map(fold) : [],
     })),

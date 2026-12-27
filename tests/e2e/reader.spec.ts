@@ -14,6 +14,7 @@ test('keep a shareable news selection through an event, a project, and a languag
   await page.locator('[name=project]').selectOption('ysyx');
   await page.locator('[name=topic]').selectOption('processor');
   await page.locator('[name=region]').selectOption('cn');
+  await page.locator('.filter-bottom [data-finish]').click();
   const chosen = page.locator('[data-entry="ysyx-news"] .record');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
   await expect(chosen.locator('time')).toHaveAttribute('datetime', '2020-07-28');
@@ -75,6 +76,7 @@ test('timeline grouping, ascending dates, milestone selection and filter reset',
   await filters(page);
   await page.locator('[name=milestone]').check();
   await page.locator('[name=project]').selectOption('tiny-tapeout');
+  await page.locator('.filter-bottom [data-finish]').click();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
   await page.locator('.language').click();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);

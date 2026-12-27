@@ -1,4 +1,8 @@
 const paths = {
+  menu: 'M3 8h18M3 16h18',
+  down: 'M6 9l6 6 6-6',
+  stats: 'M4 20V9m8 11V4m8 16v-7',
+  rss: 'M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M5 18a1 1 0 1 1 0 2 1 1 0 0 1 0-2',
   search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
   filters: 'M3 6h6m4 0h8M3 18h10m4 0h4M11 4v4m4 8v4M3 12h2m4 0h12M7 10v4',
   calendar: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2',

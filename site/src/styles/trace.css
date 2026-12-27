@@ -1,10 +1,10 @@
-.trace { grid-column:1/-1; min-width:0; margin:16px 0; border:1px solid #c5ddd1; border-radius:10px; background:#f5faf7; color:var(--ink); font-size:14px; overflow-wrap:anywhere }
+.trace { grid-column:1/-1; min-width:0; margin:16px 0; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); font-size:14px; overflow-wrap:anywhere }
 .trace > summary { cursor:pointer; padding:12px 16px; color:var(--green); font-weight:750 }
-.trace > summary small { margin-left:10px; font:500 12px var(--mono); background:#deefe6; padding:2px 7px; border-radius:6px }
+.trace > summary small { margin-left:10px; font:500 12px var(--mono); background:var(--soft); padding:2px 7px; border-radius:6px }
 .trace-body { margin:0 14px 14px; line-height:1.55 }
 .trace-body h3 { font-size:15px; margin:18px 0 8px }
 .trace-body > div { background:white; padding:12px 14px; border:1px solid var(--line); margin-top:6px; border-radius:8px }
-.trace-body .trace-window { border-left:3px solid #299271; font-weight:700 }
+.trace-body .trace-window { border-left:3px solid var(--spot); font-weight:700 }
 .trace-body small { display:block; font-size:12px; color:var(--muted); line-height:1.6; margin-top:4px }
 .trace-body a { color:var(--green); font-weight:700; text-decoration:underline; text-underline-offset:3px }
 .trace-body p { margin:4px 0; color:var(--text); font-size:14px; font-weight:450 }

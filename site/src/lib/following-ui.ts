@@ -130,7 +130,10 @@ export function startFollowing() {
       for (const row of rows.slice(0,2)){
         const example=document.createElement('a');
         example.href=href(lang,row.path+'/'+row.id);
-        example.textContent=row.title+' ↗';
+        const byline=document.createElement('small');
+        const type=row.path==='news'?(zh?'报道':'Report'):(zh?'事件':'Event');
+        byline.textContent=(row.date || (zh?'未标日期':'Undated'))+'　/　'+type;
+        example.append(byline,row.title);
         samples.append(example);
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));

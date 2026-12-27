@@ -6,6 +6,12 @@ The [repository license](../LICENSE) is Apache 2.0. The sample implementation an
 
 The Chinese and English summaries are original editorial drafts based on the linked sources and [the archived material](https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md). Third-party pages, posts, marks and linked media retain their own terms. No third-party post HTML, external images or tracking widgets are served. No separate content license is assigned by this preview.
 
+## Cover illustrations · 封面插图
+
+The supplied Open Silicon A design kit includes two AI illustrations. Local WebP renditions in `site/src/assets/` preserve the 3:2 aspect ratio at 768 and 1536 pixels wide. The featured archive uses `cover-chip.png` (chip) and the insights covers use `cover-wafer.png` (wafer). Both are conceptual artwork. Neither documents a specific device, layout, process or fabrication result.
+
+方案 A 资源包提供的两幅 AI 概念图分别用于首页精选档案（芯片）和专题封面（晶圆）。站点使用等比例压缩的本地图像，不作为实物、版图、工艺或制造结果的证据。
+
 ## Evidence
 
 - [Tiny Tapeout submission report](https://tinytapeout.com/news/tt01-launch/) gives the opening, deadline, number of submissions, fabrication process and report date.

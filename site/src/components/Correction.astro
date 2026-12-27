@@ -2,13 +2,17 @@
 import type { Language } from '../../../schemas/archive';
 import { source } from '../lib/catalog';
 import { published, publicRevision } from '../lib/edition';
-const { lang, id, group, refs } = Astro.props as { lang:Language; id:string; group:string; refs:string[] };
+const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:string; group:string; refs:string[]; title:string };
 const zh = lang === 'zh';
 ---
 <details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-edition={publicRevision}>
   <summary>{zh?'建议更正':'Suggest a correction'}</summary>
-  <p>{zh?'先在本机生成双语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。':'Draft locally in both languages. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
+  <dialog class="reader-dialog" aria-labelledby="correction-title" open>
+    <header><h2 id="correction-title">{zh?'建议更正':'Suggest a correction'}</h2>
+      <button type="button" class="interactive" aria-label={zh?'关闭':'Close'}>×</button>
+    </header>
   <small class="correction-id">{id} · {published ? 'v' + publicRevision : zh?'预览':'Preview'}</small>
+  <h3>{title}</h3>
   <form>
     <label>{zh?'原出处':'Original source'}
       <select id="correct-source" required>
@@ -19,12 +23,16 @@ const zh = lang === 'zh';
       {zh?'打开原出处核对':'Check the original source'} ↗
     </a>
     <label>{zh?'建议如何修改？':'What should change?'}
-      <textarea id="correct-note" rows="3" required maxlength="1200"></textarea>
+      <textarea id="correct-note" rows="3" placeholder={zh?'请说明具体字段和更正理由。':'Describe the field and why it needs updating.'} required maxlength="1200"></textarea>
     </label>
     <label>{zh?'新证据链接':'Evidence URL'}
       <input id="correct-url" type="url" placeholder="https://" required maxlength="2048" />
     </label>
-    <button type="submit" class="outline">{zh?'生成草稿':'Create draft'}</button>
+  <p>{zh?'先在本机生成双语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。':'Draft locally in both languages. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
+    <div class="draft-actions">
+      <small>{zh?'尚未提交':'Not submitted'}</small>
+      <button type="submit" class="outline">{zh?'生成草稿':'Create draft'}　→</button>
+    </div>
   </form>
   <p role="status" id="correct-status"></p>
   <div id="correct-result" hidden>
@@ -36,6 +44,7 @@ const zh = lang === 'zh';
       </a>
     </div>}
   </div>
+  </dialog>
 </details>
 <script>
   import { base } from '../lib/i18n';
@@ -51,8 +60,28 @@ const zh = lang === 'zh';
   const selector = form.querySelector<HTMLSelectElement>('select')!;
   const originalLink = form.querySelector<HTMLAnchorElement>('#correct-original')!;
   const syncSource = () => { originalLink.href = selector.value; };
-  if (location.hash === '#correction') box.open = true;
-  window.addEventListener('hashchange', () => { if (location.hash === '#correction') box.open = true; });
+  const dialog=box.querySelector('dialog')!;
+  // Render inline within native details without scripts. Upgrade the same form in place.
+  dialog.removeAttribute('open');
+  dialog.querySelector('header button')!.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{
+    box.open=false;
+    if (location.hash==='#correction') {
+      history.replaceState(null,'',location.pathname+location.search);
+      window.dispatchEvent(new Event('archivechange'));
+    }
+    box.querySelector('summary')!.focus({preventScroll:true});
+  });
+  box.addEventListener('toggle',()=>{
+    if (box.open && !dialog.open) dialog.showModal();
+    else if (!box.open && dialog.open) dialog.close();
+  });
+  function followAnchor() {
+    if (location.hash==='#correction') box.open=true;
+    else if(dialog.open) dialog.close();
+  }
+  followAnchor();
+  window.addEventListener('hashchange',followAnchor);
   selector.addEventListener('change', syncSource);
   window.addEventListener('pageshow', syncSource);
   form.addEventListener('input', reset);
@@ -110,14 +139,26 @@ const zh = lang === 'zh';
   });
 </script>
 <style>
-  details{margin-top:26px;border:1px solid var(--line);border-radius:10px;background:#f6f9f7;padding:16px;overflow-wrap:anywhere;min-width:0}
+  details{margin-top:26px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;overflow-wrap:anywhere;min-width:0}
   summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--green)}
   p{font-size:13px;color:var(--muted);margin:12px 0;line-height:1.65}
   p:empty{display:none}
-  label{display:block;font-size:13px;font-weight:700;margin:14px 0}
-  select,input,textarea{display:block;min-width:0;width:100%;background:white;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px;font-weight:400;line-height:1.6;margin-top:6px}
+  label{display:block;font-size:13px;font-weight:650;color:var(--mid);margin:15px 0 10px}
+  select,input,textarea{display:block;min-width:0;width:100%;background:var(--bg);padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);font-size:15px;font-weight:450;line-height:1.6;margin-top:6px}
   textarea{resize:vertical}
   .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-  .correction-id{font:500 12px/1.5 var(--mono);color:var(--muted)}
+  .draft-actions {display:flex;gap:12px;align-items:center;color:var(--mid)}
+  .correction-id::before {content:'';display:inline-block;width:8px;height:8px;background:var(--spot);margin-right:10px}
+  .correction-id{font:500 12px/1.5 var(--mono);color:var(--action)}
   a{color:var(--green);font-size:13px;font-weight:700;text-decoration:underline}
+  dialog:where(:not(:modal)){position:static;max-height:none;width:100%;padding:0;box-shadow:none;border:none}
+  h3 {margin:12px 0 4px;font-size:17px}
+  dialog header button{font-size:25px;margin-right:-10px}
+  dialog header button:focus-visible{outline-offset:-3px}
+  form p{padding:15px; margin:16px 0;background:#f5eddf;border-radius:6px}
+  form button{background:var(--ink);color:white;margin-left:auto;min-height:44px}
+  select,input{min-height:44px}
+  #correction dialog:modal { margin:clamp(28px,12dvh,116px) auto 0; max-height:85dvh; }
+  @media(max-width:680px){ #correction dialog:modal {margin-top:3.3dvh;max-height:93dvh} }
+  #correct-result{margin-top:16px}
 </style>

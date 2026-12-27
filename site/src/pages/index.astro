@@ -1,5 +1,9 @@
 ---
-import { href } from '../lib/i18n';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+import '../styles/fallback.css';
+import { base, href } from '../lib/i18n';
 import { published, publicOrigin } from '../lib/edition';
 ---
 <!doctype html>
@@ -12,7 +16,18 @@ import { published, publicOrigin } from '../lib/edition';
       {(['zh','en'] as const).map(locale=><link rel="alternate" hreflang={locale} href={publicOrigin+href(locale)}/>)}
     </> : <meta name="robots" content="noindex,nofollow"/>}
     <meta http-equiv="refresh" content={'0; url=' + href('zh')}/>
+    <link rel="icon" href={base+'/mark.svg'}/>
     <title>Open Silicon</title>
   </head>
-  <body><a href={href('zh')}>中文</a> · <a href={href('en')} lang="en">English</a></body>
+  <body>
+    <main class="wrap">
+      <header><img src={base+'/mark.svg'} width="34" height="34" alt=""/>Open Silicon</header>
+      <small>■ OPEN SILICON　 /　 LANGUAGE</small>
+      <h1><span lang="zh">正在前往中文首页</span><span lang="en">Opening the Chinese homepage</span></h1>
+      <p lang="zh">如果浏览器没有自动跳转，请选择语言继续。</p>
+      <p lang="en">Choose a language if you are not redirected.</p>
+      <div><a href={href('zh')} hreflang="zh">中文</a><a href={href('en')} hreflang="en">English</a></div>
+    </main>
+    <script is:inline>if (navigator.language.startsWith('en')) document.documentElement.lang='en';</script>
+  </body>
 </html>

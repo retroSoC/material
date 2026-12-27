@@ -2,7 +2,10 @@ import { expect,test } from '@playwright/test';
 
 test('combine Wiki roles, follow a design and return to the same bilingual selection',async({page})=>{
   await page.goto('zh/wiki/');
+  await page.locator('.filter-toggle').press('Enter');
   for (const id of ['ip','soc']) await page.locator('input[name=role][value='+id+']').press('Space');
+  await page.locator('.filter-bottom [data-finish]').press('Enter');
+  await expect(page.locator('[data-filter-name=role]')).toHaveCount(2);
   const visible=page.locator('[data-entry]:visible');
   await expect(visible).toHaveCount(1);
   await expect(visible).toHaveAttribute('data-entry','tinyqv');

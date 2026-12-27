@@ -91,19 +91,18 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     ['related',/^(?:how many events list (.+?) as a participant|in how many events is (.+?) a related participant|(.+?)\s*(?:作为关联对象有多少个事件|参与了多少个非主体事件))$/],
     ['all',/^(?:how many events involve (.+?)|与\s*(.+?)\s*相关的事件有多少个)$/],
   ] as const;
+  // Preserve hyphens before candidate lookup, including when one member
+  // of a name/ID collision has been withdrawn from this edition.
+  const literal=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+  const input=literal(question).replace(/[?.!。！]+$/u,'').trim();
   for (const [scope,pattern] of patterns) {
-    const name=q.match(pattern)?.slice(1).find(Boolean)?.trim();
-    if (!name) continue;
-    // Search aliases can name a team's chips or a technology used by a
-    // project. They must never silently subscribe a reader to the whole team.
-    const entries=db.data.entities.filter(p=>[p.id,...Object.values(p.name)].some(s=>normalize(s)===name));
-    const named=entries.filter(p=>Object.values(p.name).some(label=>normalize(label)===name));
-    // Normalization removes punctuation. "Tiny Tapeout" names the platform,
-    // while the literal ID "tiny-tapeout" selects its first shuttle entry.
-    const raw=question.normalize('NFKC').toLowerCase().split(/[^a-z0-9-]+/);
-    const literal=entries.filter(p=>raw.includes(p.id) && normalize(p.id)===name);
-    const subject=entries.length===1 ? entries[0] : literal.length===1 ? literal[0] :
-      named.length===1 ? named[0] : undefined;
+    const name=input.match(pattern)?.slice(1).find(Boolean)?.trim();
+    if (!name) {
+      if (pattern.test(q)) return unsure();
+      continue;
+    }
+    const entries=db.data.entities.filter(p=>[p.id,...Object.values(p.name)].some(s=>literal(s)===name));
+    const subject=entries.length===1 ? entries[0] : undefined;
     if (!subject) return unsure();
     const entity=subject.id;
     const matching=db.data.events.filter(e=>db.matches(db.entries.get(e.id)!,{entity,scope}))

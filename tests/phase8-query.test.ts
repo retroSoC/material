@@ -64,6 +64,16 @@ test('v82 object filters, evidence, questions, supplementary file integrity', {t
     for(const [label,id,total] of [['Tiny Tapeout','tiny-platform',92],['tiny-tapeout','tiny-tapeout',2],['Tiny Tapeout 01','tiny-tapeout',2]] as const)
       for (const q of ['How many events involve '+label+'?','与 '+label+' 相关的事件有多少个？'])
         expect(engine.ask(q,'en'),q).toMatchObject({subject:{entity:id,scope:'all'},total});
+    for(const [id,label] of [['tiny-tapeout','tiny-tapeout'],['tiny-platform','Tiny Tapeout']]) {
+      // Remove the named entry and its events. Its surviving near-name
+      // must not acquire a claim, candidate or follow link.
+      const entities=data.entities.filter(p=>p.id!==id);
+      const events=data.events.filter(e=>e.entity!==id && !e.related?.includes(id));
+      const news=data.news.filter(n=>n.events.every(i=>events.some(e=>e.id===i)));
+      const retired=buildEngine({...snapshot,subjects:undefined,data:{...data,entities,events,news}});
+      for(const q of ['How many events involve '+label+'?','与 '+label+' 相关的事件有多少个？'])
+        expect(retired.ask(q,'en'),q).toMatchObject({status:'insufficient',claims:[],candidates:[]});
+    }
     for(const name of ['SimProc','tinyCGRA','PCS Lite','CV32E40X','TT10']){
       for(const question of ['How many events involve '+name+'?','与 '+name+' 相关的事件有多少个？'])
         expect(engine.ask(question,'en'),question).toMatchObject({status:'insufficient',claims:[]});

@@ -1,16 +1,16 @@
 {
   "batch": "tt01",
-  "base": 85,
+  "base": 86,
   "versions": {
     "facts": "ac040098f220ac46f0e1cdf608152f6407e0b877c076f005816cd49c314b1d5b",
     "zh": "6d1a911f485fe4d1aac9fb7e01c05068725fc3bfd9084d868234540152c073c4",
     "en": "a45edaff33791e4e7f64a9645c7f06d132c449303ab7cc6a9839cd9baff86e45",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "677bbf0746795d7e3d2e42bb3c3e29b890c094bca02a5e151d0a8b31363f9578"
+    "ui": "819e0fa002923ffd5d8a04a17ee50d7b8735b5468de93bb1f396afb8f47238d6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:10:53.642Z",
+  "reviewedAt": "2026-12-27T01:16:58.500Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -35,5 +35,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 69–71 修正 677bbf07。核对 TT01 原文和批次表、日期与数量，复测 Tiny Tapeout 名称和首批 ID、别名与主体边界、工艺限定、无效功能过滤及双语桌面手机界面。保留原有事实记录。"
+  "reason": "受托复核 69–71 · 819e0fa0。对照 TT01 来源与批次表，双语日期、数量和技术关系均一致。核对平台和首批条目的名称与 ID，分别撤回任一方时均不替换为另一对象。桌面与手机模拟已复查。"
 }

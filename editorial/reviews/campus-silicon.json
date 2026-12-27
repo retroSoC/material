@@ -1,16 +1,16 @@
 {
   "batch": "campus-silicon",
-  "base": 67,
+  "base": 88,
   "versions": {
-    "facts": "101cc32c9f39ff455b833e85861578ca6177965c8023a01f37b8e421a1e34e41",
-    "zh": "0489877934b4a491d045b8a9e0a2f82b9d44ee43d4820fcd8c05aec763d0da0e",
-    "en": "3f9f47a6a638d0e9d965384c47eea356604464256baab9e836aed688aa2a2376",
+    "facts": "3edbf3f066088546cb86101390b6a02845fbc013850d66b8ed068e1ba048793c",
+    "zh": "45ab6f2183b809ca5d8d15076d09ffe7dbc729ff239b982907f9e787879cbbad",
+    "en": "f6f475049cce4360558a6bf59c9bc39e7361d9117bc896a776d99c105a8673cf",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
+    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T16:48:50.105Z",
+  "reviewedAt": "2026-12-27T01:51:27.687Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -159,7 +159,19 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 62–65 · 048226456d。核对DTU 课程芯片所用工艺与流程、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
+  "reason": "受托复核 72–75 · d0156a5147。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
 }

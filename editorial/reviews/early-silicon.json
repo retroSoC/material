@@ -1,16 +1,16 @@
 {
   "batch": "early-silicon",
-  "base": 0,
+  "base": 1,
   "versions": {
-    "facts": "998150cf9ebb690fac99c6c62b2924ed8d70f10793363990ab84597bad9e07d1",
-    "zh": "5c7433da7494a049f97b8b4f02dc159bbfadf730a5db252079d9061463f9a6f5",
-    "en": "109902a9cd426b30e1e40dad4b080d61bed433bd39377ad64594163c48effa03",
+    "facts": "7946d4a6087a858f1424a77f5eb73c0d312ffbfd1814850c4e51fd0446ca6fb7",
+    "zh": "7f11abafb0b4ba938580f2d1d2e1773868d34576160aad07f9612d15acc47eb6",
+    "en": "5308ed6fe28b3ff59a2673e83f9a3793340b3ee4bf09123ca566ec5b43c8a9c0",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
-  "editor": "maksyuki",
-  "reviewedAt": "2026-12-24T12:37:48Z",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-27T01:42:01.513Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -41,5 +41,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+  "reason": "受托复核 72–75 · 72d5901e92。核对 magic-start 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

@@ -1,13 +1,13 @@
 # Curated navigation and case notes. Original IDs and signed source records remain authoritative.
 roles:
   pdk: [sky130, gf180mcu, sg13g2, ics55]
-  eda: [openlane, librelane, yosys, openroad, magic, xschem, ngspice, ghdl, verilator, coriolis, chateda, autochip-flow, analogcoder]
-  ip: [leon, xiangshan, shakti-iris, tinyqv, chip-chat, openrisc, sg13-pll]
-  soc: [tinyqv, dtu-teaching, greyhound, basilisk]
-  shuttle: [tiny-platform, open-mpw, wafer-space]
-  analog: [sg13g2, xschem, ngspice, sg13-pll, analogcoder, tt-sdr]
-  hdl: [spade, ghdl, verilator, rtllm, autochip-flow, openllm-rtl]
-  ai: [chip-chat, rtllm, openllm-rtl, analogcoder, autochip-flow, chateda]
+  eda: [openlane, librelane, yosys, openroad, magic, xschem, ngspice, ghdl, verilator, coriolis, chateda, autochip-flow, analogcoder, ieda, qflow, cocotb, openram, opensta, dreamplace, surelog, iic-osic-tools, fabulous, glayout, ciel, tmrx, agent-ic-flow]
+  ip: [leon, xiangshan, shakti-iris, tinyqv, chip-chat, openrisc, sg13-pll, ysyx, kianv, as2650, npu-array]
+  soc: [tinyqv, dtu-teaching, greyhound, basilisk, retrosoc, chipyard]
+  shuttle: [tiny-platform, open-mpw, wafer-space, ihp-free-mpw, opensusi]
+  analog: [sg13g2, xschem, ngspice, sg13-pll, analogcoder, tt-sdr, iic-osic-tools, glayout, chipalooza, analog-design-bench]
+  hdl: [spade, ghdl, verilator, rtllm, autochip-flow, openllm-rtl, surelog, montebianco]
+  ai: [chip-chat, rtllm, openllm-rtl, analogcoder, autochip-flow, chateda, analog-design-bench, agent-ic-flow, npu-array, montebianco]
 
 kits:
   - id: sky130
@@ -59,3 +59,29 @@ kits:
       - {id: yosys, source: ecc-ics-toolchain, detail: {zh: "ECC 提供同时安装 Yosys 和 ICS55 的选项，具体设计使用的工具版本仍需另查。", en: "ECC offers a joint Yosys and ICS55 installation. Check each design for its actual tool versions."}}
     design: ecos-first-results
     evidence: ecos-results
+
+functionSources:
+  retrosoc: retrosoc-files-p8
+  ysyx: ysyx-intro
+  ieda: ieda-preprint
+  qflow: qflow-versions
+  cocotb: cocotb-code
+  openram: openram-project
+  opensta: opensta-guide
+  dreamplace: dreamplace-repo
+  chipyard: chipyard-paper
+  surelog: sv-ecosystem
+  iic-osic-tools: iic-tools-repo
+  fabulous: fabulous-docs
+  glayout: glayout-repo
+  ciel: ciel-code
+  chipalooza: chipalooza-site
+  ihp-free-mpw: ihp-mpw-intake
+  opensusi: opensusi-service
+  kianv: kianv-tt06
+  tmrx: tmrx-paper
+  as2650: as2650-feature
+  analog-design-bench: analog-bench-docs
+  agent-ic-flow: codex-ic-flow
+  npu-array: npu-conversation
+  montebianco: montebianco-paper

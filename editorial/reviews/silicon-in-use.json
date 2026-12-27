@@ -1,16 +1,16 @@
 {
   "batch": "silicon-in-use",
-  "base": 61,
+  "base": 67,
   "versions": {
-    "facts": "7243b897416edc6ff07660b88efdaac46ea9f270b40919e4fa079448fd3379dd",
-    "zh": "f983cfde27323fbcce8b79e6f2fa24cf6c4204d862ef1d04d00879afaba06626",
-    "en": "c541075005191a587a63b79e6e1d24c7f2de7c501cd945e8f3148213ead6c844",
+    "facts": "d288fa501b95bc2462f3d3c261844b43569c13e8e94113eff33bb4dd8537367f",
+    "zh": "0de5241d729523409a8620af39ba3993168b0df258661ecb238ee58c033c31cf",
+    "en": "d6c829219931d6aa358f035cbb1035d00a3972b7d3989ed7ff35d22d4864c319",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:42:01.635Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -123,7 +123,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "as2650-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "as2650-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · 460c80fbf1。核对 as2650 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

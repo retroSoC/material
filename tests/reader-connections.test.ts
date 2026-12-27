@@ -12,11 +12,11 @@ test('news grouping is one hop in both directions, including multi-year coverage
   }));
   const params=new URLSearchParams();
   const {groups,count}=byEvent([...stories,stories[0]],params);
-  expect(count).toBe(196);
+  expect(count).toBe(198);
   expect(stories.filter(s=>s.links.length>1)).toHaveLength(21);
-  expect(groups).toHaveLength(212);
+  expect(groups).toHaveLength(214);
   expect(groups.filter(g=>g.stories.size===2)).toHaveLength(6);
-  expect(groups.flatMap(g=>[...g.stories.keys()])).toHaveLength(218);
+  expect(groups.flatMap(g=>[...g.stories.keys()])).toHaveLength(220);
   for (const group of groups) {
     const direct=reports.filter(r=>r.events.includes(group.event.id)).map(r=>r.id);
     expect([...group.stories.keys()]).toEqual(direct);

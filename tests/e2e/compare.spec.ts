@@ -4,15 +4,16 @@ test('follow confirmed tool links, intersect an ISA, share and return',async({pa
   await page.goto('zh/wiki/yosys/');
   await page.locator('a[href*="uses=yosys"]').click();
   const visible=page.locator('.network:visible');
-  await expect(visible).toHaveCount(2);
+  await expect(visible).toHaveCount(5);
   await page.locator('[data-uses="openroad"]').click();
-  await expect(visible).toHaveCount(2);
+  await expect(visible).toHaveCount(4);
   await expect(visible.first()).toContainText('LibreLane 3.0.0');
-  await expect(visible.last()).toContainText('Basilisk');
+  await expect(visible.filter({hasText:'Basilisk'})).toHaveCount(1);
+  await expect(visible.locator('[data-edge=yosys]')).toHaveCount(4);
   const shared=await browser.newPage();
   try {
     await shared.goto(page.url());
-    await expect(shared.locator('.network:visible .matched')).toHaveCount(4);
+    await expect(shared.locator('.network:visible .matched')).toHaveCount(8);
   } finally { await shared.close() }
   await page.locator('[data-uses="risc-v"]').press('Enter');
   await expect(visible).toHaveCount(1);

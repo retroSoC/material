@@ -1,16 +1,16 @@
 {
   "batch": "early-shuttle-reports",
-  "base": 53,
+  "base": 88,
   "versions": {
-    "facts": "20fa1343d09884a3700c859d35fe2147b2e6d9da52b2f76b7d4cb96af7630f41",
-    "zh": "5ce8645d0ff512b72e3ac45e7224c1a4919aa44c44f89c993c4483e4f06e6d3f",
-    "en": "475d5661f28f942fea122c0a3e9c9332fc5109140ba9343491940fc43eb7e817",
+    "facts": "970c9d5c9caff6bbd7279f8e12bfe1c5f514a13ef832deda21303b6b8ff38e11",
+    "zh": "7133e5bb9baef806fe71e571ef5fb7627ee42e7806a00a8cd55e642438cfec69",
+    "en": "f4dc1ab4d4bc24effd28ae72bc1f22f81785f3b8ac8407f602743771bcc5bd10",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:14.922Z",
+  "reviewedAt": "2026-12-27T01:51:27.813Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -213,7 +213,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "D08 校样 5e10847c。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 72–75 · 4bb18558a6。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
 }

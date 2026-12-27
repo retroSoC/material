@@ -197,16 +197,22 @@
   sources: [shuttle-list]
 
 - id: magic-start
-  on: '1983-02'
+  on: 1983-02
   kind: launch
   entity: magic
   milestone: true
-  topics: [eda]
-  title: { zh: 伯克利团队开始开发 Magic, en: Work begins on Magic at Berkeley }
+  topics:
+    - eda
+  title:
+    zh: 伯克利团队开始开发 Magic
+    en: Work begins on Magic at Berkeley
   summary:
     zh: 据 Krinke 等人回顾，John Ousterhout 和研究生在加州大学伯克利分校开始开发集成电路版图编辑工具。
     en: Krinke and colleagues trace development of the layout editor to John Ousterhout and his graduate students at UC Berkeley.
-  sources: [magic-retrospective, magic-berkeley]
+  sources:
+    - magic-retrospective
+    - magic-berkeley
+  location: institution-magic-start
 
 - id: open-mpw-start
   on: '2020-11-12'
@@ -222,15 +228,22 @@
   sources: [mpw-call]
 
 - id: ieda-paper
-  on: '2023-08-03'
+  on: 2023-08-03
   kind: release
   entity: ieda
-  topics: [eda, fabrication]
-  title: { zh: iEDA 团队提交物理设计工具论文, en: The iEDA team submits its physical design paper }
+  topics:
+    - eda
+    - fabrication
+  title:
+    zh: iEDA 团队提交物理设计工具论文
+    en: The iEDA team submits its physical design paper
   summary:
     zh: 作者在预印本中报告，团队已用 iEDA 在 110 nm 和 28 nm 两种工艺上完成共三颗芯片的设计和流片提交。这里记录论文提交日。
     en: The authors reported designing and taping out three chips in total across the 110 nm and 28 nm nodes. The date marks submission of the preprint.
-  sources: [ieda-preprint]
+  sources:
+    - ieda-preprint
+    - ieda-author-list
+  location: institution-ieda-paper
 
 - id: ics55-release
   on: '2025-10'
@@ -326,16 +339,22 @@
   sources: [openram-paper, openram-project]
 
 - id: openroad-darpa
-  on: '2018-07'
+  on: 2018-07
   kind: launch
   entity: openroad
-  topics: [eda]
+  topics:
+    - eda
   milestone: true
-  title: { zh: "DARPA 在 ERI 峰会公布 OpenROAD 所属计划", en: "DARPA announces the programs behind OpenROAD at the ERI Summit" }
+  title:
+    zh: DARPA 在 ERI 峰会公布 OpenROAD 所属计划
+    en: DARPA announces the programs behind OpenROAD at the ERI Summit
   summary:
     zh: 项目时间线将启动记在 6 月，公开宣布记在 7 月。加州大学圣迭戈分校牵头，Andrew Kahng 担任项目负责人。
     en: The project timeline places the launch in June and the public announcement in July. UC San Diego led the consortium with Andrew Kahng as principal investigator.
-  sources: [openroad-history, openroad-grant]
+  sources:
+    - openroad-history
+    - openroad-grant
+  location: institution-openroad-darpa
 
 - id: opensta-v2
   on: '2018-09-28'
@@ -396,16 +415,22 @@
   milestone: true
 
 - id: chipyard-micro
-  on: "2020-07"
-  kind: "release"
-  entity: "chipyard"
-  topics: ["eda", "processor"]
-  title: {"zh":"IEEE Micro 七八月合刊收录 Chipyard 论文","en":"Chipyard appears in the July and August issue of IEEE Micro"}
+  on: 2020-07
+  kind: release
+  entity: chipyard
+  topics:
+    - eda
+    - processor
+  title:
+    zh: IEEE Micro 七八月合刊收录 Chipyard 论文
+    en: Chipyard appears in the July and August issue of IEEE Micro
   summary:
-    zh: "这篇论文介绍了定制系统芯片的设计、仿真和实现。时间线采用合刊起始月，报道使用论文的在线发表日期。"
-    en: "The paper covers design, simulation and implementation of custom SoCs. The timeline uses the issue’s opening month and the report uses the online publication date."
-  sources: ["chipyard-paper"]
-  end: "2020-08"
+    zh: 这篇论文介绍了定制系统芯片的设计、仿真和实现。时间线采用合刊起始月，报道使用论文的在线发表日期。
+    en: The paper covers design, simulation and implementation of custom SoCs. The timeline uses the issue’s opening month and the report uses the online publication date.
+  sources:
+    - chipyard-paper
+  end: 2020-08
+  location: institution-chipyard-micro
 
 - id: auc-openlane-iccad
   on: "2020"
@@ -1510,16 +1535,24 @@
       source: dtu-course-slides
 
 - id: rptu-teaching
-  on: "2026-01-20"
-  kind: "release"
-  entity: "browser-vga-lab"
-  topics: ["education", "eda"]
-  related: ["tiny-platform"]
-  title: {"zh":"研究团队公布高中生 VGA 设计实验","en":"Researchers report a VGA design study with high school students"}
+  on: 2026-01-20
+  kind: release
+  entity: browser-vga-lab
+  topics:
+    - education
+    - eda
+  related:
+    - tiny-platform
+  title:
+    zh: 研究团队公布高中生 VGA 设计实验
+    en: Researchers report a VGA design study with high school students
   summary:
-    zh: "论文作者介绍了 18 名学生在 90 分钟内完成 8 个 130 nm VGA 电路设计的过程。日期取论文提交日。"
-    en: "The authors report eight 130 nm VGA designs by 18 students in a 90-minute session. The date marks the paper submission."
-  sources: ["rptu-paper"]
+    zh: 论文作者介绍了 18 名学生在 90 分钟内完成 8 个 130 nm VGA 电路设计的过程。日期取论文提交日。
+    en: The authors report eight 130 nm VGA designs by 18 students in a 90-minute session. The date marks the paper submission.
+  sources:
+    - rptu-paper
+    - rptu-vga-paper
+  location: institution-rptu-teaching
 
 - id: munich-course
   on: "2026-02-09"
@@ -1865,16 +1898,23 @@
   sources: ["autochip-study", "autochip-results"]
 
 - id: qtcore-announcement
-  on: "2024-01-26"
-  kind: "results"
-  entity: "chip-chat"
-  topics: ["eda", "processor", "fabrication"]
-  title: {"zh":"纽约大学公布 QTcore-C1 制造结果","en":"NYU reports fabrication of QTcore-C1"}
+  on: 2024-01-26
+  kind: results
+  entity: chip-chat
+  topics:
+    - eda
+    - processor
+    - fabrication
+  title:
+    zh: 纽约大学公布 QTcore-C1 制造结果
+    en: NYU reports fabrication of QTcore-C1
   summary:
-    zh: "校方把 QTcore-C1 描述为首款通过与人工智能平台对话设计的芯片。这里采用校方发文日期。"
-    en: "NYU describes QTcore-C1 as the first chip designed through conversations with an AI platform. The date marks the university announcement."
-  sources: ["qtcore-nyu"]
+    zh: 校方把 QTcore-C1 描述为首款通过与人工智能平台对话设计的芯片。这里采用校方发文日期。
+    en: NYU describes QTcore-C1 as the first chip designed through conversations with an AI platform. The date marks the university announcement.
+  sources:
+    - qtcore-nyu
   milestone: true
+  location: institution-qtcore-announcement
 
 - id: analogcoder-publication
   on: "2024-05-23"
@@ -1985,6 +2025,7 @@
       relation: uses-pdk
       version: AION · arXiv 2612.07261
       source: aion-paper
+  location: institution-aion-preprint
 
 - id: agent-ppa
   on: 2026-12-21
@@ -2013,15 +2054,38 @@
         en: Researchers who list Nanjing University as their affiliation coauthored the placement and routing evaluation.
 
 - id: npu-layout-report
-  on: "2026-12-22"
-  kind: "release"
-  entity: "npu-array"
-  topics: ["eda", "processor"]
-  title: {"zh":"NPU 阵列论文报告标称条件下的收敛","en":"NPU array paper reports closure under nominal conditions"}
+  on: 2026-12-22
+  kind: release
+  entity: npu-array
+  topics:
+    - eda
+    - processor
+  title:
+    zh: NPU 阵列论文报告标称条件下的收敛
+    en: NPU array paper reports closure under nominal conditions
   summary:
-    zh: "作者介绍了如何定位并修复顶层的转换时间违规，也指出加入工艺变化后仍有保持时间问题。"
-    en: "The author describes finding and repairing top-level transition violations and identifies remaining hold issues when variation is introduced."
-  sources: ["npu-conversation"]
+    zh: 作者介绍了如何定位并修复顶层的转换时间违规，也指出加入工艺变化后仍有保持时间问题。
+    en: The author describes finding and repairing top-level transition violations and identifies remaining hold issues when variation is introduced.
+  sources:
+    - npu-conversation
+    - npu-flow-p8
+  related:
+    - asap7
+    - yosys
+    - openroad
+  technologyLinks:
+    - version: NPU v1.1 · ASAP7
+      target: asap7
+      relation: uses-pdk
+      source: npu-flow-p8
+    - version: NPU v1.1 · ASAP7
+      target: yosys
+      relation: uses-tool
+      source: npu-flow-p8
+    - version: NPU v1.1 · ASAP7
+      target: openroad
+      relation: uses-tool
+      source: npu-flow-p8
 
 - id: opentitan-announcement
   on: "2019-11-05"
@@ -2381,16 +2445,30 @@
   shuttle: "tt09"
 
 - id: ttihp0p2-closes
-  on: "2024-11-04"
-  kind: "deadline"
-  entity: "tiny-platform"
-  topics: ["fabrication"]
-  title: {"zh":"TTIHP0p2 截止投稿，收录 95 个设计","en":"TTIHP0p2 closes with 95 designs"}
+  on: 2024-11-04
+  kind: deadline
+  entity: tiny-platform
+  topics:
+    - fabrication
+  title:
+    zh: TTIHP0p2 截止投稿，收录 95 个设计
+    en: TTIHP0p2 closes with 95 designs
   summary:
-    zh: "10 月 22 日启动的 IHP 试验批次采用 SG13G2 工艺。官方目录注明不向参与者寄送芯片。"
-    en: "This IHP test run opened on October 22 using SG13G2. The directory says chips from this run would not ship to participants."
-  sources: ["shuttle-list", "ttihp0p2-directory"]
-  shuttle: "ttihp0p2"
+    zh: 10 月 22 日启动的 IHP 试验批次采用 SG13G2 工艺。官方目录注明不向参与者寄送芯片。
+    en: This IHP test run opened on October 22 using SG13G2. The directory says chips from this run would not ship to participants.
+  sources:
+    - shuttle-list
+    - ttihp0p2-directory
+    - flame-demo
+  shuttle: ttihp0p2
+  related:
+    - konrad-beckmann
+  contributions:
+    - actor: konrad-beckmann
+      source: flame-demo
+      role:
+        zh: 批次目录的 107 号 Flame 演示由 Konrad Beckmann 和 Linus Mårtensson 共同署名。截止日不能确定个人提交日。
+        en: The run directory credits Konrad Beckmann and Linus Mårtensson for project 107, the Flame demo. The deadline does not date their individual submission.
 
 - id: ttihp25a-closes
   on: "2025-03-28"
@@ -3370,15 +3448,33 @@
   sources: ["basilisk-size-comment-post"]
 
 - id: tmrx-demo
-  on: "2026-12-16"
-  kind: "release"
-  entity: "tmrx"
-  topics: ["processor", "eda"]
-  title: {"zh":"PULP 展示 TMRX 在 Croc 上的应用","en":"PULP demonstrates TMRX on Croc"}
+  on: 2026-12-16
+  kind: release
+  entity: tmrx
+  topics:
+    - processor
+    - eda
+  title:
+    zh: PULP 展示 TMRX 在 Croc 上的应用
+    en: PULP demonstrates TMRX on Croc
   summary:
-    zh: "团队发布了选择性三模冗余插入的演示。论文在前一天提交至 arXiv。"
-    en: "The team presented a demonstration of selective triple modular redundancy insertion. The paper was submitted to arXiv the previous day."
-  sources: ["tmrx-demo-post", "tmrx-paper"]
+    zh: 团队发布了选择性三模冗余插入的演示。论文在前一天提交至 arXiv。
+    en: The team presented a demonstration of selective triple modular redundancy insertion. The paper was submitted to arXiv the previous day.
+  sources:
+    - tmrx-demo-post
+    - tmrx-paper
+  related:
+    - yosys
+    - openroad
+  technologyLinks:
+    - version: TMRX · arXiv 2612.24570
+      target: yosys
+      relation: uses-tool
+      source: tmrx-paper
+    - version: TMRX · arXiv 2612.24570
+      target: openroad
+      relation: uses-tool
+      source: tmrx-paper
 
 - id: verilator-sampling
   on: "2026-12-16"
@@ -4872,15 +4968,29 @@
   sources: ["l2p-share-post", "l2p-paper"]
 
 - id: montebianco-share
-  on: "2026-12-04"
-  kind: "release"
-  entity: "montebianco"
-  topics: ["eda", "processor"]
-  title: {"zh":"PULP 介绍香山处理器源码转换研究","en":"PULP presents research on translating XiangShan source code"}
+  on: 2026-12-04
+  kind: release
+  entity: montebianco
+  topics:
+    - eda
+    - processor
+  title:
+    zh: PULP 介绍香山处理器源码转换研究
+    en: PULP presents research on translating XiangShan source code
   summary:
-    zh: "团队介绍了用 Claude Code 构建的 MonteBianco 流程，面向昆明湖的指定配置。论文首版于 11 月 30 日提交。"
-    en: "The team presented MonteBianco, a pipeline built with Claude Code for a specific Kunminghu configuration. The first preprint was submitted November 30."
-  sources: ["montebianco-share-post", "montebianco-paper"]
+    zh: 团队介绍了用 Claude Code 构建的 MonteBianco 流程，面向昆明湖的指定配置。论文首版于 11 月 30 日提交。
+    en: The team presented MonteBianco, a pipeline built with Claude Code for a specific Kunminghu configuration. The first preprint was submitted November 30.
+  sources:
+    - montebianco-share-post
+    - montebianco-paper
+    - montebianco-checks
+  related:
+    - yosys
+  technologyLinks:
+    - version: MonteBianco · MinimalConfig 8604d87ff
+      target: yosys
+      relation: uses-tool
+      source: montebianco-checks
 
 - id: smolcpu-report
   on: "2026-12-09"
@@ -6519,3 +6629,19 @@
       role:
         zh: Uriel Jaramillo Toral 撰写了这篇设计回顾。
         en: Uriel Jaramillo Toral wrote the design retrospective.
+
+- id: xiangshan-forks-1000
+  title:
+    zh: 香山主仓库达到 1,000 次 Fork
+    en: XiangShan’s main repository reaches 1,000 forks
+  summary:
+    zh: 香山项目记录了 GitHub 主仓库的 Fork 数。这反映仓库派生情况，无法据此统计独立芯片或流片数量。
+    en: XiangShan recorded the number of forks of its main GitHub repository. Forks do not measure distinct chips or tapeouts.
+  kind: results
+  topics:
+    - community
+    - processor
+  on: 2026-12-14
+  entity: xiangshan
+  sources:
+    - xiangshan-forks-report

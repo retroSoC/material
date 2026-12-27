@@ -1,16 +1,16 @@
 {
   "batch": "ai-assisted-circuits",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "61a386722270576dee8af5573eec5d69d6df224df148281c6618bad08c64cc59",
-    "zh": "400d8c0283708da2a4254dbea043757f123101fe3df5341514f1641614b928ac",
-    "en": "7fe8a20111b574a146f656a04954c804eec0a0c883bcdbc9878a2398bda3e11c",
+    "facts": "a459ac07f781440830bd4cc3ff6a4e380ec0f4194843442584470dd9eff2f621",
+    "zh": "1e434a1c53bf5b32f8ff430a3d0351fbb1b1bff465a059a82146e2bcbe88346e",
+    "en": "1876609328d5acb3cbb3f1568623398d545e476af77771f487dd62a91f045990",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:25.644Z",
+  "reviewedAt": "2026-12-27T01:42:01.910Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -207,7 +207,25 @@
       "original": true,
       "identity": true,
       "identityEvidence": "https://x.com/nikhilrdev"
+    },
+    {
+      "id": "analog-design-bench-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "analog-design-bench-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "agent-ic-flow-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 0132ec5c。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 72–75 · 218b1c7caf。核对 analog-design-bench、agent-ic-flow 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

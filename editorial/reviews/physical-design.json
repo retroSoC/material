@@ -1,16 +1,16 @@
 {
   "batch": "physical-design",
-  "base": 0,
+  "base": 1,
   "versions": {
-    "facts": "c78daf55c21e1c28ec1a44d8a088aca79fd3bf518c247fd13264dbfc7c7f5d44",
-    "zh": "ed382cf4157df5cfc8c9ba8321ca59c43157542e3be55018d666a5e8c7d7b76c",
-    "en": "4eecfcc9950160684a825b46c4067b32a711ccc1a425a1ad52fb8c4d4924c91d",
+    "facts": "cad37e70edce74d4af067b4e34dc2e2ff9661d7a9c0477f96c11096276cfaeaf",
+    "zh": "039714988d5a4c4e8d4ac8f77b78c57e7f84af0a213036bc96c684a325fb0ec4",
+    "en": "744c54f358e8dae8b57d975b727579b4094a4c34aa2acc70cb0ac85fcb6cd71d",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "0f01d63dab44a3df7629c067cca6237bc05c0c9161d248f7e63c79a428d7f450"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
-  "editor": "maksyuki",
-  "reviewedAt": "2026-12-24T12:37:48Z",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2026-12-27T01:42:01.522Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -27,7 +27,13 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "ieda-author-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "首发校样 452cb3e6 已逐项核对双语、事实、来源与界面，同意发布。"
+  "reason": "受托复核 72–75 · 12c006fdc1。核对 ieda-paper 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

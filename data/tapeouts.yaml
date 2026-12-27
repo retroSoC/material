@@ -242,6 +242,7 @@
   sources:
     - shuttle-list
     - ttihp25a-directory
+    - ttihp25a-packaged
   progress:
     - stage: submitted
       asOf: 2026-12-27
@@ -249,6 +250,12 @@
       note:
         zh: TTIHP25a 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         en: The TTIHP25a page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+    - stage: fabricated
+      asOf: 2026-02-26
+      source: ttihp25a-packaged
+      note:
+        zh: Tiny Tapeout 报告该芯片已由 IHP 制造、Swissbit 封装。日期为公告日，未确认每位参与者签收。
+        en: Tiny Tapeout reported that IHP had manufactured the chip and Swissbit had packaged it. The announcement does not establish delivery to every participant.
 
 - id: ihp-2509
   name: "IHP-2509"
@@ -305,13 +312,22 @@
   sources:
     - shuttle-list
     - ttsky25b-directory
+    - uoft-simproc
+    - ttsky25b-handoff
   progress:
     - stage: submitted
-      asOf: 2026-12-27
-      source: ttsky25b-directory
+      asOf: 2025-11-20
+      source: ttsky25b-handoff
       note:
-        zh: TTSKY25b 的批次页确认已向 ChipFoundry CI2511 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
-        en: The TTSKY25b page confirms submission to ChipFoundry CI2511. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        zh: Tiny Tapeout 公告确认版图已送往 ChipFoundry。该日期为公告日，未指明交接的具体时间。
+        en: Tiny Tapeout announced that the layout was on its way to ChipFoundry. The publication date bounds the handoff without dating it precisely.
+    - stage: returned
+      asOf: 2026-12-04
+      source: uoft-simproc
+      sample: SimProc
+      note:
+        zh: 多伦多大学 ASIC 团队报告已收到装有 SimProc 芯片的演示板。此处只确认该项目样品，日期为报道日，实际到达日未知。
+        en: The UofT ASIC team reported receiving a demo board with its SimProc chip. This confirms one project sample by the report date. The exact arrival date is unknown.
 
 - id: ws-2512
   name: "WS-2512"
@@ -402,8 +418,16 @@
     - ttgf26a-directory
     - ttgf26a-json
     - ttgf26a-pdk-config
+    - ttgf26a-transfer
   process: GF180MCU D
   processSource: ttgf26a-pdk-config
+  progress:
+    - stage: submitted
+      asOf: 2026-07-04
+      source: ttgf26a-transfer
+      note:
+        zh: Tiny Tapeout 发布 T26A 版图并交给 wafer.space。日期来自该子批次的送制记录，母批次晶圆进度另计。
+        en: Tiny Tapeout released the T26A layout and handed it to wafer.space. The date refers to this die. Wafer-level milestones belong to the host run.
 
 - id: ttgf26b
   name: TTGF26b
@@ -414,8 +438,16 @@
     - ttgf26b-directory
     - ttgf26b-json
     - ttgf26b-pdk-config
+    - ttgf26b-transfer
   process: GF180MCU D
   processSource: ttgf26b-pdk-config
+  progress:
+    - stage: submitted
+      asOf: 2026-07-04
+      source: ttgf26b-transfer
+      note:
+        zh: Tiny Tapeout 发布 T26B 版图并交给 wafer.space。日期来自该子批次的送制记录，母批次晶圆进度另计。
+        en: Tiny Tapeout released the T26B layout and handed it to wafer.space. The date refers to this die. Wafer-level milestones belong to the host run.
 
 - id: ttgf0p3
   name: TTGF0p3

@@ -33,7 +33,10 @@ const related=relatedReports(selected);
 const suggested=report ? offers(archive.entities,selected,lang) : [];
 const peers = report ? related.filter(r=>r.id!==id) : [];
 const runs = runDetails(selected);
-const silicon = entity?.silicon ?? (report && projects.length === 1 ? projects[0].silicon : undefined);
+const silicon = entity?.silicon ?? (report && projects.length===1 &&
+  projects[0].silicon?.source===report.source &&
+  selected.some(e=>e.entity===projects[0].id && e.sources.includes(report.source))
+  ? projects[0].silicon : undefined);
 const references = new Set([
   ...(entity?.sources ?? []), ...(report ? [report.source] : []),
   ...selected.flatMap(e => e.sources), ...runs.flatMap(r => r.sources),

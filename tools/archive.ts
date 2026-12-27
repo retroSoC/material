@@ -51,6 +51,19 @@ export function validateArchive(input: unknown): Archive {
   data.entities.forEach((entity, i) => {
     const access = entity.disclosure;
     if (access) {
+      const repo=access.repository;
+      const path=at('entities',i,'disclosure');
+      if (repo) {
+        if (!!repo.license!==!!repo.licenseSource) errors.push(path+': license and citation must be paired');
+        for (const sid of [repo.source,repo.licenseSource].filter(Boolean)){
+          const ref=data.sources.find(s=>s.id===sid);
+          if (!ref || !entity.sources.includes(ref.id) ||
+            !ref.url.startsWith('https://github.com/'+repo.name+'/blob/'+repo.revision+'/'))
+            errors.push(path+': expected repository evidence pinned to this revision');
+        }
+      }
+      if(access.maintainers && !entity.sources.includes(access.maintainers.source))
+        errors.push(path+': missing maintainer evidence');
       const labels = access.layers.map(item => item.layer);
       if (new Set(labels).size !== labels.length) errors.push(at('entities',i,'disclosure')+': duplicate layer');
       for (const claim of [...access.layers, ...(access.silicon ? [access.silicon] : [])]) {
@@ -108,6 +121,9 @@ export function validateArchive(input: unknown): Archive {
     const stages = new Set<string>();
     for (const item of row.progress ?? []) {
       const path = at('tapeouts', i, 'progress');
+      if (item.sample && (!['returned','tested','shipped'].includes(item.stage) ||
+          ![item.note.zh,item.note.en].every(note=>note.includes(item.sample!))))
+        errors.push(path+': identify the same sample in both languages');
       if (!row.sources.includes(item.source)) errors.push(path + ': missing stage evidence');
       if (stages.has('cancelled')) errors.push(path + ': no stage may follow cancellation');
       if (stages.has(item.stage)) errors.push(path + ': duplicate stage');

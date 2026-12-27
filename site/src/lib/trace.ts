@@ -49,7 +49,16 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
     } else if ('events' in item) {
       item.events.forEach(add);
     } else if ('aliases' in item) {
-      if (item.disclosure) row.versions.push(item.disclosure.version);
+      if (item.disclosure) {
+        const {repository,version,silicon}=item.disclosure;
+        row.versions.push(version);
+        if (repository) {
+          const code=repository.name+' @ '+repository.revision;
+          row.versions.push(code);
+          row.notes.push((lang==='zh'?'仓库快照 · ':'Repository snapshot · ')+code+' · '+repository.source);
+          if(silicon) row.notes.push((lang==='zh'?'独立的硅进度记录 · ':'Separate silicon scope · ')+version+' · '+silicon.source);
+        }
+      }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);
     } else if ('status' in item) {
       const run=index.runs.get(id)!;

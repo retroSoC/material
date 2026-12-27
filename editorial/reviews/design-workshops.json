@@ -1,16 +1,16 @@
 {
   "batch": "design-workshops",
-  "base": 61,
+  "base": 88,
   "versions": {
-    "facts": "42ed39c582d1910e02a03f3316fdb2f0cb02de604a631566805953d2fce72d57",
-    "zh": "177bcf1b8da603f752d671b9f6f77e89daa48a48b39c3bf6ec4bc9f4ec67009b",
-    "en": "09e10bd93cb2915cf9af2acc42125f4c8897fc82795d2f2cc661a12b82b4c3f7",
+    "facts": "a6793855d936dae8602302a60af8eb14da39d1d4bdcd800958655c81447ccc69",
+    "zh": "d15f20e973e36823b44f90dad5cafca208688edff7121791b8ebee15f0e9ea86",
+    "en": "aacd632738cc40c10544d110804f0beb7ef5471373a7336a217cecee79e38ad5",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:51:27.695Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -99,7 +99,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · 671641dda7。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
 }

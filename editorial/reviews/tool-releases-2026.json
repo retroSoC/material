@@ -1,16 +1,16 @@
 {
   "batch": "tool-releases-2026",
-  "base": 61,
+  "base": 67,
   "versions": {
-    "facts": "7b1c3e61a0050eb7599265d491320cbc89d43f05ddccb31d57232415969e1a13",
-    "zh": "8c6f28fa267c12b9dce05829e4844fa8e6c8d0cddf7b32552cca793fae49d515",
-    "en": "f7f27a38cbd307deb771db411ef18882676b3137bba5f02f0331320d8b5ded80",
+    "facts": "797566e42d9fe9131b70d8ed8607f1ac76d7fec35e4a695629a4e2f8470c51d2",
+    "zh": "ce3d6b8c082940fadab600e8493045067afd764e99030d92a9a29eff6436bcd4",
+    "en": "4974b15a1068d4d262285e34533995f111cf2a07352075ef58549998bc5e2beb",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:42:01.784Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -339,7 +339,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tmrx-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tmrx-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · 0abf515bde。核对 tmrx、openram、tmrx-demo 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

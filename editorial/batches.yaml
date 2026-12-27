@@ -21,10 +21,30 @@
     - xiangshan-layer
 
 - name: retrosoc
-  records: [tt10-post, shuttle-list, retrosoc, retrosoc-plan, retrosoc-tt10, tt10]
+  records:
+    - tt10-post
+    - shuttle-list
+    - retrosoc
+    - retrosoc-plan
+    - retrosoc-tt10
+    - tt10
+    - retrosoc-files-p8
+    - retrosoc-license-p8
 
 - name: early-silicon
-  records: [fossi-retrospective, leon, opencores, leon-model, opencores-start, early-cores, magic-berkeley, magic-retrospective, magic, magic-start, magic-news]
+  records:
+    - fossi-retrospective
+    - leon
+    - opencores
+    - leon-model
+    - opencores-start
+    - early-cores
+    - magic-berkeley
+    - magic-retrospective
+    - magic
+    - magic-start
+    - magic-news
+    - institution-magic-start
 
 - name: isa
   records: [riscv-birthday, risc-v, riscv-start, riscv-anniversary, berkeley-us]
@@ -63,9 +83,17 @@
     - ttihp27a
     - ihp-2703
     - ttihp27a-pdk-config
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: physical-design
-  records: [ieda-preprint, ieda, ieda-paper, ieda-news]
+  records:
+    - ieda-preprint
+    - ieda
+    - ieda-paper
+    - ieda-news
+    - institution-ieda-paper
+    - ieda-author-list
 
 - name: eda-history
   records:
@@ -104,6 +132,8 @@
     - openram-news
     - openroad-news
     - opensta-news
+    - cocotb-maintainers
+    - institution-openroad-darpa
 
 - name: eda-origins
   records:
@@ -162,6 +192,7 @@
     - yosys-example
     - tristan-gingold
     - ghdl-credit
+    - institution-chipyard-micro
 
 - name: flows-silicon
   records:
@@ -270,6 +301,8 @@
     - sylvain-munaut
     - kolos-koblasz
     - gilbert-design
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: measured-silicon
   records:
@@ -325,6 +358,8 @@
     - ihp-repo
     - ihp-discussion
     - ocd-tools
+    - jku-gallery-project-files-p8
+    - jku-gallery-project-license-p8
 
 - name: shuttle-transitions
   records:
@@ -422,6 +457,8 @@
     - librelane-repo
     - librelane-followup
     - openlane-april
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: open-ic-education
   records:
@@ -515,6 +552,8 @@
     - librelane-repo
     - librelane-followup
     - openlane-april
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: design-workshops
   records:
@@ -554,6 +593,9 @@
     - ihp-repo
     - ihp-discussion
     - bsc-chip-workshop
+    - institution-rptu-teaching
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: university-labs
   records:
@@ -629,6 +671,8 @@
     - pico-2023-column
     - kit-intro
     - kit-chipdesign
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: llm-hardware-studies
   records:
@@ -669,6 +713,7 @@
     - rtllm-layer
     - chateda-layer
     - autochip-flow-layer
+    - institution-qtcore-announcement
 
 - name: design-agent-studies
   records:
@@ -722,6 +767,21 @@
     - verilogeval-team
     - ihp-repo
     - ihp-discussion
+    - npu-array-files-p8
+    - npu-array-license-p8
+    - institution-aion-preprint
+    - asap7
+    - yosys
+    - openroad
+    - npu-flow-p8
+    - asap7-code
+    - asap7-bsd-post
+    - yosys-guide
+    - yosys-bibliography
+    - yosys-example
+    - openroad-guide
+    - openroad-history
+    - openroad-grant
 
 - name: open-silicon-systems
   records:
@@ -802,6 +862,8 @@
     - down-underflow-conference
     - fossi-venues
     - place-latchup-2026
+    - as2650-files-p8
+    - as2650-license-p8
 
 - name: tiny-shuttle-records
   records:
@@ -855,6 +917,8 @@
     - shuttle-list
     - place-tt-usa-2024
     - tt02-bench
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: tiny-multi-process
   records:
@@ -923,6 +987,15 @@
     - ttsky26b-pdk-config
     - ttgf26a-pdk-config
     - ttgf26b-pdk-config
+    - konrad-beckmann
+    - flame-demo
+    - ttihp25a-packaged
+    - uoft-simproc
+    - ttsky25b-handoff
+    - ttgf26a-transfer
+    - ttgf26b-transfer
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: tiny-fall-shuttles
   records:
@@ -999,6 +1072,8 @@
     - ttgf26f-pdk-config
     - ttboat26-pdk-config
     - ttgf26g-pdk-config
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: asian-contributors
   records:
@@ -1137,6 +1212,10 @@
     - sg13g2
     - ihp-repo
     - ihp-discussion
+    - kianv-files-p8
+    - kianv-license-p8
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: european-design-labs
   records:
@@ -1177,6 +1256,8 @@
     - dtu-workshop-report
     - tinyqv-layout
     - ot-intro
+    - jku-gallery-project-files-p8
+    - jku-gallery-project-license-p8
 
 - name: european-tools-education
   records:
@@ -1276,6 +1357,8 @@
     - ec-olofsson
     - openram-project
     - openram-paper
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: university-chip-tools
   records:
@@ -1329,6 +1412,7 @@
     - galileo-ladib
     - opensta-guide
     - verilogeval-update
+    - cocotb-maintainers
 
 - name: australia-africa-contributors
   records:
@@ -1573,6 +1657,10 @@
     - librelane-repo
     - librelane-followup
     - openlane-april
+    - retrosoc-files-p8
+    - retrosoc-license-p8
+    - kianv-files-p8
+    - kianv-license-p8
 
 - name: tool-releases-2026
   records:
@@ -1669,6 +1757,8 @@
     - openroad-grant
     - magic-berkeley
     - magic-retrospective
+    - tmrx-files-p8
+    - tmrx-license-p8
 
 - name: open-pdk-discussions
   records:
@@ -1807,6 +1897,8 @@
     - glayout-repo
     - peter-kinget
     - kinget-columbia
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: analog-and-foundry-updates
   records:
@@ -1888,6 +1980,8 @@
     - sky130
     - sky130-talk
     - skywater-shuttle
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: early-shuttle-reports
   records:
@@ -1950,6 +2044,8 @@
     - gf180-announcement
     - gf180-code
     - mpw-report-2023
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: chip-delivery-reports
   records:
@@ -2025,6 +2121,10 @@
     - tt02-manufacture
     - tt02-bench
     - ci-2211q
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
+    - kianv-files-p8
+    - kianv-license-p8
 
 - name: shuttle-plans-and-tests
   records:
@@ -2092,6 +2192,10 @@
     - ishi-kai
     - ishi-intro
     - ishi-events
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
+    - kianv-files-p8
+    - kianv-license-p8
 
 - name: early-education-reports
   records:
@@ -2152,6 +2256,8 @@
     - pulp-platform
     - pulp-background
     - croc-source
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: workshops-and-awards
   records:
@@ -2202,6 +2308,8 @@
     - ishi-kai
     - ishi-intro
     - ishi-events
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: ai-assisted-circuits
   records:
@@ -2262,6 +2370,9 @@
     - openroad-grant
     - tapeloop
     - tapeloop-post
+    - analog-design-bench-files-p8
+    - analog-design-bench-license-p8
+    - agent-ic-flow-files-p8
 
 - name: model-layout-studies
   records:
@@ -2325,6 +2436,13 @@
     - opensusi
     - opensusi-call
     - opensusi-service
+    - yosys
+    - montebianco-checks
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
+    - yosys-guide
+    - yosys-bibliography
+    - yosys-example
 
 - name: early-community-notes
   records:
@@ -2386,6 +2504,8 @@
     - or1k-site
     - or1k-cores
     - or1k-manual
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: community-and-orbit
   records:
@@ -2453,6 +2573,10 @@
     - ecos-pakistan-recap
     - place-ecos-pakistan-robot
     - place-shenzhen-meetup
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
+    - kianv-files-p8
+    - kianv-license-p8
 
 - name: community-and-prototypes
   records:
@@ -2515,6 +2639,10 @@
     - pulp-background
     - amaar-sky-flow
     - amaar-tools
+    - kianv-files-p8
+    - kianv-license-p8
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: reconciled-reports
   records:
@@ -2593,6 +2721,8 @@
     - chipfoundry-release
     - chipignite-q2-update
     - cf-merge-dates
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
 
 - name: yosys-072
   records:
@@ -2824,3 +2954,24 @@
     - spade-counter
     - skarman-profile
     - uriel-profile
+
+- name: project-and-shuttle-reports
+  records:
+    - ttsky25b-handoff-news
+    - xiangshan-forks-news
+    - ttsky25b-closes
+    - ttsky25b-handoff
+    - xiangshan-forks-1000
+    - xiangshan-forks-report
+    - tiny-platform
+    - ttsky25b
+    - shuttle-list
+    - ttsky25b-directory
+    - xiangshan
+    - ihp-pilot-report
+    - tiny-platform-files-p8
+    - tiny-platform-license-p8
+    - ci-2511
+    - uoft-simproc
+    - xiangshan-docs
+    - xiangshan-layer

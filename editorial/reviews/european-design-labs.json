@@ -1,16 +1,16 @@
 {
   "batch": "european-design-labs",
-  "base": 53,
+  "base": 61,
   "versions": {
-    "facts": "700b4e562c24fba66bb31fd10da9b54b57f8ac004f7124e4719cf4f16db5caee",
-    "zh": "9ec7dc2e559d5cd64958dc18d61703079a3d60eb256d42eac6a9a4c1d7507784",
-    "en": "22a9e3de45dcf28fad4cfb297f254ede6fb5f916e49969fa2e882fa577a835ee",
+    "facts": "59e76ed67964ff2d0bebf057241e9cac1f122a7d3cbeb848a4e606aa58f14728",
+    "zh": "f81de8450ea82723feaeb66e23af17f528a82f38ca36eb0ea78ca0fd716e0ca7",
+    "en": "b47fd14f3730b067d5e7c4691a6e9943a8407fd734a5ca4962b07d8d76d8d75a",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:19.060Z",
+  "reviewedAt": "2026-12-27T01:42:01.687Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -159,7 +159,19 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "jku-gallery-project-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "jku-gallery-project-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 8d7b5e41。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 72–75 · dca6004c0e。核对 jku-gallery-project 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
 }

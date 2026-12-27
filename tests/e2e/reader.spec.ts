@@ -17,14 +17,19 @@ test('keep a shareable news selection through an event, a project, and a languag
   const chosen = page.locator('[data-entry="ysyx-news"] .record');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
   await expect(chosen.locator('time')).toHaveAttribute('datetime', '2020-07-28');
+  const back=/year=2020&project=ysyx&topic=processor&region=cn&from=news&at=ysyx-news$/;
+  await expect(chosen).toHaveAttribute('href',back);
   await chosen.focus();
   await page.keyboard.press('Enter');
+  await expect(page.locator('.event-row').first()).toHaveAttribute('href',/at=ysyx-news&from=news$/);
   await page.locator('.event-row').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('time')).toHaveAttribute('datetime', '2020-07-25');
+  await expect(page.locator('.projects a').first()).toHaveAttribute('href',/at=ysyx-news&from=news$/);
   await page.locator('.projects a').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('一生一芯');
+  await expect(page.locator('.language')).toHaveAttribute('href',/at=ysyx-news&from=news$/);
   await page.locator('.language').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('One Student One Chip');
@@ -104,7 +109,8 @@ test('the chosen homepage project survives language switches', async ({ page }) 
   await page.locator('.language').click();
   await expect(page.locator('h1')).toHaveText('XiangShan Yanqihu');
   await page.locator('.secondary').click();
-  await expect(page.locator('[data-entry]:visible')).toHaveCount(2);
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(3);
+  await expect(page.locator('#entry-xiangshan-forks-1000')).toBeVisible();
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'clipboard', {
       value: {

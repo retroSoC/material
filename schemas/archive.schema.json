@@ -102,6 +102,53 @@
               "version": {
                 "$ref": "#/$defs/__schema2"
               },
+              "repository": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "license": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "licenseSource": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "name",
+                  "revision",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
+              "maintainers": {
+                "type": "object",
+                "properties": {
+                  "names": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/__schema2"
+                    }
+                  },
+                  "source": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "required": [
+                  "names",
+                  "source"
+                ],
+                "additionalProperties": false
+              },
               "layers": {
                 "type": "array",
                 "items": {
@@ -619,6 +666,9 @@
         },
         "note": {
           "$ref": "#/$defs/__schema1"
+        },
+        "sample": {
+          "$ref": "#/$defs/__schema2"
         }
       },
       "required": [

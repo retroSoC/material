@@ -1,16 +1,16 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 54,
+  "base": 88,
   "versions": {
-    "facts": "55e9ca40834578e42a3ce98ef75624605aa9955d442582dad6d4b6fffe08a439",
-    "zh": "6a27d40ab81af1073ae639c4319247d18b054c1748729ba96d73b556e4e32c56",
-    "en": "d893f9edfd131f632468815939dffb197a01fc0a6d42333bb47b3edf4a8ad798",
+    "facts": "dcd76d072181588caee4c99ff615255349820f08e9cc16bb45d8ba1c949b47b4",
+    "zh": "9fa7d0d95db5123f8f720da22b6f6fb2ea20aa3a6525f3932f3dda4906528159",
+    "en": "4228403303a08d5c4e353e96fa14b6d39e9a4898998b1af17df1bc4430a677f4",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-27T01:51:27.825Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -261,7 +261,31 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 72–75 · 115da78601。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
 }

@@ -39,7 +39,10 @@ test('v76: the site and paged MCP news search agree on both clocks in both langu
   expect(news.filter(n=>n.published==='undated').map(n=>n.id).sort()).toEqual(['ics55-news','yanqihu-silicon']);
   const years=new Set(news.flatMap(n=>[n.published,...n.events]));
   for (const lang of ['zh','en'] as const) {
-    const rows=listing('news',lang);
+    // Retain the v76 comparison independent of the current edition's new reports.
+    const original=new Set(news.map(n=>n.id));
+    const rows=listing('news',lang).filter(n=>original.has(n.id));
+    expect(rows).toHaveLength(196);
     for (const yearBasis of yearBases) for (const year of years) {
       const scope={year,yearBasis};
       const expected=news.filter(n=>yearBasis==='event'?n.events.includes(year):n.published===year).map(n=>n.id).sort();

@@ -7,6 +7,8 @@ interface Props {entity:Project; lang:Language}
 const {entity,lang}=Astro.props;
 const zh=lang==='zh';
 const evidence=entity.disclosure;
+const repo=evidence?.repository;
+const maintainers=evidence?.maintainers;
 const datedEvidence=[...new Set(evidence?.layers.map(l=>l.source))].map(source).filter(s=>s.published);
 const definitions=layers.map(key=>{
   const claim=evidence?.layers.find(c=>c.layer===key);
@@ -15,11 +17,21 @@ const definitions=layers.map(key=>{
 definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
 ---
 <section class="disclosure">
-  <div class="section-heading">
+  <div class:list={['section-heading',{'repo-title':!!repo}]}>
     <h2><Icon name="layers" size={20}/>{zh?'开放范围与验证':'Access & validation'}</h2>
-    {evidence&&<span class="version">{evidence.version}</span>}
+    {evidence&&<span class="version">{repo&&evidence.silicon?(zh?'硅进度 · ':'Silicon scope · '):''}{evidence.version}</span>}
   </div>
   <dl>
+    {repo&&<div data-repository={repo.name}><dt>{zh?'代码归属与版本':'Repository and revision'}</dt>
+      <dd><a href={source(repo.source).url} rel="noopener noreferrer" target="_blank">{repo.name} · {repo.revision.slice(0,10)} ↗</a></dd>
+    </div>}
+    {repo&&<div><dt>{zh?'仓库许可声明':'Repository terms'}</dt>
+      <dd>{repo.licenseSource?<a href={source(repo.licenseSource).url} rel="noopener noreferrer" target="_blank">{repo.license?.replace('(software)',zh?'（软件）':'(software)').replace('(benchmark content)',zh?'（评测内容）':'(benchmark content)')} ↗</a>:
+        <span>{zh?'未核实':'Unconfirmed'}</span>}</dd>
+    </div>}
+    {maintainers&&<div data-maintainers><dt>{zh?'文档列出的维护者':'Documented maintainers'}</dt>
+      <dd><a href={source(maintainers.source).url} rel="noopener noreferrer" target="_blank">{maintainers.names.join(' · ')} ↗</a></dd>
+    </div>}
     {definitions.map(d=><div>
       <dt>{d.name}</dt>
       <dd>
@@ -28,7 +40,15 @@ definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.sili
       </dd>
     </div>)}
   </dl>
+  {repo&&evidence?.silicon&&<p>{zh?'仓库快照与硅进度分别核对。没有证据表明该提交对应这一批次。':
+    'The code snapshot is separate from the silicon record. The evidence does not link that commit to this shuttle.'}</p>}
+  {repo&&<p>{zh?'开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。':
+    'The layer assessment covers the cited files. Repository terms alone do not establish chip-wide rights or maintainer roles.'}</p>}
   {datedEvidence.map(s=>
     <p class="layer-proof">{zh?'依据日期':'Evidence date'} · <a href={s.url}>{s.published} · {s.name[lang]} ↗</a></p>)}
   <p>{zh?'仅列出所引资料能证明的范围。未说明的项目仍需核实。':'Each assessment applies to the cited version. Missing evidence leaves a field unclassified.'}</p>
 </section>
+
+<style>
+@media(max-width:680px){.disclosure .repo-title{display:grid;gap:6px;overflow-wrap:anywhere}}
+</style>

@@ -1,16 +1,16 @@
 {
   "batch": "model-layout-studies",
-  "base": 53,
+  "base": 88,
   "versions": {
-    "facts": "eefebb2ccfcce08ad16bcca41125c7d45c954a371b62d74053250746f9334cd4",
-    "zh": "686044e4b0adc9f864433d18ea3fb1ddb5364c0524b790e7b876e42c48a602d9",
-    "en": "c2b1b3fd4b213ae51cb3677e42e1f3f99c87c882853865135227bc7a662cecfe",
+    "facts": "c972f830d65ac2bd81d41cc4e3b68db2a3eeaf2a50c6d35e9d95596f385144cd",
+    "zh": "dae06eacdef2eb4e5a423c81841f10e9d6ce2911d26830a2c8d013c5de2a3a41",
+    "en": "209d119d6500710c054fc0d9f4ffcf2e611e449e5dc329c685f8992f5b733329",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5b1ad308ee2d1aa7e790dcfd2cbc109363deeb64a15a0254a10877fa4a379f41"
+    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-25T14:42:15.944Z",
+  "reviewedAt": "2026-12-27T01:51:27.866Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -201,7 +201,43 @@
       "original": true,
       "identity": false,
       "identityEvidence": ""
+    },
+    {
+      "id": "montebianco-checks",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-files-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tiny-platform-license-p8",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-bibliography",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-example",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
     }
   ],
-  "reason": "D14 校样 f556d48b。按本次补证与发布委托复核，保留此前各版签核。复核来源在原文的各处引用，不扩大原有事实范围。 核对中英文用语、来源及账号、日期单位、归因、界面与图注。"
+  "reason": "受托复核 72–75 · 9c8de039b2。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
 }

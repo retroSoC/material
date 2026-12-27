@@ -6,24 +6,35 @@ const data = loadArchive();
 test('filter the directory, visit a child and host, and return to the same bilingual selection', async ({ page }) => {
   await page.goto('zh/');
   await page.locator('nav a[href$="/zh/tapeouts/"]').click();
+  // The server-rendered rows exist before the filter listeners run.
+  await page.waitForURL(/zh\/tapeouts\/$/,{waitUntil:'load'});
   const lines = page.locator('.run-line:visible');
   await expect(lines).toHaveCount(data.tapeouts.length);
   const selected = page.locator('#run-tt01');
   for (const [name, value] of [['year','2022'],['platform','Google MPW'],['process','SKY130'],['status','submitted']]) {
-    await page.locator('select[name='+name+']').selectOption(value);
+    const field=page.locator('select[name='+name+']');
+    await field.selectOption(value);
+    await expect(field).toHaveValue(value);
+    await expect.poll(()=>new URL(page.url()).searchParams.get(name)).toBe(value);
   }
   await expect(lines).toHaveCount(1);
+  const query=/year=2022&platform=Google\+MPW&process=SKY130&status=submitted/;
+  await expect(selected).toHaveAttribute('href',query);
   await selected.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('TT01');
   await expect(page.locator('[data-submissions]')).toHaveText('152');
   await expect(page.locator('.event-row time')).toHaveCount(2);
   await expect(page.locator('.report-list')).toContainText('2022 年 9 月 4 日');
+  await expect(page.locator('.language')).toHaveAttribute('href',query);
   await page.locator('.language').click();
+  await expect(page.locator('.facts .run-link')).toHaveAttribute('href',query);
   await page.locator('.facts .run-link').click();
   await expect(page.locator('h1')).toHaveText('Google MPW7');
   await expect(page.locator('[data-submissions]')).toHaveCount(0);
+  await expect(page.locator('.run-children a')).toHaveAttribute('href',query);
   await page.locator('.run-children a').click();
+  await expect(page.locator('.crumb')).toHaveAttribute('href',/#run-tt01$/);
   await page.locator('.crumb').click();
   await expect(page).toHaveURL(/en\/tapeouts\/\?year=2022&platform=Google\+MPW&process=SKY130&status=submitted#run-tt01$/);
   await expect(selected).toBeFocused();

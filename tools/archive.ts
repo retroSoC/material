@@ -121,6 +121,9 @@ export function validateArchive(input: unknown): Archive {
     const stages = new Set<string>();
     for (const item of row.progress ?? []) {
       const path = at('tapeouts', i, 'progress');
+      if (item.sample && (!['returned','tested','shipped'].includes(item.stage) ||
+          ![item.note.zh,item.note.en].every(note=>note.includes(item.sample!))))
+        errors.push(path+': identify the same sample in both languages');
       if (!row.sources.includes(item.source)) errors.push(path + ': missing stage evidence');
       if (stages.has('cancelled')) errors.push(path + ': no stage may follow cancellation');
       if (stages.has(item.stage)) errors.push(path + ': duplicate stage');

@@ -1,3 +1,4 @@
+import {history,replay} from '../tools/editorial/history';
 import {expect,test} from 'vitest';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {parse,stringify} from 'yaml';
@@ -45,7 +46,7 @@ test('role translation touches only its language fingerprint and cannot replace 
 },30000);
 
 test('technical cases and stage bounds retain exact targets and batch evidence',()=>{
-  const archive=loadArchive();
+  const archive=replay(history('.').slice(0,80)).data;
   const index=evidenceIndex(archive,80);
   const db=queries(relations(archive,80));
   const ids=(...targets:string[])=>index.matching(targets).map(c=>c.event.id);

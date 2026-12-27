@@ -31,3 +31,9 @@ The two new reports contribute one new event and one additional link to an exist
 Keep the 100 historical pairs and the 20 newly frozen pairs separate from current-edition counts. Run the same prompts through both browser languages and the local MCP client. Check status, record IDs, scope, evidence and URL identity. Preserve unknowns and reject stale indexes. A browser viewport emulates a phone. It does not establish physical device coverage.
 
 任务 39 及任务 45 的持续运营验收继续暂缓。本阶段没有新增排程、付费模型或自动发布授权。
+
+## v89　归因复核 · Attribution review
+
+恢复 retroSoC 的 TT10 计划和 Tiny Tapeout 的 2024 IHP 记录原有版本，代码快照通过独立字段和引用展示。SimProc 样品的证据只能回答指定样品或是否有回片证据。v88 与 v89 的记录总数、分类、地理和指标相同。当前相邻变化集只含这三条修正及其引用更新，表中 v82 至 v88 的增量另计。
+
+The v89 correction separates historical silicon scope from later code snapshots and identifies the reported SimProc sample. Whole-run delivery and other designs remain unconfirmed. Historical tests replay v80 submission bounds independently of the v89 evidence.

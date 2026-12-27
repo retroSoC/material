@@ -33,6 +33,14 @@ test('the v82 reference set and the new material stay independently auditable',(
   const byId=new Map(data.entities.map(p=>[p.id,p]));
   const retro=byId.get('retrosoc')!;
   expect(retro.disclosure?.silicon?.stage).toBe('proposed');
+  expect(retro.disclosure?.version).toBe('TT10');
+  expect(byId.get('tiny-platform')?.disclosure?.version).toBe('IHP SG13G2 / 2024');
+  const sample=data.tapeouts.find(t=>t.id==='ttsky25b')!;
+  expect(sample.progress).toContainEqual(expect.objectContaining({stage:'submitted',source:'ttsky25b-handoff',asOf:'2025-11-20'}));
+  expect(sample.progress).toContainEqual(expect.objectContaining({stage:'returned',source:'uoft-simproc',sample:'SimProc'}));
+  const corrupted=structuredClone(sample);
+  corrupted.progress![1].sample='tinyCGRA';
+  expect(()=>validateArchive({...data,tapeouts:data.tapeouts.map(t=>t.id===sample.id?corrupted:t)})).toThrow(/same sample/);
   expect(archiveSchema.safeParse(data).success).toBe(true);
   const broken=structuredClone(data);
   broken.entities.find(e=>e.id==='retrosoc')!.disclosure!.repository!.revision='a'.repeat(40);

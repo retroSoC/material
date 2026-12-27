@@ -48,7 +48,7 @@ The v63→64 delta has three records for one story. The v64→65 and v65→66 de
 Use the current edition for a retrospective June 2024 Blit brief. The example verifies the manifest and traces the Basilisk milestone to a version-specific tool chain and its paper.
 
 ```powershell
-pnpm intake digest --period blit --revision 88 --until 2024-06-30 --dry-run
+pnpm intake digest --period blit --revision 89 --until 2024-06-30 --dry-run
 node docs/blit-example.mjs
 '{"lang":"en","targets":["yosys","openroad","risc-v"]}' | pnpm --silent knowledge find_cases -
 ```
@@ -60,7 +60,7 @@ pnpm knowledge get_record zh yosys-072-news
 pnpm knowledge get_record en yosys-072-release
 pnpm knowledge get_evidence zh yosys-072-release
 pnpm knowledge ask en 'When was Yosys 0.72 released?'
-pnpm intake digest --period blit --revision 88 --until 2026-12-31 --dry-run
+pnpm intake digest --period blit --revision 89 --until 2026-12-31 --dry-run
 ```
 
 以 Yosys 为例。报道的 events 指向 yosys-072-release，事件的 sources 与报道的 source 共同指向 yosys-072-source。对照 [YosysHQ 发布说明](https://github.com/YosysHQ/yosys/releases/tag/v0.72)核对版本、日期和命令拼写。Blit 可以提出“prep 的新选项如何影响形式验证前的设计展开？”这个问题。性能提升需要另找测试证据。样例展示追溯方法，不保证该篇自动入选当月前五。演练用完整月份，实际使用时调整版本和截止日。
@@ -131,3 +131,7 @@ Strict v1 readers must update the [archive schema](../schemas/archive.schema.jso
 严格验证档案的客户端需要同步 [JSON Schema](../schemas/archive.schema.json)。项目的 `disclosure.repository` 可携带固定版本、示例文件和仓库声明，`disclosure.maintainers` 单独记录文档明确列出的维护者。两项均为可选字段。配置、使用、实现与一般参与分开计数。
 
 Strict readers should load the updated schema for optional repository and maintainer facts. A repository owner alone does not identify a project maintainer. Missing fields stay unknown. See [Phase 8 evidence](phase8-evidence.md).
+
+第 89 版为单个样品的进度增加可选字段 `sample`。严格读取器应同步 Schema。仓库快照版本和硅进度版本分别返回，不能将本次代码提交当成旧批次所用版本。
+
+The optional progress field `sample` narrows a stage to a named sample. Keep the separate repository revision and silicon scope distinct. Refresh strict readers before loading this edition.

@@ -190,6 +190,7 @@ describe('independent versioned releases', () => {
     // Both Tiny Tapeout batches share one register. The core snapshot is
     // independent of the Yanqihu silicon report and must survive with it.
     expect(state.data.sources.map(s=>s.id).sort()).toEqual([
+      'retrosoc-files-p8','retrosoc-license-p8',
       'shuttle-list','tt01-report','tt10-post','xiangshan-docs','xiangshan-layer',
     ]);
     f.change('data/sources.yaml', 'Tiny Tapeout shuttle register', 'Updated register');

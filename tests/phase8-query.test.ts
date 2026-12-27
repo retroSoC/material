@@ -94,3 +94,44 @@ test('v82 object filters, evidence, questions, supplementary file integrity', {t
     expect(data.revision).toBe(82);
   }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test('verified v89 scope distinguishes code snapshots, proposals and one returned sample',{timeout:60000},async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'material-scope-'));
+  try {
+    const log=history('.').slice(0,89);
+    expect(log).toHaveLength(89);
+    const state=replayDataset(log);
+    const api=join(dir,'api/v1');
+    publicFiles(dir,state.edition,[],log);
+    writeDataset(api,state,log,'/material',readFileSync(join(api,'archive.json'),'utf8'),readFileSync('data/profiles.yaml','utf8'));
+    const pin={revision:89,sha256:fingerprint(readFileSync(join(api,'editions.json'))).sha256};
+    const db=library(api,pin), {call}=createTools(db);
+    vi.stubGlobal('fetch',async(path:string)=>new Response(readFileSync(join(api,path.split('/api/v1/')[1]))));
+    const engine=buildEngine(await readEdition(89,new AbortController().signal));
+    for(const [id,scope] of [['retrosoc','TT10'],['tiny-platform','IHP SG13G2 / 2024']]){
+      const versions=db.trail([id],'en').rows.find(r=>r.id===id)!.versions;
+      expect(versions[0]).toBe(scope);
+      expect(versions[1]).toMatch(/ @ [a-f0-9]{40}$/);
+      expect(versions).toHaveLength(2);
+    }
+    for(const [lang,q] of [
+      ['zh','TTSKY25b 全部芯片何时回片？'],['en','When did tinyCGRA TTSKY25b chips arrive?'],
+      ['zh','TTSKY25b 的 PCS Lite 何时回片？'],['en','When did all TTSKY25b chips arrive?'],
+    ] as const){
+      expect(engine.ask(q,lang)).toMatchObject({status:'insufficient',claims:[]});
+      expect(call('ask',{lang,question:q})).toMatchObject({status:'insufficient',claims:[]});
+    }
+    for(const [lang,q] of [
+      ['zh','TTSKY25b 有回片证据吗？'],['en','When did SimProc TTSKY25b chips arrive?'],
+      ['zh','TTSKY25b SimProc 何时回片？'],['en','Is there evidence of TTSKY25b silicon return?'],
+    ] as const) {
+      const a=engine.ask(q,lang);
+      expect(a.status,q).toBe('qualified');
+      expect(a.claims[0].text).toContain('SimProc');
+      expect(a.claims[0].evidence.map(s=>s.id)).toEqual(['uoft-simproc']);
+      expect(call('ask',{lang,question:q})).toMatchObject({status:'qualified',claims:[{id:'ttsky25b'}]});
+    }
+    expect(call('find_cases',{lang:'en',targets:['yosys','openroad']})).toMatchObject({total:4});
+    expect(call('list_events',{lang:'zh',entity:'openroad',scope:'related'})).toMatchObject({total:9});
+  }finally{rmSync(dir,{recursive:true,force:true})}
+});

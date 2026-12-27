@@ -19,7 +19,7 @@ definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.sili
 <section class="disclosure">
   <div class:list={['section-heading',{'repo-title':!!repo}]}>
     <h2><Icon name="layers" size={20}/>{zh?'开放范围与验证':'Access & validation'}</h2>
-    {evidence&&<span class="version">{evidence.version}</span>}
+    {evidence&&<span class="version">{repo&&evidence.silicon?(zh?'硅进度 · ':'Silicon scope · '):''}{evidence.version}</span>}
   </div>
   <dl>
     {repo&&<div data-repository={repo.name}><dt>{zh?'代码归属与版本':'Repository and revision'}</dt>
@@ -40,6 +40,8 @@ definitions.push({name:zh?'硅验证进展':'Silicon stage',value:evidence?.sili
       </dd>
     </div>)}
   </dl>
+  {repo&&evidence?.silicon&&<p>{zh?'仓库快照与硅进度分别核对。没有证据表明该提交对应这一批次。':
+    'The code snapshot is separate from the silicon record. The evidence does not link that commit to this shuttle.'}</p>}
   {repo&&<p>{zh?'开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。':
     'The layer assessment covers the cited files. Repository terms alone do not establish chip-wide rights or maintainer roles.'}</p>}
   {datedEvidence.map(s=>

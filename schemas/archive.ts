@@ -87,6 +87,7 @@ const news = z.strictObject({
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 const progress = z.strictObject({
   stage: z.enum(progressStages), asOf: date, source: id, note: localized,
+  sample: text.optional(),
 });
 const tapeout = z.strictObject({
   id, name: text, parent: id.optional(),

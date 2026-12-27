@@ -281,11 +281,20 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     if (shuttle.processSource) fact.evidence = fact.evidence.filter((s) => s.id === shuttle.processSource);
     return result('answered', [fact]);
   }
-  if (shuttle && shuttle.status === 'submitted' && /回片|芯片到货|发货|shipp|chip.*arriv|silicon.*return/.test(q) &&
+  if (shuttle && shuttle.status === 'submitted' && /回片|到货|发货|shipp|chip.*arriv|silicon.*return|simproc.*return|simproc.*arriv/.test(q) &&
       !/顺序|timeline|chronolog|时间线|哪家|向谁|where|future|will /.test(q)) {
     const stage = /发货|shipp/.test(q) ? 'shipped' : 'returned';
     const step = shuttle.progress?.find((p) => p.stage === stage);
     if (!step) return unsure();
+    if (step.sample) {
+      // A project report cannot date delivery for another design, every
+      // customer, or an entire run. Parse the complete request.
+      const scoped=q.replace(shuttle.id,'run').replace(normalize(step.sample),'sample')
+        .replace(/\s+/g,' ').trim();
+      const evidence=/^(?:run\s*(?:有|有没有|是否有)(?:回片|到货)(?:记录|证据|依据)(?:吗)?|is there evidence of run (?:silicon return|chip arrival))$/;
+      const named=/^(?:(?:sample\s*run|run\s*sample)\s*(?:何时|什么时候|是否已)(?:回片|到货)|when did (?:sample run|run sample) (?:chips? |silicon )?(?:arrive|return))$/;
+      if (!evidence.test(scoped) && (!q.includes(normalize(step.sample)) || !named.test(scoped))) return unsure();
+    }
     const fact = claim(shuttle.id, (zh ? '截至 ' : 'By ') + step.asOf + ' · ' + step.note[lang]);
     fact.evidence = fact.evidence.filter((s) => s.id === step.source);
     if (/具体|精确|确切|exact|what day/.test(q)) return unsure([fact]);

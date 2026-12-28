@@ -13,14 +13,15 @@ PR 不上传站点。失败、跳过、手动触发的预览检查或已被更�
 
 ## 检查耗时和故障定位
 
-[v91 主分支首次检查](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/1)的 160 个浏览器用例耗时约 491 秒，随后公开包验证耗时约 302 秒。两者串行执行，计入安装、类型、单元测试和构建后，任务在上传前达到 15 分钟上限。[同一提交重跑](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/2)耗时 14 分 37 秒。对比不同运行时，分别查看任务总耗时、完整检查步骤和上传步骤，排队时间单独计算。
+[v91 主分支首次检查](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/1)中，160 个 Playwright 用例耗时约 491 秒，随后公开包验证耗时约 302 秒。计入准备环境、类型检查、单元测试和构建后，任务在上传前达到 15 分钟上限。[同一提交重跑](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/2)耗时 14 分 37 秒。[同机并行试验](https://github.com/retroSoC/material/actions/runs/52197109234)中，草稿全站遍历与公开包验证争用资源，桌面遍历触发原有时限。
 
-`preview` 仍在一个运行器中执行完整的 `pnpm check`。类型检查、单元测试和包含数据校验的构建依次通过后，锁定版本的 pnpm [并行执行两个脚本](https://pnpm.io/cli/run#running-multiple-scripts)。日志按脚本名区分。
+本地继续用 `pnpm check` 串行执行完整套件。Actions 在同一提交上分配以下任务，每个运行器都按锁文件独立安装，不共享草稿或构建目录。
 
-- `pnpm test:e2e` 在 4382 端口检查草稿站点，执行全部桌面和手机项目。发布场景的测试副本各自使用临时目录。
-- `pnpm release:verify` 从签核快照独立构建公开包，在 4399 端口检查。两个视口分别遍历同一份完整页面清单，并分别核对每个锚点。以 `RELEASE_CHECK` 中的版本、页面数、访问次数、错误数和文件摘要核对结果。
+- `quality` 执行类型检查和全部单元测试。
+- `browser_1` 和 `browser_2` 分别执行含数据校验的 `pnpm build`，再用 Playwright [分片](https://playwright.dev/docs/test-sharding)执行完整测试集的两半。可在本地构建后依次运行 `pnpm test:e2e --shard=1/2` 和 `pnpm test:e2e --shard=2/2` 排查问题。
+- 必需检查 `preview` [始终检查前置结果](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)。前三项都成功且提交、运行编号、尝试编号一致后，才执行 `pnpm release:verify`。桌面与手机模拟独立遍历同一份签核公开包，并分别核对每个锚点。仅通过验证的主分支包可暂存上传。
 
-`--no-bail` 让另一组在出现失败后继续完成，任一组失败都会使整步失败。只有两组成功后才可暂存和上传本次公开包。定位问题时可分别运行两个脚本，单独重跑其中之一不能作为发布依据。
+出现失败时先查看各任务的首个失败步骤。若确认需重试，请重跑整个工作流，单独重试失败任务不能为当前尝试补齐其他任务的凭据。比较耗时时按最早任务开始到最后任务完成计算，另行记录排队时间。并发任务的运行器用时需分别计入资源消耗。
 
 ## 恢复已验证的产物
 

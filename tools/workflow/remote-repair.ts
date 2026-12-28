@@ -1,5 +1,6 @@
 // A narrow pilot. The candidate must differ only in tracked generator
 // outputs. No PR code, logs, artifacts or job outputs enter the writer.
+import { failedPreviewChecks } from './preview-jobs.ts';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -76,9 +77,7 @@ function inspect(ticket: Release, claimed: boolean) {
   const list = read('actions/workflows/check.yml/runs?event=pull_request&head_sha=' + ticket.head + '&per_page=2');
   const run = requireFailure(ticket, list.workflow_runs);
   const page = read('actions/runs/' + run + '/attempts/1/jobs');
-  const job = page.jobs[0];
-  requireState(page.total_count === 1 && job.name === 'preview' && job.conclusion === 'failure' &&
-    job.steps.find((s: { conclusion: string }) => s.conclusion === 'failure')?.name === 'Run full preview checks',
+  requireState(page.total_count === page.jobs.length && failedPreviewChecks(page.jobs),
     'First failure outside preview checks');
   const tree = (sha: string) => read('git/trees/' + sha + '?recursive=1');
   return generatedDelta(ticket, tree(ticket.base), tree(ticket.head));

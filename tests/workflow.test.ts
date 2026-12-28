@@ -25,37 +25,64 @@ describe('workflow inputs', () => {
     expect(workflow.on).toHaveProperty('pull_request', null);
     expect(workflow.on.push.branches).toContain('main');
     expect(workflow.permissions).toEqual({ contents: 'read' });
-    const preview = workflow.jobs.preview;
-    expect(preview.if).toBeUndefined();
-    expect(preview.permissions).toBeUndefined();
-    const steps = preview.steps as { uses?: string; run?: string; if?: string }[];
-    const required = steps.filter(s => !s.if).map(s => s.run);
-    expect(required).toContain('pnpm install --frozen-lockfile');
-    expect(required).toContain('pnpm check');
-    for (const step of steps) if (step.uses) expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
+    expect(workflow.env).toMatchObject({ SITE_BASE: '/material/', PLAYWRIGHT_CHANNEL: 'chrome' });
+    const jobs = workflow.jobs;
+    const required = ['quality', 'browser_1', 'browser_2'];
+    expect(Object.keys(jobs).sort()).toEqual([...required, 'preview'].sort());
+    for (const name of [...required, 'preview']) {
+      const job = jobs[name];
+      expect(job.permissions).toBeUndefined();
+      expect(job['continue-on-error']).toBeUndefined();
+      expect(job.if).toBe(name === 'preview' ? 'always()' : undefined);
+      const steps = job.steps as { uses?: string; run?: string; if?: string; 'continue-on-error'?: boolean }[];
+      expect(steps.filter(s => !s.if).map(s => s.run)).toContain('pnpm install --frozen-lockfile');
+      for (const step of steps) {
+        if (step.uses) expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
+        expect(step['continue-on-error']).toBeUndefined();
+      }
+      if (name !== 'preview') {
+        expect(job.needs).toBeUndefined();
+        expect(job.outputs).toEqual({ tested: '${{ steps.complete.outputs.tested }}' });
+        expect(steps.at(-1)).toMatchObject({
+          id: 'complete', run: 'echo "tested=$GITHUB_SHA:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"',
+        });
+        expect(steps.at(-1)?.if).toBeUndefined();
+        expect(steps.some(s => s.uses?.includes('upload-artifact') || s.run?.includes('pages.ts stage'))).toBe(false);
+      }
+    }
+
+    // The distributed checks must still cover every command in the local suite.
+    const commands = (name: string) => jobs[name].steps
+      .filter((step: { if?: string; run?: string }) => !step.if && step.run?.startsWith('pnpm ') && !step.run.startsWith('pnpm install '))
+      .map((step: { run: string }) => step.run);
+    const quality = commands('quality');
+    const browser = commands('browser_1');
+    const release = commands('preview');
+    expect(quality).toEqual(['pnpm typecheck', 'pnpm test:unit']);
+    expect(browser).toEqual(['pnpm build', 'pnpm test:e2e --shard="$SHARD"']);
+    expect(commands('browser_2')).toEqual(browser);
+    expect([jobs.browser_1.env, jobs.browser_2.env]).toEqual([{ SHARD: '1/2' }, { SHARD: '2/2' }]);
+    expect(release).toEqual(['pnpm release:verify']);
+    expect([...quality, browser[0], browser[1].split(' --shard=')[0], ...release].join(' && ')).toBe(pkg.scripts.check);
+    expect(jobs.preview.needs).toEqual(required);
   });
 
-  it('runs all local and hosted gates, with only the two independent browser suites overlapping', () => {
-    const { jobs } = parse(read('.github/workflows/check.yml'));
-    expect(Object.keys(jobs)).toEqual(['preview']);
-    const steps = jobs.preview.steps;
-    const full = steps.find((s: { name: string }) => s.name === 'Run full preview checks');
-    expect(full.run).toBe('pnpm check');
-    expect(full.if).toBeUndefined();
-    expect(full['continue-on-error']).toBeUndefined();
-    expect(jobs.preview['continue-on-error']).toBeUndefined();
-
-    const chain = pkg.scripts.check.split(' && ');
-    expect(chain.slice(0, -1)).toEqual(['pnpm typecheck', 'pnpm test:unit', 'pnpm build']);
-    expect(pkg.scripts.build).toContain('pnpm validate && astro build');
-    const match = /^pnpm run --no-bail --workspace-concurrency=2 "\/(.+)\/"$/.exec(chain.at(-1));
-    expect(match).not.toBeNull();
-    // A script rename or a literal name shadowing the selector must fail before publication.
-    const selector = new RegExp(match![1]);
-    expect(pkg.scripts[selector.toString()]).toBeUndefined();
-    expect(Object.keys(pkg.scripts).filter(name => selector.test(name)).sort()).toEqual(['release:verify', 'test:e2e']);
-    expect(pkg.scripts['test:e2e']).toBe('playwright test');
-    expect(pkg.scripts['release:verify']).toBe('tsx tools/release/verify.ts');
+  it('requires every prerequisite to succeed on the same revision and attempt before public verification', () => {
+    const { steps } = parse(read('.github/workflows/check.yml')).jobs.preview;
+    const gate = steps[0];
+    expect(gate.id).toBe('prerequisites');
+    expect(gate.if).toBeUndefined();
+    expect(gate.env).toEqual({
+      QUALITY: '${{ needs.quality.result }}:${{ needs.quality.outputs.tested }}',
+      FIRST: '${{ needs.browser_1.result }}:${{ needs.browser_1.outputs.tested }}',
+      SECOND: '${{ needs.browser_2.result }}:${{ needs.browser_2.outputs.tested }}',
+    });
+    expect(gate.run).toContain('expected="success:$GITHUB_SHA:$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"');
+    expect(gate.run).toContain('for result in "$QUALITY" "$FIRST" "$SECOND"; do');
+    expect(gate.run).toMatch(/if \[\[ "\$result" != "\$expected" \]\]; then[\s\S]*?exit 1/);
+    expect(steps.find((s: { name: string }) => s.name === 'Run full preview checks')).toMatchObject({
+      id: 'checks', run: 'pnpm release:verify',
+    });
   });
 
   it('resolves workflow commands and local links in contributor entry points', () => {

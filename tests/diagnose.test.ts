@@ -1,3 +1,4 @@
+import { parallelJobs } from './preview-fixture';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
@@ -40,6 +41,18 @@ describe('read-only preview diagnostics', () => {
     expect(classify('Run pnpm check', 'ETIMEDOUT')).toBe('network');
     expect(classify('Run pnpm check', 'Run pnpm migrate, then review')).toBe('drift');
     expect(classify('unknown', '')).toBe('unknown');
+  });
+
+  it('diagnoses an isolated shard error without reading arbitrary jobs or reporting their text', () => {
+    const jobs = parallelJobs();
+    jobs[3].conclusion = jobs[3].steps[0].conclusion = 'failure';
+    jobs[1].conclusion = jobs[1].steps[1].conclusion = 'failure';
+    const result = diagnostic(run, jobs, id => {
+      expect(id).toBe(jobs[1].id);
+      return 'AssertionError: private example';
+    });
+    expect(result).toMatchObject({ step: 'browser_1 step 2', label: 'assertion' });
+    expect(JSON.stringify(result)).not.toContain('private');
   });
 
   it('never attributes a later network failure to the first failing check', () => {
@@ -101,6 +114,8 @@ describe('independent checks of preview links', () => {
     const step = { name: 'Run full preview checks', conclusion: 'success' };
     const job = { ...preview, conclusion: 'success', steps: [step] };
     expect(verifiedMerge(refs, [job], merge)).toBe(merge.sha);
+    expect(verifiedMerge(refs, parallelJobs(), merge)).toBe(merge.sha);
+    expect(() => verifiedMerge(refs, parallelJobs().slice(1), merge)).toThrow();
     expect(() => verifiedMerge(refs, [job], { ...merge, parents: [head, base] })).toThrow();
     for (const jobs of [[], [job, job], [preview], [{ ...job, steps: [] }],
       [{ ...job, steps: [{ ...step, conclusion: 'skipped' }] }]]) {

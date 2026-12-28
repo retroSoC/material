@@ -58,6 +58,7 @@ jobs:
             /.agents/skills/*/SKILL.md
             /.github/workflows/*.yml
             /tools/workflow/inspection.ts
+            /tools/workflow/preview-jobs.ts
             /tools/workflow/retrospective.ts
             /tools/workflow/authority.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -181,6 +182,7 @@ jobs:
             /.node-version
             /package.json
             /tools/workflow/inspection.ts
+            /tools/workflow/preview-jobs.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version

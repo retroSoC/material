@@ -1,3 +1,4 @@
+import { parallelJobs } from './preview-fixture';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -21,8 +22,7 @@ const preview = {
 };
 const review = { ...preview, id: 33, head_sha: base, head_branch: 'main', path: '.github/workflows/diagnose.yml',
   event: 'workflow_run', display_title: 'Review preview 21 attempt 1', created_at: new Date(now - 50000).toISOString() };
-const job = { id: 42, name: 'preview', conclusion: 'success',
-  steps: [{ name: 'Run full preview checks', conclusion: 'success' }] };
+const [quality, first, second, job] = parallelJobs();
 const diagnosis = { ...job, name: 'diagnose',
   steps: [{ name: 'Report failure category or verify protected associations', conclusion: 'success' },
     { name: 'Inspect new engineering tools and paired tests from trusted main', conclusion: 'success' }] };
@@ -74,7 +74,7 @@ describe('protected independent merge', () => {
 
   it('requires the original successful actions, jobs, execution steps and independent review', () => {
     const verify = (p = preview, r = review, j = [job], d = [diagnosis], c = [check]) =>
-      verifyEvidence(ticket, p, r, j, d, c, now);
+      verifyEvidence(ticket, p, r, [quality, first, second, ...j], d, c, now);
     verify();
     expect(() => verify(preview, review, [{ ...job, id: 0 }], [diagnosis], [{ ...check, id: 0 }])).toThrow();
     expect(() => verify({ ...preview, check_suite_id: 0 }, review, [job], [diagnosis],
@@ -83,7 +83,7 @@ describe('protected independent merge', () => {
     for (const conclusion of ['failure', 'skipped', 'cancelled', 'neutral', 'timed_out', '']) {
       expect(() => verify({ ...preview, conclusion })).toThrow();
       expect(() => verify(preview, { ...review, conclusion })).toThrow();
-      expect(() => verify(preview, review, [{ ...job, steps: [{ ...job.steps[0], conclusion }] }])).toThrow();
+      expect(() => verify(preview, review, [{ ...job, steps: [job.steps[0], { ...job.steps[1], conclusion }] }])).toThrow();
       expect(() => verify(preview, review, [job], [{ ...diagnosis, conclusion }])).toThrow();
       expect(() => verify(preview, review, [job], [diagnosis], [{ ...check, conclusion }])).toThrow();
     }

@@ -31,7 +31,7 @@
     "preview": "astro preview",
     "workflow": "tsx tools/workflow/cli.ts",
     "test:e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm test:unit && pnpm build && pnpm run --no-bail --workspace-concurrency=2 \"/^(test:e2e|release:verify)$/\""
+    "check": "pnpm typecheck && pnpm test:unit && pnpm build && pnpm test:e2e && pnpm release:verify"
   },
   "dependencies": {
     "@astrojs/react": "7.1.11",

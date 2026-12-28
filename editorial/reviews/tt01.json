@@ -1,16 +1,16 @@
 {
   "batch": "tt01",
-  "base": 91,
+  "base": 93,
   "versions": {
-    "facts": "ac040098f220ac46f0e1cdf608152f6407e0b877c076f005816cd49c314b1d5b",
-    "zh": "6d1a911f485fe4d1aac9fb7e01c05068725fc3bfd9084d868234540152c073c4",
-    "en": "a45edaff33791e4e7f64a9645c7f06d132c449303ab7cc6a9839cd9baff86e45",
+    "facts": "9e02d7abb10df868ac1c8196b5054028361951ebcd66d66e7581847864d393a6",
+    "zh": "e898dac3625af5be72d6ace970383d69bc0f787ae677ff7dc1e2d63c7df1948d",
+    "en": "f051b0e0b8adb58dcfe9883e50ffa1a378aad9d28a80e8129449367099bd9df0",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d52236bc1ce72263fec3b126e5a6a346471fdbce26ebb1324828839b0da2dea0"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T02:43:30.562Z",
+  "reviewedAt": "2026-12-28T03:14:17.504Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-ef",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "tt01-report",
       "original": true,
@@ -35,5 +41,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核地图与新闻地区筛选界面 · 校样 92ab359c4b66。双语地点筛选保留事件对应关系及日期口径，同一事件的多个地区不挤占其他事件。原始事实、译文、来源及署名依据按相同指纹沿用。"
+  "reason": "受托复核 80–82 · 80-03、81-07 · 校样 959143a59be4。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

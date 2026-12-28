@@ -1,16 +1,16 @@
 {
   "batch": "open-architecture-history",
-  "base": 0,
+  "base": 67,
   "versions": {
-    "facts": "77c5529eaf29245ff8266f8e1b5f32d8dcf7d0b839bede692c66a7820d2e3a91",
-    "zh": "d00a26f4eb79a49f9503b65b0292a78fb232af03195c5a54f25e7d5c046499d5",
-    "en": "5dd1af791abd6e0c96cfc6f81c6fb3dfbcca8da917abcb6409d11e6ebbc621ba",
+    "facts": "2d0d6ff2c70f30cb8abc324aacbbfd0e82cdff081ee7c4a7dac529100c3da665",
+    "zh": "8d86cceb2062d79113e407d1c163a587c5ca8ac7ff66dcee8d22e4e41743f9e8",
+    "en": "2dd30ba7aa5e039a1c529d80b06f5bdae87186a63088f82fb6a15ff03b2724a8",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "8a0d88257b57ee8acc7a45c72ee9a1633e5458f0852f80ced10c27cd31366fe6"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T09:38:29.443Z",
+  "reviewedAt": "2026-12-28T03:14:20.874Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev80-sun",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-affiliations",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "or1k-manual",
       "original": true,
@@ -149,5 +161,5 @@
       "identityEvidence": "https://x.com/WGOV"
     }
   ],
-  "reason": "Tasks 40–42. Reviewed the bilingual changes, source scope, technical links, location roles, stage evidence, dates, attribution, labels and accessibility. Unchanged citations and identity checks retain the v66 decisions."
+  "reason": "受托复核 80–82 · 80-01、80-02、80-04 · 校样 29aa168829e5。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

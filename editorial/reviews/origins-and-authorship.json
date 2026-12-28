@@ -1,16 +1,16 @@
 {
   "batch": "origins-and-authorship",
-  "base": 0,
+  "base": 80,
   "versions": {
-    "facts": "9bf5238c2030a1f2111eb4e3d1c8517b35b44655003639412b34ef03d0d6171a",
-    "zh": "bf34ca93c18d1ced53e06e091740c93c54b842e24124798cbc447cf2be3c0f15",
-    "en": "228b98604fb87d092189d10432ae4d297ee4230ec1908797874eade0547fd62e",
+    "facts": "a0c9a43b709bb0318c0e7bbcaed8c09e7138f1ff66b555112c4885f882e9b9b4",
+    "zh": "48f734fd6852c805cc8db7d7bdf6704a710bb6ad4e9969d8e085c4ab676a60af",
+    "en": "eabc5b1ad93621d7bb21a7c010c996f210714dd214eafb13c1e882e8ab131acd",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T16:48:50.131Z",
+  "reviewedAt": "2026-12-28T03:14:21.024Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev80-lj",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "fossi-retrospective",
       "original": true,
@@ -119,5 +125,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 62–65 · 5f96f2ee97。核对六个早期节点、两篇署名记录、四种工艺的配置范围、双语问答和角色入口、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
+  "reason": "受托复核 80–82 · 80-01、80-02、80-03、82-08 · 校样 892595924536。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

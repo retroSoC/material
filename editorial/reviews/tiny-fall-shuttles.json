@@ -1,16 +1,16 @@
 {
   "batch": "tiny-fall-shuttles",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "1f0a524b3d1242080bee316ab4ff9aee6e12d02ea57f095fcc784376fff642d6",
-    "zh": "dc9849cf91518e83bc92ec34a561b5e974ed93e73a4350453209b3f166d38657",
-    "en": "de5889339fc524432a36cde7b1b8717c7b804de8b908278b26c8dff3d36ea4a0",
+    "facts": "096f1bc38d71cd41f6d4584130a29c55855eea6f5ad5b9706c5ecccbfd2e689b",
+    "zh": "2f9c5afbbf61e5c12bc5663dbe1ea6f1f7f3de9d1977d0e275e36fe91863cbcc",
+    "en": "68311d2b0f603c0c98219bdf38921c1821752bbbcc39fb3ef78887118bb15dab",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.740Z",
+  "reviewedAt": "2026-12-28T03:14:19.155Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,36 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-ci-register",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-cf",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev80-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-third-offer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ttsky26c-directory",
       "original": true,
@@ -245,5 +275,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 7426a9e0fc。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 81-08、81-09 · 校样 2495cd334668。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

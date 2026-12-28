@@ -1,16 +1,16 @@
 {
   "batch": "model-layout-studies",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "c972f830d65ac2bd81d41cc4e3b68db2a3eeaf2a50c6d35e9d95596f385144cd",
-    "zh": "dae06eacdef2eb4e5a423c81841f10e9d6ce2911d26830a2c8d013c5de2a3a41",
-    "en": "209d119d6500710c054fc0d9f4ffcf2e611e449e5dc329c685f8992f5b733329",
+    "facts": "47641cba57644165e68fffe30a0fe645490e1baafc841c82925c6846b13c4e80",
+    "zh": "f38971f0efc1fe7bf7e1f3e4dea770aba9365aeb25c4c08f525fe1ce01fdfce2",
+    "en": "81cc241a503ebfdfd5fa1a18685a579ffda7442b7e415d003edf5a054c85a9ac",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.866Z",
+  "reviewedAt": "2026-12-28T03:14:20.439Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,42 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev82-l2p",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "xiangshan-forks-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-blueqat",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-vco",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-eth",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-bdrc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "montebianco-paper",
       "original": true,
@@ -239,5 +275,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 9c8de039b2。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 81-01、81-03、81-04、81-05、81-06、82-01、82-04、82-05、82-07、82-09 · 校样 9f7414e9fae5。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

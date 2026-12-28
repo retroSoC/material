@@ -1,16 +1,16 @@
 {
   "batch": "silicon-history-links",
-  "base": 73,
+  "base": 92,
   "versions": {
-    "facts": "7812c14f38589e8fab7cf351eb8916c15be1eaba9542d9d7f487efe606d29a40",
-    "zh": "3159fccb5a90003e76f93989eae75b6139fdafc31e18356ca5b96bf1f75c613d",
-    "en": "9d2a92768b72d0ae23c880b16f03f988e6a46040a805228bfe679ad01bab13b0",
+    "facts": "3b3603e339698813d329d4d3328db63564d1f9715edd4c3427bc729a897d9acb",
+    "zh": "ef7be05e90751d6bea9831bd1bb3f4bf573476662d4416d9220456e7794489cd",
+    "en": "91a9061d3cfd8aa4c0f7501995950ed6913a0a3c8051071a89be4705988dd185",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T02:17:31.660Z",
+  "reviewedAt": "2026-12-28T03:14:20.950Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev82-lip6",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "riscv-birthday",
       "original": true,
@@ -143,5 +149,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 76–79 · 校样 9a8f9526ac4d。核对原会议日期与活动开始标签。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
+  "reason": "受托复核 80–82 · 82-02、82-05 · 校样 913f6beedfbd。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

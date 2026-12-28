@@ -1,16 +1,16 @@
 {
   "batch": "community-and-orbit",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "8226dfaed712d935f21c7bbdf817f3c9fe411c35ebe5d51f73261341694199fe",
-    "zh": "778e391c841864e8bc8f5f510811795a05a0db7658a69dbb08a1e129d2b87a84",
-    "en": "34fe2e96ebed0293faf91df0520f8d4b341a20bb1aa295c3c20da76d2ec76cd8",
+    "facts": "3aef21af3e93a2d9f97854cb75ba39342236e7e2c9c45d1a2d74fbd5aa3913be",
+    "zh": "7b52e041f04f7e777f4d258a0e538771400617588046116bf3a6eb24bb282776",
+    "en": "c760174c7abc9df25d08240a8e1d0134451c5d4003d2f8d4f54e4b55fa03868f",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.887Z",
+  "reviewedAt": "2026-12-28T03:14:20.577Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,48 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-lowrisc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-hackaday",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-tokyo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-btc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-coscup",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-taipei",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pulp-platform-snapshot",
       "original": true,
@@ -263,5 +305,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 250bef8dfa。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 80-03、81-05、82-01、82-02、82-04、82-08、82-09 · 校样 62ad431c6c57。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

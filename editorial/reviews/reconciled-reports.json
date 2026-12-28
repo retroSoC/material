@@ -1,16 +1,16 @@
 {
   "batch": "reconciled-reports",
-  "base": 67,
+  "base": 73,
   "versions": {
-    "facts": "8e908de3d2f5cf738b55676801b15d33ae4abf0988e13ddc802ead7410fa2d09",
-    "zh": "1ee62ba44723dc485bc2035b2f7c63ebebf449dc53d59229cca0cdd8802282b3",
-    "en": "eae77544f8e332f192429afa68c06ccca24fa5f3e8b9a6ca211028a86254ca17",
+    "facts": "7cdac6040be486489a41a33a1464e0e63109572abb27a2b8f1f349013e8f8632",
+    "zh": "4c61d1c071ba9444a2acff0bb32621609d6e5a2e2bc97e38ded150c44c2ba53d",
+    "en": "0f9602b5c450013ded9f1059988048b165de40a46e82d48034021958b6a34454",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T13:06:07.443Z",
+  "reviewedAt": "2026-12-28T03:14:20.707Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,24 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-ufjf",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-semic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ics55-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "wafer-run-one",
       "original": true,
@@ -149,5 +167,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 49–52 · 7f68f5c5f4。核对IEEE 日历及线上与现场参与者的区分、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+  "reason": "受托复核 80–82 · 81-01、81-02、81-03、81-09、82-07 · 校样 5c087390ae55。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

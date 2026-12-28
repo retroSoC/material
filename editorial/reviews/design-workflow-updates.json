@@ -1,16 +1,16 @@
 {
   "batch": "design-workflow-updates",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "c7ca312d8eed4659bb3d30a0b8f2674b4c80173e2c540de10e3040a054110072",
-    "zh": "eb3688e66390c55bba9fb6b239103ed4826dbeeba80c61011597cff96d989016",
-    "en": "f56f885903b8e716d3ccd44b4e7a233c9cf2d40e3bafeb397694808df2ac9035",
+    "facts": "c36135b71d3741a74e3644b9d068c3a3c5c7818d906b2acd0ebad943e5b21b40",
+    "zh": "9554497e17ed7783f505d9ca3d742313e826b5bd391a969ec31f39e2397cb14b",
+    "en": "783e53e480d41c6b57d0cffe2e0a809d84b66d8de9b064894266751715833901",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.778Z",
+  "reviewedAt": "2026-12-28T03:14:19.606Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,54 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "orconf-2024-agenda",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fossi-venues",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-mlem",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-iic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-hei",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-heidates",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-hub",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "siliconcompiler-snapshot",
       "original": true,
@@ -323,5 +371,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 5951409b37。核对 retrosoc 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 80-03、81-02、82-02、82-03、82-04、82-05、82-07、82-08 · 校样 f80f6348d22c。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

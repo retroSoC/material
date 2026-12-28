@@ -1,16 +1,17 @@
 {
   "batch": "education",
-  "base": 67,
+  "base": 94,
   "versions": {
     "facts": "f9b98b4ca6670890f271d755081da1b3099ab10b31a21dbc6d39c6121382cd26",
     "zh": "57d6448d0f8d0fc63eb08cdcaf50a82210ae05276d9f39ad7c8e6e1344044c37",
     "en": "92b1434a9b9d4d585994b9e178aaaf0aea843cbbb91a7766b16768544307e63d",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "73628ebf68a0cfeab3920f20b4220c04d92d409f1c98787956d94a7aa2957e5f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:17.801Z",
+  "reviewedAt": "2026-12-28T09:29:26.633Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -53,5 +55,5 @@
       "identityEvidence": "https://x.com/openecos"
     }
   ],
-  "reason": "受托复核 80–82 · 80-01 · 校样 ec5a5147cb14。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，education 校样 5a8a2fc94ff4，界面 4c8bf6aa3196。核对 19 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 5 项原始来源核验及相应身份依据。"
 }

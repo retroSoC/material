@@ -1,4 +1,4 @@
-import { navigate } from './navigation';
+import { navigate, switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -30,7 +30,7 @@ test('the map and country controls reconcile to the evidence list in both langua
   await page.locator('[name=year]').selectOption('2026');
   await page.locator('#atlas-porto-workshop').click();
   await expect(page.locator('.aliases')).toContainText('活动地点');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.aliases')).toContainText('Venue');
   await page.locator('.crumb').click();
   await expect(page.locator('#atlas-porto-workshop')).toBeFocused();
@@ -60,7 +60,7 @@ test('filters persist on reload and unknown records stay off the map', async ({p
   await page.reload();
   await expect(page.locator('#atlas-riscv-start')).toBeVisible();
   await expect(page.locator('#atlas-supercon-workshop')).toBeHidden();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[name=topic]')).toHaveValue('architecture');
   await expect(page.locator('[name=region]')).toHaveValue('us');
   await page.locator('.atlas-overview a').click();
@@ -76,7 +76,7 @@ test('an unrepresented country never falls back to all matching records', async 
     await expect(page.locator('.atlas-empty')).toContainText('Insufficient data');
     await expect(page.locator('[data-atlas-row]:visible')).toHaveCount(0);
     await expect(page.locator('[name='+field+']')).toHaveValue(value);
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator('[name='+field+']')).toHaveValue(value);
     await expect(page.locator('.atlas-empty')).toContainText('数据不足');
     await expect(page.locator('[data-atlas-row]:visible')).toHaveCount(0);
@@ -108,7 +108,7 @@ test('all regions have a keyboard control, with one row per international event'
   }
   await page.locator('#atlas-basilisk-release').click();
   await expect(page.locator('.aliases a[href*="/atlas/"]')).toHaveCount(2);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page.locator('#atlas-basilisk-release')).toBeFocused();
   await expect(page.locator('[name=region]')).toHaveValue('it');

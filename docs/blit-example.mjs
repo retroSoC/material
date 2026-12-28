@@ -28,6 +28,17 @@ assert.deepEqual(root.available, [v]);
 const prefix = 'editions/' + v + '/';
 const manifest = await checked(prefix + 'manifest.json', root.manifest);
 assert.equal(manifest.revision, v);
+assert.equal(manifest.schemaVersion, 1);
+const legacy = v <= 97 && !Object.hasOwn(root, 'format') && !Object.hasOwn(root, 'languages');
+const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+for (const entry of [root, manifest]) {
+  assert.equal(entry.format, legacy ? undefined : 'trilingual', 'Refresh the edition and reader');
+  assert.deepEqual(entry.languages, legacy ? undefined : languages, 'Mixed language formats');
+}
+function localized(text) {
+  assert.deepEqual(Object.keys(text).sort(), [...languages].sort(), 'Missing or unexpected translation');
+  for (const lang of languages) assert(typeof text[lang] === 'string' && text[lang].trim(), lang);
+}
 const file = (path) => checked(path, manifest.files[path]);
 const archive = await file(prefix + 'archive.json');
 const delta = await file('changes/' + (v - 1) + '-' + v + '.json');
@@ -40,6 +51,7 @@ const event = archive.events.find((row) => report.events.includes(row.id) && row
 assert(event, 'Event unavailable');
 const source = archive.sources.find((row) => row.id === report.source && event.sources.includes(row.id));
 assert(source && source.verification === 'checked', 'Recheck the evidence');
+for (const field of [report.title, event.summary, source.name]) localized(field);
 const path = prefix + 'relations.json';
 if (Object.hasOwn(manifest.files,path)) {
   const links = await file(path);
@@ -49,19 +61,20 @@ if (Object.hasOwn(manifest.files,path)) {
     ['yosys','openroad','risc-v'].every(target=>item.edges.some(e=>e.target===target)));
   const lead = selected.find(c=>c.eventId==='basilisk-release');
   assert(lead, 'Historical Blit lead unavailable in this edition');
+  localized(lead.summary);
   const refs = new Set([...lead.sources, ...lead.edges.flatMap(e=>e.sources)]);
   const citations = links.sources.filter(s=>refs.has(s.id));
   assert.equal(citations.length,refs.size);
   for (const ref of citations)
     assert(archive.sources.some(s=>s.id===ref.id && s.url===ref.url && s.verification==='checked'));
   await checked('editions.json', {sha256:pin});
-  for(const lang of ['zh','en']) console.log(lead.eventId, lead.version, lead.on,
+  for(const lang of languages) console.log(lang, lead.eventId, lead.version, lead.on,
     lead.summary[lang], citations.map(s=>s.url).join(' '));
 }
 await checked('editions.json', {sha256:pin});
 console.log('v' + v, 'added', delta.added.length, 'modified', delta.modified.length, 'removed', delta.removed.length);
-for (const lang of ['zh','en']) console.log([
-  report.id + ' · ' + report.title[lang],
+for (const lang of languages) console.log([
+  lang + ' · ' + report.id + ' · ' + report.title[lang],
   event.id + ' · ' + event.on + ' · ' + event.summary[lang],
-  source.id + ' · ' + source.author + ' · ' + source.published + ' · ' + source.url,
+  source.id + ' · ' + source.name[lang] + ' · ' + source.author + ' · ' + source.published + ' · ' + source.url,
 ].join('\n'));

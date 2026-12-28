@@ -11,14 +11,14 @@ let last = end && display(end);
 if (end && end !== on && end.length === on.length && end.slice(0,4) === on.slice(0,4)) {
   const sameMonth = end.length === 10 && on.slice(0,7) === end.slice(0,7);
   if (compact) last = short(end.slice(sameMonth ? 8 : 5));
-  else if (lang === 'zh') {
+  else if (lang !== 'en') {
     last = formatDate(end,lang).replace(/^\d+ 年 /,'');
     if (sameMonth) last = last.replace(/^\d+ 月 /,'');
   } else first = sameMonth ? String(Number(on.slice(8))) : first.replace(/ \d{4}$/, '');
 }
 if (end && timeline) {
   // Keep both endpoints together in the narrow timeline date column.
-  const shorten = (date: string) => lang === 'zh'
+  const shorten = (date: string) => lang !== 'en'
     ? date.replaceAll(' ', '')
     : date.replace(/[A-Za-z]{4,}/g, month => month.slice(0, 3));
   first = shorten(first);
@@ -27,7 +27,7 @@ if (end && timeline) {
 ---
 {end && end !== on ? (
   <span class:list={['interval', { compact }]}>
-    <time datetime={on} aria-label={formatDate(on, lang)}>{first}</time><span>{lang === 'zh' && !compact ? '至' : '–'}</span><time datetime={end} aria-label={formatDate(end, lang)}>{last}</time>
+    <time datetime={on} aria-label={formatDate(on, lang)}>{first}</time><span>{lang !== 'en' && !compact ? '至' : '–'}</span><time datetime={end} aria-label={formatDate(end, lang)}>{last}</time>
   </span>
 ) : <time datetime={on} aria-label={formatDate(on, lang)}>{display(on)}</time>}
 <style>

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
+import { languages } from '../schemas/archive';
+import { languageTags } from '../site/src/lib/i18n';
 import { fixture } from './editorial-fixture';
 import { candidates } from '../tools/editorial/review';
 import { channels } from '../site/src/lib/subscriptions';
@@ -20,10 +22,10 @@ test('exports preserve evidence and per-batch revisions across releases', { time
     const out = f.path('out');
     const read = (file: string) => readFileSync(join(out, file), 'utf8');
     const load = (file: string) => JSON.parse(read(file));
-    publicFiles(out, edition, ['zh/', 'en/'], [first, second]);
+    publicFiles(out, edition, languages.flatMap(lang => [lang + '/', lang + '/events/tt01-opens/']), [first, second]);
     expect(load('manifest.json')).toMatchObject({
-      revision: 2,
-      totals: { pages: 2, entities: 2, events: 4, news: 2 },
+      revision: 2, format: 'trilingual', languages: ['zh','zh-tw','en'],
+      totals: { pages: 6, entities: 2, events: 4, news: 2 },
     });
     const archive = load('api/v1/archive.json');
     expect(archive.versions['tt01-opens']).toEqual({ revision: 1, updatedAt: first.createdAt });
@@ -41,13 +43,25 @@ test('exports preserve evidence and per-batch revisions across releases', { time
       expect(rows.some((item: { sourceUrls: string[] }) => item.sourceUrls.includes(evidence))).toBe(true);
       expect(read(stem + '.csv')).toContain(evidence);
       expect(read(stem + '.csv')).toContain(first.createdAt);
+      const [header, record] = read(stem + '.csv').split('\r\n');
+      expect(header).toMatch(/"updated_at","zh-tw","summary_zh-tw"$/);
+      const tw = (rows[0].name ?? rows[0].title)['zh-tw'];
+      const summary = (rows[0].intro ?? rows[0].summary)['zh-tw'];
+      expect(tw).toBeTruthy();
+      expect(summary).toBeTruthy();
+      expect(record.endsWith(',' + csvCell(tw) + ',' + csvCell(summary))).toBe(true);
     }
-    for (const lang of ['zh', 'en']) {
+    for (const lang of languages) {
       const prefix = lang + '/feeds/project/tiny-tapeout/';
       const news = load(prefix + 'feed.json');
+      expect(news.language).toBe(languageTags[lang]);
+      expect(read(prefix + 'feed.xml')).toContain('<language>' + languageTags[lang] + '</language>');
+      expect(read(prefix + 'atom.xml')).toContain('xml:lang="' + languageTags[lang] + '"');
       expect(news.items).toHaveLength(1);
       expect(news.items[0]).toMatchObject({
         external_url: evidence,
+        title: edition.data.news[0].title[lang],
+        content_text: edition.data.news[0].summary[lang],
         date_modified: first.createdAt,
         _archive: { id: 'tt01-on-mpw7', events: ['tt01-opens', 'tt01-closes'], sourceDate: '2022-09-04' },
       });
@@ -55,8 +69,13 @@ test('exports preserve evidence and per-batch revisions across releases', { time
       expect(load(lang + '/feeds/topic/pdk/feed.json').items).toEqual(news.items);
       expect(read(prefix + 'feed.xml').match(/<guid /g)).toHaveLength(1);
       expect(read(prefix + 'atom.xml').match(/<entry>/g)).toHaveLength(1);
-      expect(read(lang + '/sitemap.xml').match(/<loc>/g)).toHaveLength(1);
-      expect(read(lang + '/sitemap.xml').match(/hreflang=/g)).toHaveLength(2);
+      const sitemap = read(lang + '/sitemap.xml');
+      expect(sitemap.match(/<loc>/g)).toHaveLength(2);
+      expect(sitemap.match(/hreflang=/g)).toHaveLength(6);
+      for (const other of languages) {
+        expect(sitemap).toContain('hreflang="' + languageTags[other] + '" href="' +
+          siteAddress().site + other + '/events/tt01-opens/"');
+      }
     }
   } finally {
     f.cleanup();
@@ -68,7 +87,7 @@ test('partial editions only link to news filters with matching reports', () => {
   try {
     const { data } = f.snapshot('shuttles');
     expect(data.events.some((event) => event.topics?.includes('community'))).toBe(true);
-    for (const language of ['zh', 'en'] as const) {
+    for (const language of languages) {
       const list = channels(data, language);
       expect(list.some((scope) => scope.id === 'community')).toBe(false);
       expect(list.some((scope) => scope.id === 'tiny-platform')).toBe(true);

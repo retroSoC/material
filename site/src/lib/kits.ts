@@ -2,19 +2,21 @@ import { z } from 'zod';
 import type { Archive } from '../../../schemas/archive';
 
 const text=z.string().trim().min(1);
-const pair=z.strictObject({zh:text,en:text});
+const legacy=z.strictObject({zh:text,en:text});
+const pair=legacy.extend({'zh-tw':text});
 const unique=(ids:string[])=>ids.length===new Set(ids).size;
-const kit=z.strictObject({
+const makeKit=<T extends typeof legacy|typeof pair>(pair:T)=>z.strictObject({
   id:text,process:text,variants:text,scope:pair,sources:z.array(text).min(1).refine(unique),
   tools:z.array(z.strictObject({id:text,source:text,detail:pair})).refine(rows=>unique(rows.map(t=>t.id))),
 });
+const kit=makeKit(pair);
 export type Kit=z.infer<typeof kit>;
 
 // This file is approved with the interface. It is not a new archive group.
 // Older editions without an advertised index can answer no configuration queries.
 export function readKits(data:Archive,revision:number,input:unknown) {
   const {kits}=z.strictObject({schemaVersion:z.literal(1),revision:z.literal(revision),
-    kits:z.array(kit).refine(rows=>unique(rows.map(k=>k.id))),
+    kits:z.array(data.entities.length && !('zh-tw' in data.entities[0].name) ? makeKit(legacy) : kit).refine(rows=>unique(rows.map(k=>k.id))),
   }).parse(input);
   const sources=new Set(data.sources.filter(s=>s.verification==='checked').map(s=>s.id));
   const entities=new Set(data.entities.filter(e=>e.kind==='technology'||e.kind==='project').map(e=>e.id));
@@ -22,5 +24,5 @@ export function readKits(data:Archive,revision:number,input:unknown) {
     if (!entities.has(k.id) || !k.sources.every(s=>sources.has(s)) ||
       k.tools.some(t=>!entities.has(t.id) || !sources.has(t.source))) throw Error('Missing configuration evidence');
   }
-  return kits;
+  return kits as Kit[];
 }

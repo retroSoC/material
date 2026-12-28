@@ -12,8 +12,8 @@ import '../styles/home.css';
 import ReportList from './ReportList.astro';
 import WikiCards from './WikiCards.astro';
 const {lang}=Astro.props as {lang:Language};
-const zh=lang==='zh';
-const more=zh?'查看全部':'View all';
+const zh=lang !== 'en';
+const more=lang === 'zh-tw' ? '檢視全部' : lang === 'zh' ? '查看全部' : 'View all';
 const latest=reports.length ? source(reports[0].source).published : undefined;
 const paths=trails(archive.events,lang);
 const origins=paths.find(path=>path.id==='origins');
@@ -38,40 +38,40 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
 ---
 <div class="portal">
   {covers.length ? <Feature client:load projects={covers} {lang}/> :
-    <header class="page-heading"><div><h1>Open Silicon</h1><p>{zh?'开源芯片新闻、历史与百科':'Open silicon news, history and reference'}</p></div></header>}
-  <Section title={zh?'最新报道':'Latest news'} icon="feed" more={zh?'全部新闻':'All news'} href={href(lang,'news')}>
+    <header class="page-heading"><div><h1>Open Silicon</h1><p>{lang === 'zh-tw' ? '開源晶片新聞、歷史與百科' : lang === 'zh' ? '开源芯片新闻、历史与百科' : 'Open silicon news, history and reference'}</p></div></header>}
+  <Section title={lang === 'zh-tw' ? '最新報導' : lang === 'zh' ? '最新报道' : 'Latest news'} icon="feed" more={lang === 'zh-tw' ? '全部新聞' : lang === 'zh' ? '全部新闻' : 'All news'} href={href(lang,'news')}>
     <ReportList {lang} items={reports.slice(0,4)} compact/>
   </Section>
-  <Section title={zh?'历史里程碑':'Milestones'} icon="milestone" more={zh?'完整时间线':'Timeline'} href={href(lang,'timeline')}>
-    <ol class="milestones" aria-label={zh?'精选节点':'Selected milestones'}>
+  <Section title={lang === 'zh-tw' ? '歷史裡程碑' : lang === 'zh' ? '历史里程碑' : 'Milestones'} icon="milestone" more={lang === 'zh-tw' ? '完整時間軸' : lang === 'zh' ? '完整时间线' : 'Timeline'} href={href(lang,'timeline')}>
+    <ol class="milestones" aria-label={lang === 'zh-tw' ? '精選節點' : lang === 'zh' ? '精选节点' : 'Selected milestones'}>
       {milestones.map(event=><li><a href={href(lang,'events/'+event.id)}>
         <b>{event.on.slice(0,4)}</b><span>{event.title[lang]}</span>
       </a></li>)}
     </ol>
     {paths.length>0 && <div class="guides">
       <a href={href(lang,'timeline')+'?trail='+paths[0].id+'#guide-'+paths[0].id}>
-        <Icon name="book"/><b>{zh?'历史导读':'Guide'}</b><span>{paths[0].title}</span><Icon name="arrow"/>
+        <Icon name="book"/><b>{lang === 'zh-tw' ? '歷史導讀' : lang === 'zh' ? '历史导读' : 'Guide'}</b><span>{paths[0].title}</span><Icon name="arrow"/>
       </a>
       {paths.length>1 && <details>
-        <summary>{zh?'更多导读':'More guides'}</summary>
+        <summary>{lang === 'zh-tw' ? '更多導讀' : lang === 'zh' ? '更多导读' : 'More guides'}</summary>
         {paths.slice(1).map(path=><a href={href(lang,'timeline')+'?trail='+path.id+'#guide-'+path.id}>{path.title} →</a>)}
       </details>}
     </div>}
   </Section>
-  <Section title={zh?'流片日程':'Shuttle calendar'} icon="chip" more={zh?'全部批次':'All runs'} href={href(lang,'tapeouts')}>
+  <Section title={lang === 'zh-tw' ? '投片時程' : lang === 'zh' ? '流片日程' : 'Shuttle calendar'} icon="chip" more={zh?'全部批次':'All runs'} href={href(lang,'tapeouts')}>
     <OpenRuns {lang}/>
   </Section>
 </div>
 {insights.length>0 && <a class="insight-launch" href={href(lang,'insights')}>
-  <b>{zh?'专题精选':'Insights'}</b>
+  <b>{lang === 'zh-tw' ? '專題精選' : lang === 'zh' ? '专题精选' : 'Insights'}</b>
   <span>{insights[0].title[lang]}</span>
-  <small>{zh?'收录至':'Through'} {insights[0].until}</small><Icon name="arrow"/>
+  <small>{lang === 'zh-tw' ? '收錄至' : lang === 'zh' ? '收录至' : 'Through'} {insights[0].until}</small><Icon name="arrow"/>
 </a>}
-<Section title={zh?'百科选读':'Explore the wiki'} icon="book" more={more} href={href(lang,'wiki')}>
+<Section title={lang === 'zh-tw' ? '百科選讀' : lang === 'zh' ? '百科选读' : 'Explore the wiki'} icon="book" more={more} href={href(lang,'wiki')}>
   <WikiCards items={highlights} {lang}/>
 </Section>
 <dl class="edition-strip" data-pagefind-ignore>
-  {latest && <div><dt>{zh?'最近报道日':'Latest report'}</dt><dd><time datetime={latest}>{latest}</time></dd></div>}
-  <div><dt>{zh?'签核数据版本':'Approved edition'}</dt><dd>{publicRevision?'v'+publicRevision:(zh?'本地预览':'Local preview')}</dd></div>
-  {insights.length>0 && <div><dt>{zh?'精选专题截止日':'Featured insight through'}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
+  {latest && <div><dt>{lang === 'zh-tw' ? '最近報導日' : lang === 'zh' ? '最近报道日' : 'Latest report'}</dt><dd><time datetime={latest}>{latest}</time></dd></div>}
+  <div><dt>{lang === 'zh-tw' ? '簽核資料版本' : lang === 'zh' ? '签核数据版本' : 'Approved edition'}</dt><dd>{publicRevision?'v'+publicRevision:(lang === 'zh-tw' ? '本地預覽' : lang === 'zh' ? '本地预览' : 'Local preview')}</dd></div>
+  {insights.length>0 && <div><dt>{lang === 'zh-tw' ? '精選專題截止日' : lang === 'zh' ? '精选专题截止日' : 'Featured insight through'}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
 </dl>

@@ -35,11 +35,11 @@ describe('input contract', () => {
     expect(() => validateArchive(data)).toThrow('duplicate measure');
   });
 
-  it('requires bilingual text and changes the review revision when facts or translations change', () => {
+  it('requires trilingual text and changes the review revision when facts or translations change', () => {
     const data = loadArchive();
     const wiki = readWiki(data);
     const before = reviewKey(data, wiki);
-    expect(Object.keys(wiki)).toHaveLength(2 * data.entities.length);
+    expect(Object.keys(wiki)).toHaveLength(3 * data.entities.length);
     expect(reviewKey(data, { ...wiki, 'retrosoc/en.md': 'Revised' })).not.toBe(before);
     data.metrics[0].value++;
     expect(reviewKey(data, wiki)).not.toBe(before);

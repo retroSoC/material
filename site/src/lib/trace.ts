@@ -15,7 +15,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
   if (revision>1 && (delta?.revision!==revision || delta.from!==revision-1)) throw Error('Wrong change window');
   const rows=new Map<string,Row>();
   const refs=new Set<string>();
-  const zh=lang==='zh';
+  const zh=lang !== 'en';
   const index=evidenceIndex(data,revision);
   function stamp(id:string) {
     const batch=data.versions[id];
@@ -31,7 +31,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
     const sources='sources' in item ? item.sources : 'source' in item ? [item.source] : [id];
     const label='title' in item ? item.title[lang] : 'name' in item ?
       (typeof item.name==='string'?item.name:item.name[lang]) :
-      (zh?'投稿项目 · ':'Submitted projects · ')+item.value;
+      (lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submitted projects · ')+item.value;
     const row:Row={id,group,label,batch:stamp(id),dates:[],versions:[],notes:[],sources};
     rows.set(id,row);
     for (const ref of sources) refs.add(ref);
@@ -41,8 +41,8 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
       for (const link of item.technologyLinks??[]) {
         const target=data.entities.find(e=>e.id===link.target);
         if (!target) throw Error('Unavailable target');
-        const verb=link.relation==='implements-isa'?(zh?'实现':'Implements'):
-          link.relation==='uses-pdk'?(zh?'使用工艺套件':'Uses PDK'):(zh?'使用工具':'Uses tool');
+        const verb=link.relation==='implements-isa'?(lang === 'zh-tw' ? '實現' : lang === 'zh' ? '实现' : 'Implements'):
+          link.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件' : lang === 'zh' ? '使用工艺套件' : 'Uses PDK'):(zh?'使用工具':'Uses tool');
         row.notes.push(verb+' '+target.name[lang]+' · '+link.version+' · '+link.source);
       }
       for (const link of item.placeLinks??[]) add(link.place);
@@ -57,8 +57,8 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
         if (repository) {
           const code=repository.name+' @ '+repository.revision;
           row.versions.push(code);
-          row.notes.push((lang==='zh'?'仓库快照 · ':'Repository snapshot · ')+code+' · '+repository.source);
-          if(silicon) row.notes.push((lang==='zh'?'独立的硅进度记录 · ':'Separate silicon scope · ')+version+' · '+silicon.source);
+          row.notes.push((lang === 'zh-tw' ? '儲存庫快照 · ' : lang === 'zh' ? '仓库快照 · ' : 'Repository snapshot · ')+code+' · '+repository.source);
+          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的矽進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Separate silicon scope · ')+version+' · '+silicon.source);
         }
       }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);

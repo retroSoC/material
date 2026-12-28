@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { languages } from '../../schemas/archive';
 import { batches, glossary, slug } from './batch';
 import { history, replay, latestReview } from './history';
 import { applyTranslation, translation } from './translation';
@@ -9,9 +10,9 @@ import { materialize } from './output';
 
 const usage = `pnpm editorial <command>
   status | validate | history
-  translate <record-id> <target zh|en>    prepare a translation packet
-  apply <record-id> <target zh|en>        apply only the translated text
-  review <batch>                         prepare a bilingual review form
+  translate <record-id> <target zh|zh-tw|en>    prepare a translation packet
+  apply <record-id> <target zh|zh-tw|en>        apply only the translated text
+  review <batch>                                prepare a trilingual review form
   decide <batch>                         record the editor's completed form
   publish <batch...> --reason <public change note>
   withdraw <record-id> --editor <name> --reason <public change note>
@@ -58,16 +59,18 @@ async function run([cmd = 'status', ...args]: string[]) {
     const rows = batchStatuses(root, state, list);
     console.table(rows);
     console.log('Active public batches:', state.active.size, '· Revision:', state.last?.sequence ?? 0);
+    if (state.legacy)
+      console.log('The active history is bilingual. Review and publish all active batches together before serving a trilingual edition.');
     if (cmd === 'validate' && rows.some((r) => r.status === 'incomplete'))
-      throw new Error('Invalid batch reference or bilingual input');
+      throw new Error('Invalid batch reference or trilingual input');
     return;
   }
   if ((cmd === 'translate' || cmd === 'apply') && args.length === 2) {
-    const lang = z.enum(['zh', 'en']).parse(args[1]);
+    const lang = z.enum(languages).parse(args[1]);
     if (cmd === 'translate') console.log(translation(root, args[0], lang));
     else {
       applyTranslation(root, args[0], lang);
-      console.log('Draft updated. Review both languages before publication.');
+      console.log('Draft updated. Review all three languages before publication.');
     }
     return;
   }

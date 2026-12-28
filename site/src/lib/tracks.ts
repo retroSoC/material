@@ -1,3 +1,4 @@
+import { languageFromTag } from './i18n';
 import { matches, type FilterRow } from './browse';
 
 // Build context independently of the selected cell. Each input row belongs
@@ -21,7 +22,8 @@ export function trackCounts(rows: FilterRow[], filters: URLSearchParams) {
 export function setupTracks(form: HTMLFormElement, rows: FilterRow[], change: () => void) {
   const panel = document.querySelector<HTMLElement>('.tracks');
   if (!panel) return;
-  const zh = document.documentElement.lang === 'zh';
+  const lang = languageFromTag(document.documentElement.lang);
+  const zh = lang !== 'en';
   const year = form.querySelector<HTMLSelectElement>('select[name=year]')!;
   const topic = form.querySelector<HTMLSelectElement>('select[name=topic]')!;
   const viewport = panel.querySelector<HTMLElement>('.track-scroll')!;
@@ -101,12 +103,12 @@ export function setupTracks(form: HTMLFormElement, rows: FilterRow[], change: ()
         button.disabled = !count;
         button.dataset.level = String(!count ? 0 : count < 4 ? 1 : count < 10 ? 2 : count < 20 ? 3 : count < 40 ? 4 : 5);
         button.setAttribute('aria-pressed', String(value === year.value && key === topic.value));
-        button.setAttribute('aria-label', name + ' · ' + value + ' · ' + count + (zh ? ' 个事件' : count===1?' event':' events'));
+        button.setAttribute('aria-label', name + ' · ' + value + ' · ' + count + (zh ? (lang === 'zh-tw' ? ' 個事件' : ' 个事件') : count===1?' event':' events'));
       }
     }
     const count = rows.filter(row => matches(row, params)).length;
     jump.hidden = !count;
-    jump.textContent = zh ? '查看 '+count+' 个事件 ↓' : 'View '+count+(count === 1 ? ' event ↓' : ' events ↓');
+    jump.textContent = zh ? (lang === 'zh-tw' ? '檢視 ' : '查看 ')+count+(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓') : 'View '+count+(count === 1 ? ' event ↓' : ' events ↓');
     if (opening && year.value) {
       const header = viewport.querySelector<HTMLElement>('button[data-column][aria-pressed=true]');
       if (header) viewport.scrollLeft = header.getBoundingClientRect().left - viewport.getBoundingClientRect().left - lines[0].cells[0].offsetWidth;

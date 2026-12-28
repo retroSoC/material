@@ -3,17 +3,19 @@ import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import '../styles/fallback.css';
-import { base, href } from '../lib/i18n';
+import { languages } from '../../../schemas/archive';
+import { base, href, languageTags } from '../lib/i18n';
+import { languageNames } from '../lib/language-preference';
 import { published, publicOrigin } from '../lib/edition';
 ---
 <!doctype html>
-<html lang="zh">
+<html lang={languageTags.zh}>
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     {published ? <>
       <link rel="canonical" href={publicOrigin+base+'/'} />
-      {(['zh','en'] as const).map(locale=><link rel="alternate" hreflang={locale} href={publicOrigin+href(locale)}/>)}
+      {languages.map(locale=><link rel="alternate" hreflang={languageTags[locale]} href={publicOrigin+href(locale)}/>)}
     </> : <meta name="robots" content="noindex,nofollow"/>}
     <link rel="icon" href={base+'/mark.svg'}/>
     <title>Open Silicon</title>
@@ -22,8 +24,9 @@ import { published, publicOrigin } from '../lib/edition';
     <main class="wrap language-entry">
       <header><img src={base+'/mark.svg'} width="34" height="34" alt=""/>Open Silicon</header>
       <small>■ OPEN SILICON　 /　 LANGUAGE</small>
-      <h1>选择语言 <span lang="en">Choose a language</span></h1>
-      <div><a href={href('zh')} hreflang="zh">中文</a><a href={href('en')} hreflang="en" lang="en">English</a></div>
+      <h1>选择语言 <span lang={languageTags['zh-tw']}>選擇語言</span><span lang="en">Choose a language</span></h1>
+      <div>{languages.map(locale =>
+        <a href={href(locale)} hreflang={languageTags[locale]} lang={languageTags[locale]}>{languageNames[locale]}</a>)}</div>
     </main>
     <script>
       import { href } from '../lib/i18n';

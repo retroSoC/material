@@ -177,7 +177,7 @@ export function groupCandidates(
       const names = archive.entities
         .filter((e) =>
           entries.some((r) =>
-            [e.name.en, e.name.zh, ...e.aliases].some(
+            [e.name.en, e.name.zh, ...(e.name['zh-tw'] ? [e.name['zh-tw']] : []), ...e.aliases].some(
               (name) => !publishers.includes(fold(name)) && explicitlyNamed(r.title, name),
             ),
           ),

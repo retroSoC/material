@@ -5,7 +5,7 @@ import { normalize } from './search';
 // Recognize only whole requests. A missing target, qualifier or record
 // must not silently turn an intersection into a broader lookup.
 export function comparison(db: Library, question: string, lang: Language) {
-  const zh=lang==='zh';
+  const zh=lang !== 'en';
   const original=normalize(question).replace(/\.$/,'');
   const pdkOnly=/是哪些案例实际使用的工艺$/.test(original);
   const q=original
@@ -20,7 +20,7 @@ export function comparison(db: Library, question: string, lang: Language) {
   const done=(claims:ReturnType<typeof claim>[],note='')=>{
     if (!claims.length || claims.some(c=>!c.evidence.length)) return {
       status:'insufficient' as const,claims:[],candidates:[],
-      note:zh?'本版没有足以比较的同口径证据。':'This edition lacks comparable evidence.',
+      note:lang === 'zh-tw' ? '本版沒有足以比較的同口徑證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks comparable evidence.',
     };
     return {status:note?'qualified' as const:'answered' as const,claims,note,
       candidates:[...new Set(claims.map(c=>c.id))].slice(0,3)};
@@ -34,7 +34,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       if (!part) return done([]);
       const isa=/^(实现|implement)/.test(part[1]);
       for(const word of part[2].split(/\s*(?:和|与|及|\band\b)\s*/)) {
-        const targets=db.data.entities.filter(e=>[e.id,e.name.zh,e.name.en].some(name=>normalize(name)===word.trim()));
+        const targets=db.data.entities.filter(e=>[e.id,...Object.values(e.name)].some(name=>normalize(name)===word.trim()));
         const target=targets.length===1 ? targets[0] : undefined;
         if (!target || requested.has(target.id)) return done([]);
         requested.set(target.id,isa);
@@ -46,8 +46,8 @@ export function comparison(db: Library, question: string, lang: Language) {
         requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
-        const verb=e.relation==='implements-isa'?(zh?'实现 ':'implements '):
-          e.relation==='uses-pdk'?(zh?'使用工艺套件 ':'uses PDK '):(zh?'使用工具 ':'uses tool ');
+        const verb=e.relation==='implements-isa'?(lang === 'zh-tw' ? '實現 ' : lang === 'zh' ? '实现 ' : 'implements '):
+          e.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件 ' : lang === 'zh' ? '使用工艺套件 ' : 'uses PDK '):(zh?'使用工具 ':'uses tool ');
         const target=db.data.entities.find(t=>t.id===e.target)!;
         return verb+target.name[lang];
       });
@@ -66,13 +66,13 @@ export function comparison(db: Library, question: string, lang: Language) {
     const {items}=db.compareRuns(runs,lang);
     if(items.some(r=>metric?!r.metric:!r.process)) return done([]);
     const result=done(items.map(row=>metric?
-      claim(row.metric!.id,row.name+(zh?' 投稿项目 · ':' submissions · ')+row.metric!.value):
+      claim(row.metric!.id,row.name+(lang === 'zh-tw' ? ' 投稿專案 · ' : lang === 'zh' ? ' 投稿项目 · ' : ' submissions · ')+row.metric!.value):
       claim(row.id,row.name+' · '+row.process,row.processSource?[row.processSource]:row.sources)));
     return result.claims.length ? {...result,selection:{key:'compare' as const,ids:runs}} : result;
   }
   if (runs.length===1) {
     const id=runs[0];
-    const counts=request.match(/^@\s*的?\s*(\d+)\s*(?:和|与)\s*(\d+)\s*(?:有何区别|有什么区别|为什么不同)$/)
+    const counts=request.match(/^@\s*的?\s*(\d+)\s*(?:和|与)\s*(\d+)\s*(?:有何区别|有什么区别|有什么不同|为什么不同)$/)
       ?? request.match(/^why do @ counts differ between (\d+) and (\d+)$/);
     if (counts || /^@\s*的投稿数与送制设计数有何区别$|^how do @ submissions differ from designs sent for fabrication$/.test(request)) {
       const metric=db.data.metrics.find(m=>m.shuttle===id);
@@ -84,9 +84,9 @@ export function comparison(db: Library, question: string, lang: Language) {
         const layout=stage.note.en.match(/\b(\d+) designs on the layout\b/)?.[1];
         if (!layout || [layout,String(metric.value)].sort().join()!==counts.slice(1).sort().join()) return done([]);
       }
-      return done([claim(metric.id,(zh?'投稿项目 · ':'Submissions · ')+metric.value),
+      return done([claim(metric.id,(lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
         claim(id,(zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
-        zh?'送制记录与投稿指标分别列示，不能相加。':'The layout count and submission metric have different scopes. Do not add them.');
+        lang === 'zh-tw' ? '送製紀錄與投稿指標分別列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'The layout count and submission metric have different scopes. Do not add them.');
     }
     if (/^@\s*的(?:投稿)?截止日和报道日(?:期)?分别(?:是什么|是哪天)$|^what were the @ deadline and report date$|^when was the @ deadline and when was it reported$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');
@@ -98,7 +98,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       const publication=db.evidence(report.id,lang)[0].published;
       if (!publication) return done([]);
       return done([claim(event.id,(zh?'截止 · ':'Deadline · ')+event.on),
-        claim(report.id,(zh?'原文发布 · ':'Published · ')+publication)]);
+        claim(report.id,(lang === 'zh-tw' ? '原文發布 · ' : lang === 'zh' ? '原文发布 · ' : 'Published · ')+publication)]);
     }
   }
   const number=q.match(/^(?:risc ?v\s*技术报告\s*(20\d\d \d+)\s*何时发布|when was risc v (?:technical )?report (20\d\d \d+) published)$/);

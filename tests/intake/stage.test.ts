@@ -31,7 +31,7 @@ it('limits a supported story to a new source, event, report and explicit batch c
     const context = editorialContext(dir);
     const facts = batchFacts(context.groups, ...context.baseline);
     const record = facts.records[0];
-    const pair = { zh: '样例', en: 'Example' };
+    const pair = { zh: '样例', 'zh-tw': '範例', en: 'Example' };
     const draft = {
       revision: context.baseline[0],
       drafts: [{ group: record.group, version: record.version, title: pair, summary: pair, review: pair }],
@@ -73,8 +73,13 @@ it('limits a supported story to a new source, event, report and explicit batch c
     expect(plan.related).toContain('eda-history');
     expect(plan.event.on).toBe('2026-01-01');
     expect(plan.news.events).toEqual([plan.event.id]);
+    expect(plan.source.name['zh-tw']).toBe('範例');
+    expect(plan.event.title['zh-tw']).toBe('範例');
+    expect(plan.news.summary['zh-tw']).toBe('範例');
     expect(JSON.stringify(plan.records)).not.toContain('resolution');
     for (const patch of [
+      { sourceName: { zh: '样例', en: 'Example' } },
+      { eventTitle: { zh: '样例', 'zh-tw': ' ', en: 'Example' } },
       { subject: 'xiangshan' },
       { safeForPublicReview: false },
       { proofs: 'f'.repeat(64) },

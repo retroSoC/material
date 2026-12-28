@@ -3,7 +3,7 @@ import { resolve, join, dirname } from 'node:path';
 import { parse } from 'yaml';
 import { expect, test } from 'vitest';
 import { bundle, fileMap, fingerprint, site, verifyBundle } from '../tools/release/bundle';
-import { verifySource } from '../tools/release/pages';
+import { productionSamples, verifySource } from '../tools/release/pages';
 
 const repo = 'retroSoC/material';
 const sha = 'b'.repeat(40);
@@ -53,30 +53,47 @@ test('only the public tree survives transfer and a changed, missing or extra fil
       writeFileSync(path, text);
     }
     save(join(root, 'editorial/review.yaml'), 'private fixture');
-    for (const name of ['index.html', 'pagefind/pagefind.js', 'api/v1/archive.json', 'sitemap.xml'])
+    for (const name of ['index.html', '404.html', 'pagefind/pagefind.js', 'pagefind/pagefind-entry.json', 'api/v1/archive.json', 'sitemap.xml'])
       save(join(input, name), 'fixture');
-    for (const lang of ['zh', 'en'])
+    const languages = ['zh', 'zh-tw', 'en'];
+    for (const lang of languages) {
       save(join(input, lang, 'index.html'), '<link href="' + site + lang + '/">');
+      save(join(input, lang, 'search.json'), '[]');
+      save(join(input, lang, 'feed.json'), '{}');
+    }
     save(
       join(input, 'manifest.json'),
-      JSON.stringify({ revision: 1, languages: ['zh', 'en'], pages: ['/material/zh/', '/material/en/'] }),
+      JSON.stringify({ revision: 1, format: 'trilingual', languages, pages: languages.map(lang => '/material/' + lang + '/') }),
     );
     const files = fileMap(input);
     const publicCheck = {
       site,
       revision: 1,
-      views: 4,
-      pages: 2,
+      views: 6,
+      pages: 3,
       files: Object.keys(files).length,
       errors: 0,
       artifact: fingerprint(files),
     };
+    save(join(root, 'release/report.json'), JSON.stringify({ publicCheck: { ...publicCheck, fixtureOnly: true } }));
+    expect(() => bundle(root, dir, sha, '456', '2')).toThrow('Refuse a rehearsal report');
     save(join(root, 'release/report.json'), JSON.stringify({ publicCheck, issues: ['excluded fixture'] }));
     const result = bundle(root, dir, sha, '456', '2');
     expect(result.artifact).toBe(publicCheck.artifact);
+    expect(result.legacy).toBe(false);
+    expect(productionSamples(files, result.legacy).map(([path]) => path).sort()).toEqual([
+      'api/v1/archive.json', 'manifest.json', 'pagefind/pagefind-entry.json',
+      ...languages.flatMap(lang => [lang + '/', lang + '/feed.json']),
+    ].sort());
+    expect(() => productionSamples({ ...files, 'zh-tw/feed.json': '' }, false)).toThrow();
     expect(readFileSync(join(dir, 'build.json'), 'utf8')).not.toContain('fixture');
     expect(() => verifyBundle(dir, sha, '456', '1')).toThrow();
     expect(() => verifyBundle(dir, 'a'.repeat(40), '456', '2')).toThrow();
+    const receipt = readFileSync(join(dir, 'build.json'), 'utf8');
+    save(join(dir, 'build.json'), JSON.stringify({ ...JSON.parse(receipt), fixtureOnly: true }));
+    for (const manual of [false, true])
+      expect(() => verifyBundle(dir, sha, '456', '2', manual)).toThrow('Refuse a rehearsal receipt');
+    save(join(dir, 'build.json'), receipt);
     for (const change of ['changed', 'missing', 'extra']) {
       const path = join(dir, 'public/index.html');
       if (change === 'changed') save(path, 'another file');
@@ -87,6 +104,73 @@ test('only the public tree survives transfer and a changed, missing or extra fil
     }
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('only manual restore accepts an unmarked historical pair and its seven live samples', () => {
+  mkdirSync('.cache', { recursive: true });
+  const dir = mkdtempSync(resolve('.cache', 'legacy-pages-test-'));
+  try {
+    const root = join(dir, 'public');
+    function save(name: string, body = 'fixture') {
+      const target = join(root, name);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, body);
+    }
+    function receipt(languages: string[], format?: string, pages = languages.map(lang => '/material/' + lang + '/'), views = 2 * pages.length, revision = 1) {
+      save('manifest.json', JSON.stringify({ revision, format, languages, pages }));
+      const files = fileMap(root);
+      writeFileSync(join(dir, 'build.json'), JSON.stringify({
+        revision, sha, run: '456', attempt: '1', errors: 0, site, pages: pages.length, views,
+        files: Object.keys(files).length, artifact: fingerprint(files),
+      }));
+      return files;
+    }
+    const verify = (manual = false) => verifyBundle(dir, sha, '456', '1', manual);
+    for (const name of ['index.html', 'pagefind/pagefind.js', 'pagefind/pagefind-entry.json', 'api/v1/archive.json', 'sitemap.xml'])
+      save(name);
+    const pair = ['zh', 'en'];
+    const triple = ['zh', 'zh-tw', 'en'];
+    for (const lang of pair) {
+      save(lang + '/index.html', '<link href="' + site + lang + '/">');
+      save(lang + '/feed.json');
+    }
+    const files = receipt(pair);
+    expect(() => verify()).toThrow();
+    expect(verify(true).legacy).toBe(true);
+    receipt(pair, undefined, undefined, undefined, 97);
+    expect(verify(true).legacy).toBe(true);
+    receipt(pair, undefined, undefined, undefined, 98);
+    expect(() => verify(true)).toThrow();
+    receipt(pair);
+    expect(productionSamples(files, true)).toHaveLength(7);
+    expect(() => productionSamples(files, false)).toThrow();
+    for (const format of ['trilingual', 'bilingual', 'unknown']) {
+      receipt(pair, format);
+      expect(() => verify(true)).toThrow();
+    }
+    receipt(triple);
+    expect(() => verify(true)).toThrow();
+    receipt(triple, 'trilingual');
+    expect(() => verify(true)).toThrow();
+    save('404.html');
+    save('zh-tw/index.html', '<link href="' + site + 'zh-tw/">');
+    save('zh-tw/feed.json');
+    receipt(pair);
+    expect(() => verify(true)).toThrow();
+    receipt(triple, 'trilingual');
+    expect(() => verify()).toThrow(/quick search/);
+    for (const lang of triple) save(lang + '/search.json');
+    receipt(triple, 'trilingual', undefined, 4);
+    expect(() => verify()).toThrow();
+    receipt(triple, 'trilingual');
+    expect(verify().legacy).toBe(false);
+    expect(verify(true).legacy).toBe(false);
+    save('zh/wiki/test/index.html');
+    receipt(triple, 'trilingual', [...triple.map(lang => '/material/' + lang + '/'), '/material/zh/wiki/test/']);
+    expect(() => verify()).toThrow(/Missing language peer/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 
@@ -117,6 +201,13 @@ test('PR checks are read-only and only the protected deploy job can publish', ()
   expect(deploy.permissions).toEqual({ pages: 'write', 'id-token': 'write' });
   expect(pages.jobs.online.needs).toEqual(['prepare', 'deploy']);
   expect(pages.jobs.online.permissions).toEqual({});
+  expect(pages.jobs.prepare.outputs.legacy).toBe('${{ steps.integrity.outputs.legacy }}');
+  const online = pages.jobs.online.steps[0];
+  expect(online.env.LEGACY).toBe('${{ needs.prepare.outputs.legacy }}');
+  expect(online.run).toContain("if (legacy) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch')");
+  expect(online.run).toContain("legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en']");
+  expect(online.run).toContain('assert.equal(samples.size, required.length)');
+  expect(online.run).toContain('assert.equal(digest, samples.get(key), key)');
   expect(deploy.steps).toHaveLength(1);
   expect(deploy.steps[0].uses).toMatch(/^actions\/deploy-pages@[a-f0-9]{40}$/);
   for (const step of [...steps, ...pages.jobs.prepare.steps])

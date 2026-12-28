@@ -1,135 +1,135 @@
 - id: berkeley-us
   region: us
-  name: { zh: 美国, en: United States }
+  name: { zh: 美国, "zh-tw":"美國", en: United States }
   role: institution
   sources: [riscv-birthday]
 - id: skywater-us
   region: us
-  name: { zh: 美国, en: United States }
+  name: { zh: 美国, "zh-tw":"美國", en: United States }
   role: institution
   sources: [skywater-shuttle]
 - id: ucas-cn
   region: cn
-  name: { zh: 中国, en: China }
+  name: { zh: 中国, "zh-tw":"中國", en: China }
   role: institution
   sources: [ysyx-intro, ucas-linux]
 
 - id: place-fsic-2023
-  name: {"zh":"法国", "en":"France"}
+  name: {"zh":"法国", "zh-tw":"法國", "en":"France"}
   region: "fr"
   role: "venue"
   sources: ["fsic-paris-2023"]
 
 - id: place-fsic-2025
-  name: {"zh":"德国", "en":"Germany"}
+  name: {"zh":"德国", "zh-tw":"德國", "en":"Germany"}
   region: "de"
   role: "venue"
   sources: ["fsic-ihp"]
 
 - id: place-fsic-2026
-  name: {"zh":"斯洛文尼亚", "en":"Slovenia"}
+  name: {"zh":"斯洛文尼亚", "zh-tw":"斯洛維尼亞", "en":"Slovenia"}
   region: "si"
   role: "venue"
   sources: ["fsic-ljubljana"]
 
 - id: place-dtu-workshop
-  name: {"zh":"丹麦", "en":"Denmark"}
+  name: {"zh":"丹麦", "zh-tw":"丹麥", "en":"Denmark"}
   region: "dk"
   role: "venue"
   sources: ["dtu-workshop-report"]
 
 - id: place-munich-course
-  name: {"zh":"德国", "en":"Germany"}
+  name: {"zh":"德国", "zh-tw":"德國", "en":"Germany"}
   region: "de"
   role: "venue"
   sources: ["aemy-report"]
 
 - id: place-sheffield-workshop
-  name: {"zh":"英国", "en":"United Kingdom"}
+  name: {"zh":"英国", "zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "venue"
   sources: ["sheffield-report"]
 
 - id: place-lacss-panama
-  name: {"zh":"巴拿马", "en":"Panama"}
+  name: {"zh":"巴拿马", "zh-tw":"巴拿馬", "en":"Panama"}
   region: "pa"
   role: "venue"
   sources: ["lacss-report"]
 
 - id: place-bsc-workshop
-  name: {"zh":"西班牙", "en":"Spain"}
+  name: {"zh":"西班牙", "zh-tw":"西班牙", "en":"Spain"}
   region: "es"
   role: "venue"
   sources: ["bsc-report"]
 
 - id: place-kit-workshop
-  name: {"zh":"德国", "en":"Germany"}
+  name: {"zh":"德国", "zh-tw":"德國", "en":"Germany"}
   region: "de"
   role: "venue"
   sources: ["kit-tt", "kit-campus-address"]
 
 - id: place-riga-workshop
-  name: {"zh":"拉脱维亚", "en":"Latvia"}
+  name: {"zh":"拉脱维亚", "zh-tw":"拉脫維亞", "en":"Latvia"}
   region: "lv"
   role: "venue"
   sources: ["riga-tt"]
 
 - id: place-lisbon-workshop
-  name: {"zh":"葡萄牙", "en":"Portugal"}
+  name: {"zh":"葡萄牙", "zh-tw":"葡萄牙", "en":"Portugal"}
   region: "pt"
   role: "venue"
   sources: ["portugal-tt"]
 
 - id: place-porto-workshop
-  name: {"zh":"葡萄牙", "en":"Portugal"}
+  name: {"zh":"葡萄牙", "zh-tw":"葡萄牙", "en":"Portugal"}
   region: "pt"
   role: "venue"
   sources: ["portugal-tt"]
 
 - id: place-supercon-workshop
-  name: {"zh":"美国", "en":"United States"}
+  name: {"zh":"美国", "zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "venue"
   sources: ["supercon-tt"]
 
 - id: place-down-underflow
-  name: {"zh":"澳大利亚", "en":"Australia"}
+  name: {"zh":"澳大利亚", "zh-tw":"澳洲", "en":"Australia"}
   region: "au"
   role: "venue"
   sources: ["australia-tt"]
 
 - id: place-down-underflow-sydney
-  name: {"zh":"澳大利亚", "en":"Australia"}
+  name: {"zh":"澳大利亚", "zh-tw":"澳洲", "en":"Australia"}
   region: "au"
   role: "venue"
   sources: ["underflow-schedule"]
 
 - id: place-cmu-course
-  name: {"zh":"美国", "en":"United States"}
+  name: {"zh":"美国", "zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["cmu-ece-story"]
 
 - id: place-cornell-chip-project
-  name: {"zh":"美国", "en":"United States"}
+  name: {"zh":"美国", "zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["cornell-report", "cornell-ece-address"]
 
 - id: place-iitd-sky130
-  name: {"zh":"印度", "en":"India"}
+  name: {"zh":"印度", "zh-tw":"印度", "en":"India"}
   region: "in"
   role: "institution"
   sources: ["iitd-chips", "iitd-contacts"]
 
 - id: place-uoft-two-designs
-  name: {"zh":"加拿大", "en":"Canada"}
+  name: {"zh":"加拿大", "zh-tw":"加拿大", "en":"Canada"}
   region: "ca"
   role: "institution"
   sources: ["uoft-pair", "toronto-contacts"]
 
 - id: place-dtu-soc
-  name: {"zh":"丹麦", "en":"Denmark"}
+  name: {"zh":"丹麦", "zh-tw":"丹麥", "en":"Denmark"}
   region: "dk"
   role: "institution"
   sources: ["dtu-course-slides"]
@@ -138,6 +138,7 @@
   region: se
   name:
     zh: 瑞典
+    zh-tw: "瑞典"
     en: Sweden
   role: venue
   sources:
@@ -147,6 +148,7 @@
   region: gb
   name:
     zh: 英国
+    zh-tw: "英國"
     en: United Kingdom
   role: venue
   sources:
@@ -156,6 +158,7 @@
   region: de
   name:
     zh: 德国
+    zh-tw: "德國"
     en: Germany
   role: venue
   sources:
@@ -165,6 +168,7 @@
   region: it
   name:
     zh: 意大利
+    zh-tw: "義大利"
     en: Italy
   role: venue
   sources:
@@ -174,6 +178,7 @@
   region: gb
   name:
     zh: 英国
+    zh-tw: "英國"
     en: United Kingdom
   role: venue
   sources:
@@ -183,6 +188,7 @@
   region: pl
   name:
     zh: 波兰
+    zh-tw: "波蘭"
     en: Poland
   role: venue
   sources:
@@ -192,6 +198,7 @@
   region: fr
   name:
     zh: 法国
+    zh-tw: "法國"
     en: France
   role: venue
   sources:
@@ -201,6 +208,7 @@
   region: de
   name:
     zh: 德国
+    zh-tw: "德國"
     en: Germany
   role: venue
   sources:
@@ -210,6 +218,7 @@
   region: se
   name:
     zh: 瑞典
+    zh-tw: "瑞典"
     en: Sweden
   role: venue
   sources:
@@ -219,6 +228,7 @@
   region: es
   name:
     zh: 西班牙
+    zh-tw: "西班牙"
     en: Spain
   role: venue
   sources:
@@ -228,6 +238,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -237,6 +248,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -246,6 +258,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -255,6 +268,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -264,6 +278,7 @@
   region: ch
   name:
     zh: 瑞士
+    zh-tw: "瑞士"
     en: Switzerland
   role: venue
   sources:
@@ -273,6 +288,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -282,6 +298,7 @@
   region: de
   name:
     zh: 德国
+    zh-tw: "德國"
     en: Germany
   role: venue
   sources:
@@ -291,6 +308,7 @@
   region: ch
   name:
     zh: 瑞士
+    zh-tw: "瑞士"
     en: Switzerland
   role: venue
   sources:
@@ -301,6 +319,7 @@
   region: ca
   name:
     zh: 加拿大
+    zh-tw: "加拿大"
     en: Canada
   role: venue
   sources:
@@ -310,6 +329,7 @@
   region: cn
   name:
     zh: 中国
+    zh-tw: "中國"
     en: China
   role: venue
   sources:
@@ -319,6 +339,7 @@
   region: fr
   name:
     zh: 法国
+    zh-tw: "法國"
     en: France
   role: venue
   sources:
@@ -328,6 +349,7 @@
   region: us
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   role: venue
   sources:
@@ -337,6 +359,7 @@
   region: pk
   name:
     zh: 巴基斯坦
+    zh-tw: "巴基斯坦"
     en: Pakistan
   role: venue
   sources:
@@ -346,6 +369,7 @@
   region: fi
   name:
     zh: 芬兰
+    zh-tw: "芬蘭"
     en: Finland
   role: institution
   sources:
@@ -354,6 +378,7 @@
 - id: place-rv-vol-one
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -363,6 +388,7 @@
 - id: place-rv-vol-two-zero
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -372,6 +398,7 @@
 - id: place-rv-free-isa
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -381,6 +408,7 @@
 - id: place-rv-hot-chips
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -391,6 +419,7 @@
 - id: place-rv-monterey
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -401,6 +430,7 @@
 - id: place-rv-berkeley
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -410,6 +440,7 @@
 - id: place-rv-redwood
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -419,6 +450,7 @@
 - id: place-rv-fourth
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -429,6 +461,7 @@
 - id: place-rv-mountain-view
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -439,6 +472,7 @@
 - id: place-rv-shanghai
   name:
     zh: 中国
+    zh-tw: "中國"
     en: China
   region: cn
   role: venue
@@ -448,6 +482,7 @@
 - id: place-rv-milpitas
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: venue
@@ -458,6 +493,7 @@
 - id: place-rv-bcn-partnership
   name:
     zh: 西班牙
+    zh-tw: "西班牙"
     en: Spain
   region: es
   role: venue
@@ -467,6 +503,7 @@
 - id: place-iris-boot
   name:
     zh: 印度
+    zh-tw: "印度"
     en: India
   region: in
   role: institution
@@ -476,6 +513,7 @@
 - id: place-umsa-sessions
   name:
     zh: 玻利维亚
+    zh-tw: "玻利維亞"
     en: Bolivia
   region: bo
   role: venue
@@ -485,6 +523,7 @@
 - id: institution-magic-start
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -494,6 +533,7 @@
 - id: institution-openroad-darpa
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -503,6 +543,7 @@
 - id: institution-chipyard-micro
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -512,6 +553,7 @@
 - id: institution-qtcore-announcement
   name:
     zh: 美国
+    zh-tw: "美國"
     en: United States
   region: us
   role: institution
@@ -521,6 +563,7 @@
 - id: institution-aion-preprint
   name:
     zh: 瑞士
+    zh-tw: "瑞士"
     en: Switzerland
   region: ch
   role: institution
@@ -530,6 +573,7 @@
 - id: institution-ieda-paper
   name:
     zh: 中国
+    zh-tw: "中國"
     en: China
   region: cn
   role: institution
@@ -539,6 +583,7 @@
 - id: institution-rptu-teaching
   name:
     zh: 德国
+    zh-tw: "德國"
     en: Germany
   region: de
   role: institution
@@ -547,1938 +592,1938 @@
 
 - id: geo-singapore-museum-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "venue"
   sources: ["singapore-schedule"]
 
 - id: geo-yanqihu-tapeout-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["xiangshan-docs","pcl-shenzhen"]
 
 - id: geo-basilisk-release-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["basilisk-preprint","basilisk-affiliations"]
 
 - id: geo-basilisk-release-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["basilisk-preprint","basilisk-affiliations"]
 
 - id: geo-openroad-ucsd-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["openroad-ucsd-post","ucsd-contacts"]
 
 - id: geo-oshcamp-talks-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "venue"
   sources: ["oshcamp-tt"]
 
 - id: geo-munich-submission-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["aemy-report"]
 
 - id: geo-efcl-bari-call-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "venue"
   sources: ["bari-schedule"]
 
 - id: geo-croc-release-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["croc-paper","croc-affiliations","basilisk-affiliations"]
 
 - id: geo-croc-release-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["croc-paper","croc-affiliations","basilisk-affiliations"]
 
 - id: geo-agent-ppa-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ppa-full"]
 
 - id: geo-hanyang-tiny-thesis-kr
   region: "kr"
-  name: {"zh":"韩国","en":"South Korea"}
+  name: {"zh":"韩国","zh-tw":"韓國", "en":"South Korea"}
   role: "institution"
   sources: ["hanyang-catalog","hanyang-campuses"]
 
 - id: geo-asap7-bsd-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["asap7-bsd-post","ev80-asu"]
 
 - id: geo-dreamplace-dac-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["dreamplace-pdf","ev80-ut"]
 
 - id: geo-ecos-first-results-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-results","ics55-docs"]
 
 - id: geo-ecos-power-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-power-post","ics55-docs"]
 
 - id: geo-efabless-closure-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["efabless-tt-notice","ev81-ef"]
 
 - id: geo-fastroute-community-award-br
   region: "br"
-  name: {"zh":"巴西","en":"Brazil"}
+  name: {"zh":"巴西","zh-tw":"巴西", "en":"Brazil"}
   role: "institution"
   sources: ["fastroute-community-award-post","ev81-ufrgs"]
 
 - id: geo-gf180-open-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["gf180-announcement","ev80-gf"]
 
 - id: geo-ics55-release-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ics55-docs"]
 
 - id: geo-ihp-open-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-repo","ev80-ihp"]
 
 - id: geo-leon-model-nl
   region: "nl"
-  name: {"zh":"荷兰","en":"Netherlands"}
+  name: {"zh":"荷兰","zh-tw":"荷蘭", "en":"Netherlands"}
   role: "institution"
   sources: ["fossi-retrospective","ev80-estec"]
 
 - id: geo-opendb-bsd-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["opendb-bsd-post","ev80-opendb","ucsd-contacts"]
 
 - id: geo-opendb-woset-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["opendb-woset-post","ev80-opendb","ucsd-contacts"]
 
 - id: geo-openram-iccad-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["openram-paper","ev80-iccad"]
 
 - id: geo-openrisc-origins-si
   region: "si"
-  name: {"zh":"斯洛文尼亚","en":"Slovenia"}
+  name: {"zh":"斯洛文尼亚","zh-tw":"斯洛維尼亞", "en":"Slovenia"}
   role: "institution"
   sources: ["fossi-retrospective","ev80-lj"]
 
 - id: geo-openroad-korea-kr
   region: "kr"
-  name: {"zh":"韩国","en":"South Korea"}
+  name: {"zh":"韩国","zh-tw":"韓國", "en":"South Korea"}
   role: "institution"
   sources: ["openroad-korea-post","ev80-pohang"]
 
 - id: geo-openroad-vlsid-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "venue"
   sources: ["openroad-vlsid-post","r83b-vlsid"]
 
 - id: geo-opensparc-t1-rtl-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["sparc-overview","ev80-sun"]
 
 - id: geo-opentitan-announcement-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-history","ev80-low"]
 
 - id: geo-opentitan-available-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-commercial","ev80-low"]
 
 - id: geo-opentitan-available-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ot-commercial","basilisk-affiliations"]
 
 - id: geo-pulp-start-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["pulp-background","basilisk-affiliations"]
 
 - id: geo-pulp-start-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["pulp-background","basilisk-affiliations"]
 
 - id: geo-pulpino-eth-report-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["pulpino-eth","basilisk-affiliations"]
 
 - id: geo-pulpino-eth-report-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["pulpino-eth","basilisk-affiliations"]
 
 - id: geo-retrosoc-latch-up-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["latchup-2025-schedule"]
 
 - id: geo-spasics-launch-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["bme-launch","tt-orbit"]
 
 - id: geo-spasics-launch-hu
   region: "hu"
-  name: {"zh":"匈牙利","en":"Hungary"}
+  name: {"zh":"匈牙利","zh-tw":"匈牙利", "en":"Hungary"}
   role: "institution"
   sources: ["bme-launch","tt-orbit"]
 
 - id: geo-tropic-production-cz
   region: "cz"
-  name: {"zh":"捷克","en":"Czechia"}
+  name: {"zh":"捷克","zh-tw":"捷克", "en":"Czechia"}
   role: "institution"
   sources: ["tropic-shipping"]
 
 - id: geo-tt-ihp-pilot-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ihp-pilot-report","basilisk-affiliations"]
 
 - id: geo-ttihp25a-closes-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["shuttle-list","ev80-ihp"]
 
 - id: geo-verilator-open-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["verilator-origins","ev80-dec"]
 
 - id: geo-yosys-thesis-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["yosys-bibliography","ev80-tu"]
 
 - id: geo-ysyx-second-cohort-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ysyx-cohorts"]
 
 - id: geo-ac3e-code-chip-cl
   region: "cl"
-  name: {"zh":"智利","en":"Chile"}
+  name: {"zh":"智利","zh-tw":"智利", "en":"Chile"}
   role: "institution"
   sources: ["ac3e-award"]
 
 - id: geo-agent-adc-report-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["vco-adc-paper","ev81-vco","ev81-eth"]
 
 - id: geo-aion-tapeout-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["aion-study","aion-paper"]
 
 - id: geo-basilisk-bringup-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["basilisk-hello","basilisk-affiliations"]
 
 - id: geo-basilisk-bringup-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["basilisk-hello","basilisk-affiliations"]
 
 - id: geo-basilisk-paper-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["basilisk-measurements","ev81-basilisk"]
 
 - id: geo-basilisk-paper-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["basilisk-measurements","ev81-basilisk"]
 
 - id: geo-basilisk-ssh-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["basilisk-ssh-post","ev81-ssh"]
 
 - id: geo-blueqat-progress-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["blueqat-design","ev81-blueqat"]
 
 - id: geo-cace-event-notice-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["cace-event-notice-post","latchup-program-2024"]
 
 - id: geo-chile-riscv-cl
   region: "cl"
-  name: {"zh":"智利","en":"Chile"}
+  name: {"zh":"智利","zh-tw":"智利", "en":"Chile"}
   role: "institution"
   sources: ["utfsm-report"]
 
 - id: geo-chip-chat-prize-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["chipchat-prize-report","ev81-nyu"]
 
 - id: geo-chipalooza-2-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["chipalooza-site","ev80-ihp"]
 
 - id: geo-chipalooza-3-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["chipalooza-site","wafer-origins"]
 
 - id: geo-chipalooza-proposals-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["chipalooza-three-start","chipalooza-site","wafer-origins"]
 
 - id: geo-chipfoundry-acquisition-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["chipfoundry-release","ev81-cf"]
 
 - id: geo-chipfoundry-review-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["cf-roundup","ev81-cf"]
 
 - id: geo-chipignite-q2-update-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["cf-merge-dates","ev81-cf"]
 
 - id: geo-core-v-orders-open-ca
   region: "ca"
-  name: {"zh":"加拿大","en":"Canada"}
+  name: {"zh":"加拿大","zh-tw":"加拿大", "en":"Canada"}
   role: "institution"
   sources: ["core-v-orders","ev81-core-registration"]
 
 - id: geo-ecos-2610-review-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-2610-review-post","ics55-docs"]
 
 - id: geo-ecos-cadence-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-cadence-post","ics55-docs"]
 
 - id: geo-ecos-first-gds-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-results","ics55-docs"]
 
 - id: geo-ecos-first-opens-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-first-recap","ics55-docs"]
 
 - id: geo-ecos-maker-fair-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "venue"
   sources: ["ecos-maker-preview"]
 
 - id: geo-eecs151-class-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["berkeley-tapeout","ev81-berkeley"]
 
 - id: geo-european-roadmap-plan-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "venue"
   sources: ["european-roadmap-plan-post","orconf-2024-agenda","fossi-venues"]
 
 - id: geo-fasoc-gf12-report-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["fasoc-gf12-report-post","ev81-fasoc","ev81-mich"]
 
 - id: geo-fossi-dates-2023-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["fossi-dates-2023-post","fossi-venues"]
 
 - id: geo-fossi-dates-2023-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["fossi-dates-2023-post","fossi-venues"]
 
 - id: geo-fsic-2022-invite-fr
   region: "fr"
-  name: {"zh":"法国","en":"France"}
+  name: {"zh":"法国","zh-tw":"法國", "en":"France"}
   role: "venue"
   sources: ["fsic-2022-invite-post","fsic-2022-program"]
 
 - id: geo-gfmpw-one-call-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["gfmpw-one-call-post","ev81-ef"]
 
 - id: geo-ghazi-announcement-pk
   region: "pk"
-  name: {"zh":"巴基斯坦","en":"Pakistan"}
+  name: {"zh":"巴基斯坦","zh-tw":"巴基斯坦", "en":"Pakistan"}
   role: "institution"
   sources: ["merl-ghazi","uit-merl"]
 
 - id: geo-greyhound-tapeout-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["greyhound-fsic","ev81-grey-team","ev81-grey-thesis"]
 
 - id: geo-guatemala-workshop-gt
   region: "gt"
-  name: {"zh":"危地马拉","en":"Guatemala"}
+  name: {"zh":"危地马拉","zh-tw":"瓜地馬拉", "en":"Guatemala"}
   role: "venue"
   sources: ["guatemala-report","ev81-guatemala"]
 
 - id: geo-hammoud-code-chip-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["hammoud-code-chip-post","ev81-mich"]
 
 - id: geo-ihp-first-tapein-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-intake-2024-11-22-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-intake-2025-04-07-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-intake-2025-05-09-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-intake-2025-07-18-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-intake-2025-09-14-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-ihp-tapein-schedule-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-mpw-intake","ev80-ihp"]
 
 - id: geo-iic-process-list-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["iic-december","ev81-jku"]
 
 - id: geo-iitg-openroad-notice-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "venue"
   sources: ["iitg-openroad-notice-post","ev81-iitg"]
 
 - id: geo-jku-gf-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["jku-gallery"]
 
 - id: geo-jku-sky-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["jku-gallery"]
 
 - id: geo-jku-sparx-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["jku-gallery"]
 
 - id: geo-jku-sparx-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["jku-gallery","ev81-jmu"]
 
 - id: geo-ladib-2025-gt
   region: "gt"
-  name: {"zh":"危地马拉","en":"Guatemala"}
+  name: {"zh":"危地马拉","zh-tw":"瓜地馬拉", "en":"Guatemala"}
   role: "venue"
   sources: ["galileo-ladib","ev81-galileo"]
 
 - id: geo-mlem-tapeout-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["croc-source","ev81-eth"]
 
 - id: geo-mpw-2021-july-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["mpw-2021-july-post","ev81-ef"]
 
 - id: geo-mpw-2022-report-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["gf180-announcement","skywater-shuttle"]
 
 - id: geo-mpw-2023-report-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["mpw-report-2023","skywater-shuttle"]
 
 - id: geo-netstream-prize-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["netstream-prize-post","ev81-cf"]
 
 - id: geo-openroad-nonprofit-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["openroad-governance","ev81-initiative"]
 
 - id: geo-openroad-ucsc-plan-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["openroad-ucsc-plan-post","ev81-ucsc"]
 
 - id: geo-opensusi-delivery-forecast-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["opensusi-delivery-forecast-post","opensusi-call"]
 
 - id: geo-opensusi-first-close-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["opensusi-call"]
 
 - id: geo-opensusi-first-open-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["opensusi-call"]
 
 - id: geo-opentitan-tapeout-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-integrated","ot-commercial","ev81-lowrisc"]
 
 - id: geo-orconf-2023-speakers-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["orconf-2023-speakers-post","fossi-venues"]
 
 - id: geo-ot-chromebook-notice-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-chromebook-notice-post","ev81-lowrisc"]
 
 - id: geo-pico-sponsorship-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["pico-timeline","ev81-ef"]
 
 - id: geo-pulp-eth-plan-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "venue"
   sources: ["pulp-eth-plan-post","ev81-eth","r83b-zhw"]
 
 - id: geo-sg13-pll-submitted-lk
   region: "lk"
-  name: {"zh":"斯里兰卡","en":"Sri Lanka"}
+  name: {"zh":"斯里兰卡","zh-tw":"斯里蘭卡", "en":"Sri Lanka"}
   role: "institution"
   sources: ["pll-paper","ev81-pll"]
 
 - id: geo-sg13-pll-submitted-fi
   region: "fi"
-  name: {"zh":"芬兰","en":"Finland"}
+  name: {"zh":"芬兰","zh-tw":"芬蘭", "en":"Finland"}
   role: "institution"
   sources: ["pll-paper","ev81-pll"]
 
 - id: geo-sg13-pll-submitted-ca
   region: "ca"
-  name: {"zh":"加拿大","en":"Canada"}
+  name: {"zh":"加拿大","zh-tw":"加拿大", "en":"Canada"}
   role: "institution"
   sources: ["pll-paper","ev81-pll"]
 
 - id: geo-sharc-wafer-submission-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["sharc-aeolus","sharc-team","sheffield-report"]
 
 - id: geo-simproc-received-ca
   region: "ca"
-  name: {"zh":"加拿大","en":"Canada"}
+  name: {"zh":"加拿大","zh-tw":"加拿大", "en":"Canada"}
   role: "institution"
   sources: ["uoft-simproc","toronto-contacts"]
 
 - id: geo-spasics-first-data-hu
   region: "hu"
-  name: {"zh":"匈牙利","en":"Hungary"}
+  name: {"zh":"匈牙利","zh-tw":"匈牙利", "en":"Hungary"}
   role: "institution"
   sources: ["tt-orbit","bme-launch"]
 
 - id: geo-stanford-ee372-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ee372-spring","ev81-stanford"]
 
 - id: geo-swisschips-tt-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["swiss-tt","ev81-swiss"]
 
 - id: geo-tbsi-contest-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["tbsi-contest-post","ev81-tbsi"]
 
 - id: geo-ternary-poster-plan-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["tr-ternary","ev81-isscc"]
 
 - id: geo-tiny-gf-call-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tiny-gf-call-post","ev81-ef"]
 
 - id: geo-tinyqv-gf02-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["tinyqv-layout","wafer-origins"]
 
 - id: geo-tokyo-workshop-announcement-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "venue"
   sources: ["tokyo-2027-program"]
 
 - id: geo-tokyo-workshop-submission-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "venue"
   sources: ["tokyo-workshop-submission-post","ishi-events","ev81-japan"]
 
 - id: geo-tropic-main-repo-cz
   region: "cz"
-  name: {"zh":"捷克","en":"Czechia"}
+  name: {"zh":"捷克","zh-tw":"捷克", "en":"Czechia"}
   role: "institution"
   sources: ["tropic-guide","ev81-tropic"]
 
 - id: geo-tropic-rtl-repo-cz
   region: "cz"
-  name: {"zh":"捷克","en":"Czechia"}
+  name: {"zh":"捷克","zh-tw":"捷克", "en":"Czechia"}
   role: "institution"
   sources: ["tropic-hw","ev81-tropic"]
 
 - id: geo-tt-cc2509-confirmed-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt-cc2509","ev81-cf"]
 
 - id: geo-tt-gf-port-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "institution"
   sources: ["tt-tillitis","ev81-tillitis"]
 
 - id: geo-tt-review-2025-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["tt-recap-2025","ev80-ihp"]
 
 - id: geo-tt-review-2025-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt-recap-2025","ev81-cf"]
 
 - id: geo-tt-review-2025-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["tt-recap-2025","wafer-origins"]
 
 - id: geo-tt-wafer-partnership-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["tt-wafer-partners","wafer-origins"]
 
 - id: geo-tt-wafer-test-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["tt-wafer-vga","wafer-origins"]
 
 - id: geo-tt01-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt01-report","ev81-ef"]
 
 - id: geo-tt02-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt02-index","ev81-ef","tt02-manufacture"]
 
 - id: geo-tt03-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt03-projects-list","ev81-ef"]
 
 - id: geo-tt04-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt04-index","ev81-ef"]
 
 - id: geo-tt05-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt05-index","ev81-ef"]
 
 - id: geo-tt06-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt06-index","ev81-ef"]
 
 - id: geo-tt07-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt07-index","ev81-ef"]
 
 - id: geo-tt08-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt08-projects-list","ev81-ef"]
 
 - id: geo-tt09-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["tt09-index","ev81-ef"]
 
 - id: geo-ttboat26-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttgf0p2-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["ttgf0p2-directory","wafer-origins"]
 
 - id: geo-ttgf0p3-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["ttgf0p3-directory","wafer-origins"]
 
 - id: geo-ttgf26a-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","ttgf26a-transfer","wafer-origins"]
 
 - id: geo-ttgf26b-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","ttgf26b-transfer","wafer-origins"]
 
 - id: geo-ttgf26c-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttgf26d-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttgf26e-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttgf26f-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttgf26g-closes-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-ttihp-call-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["shuttle-list","ev80-ihp"]
 
 - id: geo-ttihp0p2-closes-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ttihp0p2-directory","ev80-ihp"]
 
 - id: geo-ttihp25b-closes-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ttihp25b-directory","ev80-ihp"]
 
 - id: geo-ttihp26a-closes-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ttihp26a-directory","ev80-ihp"]
 
 - id: geo-ttihp26b-closes-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["shuttle-list","ttihp26b-post","ev80-ihp"]
 
 - id: geo-ttsky25a-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ttsky25a-directory","ev81-cf"]
 
 - id: geo-ttsky25b-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ttsky25b-directory","ttsky25b-handoff","ev81-cf"]
 
 - id: geo-ttsky26a-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ttsky26a-directory","ev81-cf"]
 
 - id: geo-ttsky26b-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["shuttle-list","ttsky26a-directory","ev81-cf"]
 
 - id: geo-ttsky26c-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["shuttle-list","ev81-ci-register","ev81-cf"]
 
 - id: geo-ttsky26d-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["shuttle-list","ev81-ci-register","ev81-cf"]
 
 - id: geo-ttsky26e-closes-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["shuttle-list","ev81-ci-register","ev81-cf"]
 
 - id: geo-ufjf-pixel-semic-br-institution
   region: "br"
-  name: {"zh":"巴西","en":"Brazil"}
+  name: {"zh":"巴西","zh-tw":"巴西", "en":"Brazil"}
   role: "institution"
   sources: ["ufjf-pixel","ev81-ufjf"]
 
 - id: geo-ufjf-pixel-semic-br-venue
   region: "br"
-  name: {"zh":"巴西","en":"Brazil"}
+  name: {"zh":"巴西","zh-tw":"巴西", "en":"Brazil"}
   role: "venue"
   sources: ["ev81-semic"]
 
 - id: geo-wafer-run1-production-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["moser-run1-post","wafer-origins","wafer-run-one"]
 
 - id: geo-wafer-space-first-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-run-one","wafer-origins"]
 
 - id: geo-wafer-space-founding-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-origins","tt-wafer-partners"]
 
 - id: geo-wafer-space-return-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-first-return","wafer-origins"]
 
 - id: geo-wafer-space-third-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-third-offer","wafer-origins"]
 
 - id: geo-wevolver-ai-challenge-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["wevolver-ai-challenge-post","ev81-ef"]
 
 - id: geo-analog-bench-reporting-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["analog-bench-report"]
 
 - id: geo-analog-layout-book-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["springer-layout"]
 
 - id: geo-analogcoder-pro-hk
   region: "hk"
-  name: {"zh":"中国香港","en":"Hong Kong"}
+  name: {"zh":"中国香港","zh-tw":"中國香港", "en":"Hong Kong"}
   role: "institution"
   sources: ["ev82-apro"]
 
 - id: geo-analogcoder-pro-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-apro"]
 
 - id: geo-analogcoder-publication-hk
   region: "hk"
-  name: {"zh":"中国香港","en":"Hong Kong"}
+  name: {"zh":"中国香港","zh-tw":"中國香港", "en":"Hong Kong"}
   role: "institution"
   sources: ["ev82-acoder"]
 
 - id: geo-analogcoder-publication-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-acoder"]
 
 - id: geo-auc-openlane-iccad-eg
   region: "eg"
-  name: {"zh":"埃及","en":"Egypt"}
+  name: {"zh":"埃及","zh-tw":"埃及", "en":"Egypt"}
   role: "institution"
   sources: ["auc-lab","ev82-iccad"]
 
 - id: geo-autochip-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["autochip-results"]
 
 - id: geo-autochip-au
   region: "au"
-  name: {"zh":"澳大利亚","en":"Australia"}
+  name: {"zh":"澳大利亚","zh-tw":"澳洲", "en":"Australia"}
   role: "institution"
   sources: ["autochip-results"]
 
 - id: geo-autochip-ca
   region: "ca"
-  name: {"zh":"加拿大","en":"Canada"}
+  name: {"zh":"加拿大","zh-tw":"加拿大", "en":"Canada"}
   role: "institution"
   sources: ["autochip-results"]
 
 - id: geo-basilisk-bruges-be
   region: "be"
-  name: {"zh":"比利时","en":"Belgium"}
+  name: {"zh":"比利时","zh-tw":"比利時", "en":"Belgium"}
   role: "venue"
   sources: ["basilisk-bruges-post","ev82-esserc"]
 
 - id: geo-basilisk-munich-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["basilisk-munich-post","ev82-munich"]
 
 - id: geo-berlin-lightning-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["berlin-lightning-post","ev81-hackaday"]
 
 - id: geo-beyonddrc-study-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ev82-bdrc"]
 
 - id: geo-beyonddrc-study-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ev82-bdrc"]
 
 - id: geo-caravel-peripherals-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["caravel-peripherals-post","ev81-ef"]
 
 - id: geo-chateda-paper-hk
   region: "hk"
-  name: {"zh":"中国香港","en":"Hong Kong"}
+  name: {"zh":"中国香港","zh-tw":"中國香港", "en":"Hong Kong"}
   role: "institution"
   sources: ["ev82-chat"]
 
 - id: geo-chateda-paper-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ev82-chat"]
 
 - id: geo-chiffre-class-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ev82-chiffre"]
 
 - id: geo-chip-chat-paper-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-chipchat"]
 
 - id: geo-chip-chat-paper-au
   region: "au"
-  name: {"zh":"澳大利亚","en":"Australia"}
+  name: {"zh":"澳大利亚","zh-tw":"澳洲", "en":"Australia"}
   role: "institution"
   sources: ["ev82-chipchat"]
 
 - id: geo-chipignite-university-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["chipignite-university-post","ev81-ef"]
 
 - id: geo-chipnemo-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["chipnemo-study","ev81-chipnemo","ev81-nv2023"]
 
 - id: geo-chipshub-librelane-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["chipshub-librelane-post","ev82-hub"]
 
 - id: geo-copenhagen-outreach-dk
   region: "dk"
-  name: {"zh":"丹麦","en":"Denmark"}
+  name: {"zh":"丹麦","zh-tw":"丹麥", "en":"Denmark"}
   role: "venue"
   sources: ["copenhagen-outreach-post","ev82-dts"]
 
 - id: geo-coriolis-timing-tests-fr
   region: "fr"
-  name: {"zh":"法国","en":"France"}
+  name: {"zh":"法国","zh-tw":"法國", "en":"France"}
   role: "institution"
   sources: ["coriolis-test-change","ev82-lip6","coriolis-lip6"]
 
 - id: geo-coscup-tiny-video-tw
   region: "tw"
-  name: {"zh":"中国台湾","en":"Taiwan"}
+  name: {"zh":"中国台湾","zh-tw":"中國臺灣", "en":"Taiwan"}
   role: "venue"
   sources: ["coscup-tiny-video-post","ev82-coscup","ev82-taipei"]
 
 - id: geo-croc-course-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ev82-course","vlsi2-notice"]
 
 - id: geo-croc-teaching-study-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ev82-course"]
 
 - id: geo-croc-teaching-study-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ev82-course"]
 
 - id: geo-croc-teaching-study-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["ev82-course"]
 
 - id: geo-ecos-eth-schools-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "venue"
   sources: ["ecos-eth-schools-post","ev82-efcl"]
 
 - id: geo-ecos-studio-intro-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-studio-intro-post","jst-ecos"]
 
 - id: geo-edu4chip-paper-dk
   region: "dk"
-  name: {"zh":"丹麦","en":"Denmark"}
+  name: {"zh":"丹麦","zh-tw":"丹麥", "en":"Denmark"}
   role: "institution"
   sources: ["ev82-edu"]
 
 - id: geo-edu4chip-paper-fi
   region: "fi"
-  name: {"zh":"芬兰","en":"Finland"}
+  name: {"zh":"芬兰","zh-tw":"芬蘭", "en":"Finland"}
   role: "institution"
   sources: ["ev82-edu"]
 
 - id: geo-edu4chip-paper-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "institution"
   sources: ["ev82-edu"]
 
 - id: geo-edu4chip-paper-fr
   region: "fr"
-  name: {"zh":"法国","en":"France"}
+  name: {"zh":"法国","zh-tw":"法國", "en":"France"}
   role: "institution"
   sources: ["ev82-edu"]
 
 - id: geo-edu4chip-paper-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ev82-edu"]
 
 - id: geo-efabless-a1-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["efabless-a1-post","ev81-ef"]
 
 - id: geo-esim-marathon-ihp-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "institution"
   sources: ["esim-marathon-ihp-post","ev82-esim"]
 
 - id: geo-factory-ip-tools-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["ecos-results","jst-ecos"]
 
 - id: geo-factory-sram-pll-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["factory-sram-pll-post","jst-ecos"]
 
 - id: geo-fasoc-dual-process-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["fasoc-dual-process-post"]
 
 - id: geo-free-shuttle-community-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["skywater-shuttle"]
 
 - id: geo-fsic-platform-slides-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["fsic-germany-program","fsic-ihp"]
 
 - id: geo-fsic-platform-slides-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["fsic-germany-program"]
 
 - id: geo-glayout-mlcad-us-venue
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["glayout-proceedings","ev82-mlcad"]
 
 - id: geo-glayout-mlcad-us-institution
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["glayout-paper"]
 
 - id: geo-glayout-mlcad-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "institution"
   sources: ["glayout-paper"]
 
 - id: geo-glayout-tech-comment-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["glayout-paper"]
 
 - id: geo-glayout-tech-comment-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "institution"
   sources: ["glayout-paper"]
 
 - id: geo-heichips-librelane-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "venue"
   sources: ["heichips-librelane-post","ev82-hei","ev82-heidates"]
 
 - id: geo-hunity-payload-hu
   region: "hu"
-  name: {"zh":"匈牙利","en":"Hungary"}
+  name: {"zh":"匈牙利","zh-tw":"匈牙利", "en":"Hungary"}
   role: "institution"
   sources: ["hunity-interview"]
 
 - id: geo-ihp-latchup-resources-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["latchup-program-2024"]
 
 - id: geo-ihp-opening-post-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["ihp-opening-post-post","fsic-ihp"]
 
 - id: geo-iic-april-update-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["iic-april-notes","ev82-iic"]
 
 - id: geo-iic-ihp-preview-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["grabinski-share","iic-tools-repo","ev82-iic"]
 
 - id: geo-iic-image-transition-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["ciel-jku","ev82-iic"]
 
 - id: geo-japan-ic-workshop-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "venue"
   sources: ["japan-ic-workshop-post","ev82-tokyo"]
 
 - id: geo-jst-ecos-education-cn
   region: "cn"
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   role: "institution"
   sources: ["jst-ecos"]
 
 - id: geo-l2p-share-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-l2p"]
 
 - id: geo-layout-code-study-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-layout"]
 
 - id: geo-makatia-bootcamp-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["fidel-bootcamp","ev82-tamu"]
 
 - id: geo-mlem-render-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["mlem-render-post","ev82-mlem"]
 
 - id: geo-montebianco-share-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["xiangshan-forks-report","montebianco-checks"]
 
 - id: geo-openlane2-announcement-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["openlane-april","ev81-ef"]
 
 - id: geo-openlane2-preview-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["librelane-history","ev81-ef"]
 
 - id: geo-openllm-release-hk
   region: "hk"
-  name: {"zh":"中国香港","en":"Hong Kong"}
+  name: {"zh":"中国香港","zh-tw":"中國香港", "en":"Hong Kong"}
   role: "institution"
   sources: ["ev82-openllm"]
 
 - id: geo-openroad-dpo-ca
   region: "ca"
-  name: {"zh":"加拿大","en":"Canada"}
+  name: {"zh":"加拿大","zh-tw":"加拿大", "en":"Canada"}
   role: "institution"
   sources: ["openroad-dpo-post","waterloo-meeting"]
 
 - id: geo-openroad-gift-followup-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["openroad-gift-followup-post","ucsd-contacts"]
 
 - id: geo-opentitan-freeze-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-history","ot-discrete","ev81-lowrisc"]
 
 - id: geo-orconf-gothenburg-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "venue"
   sources: ["orconf-gothenburg-post","orconf-2024-agenda"]
 
 - id: geo-osic-tools-2022-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["iic-tools-tag","ev82-iic"]
 
 - id: geo-ot-environment-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["ot-integrated","ev81-lowrisc"]
 
 - id: geo-pat-latchup-review-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "venue"
   sources: ["latchup-program-2024"]
 
 - id: geo-pearce-judge-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["pearce-judge-post","ev81-ef"]
 
 - id: geo-power-detector-paper-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["power-detector-paper-post","ev82-fath","ev82-iic"]
 
 - id: geo-pretl-mixed-signal-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["pretl-mixed-signal-post","ev82-tt03","ev82-iic","ev81-sensor"]
 
 - id: geo-pulp-benchmarks-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["pulp-benchmarks-post","pulp-background","ev81-pulp-suite","basilisk-affiliations"]
 
 - id: geo-pulp-benchmarks-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["pulp-benchmarks-post","pulp-background","ev81-pulp-suite","basilisk-affiliations"]
 
 - id: geo-pulp-origins-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "venue"
   sources: ["pulp-origins-post","fossi-venues","orconf-2013-agenda"]
 
 - id: geo-rafique-internship-pk
   region: "pk"
-  name: {"zh":"巴基斯坦","en":"Pakistan"}
+  name: {"zh":"巴基斯坦","zh-tw":"巴基斯坦", "en":"Pakistan"}
   role: "institution"
   sources: ["rafique-internship-post","uit-merl"]
 
 - id: geo-relay-preprint-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["ev82-relay"]
 
 - id: geo-rtllm-paper-hk
   region: "hk"
-  name: {"zh":"中国香港","en":"Hong Kong"}
+  name: {"zh":"中国香港","zh-tw":"中國香港", "en":"Hong Kong"}
   role: "institution"
   sources: ["ev82-rtllm"]
 
 - id: geo-rvce-course-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "institution"
   sources: ["rvce-recap"]
 
 - id: geo-scl-shuttle-report-in
   region: "in"
-  name: {"zh":"印度","en":"India"}
+  name: {"zh":"印度","zh-tw":"印度", "en":"India"}
   role: "institution"
   sources: ["scl-faq","echiphub-report"]
 
 - id: geo-serv-flexible-gb
   region: "gb"
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   role: "institution"
   sources: ["qamcom-serv","ev82-flex"]
 
 - id: geo-serv-flexible-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["qamcom-serv","ev82-flex"]
 
 - id: geo-serv-flexible-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "institution"
   sources: ["qamcom-serv","ev82-flex"]
 
 - id: geo-spade-fpl-paper-se
   region: "se"
-  name: {"zh":"瑞典","en":"Sweden"}
+  name: {"zh":"瑞典","zh-tw":"瑞典", "en":"Sweden"}
   role: "institution"
   sources: ["spade-fpl"]
 
 - id: geo-stine-openram-recall-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["stine-memory","openram-paper"]
 
 - id: geo-tmrx-demo-ch
   region: "ch"
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   role: "institution"
   sources: ["ev82-tmrx"]
 
 - id: geo-tmrx-demo-it
   region: "it"
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   role: "institution"
   sources: ["ev82-tmrx"]
 
 - id: geo-tr1-pdk-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["opensusi-call"]
 
 - id: geo-tropic-disclosure-discussion-cz
   region: "cz"
-  name: {"zh":"捷克","en":"Czechia"}
+  name: {"zh":"捷克","zh-tw":"捷克", "en":"Czechia"}
   role: "institution"
   sources: ["tropic-disclosure-discussion-post","tropic-open-comment","ev81-tropic"]
 
 - id: geo-tropic-wafer-prague-cz
   region: "cz"
-  name: {"zh":"捷克","en":"Czechia"}
+  name: {"zh":"捷克","zh-tw":"捷克", "en":"Czechia"}
   role: "venue"
   sources: ["tropic-wafer-prague-post","ev82-btc"]
 
 - id: geo-tsumiki-sharing-jp
   region: "jp"
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   role: "institution"
   sources: ["ev82-tsumiki"]
 
 - id: geo-tt05-secret-analog-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["tt05-secret-analog-post","ev82-tt05","ev82-iic"]
 
 - id: geo-verilogeval-paper-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["verilogeval-study","ev81-verilogeval","ev81-nv2023"]
 
 - id: geo-verilogeval-revisit-us
   region: "us"
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   role: "institution"
   sources: ["verilogeval-team"]
 
 - id: geo-wafer-gf-progress-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-tt-followup","wafer-origins"]
 
 - id: geo-wafer-teardown-sg
   region: "sg"
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   role: "institution"
   sources: ["wafer-teardown-post","wafer-origins","teardown-recap"]
 
 - id: geo-winter-designs-at
   region: "at"
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   role: "institution"
   sources: ["tinywhisper-repo","jku-gallery","dorrer-submissions"]
 
 - id: geo-winter-designs-de
   region: "de"
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   role: "institution"
   sources: ["tinywhisper-repo","jku-gallery","dorrer-submissions"]
 
 - id: geo-as2650-profile-sg
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   region: "sg"
   role: "institution"
   sources: ["as2650-feature","wafer-run-one","wafer-origins"]
 
 - id: geo-basilisk-linux-ch
-  name: {"zh":"瑞士","en":"Switzerland"}
+  name: {"zh":"瑞士","zh-tw":"瑞士", "en":"Switzerland"}
   region: "ch"
   role: "institution"
   sources: ["basilisk-linux-demo","ev81-basilisk","basilisk-affiliations"]
 
 - id: geo-basilisk-linux-it
-  name: {"zh":"意大利","en":"Italy"}
+  name: {"zh":"意大利","zh-tw":"義大利", "en":"Italy"}
   region: "it"
   role: "institution"
   sources: ["basilisk-linux-demo","ev81-basilisk","basilisk-affiliations"]
 
 - id: geo-chipathon-2021-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["pico-timeline","r83a-sscs21"]
 
 - id: geo-chipathon-2022-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["pico-timeline","r83a-sscs22"]
 
 - id: geo-chipathon-2023-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["pico-timeline","r83a-sscs23","pico-slides"]
 
 - id: geo-chipathon-2025-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["chipathon-2025-files","r83a-sscs25"]
 
 - id: geo-chipathon-call-2022-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["pico-timeline","r83a-sscs22"]
 
 - id: geo-chipathon-oscillator-listing-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["chipathon-projects-2022","ev81-ef"]
 
 - id: geo-ecl-november-2021-gb
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "institution"
   sources: ["ecl-november-2021-post","r83a-foundation","r83a-fossi"]
 
 - id: geo-ecl-pdk-roundup-gb
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "institution"
   sources: ["ecl-pdk-roundup-post","r83a-foundation","r83a-fossi","r83-ecl"]
 
 - id: geo-gf180-bringup-interview-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["gf180-bringup-interview-post","ev81-ef"]
 
 - id: geo-hazard3-pico-report-gb
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "institution"
   sources: ["hazard3-pico","r83a-pi","r83a-pim"]
 
 - id: geo-ieda-chip-001-tapeout-cn
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   region: "cn"
   role: "institution"
   sources: ["ieda-chip-001","ysyx-intro","ieda-author-list"]
 
 - id: geo-ieda-chip-002-tapeout-cn
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   region: "cn"
   role: "institution"
   sources: ["ieda-chip-002","ysyx-intro","ieda-author-list"]
 
 - id: geo-indonesia-eligibility-id
-  name: {"zh":"印度尼西亚","en":"Indonesia"}
+  name: {"zh":"印度尼西亚","zh-tw":"印尼", "en":"Indonesia"}
   region: "id"
   role: "institution"
   sources: ["genyz-recap","itb-team","r83a-itb"]
 
 - id: geo-ishi-award-reports-jp
-  name: {"zh":"日本","en":"Japan"}
+  name: {"zh":"日本","zh-tw":"日本", "en":"Japan"}
   region: "jp"
   role: "institution"
   sources: ["ishi-award-reports-post","r83-trit","r83-ishi-award"]
 
 - id: geo-ishi-run2-arrival-sg
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   region: "sg"
   role: "institution"
   sources: ["ishi-run2-arrival-post","r83a-ws","wafer-origins","r83-ishi"]
 
 - id: geo-kianv-ws02-arrival-sg
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   region: "sg"
   role: "institution"
   sources: ["kianv-legacy","r83a-kian","r83a-ws"]
 
 - id: geo-librelane-3-gb
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "institution"
   sources: ["librelane-3-blog","r83a-foundation","r83a-fossi"]
 
 - id: geo-librelane-announcement-gb
-  name: {"zh":"英国","en":"United Kingdom"}
+  name: {"zh":"英国","zh-tw":"英國", "en":"United Kingdom"}
   region: "gb"
   role: "institution"
   sources: ["librelane-history","r83a-foundation","r83a-fossi"]
 
 - id: geo-mosbius-interview-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["mosbius-interview-post","kinget-columbia"]
 
 - id: geo-mpw-3-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["mpw-3-post","r83a-mpw3","ev81-ef"]
 
 - id: geo-mpw3-preparation-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["mpw3-preparation-post","r83a-mpw3","r83a-mpw-note","ev81-ef"]
 
 - id: geo-openlane-design-coverage-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["openlane-design-coverage-post","r83a-rr","ev81-ef"]
 
 - id: geo-openroad-chips-alliance-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["openroad-chips-alliance-post","openroad-grant","openroad-history"]
 
 - id: geo-openroad-first-post-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["openroad-greeting","openroad-grant","openroad-history"]
 
 - id: geo-or1k-mor1kx-talk-de
-  name: {"zh":"德国","en":"Germany"}
+  name: {"zh":"德国","zh-tw":"德國", "en":"Germany"}
   region: "de"
   role: "venue"
   sources: ["or1k-cores","r83b-ehsm","r83b-ehsm-video"]
 
 - id: geo-run-three-adc-report-sg
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   region: "sg"
   role: "institution"
   sources: ["run-three-adc-post","wafer-third-offer","wafer-origins"]
 
 - id: geo-sc-090-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["sc-090-post","zero-history","r83b-dac"]
 
 - id: geo-sc-dependencies-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["zero-sc-note","zero-history","r83b-dac","r83b-za"]
 
 - id: geo-sc-single-command-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["sc-single-command-post","zero-history","r83b-dac","r83b-za"]
 
 - id: geo-sc-stars-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["sc-stars-post","zero-history","r83b-dac"]
 
 - id: geo-smolcpu-report-sg
-  name: {"zh":"新加坡","en":"Singapore"}
+  name: {"zh":"新加坡","zh-tw":"新加坡", "en":"Singapore"}
   region: "sg"
   role: "institution"
   sources: ["smolcpu-list","ttgf26g-directory","shuttle-list","wafer-third-offer","wafer-origins"]
 
 - id: geo-software-shuttle-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["antmicro-shuttle","skywater-shuttle","ev81-ef"]
 
 - id: geo-sscs-2026-deadline-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["sscs-2026-call","r83-date26"]
 
 - id: geo-tt01-opens-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt01-report","ev81-ef"]
 
 - id: geo-tt02-boot-report-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt02-working","tt02-index","ev81-ef"]
 
 - id: geo-tt02-extended-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt02-extension","tt02-index","ev81-ef"]
 
 - id: geo-tt02-opens-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt02-index","ev81-ef"]
 
 - id: geo-tt02-sent-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt02-sent-post","tt02-working","ev81-ef"]
 
 - id: geo-tt06-opens-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt06-index","ev81-ef"]
 
 - id: geo-tt09-documentation-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["tt09-report","tt09-index","ev81-ef"]
 
 - id: geo-venn-rf-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["venn-rf-post","r83b-ook","ttsky26d-directory","shuttle-list","ev81-ci-register","ev81-cf"]
 
 - id: geo-verilator-start-us
-  name: {"zh":"美国","en":"United States"}
+  name: {"zh":"美国","zh-tw":"美國", "en":"United States"}
   region: "us"
   role: "institution"
   sources: ["verilator-origins","r83b-dec94"]
 
 - id: geo-xiangshan-forks-1000-cn
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   region: "cn"
   role: "institution"
   sources: ["xiangshan-forks-report"]
 
 - id: geo-yosys-072-release-at
-  name: {"zh":"奥地利","en":"Austria"}
+  name: {"zh":"奥地利","zh-tw":"奧地利", "en":"Austria"}
   region: "at"
   role: "institution"
   sources: ["yosys-072-source","r83b-yosys"]
 
 - id: geo-ysyx-third-cohort-cn
-  name: {"zh":"中国","en":"China"}
+  name: {"zh":"中国","zh-tw":"中國", "en":"China"}
   region: "cn"
   role: "institution"
   sources: ["ysyx-cohorts","ysyx-intro","ucas-linux"]

@@ -32,7 +32,7 @@ export function channels(data: Archive, lang: Language) {
     {
       type: 'all',
       id: 'all',
-      label: lang === 'zh' ? '全部新闻' : 'All news',
+      label: lang === 'zh-tw' ? '全部新聞' : lang === 'zh' ? '全部新闻' : 'All news',
       reports: news,
       directory: '',
       path: 'news/',

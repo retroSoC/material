@@ -3,14 +3,14 @@ import type { RunRecord } from '../../../tools/tapeouts';
 import { windowState } from './browse';
 
 export const runLabels = {
-  submitted: { zh: '已提交', en: 'Submitted' },
-  cancelled: { zh: '已取消', en: 'Cancelled' },
-  host: { zh: '母批次', en: 'Host' },
-  open: { zh: '开放投稿', en: 'Open' },
-  deadline: { zh: '今日截止', en: 'Due today' },
-  upcoming: { zh: '即将开放', en: 'Upcoming' },
-  closed: { zh: '已截止', en: 'Closed' },
-  schedule: { zh: '征集日程', en: 'Listed call' },
+  submitted: { zh: '已提交', 'zh-tw':'已提交', en: 'Submitted' },
+  cancelled: { zh: '已取消', 'zh-tw':'已取消', en: 'Cancelled' },
+  host: { zh: '母批次', 'zh-tw':'母批次', en: 'Host' },
+  open: { zh: '开放投稿', 'zh-tw':'開放投稿', en: 'Open' },
+  deadline: { zh: '今日截止', 'zh-tw':'今日截止', en: 'Due today' },
+  upcoming: { zh: '即将开放', 'zh-tw':'即將開放', en: 'Upcoming' },
+  closed: { zh: '已截止', 'zh-tw':'已截止', en: 'Closed' },
+  schedule: { zh: '征集日程', 'zh-tw':'徵集日程', en: 'Listed call' },
 };
 export type RunState = keyof typeof runLabels;
 
@@ -33,15 +33,16 @@ export function series({run, host}: RunRecord) {
   }
 }
 
-export function stageNames(zh: boolean) {
+export function stageNames(lang: Language) {
+  const zh = lang !== 'en';
   return {
-    planned:zh?'计划':'Plan', submitted:zh?'提交':'Submission', fabricated:zh?'制造':'Fabrication',
-    returned:zh?'回片':'Chip return', tested:zh?'实测':'Testing', shipped:zh?'发货':'Shipping', cancelled:zh?'取消':'Cancellation',
+    planned:lang === 'zh-tw' ? '計畫' : lang === 'zh' ? '计划' : 'Plan', submitted:zh?'提交':'Submission', fabricated:lang === 'zh-tw' ? '製造' : lang === 'zh' ? '制造' : 'Fabrication',
+    returned:lang === 'zh-tw' ? '收到晶片' : lang === 'zh' ? '回片' : 'Chip return', tested:lang === 'zh-tw' ? '實測' : lang === 'zh' ? '实测' : 'Testing', shipped:lang === 'zh-tw' ? '發貨' : lang === 'zh' ? '发货' : 'Shipping', cancelled:zh?'取消':'Cancellation',
   };
 }
 
 export function processLabel({run}: Pick<RunRecord,'run'>, lang: Language) {
   if (run.process) return run.process;
-  if (run.status === 'host') return lang === 'zh' ? '不适用' : 'N/A';
-  return lang === 'zh' ? '未注明' : 'Unknown';
+  if (run.status === 'host') return lang === 'zh-tw' ? '不適用' : lang === 'zh' ? '不适用' : 'N/A';
+  return lang === 'zh-tw' ? '未註明' : lang === 'zh' ? '未注明' : 'Unknown';
 }

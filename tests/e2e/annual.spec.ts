@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -16,7 +17,7 @@ test('the chart counts the whole year while the directory respects milestones', 
   await expect(page.locator('#filter-dialog [name=year]')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('#filter-dialog')).toBeHidden();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(bar).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('[name=milestone]')).toBeChecked();
 });
@@ -48,7 +49,7 @@ test('project process filters use only PDK evidence for the event subject', asyn
   expect(expected.length).toBeGreaterThan(0);
   await page.goto('en/landscape/');
   await page.locator('[name=pdk]').selectOption(kit);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[name=pdk]')).toHaveValue(kit);
   await expect(page.locator('.land-card:visible')).toHaveCount(expected.length);
   for(const item of expected) await expect(page.locator('#project-'+item.id)).toBeVisible();
@@ -63,7 +64,7 @@ test('comparison checkboxes, removals and translated links share one selection',
   for(const id of ['tt01','tt02','tt03']) await page.locator('[data-compare-run='+id+']').check();
   await expect(page.locator('[data-compare-run=tt10]')).toBeDisabled();
   await expect(page.locator('.compare-total')).toContainText('417');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-compare-run]:checked')).toHaveCount(3);
   await page.getByRole('button',{name:'Remove TT02'}).click();
   await expect(page.locator('[data-compare-run=tt02]')).not.toBeChecked();
@@ -77,7 +78,7 @@ test('source grade and consultation filtering preserve the language link', async
   await page.locator('[name=grade]').selectOption('S');
   await page.locator('[name=state]').selectOption('checked');
   const expected = data.sources.filter(item=>item.grade==='S' && item.verification==='checked').length;
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.sources li:visible')).toHaveCount(expected);
   await expect(page.locator('[name=grade]')).toHaveValue('S');
   await page.locator('.source-filters input').fill('no-matching-source-531');
@@ -137,7 +138,7 @@ test('the cover counter selects an entry and the active archive survives a langu
   await entry.press('Enter');
   await expect(chooser).not.toHaveAttribute('open','');
   await expect(page.locator('.feature h1')).toHaveText('retroSoC');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.feature h1')).toHaveText('retroSoC');
 });
 
@@ -172,7 +173,7 @@ test('the directory tabs and the native status selector agree', async ({page})=>
   await expect(page.locator('[name=status]')).toHaveValue('host');
   await page.locator('[data-run-status=open]').click();
   await expect(page.locator('#run-ttihp27a')).toBeVisible();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-run-status=open]')).toHaveAttribute('aria-pressed','true');
   await page.locator('[data-run-status=""]').click();
   await expect(page.locator('.run-line:visible')).toHaveCount(data.tapeouts.length);

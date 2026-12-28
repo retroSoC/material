@@ -33,13 +33,13 @@ test('approved history: source corrections, UI-only updates and batch reuse', { 
   expect(eventIndexes(data).get('regions/unknown.json')).toHaveLength(427);
   const corrected = structuredClone(wiki);
   corrected.yosys.en += ' Correction.';
-  const delta = compare(current, catalog({ data, wiki: corrected }));
+  const delta = compare(current, catalog({ data, wiki: corrected, legacy: edition.legacy }));
   expect(delta.modified).toEqual(['entities/yosys']);
   expect(delta.invalidated).toContain('news/yosys-072-news');
   expect(digest({ en: 'a', zh: 'b' })).toBe(digest({ zh: 'b', en: 'a' }));
   expect(digest(['a', 'b'])).not.toBe(digest(['b', 'a']));
   corrected.yosys.en = '';
-  expect(() => catalog({ data, wiki: corrected })).toThrow();
+  expect(() => catalog({ data, wiki: corrected, legacy: edition.legacy })).toThrow();
 });
 
 test('deterministic package, trusted current version, evidence and withdrawal', { timeout: 30_000 }, () => {

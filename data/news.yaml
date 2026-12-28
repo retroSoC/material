@@ -1,1561 +1,1756 @@
 - id: tt01-on-mpw7
   source: tt01-report
   events: [tt01-opens, tt01-closes]
-  title: { zh: Tiny Tapeout 首批设计提交至 MPW7, en: Tiny Tapeout sends its first designs to MPW7 }
+  title: { zh: Tiny Tapeout 首批设计提交至 MPW7, "zh-tw":"Tiny Tapeout 首批設計提交至 MPW7", en: Tiny Tapeout sends its first designs to MPW7 }
   summary:
     zh: 团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。
+    zh-tw: "團隊公布首批投稿結果。參與者使用 Wokwi、Verilog、Chisel 等工具設計電路，再把它們放到共享晶片的不同區域。"
     en: The team shared the results of its first call. Designers used tools including Wokwi, Verilog and Chisel to build circuits that occupied separate tiles on a shared chip.
 
 - id: yanqihu-silicon
   source: xiangshan-docs
   events: [yanqihu-tapeout, yanqihu-return]
-  title: { zh: 香山团队记录雁栖湖的流片与回片, en: XiangShan documents Yanqihu’s path to silicon }
+  title: { zh: 香山团队记录雁栖湖的流片与回片, "zh-tw":"香山團隊記錄雁棲湖投片及收到晶片的時間", en: XiangShan documents Yanqihu’s path to silicon }
   summary:
     zh: 团队在第一代香山芯片上成功运行了 Debian。项目文档记录了工艺和实测频率，未说明后端工具链是否开源。
+    zh-tw: "團隊在第一代香山晶片上成功執行了 Debian。專案文件記錄了製程和實測頻率，未說明後端工具鏈是否開源。"
     en: The team ran Debian on the first XiangShan chip. Its documentation reports the process and clock speed, leaving the physical design toolchain unspecified.
 
 - id: retrosoc-tt10
   source: tt10-post
   events: [retrosoc-plan]
-  title: { zh: 开发者谈 retroSoC 的 TT10 投稿计划, en: Developer outlines a possible TT10 entry for retroSoC }
+  title: { zh: 开发者谈 retroSoC 的 TT10 投稿计划, "zh-tw":"開發者談 retroSoC 的 TT10 投稿計畫", en: Developer outlines a possible TT10 entry for retroSoC }
   summary:
     zh: 开发者 Yuchi Miao 在 X 上分享了收到 TT07 开发板的消息，并计划向 TT10 提交一份更小的 retroSoC 设计。
+    zh-tw: "開發者 Yuchi Miao 在 X 上分享了收到 TT07 開發板的訊息，並計畫向 TT10 提交一份更小的 retroSoC 設計。"
     en: Developer Yuchi Miao shared news of a TT07 board arriving and outlined plans to submit a smaller version of retroSoC to TT10.
 
 - id: early-cores
   source: fossi-retrospective
   events: [leon-model, opencores-start]
-  title: { zh: 回到 1999 年，硬件设计者如何共享处理器, en: How hardware designers began sharing cores in 1999 }
+  title: { zh: 回到 1999 年，硬件设计者如何共享处理器, "zh-tw":"回到 1999 年，硬體設計者如何共享處理器", en: How hardware designers began sharing cores in 1999 }
   summary:
     zh: AB Open 追溯了 LEON 硬件描述公开与 OpenCores 社区形成的两段历史。一边是具体的处理器实现，另一边是分享硬件模块的协作空间。
+    zh-tw: "AB Open 追溯了 LEON 硬體描述公開與 OpenCores 社群形成的兩段歷史。一邊是實際的處理器實作，另一邊是分享硬體模組的協作空間。"
     en: AB Open retraces two early developments, the release of a processor description and the emergence of a community where designers could share reusable cores.
 
 - id: riscv-anniversary
   source: riscv-birthday
   events: [riscv-start]
-  title: { zh: RISC-V 十四周年回顾，从伯克利的一次设计决定说起, en: 'Fourteen years of RISC-V, starting with a decision at Berkeley' }
+  title: { zh: RISC-V 十四周年回顾，从伯克利的一次设计决定说起, "zh-tw":"RISC-V 十四週年回顧，從柏克萊的一次設計決定說起", en: 'Fourteen years of RISC-V, starting with a decision at Berkeley' }
   summary:
     zh: RISC-V International 回顾架构起源，解释了为什么团队把决定设计新指令集的那一天视作 RISC-V 的生日。
+    zh-tw: "RISC-V International 回顧架構起源，解釋了為什麼團隊把決定設計新指令集的那一天視作 RISC-V 的生日。"
     en: RISC-V International looks back at the project’s origins and explains why a design decision predating its name marks its birthday.
 
 - id: sky130-news
   source: sky130-talk
   events: [sky130-launch]
-  title: { zh: 开放 SKY130，为社区设计接通制造路径, en: An open SKY130 kit brings fabrication within reach }
+  title: { zh: 开放 SKY130，为社区设计接通制造路径, "zh-tw":"開放 SKY130，為社群設計接通製造路徑", en: An open SKY130 kit brings fabrication within reach }
   summary:
     zh: 工艺规则和制造费用曾是设计者面前的两道门槛。FOSSi 报道了公开工艺资料与赞助制造费用两项进展。
+    zh-tw: "製程規則和製造費用曾是設計者面前的兩道門檻。FOSSi 報導了公開製程資料與贊助製造費用兩項進展。"
     en: Access to process rules and the cost of fabrication were separate obstacles. FOSSi reported progress on both in the same announcement.
 
 - id: mpw-news
   source: skywater-shuttle
   events: [mpw-first]
-  title: { zh: Google 赞助的首轮开放流片满额, en: The first Google-sponsored shuttle fills every slot }
+  title: { zh: Google 赞助的首轮开放流片满额, "zh-tw":"Google 贊助的首輪開放投片滿額", en: The first Google-sponsored shuttle fills every slot }
   summary:
     zh: 首轮征集持续了 30 天。设计者共用 Caravel 载具，将各自的设计放进同一轮制造计划。
+    zh-tw: "首輪徵集持續了 30 天。設計者共用 Caravel 載具，將各自的設計放進同一輪製造計畫。"
     en: The first call for submissions lasted 30 days. A shared Caravel harness let designers submit their own circuits for the same fabrication run.
 
 - id: ysyx-news
   source: ucas-linux
   events: [ysyx-start, ysyx-linux]
-  title: { zh: 五名本科生让自己设计的芯片跑起 Linux, en: Five undergraduates boot Linux on their own chip }
+  title: { zh: 五名本科生让自己设计的芯片跑起 Linux, "zh-tw":"五名大學生讓自己設計的晶片跑起 Linux", en: Five undergraduates boot Linux on their own chip }
   summary:
     zh: 包云岗回顾一生一芯首期实践，讲述学生如何从学习处理器原理走到实物芯片验证。学校在报道刊出前三天公布了成果。
+    zh-tw: "包雲崗回顧一生一芯首期實踐，講述學生如何從學習處理器原理走到實物晶片驗證。學校在報導刊出前三天公布了成果。"
     en: Yungang Bao describes how the first cohort moved from studying processors to testing silicon. The university presented the results three days before this article appeared.
 
 - id: ecos-news
   source: ecos-results
   events: [ecos-first-results]
-  title: { zh: 从回片到板级测试，ECOS 披露首轮 55 nm 实测进展, en: From silicon to board tests on the first ECOS 55 nm run }
+  title: { zh: 从回片到板级测试，ECOS 披露首轮 55 nm 实测进展, "zh-tw":"從收到晶片到板級測試，ECOS 公布首輪 55 nm 晶片實測進度", en: From silicon to board tests on the first ECOS 55 nm run }
   summary:
     zh: 首轮社区流片涵盖处理器、存储器、接口和加速器。ECOS 公开了多颗测试芯片的上电情况与验证结果。
+    zh-tw: "首輪社群投片涵蓋處理器、記憶體、介面和加速器。ECOS 公開了多顆測試晶片的上電情況與驗證結果。"
     en: The community run included processors, memory, interfaces and accelerators. ECOS reported what worked when the chips were powered up and tested.
 
 - id: ihp-news
   source: ihp-pilot-report
   events: [tt-ihp-pilot]
-  title: { zh: Tiny Tapeout 把社区设计带到 IHP 的 BiCMOS 工艺, en: Tiny Tapeout takes community designs to IHP’s BiCMOS process }
+  title: { zh: Tiny Tapeout 把社区设计带到 IHP 的 BiCMOS 工艺, "zh-tw":"Tiny Tapeout 把社群設計帶到 IHP 的 BiCMOS 製程", en: Tiny Tapeout takes community designs to IHP’s BiCMOS process }
   summary:
     zh: 团队公布了首批基于 SG13G2 的试验芯片。该工艺结合 CMOS 与双极器件，可以支持混合信号设计。
+    zh-tw: "團隊公布了首批基於 SG13G2 的試驗晶片。該製程結合 CMOS 與雙極元件，可以支援混合訊號設計。"
     en: The team described its first test chip on SG13G2. The process combines CMOS and bipolar devices for mixed-signal designs.
 
 - id: magic-news
   source: magic-berkeley
   events: [magic-start]
-  title: { zh: 伯克利技术报告介绍 Magic 的后台规则检查, en: Berkeley report describes background checks in Magic }
+  title: { zh: 伯克利技术报告介绍 Magic 的后台规则检查, "zh-tw":"柏克萊技術報告介紹 Magic 的背景規則檢查", en: Berkeley report describes background checks in Magic }
   summary:
     zh: 研究团队介绍了如何在编辑版图时持续检查设计规则。报告还讨论了交互式调整几何图形和绕开已有连接的布线方法。
+    zh-tw: "研究團隊介紹了如何在編輯佈局時持續檢查設計規則。報告還討論了互動式調整幾何圖形和繞開已有連線的繞線方法。"
     en: The team described checking design rules as layouts change. The report also covered interactive geometry edits and routing around existing connections.
 
 - id: openlane-news
   source: mpw-call
   events: [open-mpw-start]
-  title: { zh: OpenLane 让设计者用开放工具准备流片版图, en: OpenLane gives shuttle entrants an open path to layout }
+  title: { zh: OpenLane 让设计者用开放工具准备流片版图, "zh-tw":"OpenLane 讓設計者用開放工具準備投片佈局", en: OpenLane gives shuttle entrants an open path to layout }
   summary:
     zh: Google 赞助的多项目晶圆计划开放投稿。SkyWater 在公告中介绍了 Efabless 提供的设计工具和标准测试框架。
+    zh-tw: "Google 贊助的多專案晶圓計畫開放投稿。SkyWater 在公告中介紹了 Efabless 提供的設計工具和標準測試框架。"
     en: The Google-sponsored shuttle began accepting designs. SkyWater described the design flow and standard test harness that Efabless supplied to participants.
 
 - id: ieda-news
   source: ieda-preprint
   events: [ieda-paper]
-  title: { zh: iEDA 论文披露跨两种工艺的三颗芯片设计, en: iEDA paper reports three chip designs across two process nodes }
+  title: { zh: iEDA 论文披露跨两种工艺的三颗芯片设计, "zh-tw":"iEDA 論文披露跨兩種製程的三顆晶片設計", en: iEDA paper reports three chip designs across two process nodes }
   summary:
     zh: 研究团队介绍了如何用开源工具完成芯片物理设计。论文所述芯片的规模从 70 万门到 150 万门。
+    zh-tw: "研究團隊介紹了如何用開源工具完成晶片實體設計。論文所述晶片的規模從 70 萬門到 150 萬門。"
     en: The researchers described how they used open tools for physical implementation. Their designs ranged from 700,000 to 1.5 million gates.
 
 - id: ics55-news
   source: ics55-docs
   events: [ics55-release]
-  title: { zh: ICS55 文档列出设计资源和使用限制, en: ICS55 documentation details design resources and limits }
+  title: { zh: ICS55 文档列出设计资源和使用限制, "zh-tw":"ICS55 文件列出設計資源和使用限制", en: ICS55 documentation details design resources and limits }
   summary:
     zh: 技术文档介绍了工艺数据和标准单元库，并明确说明该套件尚未通过完整的可靠性认证，禁止用于商业量产。
+    zh-tw: "技術文件介紹了製程資料和標準元件庫，並明確說明該套件尚未通過完整的可靠性認證，禁止用於商業量產。"
     en: The documentation describes process data and standard cells. It states that reliability qualification remains incomplete and prohibits commercial mass production.
 
 - id: cocotb-anniversary
   source: cocotb-ten
   events: [cocotb-commit]
-  title: { zh: cocotb 十周年回看用 Python 做芯片验证的起点, en: "Ten years of cocotb, from early tests to modern Python" }
+  title: { zh: cocotb 十周年回看用 Python 做芯片验证的起点, "zh-tw":"cocotb 十週年回看用 Python 做晶片驗證的起點", en: "Ten years of cocotb, from early tests to modern Python" }
   summary:
     zh: Philipp Wagner 回顾了测试框架的演变。团队逐步采用 Python 3 的异步语法，同时保留了早期协程等待触发器的工作方式。
+    zh-tw: "Philipp Wagner 回顧了測試框架的演變。團隊逐步採用 Python 3 的非同步語法，同時保留了早期協程等待觸發器的工作方式。"
     en: Philipp Wagner describes how the framework adopted Python 3 async syntax while retaining its early model of coroutines waiting on triggers.
 
 - id: openram-news
   source: openram-paper
   events: [openram-iccad]
-  title: { zh: OpenRAM 论文介绍可配置的存储器设计, en: OpenRAM paper presents configurable memory designs }
+  title: { zh: OpenRAM 论文介绍可配置的存储器设计, "zh-tw":"OpenRAM 論文介紹可配置的記憶體設計", en: OpenRAM paper presents configurable memory designs }
   summary:
     zh: 研究团队指出，部分工艺设计套件缺少存储器编译器。OpenRAM 把设计生成、特性分析和验证结合起来，方便研究者比较不同配置。
+    zh-tw: "研究團隊指出，部分製程設計套件缺少記憶體編譯器。OpenRAM 把設計生成、特性分析和驗證結合起來，方便研究者比較不同配置。"
     en: The authors note that some process design kits lack memory compilers. OpenRAM combines generation, characterization and verification so researchers can compare configurations.
 
 - id: openroad-news
   source: openroad-grant
   events: [openroad-darpa]
-  title: { zh: 加州大学圣迭戈分校公布 OpenROAD 的 24 小时版图目标, en: UC San Diego outlines a 24-hour layout goal for OpenROAD }
+  title: { zh: 加州大学圣迭戈分校公布 OpenROAD 的 24 小时版图目标, "zh-tw":"加州大學聖地牙哥分校公布 OpenROAD 的 24 小時佈局目標", en: UC San Diego outlines a 24-hour layout goal for OpenROAD }
   summary:
     zh: 校方宣布获得 DARPA 为期四年、总额 1,130 万美元的资助。项目团队计划让工具在 24 小时内自动生成版图，全程无需人工干预。
+    zh-tw: "校方宣布獲得 DARPA 為期四年、總額 1,130 萬美元的資助。專案團隊計畫讓工具在 24 小時內自動生成佈局，全程無需人工干預。"
     en: The university announced a four-year award of $11.3 million from DARPA. The team aimed to generate a layout within 24 hours without manual intervention.
 
 - id: opensta-news
   source: opensta-changes
   events: [opensta-v2]
-  title: { zh: OpenSTA 2.0.0 说明如何检查输出延迟约束, en: OpenSTA 2.0.0 notes describe checks for missing output delays }
+  title: { zh: OpenSTA 2.0.0 说明如何检查输出延迟约束, "zh-tw":"OpenSTA 2.0.0 說明如何檢查輸出延遲約束", en: OpenSTA 2.0.0 notes describe checks for missing output delays }
   summary:
     zh: 版本说明介绍了检查输出端口时序约束的选项。用户还可以查询整个设计或单个实例的功耗。
+    zh-tw: "版本說明介紹了檢查輸出埠時序限制的選項。使用者還可以查詢整個設計或單一實例的功耗。"
     en: The release notes describe an option for checking delay constraints on output ports. Users can also request a power report for a whole design or a single instance.
 
 - id: dreamplace-report
   source: "dreamplace-page"
   events: ["dreamplace-dac"]
-  title: {"zh":"DREAMPlace 两份摘要如何描述布局加速","en":"How two DREAMPlace abstracts describe the speedup"}
+  title: {"zh":"DREAMPlace 两份摘要如何描述布局加速","zh-tw":"DREAMPlace 兩份摘要如何描述佈局加速", "en":"How two DREAMPlace abstracts describe the speedup"}
   summary:
     zh: "与多线程 RePlAce 比较时，DAC 论文摘要报告的全局布局加速超过 30 倍，NVIDIA 研究页面的摘要写作约 40 倍。两处表述均指作者的测试。"
+    zh-tw: "與多執行緒 RePlAce 比較時，DAC 論文摘要報告的全域佈局加速超過 30 倍，NVIDIA 研究頁面的摘要寫作約 40 倍。兩處表述均指作者的測試。"
     en: "For global placement against multithreaded RePlAce, the DAC paper reports a speedup of over 30×. The NVIDIA Research abstract says about 40×. Both refer to the authors’ tests."
 
 - id: chipyard-news
   source: "chipyard-paper"
   events: ["chipyard-micro"]
-  title: {"zh":"Chipyard 论文介绍定制系统芯片的开发流程","en":"Chipyard paper describes a flow for custom SoCs"}
+  title: {"zh":"Chipyard 论文介绍定制系统芯片的开发流程","zh-tw":"Chipyard 論文介紹客製化系統晶片的開發流程", "en":"Chipyard paper describes a flow for custom SoCs"}
   summary:
     zh: "Alon Amid 等人介绍了如何把硬件生成、仿真和物理实现放到一套框架中。论文首页将在线发表日列为 2020 年 5 月 22 日。"
+    zh-tw: "Alon Amid 等人介紹了如何把硬體生成、模擬和實體實現放到一套框架中。論文首頁將線上發表日列為 2020 年 5 月 22 日。"
     en: "Alon Amid and colleagues describe bringing hardware generation, simulation and physical implementation together. The paper lists May 22, 2020 as its publication date."
 
 - id: sv-tools-news
   source: "sv-ecosystem"
   events: ["sv-chips-transfer"]
-  title: {"zh":"Surelog 如何把设计交给其他工具","en":"How Surelog passes designs to other tools"}
+  title: {"zh":"Surelog 如何把设计交给其他工具","zh-tw":"Surelog 如何把設計交給其他工具", "en":"How Surelog passes designs to other tools"}
   summary:
     zh: "Google 开源博客介绍了 Surelog 与 UHDM 的分工。前端解析 SystemVerilog，后续工具通过统一的数据模型读取设计。"
+    zh-tw: "Google 開源部落格介紹了 Surelog 與 UHDM 的分工。前端解析 SystemVerilog，後續工具透過統一的資料模型讀取設計。"
     en: "The Google Open Source Blog explains how Surelog processes SystemVerilog and how downstream tools read the resulting design through UHDM."
 
 - id: can-core-news
   source: "antmicro-can"
   events: ["can-vhdl-integration"]
-  title: {"zh":"Antmicro 将开源 CAN 控制器接入定制 ASIC 流程","en":"Antmicro adapts an open CAN controller for an ASIC flow"}
+  title: {"zh":"Antmicro 将开源 CAN 控制器接入定制 ASIC 流程","zh-tw":"Antmicro 將開源 CAN 控制器接入客製化 ASIC 流程", "en":"Antmicro adapts an open CAN controller for an ASIC flow"}
   summary:
     zh: "团队选用了捷克理工大学 CAN FD 控制器的一个版本，并用 Migen 编写 Wishbone 接口封装，在仿真中检查集成结果。"
+    zh-tw: "團隊選用了捷克理工大學 CAN FD 控制器的一個版本，並用 Migen 編寫 Wishbone 介面封裝，在模擬中檢查整合結果。"
     en: "The team selected a variant of the Czech Technical University CAN FD controller and built a Wishbone wrapper with Migen to test the integration in simulation."
 
 - id: opentitan-fpga-news
   source: "antmicro-tiny"
   events: ["opentitan-fpga-tiny"]
-  title: {"zh":"裁剪 OpenTitan，方便在常用 FPGA 开发板上做原型","en":"Scaling down OpenTitan for common FPGA boards"}
+  title: {"zh":"裁剪 OpenTitan，方便在常用 FPGA 开发板上做原型","zh-tw":"裁剪 OpenTitan，方便在常用 FPGA 開發板上做原型", "en":"Scaling down OpenTitan for common FPGA boards"}
   summary:
     zh: "Antmicro 介绍了如何用较小的设计测试 SystemVerilog 工具。团队将 custom-tiny 作为改进 Yosys 插件的一个测试案例。"
+    zh-tw: "Antmicro 介紹了如何用較小的設計測試 SystemVerilog 工具。團隊將 custom-tiny 作為改進 Yosys 外掛的一個測試案例。"
     en: "Antmicro explains how a smaller design helps test SystemVerilog tools. The team used custom-tiny as a test case while improving its Yosys plugin."
 
 - id: ngspice-47-news
   source: "ngspice-47-notes"
   events: ["ngspice-v47"]
-  title: {"zh":"ngspice 团队公布第 47 版更新","en":"ngspice team publishes version 47 update"}
+  title: {"zh":"ngspice 团队公布第 47 版更新","zh-tw":"ngspice 團隊公布第 47 版更新", "en":"ngspice team publishes version 47 update"}
   summary:
     zh: "维护者发布了更新摘要，并引导用户查阅源码包中的 NEWS 文件以了解更多变更。"
+    zh-tw: "維護者釋出了更新摘要，並引導使用者查閱原始碼包中的 NEWS 檔案以了解更多變更。"
     en: "The maintainers summarized the release and pointed readers to the NEWS file in the source package for additional changes."
 
 - id: openlane2-news
   source: "openlane-april"
   events: ["openlane2-preview", "openlane2-announcement"]
-  title: {"zh":"OpenLane 2 允许用户定制设计流程","en":"OpenLane 2 lets users customize design flows"}
+  title: {"zh":"OpenLane 2 允许用户定制设计流程","zh-tw":"OpenLane 2 允許使用者客製化設計流程", "en":"OpenLane 2 lets users customize design flows"}
   summary:
     zh: "Efabless 在公开公告中重点介绍了定制流程。团队此前已在 2 月开始试用。"
+    zh-tw: "Efabless 在公開公告中重點介紹了客製化流程。團隊此前已在 2 月開始試用。"
     en: "Efabless highlighted customizable flows in its public announcement. Limited use had begun in February."
 
 - id: basilisk-paper-news
   source: "basilisk-preprint"
   events: ["basilisk-release"]
-  title: {"zh":"Basilisk 团队报告综合和布局布线优化","en":"Basilisk team reports synthesis and layout improvements"}
+  title: {"zh":"Basilisk 团队报告综合和布局布线优化","zh-tw":"Basilisk 團隊報告合成和佈局繞線最佳化", "en":"Basilisk team reports synthesis and layout improvements"}
   summary:
     zh: "论文作者介绍了如何调整 Yosys 和 OpenROAD，改善设计时序和面积。这些数据来自设计流程。"
+    zh-tw: "論文作者介紹了如何調整 Yosys 和 OpenROAD，改善設計時序和面積。這些資料來自設計流程。"
     en: "The authors describe how they tuned Yosys and OpenROAD to improve timing and area. The reported figures come from the design flow."
 
 - id: basilisk-platform-news
   source: "basilisk-post"
   events: ["basilisk-release"]
-  title: {"zh":"PULP 团队介绍 Basilisk 外设","en":"PULP introduces Basilisk peripherals"}
+  title: {"zh":"PULP 团队介绍 Basilisk 外设","zh-tw":"PULP 團隊介紹 Basilisk 周邊裝置", "en":"PULP introduces Basilisk peripherals"}
   summary:
     zh: "PULP 团队介绍了 64 位内核、数字 HyperRAM 控制器、USB 1.1 和 VGA 接口，并分享了项目论文。"
+    zh-tw: "PULP 團隊介紹了 64 位元核心、數位 HyperRAM 控制器、USB 1.1 和 VGA 介面，並分享了專案論文。"
     en: "The team highlighted the 64-bit core, digital HyperRAM controller, USB 1.1 and VGA interfaces and shared the project paper."
 
 - id: spade-tt04-news
   source: "spade-counter"
   events: ["spade-tt04-demo"]
-  title: {"zh":"一个与非门怎样驱动计数器","en":"How a single NAND gate drives a counter"}
+  title: {"zh":"一个与非门怎样驱动计数器","zh-tw":"一個反及閘怎樣驅動計數器", "en":"How a single NAND gate drives a counter"}
   summary:
     zh: "设计者介绍了 128 个寄存器如何配合一个与非门分时执行逻辑，并分享了七段显示译码的实现方法。"
+    zh-tw: "設計者介紹了 128 個暫存器如何配合一個反及閘分時執行邏輯，並分享了七段顯示譯碼的實作方法。"
     en: "The designer explained how 128 registers work with a time-shared NAND gate and described implementing the seven-segment decoder."
 
 - id: librelane-news
   source: "librelane-history"
   events: ["openlane2-preview", "librelane-announcement"]
-  title: {"zh":"从重写 OpenLane 到推出 LibreLane","en":"From rewriting OpenLane to launching LibreLane"}
+  title: {"zh":"从重写 OpenLane 到推出 LibreLane","zh-tw":"從重寫 OpenLane 到推出 LibreLane", "en":"From rewriting OpenLane to launching LibreLane"}
   summary:
     zh: "Gaber 回顾了团队如何在保留原有配置习惯的同时，支持更灵活的流程组合。"
+    zh-tw: "Gaber 回顧了團隊如何在保留原有配置習慣的同時，支援更靈活的流程組合。"
     en: "Gaber describes how the team retained familiar configuration conventions while allowing more flexible combinations of flow steps."
 
 - id: librelane-post-news
   source: "librelane-followup"
   events: ["librelane-announcement"]
-  title: {"zh":"Gaber 回顾 LibreLane 社区的维护工作","en":"Gaber reflects on community maintenance of LibreLane"}
+  title: {"zh":"Gaber 回顾 LibreLane 社区的维护工作","zh-tw":"Gaber 回顧 LibreLane 社群的維護工作", "en":"Gaber reflects on community maintenance of LibreLane"}
   summary:
     zh: "Gaber 在后续帖子中回顾了前雇主关停后的不确定时期，并向帮助维护项目的同事致谢。"
+    zh-tw: "Gaber 在後續貼文中回顧了前僱主停止營運後的不確定時期，並向幫助維護專案的同事致謝。"
     en: "In a later post, Gaber recalled the uncertainty after his former employer closed and thanked colleagues who helped maintain the project."
 
 - id: greyhound-arrival
   source: "greyhound-post"
   events: ["greyhound-return"]
-  title: {"zh":"Greyhound 回片，设计者分享芯片照片","en":"Greyhound designer shares photos after silicon return"}
+  title: {"zh":"Greyhound 回片，设计者分享芯片照片","zh-tw":"Greyhound 晶片送回，設計者分享晶片照片", "en":"Greyhound designer shares photos after silicon return"}
   summary:
     zh: "Leo Moser 介绍了芯片中的 CV32E40X 处理器和可编程阵列，并回顾了使用 LibreLane 实现设计的过程。"
+    zh-tw: "Leo Moser 介紹了晶片中的 CV32E40X 處理器和可程式化陣列，並回顧了使用 LibreLane 實作設計的過程。"
     en: "Leo Moser described the CV32E40X processor and programmable fabric and discussed implementing the design with LibreLane."
 
 - id: vlsi-signoff-news
   source: "vlsi-signoff"
   events: ["signoff-analysis"]
-  title: {"zh":"量产签核还要哪些证据","en":"What evidence does production sign-off require?"}
+  title: {"zh":"量产签核还要哪些证据","zh-tw":"量產簽核還要哪些證據", "en":"What evidence does production sign-off require?"}
   summary:
     zh: "VLSI Korea 认为，流片案例能证明工具可以生成可制造的版图，而量产签核还涉及工厂的认证和责任划分。"
+    zh-tw: "VLSI Korea 認為，投片案例能證明工具可以生成可製造的佈局，而量產簽核還涉及工廠的認證和責任劃分。"
     en: "VLSI Korea argues that tapeouts demonstrate manufacturable layouts, while production sign-off also involves foundry qualification and responsibility for failures."
 
 - id: gf180-open-news
   source: "gf180-announcement"
   events: ["gf180-open", "mpw-2022-report"]
-  title: {"zh":"格芯加入 Google 开源芯片计划","en":"GlobalFoundries joins Google’s open silicon program"}
+  title: {"zh":"格芯加入 Google 开源芯片计划","zh-tw":"格芯加入 Google 開源晶片計畫", "en":"GlobalFoundries joins Google’s open silicon program"}
   summary:
     zh: "Google 公布了新的 180 nm 设计资源，也回顾了与 SkyWater 合作两年间的不同设计提交数和制造数。"
+    zh-tw: "Google 公布了新的 180 nm 設計資源，也回顧了與 SkyWater 合作兩年間的不同設計提交數和製造數。"
     en: "Google announced new 180 nm design resources and reviewed distinct designs submitted and manufactured during two years of work with SkyWater."
 
 - id: ihp-discussion-news
   source: "ihp-discussion"
   events: ["ihp-open"]
-  title: {"zh":"Hacker News 读者讨论 IHP 130 nm 开放工艺","en":"Hacker News readers discuss IHP’s open 130 nm process"}
+  title: {"zh":"Hacker News 读者讨论 IHP 130 nm 开放工艺","zh-tw":"Hacker News 讀者討論 IHP 130 nm 開放製程", "en":"Hacker News readers discuss IHP’s open 130 nm process"}
   summary:
     zh: "社区帖链接到 IHP 的公开仓库。这里采用帖子的讨论日期，工艺适用范围以项目说明为准。"
+    zh-tw: "社群帖連結到 IHP 的公開儲存庫。這裡採用貼文的討論日期，製程適用範圍以專案說明為準。"
     en: "The community post linked to the IHP repository. The report dates the discussion and relies on project documentation for the kit’s scope."
 
 - id: mpw-transition-news
   source: "mpw-report-2023"
   events: ["mpw-2023-report"]
-  title: {"zh":"Google 披露开放 PDK 的治理计划","en":"Google outlines plans for open PDK governance"}
+  title: {"zh":"Google 披露开放 PDK 的治理计划","zh-tw":"Google 披露開放 PDK 的治理計畫", "en":"Google outlines plans for open PDK governance"}
   summary:
     zh: "Google 表示，计划在 GF180 MPW-1 结束后把两套工艺设计套件交由 CHIPS Alliance 下的新工作组推进。公告还公布了 12 月 11 日的投稿截止日。"
+    zh-tw: "Google 表示，計畫在 GF180 MPW-1 結束後把兩套製程設計套件交由 CHIPS Alliance 下的新工作組推進。公告還公布了 12 月 11 日的投稿截止日。"
     en: "Google proposed moving development of both kits to a new CHIPS Alliance working group after GF180 MPW-1. The announcement also listed a December 11 submission deadline."
 
 - id: glayout-news
   source: "glayout-paper"
   events: ["glayout-mlcad"]
-  title: {"zh":"GLayout 论文区分任务完成与版图验证","en":"GLayout paper distinguishes task completion from layout verification"}
+  title: {"zh":"GLayout 论文区分任务完成与版图验证","zh-tw":"GLayout 論文區分任務完成與佈局驗證", "en":"GLayout paper distinguishes task completion from layout verification"}
   summary:
     zh: "作者报告，在评测中，220 亿参数模型完成了 70% 的任务，有 44% 的评测同时通过 DRC 和 LVS。"
+    zh-tw: "作者報告，在評測中，220 億參數模型完成了 70% 的任務，有 44% 的評測同時通過 DRC 和 LVS。"
     en: "The authors report that the 22-billion-parameter model completed 70% of tasks and passed both DRC and LVS in 44% of evaluations."
 
 - id: tt06-analog-news
   source: "tt06-analog-note"
   events: ["tt06-analog-result"]
-  title: {"zh":"Tiny Tapeout 公布模拟接口测试波形","en":"Tiny Tapeout publishes an analog test waveform"}
+  title: {"zh":"Tiny Tapeout 公布模拟接口测试波形","zh-tw":"Tiny Tapeout 公布類比介面測試波形", "en":"Tiny Tapeout publishes an analog test waveform"}
   summary:
     zh: "报道介绍了如何通过锯齿波输出观察一个混合信号设计的运行情况。测试针对 TT06 上的具体设计。"
+    zh-tw: "報導介紹了如何透過鋸齒波輸出觀察一個混合訊號設計的執行情況。測試針對 TT06 上的具體設計。"
     en: "The team described observing a mixed-signal design through its sawtooth output. The test covered a specific TT06 design."
 
 - id: tt-sdr-news
   source: "sdr-hackaday"
   events: ["tt-sdr-demo"]
-  title: {"zh":"Hackaday 介绍跨批次芯片的无线电演示","en":"Hackaday covers a radio made from two shuttle runs"}
+  title: {"zh":"Hackaday 介绍跨批次芯片的无线电演示","zh-tw":"Hackaday 介紹跨批次晶片的無線電示範", "en":"Hackaday covers a radio made from two shuttle runs"}
   summary:
     zh: "Jenny List 介绍了两个独立设计如何在同一接收机中完成混频和模数转换。"
+    zh-tw: "Jenny List 介紹了兩個獨立設計如何在同一接收機中完成混頻和類比數位轉換。"
     en: "Jenny List described how two separate designs handled mixing and analog-to-digital conversion in one receiver."
 
 - id: basilisk-hello-news
   source: "basilisk-hello"
   events: ["basilisk-bringup"]
-  title: {"zh":"Basilisk 输出 Hello World","en":"Basilisk says Hello World"}
+  title: {"zh":"Basilisk 输出 Hello World","zh-tw":"Basilisk 輸出 Hello World", "en":"Basilisk says Hello World"}
   summary:
     zh: "PULP 分享了首次上电调试的进展。这一阶段只确认芯片能输出消息。"
+    zh-tw: "PULP 分享了首次上電除錯的進展。這一階段只確認晶片能輸出訊息。"
     en: "PULP shared early bring-up progress. At this stage the team had confirmed output from the chip."
 
 - id: basilisk-boot-news
   source: "basilisk-linux-demo"
   events: ["basilisk-linux"]
-  title: {"zh":"团队发布 Basilisk 启动视频","en":"Team shares the Basilisk boot video"}
+  title: {"zh":"团队发布 Basilisk 启动视频","zh-tw":"團隊釋出 Basilisk 啟動影片", "en":"Team shares the Basilisk boot video"}
   summary:
     zh: "视频记录了采用 IHP 130 nm 工艺制造的芯片启动 Linux 的过程。"
+    zh-tw: "影片記錄了採用 IHP 130 nm 製程製造的晶片啟動 Linux 的過程。"
     en: "The video shows Linux starting on silicon fabricated in IHP’s 130 nm process."
 
 - id: basilisk-frequency-news
   source: "basilisk-measurements"
   events: ["basilisk-paper"]
-  title: {"zh":"Basilisk 团队披露回片测试数据","en":"Basilisk team reports measured silicon results"}
+  title: {"zh":"Basilisk 团队披露回片测试数据","zh-tw":"Basilisk 團隊公布晶片實測資料", "en":"Basilisk team reports measured silicon results"}
   summary:
     zh: "论文介绍了面积为 34 mm²、规模为 2.7 MGE 的芯片，并列出不同核心电压下的实测频率。"
+    zh-tw: "論文介紹了面積為 34 mm²、規模為 2.7 MGE 的晶片，並列出不同核心電壓下的實測頻率。"
     en: "The paper describes a 34 mm², 2.7 MGE chip and reports measured clock frequencies at different core voltages."
 
 - id: pll-preprint-news
   source: "pll-paper"
   events: ["sg13-pll-submitted"]
-  title: {"zh":"论文介绍基于开放工艺的射频锁相环","en":"Paper details a radio-frequency PLL in an open process"}
+  title: {"zh":"论文介绍基于开放工艺的射频锁相环","zh-tw":"論文介紹基於開放製程的射頻鎖相環", "en":"Paper details a radio-frequency PLL in an open process"}
   summary:
     zh: "作者使用开源工具设计片上螺旋电感。论文在 arXiv 的提交时间为 UTC 7 月 9 日，按新加坡时间对应 7 月 10 日。"
+    zh-tw: "作者使用開源工具設計片上螺旋電感。論文在 arXiv 的提交時間為 UTC 7 月 9 日，按新加坡時間對應 7 月 10 日。"
     en: "The authors used open tools to design an on-chip spiral inductor. The arXiv submission on July 9 UTC corresponds to July 10 in Singapore."
 
 - id: pll-team-news
   source: "pll-submission"
   events: ["sg13-pll-submitted"]
-  title: {"zh":"团队向 UNIC-CASS 提交锁相环设计","en":"Team submits PLL design to UNIC-CASS"}
+  title: {"zh":"团队向 UNIC-CASS 提交锁相环设计","zh-tw":"團隊向 UNIC-CASS 提交鎖相環設計", "en":"Team submits PLL design to UNIC-CASS"}
   summary:
     zh: "Manimohan Thiriloganathan 介绍了团队在 IHP SG13G2 工艺上完成的射频电路设计和提交进度。"
+    zh-tw: "Manimohan Thiriloganathan 介紹了團隊在 IHP SG13G2 製程上完成的射頻電路設計和提交進度。"
     en: "Manimohan Thiriloganathan described the team’s radio-frequency circuit on IHP SG13G2 and reported its submission."
 
 - id: mosbius-news
   source: "mini-mosbius-guide"
   events: ["mosbius-tutorial"]
-  title: {"zh":"用可调反相器观察上升时间","en":"Exploring rise time with an adjustable inverter"}
+  title: {"zh":"用可调反相器观察上升时间","zh-tw":"用可調反相器觀察上升時間", "en":"Exploring rise time with an adjustable inverter"}
   summary:
     zh: "教程演示了改变晶体管宽度后，如何用示波器比较输出信号的上升时间。"
+    zh-tw: "教學文件示範了改變電晶體寬度後，如何用示波器比較輸出訊號的上升時間。"
     en: "The guide shows how to compare output rise times on an oscilloscope after changing transistor width."
 
 - id: layout-code-news
   source: "layout-generators"
   events: ["layout-code-study"]
-  title: {"zh":"修改一处生成器代码能够影响哪些版图","en":"How a generator edit affects a family of layouts"}
+  title: {"zh":"修改一处生成器代码能够影响哪些版图","zh-tw":"修改一處生成器程式碼能夠影響哪些佈局", "en":"How a generator edit affects a family of layouts"}
   summary:
     zh: "论文作者发现，在他们的实验中，直接绘制版图耗时且消耗较多模型令牌。修改生成器的优势是能让多种参数配置复用同一项改进。"
+    zh-tw: "論文作者發現，在他們的實驗中，直接繪製佈局耗時且消耗較多模型令牌。修改生成器的優勢是能讓多種參數配置重複使用同一項改進。"
     en: "In their experiments the authors found that drawing layouts directly took time and many model tokens. Editing a generator allowed several parameter configurations to share an improvement."
 
 - id: software-shuttle-report
   source: "antmicro-shuttle"
   events: ["software-shuttle"]
-  title: {"zh":"Antmicro 介绍开源工艺资料整理和原型验证","en":"Antmicro discusses process documentation and prototype verification"}
+  title: {"zh":"Antmicro 介绍开源工艺资料整理和原型验证","zh-tw":"Antmicro 介紹開源製程資料整理和原型驗證", "en":"Antmicro discusses process documentation and prototype verification"}
   summary:
     zh: "文章回顾了 SkyWater 工艺资料的整理工作，并介绍团队如何将软件开发工具用于芯片验证。"
+    zh-tw: "文章回顧了 SkyWater 製程資料的整理工作，並介紹團隊如何將軟體開發工具用於晶片驗證。"
     en: "The article looks back at organizing SkyWater process data and describes how the team used software development tools in chip verification."
 
 - id: closure-report
   source: "efabless-tt-notice"
   events: ["efabless-closure"]
-  title: {"zh":"Tiny Tapeout 说明 TT08、TT09 与 TT10 的进度","en":"Tiny Tapeout updates participants on TT08, TT09 and TT10"}
+  title: {"zh":"Tiny Tapeout 说明 TT08、TT09 与 TT10 的进度","zh-tw":"Tiny Tapeout 說明 TT08、TT09 與 TT10 的進度", "en":"Tiny Tapeout updates participants on TT08, TT09 and TT10"}
   summary:
     zh: "团队在关停公告中区分了等待封装的 TT08、仍在制造的 TT09 和暂停的 TT10，并说明了无法交付时的退款安排。"
+    zh-tw: "團隊在停止營運公告中區分了等待封裝的 TT08、仍在製造的 TT09 和暫停的 TT10，並說明了無法交付時的退款安排。"
     en: "The team distinguished TT08 awaiting packaging, TT09 still at the fab and TT10 on hold. It also outlined refunds in case of non-delivery."
 
 - id: closure-coverage
   source: "closure-press"
   events: ["efabless-closure"]
-  title: {"zh":"媒体追踪 Efabless 关停后的制造风险","en":"Press examines manufacturing risks after the Efabless closure"}
+  title: {"zh":"媒体追踪 Efabless 关停后的制造风险","zh-tw":"媒體追蹤 Efabless 停止營運後的製造風險", "en":"Press examines manufacturing risks after the Efabless closure"}
   summary:
     zh: "Tom’s Hardware 追踪了关停对在途设计的影响。报道反映了当时的交付风险。"
+    zh-tw: "Tom’s Hardware 追蹤了停止營運對在途設計的影響。報導反映了當時的交付風險。"
     en: "Tom’s Hardware covered the impact on ongoing designs and described the delivery risks as understood at the time."
 
 - id: acquisition-report
   source: "chipfoundry-release"
   events: ["chipfoundry-acquisition"]
-  title: {"zh":"ChipFoundry 披露所购专利组合","en":"ChipFoundry details the acquired patent portfolio"}
+  title: {"zh":"ChipFoundry 披露所购专利组合","zh-tw":"ChipFoundry 披露所購專利組合", "en":"ChipFoundry details the acquired patent portfolio"}
   summary:
     zh: "ChipFoundry 表示，交易涉及 15 项已授权专利和 3 项申请中的专利。"
+    zh-tw: "ChipFoundry 表示，交易涉及 15 項已授權專利和 3 項申請中的專利。"
     en: "ChipFoundry said the deal covered 15 issued patents and three pending applications."
 
 - id: wafer-first-news
   source: "wafer-run-one"
   events: ["wafer-space-first"]
-  title: {"zh":"wafer.space 在 Crowd Supply 推出首轮服务","en":"wafer.space launches its first run on Crowd Supply"}
+  title: {"zh":"wafer.space 在 Crowd Supply 推出首轮服务","zh-tw":"wafer.space 在 Crowd Supply 推出首輪服務", "en":"wafer.space launches its first run on Crowd Supply"}
   summary:
     zh: "Tim Ansell 公布了名额价格、版图提交窗口和当时的发货目标。每个完整名额预计提供 1,000 颗裸片。"
+    zh-tw: "Tim Ansell 公布了名額價格、佈局提交期間和當時的出貨目標。每個完整名額預計提供 1,000 顆裸片。"
     en: "Tim Ansell outlined pricing, the layout submission window and the initial shipping target. Each full slot was intended to yield 1,000 bare dies."
 
 - id: tt-cc2509-announced
   source: "tt-cc2509"
   events: ["tt-cc2509-confirmed"]
-  title: {"zh":"Tiny Tapeout 计划同时开放两轮班车","en":"Tiny Tapeout plans two concurrent shuttles"}
+  title: {"zh":"Tiny Tapeout 计划同时开放两轮班车","zh-tw":"Tiny Tapeout 計畫同時開放兩輪共乘批次", "en":"Tiny Tapeout plans two concurrent shuttles"}
   summary:
     zh: "团队表示，首次同时开放两轮班车的条件已经具备，并公布了新的版图高度选项。"
+    zh-tw: "團隊表示，首次同時開放兩輪共乘批次的條件已經具備，並公布了新的佈局高度選項。"
     en: "The team announced plans for its first pair of concurrent calls and an additional layout height option."
 
 - id: tt-gf-sponsor
   source: "tt-tillitis"
   events: ["tt-gf-port"]
-  title: {"zh":"Tillitis 资助 Tiny Tapeout 扩展工艺支持","en":"Tillitis backs Tiny Tapeout process expansion"}
+  title: {"zh":"Tillitis 资助 Tiny Tapeout 扩展工艺支持","zh-tw":"Tillitis 資助 Tiny Tapeout 擴充製程支援", "en":"Tillitis backs Tiny Tapeout process expansion"}
   summary:
     zh: "计划先用小型测试设计走通提交环节，再验证只含数字逻辑的实现。"
+    zh-tw: "計畫先用小型測試設計走通提交環節，再驗證只含數位邏輯的實作。"
     en: "The plan called for testing the submission process with a small design before moving to a digital-only implementation."
 
 - id: tt-wafer-news
   source: "tt-wafer-partners"
   events: ["wafer-space-founding", "tt-wafer-partnership"]
-  title: {"zh":"Tiny Tapeout 公布新的制造伙伴","en":"Tiny Tapeout announces a new fabrication partner"}
+  title: {"zh":"Tiny Tapeout 公布新的制造伙伴","zh-tw":"Tiny Tapeout 公布新的製造夥伴", "en":"Tiny Tapeout announces a new fabrication partner"}
   summary:
     zh: "团队介绍了位于新加坡的 wafer.space，以及在低数量芯片制造上的合作方向。"
+    zh-tw: "團隊介紹了位於新加坡的 wafer.space，以及在低數量晶片製造上的合作方向。"
     en: "The team introduced Singapore-based wafer.space and described plans to collaborate on low-volume chip production."
 
 - id: tt-review-news
   source: "tt-recap-2025"
   events: ["tt-review-2025"]
-  title: {"zh":"Tiny Tapeout 回顾 2025 年的制造和教学活动","en":"Tiny Tapeout looks back on fabrication and teaching in 2025"}
+  title: {"zh":"Tiny Tapeout 回顾 2025 年的制造和教学活动","zh-tw":"Tiny Tapeout 回顧 2025 年的製造和教學活動", "en":"Tiny Tapeout looks back on fabrication and teaching in 2025"}
   summary:
     zh: "团队在 2026 年 1 月公布年度回顾，记录八场工作坊、500 名参与者，以及 TT06 随火箭进入近地轨道的经历。"
+    zh-tw: "團隊在 2026 年 1 月公布年度回顧，記錄八場工作坊、500 名參與者，以及 TT06 隨火箭進入近地軌道的經歷。"
     en: "The January 2026 review describes eight workshops for 500 participants and a rocket flight that carried TT06 into low Earth orbit."
 
 - id: tt-wafer-vga-news
   source: "tt-wafer-vga"
   events: ["tt-wafer-test"]
-  title: {"zh":"VGA 屏保在 GF180 芯片上运行","en":"VGA screensaver runs on GF180 silicon"}
+  title: {"zh":"VGA 屏保在 GF180 芯片上运行","zh-tw":"VGA 屏保在 GF180 晶片上執行", "en":"VGA screensaver runs on GF180 silicon"}
   summary:
     zh: "Tiny Tapeout 把这次功能测试视为合作成果。测试结果针对演示的电路。"
+    zh-tw: "Tiny Tapeout 把這次功能測試視為合作成果。測試結果針對示範的電路。"
     en: "Tiny Tapeout presented this test as a result of the partnership. The result applies to the demonstrated circuit."
 
 - id: wafer-shipping
   source: "wafer-first-return"
   events: ["wafer-space-return"]
-  title: {"zh":"wafer.space 介绍首轮芯片的分拣和交付","en":"wafer.space describes sorting and shipping the first run"}
+  title: {"zh":"wafer.space 介绍首轮芯片的分拣和交付","zh-tw":"wafer.space 介紹首輪晶片的分揀和交付", "en":"wafer.space describes sorting and shipping the first run"}
   summary:
     zh: "团队表示，晶圆切成裸片后由机器人分拣，再按客户选择的交付方式包装。"
+    zh-tw: "團隊表示，晶圓切成裸片後由機器人分揀，再按客戶選擇的交付方式包裝。"
     en: "The team described robotic sorting after dicing and packaging according to the delivery option selected by each customer."
 
 - id: wafer-offer-news
   source: "wafer-third-offer"
   events: ["wafer-space-third"]
-  title: {"zh":"第三轮班车公布购买和版图截止日","en":"Run 3 lists separate order and layout deadlines"}
+  title: {"zh":"第三轮班车公布购买和版图截止日","zh-tw":"第三輪共乘批次公布購買和佈局截止日", "en":"Run 3 lists separate order and layout deadlines"}
   summary:
     zh: "招募公告列出 12 月 9 日购买截止和 12 月 16 日 GDS 提交截止，发货目标为 2027 年第二季度。"
+    zh-tw: "招募公告列出 12 月 9 日購買截止和 12 月 16 日 GDS 提交截止，出貨目標為 2027 年第二季。"
     en: "The call set December 9 for purchases and December 16 for GDS submissions, targeting shipments in the second quarter of 2027."
 
 - id: opensusi-results
   source: "opensusi-call"
   events: ["tr1-pdk", "opensusi-first-open", "opensusi-first-close"]
-  title: {"zh":"OpenSUSI 公布首轮设计征集结果","en":"OpenSUSI reports on its first design call"}
+  title: {"zh":"OpenSUSI 公布首轮设计征集结果","zh-tw":"OpenSUSI 公布首輪設計徵集結果", "en":"OpenSUSI reports on its first design call"}
   summary:
     zh: "主办方说明了工艺资料开放、设计征集和汇总交付的过程，并披露了预计的芯片交付时间。"
+    zh-tw: "主辦單位說明了製程資料開放、設計徵集和彙總交付的過程，並披露了預計的晶片交付時間。"
     en: "The organizers described opening the process information, collecting designs and sending the combined data to the fab. They also gave an estimated delivery window."
 
 - id: pico-2022-news
   source: "pico-2022-column"
   events: ["chipathon-2022"]
-  title: {"zh":"SSCS 专栏介绍跨校团队设计","en":"SSCS profiles multi-university designs"}
+  title: {"zh":"SSCS 专栏介绍跨校团队设计","zh-tw":"SSCS 專欄介紹跨校團隊設計", "en":"SSCS profiles multi-university designs"}
   summary:
     zh: "参赛团队包括来自智利、阿根廷与乌拉圭的联合队，以及埃及第二队。它们都参加了同一届竞赛。"
+    zh-tw: "參賽團隊包括來自智利、阿根廷與烏拉圭的聯合隊，以及埃及第二隊。它們都參加了同一屆競賽。"
     en: "Participants included a joint team from Chile, Argentina and Uruguay and a second Egyptian team. Both entries belonged to the same competition."
 
 - id: pico-2023-news
   source: "pico-2023-column"
   events: ["chipathon-2023"]
-  title: {"zh":"跨国小组合作设计片上实验台","en":"Teams across seven countries design a lab on a chip"}
+  title: {"zh":"跨国小组合作设计片上实验台","zh-tw":"跨國小組合作設計晶片實驗室", "en":"Teams across seven countries design a lab on a chip"}
   summary:
     zh: "专栏列出了来自埃及、日本、哥伦比亚、巴基斯坦、韩国、巴西和智利的参赛小组。"
+    zh-tw: "專欄列出了來自埃及、日本、哥倫比亞、巴基斯坦、韓國、巴西和智利的參賽小組。"
     en: "The column identifies groups from Egypt, Japan, Colombia, Pakistan, South Korea, Brazil and Chile."
 
 - id: cmu-spring-news
   source: "cmu-ece-story"
   events: ["cmu-course"]
-  title: {"zh":"卡内基梅隆大学学生向 SkyWater 提交设计","en":"Carnegie Mellon students submit designs to SkyWater"}
+  title: {"zh":"卡内基梅隆大学学生向 SkyWater 提交设计","zh-tw":"卡內基梅隆大學學生向 SkyWater 提交設計", "en":"Carnegie Mellon students submit designs to SkyWater"}
   summary:
     zh: "学生从本科一年级到博士阶段都有。校方报道，他们在学期末提交了自己的电路设计。"
+    zh-tw: "學生從大學一年級到博士階段都有。校方報導，他們在學期末提交了自己的電路設計。"
     en: "Students ranged from first-year undergraduates to doctoral candidates. The university reported that they submitted their circuits at the end of the semester."
 
 - id: cornell-c2s2-news
   source: "cornell-report"
   events: ["cornell-chip-project"]
-  title: {"zh":"学生把芯片设计用于鸟类研究","en":"Students bring chip design to bird research"}
+  title: {"zh":"学生把芯片设计用于鸟类研究","zh-tw":"學生把晶片設計用於鳥類研究", "en":"Students bring chip design to bird research"}
   summary:
     zh: "康奈尔校报介绍了本科生芯片团队与鸟类学研究者合作开发记录器的过程。"
+    zh-tw: "康乃爾校報介紹了大學生晶片團隊與鳥類學研究者合作開發記錄器的過程。"
     en: "Cornell Chronicle described work by undergraduate chip designers and an ornithology researcher on a recording device."
 
 - id: chile-rv-news
   source: "utfsm-report"
   events: ["chile-riscv"]
-  title: {"zh":"智利的 RISC-V 项目从课堂走向芯片","en":"A Chilean RISC-V project connects coursework with silicon"}
+  title: {"zh":"智利的 RISC-V 项目从课堂走向芯片","zh-tw":"智利的 RISC-V 專案從課堂走向晶片", "en":"A Chilean RISC-V project connects coursework with silicon"}
   summary:
     zh: "文章介绍了处理器的指令集、制造流程和学校的体系结构课程。"
+    zh-tw: "文章介紹了處理器的指令集、製造流程和學校的架構課程。"
     en: "The article covers the processor’s instruction set, the fabrication flow and the university’s architecture course."
 
 - id: croc-paper-news
   source: "croc-paper"
   events: ["croc-release", "mlem-tapeout"]
-  title: {"zh":"Croc 论文介绍教学芯片的可扩展设计","en":"Croc paper presents an extensible teaching platform"}
+  title: {"zh":"Croc 论文介绍教学芯片的可扩展设计","zh-tw":"Croc 論文介紹教學晶片的可擴充設計", "en":"Croc paper presents an extensible teaching platform"}
   summary:
     zh: "PULP 团队介绍了一个供学生理解和扩展的微控制器，以及相关的芯片实现工作。"
+    zh-tw: "PULP 團隊介紹了一個供學生理解和擴充的微控制器，以及相關的晶片實作工作。"
     en: "The PULP team presented a microcontroller that students can study and extend, together with work on its physical implementation."
 
 - id: dtu-workshop-news
   source: "dtu-workshop-report"
   events: ["dtu-workshop"]
-  title: {"zh":"DTU 回顾首场 Tiny Tapeout 工作坊","en":"DTU looks back at its first Tiny Tapeout workshop"}
+  title: {"zh":"DTU 回顾首场 Tiny Tapeout 工作坊","zh-tw":"DTU 回顧首場 Tiny Tapeout 工作坊", "en":"DTU looks back at its first Tiny Tapeout workshop"}
   summary:
     zh: "校方在活动四天后发布报道，介绍参与者如何在短时间内体验芯片设计。"
+    zh-tw: "校方在活動四天後釋出報導，介紹參與者如何在短時間內體驗晶片設計。"
     en: "Four days after the event, the university described how participants tried chip design in a short session."
 
 - id: ladib-news
   source: "galileo-ladib"
   events: ["ladib-2025"]
-  title: {"zh":"伽利略大学预告区域集成电路训练营","en":"Universidad Galileo announces a regional IC bootcamp"}
+  title: {"zh":"伽利略大学预告区域集成电路训练营","zh-tw":"伽利略大學預告區域積體電路訓練營", "en":"Universidad Galileo announces a regional IC bootcamp"}
   summary:
     zh: "主办方描述了最终设计练习，以及未来参加 Tiny Tapeout 的可能性。"
+    zh-tw: "主辦單位描述了最終設計練習，以及未來參加 Tiny Tapeout 的可能性。"
     en: "The organizers described the final design exercise and the possibility of a future Tiny Tapeout submission."
 
 - id: dtu-fsic-news
   source: "dtu-course-slides"
   events: ["dtu-soc"]
-  title: {"zh":"DTU 在 FSiC 介绍学生流片资源","en":"DTU shares resources for student tapeouts at FSiC"}
+  title: {"zh":"DTU 在 FSiC 介绍学生流片资源","zh-tw":"DTU 在 FSiC 介紹學生投片資源", "en":"DTU shares resources for student tapeouts at FSiC"}
   summary:
     zh: "报告列出的方案包括 10 mm² 的设计面积和 100 颗封装芯片，费用为 15,000 美元，另列测试板。"
+    zh-tw: "報告列出的方案包括 10 mm² 的設計面積和 100 顆封裝晶片，費用為 15,000 美元，另列測試板。"
     en: "The presentation lists 10 mm² of design space and 100 packaged chips for US$15,000, with a test board listed separately."
 
 - id: rptu-vga-news
   source: "rptu-paper"
   events: ["rptu-teaching"]
-  title: {"zh":"浏览器工作流让初学者尝试硬件设计","en":"A browser workflow introduces hardware design to beginners"}
+  title: {"zh":"浏览器工作流让初学者尝试硬件设计","zh-tw":"瀏覽器工作流程讓初學者嘗試硬體設計", "en":"A browser workflow introduces hardware design to beginners"}
   summary:
     zh: "研究者把对话助手接入 Tiny Tapeout 工作流，引导学生把想法转换为硬件描述并准备提交。"
+    zh-tw: "研究者把對話助手接入 Tiny Tapeout 工作流程，引導學生把想法轉換為硬體描述並準備提交。"
     en: "The team added a chat assistant to a Tiny Tapeout workflow to guide students from an idea to a hardware description and preparation for submission."
 
 - id: munich-course-news
   source: "aemy-report"
   events: ["munich-course", "munich-submission"]
-  title: {"zh":"慕尼黑课程从 FPGA 验证走到芯片版图","en":"Munich course moves from FPGA testing to chip layout"}
+  title: {"zh":"慕尼黑课程从 FPGA 验证走到芯片版图","zh-tw":"慕尼黑課程從 FPGA 驗證走到晶片佈局", "en":"Munich course moves from FPGA testing to chip layout"}
   summary:
     zh: "AEMY 的回顾区分了完成版图的小组和随后提交流片的项目。"
+    zh-tw: "AEMY 的回顧區分了完成佈局的小組和隨後提交投片的專案。"
     en: "The AEMY retrospective distinguishes groups that finished layouts from projects later submitted for fabrication."
 
 - id: sheffield-news
   source: "sheffield-report"
   events: ["sheffield-workshop"]
-  title: {"zh":"英国十所大学的学生参加芯片设计活动","en":"Students from ten UK universities join a chip workshop"}
+  title: {"zh":"英国十所大学的学生参加芯片设计活动","zh-tw":"英國十所大學的學生參加晶片設計活動", "en":"Students from ten UK universities join a chip workshop"}
   summary:
     zh: "谢菲尔德大学介绍了参与者如何在一个下午内从设计构想到提交电路。"
+    zh-tw: "謝菲爾德大學介紹了參與者如何在一個下午內從設計構想到提交電路。"
     en: "Sheffield described how participants went from initial concepts to circuit submission in an afternoon."
 
 - id: lacss-news
   source: "lacss-report"
   events: ["lacss-panama"]
-  title: {"zh":"Tiny Tapeout 回顾巴拿马工作坊","en":"Tiny Tapeout reviews its Panama workshop"}
+  title: {"zh":"Tiny Tapeout 回顾巴拿马工作坊","zh-tw":"Tiny Tapeout 回顧巴拿馬工作坊", "en":"Tiny Tapeout reviews its Panama workshop"}
   summary:
     zh: "团队介绍了参与者如何完成电路，并说明了设计随 TTSKY26d 班车进入制造的安排。"
+    zh-tw: "團隊介紹了參與者如何完成電路，並說明了設計隨 TTSKY26d 共乘批次進入製造的安排。"
     en: "The team described the completed circuits and plans to send them for fabrication on the TTSKY26d shuttle."
 
 - id: bsc-workshop-news
   source: "bsc-report"
   events: ["bsc-workshop"]
-  title: {"zh":"巴塞罗那工作坊吸引 64 名参与者","en":"Barcelona workshop draws 64 participants"}
+  title: {"zh":"巴塞罗那工作坊吸引 64 名参与者","zh-tw":"巴塞羅那工作坊吸引 64 名參與者", "en":"Barcelona workshop draws 64 participants"}
   summary:
     zh: "Tiny Tapeout 团队回顾了在加泰罗尼亚理工大学开展的实践活动。"
+    zh-tw: "Tiny Tapeout 團隊回顧了在加泰羅尼亞理工大學進行的實作活動。"
     en: "The Tiny Tapeout team described the hands-on session at the Polytechnic University of Catalonia."
 
 - id: guatemala-news
   source: "guatemala-report"
   events: ["guatemala-workshop"]
-  title: {"zh":"从电路描述到 GDS 的两天实践","en":"Two days from design to GDS in Guatemala"}
+  title: {"zh":"从电路描述到 GDS 的两天实践","zh-tw":"從電路描述到 GDS 的兩天實踐", "en":"Two days from design to GDS in Guatemala"}
   summary:
     zh: "Pat Deegan 主持了面向本科生的实践活动，学生可以看到自己的设计如何变成物理版图。"
+    zh-tw: "Pat Deegan 主持了針對大學生的實作活動，學生可以看到自己的設計如何變成實體佈局。"
     en: "Pat Deegan led the undergraduate sessions, where students saw their designs turned into physical layouts."
 
 - id: swiss-tt-news
   source: "swiss-tt"
   events: ["swisschips-tt"]
-  title: {"zh":"瑞士居民可申请免费参与名额","en":"Free places offered to Swiss residents"}
+  title: {"zh":"瑞士居民可申请免费参与名额","zh-tw":"瑞士居民可申請免費參與名額", "en":"Free places offered to Swiss residents"}
   summary:
     zh: "主办方公布了领取投稿券和开发板的方式，并说明了名额限制。"
+    zh-tw: "主辦單位公布了領取投稿券和開發板的方式，並說明了名額限制。"
     en: "The organizers described how to claim submission vouchers and boards and explained the limits on availability."
 
 - id: uoft-pair-news
   source: "uoft-pair"
   events: ["uoft-two-designs"]
-  title: {"zh":"多伦多团队介绍可重配置阵列与串行接口","en":"Toronto team describes its reconfigurable array and serial interface"}
+  title: {"zh":"多伦多团队介绍可重配置阵列与串行接口","zh-tw":"多倫多團隊介紹可重配置陣列與序列介面", "en":"Toronto team describes its reconfigurable array and serial interface"}
   summary:
     zh: "团队介绍了如何在各一个单元的空间内实现两种不同的数字电路。"
+    zh-tw: "團隊介紹了如何在各一個單元的空間內實作兩種不同的數位電路。"
     en: "The team described fitting two different digital circuits into one tile each."
 
 - id: croc-class-news
   source: "croc-class"
   events: ["croc-teaching-study"]
-  title: {"zh":"从课程项目到芯片制造的四个阶段","en":"From class project to fabricated chip in four stages"}
+  title: {"zh":"从课程项目到芯片制造的四个阶段","zh-tw":"從課程專案到晶片製造的四個階段", "en":"From class project to fabricated chip in four stages"}
   summary:
     zh: "研究者分别统计课程项目、可制造版图、流片候选和完成制造的设计。"
+    zh-tw: "研究者分別統計課程專案、可製造佈局、投片候選和完成製造的設計。"
     en: "The researchers counted course projects, manufacturable layouts, candidates and fabricated designs separately."
 
 - id: oshcamp-news
   source: "oshcamp-tt"
   events: ["oshcamp-talks"]
-  title: {"zh":"如何将裸片连接到电路板","en":"How to connect a bare die to a circuit board"}
+  title: {"zh":"如何将裸片连接到电路板","zh-tw":"如何將裸片連線到電路板", "en":"How to connect a bare die to a circuit board"}
   summary:
     zh: "团队介绍了板上芯片的引线键合方法，并结合设计实例讨论定制芯片的实现。"
+    zh-tw: "團隊介紹了板上晶片的引線鍵合方法，並結合設計實例討論客製化晶片的實作。"
     en: "The team explained chip-on-board wire bonding and discussed custom silicon using concrete examples."
 
 - id: edu4chip-news
   source: "edu4chip-preprint"
   events: ["edu4chip-paper"]
-  title: {"zh":"五所高校探索共同的芯片设计课程框架","en":"Five universities explore a shared framework for chip design courses"}
+  title: {"zh":"五所高校探索共同的芯片设计课程框架","zh-tw":"五所大專院校探索共同的晶片設計課程框架", "en":"Five universities explore a shared framework for chip design courses"}
   summary:
     zh: "Edu4Chip 论文梳理了各校在学制、课程安排和技术基础设施上的差异。"
+    zh-tw: "Edu4Chip 論文梳理了各校在學制、課程安排和技術基礎設施上的差異。"
     en: "The Edu4Chip paper examines differences in academic programs, schedules and technical infrastructure."
 
 - id: riga-news
   source: "riga-tt"
   events: ["riga-workshop"]
-  title: {"zh":"里加工作坊收到 75 份设计","en":"Riga workshop receives 75 designs"}
+  title: {"zh":"里加工作坊收到 75 份设计","zh-tw":"里加工作坊收到 75 份設計", "en":"Riga workshop receives 75 designs"}
   summary:
     zh: "参与者使用浏览器工具练习数字电路和晶体管级设计。"
+    zh-tw: "參與者使用瀏覽器工具練習數位電路和電晶體級設計。"
     en: "Participants practiced digital and transistor-level design using browser tools."
 
 - id: supercon-news
   source: "supercon-tt"
   events: ["supercon-workshop"]
-  title: {"zh":"Supercon 工作坊介绍设计与提交流程","en":"Supercon workshop covers design and submission"}
+  title: {"zh":"Supercon 工作坊介绍设计与提交流程","zh-tw":"Supercon 工作坊介紹設計與提交流程", "en":"Supercon workshop covers design and submission"}
   summary:
     zh: "Pat Deegan 带领参与者学习数字逻辑，介绍了可选的 TTSky26d 投稿机会。"
+    zh-tw: "Pat Deegan 帶領參與者學習數位邏輯，介紹了可選的 TTSky26d 投稿機會。"
     en: "Pat Deegan introduced digital logic and an optional opportunity to submit designs to TTSky26d."
 
 - id: portugal-news
   source: "portugal-tt"
   events: ["lisbon-workshop", "porto-workshop"]
-  title: {"zh":"葡萄牙两座城市分别举办芯片工作坊","en":"Two Portuguese cities host chip workshops"}
+  title: {"zh":"葡萄牙两座城市分别举办芯片工作坊","zh-tw":"葡萄牙兩座城市分別舉辦晶片工作坊", "en":"Two Portuguese cities host chip workshops"}
   summary:
     zh: "Tiny Tapeout 回顾了里斯本和波尔图的两场活动，大学生是主要参与者。"
+    zh-tw: "Tiny Tapeout 回顧了里斯本和波爾圖的兩場活動，大學生是主要參與者。"
     en: "Tiny Tapeout recounted two workshops in Lisbon and Porto attended primarily by university students."
 
 - id: uoft-bringup
   source: "uoft-simproc"
   events: ["simproc-received"]
-  title: {"zh":"SimProc 返回后进入硅后调试","en":"SimProc enters post-silicon bring-up"}
+  title: {"zh":"SimProc 返回后进入硅后调试","zh-tw":"SimProc 晶片送回後開始進行矽後除錯", "en":"SimProc enters post-silicon bring-up"}
   summary:
     zh: "团队收到搭载 SimProc 的演示板，并介绍下一步验证工作的安排。"
+    zh-tw: "團隊收到搭載 SimProc 的展示板，並介紹下一步驗證工作的安排。"
     en: "The team received the board carrying SimProc and outlined plans for verification."
 
 - id: chip-chat-study-news
   source: "chipchat-preprint"
   events: ["chip-chat-paper"]
-  title: {"zh":"Chip-Chat 研究对话如何改变硬件设计","en":"Chip-Chat explores how dialogue shapes hardware design"}
+  title: {"zh":"Chip-Chat 研究对话如何改变硬件设计","zh-tw":"Chip-Chat 研究對話如何改變硬體設計", "en":"Chip-Chat explores how dialogue shapes hardware design"}
   summary:
     zh: "工程师为八位处理器设定现实的硬件约束，并与模型迭代完善设计。"
+    zh-tw: "工程師為八位元處理器設定實際的硬體限制，並與模型迭代完善設計。"
     en: "The engineer specified practical hardware constraints and worked iteratively with the model on an eight-bit processor."
 
 - id: chip-chat-win
   source: "chipchat-prize-report"
   events: ["chip-chat-prize"]
-  title: {"zh":"纽约大学报告获奖设计的开发过程","en":"NYU describes development of its winning design"}
+  title: {"zh":"纽约大学报告获奖设计的开发过程","zh-tw":"紐約大學報告獲獎設計的開發過程", "en":"NYU describes development of its winning design"}
   summary:
     zh: "校方介绍了团队怎样把对话式设计方法用于 Efabless 竞赛。"
+    zh-tw: "校方介紹了團隊怎樣把對話式設計方法用於 Efabless 競賽。"
     en: "The university explained how the team applied conversational design in the Efabless competition."
 
 - id: rtllm-news
   source: "rtllm-study"
   events: ["rtllm-paper"]
-  title: {"zh":"如何比较能通过测试的两份 RTL","en":"Comparing RTL implementations that pass the same tests"}
+  title: {"zh":"如何比较能通过测试的两份 RTL","zh-tw":"如何比較能通過測試的兩份 RTL", "en":"Comparing RTL implementations that pass the same tests"}
   summary:
     zh: "RTLLM 把设计质量作为功能验证之后的独立评测目标。"
+    zh-tw: "RTLLM 把設計品質作為功能驗證之後的獨立評測目標。"
     en: "RTLLM treats design quality as a separate goal after functional testing."
 
 - id: chateda-news
   source: "chateda-study"
   events: ["chateda-paper"]
-  title: {"zh":"ChatEDA 团队介绍 AutoMage 的任务分解方法","en":"ChatEDA researchers describe task decomposition with AutoMage"}
+  title: {"zh":"ChatEDA 团队介绍 AutoMage 的任务分解方法","zh-tw":"ChatEDA 團隊介紹 AutoMage 的任務分解方法", "en":"ChatEDA researchers describe task decomposition with AutoMage"}
   summary:
     zh: "论文讨论了如何协调多个工具，推进从 RTL 到版图的设计工作。"
+    zh-tw: "論文討論了如何協調多個工具，推進從 RTL 到佈局的設計工作。"
     en: "The paper examines how to coordinate multiple tools across the RTL-to-layout flow."
 
 - id: verilogeval-news
   source: "verilogeval-study"
   events: ["verilogeval-paper"]
-  title: {"zh":"VerilogEval 收录 156 道 HDLBits 题目","en":"VerilogEval covers 156 HDLBits problems"}
+  title: {"zh":"VerilogEval 收录 156 道 HDLBits 题目","zh-tw":"VerilogEval 收錄 156 道 HDLBits 題目", "en":"VerilogEval covers 156 HDLBits problems"}
   summary:
     zh: "评测从组合电路延伸到有限状态机，使用仿真结果比较行为。"
+    zh-tw: "評測從組合電路延伸到有限狀態機，使用模擬結果比較行為。"
     en: "The evaluation spans combinational circuits and finite-state machines and compares behavior through simulation."
 
 - id: chipnemo-news
   source: "chipnemo-study"
   events: ["chipnemo"]
-  title: {"zh":"ChipNeMo 团队比较芯片设计领域的模型表现","en":"ChipNeMo team compares models on chip design tasks"}
+  title: {"zh":"ChipNeMo 团队比较芯片设计领域的模型表现","zh-tw":"ChipNeMo 團隊比較晶片設計領域的模型表現", "en":"ChipNeMo team compares models on chip design tasks"}
   summary:
     zh: "作者报告，在他们的工程助手和脚本生成评测中，70B 版本超过了 GPT-4。该比较限于论文所述任务。"
+    zh-tw: "作者報告，在他們的工程助手和腳本生成評測中，70B 版本超過了 GPT-4。該比較限於論文所述任務。"
     en: "The authors report that the 70B version outperformed GPT-4 in their engineering assistant and script generation evaluations. The comparison is specific to those tasks."
 
 - id: autochip-news
   source: "autochip-results"
   events: ["autochip"]
-  title: {"zh":"AutoChip 修订论文量化工具反馈的作用","en":"Revised AutoChip paper quantifies the effect of tool feedback"}
+  title: {"zh":"AutoChip 修订论文量化工具反馈的作用","zh-tw":"AutoChip 修訂論文量化工具回饋的作用", "en":"Revised AutoChip paper quantifies the effect of tool feedback"}
   summary:
     zh: "作者报告的 89.19% 是测试用例通过率。论文将相较零样本设置的改善另记为 24.2%。"
+    zh-tw: "作者報告的 89.19% 是測試案例通過率。論文將相較零樣本設定的改善另記為 24.2%。"
     en: "The reported 89.19% is the test-case pass rate. The authors separately report a 24.2% improvement over the zero-shot setting."
 
 - id: qtcore-news
   source: "qtcore-nyu"
   events: ["qtcore-announcement"]
-  title: {"zh":"从对话设计到 QTcore-C1 实物","en":"From a design conversation to QTcore-C1 silicon"}
+  title: {"zh":"从对话设计到 QTcore-C1 实物","zh-tw":"從對話設計到 QTcore-C1 實物", "en":"From a design conversation to QTcore-C1 silicon"}
   summary:
     zh: "纽约大学介绍了与 GPT-4 的多轮对话，以及 Efabless 如何将获奖设计送去制造。"
+    zh-tw: "紐約大學介紹了與 GPT-4 的多輪對話，以及 Efabless 如何將獲獎設計送去製造。"
     en: "NYU described the exchanges with GPT-4 and how Efabless submitted the prize-winning design for fabrication."
 
 - id: analogcoder-news
   source: "analogcoder-study"
   events: ["analogcoder-publication"]
-  title: {"zh":"AnalogCoder 用子电路库支持组合设计","en":"AnalogCoder uses a subcircuit library for composite designs"}
+  title: {"zh":"AnalogCoder 用子电路库支持组合设计","zh-tw":"AnalogCoder 用子電路庫支援組合設計", "en":"AnalogCoder uses a subcircuit library for composite designs"}
   summary:
     zh: "作者在论文基准上报告了 20 个成功设计的电路。"
+    zh-tw: "作者在論文基準上報告了 20 個成功設計的電路。"
     en: "The authors report 20 successful circuit designs on their benchmark."
 
 - id: verilogeval-update-news
   source: "verilogeval-update"
   events: ["verilogeval-revisit"]
-  title: {"zh":"从补全代码到根据规格设计电路","en":"From code completion to designing from specifications"}
+  title: {"zh":"从补全代码到根据规格设计电路","zh-tw":"從補全程式碼到根據規格設計電路", "en":"From code completion to designing from specifications"}
   summary:
     zh: "修订评测增加了从规格到 RTL 的任务，也提供了失败原因分类。"
+    zh-tw: "修訂評測增加了從規格到 RTL 的任務，也提供了失敗原因分類。"
     en: "The revised evaluation adds specification-to-RTL tasks and classifies failure modes."
 
 - id: openllm-news
   source: "openllm-rtl-study"
   events: ["openllm-release"]
-  title: {"zh":"OpenLLM-RTL 分列两类评测问题","en":"OpenLLM-RTL separates two evaluation tasks"}
+  title: {"zh":"OpenLLM-RTL 分列两类评测问题","zh-tw":"OpenLLM-RTL 分列兩類評測問題", "en":"OpenLLM-RTL separates two evaluation tasks"}
   summary:
     zh: "作者用 50 个设计考察 RTL 生成，另用 18 个设计考察断言生成。"
+    zh-tw: "作者用 50 個設計考察 RTL 生成，另用 18 個設計考察斷言生成。"
     en: "The authors use 50 designs to evaluate RTL generation and 18 designs to evaluate assertion generation."
 
 - id: analogcoder-pro-news
   source: "analogcoder-pro-study"
   events: ["analogcoder-pro"]
-  title: {"zh":"模拟电路设计研究加入器件尺寸优化","en":"Analog circuit study adds device sizing optimization"}
+  title: {"zh":"模拟电路设计研究加入器件尺寸优化","zh-tw":"類比電路設計研究加入元件尺寸最佳化", "en":"Analog circuit study adds device sizing optimization"}
   summary:
     zh: "团队报告在覆盖 13 类电路的基准中成功设计了 28 个电路。"
+    zh-tw: "團隊報告在覆蓋 13 類電路的基準中成功設計了 28 個電路。"
     en: "The team reports 28 successful designs on a benchmark covering 13 circuit types."
 
 - id: relay-study-news
   source: "relay-layout-study"
   events: ["relay-preprint"]
-  title: {"zh":"ReLay 研究比较生成器和直接绘图成本","en":"ReLay study compares generator and direct drawing costs"}
+  title: {"zh":"ReLay 研究比较生成器和直接绘图成本","zh-tw":"ReLay 研究比較生成器和直接繪圖成本", "en":"ReLay study compares generator and direct drawing costs"}
   summary:
     zh: "团队报告，相比直接生成几何图形，其实验中每项已完成任务的接口调用成本下降了 64% 至 77%。"
+    zh-tw: "團隊報告，相比直接生成幾何圖形，其實驗中每項已完成任務的介面呼叫成本下降了 64% 至 77%。"
     en: "The team reports a 64% to 77% reduction in API cost per completed task compared with direct geometry generation in its experiments."
 
 - id: aion-news
   source: "aion-study"
   events: ["aion-tapeout", "aion-preprint"]
-  title: {"zh":"AION 用定制单元减少布线长度","en":"AION uses custom cells to reduce wire length"}
+  title: {"zh":"AION 用定制单元减少布线长度","zh-tw":"AION 用客製化單元減少繞線長度", "en":"AION uses custom cells to reduce wire length"}
   summary:
     zh: "论文报告，在该运算单元上，相比只使用套件自带单元的基线，标准单元面积减少 8.37%，布线长度减少 11.50%。"
+    zh-tw: "論文報告，在該運算單元上，相比只使用套件自帶單元的基線，標準元件面積減少 8.37%，繞線長度減少 11.50%。"
     en: "On the arithmetic unit, the authors report 8.37% less standard cell area and 11.50% less routed wire length than the baseline using only the process kit’s cells."
 
 - id: ppa-news
   source: "ppa-study"
   events: ["agent-ppa"]
-  title: {"zh":"布局布线研究报告建立时间检查结果","en":"Placement and routing study reports setup timing results"}
+  title: {"zh":"布局布线研究报告建立时间检查结果","zh-tw":"佈局繞線研究報告建立時間檢查結果", "en":"Placement and routing study reports setup timing results"}
   summary:
     zh: "作者称，专用工具在 14 个测试案例中有 12 个满足建立时间要求，商业流程有 10 个。结果限于论文中的测试条件。"
+    zh-tw: "作者稱，專用工具在 14 個測試案例中有 12 個滿足建立時間要求，商業流程有 10 個。結果限於論文中的測試條件。"
     en: "The authors report that their tools met setup timing in 12 of 14 cases compared with ten for the commercial flow. The figures apply to the tested conditions."
 
 - id: npu-array-news
   source: "npu-conversation"
   events: ["npu-layout-report"]
-  title: {"zh":"125 mm² 阵列版图的验证范围","en":"Verification limits of a 125 mm² array layout"}
+  title: {"zh":"125 mm² 阵列版图的验证范围","zh-tw":"125 mm² 陣列佈局的驗證範圍", "en":"Verification limits of a 125 mm² array layout"}
   summary:
     zh: "论文记录了布局布线和后续修复，并列出流片前仍需完成的检查。"
+    zh-tw: "論文記錄了佈局繞線和後續修復，並列出投片前仍需完成的檢查。"
     en: "The paper reports placement, routing and subsequent repairs and lists checks still needed before tapeout."
 
 - id: ot-launch-news
   source: "ot-intro"
   events: ["opentitan-announcement"]
-  title: {"zh":"OpenTitan 将硅信任根设计开放给设备厂商","en":"OpenTitan opens up root-of-trust design for device makers"}
+  title: {"zh":"OpenTitan 将硅信任根设计开放给设备厂商","zh-tw":"OpenTitan 將矽信任根設計開放給裝置廠商", "en":"OpenTitan opens up root-of-trust design for device makers"}
   summary:
     zh: "Google 介绍了项目的应用场景。服务器主板、网卡和路由器等设备都可利用信任根检查启动过程。"
+    zh-tw: "Google 介紹了專案的應用場景。伺服器主機板、網路卡和路由器等裝置都可利用信任根檢查啟動過程。"
     en: "Google outlined how devices such as server motherboards, network cards and routers could use a root of trust to check integrity at boot."
 
 - id: core-v-board-news
   source: "core-v-orders"
   events: ["core-v-orders-open"]
-  title: {"zh":"从 CV32E40P 内核到可订购的开发板","en":"From a CV32E40P core to a board developers could order"}
+  title: {"zh":"从 CV32E40P 内核到可订购的开发板","zh-tw":"從 CV32E40P 核心到可訂購的開發板", "en":"From a CV32E40P core to a board developers could order"}
   summary:
     zh: "OpenHW 把处理器、板卡和软件工具整合为开发套件。手册说明了微控制器中哪些 RTL 可以复用。"
+    zh-tw: "OpenHW 把處理器、電路板和軟體工具整合為開發套件。手冊說明了微控制器中哪些 RTL 可以重複使用。"
     en: "OpenHW brought a processor, a board and software tools together in one kit. The hardware manual identifies which parts of the microcontroller RTL are available for reuse."
 
 - id: ot-integration-news
   source: "ot-integrated"
   events: ["ot-environment", "opentitan-tapeout"]
-  title: {"zh":"OpenTitan 从独立芯片走向 SoC 集成","en":"OpenTitan moves from a discrete chip to SoC integration"}
+  title: {"zh":"OpenTitan 从独立芯片走向 SoC 集成","zh-tw":"OpenTitan 從獨立晶片走向 SoC 整合", "en":"OpenTitan moves from a discrete chip to SoC integration"}
   summary:
     zh: "在独立芯片投片后，合作伙伴公布了内嵌安全执行环境的早期版本，让设计团队可以在自己的系统中集成信任根。"
+    zh-tw: "在獨立晶片投片後，合作夥伴公布了內嵌安全執行環境的早期版本，讓設計團隊可以在自己的系統中整合信任根。"
     en: "After the discrete chip taped out, the partners released an early embedded secure execution environment so teams could integrate a root of trust into their own systems."
 
 - id: ot-commercial-news
   source: "ot-commercial"
   events: ["opentitan-available"]
-  title: {"zh":"OpenTitan 联盟报告已取得经过验证的芯片","en":"OpenTitan partners report validated chips in hand"}
+  title: {"zh":"OpenTitan 联盟报告已取得经过验证的芯片","zh-tw":"OpenTitan 聯盟報告已取得經過驗證的晶片", "en":"OpenTitan partners report validated chips in hand"}
   summary:
     zh: "联盟以芯片验证结果为依据宣布商业可用。lowRISC 随后分享了 IEEE Spectrum 对这一进展的报道。"
+    zh-tw: "聯盟以晶片驗證結果為依據宣布商業可用。lowRISC 隨後分享了 IEEE Spectrum 對這一進展的報導。"
     en: "The coalition cited chip validation in announcing commercial availability. lowRISC later shared IEEE Spectrum’s coverage of the milestone."
 
 - id: hazard3-pico-news
   source: "hazard3-pico"
   events: ["hazard3-pico-report"]
-  title: {"zh":"Pico 2 的 RISC-V 内核从何而来","en":"Where the RISC-V core in the Pico 2 came from"}
+  title: {"zh":"Pico 2 的 RISC-V 内核从何而来","zh-tw":"Pico 2 的 RISC-V 核心從何而來", "en":"Where the RISC-V core in the Pico 2 came from"}
   summary:
     zh: "Luke Wren 讲述了业余项目与 RP2350 的联系。开发者可以直接查阅 Hazard3 的设计文件。"
+    zh-tw: "Luke Wren 講述了業餘專案與 RP2350 的關聯。開發者可以直接查閱 Hazard3 的設計檔。"
     en: "Luke Wren traced the connection between his spare-time project and the RP2350. Developers can inspect the Hazard3 design files themselves."
 
 - id: hunity-news
   source: "hunity-interview"
   events: ["hunity-payload"]
-  title: {"zh":"如何让用户给卫星上的芯片提交实验","en":"How users could send experiments to a satellite chip"}
+  title: {"zh":"如何让用户给卫星上的芯片提交实验","zh-tw":"如何讓使用者給衛星上的晶片提交實驗", "en":"How users could send experiments to a satellite chip"}
   summary:
     zh: "Tibor Herman 和 Pat Deegan 介绍了卫星载荷设计。实验板把用户的 MicroPython 程序与芯片上的设计连接起来。"
+    zh-tw: "Tibor Herman 和 Pat Deegan 介紹了衛星載荷設計。實驗板把使用者的 MicroPython 程式與晶片上的設計連線起來。"
     en: "Tibor Herman and Pat Deegan described the satellite payload. Its experiment board connects users’ MicroPython programs to designs on the chip."
 
 - id: fsic-ihp-news
   source: "fsic-ihp"
   events: ["fsic-2025"]
-  title: {"zh":"IHP 回顾三天的开放芯片设计交流","en":"IHP looks back on three days of open chip design"}
+  title: {"zh":"IHP 回顾三天的开放芯片设计交流","zh-tw":"IHP 回顧三天的開放晶片設計交流", "en":"IHP looks back on three days of open chip design"}
   summary:
     zh: "据 IHP 统计，技术报告、讨论和工作坊合计超过 30 场，内容从电路设计工具延伸到工艺资料。"
+    zh-tw: "據 IHP 統計，技術報告、討論和工作坊合計超過 30 場，內容從電路設計工具延伸到製程資料。"
     en: "IHP counted more than 30 technical presentations, panels and workshops in total, ranging from circuit design tools to process resources."
 
 - id: tropic-shipping-news
   source: "tropic-shipping"
   events: ["tropic-production"]
-  title: {"zh":"TROPIC01 开始批量出货","en":"TROPIC01 begins shipping in volume"}
+  title: {"zh":"TROPIC01 开始批量出货","zh-tw":"TROPIC01 開始批次出貨", "en":"TROPIC01 begins shipping in volume"}
   summary:
     zh: "据 Tropic Square 介绍，从工程样片到批量出货经历了六个月，公司也推出了配套开发板。"
+    zh-tw: "據 Tropic Square 介紹，從工程樣品到批次出貨經歷了六個月，公司也推出了配套開發板。"
     en: "Tropic Square said it took six months to move from engineering samples to volume shipments. It also offered development boards."
 
 - id: as2650-news
   source: "as2650-feature"
   events: ["as2650-profile"]
-  title: {"zh":"用开源工具把经典处理器带回测试台","en":"Bringing a vintage processor back to the test bench with open tools"}
+  title: {"zh":"用开源工具把经典处理器带回测试台","zh-tw":"用開源工具把經典處理器帶回測試平台", "en":"Bringing a vintage processor back to the test bench with open tools"}
   summary:
     zh: "Tholin 用自制板卡和固件运行重新设计的处理器，并为 AS2650-2 定制了 GF180MCU 单元库。"
+    zh-tw: "Tholin 用自制電路板和韌體執行重新設計的處理器，併為 AS2650-2 客製化了 GF180MCU 元件庫。"
     en: "Tholin ran the redesigned processors on custom boards with dedicated firmware and used a custom GF180MCU cell library for AS2650-2."
 
 - id: fsic-ljubljana-news
   source: "fsic-ljubljana"
   events: ["fsic-2026"]
-  title: {"zh":"斯洛文尼亚首次承办自由硅会议","en":"Slovenia hosts its first Free Silicon Conference"}
+  title: {"zh":"斯洛文尼亚首次承办自由硅会议","zh-tw":"斯洛維尼亞首次承辦自由矽會議", "en":"Slovenia hosts its first Free Silicon Conference"}
   summary:
     zh: "卢布尔雅那大学电气工程学院介绍了研究人员、设计工具开发者和产业代表围绕开源集成电路的交流。"
+    zh-tw: "盧布林雅那大學電氣工程學院介紹了研究人員、設計工具開發者和產業代表圍繞開源積體電路的交流。"
     en: "The University of Ljubljana’s Faculty of Electrical Engineering described how researchers, design tool developers and industry representatives came together to discuss open IC design."
 
 - id: tt02-delay-news
   source: "tt02-extension"
   events: ["tt02-extended"]
-  title: {"zh":"TT02 将投稿截止日推迟到 12 月 2 日","en":"TT02 moves its deadline to December 2"}
+  title: {"zh":"TT02 将投稿截止日推迟到 12 月 2 日","zh-tw":"TT02 將投稿截止日推遲到 12 月 2 日", "en":"TT02 moves its deadline to December 2"}
   summary:
     zh: "Matthew Venn 在征集期间公布了新的截止日期，后来的官方批次表也采用这个日期。"
+    zh-tw: "Matthew Venn 在徵集期間公布了新的截止日期，後來的官方批次表也採用這個日期。"
     en: "Matthew Venn announced the new date during the call. The official register later recorded the same deadline."
 
 - id: tt02-fab-news
   source: "tt02-manufacture"
   events: ["tt02-closes"]
-  title: {"zh":"TT02 报告送交制造的设计数量","en":"TT02 reports how many designs went to fabrication"}
+  title: {"zh":"TT02 报告送交制造的设计数量","zh-tw":"TT02 報告送交製造的設計數量", "en":"TT02 reports how many designs went to fabrication"}
   summary:
     zh: "制造报告列出 164 个纳入流片的设计。Tiny Tapeout 目录的 165 个项目按投稿口径统计。"
+    zh-tw: "製造報告列出 164 個納入投片的設計。Tiny Tapeout 目錄的 165 個專案按投稿口徑統計。"
     en: "The report lists 164 designs included in the tapeout. The 165 projects in the Tiny Tapeout directory count submissions."
 
 - id: tt06-call-news
   source: "tt06-note"
   events: ["tt06-opens"]
-  title: {"zh":"Tiny Tapeout 为 TT06 增加模拟引脚","en":"Tiny Tapeout adds analog pins for TT06"}
+  title: {"zh":"Tiny Tapeout 为 TT06 增加模拟引脚","zh-tw":"Tiny Tapeout 為 TT06 增加類比接腳", "en":"Tiny Tapeout adds analog pins for TT06"}
   summary:
     zh: "Matthew Venn 介绍了这一批新增的混合信号支持和面向所有设计的电源门控。"
+    zh-tw: "Matthew Venn 介紹了這一批新增的混合訊號支援和針對所有設計的電源門控。"
     en: "Matthew Venn outlined new mixed-signal support and power gating for every design on the run."
 
 - id: tt-usa-news
   source: "tt-usa-report"
   events: ["tt-usa-2024"]
-  title: {"zh":"三地工作坊让参与者亲手提交芯片设计","en":"Workshops at three US venues let participants submit chip designs"}
+  title: {"zh":"三地工作坊让参与者亲手提交芯片设计","zh-tw":"三地工作坊讓參與者親手提交晶片設計", "en":"Workshops at three US venues let participants submit chip designs"}
   summary:
     zh: "团队称约有 250 人参加活动。仅帕萨迪纳一站的 40 名参加者就提交了超过 60 项设计。"
+    zh-tw: "團隊稱約有 250 人參加活動。僅帕薩迪納一站的 40 名參與者就提交了超過 60 項設計。"
     en: "The team estimated total attendance at about 250. In Pasadena alone, 40 attendees submitted over 60 designs."
 
 - id: tt09-design-news
   source: "tt09-report"
   events: ["tt09-closes", "tt-usa-2024"]
-  title: {"zh":"TT09 的利用率达到 95%","en":"TT09 reaches 95% utilization"}
+  title: {"zh":"TT09 的利用率达到 95%","zh-tw":"TT09 的利用率達到 95%", "en":"TT09 reaches 95% utilization"}
   summary:
     zh: "Zero to ASIC 统计了来自 21 个国家的 369 个设计，并介绍美国工作坊对征集活动的帮助。"
+    zh-tw: "Zero to ASIC 統計了來自 21 個國家的 369 個設計，並介紹美國工作坊對徵集活動的幫助。"
     en: "Zero to ASIC counted 369 designs from 21 countries and described how workshops in the US helped bring in submissions."
 
 - id: ttihp26b-update
   source: "ttihp26b-post"
   events: ["ttihp26b-closes"]
-  title: {"zh":"Tiny Tapeout 确认 IHP-2609 收到 123 个项目","en":"Tiny Tapeout confirms 123 submissions to IHP-2609"}
+  title: {"zh":"Tiny Tapeout 确认 IHP-2609 收到 123 个项目","zh-tw":"Tiny Tapeout 確認 IHP-2609 收到 123 個專案", "en":"Tiny Tapeout confirms 123 submissions to IHP-2609"}
   summary:
     zh: "团队在征集结束两周后公布投稿数量，并确认截止日为 9 月 21 日。"
+    zh-tw: "團隊在徵集結束兩週後公布投稿數量，並確認截止日為 9 月 21 日。"
     en: "Two weeks after the call closed, the team reported the submission count and confirmed the September 21 deadline."
 
 - id: ttsky26de-update
   source: "ttsky26de-post"
   events: ["ttsky26d-closes", "ttsky26e-closes"]
-  title: {"zh":"两批 SkyWater 投稿在同一天截止","en":"Two SkyWater calls close on the same day"}
+  title: {"zh":"两批 SkyWater 投稿在同一天截止","zh-tw":"兩批 SkyWater 投稿在同一天截止", "en":"Two SkyWater calls close on the same day"}
   summary:
     zh: "团队称 TTSKY26d 与 TTSKY26e 是当年采用 SkyWater 工艺的第四批和第五批。"
+    zh-tw: "團隊稱 TTSKY26d 與 TTSKY26e 是當年採用 SkyWater 製程的第四批和第五批。"
     en: "The team described TTSKY26d and TTSKY26e as its fourth and fifth SkyWater runs of the year."
 
 - id: ttboat26-update
   source: "ttboat26-post"
   events: ["ttboat26-closes"]
-  title: {"zh":"Tiny Tapeout 分享 BOAT 设计目录","en":"Tiny Tapeout shares the BOAT design directory"}
+  title: {"zh":"Tiny Tapeout 分享 BOAT 设计目录","zh-tw":"Tiny Tapeout 分享 BOAT 設計目錄", "en":"Tiny Tapeout shares the BOAT design directory"}
   summary:
     zh: "团队在征集结束一周后分享了设计列表。公开项目索引列出 39 个设计。"
+    zh-tw: "團隊在徵集結束一週後分享了設計列表。公開專案索引列出 39 個設計。"
     en: "The team shared the catalog a week after submissions closed. The public index lists 39 designs."
 
 - id: fastroute-community-award-news
   source: "fastroute-community-award-post"
   events: ["fastroute-community-award"]
-  title: {"zh":"巴西学生团队获得 OpenROAD 社区贡献奖","en":"Brazilian students receive an OpenROAD community award"}
+  title: {"zh":"巴西学生团队获得 OpenROAD 社区贡献奖","zh-tw":"巴西學生團隊獲得 OpenROAD 社群貢獻獎", "en":"Brazilian students receive an OpenROAD community award"}
   summary:
     zh: "项目方公布了首届获奖名单，三名学生凭借 FastRoute4-lefdef 获奖。"
+    zh-tw: "專案方公布了首屆獲獎名單，三名學生憑藉 FastRoute4-lefdef 獲獎。"
     en: "OpenROAD named three students as the inaugural recipients for their work on FastRoute4-lefdef."
 
 - id: opendb-bsd-news
   source: "opendb-bsd-post"
   events: ["opendb-bsd"]
-  title: {"zh":"OpenROAD 迎来开放的物理设计数据库","en":"OpenROAD gains an open physical design database"}
+  title: {"zh":"OpenROAD 迎来开放的物理设计数据库","zh-tw":"OpenROAD 迎來開放的實體設計資料庫", "en":"OpenROAD gains an open physical design database"}
   summary:
     zh: "OpenDB 让工具开发者能够在同一数据库上处理芯片物理设计数据。"
+    zh-tw: "OpenDB 讓工具開發者能夠在同一資料庫上處理晶片實體設計資料。"
     en: "OpenDB lets tool developers work with physical design data in a common database."
 
 - id: xschem-ngspice-news
   source: "xschem-spice"
   events: ["xschem-ngspice"]
-  title: {"zh":"从一张原理图生成三种网表","en":"Three netlist formats from a single schematic"}
+  title: {"zh":"从一张原理图生成三种网表","zh-tw":"從一張電路圖生成三種網表", "en":"Three netlist formats from a single schematic"}
   summary:
     zh: "Xschem 集成文章用同一与非门电路演示了 VHDL、Verilog 和 SPICE 网表生成。"
+    zh-tw: "Xschem 整合文章用同一反及閘電路示範了 VHDL、Verilog 和 SPICE 網表生成。"
     en: "The Xschem article demonstrates VHDL, Verilog and SPICE netlist generation from the same NAND gate schematic."
 
 - id: openroad-ucsd-news
   source: "openroad-ucsd-post"
   events: ["openroad-ucsd"]
-  title: {"zh":"17.5 万美元捐赠支持 OpenROAD 研究","en":"A $175,000 gift supports OpenROAD research"}
+  title: {"zh":"17.5 万美元捐赠支持 OpenROAD 研究","zh-tw":"17.5 萬美元捐贈支援 OpenROAD 研究", "en":"A $175,000 gift supports OpenROAD research"}
   summary:
     zh: "项目方称这笔捐赠将帮助团队推进开源 RTL 到 GDS 流程。"
+    zh-tw: "專案方稱這筆捐贈將幫助團隊推進開源 RTL 到 GDS 流程。"
     en: "The project said the gift would help the team develop the open RTL-to-GDS flow."
 
 - id: fasoc-gf12-report-news
   source: "fasoc-gf12-report-post"
   events: ["fasoc-gf12-report"]
-  title: {"zh":"FASoC 在 GF12LP 项目中使用 OpenROAD","en":"FASoC uses OpenROAD on a GF12LP design"}
+  title: {"zh":"FASoC 在 GF12LP 项目中使用 OpenROAD","zh-tw":"FASoC 在 GF12LP 專案中使用 OpenROAD", "en":"FASoC uses OpenROAD on a GF12LP design"}
   summary:
     zh: "这则消息涉及 FASoC 的系统芯片设计，未报告回片或测试结果。"
+    zh-tw: "這則訊息涉及 FASoC 團隊的系統晶片設計，未說明是否已收到晶片，也未提供測試結果。"
     en: "The report concerns the FASoC team’s SoC design. It gives no results from returned silicon."
 
 - id: fusesoc-sc-preview-news
   source: "fusesoc-sc-preview-post"
   events: ["fusesoc-sc-preview"]
-  title: {"zh":"FuseSoC 与 SiliconCompiler 的集成预览","en":"A first look at FuseSoC integration with SiliconCompiler"}
+  title: {"zh":"FuseSoC 与 SiliconCompiler 的集成预览","zh-tw":"FuseSoC 與 SiliconCompiler 的整合預覽", "en":"A first look at FuseSoC integration with SiliconCompiler"}
   summary:
     zh: "Kindgren 展示了如何连接两套工具。这次展示属于开发预览。"
+    zh-tw: "Kindgren 展示了如何連線兩套工具。這次展示屬於開發預覽。"
     en: "Kindgren showed how the tools could work together in a development preview."
 
 - id: openroad-dpo-news
   source: "openroad-dpo-post"
   events: ["openroad-dpo"]
-  title: {"zh":"详细布局优化器进入 OpenROAD 主分支","en":"Detailed placement optimizer lands in OpenROAD"}
+  title: {"zh":"详细布局优化器进入 OpenROAD 主分支","zh-tw":"詳細布局最佳化器進入 OpenROAD 主分支", "en":"Detailed placement optimizer lands in OpenROAD"}
   summary:
     zh: "项目组用 DPO 指代这个优化器，并在合入当天向开发者致谢。"
+    zh-tw: "專案團隊用 DPO 指代這個最佳化器，並在合入當天向開發者致謝。"
     en: "The project referred to the optimizer as DPO and credited its contributor on the day of the merge."
 
 - id: xschem-waves-news
   source: "xschem-waves-article"
   events: ["xschem-waves"]
-  title: {"zh":"重开原理图即可恢复仿真波形设置","en":"Reopening a schematic restores waveform settings"}
+  title: {"zh":"重开原理图即可恢复仿真波形设置","zh-tw":"重開電路圖即可恢復模擬波形設定", "en":"Reopening a schematic restores waveform settings"}
   summary:
     zh: "Xschem 的波形显示可以嵌入层次化设计的子模块，读取顶层仿真数据。"
+    zh-tw: "Xschem 的波形顯示可以嵌入層次化設計的子模組，讀取頂層模擬資料。"
     en: "Waveform displays in Xschem can sit inside hierarchical blocks and read data from a top-level simulation."
 
 - id: sc-090-news
   source: "sc-090-post"
   events: ["sc-090"]
-  title: {"zh":"SiliconCompiler 用户可通过 pip 更新到 0.9.0","en":"SiliconCompiler users can update to 0.9.0 via pip"}
+  title: {"zh":"SiliconCompiler 用户可通过 pip 更新到 0.9.0","zh-tw":"SiliconCompiler 使用者可透過 pip 更新到 0.9.0", "en":"SiliconCompiler users can update to 0.9.0 via pip"}
   summary:
     zh: "团队发布了主要版本更新的说明，并给出 Python 软件包的升级方式。"
+    zh-tw: "團隊釋出了主要版本更新的說明，並給出 Python 軟體套件的升級方式。"
     en: "The team announced a major update and provided instructions for upgrading the Python package."
 
 - id: openram-home-news
   source: "openram-home-post"
   events: ["openram-home"]
-  title: {"zh":"在家运行 OpenRAM，比较容量和面积","en":"Running OpenRAM at home to compare capacity and area"}
+  title: {"zh":"在家运行 OpenRAM，比较容量和面积","zh-tw":"在家執行 OpenRAM，比較容量和面積", "en":"Running OpenRAM at home to compare capacity and area"}
   summary:
     zh: "作者给出的 16 KB 配置包含 4,096 个 32 位字，工艺为 SkyWater 130 nm。"
+    zh-tw: "作者指出，這款 16 KB 記憶體包含 4,096 個字組，每個字組 32 位元，採用 SkyWater 130 nm 製程。"
     en: "The author’s 16 KB configuration had 4,096 words of 32 bits each on SkyWater’s 130 nm process."
 
 - id: basilisk-munich-news
   source: "basilisk-munich-post"
   events: ["basilisk-munich"]
-  title: {"zh":"Basilisk 海报聚焦开放工具的实现性能","en":"Basilisk poster examines implementation performance with open tools"}
+  title: {"zh":"Basilisk 海报聚焦开放工具的实现性能","zh-tw":"Basilisk 海報聚焦開放工具的實作效能", "en":"Basilisk poster examines implementation performance with open tools"}
   summary:
     zh: "PULP 团队分享了慕尼黑海报环节的资料，讨论开放流程在 RISC-V 芯片上的表现。"
+    zh-tw: "PULP 團隊分享了慕尼黑海報環節的資料，討論開放流程在 RISC-V 晶片上的表現。"
     en: "PULP shared material from the Munich poster session on the performance of an open flow for a RISC-V chip."
 
 - id: european-roadmap-plan-news
   source: "european-roadmap-plan-post"
   events: ["european-roadmap-plan"]
-  title: {"zh":"FOSSi 邀请社区讨论欧洲开源 EDA 路线图","en":"FOSSi invites discussion of a European open EDA roadmap"}
+  title: {"zh":"FOSSi 邀请社区讨论欧洲开源 EDA 路线图","zh-tw":"FOSSi 邀請社群討論歐洲開源 EDA 路線圖", "en":"FOSSi invites discussion of a European open EDA roadmap"}
   summary:
     zh: "基金会公布了起草任务和拟议的讨论日期，尚未在该帖中发布最终文本。"
+    zh-tw: "基金會公布了起草任務和擬議的討論日期，尚未在該貼文中釋出最終文字。"
     en: "The foundation outlined its drafting assignment and proposed discussion date. The post did not include a final text."
 
 - id: silice-actions-news
   source: "silice-actions-post"
   events: ["silice-template-release", "silice-actions"]
-  title: {"zh":"Silice 模板把综合工作交给 GitHub Actions","en":"Silice template runs synthesis on GitHub Actions"}
+  title: {"zh":"Silice 模板把综合工作交给 GitHub Actions","zh-tw":"Silice 範本把合成工作交給 GitHub Actions", "en":"Silice template runs synthesis on GitHub Actions"}
   summary:
     zh: "作者描述了如何从提交代码走到生成可供 Tiny Tapeout 投稿的设计。自动综合完成后仍需投稿。"
+    zh-tw: "作者描述了如何從提交程式碼走到生成可供 Tiny Tapeout 投稿的設計。自動合成完成後仍需投稿。"
     en: "The author described how a code push produces a design ready for Tiny Tapeout. Submission remains a separate step."
 
 - id: fusesoc-24-news
   source: "olof-fusesoc"
   events: ["fusesoc-24"]
-  title: {"zh":"FuseSoC 2.4 引入 EDAM 过滤函数","en":"FuseSoC 2.4 introduces EDAM filter functions"}
+  title: {"zh":"FuseSoC 2.4 引入 EDAM 过滤函数","zh-tw":"FuseSoC 2.4 引入 EDAM 過濾函式", "en":"FuseSoC 2.4 introduces EDAM filter functions"}
   summary:
     zh: "Olof Kindgren 在发布公告中给出新功能的文档入口。"
+    zh-tw: "Olof Kindgren 在釋出公告中給出新功能的文件入口。"
     en: "Olof Kindgren pointed readers to documentation for the feature in the release announcement."
 
 - id: retrosoc-latch-up-news
   source: "retrosoc-latch-up-post"
   events: ["retrosoc-latch-up"]
-  title: {"zh":"retroSoC 分享 SMIC110 和 SKY130 实现经验","en":"retroSoC shares implementation experience on SMIC110 and SKY130"}
+  title: {"zh":"retroSoC 分享 SMIC110 和 SKY130 实现经验","zh-tw":"retroSoC 分享 SMIC110 和 SKY130 實作經驗", "en":"retroSoC shares implementation experience on SMIC110 and SKY130"}
   summary:
     zh: "作者把 SKY130 实现与 Tiny Tapeout 联系起来，未在原帖中给出批次编号或两次投片的确切日期。"
+    zh-tw: "作者提到 SKY130 實作與 Tiny Tapeout 的關聯，未在原始貼文中給出批次編號或兩次投片的確切日期。"
     en: "The author associated the SKY130 implementation with Tiny Tapeout. The post specified neither a run number nor exact tapeout dates."
 
 - id: iic-image-transition-news
   source: "iic-202507-note"
   events: ["iic-image-transition"]
-  title: {"zh":"设计工具镜像更新流程和模拟仿真工具","en":"Design image updates its flow and analog simulation tools"}
+  title: {"zh":"设计工具镜像更新流程和模拟仿真工具","zh-tw":"設計工具映像檔更新流程和類比電路模擬工具", "en":"Design image updates its flow and analog simulation tools"}
   summary:
     zh: "团队宣布用 LibreLane 接替 OpenLane 2，用 Ciel 接替 Volare。"
+    zh-tw: "團隊宣布用 LibreLane 接替 OpenLane 2，用 Ciel 接替 Volare。"
     en: "The team announced that LibreLane replaced OpenLane 2 and Ciel replaced Volare."
 
 - id: librelane-3-news
   source: "librelane-3-post"
   events: ["librelane-3"]
-  title: {"zh":"社区分享 LibreLane 3.0 的班车支持","en":"Community post highlights shuttle support in LibreLane 3.0"}
+  title: {"zh":"社区分享 LibreLane 3.0 的班车支持","zh-tw":"社群分享 LibreLane 3.0 的共乘批次支援", "en":"Community post highlights shuttle support in LibreLane 3.0"}
   summary:
     zh: "Grabinski 介绍了新版流程支持的工艺。项目方在 3 月 25 日发布了正式公告。"
+    zh-tw: "Grabinski 介紹了新版流程支援的製程。專案方在 3 月 25 日釋出了正式公告。"
     en: "Grabinski highlighted processes supported by the new flow. The maintainers published the release announcement on March 25."
 
 - id: iic-april-update-news
   source: "iic-april-update-post"
   events: ["iic-april-update"]
-  title: {"zh":"IIC 工具镜像增加等价性检查工具","en":"IIC tool image adds equivalence checking"}
+  title: {"zh":"IIC 工具镜像增加等价性检查工具","zh-tw":"IIC 工具映像檔增加等價性檢查工具", "en":"IIC tool image adds equivalence checking"}
   summary:
     zh: "Grabinski 在 5 月 7 日回顾了 2026.04 版工具镜像的变化，涉及仿真、代码检查与工艺支持。"
+    zh-tw: "Grabinski 在 5 月 7 日回顧了 2026.04 版工具映像檔的變化，涉及模擬、程式碼檢查與製程支援。"
     en: "Grabinski’s May 7 post covered simulation, linting and process support in the 2026.04 image."
 
 - id: ecos-studio-intro-news
   source: "ecos-studio-intro-post"
   events: ["ecos-studio-intro"]
-  title: {"zh":"ECOS Studio 整合开放工具、IP 和工艺资料","en":"ECOS Studio integrates open tools, IP and process data"}
+  title: {"zh":"ECOS Studio 整合开放工具、IP 和工艺资料","zh-tw":"ECOS Studio 整合開放工具、IP 和製程資料", "en":"ECOS Studio integrates open tools, IP and process data"}
   summary:
     zh: "团队介绍了在同一环境中完成芯片设计和物理实现的方法。"
+    zh-tw: "團隊介紹了在同一環境中完成晶片設計和實體實現的方法。"
     en: "The team described designing a chip and completing physical implementation in one environment."
 
 - id: pulp-benchmarks-news
   source: "pulp-benchmarks-post"
   events: ["pulp-benchmarks"]
-  title: {"zh":"PULP 为工具评测整理实际设计","en":"PULP collects practical designs for tool evaluation"}
+  title: {"zh":"PULP 为工具评测整理实际设计","zh-tw":"PULP 為工具評測整理實際設計", "en":"PULP collects practical designs for tool evaluation"}
   summary:
     zh: "这套 SystemVerilog 设计附带综合和验证所需的配套文件。"
+    zh-tw: "這套 SystemVerilog 設計附帶合成和驗證所需的配套檔案。"
     en: "The SystemVerilog designs come with support files for synthesis and verification."
 
 - id: tmrx-demo-news
   source: "tmrx-demo-post"
   events: ["tmrx-demo"]
-  title: {"zh":"TMRX 在逻辑优化后插入冗余","en":"TMRX adds redundancy after logic optimization"}
+  title: {"zh":"TMRX 在逻辑优化后插入冗余","zh-tw":"TMRX 在邏輯最佳化後插入冗餘", "en":"TMRX adds redundancy after logic optimization"}
   summary:
     zh: "PULP 介绍了 Yosys 插件及其在 Croc 处理器系统上的应用。"
+    zh-tw: "PULP 介紹了 Yosys 外掛及其在 Croc 處理器系統上的應用。"
     en: "PULP described the Yosys plugin and its use on the Croc processor system."
 
 - id: openram-session-plan-news
   source: "openram-session-plan-post"
   events: ["openram-session-plan"]
-  title: {"zh":"Matthew Guthaus 将介绍面向 SkyWater 的 OpenRAM","en":"Matthew Guthaus to present OpenRAM for SkyWater"}
+  title: {"zh":"Matthew Guthaus 将介绍面向 SkyWater 的 OpenRAM","zh-tw":"Matthew Guthaus 將介紹針對 SkyWater 的 OpenRAM", "en":"Matthew Guthaus to present OpenRAM for SkyWater"}
   summary:
     zh: "FOSSi 将这场介绍存储器编译器的演讲安排在 10 月 20 日 16:00 GMT。"
+    zh-tw: "FOSSi 將這場介紹記憶體編譯器的演講安排在 10 月 20 日 16:00 GMT。"
     en: "FOSSi scheduled the talk on the memory compiler for October 20 at 16:00 GMT."
 
 - id: asap7-bsd-news
   source: "asap7-bsd-post"
   events: ["asap7-bsd"]
-  title: {"zh":"预测性 7 nm 工艺套件 ASAP7 开放源码","en":"ASAP7 opens a predictive 7 nm process kit"}
+  title: {"zh":"预测性 7 nm 工艺套件 ASAP7 开放源码","zh-tw":"預測性 7 nm 製程套件 ASAP7 開放原始碼", "en":"ASAP7 opens a predictive 7 nm process kit"}
   summary:
     zh: "项目仓库将 ASAP7 工艺资料和配套库一同开放，供电路设计研究使用。"
+    zh-tw: "專案儲存庫將 ASAP7 製程資料和配套庫一同開放，供電路設計研究使用。"
     en: "The project repository makes the ASAP7 process data and supporting libraries available for circuit design research."
 
 - id: fasoc-dual-process-news
   source: "fasoc-dual-process-post"
   events: ["fasoc-dual-process"]
-  title: {"zh":"OpenFASoC 的自动生成模块用于两种工艺","en":"Generated OpenFASoC blocks feature on two processes"}
+  title: {"zh":"OpenFASoC 的自动生成模块用于两种工艺","zh-tw":"OpenFASoC 的自動生成模組用於兩種製程", "en":"Generated OpenFASoC blocks feature on two processes"}
   summary:
     zh: "OpenROAD 的回顾涉及密歇根大学团队的设计，未逐项给出流片日期。"
+    zh-tw: "OpenROAD 的回顧涉及密西根大學團隊的設計，未逐項給出投片日期。"
     en: "OpenROAD discussed designs by the University of Michigan team without specifying individual tapeout dates."
 
 - id: hammoud-code-chip-news
   source: "hammoud-code-chip-post"
   events: ["hammoud-code-chip"]
-  title: {"zh":"Ali Hammoud 凭 OpenFASoC 项目入选首届 Code-a-Chip 获奖名单","en":"Ali Hammoud wins recognition for an OpenFASoC project"}
+  title: {"zh":"Ali Hammoud 凭 OpenFASoC 项目入选首届 Code-a-Chip 获奖名单","zh-tw":"Ali Hammoud 憑 OpenFASoC 專案入選首屆 Code-a-Chip 獲獎名單", "en":"Ali Hammoud wins recognition for an OpenFASoC project"}
   summary:
     zh: "密歇根大学电气与计算机工程系介绍了本科生参加这项国际竞赛的成果。"
+    zh-tw: "密西根大學電氣與電腦工程系介紹了大學生參加這項國際競賽的成果。"
     en: "Michigan’s electrical and computer engineering department reported its undergraduate’s award in the inaugural international competition."
 
 - id: tt05-analog-test-news
   source: "tt05-analog-test-post"
   events: ["tt05-secret-analog", "tt05-analog-test"]
-  title: {"zh":"从 RALF 版图到 TT05 模拟测试","en":"From a RALF layout to analog testing on TT05"}
+  title: {"zh":"从 RALF 版图到 TT05 模拟测试","zh-tw":"從 RALF 佈局到 TT05 類比電路測試", "en":"From a RALF layout to analog testing on TT05"}
   summary:
     zh: "Venn 先介绍了两位设计者的模拟电路，随后分享实际测试视频。"
+    zh-tw: "Venn 先介紹了兩位設計者的類比電路，隨後分享實際測試影片。"
     en: "Venn introduced the two designers’ analog circuit and then shared a video of the test."
 
 - id: analog-layout-book-news
   source: "analog-layout-book-post"
   events: ["analog-layout-book"]
-  title: {"zh":"从代码生成模拟版图的专著获得社区推荐","en":"Community post highlights a book on generating analog layouts from code"}
+  title: {"zh":"从代码生成模拟版图的专著获得社区推荐","zh-tw":"從程式碼生成類比佈局的專著獲得社群推薦", "en":"Community post highlights a book on generating analog layouts from code"}
   summary:
     zh: "Grabinski 分享了 Jakob Ratschenberger 与 Harald Pretl 合著的《From Code to Chip》。"
+    zh-tw: "Grabinski 分享了 Jakob Ratschenberger 與 Harald Pretl 合著的《From Code to Chip》。"
     en: "Grabinski shared From Code to Chip by Jakob Ratschenberger and Harald Pretl."
 
 - id: nunes-test-news
   source: "nunes-test-post"
   events: ["nunes-test"]
-  title: {"zh":"TT07 转换器演示模拟与数字电路如何配合","en":"A TT07 converter illustrates mixed-signal operation"}
+  title: {"zh":"TT07 转换器演示模拟与数字电路如何配合","zh-tw":"TT07 轉換器示範類比與數位電路如何配合", "en":"A TT07 converter illustrates mixed-signal operation"}
   summary:
     zh: "数字逻辑通过二分搜索逐步逼近输入电平。演示没有给出转换精度的实测数据。"
+    zh-tw: "數位邏輯透過二分搜尋逐步逼近輸入電平。示範未提供轉換精度的實測資料。"
     en: "The digital logic uses a binary search to approach the input level. The demonstration provided no measured accuracy figures."
 
 - id: winter-designs-news
   source: "dorrer-submissions"
   events: ["winter-designs"]
-  title: {"zh":"TinyWhisper 团队回顾分开实现的设计","en":"TinyWhisper team looks back at separate implementations"}
+  title: {"zh":"TinyWhisper 团队回顾分开实现的设计","zh-tw":"TinyWhisper 團隊回顧分開實作的設計", "en":"TinyWhisper team looks back at separate implementations"}
   summary:
     zh: "Dorrer 区分了当时的 SkyWater 混合信号设计和计划中的 IHP 版本。"
+    zh-tw: "Dorrer 區分了當時的 SkyWater 混合訊號設計和規劃中的 IHP 版本。"
     en: "Dorrer distinguished the SkyWater mixed-signal design at the time from the planned IHP version."
 
 - id: ecos-power-news
   source: "ecos-power-post"
   events: ["ecos-power"]
-  title: {"zh":"ECOS 公布 55 nm 处理器上电进展","en":"ECOS shares progress on its 55 nm processor"}
+  title: {"zh":"ECOS 公布 55 nm 处理器上电进展","zh-tw":"ECOS 公布 55 nm 處理器上電進展", "en":"ECOS shares progress on its 55 nm processor"}
   summary:
     zh: "团队表示其 RISC-V 芯片已经上电。公告未列出完整测试结果或单独的投片日期。"
+    zh-tw: "團隊表示其 RISC-V 晶片已經上電。公告未列出完整測試結果或單獨的投片日期。"
     en: "The team reported powering up its RISC-V chip. It did not include a complete set of tests or a separate tapeout date."
 
 - id: chipalooza-proposals-news
   source: "chipalooza-three-start"
   events: ["chipalooza-proposals"]
-  title: {"zh":"Chipalooza 第三轮将通过 wafer.space 实现设计","en":"Chipalooza plans to use wafer.space for its third round"}
+  title: {"zh":"Chipalooza 第三轮将通过 wafer.space 实现设计","zh-tw":"Chipalooza 第三輪將透過 wafer.space 實作設計", "en":"Chipalooza plans to use wafer.space for its third round"}
   summary:
     zh: "Edwards 在征集公告中讨论了 GF180MCU 工艺对模拟电路设计的要求。"
+    zh-tw: "Edwards 在徵集公告中討論了 GF180MCU 製程對類比電路設計的要求。"
     en: "Edwards discussed analog design requirements for GF180MCU in the call for proposals."
 
 - id: factory-sram-pll-news
   source: "factory-sram-pll-post"
   events: ["factory-sram-pll"]
-  title: {"zh":"ECOS 说明两种宏单元的验证范围","en":"ECOS explains validation limits for two macros"}
+  title: {"zh":"ECOS 说明两种宏单元的验证范围","zh-tw":"ECOS 說明兩種巨集單元的驗證範圍", "en":"ECOS explains validation limits for two macros"}
   summary:
     zh: "团队列出的锁相环输入范围为 5 至 40 MHz，输出范围为 0.5 至 1.2 GHz。公告分别说明 SRAM 和锁相环的测试情况。"
+    zh-tw: "團佇列出的鎖相環輸入範圍為 5 至 40 MHz，輸出範圍為 0.5 至 1.2 GHz。公告分別說明 SRAM 和鎖相環的測試情況。"
     en: "The team gave a PLL input range of 5 to 40 MHz and an output range of 0.5 to 1.2 GHz. It reported separate test status for the SRAM and PLL."
 
 - id: inverter-workflow-news
   source: "inverter-workflow-post"
   events: ["inverter-workflow"]
-  title: {"zh":"用开放工具完成一个反相器设计示例","en":"An inverter design example with open tools"}
+  title: {"zh":"用开放工具完成一个反相器设计示例","zh-tw":"用開放工具完成一個反相器設計範例", "en":"An inverter design example with open tools"}
   summary:
     zh: "开发者分享了从绘制原理图到完成版图的步骤，没有报告流片。"
+    zh-tw: "開發者分享了從繪製電路圖到完成佈局的步驟，沒有報告投片。"
     en: "The developer shared the steps from schematic capture to layout without reporting a tapeout."
 
 - id: mpw-dialup-recap-news
   source: "mpw-dialup-recap-post"
   events: ["mpw-dialup-recap"]
-  title: {"zh":"首轮开放班车从 45 份投稿中选出 40 个设计","en":"First open shuttle selects 40 of 45 submissions"}
+  title: {"zh":"首轮开放班车从 45 份投稿中选出 40 个设计","zh-tw":"首輪開放共乘批次從 45 份投稿中選出 40 個設計", "en":"First open shuttle selects 40 of 45 submissions"}
   summary:
     zh: "FOSSi 的回顾区分了收到的设计数和最终入选数。"
+    zh-tw: "FOSSi 的回顧區分了收到的設計數和最終入選數。"
     en: "FOSSi distinguished the number of submitted designs from those selected for the run."
 
 - id: mpw-2021-july-news
   source: "mpw-2021-july-post"
   events: ["mpw-2021-july"]
-  title: {"zh":"OpenROAD 回顾 7 月的 SKY130 流片进度","en":"OpenROAD reports July progress on SKY130"}
+  title: {"zh":"OpenROAD 回顾 7 月的 SKY130 流片进度","zh-tw":"OpenROAD 回顧 7 月的 SKY130 投片進度", "en":"OpenROAD reports July progress on SKY130"}
   summary:
     zh: "项目方称采用开放 130 nm 工艺套件的计划已接近 100 次流片。"
+    zh-tw: "專案方稱採用開放 130 nm 製程套件的計畫已接近 100 次投片。"
     en: "The team reported nearly 100 tapeouts through the program using the open 130 nm kit."
 
 - id: mpw-3-news
   source: "mpw-3-post"
   events: ["mpw-3"]
-  title: {"zh":"OpenROAD 区分单轮增量和累计流片数","en":"OpenROAD reports per-run and cumulative figures"}
+  title: {"zh":"OpenROAD 区分单轮增量和累计流片数","zh-tw":"OpenROAD 區分單輪增量和累計投片數", "en":"OpenROAD reports per-run and cumulative figures"}
   summary:
     zh: "12 月的公告列出 MPW-3 新增 41 次流片，同时给出累计超过 140 次的统计。"
+    zh-tw: "12 月的公告列出 MPW-3 新增 41 次投片，同時給出累計超過 140 次的統計。"
     en: "The December post reported 41 additional tapeouts on MPW-3 and a cumulative figure of more than 140."
 
 - id: tiny-historical-price-news
   source: "tiny-historical-price-post"
   events: ["tiny-historical-price"]
-  title: {"zh":"Tiny Tapeout 的两种早期参与价格","en":"Two early Tiny Tapeout price options"}
+  title: {"zh":"Tiny Tapeout 的两种早期参与价格","zh-tw":"Tiny Tapeout 的兩種早期參與價格", "en":"Two early Tiny Tapeout price options"}
   summary:
     zh: "Venn 回答了上一批的价格问题，并预告下一年将启动 TT03。费用只反映当时的安排。"
+    zh-tw: "Venn 回答了上一批的價格問題，並預告下一年將啟動 TT03。費用只反映當時的安排。"
     en: "Venn discussed the previous run’s prices and plans for TT03 the following year. The prices apply to that historical offer."
 
 - id: efabless-a1-news
   source: "efabless-a1-post"
   events: ["efabless-a1"]
-  title: {"zh":"GlobalFoundries 加入 Efabless 投资方","en":"GlobalFoundries joins Efabless investors"}
+  title: {"zh":"GlobalFoundries 加入 Efabless 投资方","zh-tw":"GlobalFoundries 加入 Efabless 投資方", "en":"GlobalFoundries joins Efabless investors"}
   summary:
     zh: "Efabless 公布的 A-1 轮扩展融资规模为 630 万美元。"
+    zh-tw: "Efabless 公布的 A-1 輪追加募資金額為 630 萬美元。"
     en: "Efabless put the size of its Series A-1 extension at $6.3 million."
 
 - id: tt02-boot-report-news
   source: "tt02-boot-report-post"
   events: ["tt02-sent", "tt02-boot-report"]
-  title: {"zh":"从发货通知到 TT02 初测","en":"From the TT02 shipping notice to first tests"}
+  title: {"zh":"从发货通知到 TT02 初测","zh-tw":"從出貨通知到 TT02 初測", "en":"From the TT02 shipping notice to first tests"}
   summary:
     zh: "Efabless 先发出寄送通知，Venn 随后分享了芯片到手后的调试结果。"
+    zh-tw: "Efabless 先發出寄送通知，Venn 隨後分享了晶片到手後的除錯結果。"
     en: "Efabless announced shipment and Venn subsequently shared his results after receiving the chips."
 
 - id: kianv-boot-demo-news
   source: "kianv-boot-tt06"
   events: ["kianv-boot-demo"]
-  title: {"zh":"外部存储器帮助 TT06 上的 KianV 启动 Linux","en":"External memory helps KianV boot Linux on TT06"}
+  title: {"zh":"外部存储器帮助 TT06 上的 KianV 启动 Linux","zh-tw":"外部記憶體幫助 TT06 上的 KianV 啟動 Linux", "en":"External memory helps KianV boot Linux on TT06"}
   summary:
     zh: "据 Venn 介绍，Hirosh Dabui 的设计占用 16 个单元，外部存储器连接在扩展板上。"
+    zh-tw: "據 Venn 介紹，Hirosh Dabui 的設計佔用 16 個單元，外部記憶體連線在擴充板上。"
     en: "Venn described Hirosh Dabui’s 16-tile design and the external memory connected on an expansion board."
 
 - id: chipfoundry-review-news
   source: "cf-roundup"
   events: ["chipfoundry-review"]
-  title: {"zh":"ChipFoundry 年报分列流片次数和设计数","en":"ChipFoundry distinguishes tapeouts from design counts"}
+  title: {"zh":"ChipFoundry 年报分列流片次数和设计数","zh-tw":"ChipFoundry 年報分列投片次數和設計數", "en":"ChipFoundry distinguishes tapeouts from design counts"}
   summary:
     zh: "公司分别公布了 57 次流片与 553 个 Tiny Tapeout 设计。年度汇总未再叠加到子批次统计。"
+    zh-tw: "公司分別公布了 57 次投片與 553 個 Tiny Tapeout 設計。年度彙總未再疊加到子批次統計。"
     en: "The company reported 57 tapeouts and 553 Tiny Tapeout designs. The annual figure is kept separate from per-run counts."
 
 - id: chipignite-q2-update-news
   source: "cf-merge-dates"
   events: ["chipignite-q2-update"]
-  title: {"zh":"ChipFoundry 调整 2026 年第二季度计划","en":"ChipFoundry revises its second-quarter plan for 2026"}
+  title: {"zh":"ChipFoundry 调整 2026 年第二季度计划","zh-tw":"ChipFoundry 調整 2026 年第二季計畫", "en":"ChipFoundry revises its second-quarter plan for 2026"}
   summary:
     zh: "公告把 5 月 13 日列为计划流片日，12 月的具体日期当时仍待确定。"
+    zh-tw: "公告把 5 月 13 日列為計畫投片日，12 月的具體日期當時仍待確定。"
     en: "The notice listed May 13 as a planned tapeout date and left the December date open."
 
 - id: wafer-run1-production-news
   source: "moser-run1-post"
   events: ["wafer-run1-production"]
-  title: {"zh":"首轮 wafer.space 班车汇集处理器和可编程逻辑设计","en":"First wafer.space run brings together CPUs and programmable logic"}
+  title: {"zh":"首轮 wafer.space 班车汇集处理器和可编程逻辑设计","zh-tw":"首輪 wafer.space 共乘批次彙集處理器和可程式化邏輯設計", "en":"First wafer.space run brings together CPUs and programmable logic"}
   summary:
     zh: "Moser 列举了可运行 Linux 的系统芯片和自己的 FPGA 设计，当时报告的是进入生产阶段。"
+    zh-tw: "Moser 列舉了可執行 Linux 的系統晶片和自己的 FPGA 設計，當時報告的是進入生產階段。"
     en: "Moser highlighted a Linux-capable SoC and his own FPGA design as the run went into production."
 
 - id: ecos-cadence-news
   source: "ecos-cadence-post"
   events: ["ecos-cadence"]
-  title: {"zh":"ECOS 介绍低成本流片需求和班车计划","en":"ECOS outlines demand for low-cost fabrication and future runs"}
+  title: {"zh":"ECOS 介绍低成本流片需求和班车计划","zh-tw":"ECOS 介紹低成本投片需求和共乘批次計畫", "en":"ECOS outlines demand for low-cost fabrication and future runs"}
   summary:
     zh: "团队表示收到学生、研究人员和爱好者的需求，未来安排仍取决于投稿和工艺进度。"
+    zh-tw: "團隊表示收到學生、研究人員和愛好者的需求，未來安排仍取決於投稿和製程進度。"
     en: "The team cited requests from students, researchers and hobbyists. Future runs would depend on submissions and process availability."
 
 - id: jane-protocol-plan-news
   source: "jane-protocol-plan-post"
   events: ["jane-protocol-plan"]
-  title: {"zh":"协议模拟器竞赛征集开放芯片设计","en":"Protocol emulator challenge seeks open chip designs"}
+  title: {"zh":"协议模拟器竞赛征集开放芯片设计","zh-tw":"協定模擬器競賽徵集開放晶片設計", "en":"Protocol emulator challenge seeks open chip designs"}
   summary:
     zh: "Jane Street 计划为入选设计承担制造费用。最终制造时间取决于晶圆厂安排。"
+    zh-tw: "Jane Street 計畫為入選設計承擔製造費用。最終製造時間取決於晶圓廠安排。"
     en: "Jane Street plans to cover fabrication for selected designs. The final timing depends on the foundry schedule."
 
 - id: kianv-linux-ws02-news
   source: "kianv-linux-ws02-post"
   events: ["kianv-ws02-arrival", "kianv-linux-ws02"]
-  title: {"zh":"KianV Legacy 回片后的软件测试","en":"Software tests on returned KianV Legacy silicon"}
+  title: {"zh":"KianV Legacy 回片后的软件测试","zh-tw":"收到 KianV Legacy 晶片後的軟體測試", "en":"Software tests on returned KianV Legacy silicon"}
   summary:
     zh: "开发者在收货后进一步报告了 Linux 启动和应用程序运行情况。"
+    zh-tw: "開發者在收貨後進一步報告了 Linux 啟動和應用程式執行情況。"
     en: "After receiving the chips, the developer reported booting Linux and running applications."
 
 - id: ws3-students-news
   source: "ws3-students-post"
   events: ["ws3-students"]
-  title: {"zh":"高中生参与 wafer.space 第三轮班车","en":"High school students participate in the third wafer.space run"}
+  title: {"zh":"高中生参与 wafer.space 第三轮班车","zh-tw":"高中生參與 wafer.space 第三輪共乘批次", "en":"High school students participate in the third wafer.space run"}
   summary:
     zh: "据 Baragona 介绍，第三轮采用 GF180MCU 工艺，投稿已送交制造。"
+    zh-tw: "據 Baragona 介紹，第三輪採用 GF180MCU 製程，投稿已送交製造。"
     en: "Baragona reported that the third run used GF180MCU and designs had gone to fabrication."
 
 - id: chipathon-call-2022-news
   source: "chipathon-call-2022-post"
   events: ["chipathon-call-2022"]
-  title: {"zh":"PICO Chipathon 公布提案遴选方式","en":"PICO Chipathon outlines how it will select proposals"}
+  title: {"zh":"PICO Chipathon 公布提案遴选方式","zh-tw":"PICO Chipathon 公布提案遴選方式", "en":"PICO Chipathon outlines how it will select proposals"}
   summary:
     zh: "学会希望通过开放芯片设计把初学者与导师联系起来。"
+    zh-tw: "學會希望透過開放晶片設計，讓初學者有機會認識導師。"
     en: "The society described bringing new designers and mentors together through open chip design."
 
 - id: fsic-2023-news
   source: "fsic-2023-post"
   events: ["fsic-2023"]
-  title: {"zh":"PULP 回顾巴黎会议上的 Iguana 报告","en":"PULP revisits the Iguana talk in Paris"}
+  title: {"zh":"PULP 回顾巴黎会议上的 Iguana 报告","zh-tw":"PULP 回顧巴黎會議上的 Iguana 報告", "en":"PULP revisits the Iguana talk in Paris"}
   summary:
     zh: "团队在会后分享了 Thomas Benz 关于如何使用开放工具综合 SystemVerilog 设计的资料。"
+    zh-tw: "團隊在會後分享了 Thomas Benz 關於如何使用開放工具合成 SystemVerilog 設計的資料。"
     en: "After the meeting, the team shared material from Thomas Benz’s talk about synthesizing a SystemVerilog design with open tools."
 
 - id: basilisk-ssh-news
   source: "basilisk-ssh-post"
   events: ["basilisk-ssh"]
-  title: {"zh":"SSH-SoC 听众选出最佳研究报告","en":"SSH-SoC attendees select their best research presentation"}
+  title: {"zh":"SSH-SoC 听众选出最佳研究报告","zh-tw":"SSH-SoC 聽眾選出最佳研究報告", "en":"SSH-SoC attendees select their best research presentation"}
   summary:
     zh: "报告主题是用开放工具实现一款能运行 Linux 的 RISC-V 系统芯片。投票范围为 SSH-SoC 活动。"
+    zh-tw: "報告主題是用開放工具實作一款能執行 Linux 的 RISC-V 系統晶片。投票範圍為 SSH-SoC 活動。"
     en: "The talk covered implementing a Linux-capable RISC-V SoC with open tools. The vote was specific to SSH-SoC."
 
 - id: rvce-course-news
   source: "rvce-recap"
   events: ["rvce-course"]
-  title: {"zh":"RVCE 介绍学生的芯片设计实践","en":"RVCE describes student chip design projects"}
+  title: {"zh":"RVCE 介绍学生的芯片设计实践","zh-tw":"RVCE 介紹學生的晶片設計實作", "en":"RVCE describes student chip design projects"}
   summary:
     zh: "回顾涉及 RTL 设计、验证和实现。TTSKY25a 的公开目录可查到该团队的 SRAM 自测试设计。"
+    zh-tw: "回顧涉及 RTL 設計、驗證和實作。TTSKY25a 的公開目錄可查到該團隊的 SRAM 自測試設計。"
     en: "The retrospective covered RTL design, verification and implementation. The TTSKY25a catalog documents the team’s SRAM self-test design."
 
 - id: ecos-eth-schools-news
   source: "ecos-eth-schools-post"
   events: ["ecos-eth-schools"]
-  title: {"zh":"一生一芯助教分享 ECOS 芯片与开发板","en":"YSYX teaching assistants share ECOS chip and board work"}
+  title: {"zh":"一生一芯助教分享 ECOS 芯片与开发板","zh-tw":"一生一芯助教分享 ECOS 晶片與開發板", "en":"YSYX teaching assistants share ECOS chip and board work"}
   summary:
     zh: "据 ECOS 介绍，团队在苏黎世联邦理工学院主办的活动中展示了 55 nm 芯片设计。"
+    zh-tw: "據 ECOS 介紹，團隊在蘇黎世聯邦理工學院主辦的活動中展示了 55 nm 晶片設計。"
     en: "ECOS reported a presentation of its 55 nm design at an event hosted by ETH Zürich."
 
 - id: netstream-prize-news
   source: "netstream-prize-post"
   events: ["netstream-prize"]
-  title: {"zh":"竞赛第三名获得 ChipFoundry 流片名额","en":"Third-place entry receives ChipFoundry sponsorship"}
+  title: {"zh":"竞赛第三名获得 ChipFoundry 流片名额","zh-tw":"競賽第三名獲得 ChipFoundry 投片名額", "en":"Third-place entry receives ChipFoundry sponsorship"}
   summary:
     zh: "据 NITK 的 IRIS 团队介绍，获资助的项目是 NetStream。"
+    zh-tw: "據 NITK 的 IRIS 團隊介紹，獲資助的專案是 NetStream。"
     en: "The IRIS team at NITK identified NetStream as the sponsored entry."
 
 - id: efcl-bari-call-news
   source: "efcl-bari-call-post"
   events: ["efcl-bari-call"]
-  title: {"zh":"巴里暑校将涵盖开放 EDA 和芯片设计","en":"Bari summer school to cover open EDA and IC design"}
+  title: {"zh":"巴里暑校将涵盖开放 EDA 和芯片设计","zh-tw":"巴里暑校將涵蓋開放 EDA 和晶片設計", "en":"Bari summer school to cover open EDA and IC design"}
   summary:
     zh: "课程计划涵盖数字与模拟设计、开放工具和电路板设计。"
+    zh-tw: "課程計畫涵蓋數位與類比設計、開放工具和電路板設計。"
     en: "The program covers digital and analog design, open tools and circuit board design."
 
 - id: singapore-museum-news
   source: "singapore-museum-post"
   events: ["singapore-museum"]
-  title: {"zh":"新加坡工作坊吸引工程师、教师与家庭","en":"Singapore workshops draw engineers, educators and families"}
+  title: {"zh":"新加坡工作坊吸引工程师、教师与家庭","zh-tw":"新加坡工作坊吸引工程師、教師與家庭", "en":"Singapore workshops draw engineers, educators and families"}
   summary:
     zh: "Tiny Tapeout 报告九场工作坊约有 400 名参加者。一位学员于 11 月 28 日分享了经历，授课者于 12 月 22 日回顾了这组活动。"
+    zh-tw: "Tiny Tapeout 報告九場工作坊約有 400 名參與者。一位學員於 11 月 28 日分享了經歷，授課者於 12 月 22 日回顧了這組活動。"
     en: "Tiny Tapeout reported about 400 participants across nine sessions. A participant posted on November 28 and an instructor reflected on the series on December 22."
 
 - id: tbsi-contest-news
   source: "tbsi-contest-post"
   events: ["tbsi-contest"]
-  title: {"zh":"RISC-V 处理器设计获得 Efabless 竞赛第二名","en":"RISC-V CPU design takes second place in an Efabless contest"}
+  title: {"zh":"RISC-V 处理器设计获得 Efabless 竞赛第二名","zh-tw":"RISC-V 處理器設計獲得 Efabless 競賽第二名", "en":"RISC-V CPU design takes second place in an Efabless contest"}
   summary:
     zh: "主办方分享了三位参赛者介绍处理器设计的视频与问答。"
+    zh-tw: "主辦單位分享了三位參賽者介紹處理器設計的影片與問答。"
     en: "The organizer shared a video and questions and answers with the three designers."
 
 - id: venn-rf-news
   source: "venn-rf-post"
   events: ["venn-rf"]
-  title: {"zh":"一周约 700 条提示，Matt Venn 回顾射频设计过程","en":"Matt Venn recalls about 700 prompts in a week of radio chip design"}
+  title: {"zh":"一周约 700 条提示，Matt Venn 回顾射频设计过程","zh-tw":"一週約 700 條提示，Matt Venn 回顧射頻設計過程", "en":"Matt Venn recalls about 700 prompts in a week of radio chip design"}
   summary:
     zh: "Venn 介绍了如何检查智能体给出的答案，并报告提交了混合信号设计。"
+    zh-tw: "Venn 介紹了如何檢查代理程式給出的答案，並報告提交了混合訊號設計。"
     en: "Venn discussed checking the agent’s answers and reported submitting the mixed-signal design."
 
 - id: tsumiki-sharing-news
   source: "tsumiki-sharing-post"
   events: ["tsumiki-sharing"]
-  title: {"zh":"TSUMIKI 的独立验证器仅读取生成的 GDS","en":"TSUMIKI’s independent verifier reads only the generated GDS"}
+  title: {"zh":"TSUMIKI 的独立验证器仅读取生成的 GDS","zh-tw":"TSUMIKI 的獨立驗證器僅讀取生成的 GDS", "en":"TSUMIKI’s independent verifier reads only the generated GDS"}
   summary:
     zh: "论文报告本地模型在最多四轮验证反馈后通过了 164 个留出模块中的 155 个。"
+    zh-tw: "論文報告本地模型在最多四輪驗證回饋後通過了 164 個留出模組中的 155 個。"
     en: "The paper reports that the local model solved 155 of 164 held-out blocks in up to four verifier-guided runs."
 
 - id: tapeloop-intro-news
   source: "tapeloop-post"
   events: ["tapeloop-intro"]
-  title: {"zh":"TapeLoop 面向 Tiny Tapeout 投稿准备","en":"TapeLoop targets preparation for Tiny Tapeout submissions"}
+  title: {"zh":"TapeLoop 面向 Tiny Tapeout 投稿准备","zh-tw":"TapeLoop 針對 Tiny Tapeout 投稿準備", "en":"TapeLoop targets preparation for Tiny Tapeout submissions"}
   summary:
     zh: "开发者称工具基于 Pi 框架，用户可以自行连接模型。"
+    zh-tw: "開發者稱工具基於 Pi 框架，使用者可以自行連線模型。"
     en: "The developer said the tool uses the Pi framework and lets users connect a model of their choice."
 
 - id: analog-bench-reporting-news
   source: "analog-bench-reporting-post"
   events: ["analog-bench-reporting"]
-  title: {"zh":"模拟电路基准采用 50 道设计题","en":"Analog benchmark uses 50 circuit design problems"}
+  title: {"zh":"模拟电路基准采用 50 道设计题","zh-tw":"類比電路基準採用 50 道設計題", "en":"Analog benchmark uses 50 circuit design problems"}
   summary:
     zh: "评测团队使用独立环境检查 SPICE 网表，媒体随后分享了模型比较结果。"
+    zh-tw: "評測團隊使用獨立環境檢查 SPICE 網表，媒體隨後分享了模型比較結果。"
     en: "The team used a separate environment to evaluate SPICE netlists. A media post later shared model comparisons."
 
 - id: analog-learning-news
   source: "analog-learning-post"
   events: ["analog-learning"]
-  title: {"zh":"使用设计助手时怎样保留学习机会","en":"How to keep learning while using design assistants"}
+  title: {"zh":"使用设计助手时怎样保留学习机会","zh-tw":"使用設計助手時怎樣保留學習機會", "en":"How to keep learning while using design assistants"}
   summary:
     zh: "Venn 请两位模拟设计教师讨论如何平衡自动化效率和手工练习。"
+    zh-tw: "Venn 請兩位類比設計教師討論如何平衡自動化效率和手工練習。"
     en: "Venn asked two analog design educators how to balance automation with manual practice."
 
 - id: montebianco-share-news
   source: "montebianco-share-post"
   events: ["montebianco-share"]
-  title: {"zh":"把 Chisel 转成可读的 SystemVerilog","en":"Translating Chisel into readable SystemVerilog"}
+  title: {"zh":"把 Chisel 转成可读的 SystemVerilog","zh-tw":"把 Chisel 轉成可讀的 SystemVerilog", "en":"Translating Chisel into readable SystemVerilog"}
   summary:
     zh: "研究人员将源码转换与等价性检查结合，用于验证转换是否保留原设计行为。"
+    zh-tw: "研究人員將原始碼轉換與等價性檢查結合，用於驗證轉換是否保留原設計行為。"
     en: "The researchers paired translation with equivalence checks to test whether it preserved the original design’s behavior."
 
 - id: int8-lanes-news
   source: "int8-lanes-post"
   events: ["int8-lanes"]
-  title: {"zh":"同一 INT8 引擎，两种验证阶段","en":"One INT8 engine at two verification stages"}
+  title: {"zh":"同一 INT8 引擎，两种验证阶段","zh-tw":"同一 INT8 引擎，兩種驗證階段", "en":"One INT8 engine at two verification stages"}
   summary:
     zh: "FPGA 版本已经在板上运行，ASIC 版本提供 IHP SG13G2 的布局布线结果。"
+    zh-tw: "FPGA 版本已經在板上執行，ASIC 版本提供 IHP SG13G2 的佈局繞線結果。"
     en: "The FPGA version ran on a board. The ASIC version produced a placed and routed layout for IHP SG13G2."
 
 - id: agent-adc-report-news
   source: "agent-adc-report-post"
   events: ["agent-adc-report"]
-  title: {"zh":"模拟芯片论文披露仿真条件和调制器功耗","en":"Analog chip study details simulation conditions and modulator power"}
+  title: {"zh":"模拟芯片论文披露仿真条件和调制器功耗","zh-tw":"類比晶片論文披露模擬條件和調製器功耗", "en":"Analog chip study details simulation conditions and modulator power"}
   summary:
     zh: "作者在 130 nm 工艺上的设计占 0.036 mm²，报告的 301 µW 针对调制器。"
+    zh-tw: "作者在 130 nm 製程上的設計佔 0.036 mm²，報告的 301 µW 針對調製器。"
     en: "The author’s 130 nm design occupies 0.036 mm². The reported 301 µW applies to the modulator."
 
 - id: beyonddrc-study-news
   source: "beyonddrc-study-post"
   events: ["beyonddrc-study"]
-  title: {"zh":"BeyondDRC 在常规检查外加入应力测试","en":"BeyondDRC adds stress tests to routine verification"}
+  title: {"zh":"BeyondDRC 在常规检查外加入应力测试","zh-tw":"BeyondDRC 在常規檢查外加入應力測試", "en":"BeyondDRC adds stress tests to routine verification"}
   summary:
     zh: "研究纳入 30 个电路和 270 次运行，人工参考版图共耗时 248 小时。"
+    zh-tw: "研究納入 30 個電路和 270 次執行，人工參考佈局共耗時 248 小時。"
     en: "The study covered 30 circuits and 270 runs. The reference layouts took 248 hours of human work."
 
 - id: wren-serial-cpu-news
   source: "wren-serial-cpu-post"
   events: ["wren-serial-cpu"]
-  title: {"zh":"TT02 项目 Whisk 探索串行处理器设计","en":"Whisk explores serial CPU design on TT02"}
+  title: {"zh":"TT02 项目 Whisk 探索串行处理器设计","zh-tw":"TT02 專案 Whisk 探索序列處理器設計", "en":"Whisk explores serial CPU design on TT02"}
   summary:
     zh: "开发者尝试通过寄存器操作节省面积，项目目录确认其作者为 Luke Wren。"
+    zh-tw: "開發者嘗試透過暫存器操作節省面積，專案目錄確認其作者為 Luke Wren。"
     en: "The designer explored saving area through register operations. The project directory credits Luke Wren."
 
 - id: pulp-origins-news
   source: "pulp-origins-post"
   events: ["pulp-origins"]
-  title: {"zh":"从 OpenRISC 到 RISC-V 的 PULP 历程","en":"PULP’s path from OpenRISC to RISC-V"}
+  title: {"zh":"从 OpenRISC 到 RISC-V 的 PULP 历程","zh-tw":"從 OpenRISC 到 RISC-V 的 PULP 歷程", "en":"PULP’s path from OpenRISC to RISC-V"}
   summary:
     zh: "基金会在项目十周年回顾中介绍了指令集选择的变化。"
+    zh-tw: "基金會在專案十週年回顧中介紹了指令集選擇的變化。"
     en: "The foundation’s anniversary coverage traced changes in the project’s instruction set choice."
 
 - id: serv-flexible-news
   source: "serv-flexible-post"
   events: ["serv-flexible"]
-  title: {"zh":"SERV 内核用于柔性电子研究","en":"SERV core features in flexible electronics research"}
+  title: {"zh":"SERV 内核用于柔性电子研究","zh-tw":"SERV 核心用於柔性電子研究", "en":"SERV core features in flexible electronics research"}
   summary:
     zh: "合作方介绍了如何把 Kindgren 的 RISC-V 处理器内核集成到可弯曲的系统中。"
+    zh-tw: "合作方介紹了如何把 Kindgren 的 RISC-V 處理器核心整合到可彎曲的系統中。"
     en: "The partners described integrating Kindgren’s RISC-V core into a bendable system."
 
 - id: ot-chromebook-notice-news
   source: "ot-chromebook-notice-post"
   events: ["ot-chromebook-notice"]
-  title: {"zh":"OpenTitan 面向 Chromebook 的芯片进入制造阶段","en":"OpenTitan silicon for Chromebooks enters fabrication"}
+  title: {"zh":"OpenTitan 面向 Chromebook 的芯片进入制造阶段","zh-tw":"OpenTitan 針對 Chromebook 的晶片進入製造階段", "en":"OpenTitan silicon for Chromebooks enters fabrication"}
   summary:
     zh: "lowRISC 分享了制造启动消息，未在这则公告中确认终端产品出货。"
+    zh-tw: "lowRISC 分享了製造啟動訊息，未在這則公告中確認終端產品出貨。"
     en: "lowRISC reported the start of fabrication. This announcement did not confirm shipments of end products."
 
 - id: ecos-pakistan-robot-news
   source: "ecos-pakistan-robot-post"
   events: ["ecos-pakistan-robot"]
-  title: {"zh":"ECOS 分享 55 nm 芯片应用演示","en":"ECOS shares a 55 nm application demo"}
+  title: {"zh":"ECOS 分享 55 nm 芯片应用演示","zh-tw":"ECOS 分享 55 nm 晶片應用示範", "en":"ECOS shares a 55 nm application demo"}
   summary:
     zh: "团队的峰会回顾介绍了观众对时钟频率、系统规格与流片过程的提问。"
+    zh-tw: "團隊的峰會回顧介紹了觀眾對時脈頻率、系統規格與投片過程的提問。"
     en: "The summit recap described audience questions about clock frequency, system specifications and fabrication."
 
 - id: shenzhen-meetup-news
   source: "shenzhen-meetup-post"
   events: ["shenzhen-meetup"]
-  title: {"zh":"深圳开放芯片聚会回顾发布","en":"Shenzhen open silicon meetup recap published"}
+  title: {"zh":"深圳开放芯片聚会回顾发布","zh-tw":"深圳開放晶片聚會回顧釋出", "en":"Shenzhen open silicon meetup recap published"}
   summary:
     zh: "10 月的邀请与 12 月的回顾对应同一场 11 月活动。统计数字指报名人数。"
+    zh-tw: "10 月的邀請與 12 月的回顧對應同一場 11 月活動。統計數字指報名人數。"
     en: "The October invitation and December recap refer to the same November event. The reported figure counts registrations."
 
 - id: orbit-report
   source: "bme-launch"
   events: ["spasics-launch"]
-  title: {"zh":"HUNITY 发射后地面站收到首批信号","en":"Ground station receives first signals from HUNITY"}
+  title: {"zh":"HUNITY 发射后地面站收到首批信号","zh-tw":"HUNITY 發射後地面站收到首批訊號", "en":"Ground station receives first signals from HUNITY"}
   summary:
     zh: "校方报告卫星进入 520 km 高度的轨道。Tiny Tapeout 此前介绍了 SpASICs 团队为载荷设计的电路板。"
+    zh-tw: "校方報告衛星進入 520 km 高度的軌道。Tiny Tapeout 此前介紹了 SpASICs 團隊為載荷設計的電路板。"
     en: "BME reported that the satellite reached a 520 km orbit. Tiny Tapeout had described the SpASICs team’s carrier board for the payload."
 
 - id: spasics-first-data-news
   source: "spasics-results"
   events: ["spasics-first-data"]
-  title: {"zh":"HUNITY 载荷回传首批温度数据","en":"HUNITY payload returns initial temperature data"}
+  title: {"zh":"HUNITY 载荷回传首批温度数据","zh-tw":"HUNITY 載荷回傳首批溫度資料", "en":"HUNITY payload returns initial temperature data"}
   summary:
     zh: "首批读数来自控制实验的微控制器。帖子没有报告 Tiny Tapeout 设计本身的性能。"
+    zh-tw: "首批讀數來自控制實驗的微控制器。貼文沒有報告 Tiny Tapeout 設計本身的效能。"
     en: "The initial readings came from the control microcontroller. The post gave no performance data for the Tiny Tapeout designs themselves."
 
 - id: jst-ecos-education-news
   source: "jst-ecos-education-post"
   events: ["jst-ecos-education"]
-  title: {"zh":"从设计资料到学生芯片，ECOS 进入日文科技报道","en":"Japanese-language article covers student chip projects with ECOS"}
+  title: {"zh":"从设计资料到学生芯片，ECOS 进入日文科技报道","zh-tw":"從設計資料到學生晶片，ECOS 進入日文科技報導", "en":"Japanese-language article covers student chip projects with ECOS"}
   summary:
     zh: "文章讨论了把处理器设计用于教学，并介绍共享制造的实践。"
+    zh-tw: "文章討論了把處理器設計用於教學，並介紹共享製造的實踐。"
     en: "The article examines processor design in education and describes experience with shared fabrication."
 
 - id: tokyo-workshop-announcement-news
   source: "tokyo-workshop-announcement-post"
   events: ["tokyo-workshop-announcement"]
-  title: {"zh":"东京工作坊公布 PULP 与开放工具议题","en":"Tokyo program features PULP and open design tools"}
+  title: {"zh":"东京工作坊公布 PULP 与开放工具议题","zh-tw":"東京工作坊公布 PULP 與開放工具議題", "en":"Tokyo program features PULP and open design tools"}
   summary:
     zh: "RISE-A 列出的议程包括 Davide Rossi 和 Yukio Miyasaka 的报告。活动由 OpenSUSI 组织。"
+    zh-tw: "RISE-A 列出的議程包括 Davide Rossi 和 Yukio Miyasaka 的報告。活動由 OpenSUSI 組織。"
     en: "The RISE-A schedule lists presentations by Davide Rossi and Yukio Miyasaka. OpenSUSI is organizing the workshop."
 
 - id: ecos-first-recap-news
   source: "ecos-first-recap"
   events: ["ecos-first-opens", "ecos-first-gds"]
-  title: {"zh":"ECOS 回顾首轮从征集到交付版图的进度","en":"ECOS traces its first run from call to layout submission"}
+  title: {"zh":"ECOS 回顾首轮从征集到交付版图的进度","zh-tw":"ECOS 回顧首輪從徵集到交付佈局的進度", "en":"ECOS traces its first run from call to layout submission"}
   summary:
     zh: "团队将 2025 年 9 月开放申请和 2026 年 1 月提交制造分开记录，后续测试资料另列。"
+    zh-tw: "團隊將 2025 年 9 月開放申請和 2026 年 1 月提交製造分開記錄，後續測試資料另列。"
     en: "The team distinguished the September 2025 call from the January 2026 submission for manufacture. Test reports followed separately."
 
 - id: scl-overview-news
   source: "scl-sharing"
   events: ["scl-shuttle-report"]
-  title: {"zh":"数字与模拟设计均可申请 SCL 班车","en":"SCL shuttle accepts both digital and analog designs"}
+  title: {"zh":"数字与模拟设计均可申请 SCL 班车","zh-tw":"數位與類比設計均可申請 SCL 共乘批次", "en":"SCL shuttle accepts both digital and analog designs"}
   summary:
     zh: "社区分享了两种工艺的申请信息。官方问答列出的制造地点是莫哈利。"
+    zh-tw: "社群分享了兩種製程的申請資訊。官方問答列出的製造地點是莫哈利。"
     en: "The community post highlighted two process options. The program FAQ identifies Mohali as the fabrication site."
 
 - id: tt03-selection-news
   source: "tt03-recap"
   events: ["tt03-closes"]
-  title: {"zh":"TT03 如何将 100 份新投稿扩展到 249 个设计","en":"How TT03 combined 100 submissions with earlier designs"}
+  title: {"zh":"TT03 如何将 100 份新投稿扩展到 249 个设计","zh-tw":"TT03 如何從 100 份新投稿整合出 249 個設計", "en":"How TT03 combined 100 submissions with earlier designs"}
   summary:
     zh: "主办方用 TT02 的 149 个设计填充剩余空间。投稿指标只计这一轮收到的 100 个项目。"
+    zh-tw: "主辦單位用 TT02 的 149 個設計填充剩餘空間。投稿指標只計這一輪收到的 100 個專案。"
     en: "The organizers filled remaining space with 149 TT02 designs. The submission metric counts only the 100 new projects on this run."
 
 - id: run-three-adc-news
   source: "run-three-adc-post"
   events: ["run-three-adc-report"]
-  title: {"zh":"设计者分享 12 位 SAR ADC 所用的 MG 工具","en":"Designer shares the MG tool used for a 12-bit SAR ADC"}
+  title: {"zh":"设计者分享 12 位 SAR ADC 所用的 MG 工具","zh-tw":"設計者分享 12 位元 SAR ADC 所用的 MG 工具", "en":"Designer shares the MG tool used for a 12-bit SAR ADC"}
   summary:
     zh: "@mosfetism 在介绍设计时链接了 MG 微电子模块生成器。工具仓库展示了模拟版图生成方法，无法独立确认该设计的流片日期或芯片性能。"
+    zh-tw: "@mosfetism 在介紹設計時連結了 MG 微電子模組生成器。工具儲存庫展示了類比佈局生成方法，無法獨立確認該設計的投片日期或晶片效能。"
     en: "@mosfetism linked to the MG Microelectronic Block Generator. The repository illustrates analog layout generation but does not independently establish the tapeout date or silicon performance."
 
 - id: yosys-072-news
@@ -1564,17 +1759,21 @@
     - yosys-072-release
   title:
     zh: Yosys 0.72 增加形式验证准备选项
+    zh-tw: "Yosys 0.72 增加形式驗證準備選項"
     en: Yosys 0.72 adds a preparation option for formal verification
   summary:
     zh: Yosys 团队在 12 月 15 日发布 0.72 版。版本说明推荐使用 prep -formal 展开待验证设计，并列出了新增的 pmux2bmux 转换。
+    zh-tw: "Yosys 團隊在 12 月 15 日釋出 0.72 版。版本說明推薦使用 prep -formal 展開待驗證設計，並列出了新增的 pmux2bmux 轉換。"
     en: The Yosys team released version 0.72 on December 15. Its notes recommend prep -formal for elaborating designs for formal verification and introduce the pmux2bmux transformation.
 
 - id: ttsky25b-handoff-news
   title:
     zh: Tiny Tapeout 报道 TTSKY25b 已送制
+    zh-tw: "Tiny Tapeout 報導 TTSKY25b 已送交製造"
     en: Tiny Tapeout reports the TTSKY25b handoff
   summary:
     zh: 11 月 10 日结束征集后，Tiny Tapeout 报道收录 316 项设计的 TTSKY25b 正送往 ChipFoundry。11 月 20 日为公告日期。
+    zh-tw: "11 月 10 日結束徵集後，Tiny Tapeout 報導收錄 316 項設計的 TTSKY25b 正送往 ChipFoundry。11 月 20 日為公告日期。"
     en: After submissions closed on November 10, Tiny Tapeout reported that TTSKY25b was on its way to ChipFoundry with 316 designs. The announcement appeared on November 20.
   source: ttsky25b-handoff
   events:
@@ -1583,9 +1782,11 @@
 - id: xiangshan-forks-news
   title:
     zh: 香山团队回顾开源协作，主仓库 Fork 数达千次
+    zh-tw: "香山團隊回顧開源協作，主儲存庫 Fork 數達千次"
     en: XiangShan reflects on collaboration as its repository reaches 1,000 forks
   summary:
     zh: 团队介绍开发者如何通过 GitHub 派生仓库试验微架构改动，再向主仓库提交改进。统计截至 2026 年 12 月 14 日。
+    zh-tw: "團隊介紹開發者如何透過 GitHub 派生儲存庫試驗微架構改動，再向主儲存庫提交改進。統計截至 2026 年 12 月 14 日。"
     en: The team explains how developers use forks to explore microarchitecture changes and contribute improvements upstream. The count is dated December 14, 2026.
   source: xiangshan-forks-report
   events:

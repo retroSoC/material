@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { expect, test } from '@playwright/test';
 
 test('follow curated reading paths and inspect dated technical links', async ({page}) => {
@@ -30,6 +31,6 @@ test('review shuttle evidence separately from known counts', async ({page}) => {
   await expect(page.locator('[data-stage="fabricated"]')).toHaveCount(0);
   await page.goto('zh/tapeouts/ecos-55-first/');
   await expect(page.locator('[data-stage="tested"]')).toContainText('I2C');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-stage="tested"]')).toContainText('anomalies');
 });

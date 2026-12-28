@@ -7,7 +7,6 @@ import { publicRevision } from '../lib/edition';
 import { feedItems } from '../lib/follows';
 import chip from '../assets/chip-768.webp?url';
 const { lang } = Astro.props as { lang: Language };
-const zh = lang === 'zh';
 const items = feedItems(archive, lang, (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'));
 const regions=[...new Map(archive.geography.flatMap(p=>p.region?[[p.region,p.name[lang]] as const]:[]))]
   .filter(([code])=>items.some(i=>i.conditions.some(c=>c.geography?.pairs.some(k=>k.startsWith(code+'/')))))
@@ -16,95 +15,95 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
 ---
 <section id="following" data-pagefind-ignore data-revision={publicRevision} data-items={JSON.stringify(items)}>
   <div class="watch-heading">
-    <div><span class="folio">Open Silicon / {publicRevision?'v'+publicRevision:zh?'预览':'Preview'}</span>
-    <h2>{zh?'我的关注':'Following'}</h2></div>
-    <a href="#feeds" class="outline">{zh?'订阅与下载':'Feeds & downloads'} →</a>
+    <div><span class="folio">Open Silicon / {publicRevision?'v'+publicRevision:lang === 'zh-tw' ? '預覽' : lang === 'zh' ? '预览' : 'Preview'}</span>
+    <h2>{lang === 'zh-tw' ? '我的追蹤' : lang === 'zh' ? '我的关注' : 'Following'}</h2></div>
+    <a href="#feeds" class="outline">{lang === 'zh-tw' ? '訂閱與下載' : lang === 'zh' ? '订阅与下载' : 'Feeds & downloads'} →</a>
     <small id="watch-sync" role="status"></small>
   </div>
   <p>{publicRevision
-    ? (zh?'偏好仅保存在当前浏览器，中英文共用。':'Preferences stay in this browser and work in both languages.')
-    : (zh?'预览时刷新页面会清空选择。':'Preview selections reset on reload.')}</p>
+    ? (lang === 'zh-tw' ? '偏好僅儲存在目前瀏覽器，三種語言共用。' : lang === 'zh' ? '偏好仅保存在当前浏览器，三种语言共用。' : 'Preferences stay in this browser and work in all three languages.')
+    : (lang === 'zh-tw' ? '預覽時重新整理頁面會清除選擇。' : lang === 'zh' ? '预览时刷新页面会清空选择。' : 'Preview selections reset on reload.')}</p>
   <div class="watch-layout">
     <div class="watch-editor">
-    <h3>{zh?'新建关注':'Add a follow'}</h3>
+    <h3>{lang === 'zh-tw' ? '新建追蹤' : lang === 'zh' ? '新建关注' : 'Add a follow'}</h3>
   <form id="watch-form">
-  <label class="watch-type"><span class="sr-only">{zh?'关注方式':'Follow by'}</span>
+  <label class="watch-type"><span class="sr-only">{lang === 'zh-tw' ? '追蹤方式' : lang === 'zh' ? '关注方式' : 'Follow by'}</span>
     <select id="watch-mode">
-      <option value="legacy">{zh?'项目与主题':'Project & topic'}</option>
-      {regions.length>0 && <option value="region">{zh?'地区与地点类型':'Region and location role'}</option>}
-      <option value="entity">{zh?'对象与事件关系':'Entry and event role'}</option>
-      {evidence.byTarget.size>0 && <option value="uses">{zh?'技术交集':'Technical intersection'}</option>}
+      <option value="legacy">{lang === 'zh-tw' ? '專案與主題' : lang === 'zh' ? '项目与主题' : 'Project & topic'}</option>
+      {regions.length>0 && <option value="region">{lang === 'zh-tw' ? '地區與地點類型' : lang === 'zh' ? '地区与地点类型' : 'Region and location role'}</option>}
+      <option value="entity">{lang === 'zh-tw' ? '物件與事件關係' : lang === 'zh' ? '对象与事件关系' : 'Entry and event role'}</option>
+      {evidence.byTarget.size>0 && <option value="uses">{lang === 'zh-tw' ? '技術交集' : lang === 'zh' ? '技术交集' : 'Technical intersection'}</option>}
     </select>
   </label>
-    <label><span class="sr-only">{zh?'项目':'Project'}</span>
-      <select id="watch-project"><option value="">{zh?'所有项目':'All projects'}</option>
+    <label><span class="sr-only">{lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Project'}</span>
+      <select id="watch-project"><option value="">{lang === 'zh-tw' ? '所有專案' : lang === 'zh' ? '所有项目' : 'All projects'}</option>
         {projects.map((e)=><option value={e.id}>{e.name[lang]}</option>)}
       </select>
     </label>
-    <label><span class="sr-only">{zh?'技术分类':'Topic'}</span>
-      <select id="watch-topic"><option value="">{zh?'所有分类':'All topics'}</option>
+    <label><span class="sr-only">{lang === 'zh-tw' ? '技術分類' : lang === 'zh' ? '技术分类' : 'Topic'}</span>
+      <select id="watch-topic"><option value="">{lang === 'zh-tw' ? '所有分類' : lang === 'zh' ? '所有分类' : 'All topics'}</option>
         {Object.entries(topicNames).map(([id,name])=><option value={id}>{name[lang]}</option>)}
       </select>
     </label>
-    <label hidden><span class="sr-only">{zh?'百科对象':'Wiki entry'}</span>
-      <select id="watch-entity"><option value="">{zh?'选择对象':'Choose an entry'}</option>
+    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '百科物件' : lang === 'zh' ? '百科对象' : 'Wiki entry'}</span>
+      <select id="watch-entity"><option value="">{lang === 'zh-tw' ? '選擇物件' : lang === 'zh' ? '选择对象' : 'Choose an entry'}</option>
         {archive.entities.slice().sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)).map(e=>
           <option value={e.id}>{e.name[lang]}</option>)}
       </select>
     </label>
-    <label hidden><span class="sr-only">{zh?'事件关系':'Event role'}</span>
+    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '事件關係' : lang === 'zh' ? '事件关系' : 'Event role'}</span>
       <select id="watch-scope">
-        <option value="all">{zh?'全部关联':'All links'}</option>
-        <option value="primary">{zh?'作为主体':'Main subject'}</option>
-        <option value="related">{zh?'关联参与':'Related participant'}</option>
+        <option value="all">{lang === 'zh-tw' ? '全部關聯' : lang === 'zh' ? '全部关联' : 'All links'}</option>
+        <option value="primary">{lang === 'zh-tw' ? '作為主體' : lang === 'zh' ? '作为主体' : 'Main subject'}</option>
+        <option value="related">{lang === 'zh-tw' ? '關聯參與' : lang === 'zh' ? '关联参与' : 'Related participant'}</option>
       </select>
     </label>
-    <label hidden><span class="sr-only">{zh?'地区':'Region'}</span>
-      <select id="watch-region"><option value="">{zh?'选择地区':'Choose a region'}</option>
+    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '地區' : lang === 'zh' ? '地区' : 'Region'}</span>
+      <select id="watch-region"><option value="">{lang === 'zh-tw' ? '選擇地區' : lang === 'zh' ? '选择地区' : 'Choose a region'}</option>
         {regions.map(([id,name])=><option value={id}>{name}</option>)}
       </select>
     </label>
-    <label hidden><span class="sr-only">{zh?'地点类型':'Location role'}</span>
-      <select id="watch-place-role"><option value="">{zh?'全部地点类型':'Any documented role'}</option>
+    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '地點類型' : lang === 'zh' ? '地点类型' : 'Location role'}</span>
+      <select id="watch-place-role"><option value="">{lang === 'zh-tw' ? '全部地點類型' : lang === 'zh' ? '全部地点类型' : 'Any documented role'}</option>
         {Object.entries(regionRoles).map(([k,r])=><option value={k}>{r[lang]}</option>)}
       </select>
     </label>
     <fieldset hidden id="watch-uses">
-      <legend>{zh?'同一案例和版本中同时使用或实现':'Used or implemented together in the same case and version'}</legend>
+      <legend>{lang === 'zh-tw' ? '同一案例和版本中同時使用或實現' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same case and version'}</legend>
       {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
         <label><input type="checkbox" value={e.id}/><span>{e.name[lang]}</span></label>)}
     </fieldset>
-    <button class="save" disabled type="submit">{zh?'＋ 添加关注':'+ Follow'}</button>
+    <button class="save" disabled type="submit">{lang === 'zh-tw' ? '＋ 新增追蹤' : lang === 'zh' ? '＋ 添加关注' : '+ Follow'}</button>
   </form>
   <p id="watch-preview" aria-live="polite" hidden></p>
     </div>
     <aside>
       {featured.length>0 && <a class="watch-cover" href={href(lang,'wiki/'+featured[0].id)}>
         <img src={chip} loading="lazy" alt="" width="768" height="512"/>
-        <small>{zh?'精选档案 · AI 概念图':'Featured archive · AI illustration'}</small>
+        <small>{lang === 'zh-tw' ? '精選檔案 · AI 概念圖' : lang === 'zh' ? '精选档案 · AI 概念图' : 'Featured archive · AI illustration'}</small>
         <b>{featured[0].name[lang]} ↗</b>
       </a>}
       <div class="watch-saved">
-        <h3>{zh?'已关注':'Following'}</h3>
+        <h3>{lang === 'zh-tw' ? '已追蹤' : lang === 'zh' ? '已关注' : 'Following'}</h3>
         <div id="watch-rules"></div>
       </div>
     </aside>
     <div class="watch-results">
   <div class="watch-stories">
-    <h3>{zh?'匹配动态':'Matching stories'}</h3>
+    <h3>{lang === 'zh-tw' ? '符合條件的動態' : lang === 'zh' ? '匹配动态' : 'Matching stories'}</h3>
     <div id="watch-samples"></div>
   </div>
   <div class="watch-bar">
     <span id="watch-summary" role="status"></span>
-    <button id="watch-changes" aria-pressed="false" hidden>{zh?'只看变更':'Changes only'}</button>
-    <button id="watch-read" hidden>{zh?'标记已读':'Mark read'}</button>
-    <button id="watch-export">{zh?'导出':'Export'}</button>
-    <button id="watch-import">{zh?'导入':'Import'}</button>
+    <button id="watch-changes" aria-pressed="false" hidden>{lang === 'zh-tw' ? '只看變更' : lang === 'zh' ? '只看变更' : 'Changes only'}</button>
+    <button id="watch-read" hidden>{lang === 'zh-tw' ? '標記已讀' : lang === 'zh' ? '标记已读' : 'Mark read'}</button>
+    <button id="watch-export">{lang === 'zh-tw' ? '匯出' : lang === 'zh' ? '导出' : 'Export'}</button>
+    <button id="watch-import">{lang === 'zh-tw' ? '匯入' : lang === 'zh' ? '导入' : 'Import'}</button>
     <input id="watch-file" type="file" accept=".json,application/json" hidden />
-    <button id="watch-clear">{zh?'清空':'Clear all'}</button>
+    <button id="watch-clear">{lang === 'zh-tw' ? '清除' : lang === 'zh' ? '清空' : 'Clear all'}</button>
   </div>
   <ul id="watch-items"></ul>
-  <button id="watch-more" hidden>{zh?'显示更多':'Show more'}</button>
+  <button id="watch-more" hidden>{lang === 'zh-tw' ? '顯示更多' : lang === 'zh' ? '显示更多' : 'Show more'}</button>
     </div>
   </div>
 </section>

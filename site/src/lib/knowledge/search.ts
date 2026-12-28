@@ -1,8 +1,9 @@
+import { foldChinese } from '../chinese-query';
 import type { Language, Milestone } from '../../../../schemas/archive';
 import type { Group } from '../record-keys';
 import type { Entry, Filters, Library } from './library';
 
-export const normalize = (value: string) => value.normalize('NFKC').toLowerCase()
+export const normalize = (value: string) => foldChinese(value).normalize('NFKC').toLowerCase()
   .replace(/[^\p{L}\p{N}.]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const compact = (s: string) => normalize(s).replace(/[ .]/g, '');
 const parts = new Intl.Segmenter('zh', { granularity: 'word' });
@@ -14,7 +15,7 @@ const tokens = (q: string) => [...new Set([...parts.segment(normalize(q))]
 export function title({ row }: Entry, lang: Language) {
   if ('title' in row) return row.title[lang];
   if ('name' in row) return typeof row.name === 'string' ? row.name : row.name[lang];
-  return row.shuttle.toUpperCase() + (lang === 'zh' ? ' 投稿项目数' : ' submitted projects');
+  return row.shuttle.toUpperCase() + (lang === 'zh-tw' ? ' 投稿件數' : lang === 'zh' ? ' 投稿项目数' : ' submitted projects');
 }
 
 const intents: [RegExp, Milestone['kind']][] = [
@@ -27,11 +28,11 @@ const intents: [RegExp, Milestone['kind']][] = [
 export function makeIndex(db: Library) {
   const aliases = new Map<string, string[]>();
   for (const e of db.data.entities) {
-    aliases.set(e.id, [...new Set([e.id, e.name.en, e.name.zh, ...e.aliases].map(normalize))]);
+    aliases.set(e.id, [...new Set([e.id, ...Object.values(e.name), ...e.aliases].map(normalize))]);
   }
   const docs = [...db.entries.values()].map((entry) => {
     const { row } = entry;
-    const name = normalize([title(entry, 'zh'), title(entry, 'en'), row.id].join(' '));
+    const name = normalize([title(entry, 'zh'), title(entry, 'en'), ...('title' in row ? Object.values(row.title) : 'name' in row && typeof row.name !== 'string' ? Object.values(row.name) : []), row.id].join(' '));
     const body = 'summary' in row ? Object.values(row.summary) :
       'intro' in row ? [...Object.values(row.intro), ...Object.values(db.data.wiki[row.id])] :
       'author' in row ? [row.author] : 'status' in row ? [row.status, row.process ?? ''] : [];

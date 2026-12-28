@@ -30,14 +30,14 @@ export default function Feature({ projects, lang }: Props) {
     history.replaceState(null, '', url);
     window.dispatchEvent(new Event('archivechange'));
   }
-  const zh = lang === 'zh';
+  const zh = lang !== 'en';
   const digits = (n: number) => String(n).padStart(2, '0');
   function move(step: number) {
     choose((index + step + projects.length) % projects.length);
   }
   const illustrated = index === 0;
   return (
-    <section className="feature" data-project={item.id} aria-label={zh ? '精选档案' : 'Featured projects'}>
+    <section className="feature" data-project={item.id} aria-label={lang === 'zh-tw' ? '精選檔案' : lang === 'zh' ? '精选档案' : 'Featured projects'}>
       <img className="cover-art" key={item.id}
         src={illustrated ? chip : base + '/illustrations/' + item.id + '.svg'}
         srcSet={illustrated ? small + ' 768w, ' + chip + ' 1536w' : undefined}
@@ -45,8 +45,8 @@ export default function Feature({ projects, lang }: Props) {
         width={illustrated ? 1536 : 640} height={illustrated ? 1024 : 422}
         fetchPriority={illustrated ? 'high' : 'auto'} loading={illustrated ? 'eager' : 'lazy'} alt="" />
       <div className="feature-label">
-        <b>{zh ? '精选档案' : 'Featured archive'}</b>
-        <span>{illustrated ? (zh ? 'AI 概念图' : 'AI illustration') : (zh ? '概念图' : 'Illustration')}</span>
+        <b>{lang === 'zh-tw' ? '精選檔案' : lang === 'zh' ? '精选档案' : 'Featured archive'}</b>
+        <span>{illustrated ? (lang === 'zh-tw' ? 'AI 概念圖' : lang === 'zh' ? 'AI 概念图' : 'AI illustration') : (lang === 'zh-tw' ? '概念圖' : lang === 'zh' ? '概念图' : 'Illustration')}</span>
         {projects.length > 1 && (
           <details className="serial interactive"
             onBlur={e=>{ if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open=false; }}
@@ -56,7 +56,7 @@ export default function Feature({ projects, lang }: Props) {
                 e.currentTarget.querySelector('summary')?.focus();
               }
             }}>
-            <summary aria-label={zh?'选择精选项目':'Choose featured project'}>{digits(index + 1)} / {digits(projects.length)}</summary>
+            <summary aria-label={lang === 'zh-tw' ? '選擇精選專案' : lang === 'zh' ? '选择精选项目' : 'Choose featured project'}>{digits(index + 1)} / {digits(projects.length)}</summary>
             <div className="indicators">
               {projects.map((project,i)=>
                 <button key={project.id} type="button" aria-pressed={i===index} onClick={e=>{
@@ -76,10 +76,10 @@ export default function Feature({ projects, lang }: Props) {
       </div>
       <div className="feature-actions">
         <a className="primary" href={href(lang, 'wiki/' + item.id)}>
-          {zh ? '阅读档案' : 'Read profile'} <Icon name="arrow" />
+          {lang === 'zh-tw' ? '閱讀檔案' : lang === 'zh' ? '阅读档案' : 'Read profile'} <Icon name="arrow" />
         </a>
         <a className="secondary" href={href(lang, 'timeline') + '?project=' + item.id}>
-          <Icon name="clock" size={16} /> {zh ? '项目历程' : <span><span className="long">Project </span>Timeline</span>}
+          <Icon name="clock" size={16} /> {zh ? (lang === 'zh-tw' ? '專案歷程' : '项目历程') : <span><span className="long">Project </span>Timeline</span>}
         </a>
       </div>
       {projects.length > 1 && (
@@ -89,10 +89,10 @@ export default function Feature({ projects, lang }: Props) {
             move(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
-          <button type="button" onClick={() => move(-1)} aria-label={zh ? '上一个项目' : 'Previous project'}>
+          <button type="button" onClick={() => move(-1)} aria-label={lang === 'zh-tw' ? '上一個專案' : lang === 'zh' ? '上一个项目' : 'Previous project'}>
             <Icon name="prev" size={16} />
           </button>
-          <button type="button" onClick={() => move(1)} aria-label={zh ? '下一个项目' : 'Next project'}>
+          <button type="button" onClick={() => move(1)} aria-label={lang === 'zh-tw' ? '下一個專案' : lang === 'zh' ? '下一个项目' : 'Next project'}>
             <Icon name="next" size={16} />
           </button>
         </div>

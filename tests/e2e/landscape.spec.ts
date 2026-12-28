@@ -1,4 +1,4 @@
-import { navigate } from './navigation';
+import { navigate, switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 import { landscape } from '../../site/src/lib/landscape';
@@ -17,7 +17,7 @@ test('all projects remain discoverable with or without events', async ({ page })
   await expect(visible).toHaveCount(unlinked.length);
   for (const item of unlinked) await expect(page.locator('#project-'+item.id)).toBeVisible();
   await page.locator('[value=list]').check();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.land-grid')).toHaveAttribute('data-layout','list');
   await expect(visible).toHaveCount(unlinked.length);
   await page.locator('.land-inputs button').click();
@@ -27,7 +27,7 @@ test('all projects remain discoverable with or without events', async ({ page })
   await page.locator('[name=stage]').selectOption('validated');
   await expect(page.locator('#project-xiangshan')).toBeVisible();
   await page.locator('#project-xiangshan').press('Enter');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page.locator('#project-xiangshan')).toBeFocused();
   await expect(page.locator('input[name=q]')).toHaveValue('香山');

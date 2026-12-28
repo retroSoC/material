@@ -1,3 +1,4 @@
+import { updateLanguageLinks } from './language-preference';
 import type { Language } from '../../../schemas/archive';
 import { matchesScope, groupEvents, intensity, type MapPoint } from './atlas';
 import { geoGroups, geoLabels, matchesGeo, type GeoGroup } from './places';
@@ -12,7 +13,7 @@ function atlasQuery(input: URLSearchParams) {
   return params;
 }
 
-export function atlasLinks(lang: Language, peer: string) {
+export function atlasLinks(lang: Language) {
   const url = new URL(location.href);
   const back = url.searchParams.get('from') === 'atlas' && document.querySelector<HTMLAnchorElement>('.detail .crumb');
   if (!back && !document.querySelector('.atlas')) return false;
@@ -27,17 +28,14 @@ export function atlasLinks(lang: Language, peer: string) {
     }
     query.set('from','atlas');
     back.href = target.href;
-    back.querySelector('span')!.textContent = (lang==='zh'?'返回':'Back to ') + nav.atlas[lang];
+    back.querySelector('span')!.textContent = (lang!=='en'?'返回':'Back to ') + nav.atlas[lang];
   }
-  const translated = new URL(peer);
-  translated.search = query.toString();
-  translated.hash = url.hash;
-  document.querySelector<HTMLAnchorElement>('.language')!.href = translated.href;
+  updateLanguageLinks(query.toString(), url.hash);
   return true;
 }
 
 export function setupAtlas(page: HTMLElement, lang: Language) {
-  const zh = lang==='zh';
+  const zh = lang!=='en';
   const form = page.querySelector<HTMLFormElement>('form')!;
   const fields = [...form.querySelectorAll('select')];
   const region = form.querySelector<HTMLSelectElement>('[name=region]')!;
@@ -99,9 +97,9 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     page.querySelector<HTMLElement>('.atlas-grid')!.hidden=evidenceOnly;
     const explain=page.querySelector<HTMLElement>('[data-explain]')!;
     explain.hidden=!evidenceOnly;
-    explain.textContent=mode==='online'?(zh?'线上参与不代表实体会场。':'An online session does not establish a physical venue.'):
-      mode==='planned'?(zh?'这些是预定会场。活动是否举行需查阅后续记录。':'These venues were announced. Check later records for confirmation.'):
-      (zh?'证据暂时无法确认地区。可在事件下提交更正线索。':'A region could not be verified. Suggest a correction below an event.');
+    explain.textContent=mode==='online'?(lang === 'zh-tw' ? '線上參與不代表實體會場。' : lang === 'zh' ? '线上参与不代表实体会场。' : 'An online session does not establish a physical venue.'):
+      mode==='planned'?(lang === 'zh-tw' ? '這些是預定會場。活動是否舉行需查閱後續紀錄。' : lang === 'zh' ? '这些是预定会场。活动是否举行需查阅后续记录。' : 'These venues were announced. Check later records for confirmation.'):
+      (lang === 'zh-tw' ? '證據暫時無法確認地區。可在事件下提交更正線索。' : lang === 'zh' ? '证据暂时无法确认地区。可在事件下提交更正线索。' : 'A region could not be verified. Suggest a correction below an event.');
     for(const field of [region,role])field.parentElement!.hidden=evidenceOnly && !field.value;
     const geoParams=new URLSearchParams(params);
     geoParams.delete('zoom');
@@ -135,7 +133,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     if(scope.topic) query.set('topic',scope.topic);
     unknownLink.href=href(lang,'timeline')+'?'+query;
     unknownLink.hidden=!unknown;
-    unknownLink.textContent=unknown+(zh?' 个事件无已核实地区 ↗':' events without a confirmed region ↗');
+    unknownLink.textContent=unknown+(lang === 'zh-tw' ? ' 個事件無已核實地區 ↗' : lang === 'zh' ? ' 个事件无已核实地区 ↗' : ' events without a confirmed region ↗');
     const max = Math.max(1,...counts.values());
     for (const node of page.querySelectorAll<HTMLElement>('[data-overlay]')) {
       node.hidden = node.dataset.overlay !== zoom;
@@ -148,7 +146,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       shape.classList.toggle('chosen',code===region.value && counts.has(code));
       const title = shape.querySelector('title')!;
       const label = regions.find(r=>r.dataset.region===code)?.dataset.label ?? code.toUpperCase();
-      title.textContent = label+' · '+(counts.get(code) ?? (zh?'数据不足':'Insufficient data'));
+      title.textContent = label+' · '+(counts.get(code) ?? (lang === 'zh-tw' ? '資料不足' : lang === 'zh' ? '数据不足' : 'Insufficient data'));
     }
     if (cluster) {
       cluster.hidden = !euroCount;
@@ -164,7 +162,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       const n = counts.get(code)??0;
       const selected = code===region.value;
       button.setAttribute('aria-pressed',String(selected));
-      button.setAttribute('aria-label',button.dataset.label+' · '+n+(zh?' 个事件':n===1?' event':' events'));
+      button.setAttribute('aria-label',button.dataset.label+' · '+n+(zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):n===1?' event':' events'));
       button.querySelector('b')!.textContent = String(n);
       const bar = button.querySelector('i');
       if (bar) {
@@ -178,7 +176,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const active = region.value ? region.selectedOptions[0].text : '';
     page.querySelector('[data-map-total]')!.textContent = active
       ? active+' · '+visible.size+' / '+total+' ↓'
-      : (zh?'查看 ':'View ')+resultCount+(zh?' 个事件 ↓':resultCount===1?' event ↓':' events ↓');
+      : (lang === 'zh-tw' ? '檢視 ' : lang === 'zh' ? '查看 ' : 'View ')+resultCount+(zh?(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓'):resultCount===1?' event ↓':' events ↓');
     for (const {node,matches} of rows) {
       const point=matches[0];
       node.hidden = !mapped || !visible.has(point.id);
@@ -190,7 +188,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
         el.hidden=!el.dataset.evidenceFor!.split(',').some(idx=>included[Number(idx)]);
       linkEvent(node,point.id,params);
     }
-    const label = active || (valid?geoLabels[mode as keyof typeof geoLabels][lang]:(zh?'无效筛选':'Invalid selection'));
+    const label = active || (valid?geoLabels[mode as keyof typeof geoLabels][lang]:(lang === 'zh-tw' ? '無效篩選' : lang === 'zh' ? '无效筛选' : 'Invalid selection'));
     page.querySelector('[data-results]')!.textContent = label + ' · ' + resultCount;
     empty.hidden = !!resultCount;
     if (write) {
@@ -217,7 +215,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       // Never broaden a saved selection when a country has no outline or a
       // withdrawal removed the last event in a year. Use the reviewed options.
       if (value && ![...field.options].some(o=>o.value===value)) {
-        field.add(new Option(value.toUpperCase()+(zh?' · 数据不足':' · Insufficient data'),value));
+        field.add(new Option(value.toUpperCase()+(lang === 'zh-tw' ? ' · 資料不足' : lang === 'zh' ? ' · 数据不足' : ' · Insufficient data'),value));
       }
       field.value = value;
       if (field.selectedIndex < 0) field.selectedIndex = 0;

@@ -5,40 +5,41 @@ import {published} from '../lib/edition';
 import Ask from './Ask.astro';
 import Icon from './Icon';
 const {lang}=Astro.props as {lang:Language};
-const zh=lang==='zh';
 ---
-<button type="button" class="launch-search" aria-label={zh?'搜索全站或提问':'Search archive or ask a question'} aria-haspopup="dialog" aria-controls="lookup">
-  <Icon name="search" size={17}/><span>{zh?'搜索 / 提问':'Search / Ask'}</span><kbd>/</kbd>
+<button type="button" class="launch-search" aria-label={lang === 'zh-tw' ? '搜尋全站或提問' : lang === 'zh' ? '搜索全站或提问' : 'Search archive or ask a question'} aria-haspopup="dialog" aria-controls="lookup">
+  <Icon name="search" size={17}/><span>{lang === 'zh-tw' ? '搜尋 / 提問' : lang === 'zh' ? '搜索 / 提问' : 'Search / Ask'}</span><kbd>/</kbd>
 </button>
-<dialog id="lookup" aria-label={zh?'搜索与提问':'Search and ask'} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
+<dialog id="lookup" aria-label={lang === 'zh-tw' ? '搜尋與提問' : lang === 'zh' ? '搜索与提问' : 'Search and ask'} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
   <div class="lookup-modes">
     <div class="lookup-tabs">
-    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{zh?'搜索':'Search'}</button>
-    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view">{zh?'提问':'Ask'}</button>
+    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{lang === 'zh-tw' ? '搜尋' : lang === 'zh' ? '搜索' : 'Search'}</button>
+    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view">{lang === 'zh-tw' ? '提問' : lang === 'zh' ? '提问' : 'Ask'}</button>
     </div>
-    <button id="lookup-close" type="button" aria-label={zh?'关闭':'Close'}><Icon name="close" size={18}/></button>
+    <button id="lookup-close" type="button" aria-label={lang === 'zh-tw' ? '關閉' : lang === 'zh' ? '关闭' : 'Close'}><Icon name="close" size={18}/></button>
   </div>
   <div id="search-view">
   <form method="dialog" class="search-input">
     <Icon name="search" size={21}/>
-    <label id="lookup-title" class="sr-only" for="lookup-query">{zh?'搜索全站或提问':'Search archive or ask a question'}</label>
-    <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={zh?'搜索项目、别名、新闻和历史事件':'Search names, aliases, news and events'}/>
+    <label id="lookup-title" class="sr-only" for="lookup-query">{lang === 'zh-tw' ? '搜尋全站或提問' : lang === 'zh' ? '搜索全站或提问' : 'Search archive or ask a question'}</label>
+    <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={lang === 'zh-tw' ? '搜尋專案、別名、新聞和歷史事件' : lang === 'zh' ? '搜索项目、别名、新闻和历史事件' : 'Search names, aliases, news and events'}/>
   </form>
   <div class="empty-icon"><Icon name="search" size={40}/></div>
   <p role="status" aria-live="polite"></p>
   <div class="lookup-recovery" hidden>
-    <div class="empty-help">{zh?'试试项目全名、别名，或缩短关键词。':'Try a project name, alias or a shorter search.'}</div>
-    <div class="suggestions" aria-label={zh?'搜索建议':'Suggestions'}></div>
-    <button class="outline" type="button" data-retry hidden>{zh?'重新加载索引':'Retry search'}</button>
-    <button class="outline" type="button" data-clear-search>{zh?'清空搜索':'Clear search'}</button>
-    <a class="outline lookup-wiki" href={href(lang,'wiki')}>{zh?'浏览百科':'Browse wiki'} <Icon name="arrow" size={16}/></a>
+    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵詞。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try a project name, alias or a shorter search.'}</div>
+    <div class="suggestions" aria-label={lang === 'zh-tw' ? '搜尋建議' : lang === 'zh' ? '搜索建议' : 'Suggestions'}></div>
+    <button class="outline" type="button" data-retry hidden>{lang === 'zh-tw' ? '重新載入索引' : lang === 'zh' ? '重新加载索引' : 'Retry search'}</button>
+    <button class="outline" type="button" data-clear-search>{lang === 'zh-tw' ? '清除搜尋' : lang === 'zh' ? '清空搜索' : 'Clear search'}</button>
+    <a class="outline lookup-wiki" href={href(lang,'wiki')}>{lang === 'zh-tw' ? '瀏覽百科' : lang === 'zh' ? '浏览百科' : 'Browse wiki'} <Icon name="arrow" size={16}/></a>
   </div>
   <ul></ul>
-  <div class="shortcut">{zh?'↑ ↓ 选择　Enter 打开　Esc 关闭':'↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
+  <div class="shortcut">{lang === 'zh-tw' ? '↑ ↓ 選擇　Enter 開啟　Esc 關閉' : lang === 'zh' ? '↑ ↓ 选择　Enter 打开　Esc 关闭' : '↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
   </div>
   <Ask {lang}/>
 </dialog>
 <script>
+  import { languageFromTag } from '../lib/i18n';
+
   import {setupAsk} from '../lib/ask-panel';
   import {fold} from '../lib/browse';
   type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[]};
@@ -51,7 +52,8 @@ const zh=lang==='zh';
   const ask=setupAsk(panel);
   const list=panel.querySelector('ul')!;
   const status=panel.querySelector('p')!;
-  const zh=document.documentElement.lang==='zh';
+  const lang = languageFromTag(document.documentElement.lang);
+  const zh = lang !== 'en';
   const recovery=panel.querySelector<HTMLElement>('.lookup-recovery')!;
   const suggestions=panel.querySelector<HTMLElement>('.suggestions')!;
   const retry=panel.querySelector<HTMLButtonElement>('[data-retry]')!;
@@ -69,9 +71,9 @@ const zh=lang==='zh';
   let generation=0;
   let timer:number;
   function render(hits:Hit[],q:string,restricted=false){
-    status.textContent=(!hits.length?(zh?'没有找到匹配的档案':'No matches found') :
-      q ? (zh?'找到 '+hits.length+' 条记录':hits.length+(hits.length===1?' result':' results')):(zh?'浏览档案':'Browse the archive'))+
-      (restricted?(zh?' · 全文索引不可用，显示快速检索结果':' · Full text unavailable, showing quick matches'):'');
+    status.textContent=(!hits.length?(lang === 'zh-tw' ? '找不到符合條件的檔案' : lang === 'zh' ? '没有找到匹配的档案' : 'No matches found') :
+      q ? (zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(lang === 'zh-tw' ? '瀏覽檔案' : lang === 'zh' ? '浏览档案' : 'Browse the archive'))+
+      (restricted?(lang === 'zh-tw' ? ' · 全文索引不可用，顯示快速檢索結果' : lang === 'zh' ? ' · 全文索引不可用，显示快速检索结果' : ' · Full text unavailable, showing quick matches'):'');
     recovery.hidden=!!hits.length && !restricted;
     recovery.classList.toggle('restricted',restricted && hits.length>0);
     retry.hidden=!restricted;
@@ -141,7 +143,7 @@ const zh=lang==='zh';
   async function load() {
     recovery.hidden=true;
     suggestions.replaceChildren();
-    status.textContent=zh?'正在加载…':'Loading…';
+    status.textContent=lang === 'zh-tw' ? '正在載入…' : lang === 'zh' ? '正在加载…' : 'Loading…';
     try {
       const response=await fetch(panel.dataset.url!,{cache:'no-cache'});
       if(!response.ok)throw new Error();
@@ -152,7 +154,7 @@ const zh=lang==='zh';
       list.replaceChildren();
       recovery.hidden=false;
       retry.hidden=false;
-      status.textContent=zh?'搜索暂不可用，请重试。':'Search unavailable. Please retry.';
+      status.textContent=lang === 'zh-tw' ? '搜尋暫不可用，請重試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please retry.';
     } finally {loading=undefined}
   }
   function switchMode(asking:boolean) {

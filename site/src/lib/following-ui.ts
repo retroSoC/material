@@ -1,3 +1,5 @@
+import { datasetLanguages } from './record-keys';
+import { languageFromTag } from './i18n';
 import { scopes, type Scope } from './subjects';
 import { followRequest } from './follow-links';
 import { base, href } from './i18n';
@@ -7,8 +9,8 @@ export function startFollowing() {
   const root = document.querySelector<HTMLElement>('#following')!;
   const revision = Number(root.dataset.revision);
   const items: Item[] = JSON.parse(root.dataset.items!);
-  const zh = document.documentElement.lang === 'zh';
-  const lang = zh ? 'zh' : 'en';
+  const lang = languageFromTag(document.documentElement.lang);
+  const zh = lang !== 'en';
   const key = 'material:' + base + ':following:1';
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
   const project = get<HTMLSelectElement>('project');
@@ -51,8 +53,7 @@ export function startFollowing() {
   let ready = false;
   let visible = 6;
   let changesOnly = false;
-  const failure = () => { summary.textContent = zh ? '无法保存，请检查浏览器存储或订阅文件。' :
-    'Could not save. Check storage or the subscription file.'; };
+  const failure = () => { summary.textContent = lang === 'zh-tw' ? '無法儲存，請檢查瀏覽器儲存或訂閱檔案。' : lang === 'zh' ? '无法保存，请检查浏览器存储或订阅文件。' : 'Could not save. Check storage or the subscription file.'; };
   function restore() {
     if (!revision) return;
     const raw = localStorage.getItem(key);
@@ -127,26 +128,25 @@ export function startFollowing() {
     const samples=get('samples');
     samples.replaceChildren();
     preview.hidden=!invalid && !rule;
-    if (invalid) preview.textContent = zh?'链接中的组合无效或已撤回。请重新选择。':
-      'This selection is invalid or withdrawn. Choose again.';
-    else if (!ready) preview.textContent=zh?'等待核对版本。':'Waiting for edition verification.';
-    else if (rule && !available(rule)) preview.textContent=zh?'该组合没有有效的直接案例，无法保存。':'No documented matching case. Adjust the selection to save.';
+    if (invalid) preview.textContent = lang === 'zh-tw' ? '連結中的組合無效或已撤回。請重新選擇。' : lang === 'zh' ? '链接中的组合无效或已撤回。请重新选择。' : 'This selection is invalid or withdrawn. Choose again.';
+    else if (!ready) preview.textContent=lang === 'zh-tw' ? '等待核對版本。' : lang === 'zh' ? '等待核对版本。' : 'Waiting for edition verification.';
+    else if (rule && !available(rule)) preview.textContent=lang === 'zh-tw' ? '該組合沒有有效的直接案例，無法儲存。' : lang === 'zh' ? '该组合没有有效的直接案例，无法保存。' : 'No documented matching case. Adjust the selection to save.';
     else if (rule) {
       const rows=items.filter(i=>matches(i,[rule]));
       const count=rows.length;
       const cases='uses' in rule ? caseCount(items,rule.uses) : null;
-      const scope=describe(rule)+(cases===null?'':' · '+cases+(zh?' 个案例':cases===1?' case':' cases'));
+      const scope=describe(rule)+(cases===null?'':' · '+cases+(zh?(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):cases===1?' case':' cases'));
       for (const row of rows.slice(0,2)){
         const example=document.createElement('a');
         example.href=href(lang,row.path+'/'+row.id);
         const byline=document.createElement('small');
-        const type=row.path==='news'?(zh?'报道':'Report'):(zh?'事件':'Event');
-        byline.textContent=(row.date || (zh?'未标日期':'Undated'))+'　/　'+type;
+        const type=row.path==='news'?(lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Report'):(zh?'事件':'Event');
+        byline.textContent=(row.date || (lang === 'zh-tw' ? '未標日期' : lang === 'zh' ? '未标日期' : 'Undated'))+'　/　'+type;
         example.append(byline,row.title);
         samples.append(example);
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
-      preview.textContent=zh ? scope+' · '+count+' 条动态。'+(saved?'已关注。':'点击“添加关注”后生效。') :
+      preview.textContent=zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
     root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || !!rule && !available(rule);
@@ -197,9 +197,9 @@ export function startFollowing() {
     get('changes').setAttribute('aria-pressed', String(changesOnly));
     const rows = ready ? items.filter((i) => matches(i,rules) && (!changesOnly || changes.has(i.id)))
       .sort((a,b) => Number(changes.has(b.id)) - Number(changes.has(a.id))) : [];
-    summary.textContent = !rules.length ? (zh?'尚未添加关注':'No subscriptions yet') :
-      !ready ? (zh?'暂不展示未核验的内容':'Waiting for a verified edition') :
-      zh ? rows.length + ' 条动态 · ' + count + ' 条变更' : rows.length + (rows.length === 1 ? ' story · ' : ' stories · ') +
+    summary.textContent = !rules.length ? (lang === 'zh-tw' ? '尚未新增追蹤' : lang === 'zh' ? '尚未添加关注' : 'No subscriptions yet') :
+      !ready ? (lang === 'zh-tw' ? '暫不展示未核驗的內容' : lang === 'zh' ? '暂不展示未核验的内容' : 'Waiting for a verified edition') :
+      zh ? rows.length + (lang === 'zh-tw' ? ' 則動態 · ' : ' 条动态 · ') + count + (lang === 'zh-tw' ? ' 條變更' : ' 条变更') : rows.length + (rows.length === 1 ? ' story · ' : ' stories · ') +
       count + (count === 1 ? ' change' : ' changes');
     const line = (tag: string) => {
       const li = document.createElement('li');
@@ -219,7 +219,7 @@ export function startFollowing() {
       if (updates.corrected.includes(row.id)) {
         const check = document.createElement('a');
         check.href = link.href + '#correction';
-        check.textContent = zh ? '核对来源' : 'Review source';
+        check.textContent = lang === 'zh-tw' ? '核對來源' : lang === 'zh' ? '核对来源' : 'Review source';
         check.className = 'watch-review';
         li.append(check);
       }
@@ -238,18 +238,18 @@ export function startFollowing() {
         if (!res.ok) throw new Error('No edition');
         const current = await res.json();
         if (token !== attempt) return;
-        if (current.schemaVersion !== 1 || current.revision !== revision ||
+        if (!datasetLanguages(current).includes(lang) || current.schemaVersion !== 1 || current.revision !== revision ||
             current.available?.length !== 1 || current.available[0] !== revision) throw new Error('Stale');
         restore();
         if (rules.length) save(rules, advance(baseline, revision, items, rules));
       }
       ready = true;
-      sync.textContent = revision ? (zh?'已核对 · v':'Verified · v') + revision :
-        (zh?'预览 · 不保存':'Preview · not saved');
+      sync.textContent = revision ? (lang === 'zh-tw' ? '已核對 · v' : lang === 'zh' ? '已核对 · v' : 'Verified · v') + revision :
+        (lang === 'zh-tw' ? '預覽 · 不儲存' : lang === 'zh' ? '预览 · 不保存' : 'Preview · not saved');
     } catch {
       if (token !== attempt) return;
       ready = false;
-      sync.textContent = (zh?'离线或版本不符 · 上次同步 ':'Offline or stale · last sync ') +
+      sync.textContent = (lang === 'zh-tw' ? '離線或版本不符 · 上次同步 ' : lang === 'zh' ? '离线或版本不符 · 上次同步 ' : 'Offline or stale · last sync ') +
         (baseline?.revision ? 'v' + baseline.revision : '—');
     }
     draw();
@@ -259,11 +259,11 @@ export function startFollowing() {
     if (invalid || !ready) return;
     const rule=selected();
     if (!rule || !available(rule)) {
-      summary.textContent = zh?'请选择关注条件。':'Choose a follow condition.';
+      summary.textContent = lang === 'zh-tw' ? '請選擇追蹤條件。' : lang === 'zh' ? '请选择关注条件。' : 'Choose a follow condition.';
       return;
     }
     if (rules.some((r) => ruleKey(r) === ruleKey(rule))) {
-      summary.textContent = zh?'已关注这个组合。':'Already following this selection.';
+      summary.textContent = lang === 'zh-tw' ? '已追蹤這個組合。' : lang === 'zh' ? '已关注这个组合。' : 'Already following this selection.';
       return;
     }
     if('region' in rule && !rule.placeRole) {
@@ -287,7 +287,7 @@ export function startFollowing() {
     if (baseline && ready) try { save(rules, {...baseline, updates: emptyUpdates()}); draw(); } catch { failure(); }
   };
   get('clear').onclick = () => {
-    if (confirm(zh?'清空此浏览器中的全部关注？':'Clear all subscriptions in this browser?')) change([]);
+    if (confirm(lang === 'zh-tw' ? '清除此瀏覽器中的全部追蹤？' : lang === 'zh' ? '清空此浏览器中的全部关注？' : 'Clear all subscriptions in this browser?')) change([]);
   };
   get('export').onclick = () => {
     const a = document.createElement('a');

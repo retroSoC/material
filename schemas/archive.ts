@@ -1,9 +1,10 @@
 import { z } from 'zod';
 
-export const languages = ['zh', 'en'] as const;
+export const languages = ['zh', 'zh-tw', 'en'] as const;
 export type Language = typeof languages[number];
 const text = z.string().trim().min(1);
-const localized = z.strictObject({ zh: text, en: text });
+const legacyText = z.strictObject({ zh: text, en: text });
+const localized = legacyText.extend({ 'zh-tw': text });
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const links = z.array(id).min(1);
 const date = z.union([
@@ -12,123 +13,129 @@ const date = z.union([
   z.iso.date(),
 ]);
 
-const source = z.strictObject({
-  id,
-  name: localized,
-  author: text,
-  authorUrl: z.url({ protocol: /^https$/ }).optional(),
-  url: z.url({ protocol: /^https$/ }),
-  grade: z.enum(['S', 'A', 'B', 'C']),
-  verification: z.enum(['checked', 'pending']),
-  published: date.optional(),
-  // Origin in the fixed source snapshot, separate from the external citation.
-  lines: z.array(z.string().regex(/^[1-9]\d*(?:-[1-9]\d*)?$/)).min(1).optional(),
-  consulted: z.iso.date().optional(),
-});
-
 export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
-const disclosure = z.strictObject({
-  version: text,
-  repository: z.strictObject({
-    name:text, revision:z.string().regex(/^[0-9a-f]{40}$/), source:id,
-    license:text.optional(), licenseSource:id.optional(),
-  }).optional(),
-  maintainers: z.strictObject({names:z.array(text).min(1),source:id}).optional(),
-  layers: z.array(z.strictObject({
-    layer: z.enum(layers),
-    access: z.enum(['open','partial','restricted','closed']),
-    source: id,
-  })),
-  silicon: z.strictObject({
-    stage: z.enum(['proposed','submitted','fabricated','returned','validated']),
-    source: id,
-  }).optional(),
-});
-
-const entity = z.strictObject({
-  id, name: localized, intro: localized, aliases: z.array(text),
-  kind: z.enum(['project', 'organization', 'person', 'technology']),
-  disclosure: disclosure.optional(),
-  silicon: z.strictObject({
-    processNm: z.number().positive(),
-    frequencyGHz: z.number().positive(),
-    source: id,
-  }).optional(),
-  sources: links,
-});
-
-// Directed edge from the primary entity to a named participant, at this event's date.
-const technologyLink = z.strictObject({
-  target: id, relation: z.enum(['uses-tool', 'uses-pdk', 'implements-isa']),
-  version: text, source: id,
-});
-const event = z.strictObject({
-  id, title: localized, summary: localized,
-  kind: z.enum(['opening', 'deadline', 'tapeout', 'return', 'plan', 'launch', 'release', 'results']),
-  topics: z.array(z.enum(topics)).min(1).optional(),
-  milestone: z.boolean().optional(),
-  related: links.optional(),
-  technologyLinks: z.array(technologyLink).min(1).optional(),
-  contributions: z.array(z.strictObject({
-    actor:id, role:localized, source:id,
-  })).min(1).optional(),
-  on: date, end: date.optional(),
-  entity: id, shuttle: id.optional(), sources: links,
-  // A legacy location is one documented place. Never project a multi-place
-  // event or a future venue onto that field. Each place owns its role and sources.
-  location: id.optional(),
-  placeLinks: z.array(z.strictObject({
-    place: id, source: id, status: z.enum(['documented','planned']),
-    on: date.optional(), end: date.optional(),
-  })).min(1).optional(),
-  placeReview: z.strictObject({
-    status: z.enum(['located','online','hybrid','planned','insufficient','conflict']),
-    note: localized, source: id,
-  }).optional(),
-  openingType: z.enum(['event','registration','submission']).optional(),
-});
-
-const news = z.strictObject({
-  id, title: localized, summary: localized,
-  source: id, events: links,
-});
-
-// The source attests a stage by asOf. This need not be the date of fabrication.
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
-const progress = z.strictObject({
-  stage: z.enum(progressStages), asOf: date, source: id, note: localized,
-  sample: text.optional(),
-});
-const tapeout = z.strictObject({
-  id, name: text, parent: id.optional(),
-  status: z.enum(['host', 'submitted', 'cancelled','open']),
-  call: z.strictObject({ opens: z.iso.date(), deadline: z.iso.date(), asOf: z.iso.date(), source: id }).optional(),
-  process: text.optional(), processSource: id.optional(),
-  progress: z.array(progress).min(1).optional(), sources: links,
-});
 
-const metric = z.strictObject({
-  id, shuttle: id, measure: z.literal('submitted-projects'),
-  value: z.int().nonnegative(), sources: links,
-});
+// The legacy validator is reserved for replaying immutable bilingual snapshots.
+function archiveWith<T extends typeof legacyText | typeof localized>(localized: T) {
+  const source = z.strictObject({
+    id,
+    name: localized,
+    author: text,
+    authorUrl: z.url({ protocol: /^https$/ }).optional(),
+    url: z.url({ protocol: /^https$/ }),
+    grade: z.enum(['S', 'A', 'B', 'C']),
+    verification: z.enum(['checked', 'pending']),
+    published: date.optional(),
+    // Origin in the fixed source snapshot, separate from the external citation.
+    lines: z.array(z.string().regex(/^[1-9]\d*(?:-[1-9]\d*)?$/)).min(1).optional(),
+    consulted: z.iso.date().optional(),
+  });
 
-const geography = z.strictObject({
-  id, name: localized, region: id.optional(),
-  role: z.enum(['venue', 'institution', 'author', 'foundry']),
-  sources: links,
-});
+  const disclosure = z.strictObject({
+    version: text,
+    repository: z.strictObject({
+      name:text, revision:z.string().regex(/^[0-9a-f]{40}$/), source:id,
+      license:text.optional(), licenseSource:id.optional(),
+    }).optional(),
+    maintainers: z.strictObject({names:z.array(text).min(1),source:id}).optional(),
+    layers: z.array(z.strictObject({
+      layer: z.enum(layers),
+      access: z.enum(['open','partial','restricted','closed']),
+      source: id,
+    })),
+    silicon: z.strictObject({
+      stage: z.enum(['proposed','submitted','fabricated','returned','validated']),
+      source: id,
+    }).optional(),
+  });
 
-export const archiveSchema = z.strictObject({
-  sources: z.array(source),
-  entities: z.array(entity),
-  events: z.array(event),
-  news: z.array(news),
-  tapeouts: z.array(tapeout),
-  metrics: z.array(metric),
-  geography: z.array(geography),
-});
+  const entity = z.strictObject({
+    id, name: localized, intro: localized, aliases: z.array(text),
+    kind: z.enum(['project', 'organization', 'person', 'technology']),
+    disclosure: disclosure.optional(),
+    silicon: z.strictObject({
+      processNm: z.number().positive(),
+      frequencyGHz: z.number().positive(),
+      source: id,
+    }).optional(),
+    sources: links,
+  });
 
+  // Directed edge from the primary entity to a named participant, at this event's date.
+  const technologyLink = z.strictObject({
+    target: id, relation: z.enum(['uses-tool', 'uses-pdk', 'implements-isa']),
+    version: text, source: id,
+  });
+  const event = z.strictObject({
+    id, title: localized, summary: localized,
+    kind: z.enum(['opening', 'deadline', 'tapeout', 'return', 'plan', 'launch', 'release', 'results']),
+    topics: z.array(z.enum(topics)).min(1).optional(),
+    milestone: z.boolean().optional(),
+    related: links.optional(),
+    technologyLinks: z.array(technologyLink).min(1).optional(),
+    contributions: z.array(z.strictObject({
+      actor:id, role:localized, source:id,
+    })).min(1).optional(),
+    on: date, end: date.optional(),
+    entity: id, shuttle: id.optional(), sources: links,
+    // A legacy location is one documented place. Never project a multi-place
+    // event or a future venue onto that field. Each place owns its role and sources.
+    location: id.optional(),
+    placeLinks: z.array(z.strictObject({
+      place: id, source: id, status: z.enum(['documented','planned']),
+      on: date.optional(), end: date.optional(),
+    })).min(1).optional(),
+    placeReview: z.strictObject({
+      status: z.enum(['located','online','hybrid','planned','insufficient','conflict']),
+      note: localized, source: id,
+    }).optional(),
+    openingType: z.enum(['event','registration','submission']).optional(),
+  });
+
+  const news = z.strictObject({
+    id, title: localized, summary: localized,
+    source: id, events: links,
+  });
+
+  // The source attests a stage by asOf. This need not be the date of fabrication.
+  const progress = z.strictObject({
+    stage: z.enum(progressStages), asOf: date, source: id, note: localized,
+    sample: text.optional(),
+  });
+  const tapeout = z.strictObject({
+    id, name: text, parent: id.optional(),
+    status: z.enum(['host', 'submitted', 'cancelled','open']),
+    call: z.strictObject({ opens: z.iso.date(), deadline: z.iso.date(), asOf: z.iso.date(), source: id }).optional(),
+    process: text.optional(), processSource: id.optional(),
+    progress: z.array(progress).min(1).optional(), sources: links,
+  });
+
+  const metric = z.strictObject({
+    id, shuttle: id, measure: z.literal('submitted-projects'),
+    value: z.int().nonnegative(), sources: links,
+  });
+
+  const geography = z.strictObject({
+    id, name: localized, region: id.optional(),
+    role: z.enum(['venue', 'institution', 'author', 'foundry']),
+    sources: links,
+  });
+
+  return z.strictObject({
+    sources: z.array(source),
+    entities: z.array(entity),
+    events: z.array(event),
+    news: z.array(news),
+    tapeouts: z.array(tapeout),
+    metrics: z.array(metric),
+    geography: z.array(geography),
+  });
+}
+
+export const legacyArchiveSchema = archiveWith(legacyText);
+export const archiveSchema = archiveWith(localized);
 export type Archive = z.infer<typeof archiveSchema>;
 export type Project = Archive['entities'][number];
 export type Milestone = Archive['events'][number];

@@ -1,16 +1,17 @@
 {
   "batch": "yosys-072",
-  "base": 94,
+  "base": 95,
   "versions": {
     "facts": "2d3550cb80c00f21a19e2773e4cc4e524b693eca1339d03cb60df503acdf9572",
     "zh": "fb4bf8ecc856be63546314302f03d30d893ceabcf366587b47b0f3a35735de62",
     "en": "1ef7763fecbb9bef232e06d7505b69d3a42ea44a0851c028b9f251b97195e8de",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "dec3d0d952e419b442f619bbd567b135f0b4ebf6adef7f6ee136b43b48a245f7"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T05:29:42.583Z",
+  "reviewedAt": "2026-12-28T09:29:27.916Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -53,5 +55,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 83–85 · 83-03 · 校样 0c637ed0f23a。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，yosys-072 校样 4a178972eac6，界面 4c8bf6aa3196。核对 9 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 5 项原始来源核验及相应身份依据。"
 }

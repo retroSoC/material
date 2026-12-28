@@ -3,9 +3,11 @@
   until: 2026-09-30
   title:
     zh: 从开放 PDK 到真实回片
+    zh-tw: "從開放 PDK 到收到實體晶片"
     en: From open PDKs to working silicon
   intro:
     zh: 一份工艺文件、一张投稿表、一块点亮的板卡，分别能证明什么？沿着 SKY130 和 ICsprout 55 nm 两条路径，看看芯片走到哪一步才有了实物证据。
+    zh-tw: "一份製程文件、一張投稿表、一塊成功啟動的電路板，各自能證明什麼？以 SKY130 和 ICsprout 55 nm 為例，看看設計走到哪一步，才有證據證明晶片已經製成。"
     en: What can a process kit, a submission list and a working board each prove? Follow SKY130 and ICsprout 55 nm to see where the evidence shifts from design files to physical chips.
   sections:
     - event: sky130-launch
@@ -14,9 +16,11 @@
         - sky130-talk
       heading:
         zh: 第一步是读懂工艺
+        zh-tw: "第一步是讀懂製程"
         en: Start with the process
       body:
         zh: 2020 年 6 月的 FOSSi 讲座把 SKY130 工艺资料和共享制造计划放到了一起。前者让设计者知道版图需要遵守哪些规则，后者回答设计可以送到哪里。两项进展都还不能证明某颗芯片已经制成。
+        zh-tw: "2020 年 6 月的 FOSSi 講座同時介紹 SKY130 製程資料與共乘投片計畫。前者告訴設計者佈局要遵守哪些規則，後者說明設計可以送往何處。兩者都無法證明特定晶片已經製成。"
         en: A June 2020 FOSSi talk brought SKY130 process data and plans for shared manufacturing together. One tells designers which rules to follow. The other points to a route to fabrication. Neither establishes that a particular chip came back.
     - event: tt02-closes
       news: tt02-fab-news
@@ -26,9 +30,11 @@
         - tt02-manufacture
       heading:
         zh: 投稿与制造，各有一个数字
+        zh-tw: "投稿數與送交製造的設計數有何不同？"
         en: Two counts for one shuttle
       body:
         zh: TT02 的批次表记录了 165 份投稿，组织者在送制造报告中写的是 164 项设计。前一个数字用于统计参与量，后一个说明送交的版图中包含多少设计。现有资料没有解释差额。
+        zh-tw: "TT02 批次表列出 165 份投稿，主辦單位的製造報告則列出 164 項設計。前者統計參與情形，後者計算送交製造的佈局中有多少項設計。現有資料未解釋兩者為何相差一項。"
         en: The TT02 register counts 165 submissions. The organizer’s report counts 164 designs in the submitted layout. The first measures participation and the second describes what went to the foundry. The cited records do not explain the difference.
     - event: tt02-boot-report
       run: tt02
@@ -37,18 +43,22 @@
         - tt02-working
       heading:
         zh: 一条扫描链能说明多少
+        zh-tw: "一條掃描鏈能說明什麼？"
         en: What a scan-chain test tells us
       body:
         zh: 到 2023 年 10 月 21 日，TT02 的上电记录已能证明芯片回到团队手中，也记录了扫描链测试。这个日期给出了回片时间的上界。要判断某项用户设计是否正常，还需查看针对它的测试。
+        zh-tw: "截至 2023 年 10 月 21 日，TT02 的上電報告已確認團隊收到晶片，並記錄了掃描鏈測試。這只能說明團隊最遲在當天已收到晶片。要判斷某項使用者設計是否正常，還得查看該設計的測試結果。"
         en: By 21 October 2023 the bring-up report placed TT02 chips in the team’s hands and described scan-chain tests. The report bounds the arrival date. A claim about an individual design still needs its own test evidence.
     - event: ics55-release
       sources:
         - ics55-docs
       heading:
         zh: 另一条路径从 ICS55 开始
+        zh-tw: "另一條路徑從 ICS55 開始"
         en: A second route through ICS55
       body:
         zh: ECOS 将 ICS55 首次发布记为 2025 年 10 月，应用范围包括教学和科研的小批量测试。月精度是这条记录的边界。
+        zh-tw: "ECOS 記載 ICS55 於 2025 年 10 月首次釋出，應用範圍包括教學與研究用的小批量測試。資料僅列出月份，無法確認確切日期。"
         en: ECOS dates the first ICS55 release to October 2025. Its documentation describes small test runs for teaching and research. The record supports a month, without specifying a day.
     - event: ecos-first-results
       news: ecos-news
@@ -57,19 +67,23 @@
         - ecos-results
       heading:
         zh: 把异常也写进测试结果
+        zh-tw: "測試結果也應記錄異常"
         en: Include the exceptions
       body:
         zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
+        zh-tw: "9 月 22 日，ECOS 公布首輪 55 nm 晶片的板級測試結果。團隊在 7 月中旬已取得封裝完成的晶片。C2 和 C3 的 UART1 與 I²C 出現異常。晶片能啟動，並不代表所有介面都通過驗證。"
         en: On 22 September ECOS reported board tests on its first 55 nm run. Packaged chips were available by mid-July. UART1 and I²C showed anomalies on C2 and C3. Recording those exceptions distinguishes a successful bring-up from passing every interface test.
-  pin: 692a918a31c631d4254f39a4f731a86a842cdd29e2b5b88b4dcdb978cd765713
+  pin: 7ea8fa4f6ad60499258638cc7689a7e9a3a7ff97520e00df33c522d526fa4a4b
 - id: verification-week
   period: week
   until: 2026-12-21
   title:
     zh: 验证从哪里开始？
+    zh-tw: "驗證從哪裡開始？"
     en: Where does verification begin?
   intro:
     zh: 从设计展开、随机激励到布局布线对照实验，本周选出三个看似相邻、检验对象却不同的环节。
+    zh-tw: "本週選出三個驗證環節，從設計展開、隨機激勵到佈局繞線的對照實驗。這些步驟彼此相關，檢查的對象卻各不相同。"
     en: Three stops in a design flow, three distinct questions about evidence. This week covers elaboration, random stimulus and physical design comparisons.
   sections:
     - event: yosys-072-release
@@ -78,18 +92,22 @@
         - yosys-072-source
       heading:
         zh: 准备待验证的设计
+        zh-tw: "準備待驗證的設計"
         en: Prepare the design
       body:
         zh: Yosys 0.72 为 prep 加入 -formal 选项。复现实验时先记下工具版本与展开选项，再看验证结果。
+        zh-tw: "Yosys 0.72 為 prep 加入 -formal 選項。重現實驗時先記下工具版本與展開選項，再看驗證結果。"
         en: Yosys 0.72 adds -formal to prep. Record the tool version and elaboration options before interpreting a verification result.
     - event: verilator-sampling
       sources:
         - chips-verilator
       heading:
         zh: 确认随机激励的分布
+        zh-tw: "確認隨機激勵的分佈"
         en: Check the stimulus distribution
       body:
         zh: CHIPS Alliance 介绍了 Verilator 约束随机化的改进。这里关注满足约束的结果如何分布。时间线记的是分享日，技术文章发表于此前。
+        zh-tw: "CHIPS Alliance 介紹 Verilator 在受限隨機化方面的改進。本節探討符合限制條件的結果如何分布。時間軸採用分享日，技術文章則更早發表。"
         en: CHIPS Alliance described changes to constrained randomization in Verilator. The question is how the valid solutions are distributed. The timeline marks the share date, after the technical article appeared.
     - event: agent-ppa
       news: ppa-news
@@ -97,19 +115,23 @@
         - ppa-study
       heading:
         zh: 先看比较范围
+        zh-tw: "先看比較範圍"
         en: Read the comparison scope
       body:
         zh: 论文作者将七个设计分别放在 45 nm 和 7 nm 条件下比较。十四个案例来自这两组条件，不能当作十四个独立设计。
+        zh-tw: "論文作者將七個設計分別放在 45 nm 和 7 nm 條件下比較。十四個案例來自這兩組條件，不能當作十四個獨立設計。"
         en: The authors evaluated seven designs at both 45 nm and 7 nm. Those two conditions produce fourteen cases from seven designs. Conclusions should stay within the reported evaluation setup.
-  pin: 30594b943aaaa1447f1251edde9cb39d1b19fc617350a0dd1b883fcaa55071db
+  pin: 7450637e0a77eabc6b44129c5ba534cd2d22f727206b9d1fa872fd07fabf9b52
 - id: learning-in-2025
   period: year
   until: 2025-12-31
   title:
     zh: 2025 回顾：从课堂到实现
+    zh-tw: "2025 年回顧：從課堂到晶片實作"
     en: 2025 in review · From class to implementation
   intro:
     zh: 从一生一芯的课程分享，到验证工具的交流，再到大学开设的实现课程，三个节点记录了开源芯片教学的一年。
+    zh-tw: "從一生一芯的課程分享、驗證工具交流，到大學開設的晶片實作課程，三項活動串起開源晶片教學的一年。"
     en: Three events trace a year in open silicon education, from a YSYX course presentation to verification tools and a university implementation course.
   sections:
     - event: latch-up-2025
@@ -118,26 +140,32 @@
         - fossi-venues
       heading:
         zh: 教学经验走进社区
+        zh-tw: "教學經驗走進社群"
         en: Teaching meets the community
       body:
         zh: 圣巴巴拉的议程列出一生一芯的 RISC-V 课程分享。两份会议资料对闭幕日的记载不同，因此只采用共同确认的开幕日。
+        zh-tw: "聖塔芭芭拉的議程列出一生一芯的 RISC-V 課程分享。兩份會議資料對閉幕日的記載不同，因此只採用共同確認的開幕日。"
         en: The Santa Barbara program included a YSYX session on RISC-V education. Two listings disagree about the closing day. This review uses the opening date they share.
     - event: orconf-2025
       sources:
         - orconf-2025-agenda
       heading:
         zh: 把验证带进设计流程
+        zh-tw: "把驗證帶進設計流程"
         en: Bring verification into the flow
       body:
         zh: 瓦伦西亚的 ORConf 议程安排了 Verilator 验证报告。议程可以证明课程与社区讨论的主题，不能据此推断工具性能。
+        zh-tw: "瓦倫西亞的 ORConf 議程安排了 Verilator 驗證報告。議程可以證明課程與社群討論的主題，不能據此推斷工具效能。"
         en: The Valencia ORConf program included a Verilator verification session. An agenda establishes the topic of discussion, without establishing a performance result.
     - event: tampere-chip-course
       sources:
         - tampere-course
       heading:
         zh: 从系统设计走向实现
+        zh-tw: "從系統設計走向實作"
         en: From systems to implementation
       body:
         zh: 坦佩雷大学介绍了与 Edu4Chip 相关的芯片实现课程。校方把它与先前的系统设计课衔接起来，让学生继续探索如何实现自己的设计。
+        zh-tw: "坦佩雷大學介紹了與 Edu4Chip 相關的晶片實作課程。校方讓學生在完成系統設計課程後，繼續學習如何實作自己的設計。"
         en: Tampere University described a Chip Implementation course within Edu4Chip. It follows an earlier system design course and takes students into the implementation of their designs.
-  pin: 73364c288db15686001ce77fd64a6f4496b0c172d69ece72fe00c9c4d768b1b1
+  pin: a386d36370cef98bb0792fa29d86c660aafea3dbffb91ccec7a2c76a8ed3ba8f

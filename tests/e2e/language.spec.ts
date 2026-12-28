@@ -1,3 +1,6 @@
+import { languages } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
+import { languageLink, switchLanguage } from './navigation';
 import { expect, test } from '@playwright/test';
 
 const base = (process.env.SITE_BASE || '/').replace(/\/$/, '');
@@ -12,7 +15,7 @@ test.describe('English browser preference', () => {
       Object.defineProperty(navigator, 'languages', { value: ['zh-Hant', 'en'] });
     });
     await page.goto('./', { waitUntil: 'commit' });
-    await expect(page).toHaveURL(baseURL + 'zh/');
+    await expect(page).toHaveURL(baseURL + 'zh-tw/');
     expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
   });
 });
@@ -28,8 +31,8 @@ test('the entry follows browser order, preserves the URL suffix and does not tra
   });
   const suffix = '?ref=home&ref=second#main';
   await page.goto('./' + suffix, { waitUntil: 'commit' });
-  await expect(page).toHaveURL(baseURL + 'zh/' + suffix);
-  expect(visits).toEqual([baseURL + suffix, baseURL + 'zh/' + suffix]);
+  await expect(page).toHaveURL(baseURL + 'zh-tw/' + suffix);
+  expect(visits).toEqual([baseURL + suffix, baseURL + 'zh-tw/' + suffix]);
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
   await page.goBack();
   await expect(page).toHaveURL(baseURL + 'en/wiki/tiny-tapeout/');
@@ -41,7 +44,8 @@ test('only manual switches persist across sessions, direct links and 404s', asyn
     localStorage.setItem(k.replace(':language:', ':following:'), 'untouched');
     localStorage.setItem('material:/another:language:1', 'en');
   }, key);
-  await page.locator('.language').press('Enter');
+  await page.locator('.language-toggle').press('Enter');
+  await languageLink(page, 'zh').press('Enter');
   await expect(page).toHaveURL(baseURL + 'zh/sources/?grade=S&state=checked#tt01-report');
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe('zh');
 
@@ -56,7 +60,7 @@ test('only manual switches persist across sessions, direct links and 404s', asyn
     await expect(next.locator('html')).toHaveAttribute('lang', 'en');
     await next.goto('./', { waitUntil: 'commit' });
     await expect(next).toHaveURL(baseURL + 'zh/');
-    await next.locator('.language').click();
+    await switchLanguage(next, 'en');
     await expect(next).toHaveURL(baseURL + 'en/');
     await next.addInitScript(() => Object.defineProperty(navigator, 'languages', { value: ['zh'] }));
     await next.goto('./', { waitUntil: 'commit' });
@@ -88,23 +92,91 @@ test('blocked storage does not prevent automatic or manual navigation', async ({
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
   });
   await page.goto('./', { waitUntil: 'commit' });
-  await expect(page).toHaveURL(baseURL + 'zh/');
-  await page.locator('.language').click();
+  await expect(page).toHaveURL(baseURL + 'zh-tw/');
+  await switchLanguage(page, 'en');
   await expect(page).toHaveURL(baseURL + 'en/');
   expect(errors).toEqual([]);
 });
 
 test.describe('entry without scripts', () => {
   test.use({ javaScriptEnabled: false });
-  test('both language links remain available without an automatic refresh', async ({ page, baseURL }) => {
-    for (const lang of ['zh', 'en']) {
+  test('all language links remain available without an automatic refresh', async ({ page, baseURL }) => {
+    for (const lang of languages) {
       await page.goto('./');
       await expect(page).toHaveURL(baseURL!);
       await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
-      const link = page.locator('a[hreflang="' + lang + '"]');
+      const link = page.locator('a[hreflang="' + languageTags[lang] + '"]');
       await expect(link).toBeVisible();
       await link.click();
       await expect(page).toHaveURL(baseURL + lang + '/');
+      await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
+      const target = lang === 'zh-tw' ? 'en' : 'zh-tw';
+      await switchLanguage(page, target);
+      await expect(page).toHaveURL(baseURL + target + '/');
     }
   });
+});
+
+test('explicit script or region determines Chinese only at the unprefixed entry', async ({ page, baseURL }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['fr', 'zh-Hans-TW', 'en'] });
+  });
+  await page.goto('./', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(baseURL + 'zh/');
+  await switchLanguage(page, 'zh-tw');
+  await expect(page).toHaveURL(baseURL + 'zh-tw/');
+  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe('zh-tw');
+  await page.goto('zh/wiki/tiny-tapeout/');
+  await expect(page).toHaveURL(baseURL + 'zh/wiki/tiny-tapeout/');
+  expect((await page.goto('en/unknown/zh-tw/'))?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto('./', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(baseURL + 'zh-tw/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant-TW');
+});
+
+test('one native language menu supports keyboard, outside dismissal and all peer routes', async ({ page, baseURL }) => {
+  await page.goto('en/sources/?grade=S&state=checked#tt01-report');
+  const toggle = page.locator('.language-toggle');
+  const options = page.locator('.language-options');
+  await expect(toggle).toHaveCount(1);
+  await expect(options).toBeHidden();
+  await toggle.press('Enter');
+  await expect(options.locator('[aria-current]')).toHaveText('English');
+  await expect(options.locator('a.language')).toHaveText(['简体中文', '繁體中文']);
+  await page.keyboard.press('ArrowDown');
+  await expect(languageLink(page, 'zh')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(languageLink(page, 'zh-tw')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(options).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await expect(options).toBeVisible();
+  // The expanded menu overlaps the heading on narrow screens. Tap the clear masthead margin.
+  await page.locator('.mast').click({ position: { x: 3, y: 5 } });
+  await expect(options).toBeHidden();
+  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+  for (const lang of ['zh-tw','zh','en','zh','zh-tw','en'] as const) {
+    await switchLanguage(page, lang);
+    await expect(page).toHaveURL(baseURL + lang + '/sources/?grade=S&state=checked#tt01-report');
+    await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
+    await expect(page.locator('#tt01-report')).toBeVisible();
+    expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe(lang);
+  }
+});
+
+test('both peers retain malformed filters and editable URL state', async ({ page, baseURL }) => {
+  const suffix = '?grade=S&grade=C&state=unknown#tt01-report';
+  await page.goto('zh/sources/' + suffix);
+  for (const lang of ['zh-tw', 'en'] as const) {
+    await expect(languageLink(page, lang)).toHaveAttribute('href', baseURL + lang + '/sources/' + suffix);
+  }
+  await switchLanguage(page, 'zh-tw');
+  await expect(page.locator('.source-filters [aria-invalid=true]')).toHaveCount(2);
+  await expect(page.locator('.sources li:visible')).toHaveCount(0);
+  await page.locator('[name=state]').selectOption('checked');
+  await switchLanguage(page, 'en');
+  await expect(page.locator('.source-filters [aria-invalid=true]')).toHaveCount(1);
+  await expect(page.locator('.sources li:visible')).toHaveCount(0);
 });

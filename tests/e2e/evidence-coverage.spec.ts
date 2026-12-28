@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 
 test('venue and institution evidence survives a language switch without conflating fabrication', async ({page})=>{
@@ -6,7 +7,7 @@ test('venue and institution evidence survives a language switch without conflati
   await expect(page.locator('#entry-porto-workshop')).toBeVisible();
   await page.locator('#entry-porto-workshop').click();
   await expect(page.locator('.aliases')).toContainText('活动地点');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.aliases')).toContainText('Venue');
   await expect(page.locator('.aliases')).toContainText('Portugal');
   await page.goto('en/events/uoft-two-designs/');
@@ -22,6 +23,6 @@ test('a layout claim can be traced from statistics to the exact files', async ({
   await expect(page.locator('.disclosure')).toContainText('TinyWhisper IHP130');
   await page.locator('.disclosure a[href="#tinywhisper-snapshot"]').click();
   await expect(page.locator('li:target .source-link')).toHaveAttribute('href',/\/tree\/[0-9a-f]{40}\/ihp130\/layout$/);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.disclosure')).toContainText('版图 GDS');
 });

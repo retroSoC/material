@@ -16,44 +16,43 @@ import '../styles/tapeouts.css';
 
 interface Props { lang: Language; id: string }
 const {lang,id} = Astro.props;
-const zh=lang==='zh';
+const zh=lang !== 'en';
 const row=shuttles.find(t=>t.run.id===id)!;
 const {run,host,children,events,reports,metric,sources}=row;
 const projects=archive.entities.filter(p=>events.some(e=>participants(e).includes(p.id)));
-const unknown=zh?'未注明':'Unknown';
+const unknown=lang === 'zh-tw' ? '未註明' : lang === 'zh' ? '未注明' : 'Unknown';
 const call=run.call;
 const kit=profiles.kits.find(k=>k.runs.some(r=>r.id===id));
-const stages = stageNames(zh);
+const stages = stageNames(lang);
 ---
 <article class="detail run-detail">
   <div class="detail-actions">
     <a class="crumb" href={href(lang,'tapeouts')}><Icon name="back" size={17}/><span>{nav.tapeouts[lang]}</span></a>
-    <span class="crumb-type">{zh?'批次详情':'Run'}</span>
-    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+    <span class="crumb-type">{lang === 'zh-tw' ? '批次詳情' : lang === 'zh' ? '批次详情' : 'Run'}</span>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span></button>
   </div>
   <div class="detail-grid">
     <div class="story">
-      <div class="eyebrow">{zh?'流片批次':'Shuttle record'}</div>
+      <div class="eyebrow">{lang === 'zh-tw' ? '投片批次' : lang === 'zh' ? '流片批次' : 'Shuttle record'}</div>
       <div class="run-title"><h1>{run.name}</h1></div>
       <div class="aliases"><RunStatus {run} {lang}/>{series(row) && <span>{series(row)}</span>}</div>
       <a data-runs={shuttles.map(r=>r.run.id).join(',')} data-add-run={id} class="run-link interactive" href={href(lang,'tapeouts')+'?compare='+id+'#compare'}>
-        {zh?'加入批次对比':'Add to comparison'} ↗
+        {lang === 'zh-tw' ? '加入批次比較' : lang === 'zh' ? '加入批次对比' : 'Add to comparison'} ↗
       </a>
       <dl class="facts">
-        {!host && <div><dt>{zh?'平台系列':'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>}
+        {!host && <div><dt>{lang === 'zh-tw' ? '平臺系列' : lang === 'zh' ? '平台系列' : 'Shuttle series'}</dt><dd>{series(row)||unknown}</dd></div>}
         {host && <div><dt>{zh?'母批次':'Host shuttle'}</dt>
           <dd><a class="run-link" href={href(lang,'tapeouts/'+host.id)}>{host.name} ↗</a></dd></div>}
-        {run.status!=='host' && <div><dt>{zh?'工艺':'Process'}</dt><dd>{processLabel(row,lang)}</dd></div>}
-        {run.status==='submitted' && <div><dt>{zh?'投稿项目':'Submissions'}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
-        {run.status==='host' && <div><dt>{zh?'已收录子批次':'Listed child runs'}</dt><dd>{children.length}</dd></div>}
+        {run.status!=='host' && <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}</dt><dd>{processLabel(row,lang)}</dd></div>}
+        {run.status==='submitted' && <div><dt>{lang === 'zh-tw' ? '投稿專案' : lang === 'zh' ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
+        {run.status==='host' && <div><dt>{lang === 'zh-tw' ? '已收錄子批次' : lang === 'zh' ? '已收录子批次' : 'Listed child runs'}</dt><dd>{children.length}</dd></div>}
       </dl>
-      {events.length>0 && <Section icon="clock" title={zh?'关联事件':'Related events'}>
+      {events.length>0 && <Section icon="clock" title={lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Related events'}>
         <EventList {lang} items={events}/>
       </Section>}
       {run.progress && <section class="stage-trail">
-        <h2>{zh?'阶段与证据':'Stages and evidence'}</h2>
-        <p>{zh?'按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。':
-          'Each date is an upper bound for the recorded stage. Other stages remain unconfirmed.'}</p>
+        <h2>{lang === 'zh-tw' ? '階段與證據' : lang === 'zh' ? '阶段与证据' : 'Stages and evidence'}</h2>
+        <p>{lang === 'zh-tw' ? '按可查證的進展列示。日期表示最遲在該時點已有依據，未列階段仍待核實。' : lang === 'zh' ? '按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。' : 'Each date is an upper bound for the recorded stage. Other stages remain unconfirmed.'}</p>
         <ol>{run.progress.map((step,index,steps)=><li data-stage={step.stage}
           id={steps.findIndex(s=>s.stage===step.stage)===index?'progress-'+step.stage:undefined}>
           <strong>{stages[step.stage]}</strong>
@@ -63,18 +62,18 @@ const stages = stageNames(zh);
         </li>)}</ol>
       </section>}
       <Trace ids={[id]} {lang}/>
-      {run.status==='submitted' && <p class="run-info">{zh?'已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。':'Submission records a design handoff. Fabrication, chip delivery and testing each require separate evidence.'}</p>}
-      {run.status==='cancelled' && <p class="run-info">{zh?'此批次已取消。投稿意向不计入实际投稿或完成流片。':'This run was cancelled. Proposals do not count as submissions or completed tapeouts.'}</p>}
+      {run.status==='submitted' && <p class="run-info">{lang === 'zh-tw' ? '已提交指設計已送交該批次。晶片製造、回片及驗證進度需另查證據。' : lang === 'zh' ? '已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。' : 'Submission records a design handoff. Fabrication, chip delivery and testing each require separate evidence.'}</p>}
+      {run.status==='cancelled' && <p class="run-info">{lang === 'zh-tw' ? '此批次已取消。投稿意向不計入實際投稿或完成投片。' : lang === 'zh' ? '此批次已取消。投稿意向不计入实际投稿或完成流片。' : 'This run was cancelled. Proposals do not count as submissions or completed tapeouts.'}</p>}
       {kit && <p class="run-info"><a class="run-link" href={href(lang,'wiki/'+kit.id)+'#kit'}>
-        {zh?'工艺套件、工具与设计案例':'Process kit, tools and design cases'} · {run.process} ↗
+        {lang === 'zh-tw' ? '製程套件、工具與設計案例' : lang === 'zh' ? '工艺套件、工具与设计案例' : 'Process kit, tools and design cases'} · {run.process} ↗
       </a></p>}
       {run.processSource && <a class="run-link" href={source(run.processSource).url}>
-        {zh?'核对工艺依据':'Check process evidence'} · {source(run.processSource).name[lang]} ↗
+        {lang === 'zh-tw' ? '核對製程依據' : lang === 'zh' ? '核对工艺依据' : 'Check process evidence'} · {source(run.processSource).name[lang]} ↗
       </a>}
       {call && <section class="run-window">
-        <h2>{zh?'投稿窗口':'Submission window'}</h2>
+        <h2>{lang === 'zh-tw' ? '投稿視窗' : lang === 'zh' ? '投稿窗口' : 'Submission window'}</h2>
         <p><time datetime={call.opens}>{formatDate(call.opens,lang)}</time> – <time datetime={call.deadline}>{formatDate(call.deadline,lang)}</time></p>
-        <p>{zh?'日程核对于 ':'Schedule checked '}{formatDate(call.asOf,lang)} · <a class="run-link" href={source(call.source).url}>{zh?'查看官方日程':'Official schedule'} ↗</a></p>
+        <p>{lang === 'zh-tw' ? '日程核對於 ' : lang === 'zh' ? '日程核对于 ' : 'Schedule checked '}{formatDate(call.asOf,lang)} · <a class="run-link" href={source(call.source).url}>{lang === 'zh-tw' ? '檢視官方日程' : lang === 'zh' ? '查看官方日程' : 'Official schedule'} ↗</a></p>
       </section>}
       {children.length>0 && <Section icon="layers" title={zh?'子批次':'Child runs'}>
         <ul class="run-children">{children.map(child=><li>
@@ -82,21 +81,21 @@ const stages = stageNames(zh);
           <RunStatus run={child} {lang}/>
         </li>)}</ul>
       </Section>}
-      {reports.length>0 && <Section icon="feed" title={zh?'相关报道':'Related coverage'}>
+      {reports.length>0 && <Section icon="feed" title={lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Related coverage'}>
         <ReportList {lang} items={reports}/>
       </Section>}
     </div>
     <aside>
       {metric && <figure class="submission-plate">
-        <figcaption>{run.name} / {zh?'投稿项目':'Submissions'} <b>{metric.value}</b></figcaption>
+        <figcaption>{run.name} / {lang === 'zh-tw' ? '投稿專案' : lang === 'zh' ? '投稿项目' : 'Submissions'} <b>{metric.value}</b></figcaption>
         <div aria-hidden="true">{Array.from({length:metric.value},()=><i/>)}</div>
-        <small>{zh?'每格代表一个投稿项目，与物理布局无关。':'One square per submission. This is not a die layout.'}</small>
+        <small>{lang === 'zh-tw' ? '每格代表一個投稿專案，與物理佈局無關。' : lang === 'zh' ? '每格代表一个投稿项目，与物理布局无关。' : 'One square per submission. This is not a die layout.'}</small>
         {metric.sources.map(id=><a href={'#'+id}>{source(id).name[lang]} ↘</a>)}
       </figure>}
-      <Section icon="source" title={zh?'批次来源':'Shuttle sources'} more={zh?'等级说明':'Grades'} href={href(lang,'sources')}>
+      <Section icon="source" title={lang === 'zh-tw' ? '批次來源' : lang === 'zh' ? '批次来源' : 'Shuttle sources'} more={lang === 'zh-tw' ? '等級說明' : lang === 'zh' ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
         <SourceList items={sources.map(source)} {lang}/>
       </Section>
-      {projects.length>0 && <Section icon="book" title={zh?'关联百科':'Related entries'}>
+      {projects.length>0 && <Section icon="book" title={lang === 'zh-tw' ? '關聯百科' : lang === 'zh' ? '关联百科' : 'Related entries'}>
         <ProjectList items={projects} {lang}/>
       </Section>}
       <Correction {id} {lang} title={run.name} group="tapeouts" refs={run.sources}/>

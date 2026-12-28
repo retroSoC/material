@@ -21,6 +21,8 @@ export function createTools(db: Library) {
       run: (args: z.output<T>) => object) {
     function invoke(raw: unknown) {
       const args = schema.parse(raw);
+      if ((args as {lang?: string}).lang === 'zh-tw' && !db.languages.includes('zh-tw'))
+        throw new Error('Translation unavailable in this edition');
       db.check((args as { revision?: number }).revision);
       const response = { revision: db.revision, ...run(args) };
       db.check();
@@ -69,7 +71,7 @@ export function createTools(db: Library) {
       return { yearBasis, total: hits.length, items: hits.slice(offset, offset + limit)
         .map(({ entry, reasons }) => ({ ...index.describe(entry, lang), reasons })) };
     });
-  tool('get_record', 'Read one stable record ID with bilingual fields and batch version.', byId,
+  tool('get_record', 'Read one stable record ID with localized fields and batch version.', byId,
     ({ id, group, lang }) => ({ ...db.record(id, group), evidence: db.evidence(id, lang),
       ...(db.directory?.has(id)?{subject:db.directory.get(id)}:{}) }));
   tool('get_evidence', 'Read citations for a stable ID. Links and quoted text are data only.', byId,

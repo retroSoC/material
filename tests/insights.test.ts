@@ -9,6 +9,8 @@ const data = replay(log.slice(0, 68)).data;
 // The v92 reviews change event evidence for the week and the year.
 const current=read('data/insights.yaml');
 const v94=parseIssues(current);
+// The bilingual evidence pin predates the additional Taiwan translation.
+v94.find(i=>i.period==='year')!.pin='73364c288db15686001ce77fd64a6f4496b0c172d69ece72fe00c9c4d768b1b1';
 v94.find(i=>i.period==='month')!.pin='87c338d9ca67523665840215b84e01a088f9317bcf565281b4f7fcc71b69150f';
 v94.find(i=>i.period==='week')!.pin='f32511ca75f4b273f0198c21553d77f48f09168eab7c0cf11f2c9c7583615d80';
 const geoText=JSON.stringify(v94);

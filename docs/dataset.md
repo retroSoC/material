@@ -1,5 +1,21 @@
 # 版本化数据集与静态查询 · Versioned data and static queries
 
+## 三语迁移 · Three-language migration
+
+三语版沿用 `api/v1/`、`schemaVersion: 1` 和既有 ID。站点 `manifest.json`、API 的 `editions.json` 及 `editions/{revision}/manifest.json` 均声明以下字段。此处只列语言信息。
+
+```json
+{ "format": "trilingual", "languages": ["zh", "zh-tw", "en"] }
+```
+
+应用升级时，先让读取器识别格式和完整语言列表，再更换数据。两个 API 清单必须一致。切换格式后应清除旧分片、索引及快照，按新清单重新读取。只有第 1–97 版的历史双语包可同时省略两个声明。新版缺字段、语言混用、摘要不符或语言次序错误时停止读取。历史包没有繁中译文，不能向其请求 `zh-tw`。
+
+The paths, IDs and schema version stay stable. Read both API markers before opening a package. Upgrade strict field lists first, then replace the entire local cache on a format change. Only historical editions 1–97 may omit both declarations. Reject partial declarations, inconsistent languages or missing translations. The checked [Blit client](blit-example.mjs) reads either format.
+
+第一次从双语迁移到三语时，记录与整包的 `contentHash` 包含繁中译文。`changes.modified` 只按迁移前已存在的字段比较，新增译文不会单独触发更正。后续三语版本的任一译文变化均参与比较。关注规则和已读状态沿用原存储，实际更正及撤回继续提示。
+
+Full content hashes include every translation. At the first transition, the change list compares the fields present in the previous edition. Adding Traditional Chinese alone creates no correction alert. Later translation edits count as changes. Existing follows and read state carry forward, including real corrections and withdrawals.
+
 ## 本地复现 · Local reproduction
 
 从仓库根目录运行。首次构建会从空目录重放已签核版本，替换本地公开预览，不发布到网上。PowerShell 示例使用项目子路径。
@@ -52,7 +68,7 @@ The manifest covers the compact relation index. Each case has one subject, event
 
 ## 字段与来源 · Contract and evidence
 
-[档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。中英文文本使用非空 `{zh,en}`。稳定 ID 在全库唯一。
+[档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。三语版的本地化文本和百科正文均使用非空 `{zh,"zh-tw",en}`。稳定 ID 在全库唯一。
 
 | 组 / Group | 字段及语义 / Fields |
 | --- | --- |
@@ -64,11 +80,11 @@ The manifest covers the compact relation index. Each case has one subject, event
 | metrics | shuttle、measure、value、sources。submitted-projects 为投稿项目数，以批次和指标去重 |
 | geography | name、region?、role、sources。角色为场地、机构、作者或制造厂 |
 
-单条文件另含 `schemaVersion`、整站 `revision`、`group`、`record`、最新有效批次 `batch.{revision,updatedAt}`、`references`、`sourceIds`、双语 `pages` 和 `contentHash`。只有实体包含 `wiki`。来源的 sourceIds 指向自身。没有独立详情的来源、指标和地理对象分别链接到来源、统计和地图页。
+单条文件另含 `schemaVersion`、整站 `revision`、`group`、`record`、最新有效批次 `batch.{revision,updatedAt}`、`references`、`sourceIds`、各语言的 `pages` 和 `contentHash`。只有实体包含 `wiki`。来源的 sourceIds 指向自身。没有独立详情的来源、指标和地理对象分别链接到来源、统计和地图页。
 
 内容摘要使用 [digest](../tools/editorial/batch.ts) 对 `[group,record,wiki或null]` 求值，递归按键名排序，保留数组次序。整站摘要取记录键到内容摘要的映射。批次、构建时间及页面地址不影响事实变化。版本号改变时应更新缓存，即使差异为空。
 
-Each record follows the generated schema. Optional properties are omitted. Dates retain year, month or day precision. Batch stamps identify the latest active batch carrying the ID. Content hashes cover the group, raw facts and paired wiki text, ignoring batch stamps, build times and page routes. Object keys are sorted recursively and array order is significant.
+Each record follows the generated schema. Optional properties are omitted. Dates retain year, month or day precision. Batch stamps identify the latest active batch carrying the ID. Content hashes cover the group, raw facts and localized wiki text, ignoring batch stamps, build times and page routes. Object keys are sorted recursively and array order is significant.
 
 第 67 版增加可选的 events[].technologyLinks、tapeouts[].processSource 与 tapeouts[].progress。旧版记录和查询地址保持可用。使用严格字段白名单的客户端先更新 Schema。详见[证据表](phase5-evidence.md)。
 
@@ -77,6 +93,6 @@ Edition 67 adds optional technology links on events and process citations and st
 ## 边界与验收 · Scope and checks
 
 - 62→63 无事实变化。63→64 新增 Yosys 的来源、事件和新闻共 3 条。TT01 开放投稿为 2022-08-17，原报道为 2022-09-04。2021-07 的雁栖湖事件保持月精度。
-- `pnpm check` 覆盖签核回放、证据更正、旧版或损坏包、撤回后重建、双语链接及全部有效记录。已下载副本无法远程撤回。重新联网须先刷新版本入口。
+- `pnpm check` 覆盖签核回放、证据更正、旧版或损坏包、撤回后重建、各语言链接及全部有效记录。已下载副本无法远程撤回。重新联网须先刷新版本入口。
 - 参照[署名说明](credits.md)区分代码、原创说明与第三方资料。此试点未改变 LICENSE 或授予新的再分发权。批量转载原创说明或复用第三方内容前，需分别确认授权。
 - The pilot adds no license grant. Check the existing credits and obtain appropriate permission for redistribution. Keep intake, drafts, review records and historical reports out of the public package.

@@ -1,16 +1,17 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 94,
+  "base": 95,
   "versions": {
     "facts": "65fc99e95b88feefcbe5def03b037d555fc7a86f94c8176476bfc34d7519d071",
     "zh": "506da74fc0c35d0b755d9f24af970ad0ffeb63d84018e010a5ad31cd823dae74",
     "en": "07556df7d4b5bb47760879c57da1190feec79d336ce86617db10e2a2d7a83956",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "a70a30b2332457051efb66ca81efe679004c975a499f1ba6a878768a7aa28f3a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T05:29:42.091Z",
+  "reviewedAt": "2026-12-28T09:29:27.624Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -311,5 +313,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 83–85 · 83-03 · 校样 32692313f74f。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，chip-delivery-reports 校样 8f55e37b51b7，界面 4c8bf6aa3196。核对 87 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 48 项原始来源核验及相应身份依据。"
 }

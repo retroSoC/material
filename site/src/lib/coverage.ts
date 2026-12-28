@@ -29,7 +29,7 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
   const stories:Story[] = entries.map(({node,meta})=>({
     ...JSON.parse(node.dataset.story!), id:node.dataset.entry!, date:node.dataset.date, meta,
   }));
-  const zh = lang==='zh';
+  const zh = lang !== 'en';
   function link(path:string, text:string) {
     const a = document.createElement('a');
     a.href = href(lang,path);
@@ -57,8 +57,8 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
       for (const story of children.values()) {
         const li = document.createElement('li');
         const date = document.createElement('span');
-        date.textContent = (story.date ? (zh?'报道 · ':'Published · ')+story.date : (zh?'报道日期未知':'Undated report'))+
-          ' · '+story.author+(story.pending ? (zh?' · 待核实':' · Pending'):'');
+        date.textContent = (story.date ? (lang === 'zh-tw' ? '報導 · ' : lang === 'zh' ? '报道 · ' : 'Published · ')+story.date : (lang === 'zh-tw' ? '報導日期未知' : lang === 'zh' ? '报道日期未知' : 'Undated report'))+
+          ' · '+story.author+(story.pending ? (lang === 'zh-tw' ? ' · 待核實' : lang === 'zh' ? ' · 待核实' : ' · Pending'):'');
         li.append(date,link('news/'+story.id,story.title));
         list.append(li);
       }
@@ -68,7 +68,7 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
     area.hidden = !groups.length;
     multi.querySelector('b')!.textContent=String(groups.filter(group=>group.stories.size>1).length);
     multi.hidden=!groups.length;
-    return zh ? groups.length+' 个事件 · '+count+' 篇报道（去重）' :
+    return zh ? groups.length+(lang === 'zh-tw' ? ' 個事件 · ' : ' 个事件 · ')+count+(lang === 'zh-tw' ? ' 篇報導（去重）' : ' 篇报道（去重）') :
       groups.length+(groups.length===1?' event · ':' events · ')+count+(count===1?' distinct report':' distinct reports');
   };
 }

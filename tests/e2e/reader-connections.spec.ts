@@ -1,3 +1,4 @@
+import { switchLanguage, languageLink } from './navigation';
 import { test, expect } from '@playwright/test';
 
 test('a group survives its two reports, language switch and keyboard return',async({page})=>{
@@ -10,7 +11,7 @@ test('a group survives its two reports, language switch and keyboard return',asy
   await group.locator('a[href*="basilisk-paper-news"]').press('Enter');
   await expect(page.locator('.peer-report')).toHaveCount(1);
   await page.locator('.peer-report a[href*="basilisk-platform-news"]').click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.peer-report a[href*="basilisk-paper-news"]')).toBeVisible();
   await page.locator('.crumb').click();
   await expect(group.locator('h2 a')).toBeFocused();
@@ -39,8 +40,8 @@ test('home separates clocks and routes through history to the China guide',async
   await expect(stop).toBeFocused();
   await stop.press('Enter');
   await expect(page).toHaveURL(/zh\/events\/ysyx-start\/\?.*trail=china/);
-  await expect(page.locator('.language')).toHaveAttribute('href',/en\/events\/ysyx-start\/\?.*trail=china/);
-  await page.locator('.language').click();
+  await expect(languageLink(page)).toHaveAttribute('href',/en\/events\/ysyx-start\/\?.*trail=china/);
+  await switchLanguage(page);
   await expect(page.locator('.crumb')).toHaveAttribute('href',/en\/timeline\/\?trail=china#entry-stop-china-ysyx-start/);
   await page.locator('.crumb').click();
   await expect(page.locator('#entry-stop-china-ysyx-start')).toBeFocused();
@@ -49,7 +50,7 @@ test('home separates clocks and routes through history to the China guide',async
 test('a report previews one rule across languages, only an explicit save follows it',async({page})=>{
   await page.goto('zh/news/tt01-on-mpw7/');
   await page.locator('.offer-list a[href*="topic=fabrication"]').click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('#watch-project')).toHaveValue('tiny-tapeout');
   await expect(page.locator('#watch-topic')).toHaveValue('fabrication');
   await expect(page.locator('#watch-preview')).toContainText('Choose Follow');
@@ -61,6 +62,6 @@ test('a report previews one rule across languages, only an explicit save follows
   await page.goto('en/resources/?project=missing&topic=eda#following');
   await expect(page.locator('#watch-preview')).toContainText('invalid');
   await expect(page.locator('#watch-form button')).toBeDisabled();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('#watch-form button')).toBeDisabled();
 });

@@ -1,16 +1,17 @@
 {
   "batch": "european-design-labs",
-  "base": 61,
+  "base": 88,
   "versions": {
     "facts": "59e76ed67964ff2d0bebf057241e9cac1f122a7d3cbeb848a4e606aa58f14728",
     "zh": "f81de8450ea82723feaeb66e23af17f528a82f38ca36eb0ea78ca0fd716e0ca7",
     "en": "b47fd14f3730b067d5e7c4691a6e9943a8407fd734a5ca4962b07d8d76d8d75a",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "66d307a680cf73fd89916f66b46e8d66b7d028f314f0b062f19cd7c17dc4fecb"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:42:01.687Z",
+  "reviewedAt": "2026-12-28T09:29:27.185Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -173,5 +175,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · dca6004c0e。核对 jku-gallery-project 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
+  "reason": "经维护者授权复核三语首发，european-design-labs 校样 aefc3c3357ed，界面 4c8bf6aa3196。核对 39 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 25 项原始来源核验及相应身份依据。"
 }

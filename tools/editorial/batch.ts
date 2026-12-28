@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { archiveSchema, languages, type Archive, type Language } from '../../schemas/archive';
+import { archiveSchema, legacyArchiveSchema, languages, type Archive, type Language } from '../../schemas/archive';
 import { validateArchive } from '../archive';
 
 export const slug = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
@@ -39,7 +39,7 @@ export function batches(root: string) {
 
 export function glossary(root: string) {
   const terms = z
-    .array(z.strictObject({ zh: label, en: label, aliases: z.array(label) }))
+    .array(z.strictObject({ zh: label, 'zh-tw': label, en: label, aliases: z.array(label) }))
     .min(1)
     .parse(yamlInput(root, 'editorial/glossary.yaml'));
   if (!unique(terms.map((t) => t.zh))) throw new Error('Duplicate glossary term');
@@ -62,7 +62,7 @@ export function digest(value: unknown) {
     .digest('hex');
 }
 
-// UI copy (including accessibility labels) participates in the review revision.
+// Bind both text and rendering assets. Hash binary fonts as bytes, not UTF-8.
 export function insightCopy(root: string) {
   const path = join(root,'data/insights.yaml');
   return existsSync(path) ? read(path) : null;
@@ -77,22 +77,36 @@ export function interfaceRevision(root: string, copy = insightCopy(root), profil
   const dir = join(root, 'site/src');
   const paths = readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .map((path) => path.replaceAll('\\', '/'))
-    .filter((path) => /\.(astro|tsx|ts)$/.test(path))
+    .filter((path) => /\.(astro|tsx|ts|css|woff2?|ttf|otf)$/.test(path))
     .sort();
-  const files = paths.map((path) => [path, read(join(dir, path))]);
+  const files = paths.map((path) => [path, /\.(woff2?|ttf|otf)$/.test(path)
+    ? createHash('sha256').update(readFileSync(join(dir, path))).digest('hex')
+    : read(join(dir, path))]);
   if (copy !== null) files.push(['data/insights.yaml',copy]);
   if (profiles !== null) files.push(['data/profiles.yaml',profiles]);
   return digest(files);
 }
 
-export const snapshotSchema = z.strictObject({
+export const legacySnapshotSchema = z.strictObject({
   name: slug,
-  data: archiveSchema,
+  data: legacyArchiveSchema,
   wiki: z.record(z.string(), z.strictObject({ zh: label, en: label })),
   glossary: hash,
   ui: hash,
 });
+export const snapshotSchema = legacySnapshotSchema.extend({
+  data: archiveSchema,
+  wiki: z.record(z.string(), z.strictObject({ zh: label, 'zh-tw': label, en: label })),
+});
 export type Snapshot = z.infer<typeof snapshotSchema>;
+export type PublishedSnapshot = Snapshot | z.infer<typeof legacySnapshotSchema>;
+
+// Each valid batch contains at least one entity. Strict snapshot parsing rules
+// out a mixture of two- and three-language fields within it.
+export function legacySnapshot(snapshot: PublishedSnapshot) {
+  const first = snapshot.data.entities[0];
+  return !!first && !Object.hasOwn(first.name, 'zh-tw');
+}
 type Group = keyof Archive;
 export type Draft = { group: Group; index: number; row: Record<string, unknown> & { id: string } };
 
@@ -119,8 +133,8 @@ export function social(url: string) {
   return /(^|\.)(x\.com|twitter\.com|linkedin\.com|bsky\.app|mastodon\.social|weibo\.com)$/.test(host);
 }
 
-export function checkSnapshot(snapshot: Snapshot, requireChecked = true) {
-  const data = validateArchive(snapshot.data);
+export function checkSnapshot(snapshot: PublishedSnapshot, requireChecked = true) {
+  const data = validateArchive(snapshot.data, legacySnapshot(snapshot));
   if (!data.entities.length) throw new Error(snapshot.name + ': a publication batch needs a project');
   const keys = Object.keys(snapshot.wiki);
   if (data.entities.length !== keys.length || data.entities.some((p) => !Object.hasOwn(snapshot.wiki, p.id))) {
@@ -138,13 +152,13 @@ export function prepare(root: string, selection: Batch, requireChecked = true): 
 
 // Reuse the YAML, glossary and UI fingerprints within one synchronous scan. A later scan
 // and every review or publication must observe the files on disk again.
-export function draftInspector(root: string) {
+export function draftInspector(root: string, requireChecked = false) {
   let rows: ReadonlyMap<string, Draft> | undefined;
   let shared: Pick<Snapshot, 'glossary' | 'ui'> | undefined;
   return (selection: Batch) => {
     rows ??= drafts(root);
     shared ??= { glossary: digest(glossary(root)), ui: interfaceRevision(root) };
-    return selectDraft(root, selection, false, rows, shared);
+    return selectDraft(root, selection, requireChecked, rows, shared);
   };
 }
 
@@ -167,7 +181,7 @@ function selectDraft(
   );
   const wiki: Snapshot['wiki'] = {};
   for (const { id } of data.entities) {
-    const pair = { zh: article(root, id, 'zh'), en: article(root, id, 'en') };
+    const pair = { zh: article(root, id, 'zh'), 'zh-tw': article(root, id, 'zh-tw'), en: article(root, id, 'en') };
     for (const lang of languages)
       if (!pair[lang]) throw new Error('Missing translation: content/wiki/' + id + '/' + lang + '.md');
     wiki[id] = pair;
@@ -195,42 +209,50 @@ export const localizedFields = {
 
 // Store independent fingerprints so an editor can see which side changed.
 // Shared references and metadata are part of the fact revision.
-export function revisions(snapshot: Snapshot) {
+export function revisions(snapshot: PublishedSnapshot) {
   const shared: unknown[] = [];
-  const copy: { zh: unknown[]; en: unknown[] } = { zh: [], en: [] };
+  const legacy = legacySnapshot(snapshot);
+  const copy: Record<Language, unknown[]> = { zh: [], 'zh-tw': [], en: [] };
+  const append = (id: string, field: string, text: Partial<Record<Language, string>>) => {
+    for (const lang of languages) {
+      if (legacy && lang === 'zh-tw') continue;
+      copy[lang].push([id, field, text[lang]]);
+    }
+  };
   for (const group of groups)
     for (const row of snapshot.data[group]) {
       const facts: Record<string, unknown> = { ...row };
       for (const field of localizedFields[group]) {
         const pair = facts[field] as Record<Language, string>;
-        for (const lang of languages) copy[lang].push([row.id, field, pair[lang]]);
+        append(row.id, field, pair);
         delete facts[field];
       }
       if (group === 'events' && 'placeReview' in row && row.placeReview) {
         const {note,...entry}=row.placeReview;
-        for (const lang of languages) copy[lang].push([row.id, 'placeReview.note', note[lang]]);
+        append(row.id, 'placeReview.note', note);
         facts.placeReview=entry;
       }
       if (group === 'events' && 'contributions' in row && row.contributions) {
         facts.contributions = row.contributions.map(({ role, ...entry }) => {
-          for (const lang of languages) copy[lang].push([row.id, 'role.'+entry.actor, role[lang]]);
+          append(row.id, 'role.'+entry.actor, role);
           return entry;
         });
       }
       if (group === 'tapeouts' && 'progress' in row && row.progress) {
         facts.progress = row.progress.map(({ note, ...stage }) => {
-          for (const lang of languages) copy[lang].push([row.id, stage.stage, note[lang]]);
+          append(row.id, stage.stage, note);
           return stage;
         });
       }
       shared.push([group, facts]);
     }
   for (const [id, pair] of Object.entries(snapshot.wiki).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
-    for (const lang of languages) copy[lang].push([id, 'body', pair[lang]]);
+    append(id, 'body', pair);
   }
   return {
     facts: digest(shared),
     zh: digest(copy.zh),
+    ...(legacy ? {} : { 'zh-tw': digest(copy['zh-tw']) }),
     en: digest(copy.en),
     glossary: snapshot.glossary,
     ui: snapshot.ui,

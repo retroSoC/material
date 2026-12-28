@@ -19,7 +19,8 @@ export function prepareReview(root: string, state: Edition, name: string) {
   const file = join(root, '.cache/editorial', name + '.review.yaml');
   if (existsSync(file)) {
     const previous = parse(read(file));
-    if (previous?.review?.base === form.base && digest(previous.copy) === digest(snapshot)) return file;
+    if (previous?.review?.base === form.base && digest(previous.copy) === digest(snapshot) &&
+        digest(previous.glossary) === snapshot.glossary) return file;
     throw new Error('Stale review, preserve or move it before generating another: ' + file);
   }
   const content = { review: form, copy: snapshot, glossary: glossary(root) };
@@ -30,7 +31,7 @@ export function prepareReview(root: string, state: Edition, name: string) {
   save(
     file,
     [
-      '# Review both languages and each source. Edit only the review section.',
+      '# Review Simplified Chinese, Taiwan Traditional Chinese, English and every source. Edit only the review section.',
       '# Set decision to approve or changes-requested. Supply editor, ISO reviewedAt and public reason.',
       '# Never put confidential notes here. The decision will enter Git.',
       stringify(content, { lineWidth: 0 }),
@@ -56,9 +57,17 @@ export function recordReview(root: string, state: Edition, name: string) {
 
 export function candidates(root: string, state: Edition, names: string[], reason: string): Action {
   const issues: string[] = [];
+  if (state.legacy) {
+    const missing = [...state.active.keys()].filter(name => !names.includes(name));
+    if (missing.length) issues.push('Migrate every active batch to three languages together. Missing: ' + missing.join(', '));
+  }
+  const list = new Map(batches(root).map(batch => [batch.name, batch]));
+  const inspect = draftInspector(root, true);
   const selected = names.flatMap((name) => {
     try {
-      const snapshot = prepare(root, selection(root, name));
+      const batch = list.get(slug.parse(name));
+      if (!batch) throw new Error('Unknown batch ' + name);
+      const snapshot = inspect(batch);
       const receipt = latestReview(root, name);
       if (!receipt) throw new Error('no editorial decision');
       const review = checkDecision(snapshot, reviewBase(state, snapshot), receipt);

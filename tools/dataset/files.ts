@@ -1,5 +1,5 @@
-import { locationRows } from '../../site/src/lib/places';
-import {eventRegions,placeIndex} from '../../site/src/lib/places';
+import { eventRegions, locationRows, placeIndex } from '../../site/src/lib/places';
+import { bilingualContent, datasetFormat, legacyLanguages } from '../../site/src/lib/record-keys';
 import { subjectRows } from '../../site/src/lib/subject-file';
 import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
@@ -19,12 +19,17 @@ export const fingerprint = (bytes: string | Buffer) => ({
 type FileInfo = ReturnType<typeof fingerprint>;
 export const bucketPath = (key: Key) => 'catalog/' + digest(key)[0] + '.json';
 
-function pages(base: string, group: Group, id: string) {
+function pages(base: string, group: Group, id: string, legacy: boolean) {
   const path = {
     entities: 'wiki/' + id, events: 'events/' + id, news: 'news/' + id,
     tapeouts: 'tapeouts/' + id, sources: 'sources', geography: 'atlas', metrics: 'statistics',
   }[group];
-  return Object.fromEntries(languages.map((lang) => [lang, base + '/' + lang + '/' + path + '/']));
+  return Object.fromEntries((legacy ? legacyLanguages : languages).map((lang) => [lang, base + '/' + lang + '/' + path + '/']));
+}
+
+export function configurationRows(edition: Replay['edition'], profiles: string | null) {
+  const kits = kitIndex(edition.data, profiles);
+  return edition.legacy ? bilingualContent(kits) : kits;
 }
 
 export function eventIndexes(data: Archive) {
@@ -49,7 +54,8 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const report = reports.at(-1);
   if (!report) return;
   const { revision, counts, total, contentHash, changes } = report;
-  const { data, wiki } = edition;
+  const { data, wiki, legacy } = edition;
+  const languageInfo = legacy ? {} : { format: datasetFormat, languages };
   const versions = stamps(edition, log);
   const prefix = 'editions/' + revision + '/';
   const header = { schemaVersion, revision };
@@ -67,7 +73,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const links = prefix + 'relations.json';
   files[links] = save(links, relations(data,revision));
   const configs = prefix+'kits.json';
-  files[configs] = save(configs,{kits:kitIndex(data,profiles)});
+  files[configs] = save(configs,{kits:configurationRows(edition,profiles)});
   const subjects=prefix+'subjects.json';
   files[subjects]=save(subjects,{subjects:subjectRows(data,revision,profilesFor(data,profiles).byEntity)});
   for (const group of groups) {
@@ -78,7 +84,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
       buckets.get(bucket)![key] = save('records/' + key + '.json', {
         group, record: row, batch: versions.get(row.id),
         ...current.get(key), ...(group === 'entities' ? { wiki: wiki[row.id] } : {}),
-        sourceIds: sourceIds(row), pages: pages(base, group, row.id),
+        sourceIds: sourceIds(row), pages: pages(base, group, row.id, legacy),
       });
     }
   }
@@ -90,10 +96,10 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
     files[path] = save(path, { from, ...changes });
   }
   const manifest = save(prefix + 'manifest.json', {
-    updatedAt: edition.last!.createdAt, total, counts, contentHash, files,
+    ...languageInfo, updatedAt: edition.last!.createdAt, total, counts, contentHash, files,
   });
   save('editions.json', {
-    manifest, available: [revision],
+    ...languageInfo, manifest, available: [revision],
     superseded: revision > 1 ? { first: 1, last: revision - 1, replacement: revision } : null,
   });
 }

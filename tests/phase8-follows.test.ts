@@ -1,5 +1,7 @@
 import {expect,test} from 'vitest';
+import {createHash} from 'node:crypto';
 import {digest} from '../tools/editorial/batch';
+import {history,replay} from '../tools/editorial/history';
 import {archive,profiles} from '../site/src/lib/catalog';
 import {landscape,inLandscape} from '../site/src/lib/landscape';
 import {roleKeys} from '../site/src/lib/functions';
@@ -7,6 +9,31 @@ import {matches as wiki} from '../site/src/lib/browse';
 import {listing} from '../site/src/lib/records';
 import {feedItems,matches,parseRules,caseCount,advance} from '../site/src/lib/follows';
 import {followRequest} from '../site/src/lib/follow-links';
+
+test('a bilingual reading baseline migrates once without masking corrections or withdrawals', {timeout:60000}, () => {
+  // Use the byte-order-sensitive hash stored by the actual browser, not the sorted catalog digest.
+  const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const rules = parseRules([{ project: 'tiny-tapeout', topic: '' }]);
+  const before = replay(history('.').slice(0, 97));
+  const old = feedItems(before.data, 'en', hash);
+  const previous = advance(undefined, 97, old, rules);
+  const id = 'tt01-on-mpw7';
+  expect(previous.seen[id]).toBeTruthy();
+  const items = feedItems(archive, 'zh-tw', hash);
+  const current = advance(previous, 98, items, rules);
+  expect(current.updates).toEqual({added:[], corrected:[], withdrawn:[]});
+  expect(current.seen[id]).not.toBe(previous.seen[id]);
+  expect(advance(current, 99, feedItems(archive, 'zh', hash), rules).updates.corrected).toEqual([]);
+  const unread = { ...previous, updates: { ...previous.updates, added: [id] } };
+  expect(advance(unread, 98, items, rules).updates.added).toEqual([id]);
+  const evidence = structuredClone(archive);
+  evidence.sources.find(source => source.id === 'tt01-report')!.published = '2022-09-05';
+  expect(advance(previous, 98, feedItems(evidence, 'zh-tw', hash), rules).updates.corrected).toContain(id);
+  const translated = structuredClone(archive);
+  translated.news.find(report => report.id === id)!.title['zh-tw'] += '（修訂）';
+  expect(advance(current, 99, feedItems(translated, 'en', hash), rules).updates.corrected).toContain(id);
+  expect(advance(previous, 98, items.filter(item => item.id !== id), rules).updates.withdrawn).toContain(id);
+});
 
 test('every project function intersection agrees with the wiki, including no classification',()=>{
   const directory=landscape(archive,profiles.byEntity);

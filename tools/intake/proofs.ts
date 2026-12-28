@@ -6,7 +6,7 @@ import type { analyze } from './match';
 
 type Report = ReturnType<typeof analyze>;
 const text = z.string().trim().min(1).max(1200);
-const pair = z.strictObject({ zh: text, en: text });
+const localized = z.strictObject({ zh: text, 'zh-tw': text, en: text });
 const draftSchema = z.strictObject({
   revision: z.int().positive(),
   drafts: z
@@ -14,9 +14,9 @@ const draftSchema = z.strictObject({
       z.strictObject({
         group: hash,
         version: hash,
-        title: pair,
-        summary: pair,
-        review: pair,
+        title: localized,
+        summary: localized,
+        review: localized,
       }),
     )
     .min(1)
@@ -30,9 +30,9 @@ export function renderProofs(input: unknown, report: Pick<Report, 'revision' | '
   if (drafts.revision !== report.revision) throw Error('Archive changed; compare again');
   const seen = new Set<string>();
   const lines = [
-    '# 本地双语校样 · Local bilingual proofs',
+    '# 本地三语校样 · 本機三語校樣 · Local trilingual proofs',
     '',
-    '待编辑复核，未签核，未发布。Pending review. Unpublished.',
+    '待编辑复核，未签核，未发布。待編輯複核，尚未簽核或發布。Pending review. Unpublished.',
     '',
     'Archive v' + report.revision + ' · ' + drafts.drafts.length + ' drafts',
     '',
@@ -48,6 +48,12 @@ export function renderProofs(input: unknown, report: Pick<Report, 'revision' | '
       escape(item.summary.zh),
       '',
       '**待核** ' + escape(item.review.zh),
+      '',
+      '### ' + escape(item.title['zh-tw']),
+      '',
+      escape(item.summary['zh-tw']),
+      '',
+      '**待查證** ' + escape(item.review['zh-tw']),
       '',
       '### ' + escape(item.title.en),
       '',
@@ -140,9 +146,9 @@ export function proofTemplate(report: Report) {
     drafts: chosen.map((g) => ({
       group: g.id,
       version: g.version,
-      title: { zh: '', en: '' },
-      summary: { zh: '', en: '' },
-      review: { zh: '', en: '' },
+      title: { zh: '', 'zh-tw': '', en: '' },
+      summary: { zh: '', 'zh-tw': '', en: '' },
+      review: { zh: '', 'zh-tw': '', en: '' },
     })),
   };
 }

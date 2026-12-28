@@ -7,8 +7,12 @@ export function matchLanguage(languages?: readonly string[], fallback?: string):
   for (const tag of languages?.length ? languages : [fallback]) {
     if (!tag) continue;
     try {
-      const { language } = new Intl.Locale(tag);
-      if (language === 'zh' || language === 'en') return language;
+      const { language, script, region } = new Intl.Locale(tag);
+      if (language === 'en') return 'en';
+      if (language !== 'zh') continue;
+      if (script === 'Hans') return 'zh';
+      if (script === 'Hant') return 'zh-tw';
+      return region === 'TW' || region === 'HK' || region === 'MO' ? 'zh-tw' : 'zh';
     } catch {
       // A malformed tag should not hide a later supported language.
     }
@@ -19,7 +23,7 @@ export function matchLanguage(languages?: readonly string[], fallback?: string):
 export function entryLanguage(): Language {
   try {
     const saved = localStorage.getItem(key);
-    if (saved === 'zh' || saved === 'en') return saved;
+    if (saved === 'zh' || saved === 'zh-tw' || saved === 'en') return saved;
   } catch {
     // Browsers may block even reading localStorage.
   }
@@ -27,10 +31,22 @@ export function entryLanguage(): Language {
 }
 
 export function rememberLanguage(language: string) {
-  if (language !== 'zh' && language !== 'en') return;
+  if (language !== 'zh' && language !== 'zh-tw' && language !== 'en') return;
   try {
     localStorage.setItem(key, language);
   } catch {
     // Navigation still works without persistent storage.
+  }
+}
+
+export const languageNames = { zh: '简体中文', 'zh-tw': '繁體中文', en: 'English' } as const;
+
+// Only propagate context. Leave the path of each server-rendered link intact.
+export function updateLanguageLinks(search: string, hash: string) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {
+    const url = new URL(link.href);
+    url.search = search;
+    url.hash = hash;
+    link.href = url.href;
   }
 }

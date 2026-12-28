@@ -2,7 +2,9 @@
 
 查询已核验的[公开数据集](dataset.md)。同一次会话固定一个版本。命令行和 MCP 共用索引、语言字段与原始证据。没有网络监听、写入工具、模型调用、网页抓取或自动发布。
 
-Query a verified public edition locally. The CLI and MCP share a bilingual index and use approved fields for answers. No model, network listener or account is required.
+Query a verified public edition locally. The CLI and MCP share a multilingual index and use approved fields for answers. No model, network listener or account is required.
+
+三语版的语言参数接受 `zh`、`zh-tw` 和 `en`。例如可运行 `pnpm knowledge ask zh-tw "TT01 有多少件投稿？"`。旧双语快照只接受原有两种语言。参见[三语数据规范](dataset.md)。
 
 ## 快速使用 · Quick start
 
@@ -47,7 +49,7 @@ Configure a stdio client with the absolute path to this checkout as its working 
 | 工具 / Tool | 参数 / Arguments | 结果 / Result |
 | --- | --- | --- |
 | search | query，或 group=news 并指定 year。支持 yearBasis 等筛选 | 匹配原因、标题、记录 ID、原始证据。跨语言检索别名 |
-| get_record | id，选填 group | 双语原始字段、批次、实体正文和来源 |
+| get_record | id，选填 group | 当前版本的各语言字段、批次、实体正文和来源 |
 | get_evidence | id，选填 group | 作者、链接、等级、日期和可用的原文位置 |
 | list_events | 筛选条件 | 按事件起始日期排序，日期精度保持不变 |
 | compare_editions | from、to | 只支持当前相邻版本。新增、直接修改、移除和引用失效分开计数，移除项只返回键 |

@@ -9,43 +9,42 @@ import TechnologyGraph from './TechnologyGraph.astro';
 import '../styles/landscape.css';
 
 const {lang}=Astro.props as {lang: Language};
-const zh=lang==='zh';
+const zh=lang !== 'en';
 const items=landscape(archive,profiles.byEntity);
 const pdks = [...new Set(items.flatMap(item=>item.meta.pdks))];
 const categories = [
-  ['',zh?'全部项目':'All projects'],
+  ['',lang === 'zh-tw' ? '全部專案' : lang === 'zh' ? '全部项目' : 'All projects'],
   ...Object.entries(topicNames).map(([id,label])=>[id,label[lang]]),
-  ['unclassified',zh?'暂无主题':'Unclassified'],
+  ['unclassified',lang === 'zh-tw' ? '暫無主題' : lang === 'zh' ? '暂无主题' : 'Unclassified'],
 ];
-const unknown=zh?'未记录':'Not documented';
+const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'Not documented';
 ---
 <div class="landscape">
   <header class="land-head">
     <div>
-      <div class="folio">{zh?'探索 / 项目':'Explore / Projects'}</div>
-      <h1>{zh?'项目全景':'Project landscape'}</h1>
-      <p>{zh?'按同一事件和版本核对使用的工具、工艺套件与指令集。':
-      'Trace the tools, process kits and ISAs documented for one event and version.'}</p>
+      <div class="folio">{lang === 'zh-tw' ? '探索 / 專案' : lang === 'zh' ? '探索 / 项目' : 'Explore / Projects'}</div>
+      <h1>{lang === 'zh-tw' ? '專案全景' : lang === 'zh' ? '项目全景' : 'Project landscape'}</h1>
+      <p>{lang === 'zh-tw' ? '按同一事件和版本核對使用的工具、製程套件與指令集。' : lang === 'zh' ? '按同一事件和版本核对使用的工具、工艺套件与指令集。' : 'Trace the tools, process kits and ISAs documented for one event and version.'}</p>
     </div>
     {evidence.cases.length>0 && <div class="land-jump">
-      <a href="#technical-links">{zh?'技术关系':'Technology'}</a>
-      <a href="#directory">{zh?'项目目录':'Directory'}</a>
+      <a href="#technical-links">{lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Technology'}</a>
+      <a href="#directory">{lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}</a>
     </div>}
   </header>
   <TechnologyGraph {lang}/>
   <div class="section-heading" id="directory">
-    <h2>{zh?'项目目录':'Project directory'} · {items.length}</h2>
-    {evidence.cases.length>0 && <a class="more" href="#technical-links">{zh?'技术关系图':'Technology map'} ↑</a>}
+    <h2>{lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Project directory'} · {items.length}</h2>
+    {evidence.cases.length>0 && <a class="more" href="#technical-links">{lang === 'zh-tw' ? '技術關係圖' : lang === 'zh' ? '技术关系图' : 'Technology map'} ↑</a>}
   </div>
     <dl class="directory-stats">
-      {[[zh?'项目':'Projects',items.length],[zh?'有事件记录':'With events',items.filter(i=>i.events.length).length],
-      [zh?'有版本说明':'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
+      {[[lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Projects',items.length],[lang === 'zh-tw' ? '有事件紀錄' : lang === 'zh' ? '有事件记录' : 'With events',items.filter(i=>i.events.length).length],
+      [lang === 'zh-tw' ? '有版本說明' : lang === 'zh' ? '有版本说明' : 'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
   <div class="land-body">
-    <form class="land-filters interactive" aria-label={zh?'筛选项目':'Filter projects'}>
+    <form class="land-filters interactive" aria-label={lang === 'zh-tw' ? '篩選專案' : lang === 'zh' ? '筛选项目' : 'Filter projects'}>
       <fieldset class="land-topics">
-        <legend>{zh?'关联主题':'Event topics'}</legend>
+        <legend>{lang === 'zh-tw' ? '關聯主題' : lang === 'zh' ? '关联主题' : 'Event topics'}</legend>
         {categories.map(([key,label])=><label>
           <input type="radio" name="topic" value={key} checked={!key}/>
           <span>{label}</span>
@@ -54,30 +53,30 @@ const unknown=zh?'未记录':'Not documented';
       </fieldset>
       <div class="land-actions">
         <fieldset class="land-roles">
-          <legend>{zh?'项目功能 · 同时符合全部所选项':'Project functions · match all selected'}</legend>
+          <legend>{lang === 'zh-tw' ? '專案功能 · 同時符合全部所選項' : lang === 'zh' ? '项目功能 · 同时符合全部所选项' : 'Project functions · match all selected'}</legend>
           {roleKeys.map(k=><label><input type="checkbox" name="role" value={k}/><span>{roles[k][lang]}</span></label>)}
-          <label><input type="checkbox" name="role" value="unclassified"/><span>{zh?'尚未分类':'Unclassified'}</span></label>
+          <label><input type="checkbox" name="role" value="unclassified"/><span>{lang === 'zh-tw' ? '尚未分類' : lang === 'zh' ? '尚未分类' : 'Unclassified'}</span></label>
         </fieldset>
         <div class="land-inputs">
           <label class="land-query"><Icon name="search" size={17}/>
-            <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={zh?'搜索名称、别名或简介':'Search names, aliases or summaries'} placeholder={zh?'搜索项目或别名':'Find a project or alias'}/>
+            <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={lang === 'zh-tw' ? '搜尋名稱、別名或簡介' : lang === 'zh' ? '搜索名称、别名或简介' : 'Search names, aliases or summaries'} placeholder={lang === 'zh-tw' ? '搜尋專案或別名' : lang === 'zh' ? '搜索项目或别名' : 'Find a project or alias'}/>
           </label>
-          <label><span class="sr-only">{zh?'开放范围记录':'Layer with evidence'}</span>
+          <label><span class="sr-only">{lang === 'zh-tw' ? '開放範圍紀錄' : lang === 'zh' ? '开放范围记录' : 'Layer with evidence'}</span>
             <select name="layer">
-              <option value="">{zh?'全部技术层':'All layers'}</option>
+              <option value="">{lang === 'zh-tw' ? '全部技術層' : lang === 'zh' ? '全部技术层' : 'All layers'}</option>
               {Object.entries(layerNames).filter(([key])=>items.some(i=>i.meta.layers.some(l=>l===key))).map(([key,label])=><option value={key}>{label[lang]}</option>)}
-              <option value="unknown">{zh?'无分层记录':'No layer data'}</option>
+              <option value="unknown">{lang === 'zh-tw' ? '無分層紀錄' : lang === 'zh' ? '无分层记录' : 'No layer data'}</option>
             </select>
           </label>
-          <label><span class="sr-only">{zh?'硅验证进展':'Silicon stage'}</span>
-            <select name="stage"><option value="">{zh?'全部验证阶段':'All stages'}</option>
+          <label><span class="sr-only">{lang === 'zh-tw' ? '矽驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage'}</span>
+            <select name="stage"><option value="">{lang === 'zh-tw' ? '全部驗證階段' : lang === 'zh' ? '全部验证阶段' : 'All stages'}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
               <option value="unknown">{unknown}</option>
             </select>
           </label>
-          <label><span class="sr-only">{zh?'有直接使用记录的工艺套件':'PDK used by project'}</span>
+          <label><span class="sr-only">{lang === 'zh-tw' ? '有直接使用紀錄的製程套件' : lang === 'zh' ? '有直接使用记录的工艺套件' : 'PDK used by project'}</span>
             <select name="pdk">
-              <option value="">{zh?'全部工艺套件':'All PDKs'}</option>
+              <option value="">{lang === 'zh-tw' ? '全部製程套件' : lang === 'zh' ? '全部工艺套件' : 'All PDKs'}</option>
               {pdks.map(id=><option value={id}>{archive.entities.find(e=>e.id===id)!.name[lang]}</option>)}
             </select>
           </label>
@@ -87,17 +86,16 @@ const unknown=zh?'未记录':'Not documented';
           <span aria-live="polite" data-land-count>{items.length}</span>
           <label><input type="checkbox" name="linked" value="1"/>{zh?'有共同事件':'Shared events'}</label>
           <fieldset class="land-switch">
-            <legend class="sr-only">{zh?'显示方式':'Display'}</legend>
+            <legend class="sr-only">{lang === 'zh-tw' ? '顯示方式' : lang === 'zh' ? '显示方式' : 'Display'}</legend>
             <label><input type="radio" name="layout" value="" checked/>{zh?'卡片':'Cards'}</label>
             <label><input type="radio" name="layout" value="list"/>{zh?'列表':'List'}</label>
           </fieldset>
-          <button class="land-share" type="button" data-share><Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span></button>
+          <button class="land-share" type="button" data-share><Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span></button>
         </div>
       </div>
     </form>
-    <section class="land-results" aria-label={zh?'项目目录':'Directory'}>
-      <p class="land-note">{zh?'同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。':
-        'A project can span topics. Shared events show co-occurrence. Check the cited evidence before inferring a technical dependency.'}</p>
+    <section class="land-results" aria-label={lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}>
+      <p class="land-note">{lang === 'zh-tw' ? '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。' : lang === 'zh' ? '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。' : 'A project can span topics. Shared events show co-occurrence. Check the cited evidence before inferring a technical dependency.'}</p>
       <div class="land-grid">
         {items.map(({project:p,events,topics,meta,relations})=>{
           const url=href(lang,'wiki/'+p.id);
@@ -114,22 +112,22 @@ const unknown=zh?'未记录':'Not documented';
               <p>{p.intro[lang]}</p>
               <div class="function-labels">
                 {profiles.byEntity.get(p.id)?.map(k=><span>{roles[k][lang]}</span>) ??
-                  <span class="untagged">{zh?'功能尚未分类':'Function not yet classified'}</span>}
+                  <span class="untagged">{lang === 'zh-tw' ? '功能尚未分類' : lang === 'zh' ? '功能尚未分类' : 'Function not yet classified'}</span>}
               </div>
             </div>
             <div class="land-meta">
               <div class="land-tags">
-                {topics.length?topics.map(t=><span data-tint={t}>{topicNames[t][lang]}</span>):<span>{zh?'暂无主题':'Unclassified'}</span>}
+                {topics.length?topics.map(t=><span data-tint={t}>{topicNames[t][lang]}</span>):<span>{lang === 'zh-tw' ? '暫無主題' : lang === 'zh' ? '暂无主题' : 'Unclassified'}</span>}
               </div>
               {stage&&<a class="land-stage" data-land-link href={url+'#'+stage.source}>{stageNames[stage.stage][lang]} · {evidence?.version} ↗</a>}
               {events.length>0?<a href={href(lang,'timeline')+'?project='+p.id+'&view=tracks'} class="land-time">
-                <Icon name="clock" size={15}/>{events.length}{zh?' 个事件':events.length===1?' event':' events'}
-              </a>:<span>{zh?'暂无关联事件':'No linked events'}</span>}
+                <Icon name="clock" size={15}/>{events.length}{zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):events.length===1?' event':' events'}
+              </a>:<span>{lang === 'zh-tw' ? '暫無關聯事件' : lang === 'zh' ? '暂无关联事件' : 'No linked events'}</span>}
             </div>
             <details>
-              <summary>{zh?'证据与关联':'Evidence & links'}{relations.length>0 && <span>{zh?relations.length+' 个相关项目':relations.length+' related'}</span>}</summary>
+              <summary>{lang === 'zh-tw' ? '證據與關聯' : lang === 'zh' ? '证据与关联' : 'Evidence & links'}{relations.length>0 && <span>{zh?relations.length+(lang === 'zh-tw' ? ' 個相關專案' : ' 个相关项目'):relations.length+' related'}</span>}</summary>
               <div class="land-proof">
-                <h3>{zh?'开放范围':'Layer access'}{evidence && ' · '+evidence.version}</h3>
+                <h3>{lang === 'zh-tw' ? '開放範圍' : lang === 'zh' ? '开放范围' : 'Layer access'}{evidence && ' · '+evidence.version}</h3>
                 {evidence?.layers.length ? evidence.layers.map(l=>
                   <a href={url+'#'+l.source} data-land-link>{layerNames[l.layer][lang]} · {accessNames[l.access][lang]} ↗</a>
                 ):<p>{unknown}</p>}
@@ -144,14 +142,14 @@ const unknown=zh?'未记录':'Not documented';
                     {shared.map(e=><a data-land-link href={href(lang,'events/'+e.id)}>{e.on} · {e.title[lang]}</a>)}
                   </div>)}
                 </>}
-                <h3>{zh?'项目来源':'Project sources'}</h3>
+                <h3>{lang === 'zh-tw' ? '專案來源' : lang === 'zh' ? '项目来源' : 'Project sources'}</h3>
                 {p.sources.map(id=><a href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).grade} · {source(id).name[lang]} ↗</a>)}
               </div>
             </details>
           </article>
         })}
       </div>
-      <p class="land-empty" hidden>{zh?'未找到符合条件的项目。':'No matching projects.'}<button type="button">{zh?'清除筛选':'Clear filters'}</button></p>
+      <p class="land-empty" hidden>{lang === 'zh-tw' ? '未找到符合條件的專案。' : lang === 'zh' ? '未找到符合条件的项目。' : 'No matching projects.'}<button type="button">{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清除筛选' : 'Clear filters'}</button></p>
     </section>
   </div>
 </div>

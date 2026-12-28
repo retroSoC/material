@@ -1,6 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { languages, type Language } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
+import { datasetFormat, legacyLanguages } from '../../site/src/lib/record-keys';
 import { channels, formats } from '../../site/src/lib/subscriptions';
 import { groups } from './batch';
 import type { Edition, Entry } from './history';
@@ -56,6 +58,7 @@ export function stamps(edition: Edition, log: Entry[]) {
 }
 
 function feeds(out: string, site: string, edition: Edition, lang: Language, versions: Map<string, Stamp>) {
+  const tag = edition.legacy ? lang : languageTags[lang];
   const sources = new Map(edition.data.sources.map((s) => [s.id, s]));
   const updated = edition.last!.createdAt;
   for (const scope of channels(edition.data, lang)) {
@@ -84,7 +87,7 @@ function feeds(out: string, site: string, edition: Edition, lang: Language, vers
           json({
             version: 'https://jsonfeed.org/version/1.1',
             title,
-            language: lang,
+            language: tag,
             home_page_url: home,
             feed_url: url,
             items,
@@ -99,7 +102,7 @@ function feeds(out: string, site: string, edition: Edition, lang: Language, vers
 <summary>${xml(item.content_text)}</summary></entry>`,
         );
         save(`<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${tag}">
 <id>${xml(url)}</id><title>${xml(title)}</title><updated>${updated}</updated>
 <author><name>Open Silicon</name></author><link href="${xml(home)}"/><link rel="self" href="${xml(url)}"/>
 ${entries.join('\n')}
@@ -113,7 +116,7 @@ ${item._archive.sourceDate ? '<dc:date>' + item._archive.sourceDate + '</dc:date
         );
         save(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
-<title>${xml(title)}</title><language>${lang}</language><link>${xml(home)}</link><description>${xml(title)}</description>
+<title>${xml(title)}</title><language>${tag}</language><link>${xml(home)}</link><description>${xml(title)}</description>
 <atom:link rel="self" href="${xml(url)}" type="application/rss+xml"/>
 <lastBuildDate>${new Date(updated).toUTCString()}</lastBuildDate>
 ${entries.join('\n')}
@@ -123,10 +126,13 @@ ${entries.join('\n')}
   }
 }
 
-function sitemap(site: string, paths: string[]) {
+function sitemap(site: string, paths: string[], legacy: boolean) {
+  const locales = legacy ? legacyLanguages : languages;
   const entries = paths.map((path) => {
-    const localized = languages.map(
-      (lang) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${xml(site + lang + path.slice(2))}"/>`,
+    const slash = path.indexOf('/');
+    if (slash < 0 || !locales.some(lang => lang === path.slice(0, slash))) throw Error('Invalid language path ' + path);
+    const localized = locales.map(
+      (lang) => `<xhtml:link rel="alternate" hreflang="${legacy ? lang : languageTags[lang]}" href="${xml(site + lang + path.slice(slash))}"/>`,
     );
     return '<url><loc>' + xml(site + path) + '</loc>' + localized.join('') + '</url>';
   });
@@ -138,7 +144,8 @@ ${entries.join('\n')}
 
 export function publicFiles(out: string, edition: Edition, paths: string[], log: Entry[]) {
   const { site, base } = siteAddress();
-  const { data, wiki, last } = edition;
+  const { data, wiki, last, legacy } = edition;
+  const locales = legacy ? legacyLanguages : languages;
   const stamp = { revision: last?.sequence ?? 0, updatedAt: last?.createdAt ?? null };
   const versions = stamps(edition, log);
   const totals = {
@@ -151,7 +158,8 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
     join(out, 'manifest.json'),
     json({
       ...stamp,
-      languages,
+      ...(legacy ? {} : { format: datasetFormat }),
+      languages: locales,
       totals,
       records: groups.flatMap((group) => data[group].map((row) => row.id)),
       pages: paths.map((path) => base + '/' + path),
@@ -162,7 +170,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
   // query snapshot, retaining the exact historical encoding for old pins.
   const archive = { ...stamp, totals, ...data, wiki, versions: Object.fromEntries(versions) };
   write(join(api, 'archive.json'), stamp.revision < 94 ? json(archive) : JSON.stringify(archive)+'\n');
-  write(join(out, 'sitemap.xml'), sitemap(site, paths));
+  write(join(out, 'sitemap.xml'), sitemap(site, paths, legacy));
   if (!last) return;
   const source = new Map(data.sources.map((s) => [s.id, s.url]));
   for (const group of groups) {
@@ -191,6 +199,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
       'source_urls',
       'revision',
       'updated_at',
+      ...(legacy ? [] : ['zh-tw', 'summary_zh-tw']),
     ];
     const csv = [header.map(csvCell).join(',')];
     for (const row of rows) {
@@ -210,6 +219,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
           row.sourceUrls.join(' '),
           row.revision,
           row.updatedAt,
+          ...(legacy ? [] : [title['zh-tw'], summary['zh-tw']]),
         ]
           .map(csvCell)
           .join(','),
@@ -219,12 +229,13 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
     write(join(api, group + '.jsonl'), rows.map((row) => JSON.stringify(row) + '\n').join(''));
   }
   if (!edition.active.size) return;
-  for (const lang of languages) {
+  for (const lang of locales) {
     write(
       join(out, lang, 'sitemap.xml'),
       sitemap(
         site,
         paths.filter((p) => p.startsWith(lang + '/')),
+        legacy,
       ),
     );
     feeds(out, site, edition, lang, versions);

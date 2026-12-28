@@ -14,7 +14,7 @@ import { extract, releaseTag } from './facts';
 import { renderProofs } from './proofs';
 
 const text = z.string().trim().min(1).max(1200);
-const copy = z.strictObject({ zh: text, en: text });
+const copy = z.strictObject({ zh: text, 'zh-tw': text, en: text });
 const common = z.strictObject({
   facts: hash,
   proofs: hash,
@@ -183,12 +183,18 @@ export function proposal(dir: string, batch: string, context: Context) {
       ? [...dependencies, source.id, news.id]
       : [...entity.sources, source.id, event.entity, event.id, news.id],
   };
+  // A proposal may be compared to an immutable pre-migration baseline.
+  // Validate references in its original shape, but never omit the third
+  // language from the proposed draft or accept a bilingual decision.
+  const baselineText = ({ zh, en }: z.infer<typeof copy>) => ({ zh, en });
   validateArchive({
     ...edition.data,
-    sources: [...edition.data.sources, source],
-    events: linked ? edition.data.events : [...edition.data.events, event],
-    news: [...edition.data.news, news],
-  });
+    sources: [...edition.data.sources, edition.legacy ? { ...source, name: baselineText(source.name) } : source],
+    events: linked ? edition.data.events : [...edition.data.events, edition.legacy
+      ? { ...event, title: baselineText(event.title), summary: baselineText(event.summary) } : event],
+    news: [...edition.data.news, edition.legacy
+      ? { ...news, title: baselineText(news.title), summary: baselineText(news.summary) } : news],
+  }, edition.legacy);
   const related = [...edition.active]
     .filter(
       ([, { snapshot }]) =>

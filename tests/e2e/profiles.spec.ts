@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { expect,test } from '@playwright/test';
 
 test('combine Wiki roles, follow a design and return to the same bilingual selection',async({page})=>{
@@ -12,7 +13,7 @@ test('combine Wiki roles, follow a design and return to the same bilingual selec
   await page.reload();
   await page.locator('#entry-tinyqv').click();
   await expect(page.locator('[data-kit=gf180mcu]')).toHaveCount(1);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page.locator('input[name=role]:checked')).toHaveCount(2);
   await expect(visible).toHaveCount(1);
@@ -34,7 +35,7 @@ test('trace tools and designs without confusing SG13CMOS5L and SG13G2',async({pa
     await expect(page.locator('[data-kit-run='+run+']')).toHaveCount(1);
     await page.locator('[data-tool='+tool+'] a').first().click();
     await page.locator('[data-kit='+kit+'] a').first().click();
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator('#kit')).toContainText('适用范围');
     await page.locator('[data-design='+design+'] a').first().click();
     await expect(page.locator('[data-kit='+kit+']')).toBeVisible();
@@ -48,7 +49,7 @@ test('distinguish venue, source date, shipping and bounded layer evidence',async
   await page.locator('#atlas-umsa-sessions').click();
   await expect(page.locator('.lead')).toContainText('Fabrication remains unconfirmed');
   await expect(page.locator('.story .eyebrow')).toContainText('Event start');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.story .eyebrow')).toContainText('活动开始');
   await page.goto('zh/events/tt01-opens/');
   await expect(page.locator('.story .eyebrow')).toContainText('开放投稿');

@@ -3,23 +3,22 @@ import type {Language} from '../../../schemas/archive';
 import {subjects} from '../lib/catalog';
 import {href} from '../lib/i18n';
 const {id,lang}=Astro.props as {id:string;lang:Language};
-const zh=lang==='zh';
 const entry=subjects.get(id)!;
 const rows=[
-  {key:'primary',label:zh?'主体事件':'Main subject',count:entry.primary.length,path:href(lang,'timeline')+'?entity='+id+'&scope=primary'},
-  {key:'related',label:zh?'关联参与':'Participant',count:entry.related.length,path:href(lang,'timeline')+'?entity='+id+'&scope=related'},
-  {key:'reports',label:zh?'相关报道':'Reports',count:entry.reports.length,path:href(lang,'news')+'?entity='+id},
-  {key:'cases',label:zh?'直接技术案例':'Direct uses',count:entry.cases.length,path:href(lang,'landscape')+'?uses='+id+'#technical-links'},
+  {key:'primary',label:lang === 'zh-tw' ? '主體事件' : lang === 'zh' ? '主体事件' : 'Main subject',count:entry.primary.length,path:href(lang,'timeline')+'?entity='+id+'&scope=primary'},
+  {key:'related',label:lang === 'zh-tw' ? '關聯參與' : lang === 'zh' ? '关联参与' : 'Participant',count:entry.related.length,path:href(lang,'timeline')+'?entity='+id+'&scope=related'},
+  {key:'reports',label:lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Reports',count:entry.reports.length,path:href(lang,'news')+'?entity='+id},
+  {key:'cases',label:lang === 'zh-tw' ? '直接技術案例' : lang === 'zh' ? '直接技术案例' : 'Direct uses',count:entry.cases.length,path:href(lang,'landscape')+'?uses='+id+'#technical-links'},
 ];
 ---
 <div class="subject-links" data-pagefind-ignore>
   <div class="destinations">
     {rows.map(row=>row.count?
       <a data-scope={row.key} href={row.path}><span>{row.label}</span><strong>{row.count}</strong><b aria-hidden="true">↗</b></a>:
-      <div data-scope={row.key}><span>{row.label}</span><strong>{zh?'暂无记录':'No records'}</strong></div>)}
+      <div data-scope={row.key}><span>{row.label}</span><strong>{lang === 'zh-tw' ? '暫無紀錄' : lang === 'zh' ? '暂无记录' : 'No records'}</strong></div>)}
   </div>
-  <p>{zh?'主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。':'Subject and participant counts are separate. Direct uses count documented use or implementation once per event and version.'}</p>
-  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{zh?'按事件关系关注':'Follow by event role'} →</a>
+  <p>{lang === 'zh-tw' ? '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實現紀錄，按事件和版本去重。' : lang === 'zh' ? '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。' : 'Subject and participant counts are separate. Direct uses count documented use or implementation once per event and version.'}</p>
+  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{lang === 'zh-tw' ? '按事件關係追蹤' : lang === 'zh' ? '按事件关系关注' : 'Follow by event role'} →</a>
 </div>
 <style>
 .follow-entity{display:inline-block;color:var(--green);font-size:14px;font-weight:650;margin-top:10px}

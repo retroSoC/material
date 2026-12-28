@@ -70,7 +70,7 @@ it('does not turn a matching shuttle into an automatic event merge or match unre
   expect(group.events).toEqual([]);
 });
 
-it('does not regenerate rejected work or accept an empty bilingual template', () => {
+it('does not regenerate rejected work or accept an empty trilingual template', () => {
   const state = emptyState();
   const selected = rows.filter((r) => r.feed === 'xiangshan-blog');
   applyBatch(state, 'xiangshan-blog', { rows: selected, holds: [] }, new Date().toISOString());
@@ -90,7 +90,7 @@ it('binds private proofs to the approved baseline and exact draft version', () =
     applyBatch(state, seed.feed, { holds: [], rows: [observation(seed, content)] }, new Date().toISOString());
   add('one');
   const initial = analyze(state, refs);
-  const pair = { zh: '试点', en: 'Pilot' };
+  const pair = { zh: '试点', 'zh-tw': '試辦', en: 'Pilot' };
   const draft = {
     group: initial.groups[0].id,
     version: initial.groups[0].version,
@@ -100,6 +100,8 @@ it('binds private proofs to the approved baseline and exact draft version', () =
   };
   const request = { revision: refs.revision, drafts: [draft] };
   expect(renderProofs(request, initial)).toContain('Unpublished');
+  expect(renderProofs(request, initial)).toContain('試辦');
+  expect(() => renderProofs({ ...request, drafts: [{ ...draft, summary: { zh: '试点', en: 'Pilot' } }] }, initial)).toThrow();
   expect(() => renderProofs({ ...request, revision: 0 }, initial)).toThrow();
   expect(() => renderProofs({ ...request, drafts: [draft, draft] }, initial)).toThrow();
   expect(() =>

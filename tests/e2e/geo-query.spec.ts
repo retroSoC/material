@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import {expect,test} from '@playwright/test';
 import {loadArchive} from '../../tools/archive';
 
@@ -19,7 +20,7 @@ test('all atlas events, evidence groups and corrections are reachable across lan
   }
   await page.locator('[data-geo=online]').click();
   await page.locator('#atlas-pico-workshop').click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page.locator('#atlas-pico-workshop')).toBeFocused();
   await expect(page.locator('[data-geo=online]')).toHaveAttribute('aria-pressed','true');
@@ -67,7 +68,7 @@ test('a year with no matching report cannot widen to all years',async({page})=>{
   await page.locator('[data-geo-link=news][href*="year=1994"]').click();
   await expect(page.locator('[name=year]')).toHaveValue('1994');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[name=year]')).toHaveValue('1994');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
 });
@@ -78,7 +79,7 @@ test('a directory entry with no event must not invent an unlocated one',async({p
   await page.goto('zh/wiki/?region=unknown');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(linked.size);
   await expect(page.locator('[data-entry=cnx-software]')).toBeHidden();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-entry]:visible')).toHaveCount(linked.size);
 });
 

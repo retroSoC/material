@@ -1,16 +1,17 @@
 {
   "batch": "skywater",
-  "base": 1,
+  "base": 94,
   "versions": {
     "facts": "48a259f11d5bc1363d95a60c95973d9147afccdb60e12c0f59f2a351407f9546",
     "zh": "8eeecd2cd6e2ce4929694a042096e32fb1b6a5981dab89afbfbd8d911b2ec45d",
     "en": "d399fc53240456a41abaa5c30fea81579ade26e628acf510d1e8379024990d04",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "004e2868102c6ce4e52479f946eadd5777f7b17ae9be380160635cfc8a42d719"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:17.744Z",
+  "reviewedAt": "2026-12-28T09:29:26.620Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -47,5 +49,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 80-03 · 校样 9090d8898971。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，skywater 校样 ff2c9ffe4a4b，界面 4c8bf6aa3196。核对 16 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 4 项原始来源核验及相应身份依据。"
 }

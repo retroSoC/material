@@ -20,11 +20,11 @@ export function parseCorrection(input: unknown): Correction {
 
 export function correctionDraft(c: Correction, preview = false) {
   return [
-    '资料纠错 / Correction · ' + c.id + (preview ? ' · PREVIEW' : ' · v' + c.revision),
-    '原出处 / Original source', c.source,
-    '建议修改 / Suggested change', c.suggestion,
-    '补充证据 / Supporting evidence', c.evidence,
-    ...(preview ? [] : ['', '供编辑核对 / For editorial review', JSON.stringify(c)]),
+    '资料纠错 / 資料勘誤 / Correction · ' + c.id + (preview ? ' · PREVIEW' : ' · v' + c.revision),
+    '原出处 / 原始出處 / Original source', c.source,
+    '建议修改 / 修改建議 / Suggested change', c.suggestion,
+    '补充证据 / 補充佐證 / Supporting evidence', c.evidence,
+    ...(preview ? [] : ['', '供编辑核对 / 供編輯核對 / For editorial review', JSON.stringify(c)]),
   ].join('\n');
 }
 

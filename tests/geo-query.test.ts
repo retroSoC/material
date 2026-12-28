@@ -24,7 +24,20 @@ const search=makeIndex(db);
 
 describe('second geography pass and role-specific queries',()=>{
   it('keeps event IDs, dates and roles stable outside the reviewed gaps',()=>{
-    const prev=replay(history('.').slice(0,94)).data;
+    const log=history('.');
+    const prev=replay(log.slice(0,94)).data;
+    // Check the original geography pass on its own edition. Later authorship
+    // evidence can change text and sources without changing place assignments.
+    const reviewed=replay(log.slice(0,101)).data;
+    const byId=new Map(reviewed.events.map(e=>[e.id,e]));
+    const locationsById=(input:typeof data)=>new Map(locationRows(input).map(row=>[row.id,row]));
+    expect(locationsById(data)).toEqual(locationsById(reviewed));
+    for(const event of data.events){
+      const prior=byId.get(event.id)!;
+      expect([event.entity,event.kind,event.on,event.end,event.location,event.placeLinks,event.placeReview])
+        .toEqual([prior.entity,prior.kind,prior.on,prior.end,prior.location,prior.placeLinks,prior.placeReview]);
+    }
+    const get=(id:string)=>byId.get(id)!;
     expect(new Set(rows.map(row=>row.id))).toEqual(new Set(prev.events.map(e=>e.id)));
     const old=placeIndex(prev);
     for(const e of prev.events){

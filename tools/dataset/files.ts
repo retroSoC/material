@@ -1,3 +1,5 @@
+import {projectRows} from '../../site/src/lib/project-index';
+import {packQuestions} from '../../site/src/lib/question-snapshot';
 import { eventRegions, locationRows, placeIndex } from '../../site/src/lib/places';
 import { bilingualContent, datasetFormat, legacyLanguages } from '../../site/src/lib/record-keys';
 import { subjectRows } from '../../site/src/lib/subject-file';
@@ -69,6 +71,10 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const snapshot = prefix + 'archive.json';
   write(join(api, snapshot), archive);
   files[snapshot] = fingerprint(archive);
+  if(revision>=102){
+    files[prefix+'projects.json']=save(prefix+'projects.json',{projects:projectRows(data)});
+    files[prefix+'questions.json']=save(prefix+'questions.json',packQuestions(JSON.parse(archive)));
+  }
   if(revision>=95) files[prefix+'locations.json']=save(prefix+'locations.json',{events:locationRows(data)});
   const links = prefix + 'relations.json';
   files[links] = save(links, relations(data,revision));

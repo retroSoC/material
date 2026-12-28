@@ -1,5 +1,7 @@
 ---
 import ProjectFilters from './ProjectFilters.astro';
+import ProjectCompare from './ProjectCompare.astro';
+import ProjectPick from './ProjectPick.astro';
 import {purposeNames,accessOptions} from '../lib/project-facts';
 import type { Language } from '../../../schemas/archive';
 import { roles,roleKeys } from '../lib/functions';
@@ -43,6 +45,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
       [lang === 'zh-tw' ? '有版本說明' : lang === 'zh' ? '有版本说明' : 'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
+  <ProjectCompare {lang} section="landscape"/>
   <div class="land-body">
     <form class="land-filters interactive" aria-label={lang === 'zh-tw' ? '篩選專案' : lang === 'zh' ? '筛选项目' : 'Filter projects'}>
       <fieldset class="land-topics">
@@ -146,6 +149,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
                 {p.sources.map(id=><a href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).grade} · {source(id).name[lang]} ↗</a>)}
               </div>
             </details>
+            <ProjectPick {lang} project={p}/>
           </article>
         })}
       </div>

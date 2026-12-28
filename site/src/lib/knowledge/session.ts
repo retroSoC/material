@@ -24,7 +24,13 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
     const event=result.claims[0] && db.events.get(result.claims[0].id);
-    if(event && /^(?:locations? for|location evidence for|地点证据|地点|venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s/i.test(foldChinese(q))){
+    if(result.projectQuery){
+      const compare=new URLSearchParams(result.projectQuery).has('compareProjects');
+      const label=compare?(lang==='en'?'Compare projects':lang==='zh-tw'?'比較專案':'对比项目'):
+        (lang==='en'?'Matching projects':lang==='zh-tw'?'符合的專案':'匹配的项目')+' · '+result.total;
+      links.push({kind:'selection',label,path:href(lang,'landscape')+'?'+result.projectQuery+(compare?'#project-compare':'#directory')},
+        {kind:'preview',label,path:href(lang,'resources')+'?'+result.projectQuery+'#following'});
+    }else if(event && /^(?:locations? for|location evidence for|地点证据|地点|venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s/i.test(foldChinese(q))){
       const params=new URLSearchParams({geo:db.geo(event).geo});
       links.push({kind:'selection',path:href(lang,'atlas')+'?'+params+'#atlas-'+event.id,label:lang === 'zh-tw' ? '在地圖核對' : lang === 'zh' ? '在地图核对' : 'Check in Atlas'});
     } else if (result.subject) {
@@ -51,7 +57,7 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
         : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
       const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang === 'zh-tw' ? ' · 投稿指標' : lang === 'zh' ? ' · 投稿指标' : ' · Submissions'):
         title(entry,lang);
-      const path=entry.group==='geography' && event
+      const path=result.projectIds && entry.group==='entities'?recordPath(c.id,lang)+'#assessment':entry.group==='geography' && event
         ? href(lang,'events/'+event.id)+'#'+c.evidence[0].id : recordPath(c.id,lang);
       return {...c,links:i===0?links:[],path,date,group:entry.group,name};
     })};

@@ -159,7 +159,7 @@ test('quick lookup has a localized recovery path when its file cannot load', asy
   await page.route('**/search.json', (route) => route.fulfill({ status: 503, body: '' }), { times: 1 });
   await page.goto('en/wiki/');
   await page.locator('.launch-search').click();
-  await expect(page.getByRole('status')).toContainText('Search unavailable');
+  await expect(page.locator('#lookup').getByRole('status')).toContainText('Search unavailable');
   await page.keyboard.press('Escape');
   await page.locator('.launch-search').click();
   await page.locator('#lookup-query').fill('RISC-V');

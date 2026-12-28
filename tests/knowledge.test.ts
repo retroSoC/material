@@ -101,7 +101,7 @@ test('real stdio client: pinned, read-only, paged, filtered and fails closed on 
     await client.connect(transport);
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
-      'ask', 'compare_editions', 'compare_tapeouts', 'find_cases', 'find_kits', 'get_evidence', 'get_record', 'list_events', 'search', 'trace_evidence',
+      'ask', 'compare_editions', 'compare_projects', 'compare_tapeouts', 'find_cases', 'find_kits', 'find_projects', 'get_evidence', 'get_record', 'list_events', 'search', 'trace_evidence',
     ]);
     expect(tools.every((t) => t.annotations?.readOnlyHint && !t.annotations.openWorldHint)).toBe(true);
     async function call(name: string, args: Record<string, unknown>) {

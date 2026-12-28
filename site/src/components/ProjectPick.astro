@@ -1,0 +1,16 @@
+---
+import type { Language, Project } from '../../../schemas/archive';
+interface Props { lang: Language; project: Project }
+const { lang, project } = Astro.props;
+const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare' }[lang];
+---
+<div class="project-pick interactive" data-pagefind-ignore>
+  <label>
+    <input type="checkbox" autocomplete="off" data-compare-project={project.id}
+      aria-label={compare+' '+project.name[lang]} aria-controls="project-compare" disabled/>
+    {compare}
+  </label>
+  <a href="#project-compare" hidden>
+    {lang==='en'?'View selection':lang==='zh-tw'?'查看已選專案':'查看已选项目'} ↑
+  </a>
+</div>

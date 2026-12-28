@@ -1,3 +1,5 @@
+import {projectRows} from '../../site/src/lib/project-index';
+import {unpackQuestions} from '../../site/src/lib/question-snapshot';
 import { locationRows } from '../../site/src/lib/places';
 import {readSubjects} from '../../site/src/lib/subject-file';
 import { readKits } from '../../site/src/lib/kits';
@@ -154,6 +156,22 @@ export function openDataset(api: string, expected: number) {
     return Object.hasOwn(manifest.files,path)
       ? readSubjects(snapshot(),revision,checked(path,manifest.files[path])) : undefined;
   }
+  function projectIndex() {
+    if(revision<102)return undefined;
+    const path=prefix+'projects.json';
+    const projects=projectRows(snapshot());
+    if(digest(checked(path,manifest.files[path]))!==digest({schemaVersion,revision,projects}))
+      throw Error('Inconsistent project evidence');
+    return projects;
+  }
+  function questions(){
+    if(revision<102)return snapshot();
+    const path=prefix+'questions.json';
+    const value=unpackQuestions(checked(path,manifest.files[path]));
+    if(fingerprint(JSON.stringify(value)+'\n').sha256!==manifest.files[prefix+'archive.json']?.sha256)
+      throw Error('Inconsistent question data');
+    return value;
+  }
   function locations() {
     const path=prefix+'locations.json';
     const expected=locationRows(snapshot());
@@ -162,5 +180,5 @@ export function openDataset(api: string, expected: number) {
     if(digest(value)!==digest({schemaVersion,revision,events:expected})) throw Error('Invalid location index');
     return expected;
   }
-  return { languages, manifest, get, events, locations, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
+  return { languages, manifest, get, events, locations, projectIndex, questions, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

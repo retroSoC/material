@@ -73,12 +73,15 @@ test('a year with no matching report cannot widen to all years',async({page})=>{
   await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
 });
 
-test('a directory entry with no event must not invent an unlocated one',async({page})=>{
+test('unknown regions list exactly the participants of unlocated events',async({page})=>{
   const linked=new Set(data.events.filter(e=>!e.location&&!e.placeLinks?.some(p=>p.status==='documented'))
     .flatMap(e=>[e.entity,...e.related??[]]));
   await page.goto('zh/wiki/?region=unknown');
   await expect(page.locator('[data-entry]:visible')).toHaveCount(linked.size);
-  await expect(page.locator('[data-entry=cnx-software]')).toBeHidden();
+  // The signed CNX response now links to an event without a confirmed location.
+  await expect(page.locator('[data-entry=cnx-software]')).toBeVisible();
+  const ids=await page.locator('[data-entry]:visible').evaluateAll(items=>items.map(e=>e.getAttribute('data-entry')));
+  expect(ids.sort()).toEqual([...linked].sort());
   await switchLanguage(page);
   await expect(page.locator('[data-entry]:visible')).toHaveCount(linked.size);
 });

@@ -1,17 +1,17 @@
 {
   "batch": "shuttle-transitions",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "dce87b41aab284bac1be82895dfbae9f8fdf3d014260c6338612ee3122fe9078",
-    "zh": "4d860acb619911bc2f6d75c3c005b5970399cb38ededda10012cd194710af336",
-    "en": "9cd1b36b5d53ebf6917ef9e025be3a81e86fc87ae2db2ce63e0dc25b604024cf",
+    "facts": "3ff09f965209ede747f6a96e1fb337962b49b13178658757112e033d1c797b66",
+    "zh": "2a7c63fde16ff5635938f71a3837c02979481a1a13d5f92b8a48baa4f8747eb6",
+    "en": "8fafde5eccc7af7bde1007c7cafa4ed7c3357d02bdf33ff118cdf2c8d64e49be",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "947cb7cbc1bad3d307181f9a277757ceaad9b1ef630483824e1987dabc8a4f18"
+    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
+    "zh-tw": "86f4bcd0edbf4424f6e4d5936369e9d8395d90e79e499e2f4fdc08d15b6a62d8"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:28.495Z",
+  "reviewedAt": "2026-12-28T15:12:01.719Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p93-cnx-closure-comment",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "cnx-about",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "zero-sc-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.zeroasic.com/about"
+    },
+    {
+      "id": "zero-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "gf180-announcement",
       "original": true,
@@ -181,5 +205,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 e77e67c8ac35。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 92–95 · 校样 f2c142772dd5。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
 }

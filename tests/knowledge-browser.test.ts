@@ -53,6 +53,9 @@ test('v76 browser and MCP have identical claims, evidence, scope and top candida
   const server=serve();
   const snapshot=await readEdition(revision,new AbortController().signal);
   expect(server.bytes()).toBeLessThanOrEqual(1_500_000);
+  expect(server.paths).toContain('editions/'+revision+'/archive.json');
+  expect(()=>call('find_projects',{layer:'rtl',access:'open'})).toThrow(/unavailable/);
+  expect(()=>call('compare_projects',{ids:['opentitan','tropic01']})).toThrow(/unavailable/);
   const browser=buildEngine(snapshot);
   for (const lang of ['zh','en'] as const) {
     const pairs=[...facts,...boundaries,...cases,...edgeCases];

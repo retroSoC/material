@@ -32,6 +32,12 @@ describe('bilingual browsing', () => {
     expect(find('timeline', 'year=2025')).toContain('ics55-release');
     expect(find('news', 'year=2025')).not.toContain('ics55-news');
   });
+  it('does not infer an unlocated event for an unlinked actor',()=>{
+    const entry=listing('wiki','en').find(row=>row.id==='cnx-software')!;
+    const query=new URLSearchParams('region=unknown');
+    expect(matches({...entry.meta,facets:[]},query)).toBe(false);
+    expect(matches(entry.meta,query)).toBe(true);
+  });
   it('requires a single linked occurrence to satisfy all selected filters', () => {
     expect(find('wiki', 'year=2019&project=ysyx&region=cn&milestone=1')).toEqual(['ysyx']);
     expect(find('timeline', 'year=2019&topic=fabrication')).toContain('ysyx-guoke');
@@ -40,7 +46,9 @@ describe('bilingual browsing', () => {
     expect(find('wiki', 'year=2020&topic=education')).toContain('ysyx');
     expect(find('wiki', 'year=2020&topic=fabrication')).not.toContain('ysyx');
     expect(find('timeline', 'topic=pdk&milestone=1')).toContain('sky130-launch');
-    expect(find('wiki', 'type=person&project=open-mpw')).toEqual(['tim-ansell']);
+    expect(find('wiki', 'type=person&project=open-mpw').sort()).toEqual(['johan-euphrosine','tim-ansell']);
+    expect(find('wiki', 'type=person&project=open-mpw&year=2022')).toContain('johan-euphrosine');
+    expect(find('wiki', 'type=person&project=open-mpw&year=2020')).not.toContain('johan-euphrosine');
     expect(find('wiki', 'q=一生一芯')).toContain('ysyx');
     expect(find('wiki', 'q=YQH')).toContain('xiangshan');
     expect(fold('RISC‑V')).toBe(fold('RISC-V'));

@@ -1,13 +1,20 @@
 ---
 import { createHash } from 'node:crypto';
-import type { Language } from '../../../schemas/archive';
+import { languages, type Language } from '../../../schemas/archive';
+import { roleKeys, roles, unclassified } from '../lib/functions';
+import { accessOptions, purposeNames } from '../lib/project-facts';
+import { layerNames } from '../lib/i18n';
 import { archive, evidence, featured } from '../lib/catalog';
 import { regionRoles,href,topicNames } from '../lib/i18n';
 import { publicRevision } from '../lib/edition';
 import { feedItems } from '../lib/follows';
 import chip from '../assets/chip-768.webp?url';
 const { lang } = Astro.props as { lang: Language };
-const items = feedItems(archive, lang, (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'));
+const tr=(zh:string,tw:string,en:string)=>lang==='en'?en:lang==='zh-tw'?tw:zh;
+const articles = import.meta.glob<string>('/content/wiki/*/*.md',{eager:true,query:'?raw',import:'default'});
+const items = feedItems(archive, lang,
+  (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'),
+  id=>languages.map(l=>articles['/content/wiki/'+id+'/'+l+'.md']?.replaceAll('\r\n','\n')));
 const regions=[...new Map(archive.geography.flatMap(p=>p.region?[[p.region,p.name[lang]] as const]:[]))]
   .filter(([code])=>items.some(i=>i.conditions.some(c=>c.geography?.pairs.some(k=>k.startsWith(code+'/')))))
   .sort((a,b)=>a[1].localeCompare(b[1],lang));
@@ -30,6 +37,8 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   <label class="watch-type"><span class="sr-only">{lang === 'zh-tw' ? '追蹤方式' : lang === 'zh' ? '关注方式' : 'Follow by'}</span>
     <select id="watch-mode">
       <option value="legacy">{lang === 'zh-tw' ? '專案與主題' : lang === 'zh' ? '项目与主题' : 'Project & topic'}</option>
+      <option value="compareProjects">{tr('比较中的项目','比較中的專案','Compared projects')}</option>
+      <option value="conditions">{tr('项目条件','專案條件','Project criteria')}</option>
       {regions.length>0 && <option value="region">{lang === 'zh-tw' ? '地區與地點類型' : lang === 'zh' ? '地区与地点类型' : 'Region and location role'}</option>}
       <option value="entity">{lang === 'zh-tw' ? '條目與事件關係' : lang === 'zh' ? '对象与事件关系' : 'Entry and event role'}</option>
       {evidence.byTarget.size>0 && <option value="uses">{lang === 'zh-tw' ? '技術交集' : lang === 'zh' ? '技术交集' : 'Technical intersection'}</option>}
@@ -68,6 +77,42 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
         {Object.entries(regionRoles).map(([k,r])=><option value={k}>{r[lang]}</option>)}
       </select>
     </label>
+    <fieldset hidden class="watch-pickers" id="watch-compare">
+      <legend>{tr('关注 2 至 3 个项目的资料和证据变化','追蹤 2 至 3 個專案的資料與證據變更','Follow changes to two or three projects and their sources')}</legend>
+      {[1,2,3].map(index=><label>
+        {tr('项目 ','專案 ','Project ')+index+(index===3?tr('（可选）','（選填）',' (optional)'):'')}
+        <select id={'watch-compare-'+index}>
+          <option value="">{tr('选择项目','選擇專案','Choose a project')}</option>
+        </select>
+      </label>)}
+    </fieldset>
+    <fieldset hidden class="watch-pickers" id="watch-conditions">
+      <legend>{tr('所有条件须在同一个项目中满足','同一個專案須符合所有條件','All criteria must match the same project')}</legend>
+      <label>{tr('项目用途','專案用途','Project purpose')}
+        <select id="watch-purpose">
+          <option value="">{tr('全部用途','全部用途','Any purpose')}</option>
+          {Object.entries(purposeNames).map(([k,name])=><option value={k}>{name[lang]}</option>)}
+        </select>
+      </label>
+      <label>{tr('技术层','技術層','Layer')}
+        <select id="watch-layer">
+          <option value="">{tr('不限定','不限','Any layer')}</option>
+          {Object.entries(layerNames).map(([k,name])=><option value={k}>{name[lang]}</option>)}
+        </select>
+      </label>
+      <label>{tr('开放状态','開放狀態','Access status')}
+        <select id="watch-access">
+          <option value="">{tr('不限定','不限','Any status')}</option>
+          {Object.entries(accessOptions).map(([k,name])=><option value={k}>{name[lang]}</option>)}
+        </select>
+      </label>
+      <fieldset id="watch-roles">
+        <legend>{tr('项目功能（可多选）','專案功能（可複選）','Project functions (select any combination)')}</legend>
+        {roleKeys.filter(k=>k!=='pdk').map(k=>
+          <label><input type="checkbox" name="role" value={k}/><span>{roles[k][lang]}</span></label>)}
+        <label><input type="checkbox" name="role" value={unclassified}/><span>{tr('未分类','未分類','Unclassified')}</span></label>
+      </fieldset>
+    </fieldset>
     <fieldset hidden id="watch-uses">
       <legend>{lang === 'zh-tw' ? '同一案例的同一版本中同時使用或實作' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same case and version'}</legend>
       {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
@@ -144,8 +189,17 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   fieldset span{display:block;min-height:44px;padding:8px 10px;line-height:1.4;border:1px solid var(--line);background:white;border-radius:9px;overflow-wrap:anywhere}
   fieldset :checked+span{background:var(--green);color:white}
   fieldset :focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
+  .watch-pickers:not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 10px }
+  .watch-pickers select { margin-top:6px }
+  #watch-roles { margin-top:4px }
+  #watch-roles label { font-size:13px }
+  #watch-rules :global(button), #watch-preview { max-width:100%; overflow-wrap:anywhere }
+  @media(max-width:720px){
+    .watch-pickers:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:10px }
+    .watch-pickers select { margin-top:4px }
+  }
   #watch-samples :global(a:hover){text-decoration:underline}
-  #watch-form:has(fieldset:not([hidden])){grid-template-columns:minmax(0,1fr)}
+  #watch-form:has(> fieldset:not([hidden])){grid-template-columns:minmax(0,1fr)}
   form {display:grid;grid-template-columns:1fr 1.25fr 1fr auto;gap:12px;align-items:end}
   label {min-width:0;font-size:13px;font-weight:700}
   select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:0;font-size:14px;text-overflow:ellipsis}

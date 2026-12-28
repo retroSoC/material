@@ -1,9 +1,11 @@
 import { datasetLanguages } from './record-keys';
 import { languageFromTag } from './i18n';
+import { bindFunctions } from './functions';
 import { scopes, type Scope } from './subjects';
 import { followRequest } from './follow-links';
 import { base, href } from './i18n';
-import { caseCount, advance, emptyUpdates, matches, parseRules, ruleKey, type Baseline, type Item, type Rule } from './follows';
+import { caseCount, advance, changeRules, emptyUpdates, matches, matchingItems, parseRules, ruleKey,
+  isProjectRule, importedRules, subscriptionVersion, type Baseline, type Item, type Rule } from './follows';
 
 export function startFollowing() {
   const root = document.querySelector<HTMLElement>('#following')!;
@@ -11,6 +13,8 @@ export function startFollowing() {
   const items: Item[] = JSON.parse(root.dataset.items!);
   const lang = languageFromTag(document.documentElement.lang);
   const zh = lang !== 'en';
+  const tr=(cn:string,tw:string,en:string)=>lang==='en'?en:lang==='zh-tw'?tw:cn;
+  const projectLabel=tr('项目','專案','Project');
   const key = 'material:' + base + ':following:1';
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
   const project = get<HTMLSelectElement>('project');
@@ -23,7 +27,18 @@ export function startFollowing() {
   const scope=get<HTMLSelectElement>('scope');
   const targets=[...get('uses').querySelectorAll<HTMLInputElement>('input')];
   const values=(s:HTMLSelectElement)=>[...s.options].map(o=>o.value).filter(Boolean);
-  const available=(rule:Rule)=>'region' in rule ?
+  const picks=[1,2,3].map(i=>get<HTMLSelectElement>('compare-'+i));
+  const purpose=get<HTMLSelectElement>('purpose');
+  const layer=get<HTMLSelectElement>('layer');
+  const access=get<HTMLSelectElement>('access');
+  const roleInputs=[...get('roles').querySelectorAll<HTMLInputElement>('input')];
+  bindFunctions(get<HTMLFormElement>('form'));
+  const reviewed=new Set(items.filter(item=>item.profile).map(item=>item.id));
+  for(const option of project.options) {
+    if(reviewed.has(option.value)) for (const pick of picks) pick.add(new Option(option.text,option.value));
+  }
+  const available=(rule:Rule)=>isProjectRule(rule) ? matchingItems(items,[rule]).length>0 :
+    'region' in rule ?
       values(region).includes(rule.region)&&items.some(item=>matches(item,[rule])) :
     'uses' in rule ?
       rule.uses.every(id=>targets.some(t=>t.value===id)) && caseCount(items,rule.uses)>0 :
@@ -31,7 +46,18 @@ export function startFollowing() {
       (!rule.project||values(project).includes(rule.project)) && (!rule.topic||values(topic).includes(rule.topic));
   const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value),values(region));
   let invalid=offer===null;
-  if (offer && 'uses' in offer) {
+  if (offer && 'compareProjects' in offer) {
+    mode.value='compareProjects';
+    invalid=offer.compareProjects.some(id=>!reviewed.has(id));
+    if(!invalid)offer.compareProjects.forEach((id,i)=>picks[i].value=id);
+  } else if(offer && isProjectRule(offer)){
+    mode.value='conditions';
+    purpose.value=offer.purpose??'';
+    layer.value=offer.layer??'';
+    access.value=offer.access??'';
+    const selectedRoles=offer.role?.split(',')??[];
+    roleInputs.forEach(t=>t.checked=selectedRoles.includes(t.value));
+  } else if (offer && 'uses' in offer) {
     mode.value='uses';
     targets.forEach(t=>t.checked=offer.uses.includes(t.value));
   } else if(offer && 'region' in offer) {
@@ -63,7 +89,7 @@ export function startFollowing() {
       const next = stored?.baseline;
       if (next && (!Number.isSafeInteger(next.revision) || next.revision < 1 ||
         !next.seen || typeof next.seen !== 'object' || Array.isArray(next.seen) ||
-        !['added', 'corrected', 'withdrawn'].every((k) =>
+        !['added', 'corrected', 'withdrawn', ...(next.updates?.left===undefined?[]:['left'])].every((k) =>
           Array.isArray(next.updates?.[k]) && next.updates[k].every((id: unknown) => typeof id === 'string'))))
         throw new Error('Invalid local state');
       rules = nextRules;
@@ -86,13 +112,7 @@ export function startFollowing() {
     if (!ready && next.length) return;
     try {
       const parsed = parseRules(next);
-      const current = baseline?.updates;
-      const nextBaseline = advance(undefined, revision, items, parsed);
-      if (current) {
-        for (const k of ['added','corrected'] as const)
-          nextBaseline.updates[k] = current[k].filter((id) => Object.hasOwn(nextBaseline.seen, id));
-        nextBaseline.updates.withdrawn = current.withdrawn;
-      }
+      const nextBaseline = changeRules(baseline, revision, items, parsed);
       save(parsed, parsed.length ? nextBaseline : undefined);
       visible = 6;
       draw();
@@ -102,6 +122,21 @@ export function startFollowing() {
     return [...select.options].find((o) => o.value === value)?.text ?? value;
   }
   function selected():Rule|null {
+    if(mode.value==='compareProjects'){
+      const ids=picks.map(p=>p.value);
+      const chosen=ids.filter(Boolean);
+      if(!ids[0]||!ids[1]||new Set(chosen).size!==chosen.length)return null;
+      return {compareProjects:chosen.sort()};
+    }
+    if(mode.value==='conditions'){
+      const role=roleInputs.filter(t=>t.checked).map(t=>t.value).sort().join(',');
+      if(!!layer.value!==!!access.value||(!role&&!purpose.value&&!layer.value))return null;
+      return {
+        ...(purpose.value?{purpose:purpose.value}:{}),
+        ...(layer.value?{layer:layer.value,access:access.value}:{}),
+        ...(role?{role}:{}),
+      };
+    }
     if(mode.value==='region')return region.value?{region:region.value,placeRole:placeRole.value}:null;
     if (mode.value==='uses') {
       const uses=targets.filter(t=>t.checked).map(t=>t.value);
@@ -114,6 +149,13 @@ export function startFollowing() {
     return project.value||topic.value ? {project:project.value,topic:topic.value} : null;
   }
   function describe(rule:Rule) {
+    if ('compareProjects' in rule)
+      return tr('比较','比較','Comparison')+' · '+rule.compareProjects.map(id=>label(project,id)).join(' + ');
+    if (isProjectRule(rule)) {
+      const names=rule.role?.split(',').map(id=>roleInputs.find(t=>t.value===id)?.parentElement?.textContent?.trim()||id)??[];
+      return [rule.purpose&&label(purpose,rule.purpose),rule.layer&&label(layer,rule.layer),
+        rule.access&&label(access,rule.access),...names].filter(Boolean).join(' · ');
+    }
     if ('region' in rule) return label(region,rule.region)+' · '+label(placeRole,rule.placeRole);
     if ('entity' in rule) return label(entity,rule.entity)+' · '+label(scope,rule.scope);
     if ('uses' in rule) return rule.uses.map(id=>targets.find(t=>t.value===id)?.parentElement?.textContent?.trim()||id).join(' + ');
@@ -125,39 +167,58 @@ export function startFollowing() {
     for(const el of [region,placeRole]) el.parentElement!.hidden=mode.value!=='region';
     for(const el of [entity,scope]) el.parentElement!.hidden=mode.value!=='entity';
     get('uses').hidden=mode.value!=='uses';
+    const comparing=mode.value==='compareProjects';
+    const conditions=mode.value==='conditions';
+    get('compare').hidden=!comparing;
+    get('conditions').hidden=!conditions;
     const samples=get('samples');
     samples.replaceChildren();
-    preview.hidden=!invalid && !rule;
+    preview.hidden=!invalid && !rule && !comparing && !conditions;
     if (invalid) preview.textContent = lang === 'zh-tw' ? '連結中的組合無效或已撤回。請重新選擇。' : lang === 'zh' ? '链接中的组合无效或已撤回。请重新选择。' : 'This selection is invalid or withdrawn. Choose again.';
     else if (!ready) preview.textContent=lang === 'zh-tw' ? '等待核對版本。' : lang === 'zh' ? '等待核对版本。' : 'Waiting for edition verification.';
+    else if (comparing && !rule) preview.textContent=tr('请选择 2 至 3 个不同项目。','請選擇 2 至 3 個不同的專案。','Choose two or three distinct projects.');
+    else if (conditions && !rule) preview.textContent=tr(
+      '选择用途、功能或一组技术层与开放状态。技术层和状态须同时选择。',
+      '選擇用途、功能，或一組技術層與開放狀態。技術層和狀態須一起選取。',
+      'Choose a purpose, functions, or both a layer and its access status.');
+    else if (rule && isProjectRule(rule) && !available(rule))
+      preview.textContent=tr('没有符合条件的项目，请调整后再保存。','沒有符合條件的專案，請調整後再儲存。','No matching projects. Adjust the selection to save.');
     else if (rule && !available(rule)) preview.textContent=lang === 'zh-tw' ? '該組合沒有有效的直接案例，無法儲存。' : lang === 'zh' ? '该组合没有有效的直接案例，无法保存。' : 'No documented matching case. Adjust the selection to save.';
     else if (rule) {
-      const rows=items.filter(i=>matches(i,[rule]));
+      const rows=matchingItems(items,[rule]);
       const count=rows.length;
       const cases='uses' in rule ? caseCount(items,rule.uses) : null;
       const scope=describe(rule)+(cases===null?'':' · '+cases+(zh?(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):cases===1?' case':' cases'));
-      for (const row of rows.slice(0,2)){
+      for (const row of rows.slice(0,comparing?3:2)){
         const example=document.createElement('a');
-        example.href=href(lang,row.path+'/'+row.id);
+        example.href=href(lang,row.path+'/'+row.id)+(row.profile?'#assessment':'');
         const byline=document.createElement('small');
         const type=row.path==='news'?(lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Report'):(zh?'事件':'Event');
-        byline.textContent=(row.date || (lang === 'zh-tw' ? '未標日期' : lang === 'zh' ? '未标日期' : 'Undated'))+'　/　'+type;
+        byline.textContent=row.profile?projectLabel:(row.date || (lang === 'zh-tw' ? '未標日期' : lang === 'zh' ? '未标日期' : 'Undated'))+'　/　'+type;
         example.append(byline,row.title);
         samples.append(example);
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
-      preview.textContent=zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
+      if(isProjectRule(rule)){
+        preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ')+
+          (saved?tr('已关注。','已追蹤。','Already following.'):
+          tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.'));
+      } else preview.textContent=zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
-    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || !!rule && !available(rule);
+    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || (!rule&&(comparing||conditions)) || !!rule && !available(rule);
   }
-  for (const input of [mode,entity,scope,...targets,project,topic,region,placeRole]) input.addEventListener('change',()=>{
+  for (const input of [mode,entity,scope,...targets,project,topic,region,placeRole,...picks,purpose,layer,access,...roleInputs]) input.addEventListener('change',()=>{
     invalid=false;
     showPreview();
     const url=new URL(location.href);
     url.search='';
     const rule=selected();
-    if (rule && 'uses' in rule) url.searchParams.set('uses',rule.uses.join(','));
+    if(rule && 'compareProjects' in rule) url.searchParams.set('compareProjects',rule.compareProjects.join(','));
+    else if(rule && isProjectRule(rule)){
+      for(const [k,v] of Object.entries(rule))url.searchParams.set(k,v);
+    }
+    else if (rule && 'uses' in rule) url.searchParams.set('uses',rule.uses.join(','));
     else if(rule && 'region' in rule) {
       url.searchParams.set('region',rule.region);
       if(rule.placeRole)url.searchParams.set('placeRole',rule.placeRole);
@@ -190,17 +251,24 @@ export function startFollowing() {
     const updates = baseline?.updates ?? emptyUpdates();
     const changes = new Map([...updates.added.map((id) => [id,zh?'新增':'New'] as const),
       ...updates.corrected.map((id) => [id,zh?'更正':'Updated'] as const)]);
-    const count = changes.size + updates.withdrawn.length;
+    const left = new Set(updates.left??[]);
+    const count = changes.size + updates.withdrawn.length + left.size;
     get('read').hidden = !ready || !count;
     get('changes').hidden = !ready || !count;
     if (!count) changesOnly = false;
     get('changes').setAttribute('aria-pressed', String(changesOnly));
-    const rows = ready ? items.filter((i) => matches(i,rules) && (!changesOnly || changes.has(i.id)))
+    const rows = ready ? matchingItems(items,rules).filter((i) => !changesOnly || changes.has(i.id))
       .sort((a,b) => Number(changes.has(b.id)) - Number(changes.has(a.id))) : [];
+    const projectCount=rows.filter(item=>item.profile).length;
+    const stories=rows.length-projectCount;
+    const totals=[
+      projectCount?projectCount+tr(' 个项目',' 個專案',projectCount===1?' project':' projects'):'',
+      stories||!rules.some(isProjectRule)?stories+tr(' 条动态',' 則動態',stories===1?' story':' stories'):'',
+    ].filter(Boolean);
+    if(!totals.length)totals.push('0'+tr(' 个项目',' 個專案',' projects'));
     summary.textContent = !rules.length ? (lang === 'zh-tw' ? '尚未新增追蹤' : lang === 'zh' ? '尚未添加关注' : 'No subscriptions yet') :
       !ready ? (lang === 'zh-tw' ? '暫不展示未核驗的內容' : lang === 'zh' ? '暂不展示未核验的内容' : 'Waiting for a verified edition') :
-      zh ? rows.length + (lang === 'zh-tw' ? ' 則動態 · ' : ' 条动态 · ') + count + (lang === 'zh-tw' ? ' 條變更' : ' 条变更') : rows.length + (rows.length === 1 ? ' story · ' : ' stories · ') +
-      count + (count === 1 ? ' change' : ' changes');
+      totals.join(' · ')+' · '+count+tr(' 条变更',' 則變更',count===1?' change':' changes');
     const line = (tag: string) => {
       const li = document.createElement('li');
       const s = document.createElement('span');
@@ -210,15 +278,22 @@ export function startFollowing() {
       return li;
     };
     if (ready) for (const id of updates.withdrawn) line(zh?'已撤回':'Withdrawn').append(String(id));
+    if(ready && left.size)for(const item of items){
+      if(!left.has(item.id)||!item.profile) continue;
+      const link=document.createElement('a');
+      link.href=href(lang,'wiki/'+item.id)+'#assessment';
+      link.textContent=item.title;
+      line(tr('不再匹配','不再符合','No longer matches')).append(link);
+    }
     for (const row of rows.slice(0, visible)) {
       const link = document.createElement('a');
-      link.href = href(lang, row.path + '/' + row.id);
+      link.href = href(lang, row.path + '/' + row.id)+(row.profile?'#assessment':'');
       link.textContent = row.title;
-      const li = line(changes.get(row.id) ?? row.date);
+      const li = line(changes.get(row.id) ?? (row.profile?projectLabel:row.date));
       li.append(link);
       if (updates.corrected.includes(row.id)) {
         const check = document.createElement('a');
-        check.href = link.href + '#correction';
+        check.href = row.profile?href(lang,'wiki/'+row.id)+'#'+row.profile.source:link.href+'#correction';
         check.textContent = lang === 'zh-tw' ? '核對來源' : lang === 'zh' ? '核对来源' : 'Review source';
         check.className = 'watch-review';
         li.append(check);
@@ -291,7 +366,7 @@ export function startFollowing() {
   };
   get('export').onclick = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:rules.some(r=>'region' in r)?3:rules.every(r=>'project' in r)?1:2,rules})], {type:'application/json'}));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:subscriptionVersion(rules),rules})], {type:'application/json'}));
     a.download = 'material-following.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -302,9 +377,8 @@ export function startFollowing() {
       const selected = file.files?.[0];
       if (!selected || selected.size > 32000) throw new Error();
       const data = JSON.parse(await selected.text());
-      if (![1,2,3].includes(data.version) || !Array.isArray(data.rules)) throw new Error();
-      const imported=parseRules(data.rules);
-      if(imported.some(r=>!available(r) || (data.version<3 && 'region' in r) || (data.version===1 && !('project' in r)))) throw Error('Invalid selection');
+      const imported=importedRules(data);
+      if(imported.some(r=>!available(r))) throw Error('Invalid selection');
       change([...rules,...imported]);
     } catch { failure(); } finally { file.value = ''; }
   };

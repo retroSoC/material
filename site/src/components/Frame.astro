@@ -56,7 +56,7 @@ const explore = [
         <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={lang === 'zh-tw' ? '主選單' : lang === 'zh' ? '主菜单' : 'Main menu'}>
           <Icon name="menu" size={21}/>
         </button>
-        <nav id="navigation" aria-label={lang === 'zh-tw' ? '主導航' : lang === 'zh' ? '主导航' : 'Main navigation'}>
+        <nav id="navigation" aria-label={lang === 'zh-tw' ? '主導覽列' : lang === 'zh' ? '主导航' : 'Main navigation'}>
           <div class="primary-links">
             {primary.map(key=>
               <a href={href(lang,key==='home'?'':key)} aria-current={active===key?'page':undefined}>
@@ -99,7 +99,7 @@ const explore = [
     <main id="main" class="wrap" data-pagefind-body><slot /></main>
     <footer class="wrap">
       {published ? <span>{lang === 'zh-tw' ? '開源晶片檔案 · 簡中、繁中與英文' : lang === 'zh' ? '开源芯片档案 · 简中、繁中与英文' : 'Open Silicon · Three languages'} · <small>v{publicRevision}</small></span> :
-        <span><span class="led"></span> {lang === 'zh-tw' ? '本地三語預覽 · 內容待編輯審核' : lang === 'zh' ? '本地三语预览 · 内容待编辑审核' : 'Local trilingual preview · Editorial review pending'}</span>}
+        <span><span class="led"></span> {lang === 'zh-tw' ? '本機三語預覽 · 內容待編輯審核' : lang === 'zh' ? '本地三语预览 · 内容待编辑审核' : 'Local trilingual preview · Editorial review pending'}</span>}
       {insights.length>0 && <a href={href(lang,'insights')}>{lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights'}</a>}
       <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'}</a>
       <a href={href(lang,'sources')}>{lang === 'zh-tw' ? '來源與證據等級' : lang === 'zh' ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>

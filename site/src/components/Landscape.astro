@@ -68,7 +68,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
               <option value="unknown">{lang === 'zh-tw' ? '無分層紀錄' : lang === 'zh' ? '无分层记录' : 'No layer data'}</option>
             </select>
           </label>
-          <label><span class="sr-only">{lang === 'zh-tw' ? '矽驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage'}</span>
+          <label><span class="sr-only">{lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage'}</span>
             <select name="stage"><option value="">{lang === 'zh-tw' ? '全部驗證階段' : lang === 'zh' ? '全部验证阶段' : 'All stages'}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
               <option value="unknown">{unknown}</option>

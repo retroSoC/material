@@ -116,8 +116,8 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       </dl>
       </div>
       <div className="compare-explanation">
-        <b>{lang === 'zh-tw' ? '統計口徑' : lang === 'zh' ? '统计口径' : 'Counting rules'}</b> {zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Measured runs only ('+measured+'). Hosts add no submissions.'}
-        <p>{lang === 'zh-tw' ? '階段日期表示最遲已有證據的時間。未列階段仍待核實，投稿不能證明已製造。' : lang === 'zh' ? '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。' : 'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
+        <b>{lang === 'zh-tw' ? '統計方式' : lang === 'zh' ? '统计口径' : 'Counting rules'}</b> {zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Measured runs only ('+measured+'). Hosts add no submissions.'}
+        <p>{lang === 'zh-tw' ? '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證，投稿不代表已製造。' : lang === 'zh' ? '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。' : 'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
       </div>
       <div className="compare-notes">
       <dl data-size={ids.length}>
@@ -125,7 +125,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
           metric ? metric.sources.map(cite) : run.status==='submitted'?unknown:na)}
         {field('process-notes',lang === 'zh-tw' ? '製程依據' : lang === 'zh' ? '工艺依据' : 'Process sources',({run})=>
           run.processSource ? cite(run.processSource) : run.process ? (lang === 'zh-tw' ? '未單列製程出處' : lang === 'zh' ? '未单列工艺出处' : 'No separate process citation') : run.status==='host'?na:unknown)}
-        {field('window',lang === 'zh-tw' ? '徵集視窗' : lang === 'zh' ? '征集窗口' : 'Call window',({run,window})=>run.call ? <>
+        {field('window',lang === 'zh-tw' ? '徵稿期間' : lang === 'zh' ? '征集窗口' : 'Call window',({run,window})=>run.call ? <>
           {run.call.opens} – {run.call.deadline}
           <small>{lang === 'zh-tw' ? '核對日期 ' : lang === 'zh' ? '核对日期 ' : 'Checked '}{run.call.asOf}</small>{cite(run.call.source)}
         </> : window.length ? window.map(e=><a key={e.id} href={href(lang,'events/'+e.id)}>

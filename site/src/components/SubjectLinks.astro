@@ -17,7 +17,7 @@ const rows=[
       <a data-scope={row.key} href={row.path}><span>{row.label}</span><strong>{row.count}</strong><b aria-hidden="true">↗</b></a>:
       <div data-scope={row.key}><span>{row.label}</span><strong>{lang === 'zh-tw' ? '暫無紀錄' : lang === 'zh' ? '暂无记录' : 'No records'}</strong></div>)}
   </div>
-  <p>{lang === 'zh-tw' ? '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實現紀錄，按事件和版本去重。' : lang === 'zh' ? '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。' : 'Subject and participant counts are separate. Direct uses count documented use or implementation once per event and version.'}</p>
+  <p>{lang === 'zh-tw' ? '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實作紀錄，依事件和版本排除重複紀錄。' : lang === 'zh' ? '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。' : 'Subject and participant counts are separate. Direct uses count documented use or implementation once per event and version.'}</p>
   <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{lang === 'zh-tw' ? '按事件關係追蹤' : lang === 'zh' ? '按事件关系关注' : 'Follow by event role'} →</a>
 </div>
 <style>

@@ -31,7 +31,7 @@ const processes = unique(rows.map(r=>r.run.process ?? ''));
 const unknown = lang === 'zh-tw' ? '未註明' : lang === 'zh' ? '未注明' : 'Unknown';
 const fields = [
   { name:'year',label:zh?'年份':'Years', choices:years.map(y=>[y,y]) },
-  { name:'platform',label:lang === 'zh-tw' ? '平臺' : lang === 'zh' ? '平台' : 'Series', choices:platforms.map(p=>[p,p]) },
+  { name:'platform',label:lang === 'zh-tw' ? '平台' : lang === 'zh' ? '平台' : 'Series', choices:platforms.map(p=>[p,p]) },
   { name:'process',label:lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Processes', choices:processes.map(p=>[p,p]) },
 ];
 ---
@@ -40,7 +40,7 @@ const fields = [
     <div>
       <div class="folio">Open Silicon / {lang === 'zh-tw' ? '製造與投片' : lang === 'zh' ? '制造与流片' : 'Fabrication'}</div>
       <h1><span>{lang === 'zh-tw' ? '投片批次' : lang === 'zh' ? '流片批次' : 'Shuttle runs'}</span><span>{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'}</span></h1>
-      <p class="compare-intro">{lang === 'zh-tw' ? '投稿只反映徵集結果。送製、回片和測試各有獨立證據。' : lang === 'zh' ? '投稿只反映征集结果。送制、回片和测试各有独立证据。' : 'Submission totals describe entries. Check manufacturing, delivery and testing separately.'}</p>
+      <p class="compare-intro">{lang === 'zh-tw' ? '投稿數僅反映收件情形。送交製造、收到晶片與實測各有獨立的佐證。' : lang === 'zh' ? '投稿只反映征集结果。送制、回片和测试各有独立证据。' : 'Submission totals describe entries. Check manufacturing, delivery and testing separately.'}</p>
       <p>{lang === 'zh-tw' ? '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。' : lang === 'zh' ? '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。' : 'Trace submission windows, processes and host shuttles back to the original evidence.'}</p>
     </div>
     <a href="#compare" class="interactive outline">{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'} <Icon name="arrow"/></a>

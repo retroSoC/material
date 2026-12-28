@@ -1,4 +1,4 @@
-import { languageFromTag, languageTags } from './i18n';
+import { displayAuthor, languageFromTag, languageTags } from './i18n';
 import type { Language } from '../../../schemas/archive';
 import type { Answer, createSession } from './knowledge/session';
 import { base } from './i18n';
@@ -89,7 +89,7 @@ function render(result:Answer, lang:Language) {
       const name=link(ref.url,ref.title);
       const stamp=ref.published ? (lang === 'zh-tw' ? '原文發布 · ' : lang === 'zh' ? '原文发布 · ' : 'Published · ')+ref.published :
         (zh?'原文日期未知':'Publication date unknown');
-      row.append(element('b',ref.grade),name,element('span',ref.author+' · '+stamp));
+      row.append(element('b',ref.grade),name,element('span',displayAuthor(ref.author, lang)+' · '+stamp));
       refs.append(row);
     }
     article.append(refs);
@@ -128,14 +128,14 @@ export function setupAsk(panel:HTMLDialogElement) {
   function unavailable() {
     reset();
     session?.clear();
-    feedback.textContent=lang === 'zh-tw' ? '無法核實目前版本。請聯網重新整理頁面，或切回搜尋。' : lang === 'zh' ? '无法核实当前版本。请联网刷新页面，或切回搜索。' : 'Cannot verify this edition. Reconnect and refresh, or switch to Search.';
+    feedback.textContent=lang === 'zh-tw' ? '無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。' : lang === 'zh' ? '无法核实当前版本。请联网刷新页面，或切回搜索。' : 'Cannot verify this edition. Reconnect and refresh, or switch to Search.';
   }
   async function submit(language=lang) {
     reset();
     const q=input.value.trim();
     if(!q){input.focus();return}
     if(!revision){
-      feedback.textContent=lang === 'zh-tw' ? '草稿預覽未簽核。請在已簽核的站點使用問答。' : lang === 'zh' ? '草稿预览未签核。请在已签核的站点使用问答。' : 'Answers are available in a signed edition. This is a draft preview.';
+      feedback.textContent=lang === 'zh-tw' ? '草稿預覽未簽核。請在已簽核的網站使用問答。' : lang === 'zh' ? '草稿预览未签核。请在已签核的站点使用问答。' : 'Answers are available in a signed edition. This is a draft preview.';
       return;
     }
     const token=generation;

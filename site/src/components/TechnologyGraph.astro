@@ -8,7 +8,7 @@ const zh = lang !== 'en';
 const labels = {
   'uses-tool': zh ? '使用工具' : 'Uses tool',
   'uses-pdk': lang === 'zh-tw' ? '使用製程套件' : lang === 'zh' ? '使用工艺套件' : 'Uses PDK',
-  'implements-isa': lang === 'zh-tw' ? '實現指令集' : lang === 'zh' ? '实现指令集' : 'Implements ISA',
+  'implements-isa': lang === 'zh-tw' ? '實作指令集' : lang === 'zh' ? '实现指令集' : 'Implements ISA',
 };
 const {cases, byTarget, runs} = evidence;
 const groups = [
@@ -138,7 +138,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
         (lang === 'zh-tw' ? '部分目標無效或本版已無相關證據，請重新選擇。' : lang === 'zh' ? '部分目标无效或本版已无相关证据，请重新选择。' : 'Invalid target or evidence unavailable in this edition. Choose again.') :
         results.length ? (zh?'匹配 '+results.length+(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):results.length+(results.length===1?' matching case':' matching cases')) :
-        (lang === 'zh-tw' ? '本版沒有同一案例、同一版本的組合證據。' : lang === 'zh' ? '本版没有同一案例、同一版本的组合证据。' : 'No single case and version documents this combination in this edition.');
+        (lang === 'zh-tw' ? '本版沒有證據顯示這些技術同時用於同一案例的同一版本。' : lang === 'zh' ? '本版没有同一案例、同一版本的组合证据。' : 'No single case and version documents this combination in this edition.');
       if (filtered && !unavailable) map!.querySelector('[data-match]')!.append(' · '+buttons.filter(b=>ids.includes(b.dataset.uses!)).map(b=>b.dataset.name).join(' + '));
       for (const item of cases) {
         item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;

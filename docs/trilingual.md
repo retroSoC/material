@@ -28,6 +28,15 @@
 | tape-out、fabrication、silicon return | 投片、製造、收到晶片 | [巨有科技的制造服务](https://www.pgc.com.tw/)及[台积公司封装服务](https://www.tsmc.com/chinese/dedicatedFoundry/services/advanced-packaging)。出现「下線」时需结合具体证据区分申请与实际进展 |
 | analog、simulation | 類比、模擬 | 依电路类别或工具行为判断。analog circuit 是類比電路，circuit simulation 是電路模擬 |
 
+### 台湾繁中复审补充
+
+- 区分电路类型和验证方法。Analog 与 mixed signal 合称「類比與混合訊號」。仿真、模拟器等工具行为仍用「模擬」。参考[台积公司技术平台说明](https://pr.tsmc.com/chinese/news/2702)。
+- 将 layout 与 placement 分开。前者用「佈局」，后者指决定元件位置，使用「擺置」。详细布局优化用「細部擺置」，place and route 用「擺置與繞線」。参考[清华大学细部摆置研究](https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/login?o=dnclcdr&s=id%3D%22109NTHU5392114%22.&searchmode=basic)。
+- 电路中的 flip-flop 与 latch 分别用「正反器」「栓鎖器」。cocotb 的 trigger 是软件事件触发机制，保留「觸發器」。参考[朝阳科技大学正反器研究](https://ir.lib.cyut.edu.tw/bitstream/310901800/39521/1/109CYUT0652016-002.pdf#page=17)。
+- PLL 用「鎖相迴路」，phase noise 用「相位雜訊」。SNDR 同时计入杂讯与失真，不能简写为讯杂比。参考[锁相迴路介绍](https://thesis.lib.nycu.edu.tw/bitstreams/451b9e96-3fbf-4271-836f-e1a11f9ab678/download#page=20)和[资料转换器指标说明](https://ir.lib.nycu.edu.tw/bitstream/11536/41086/1/253401.pdf#page=37)。
+- TMR 指「三重模組冗餘」，柔性电子使用「可撓式電子」。参考[中山大学的电路保护研究](https://etd.lis.nsysu.edu.tw/ETD-db/ETD-search-c/view_etd?URN=etd-0106124-005309)和[交通大学的电晶体研究](https://ir.lib.nycu.edu.tw/bitstream/11536/44807/1/552401.pdf#page=11)。
+- 制造、收到晶片、实测与出货分开标示。来源机构名仅调整阅读界面的繁中显示，署名、原始链接与下载数据中的署名字段保持原状。
+
 ## 数据、版本与回退
 
 - 三语仍使用 `api/v1/` 和 `schemaVersion: 1`。必须同时确认 `format: trilingual`、完整语言清单、内容版本和文件摘要。旧版严格双语客户端需升级，具体字段见[数据迁移说明](dataset.md)和[订阅与下载](data-services.md)。

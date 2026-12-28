@@ -25,13 +25,13 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     : (lang === 'zh-tw' ? '預覽時重新整理頁面會清除選擇。' : lang === 'zh' ? '预览时刷新页面会清空选择。' : 'Preview selections reset on reload.')}</p>
   <div class="watch-layout">
     <div class="watch-editor">
-    <h3>{lang === 'zh-tw' ? '新建追蹤' : lang === 'zh' ? '新建关注' : 'Add a follow'}</h3>
+    <h3>{lang === 'zh-tw' ? '新增追蹤' : lang === 'zh' ? '新建关注' : 'Add a follow'}</h3>
   <form id="watch-form">
   <label class="watch-type"><span class="sr-only">{lang === 'zh-tw' ? '追蹤方式' : lang === 'zh' ? '关注方式' : 'Follow by'}</span>
     <select id="watch-mode">
       <option value="legacy">{lang === 'zh-tw' ? '專案與主題' : lang === 'zh' ? '项目与主题' : 'Project & topic'}</option>
       {regions.length>0 && <option value="region">{lang === 'zh-tw' ? '地區與地點類型' : lang === 'zh' ? '地区与地点类型' : 'Region and location role'}</option>}
-      <option value="entity">{lang === 'zh-tw' ? '物件與事件關係' : lang === 'zh' ? '对象与事件关系' : 'Entry and event role'}</option>
+      <option value="entity">{lang === 'zh-tw' ? '條目與事件關係' : lang === 'zh' ? '对象与事件关系' : 'Entry and event role'}</option>
       {evidence.byTarget.size>0 && <option value="uses">{lang === 'zh-tw' ? '技術交集' : lang === 'zh' ? '技术交集' : 'Technical intersection'}</option>}
     </select>
   </label>
@@ -45,8 +45,8 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
         {Object.entries(topicNames).map(([id,name])=><option value={id}>{name[lang]}</option>)}
       </select>
     </label>
-    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '百科物件' : lang === 'zh' ? '百科对象' : 'Wiki entry'}</span>
-      <select id="watch-entity"><option value="">{lang === 'zh-tw' ? '選擇物件' : lang === 'zh' ? '选择对象' : 'Choose an entry'}</option>
+    <label hidden><span class="sr-only">{lang === 'zh-tw' ? '百科條目' : lang === 'zh' ? '百科对象' : 'Wiki entry'}</span>
+      <select id="watch-entity"><option value="">{lang === 'zh-tw' ? '選擇條目' : lang === 'zh' ? '选择对象' : 'Choose an entry'}</option>
         {archive.entities.slice().sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)).map(e=>
           <option value={e.id}>{e.name[lang]}</option>)}
       </select>
@@ -69,7 +69,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       </select>
     </label>
     <fieldset hidden id="watch-uses">
-      <legend>{lang === 'zh-tw' ? '同一案例和版本中同時使用或實現' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same case and version'}</legend>
+      <legend>{lang === 'zh-tw' ? '同一案例的同一版本中同時使用或實作' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same case and version'}</legend>
       {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
         <label><input type="checkbox" value={e.id}/><span>{e.name[lang]}</span></label>)}
     </fieldset>

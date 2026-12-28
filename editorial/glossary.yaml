@@ -23,7 +23,7 @@
   en: tapeout
   aliases: [tape-out]
 - zh: 回片
-  zh-tw: 回片（取得晶片）
+  zh-tw: 收到晶片
   en: silicon return
   aliases: []
 - zh: 计划提交
@@ -44,7 +44,7 @@
   en: layout editor
   aliases: []
 - zh: 物理实现
-  zh-tw: 實體實現
+  zh-tw: 實體實作
   en: physical implementation
   aliases: []
 - zh: 设计规则检查
@@ -88,7 +88,7 @@
   en: open source
   aliases: []
 - zh: 硅验证
-  zh-tw: 矽驗證
+  zh-tw: 晶片驗證
   en: silicon validation
   aliases: []
 - zh: 版图
@@ -134,4 +134,60 @@
 - zh: 待核实
   zh-tw: 待查證
   en: unconfirmed
+  aliases: []
+- zh: 模拟电路
+  zh-tw: 類比電路
+  en: analog circuit
+  aliases: []
+- zh: 电路仿真
+  zh-tw: 電路模擬
+  en: circuit simulation
+  aliases: []
+- zh: 片上系统
+  zh-tw: 系統單晶片
+  en: system on a chip
+  aliases: [SoC]
+- zh: 布局布线
+  zh-tw: 擺置與繞線
+  en: placement and routing
+  aliases: [PnR]
+- zh: 详细布局
+  zh-tw: 細部擺置
+  en: detailed placement
+  aliases: []
+- zh: 锁相环
+  zh-tw: 鎖相迴路
+  en: phase-locked loop
+  aliases: [PLL]
+- zh: 相位噪声
+  zh-tw: 相位雜訊
+  en: phase noise
+  aliases: []
+- zh: 触发器
+  zh-tw: 正反器
+  en: flip-flop
+  aliases: []
+- zh: 锁存器
+  zh-tw: 栓鎖器
+  en: latch
+  aliases: []
+- zh: 调制器
+  zh-tw: 調變器
+  en: modulator
+  aliases: []
+- zh: 裸片
+  zh-tw: 裸晶
+  en: bare die
+  aliases: []
+- zh: 信噪失真比
+  zh-tw: 訊號對雜訊失真比
+  en: signal-to-noise and distortion ratio
+  aliases: [SNDR, SINAD]
+- zh: 三模冗余
+  zh-tw: 三重模組冗餘
+  en: triple modular redundancy
+  aliases: [TMR]
+- zh: 柔性电子
+  zh-tw: 可撓式電子
+  en: flexible electronics
   aliases: []

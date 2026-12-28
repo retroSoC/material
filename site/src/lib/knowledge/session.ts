@@ -30,7 +30,7 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
     } else if (result.subject) {
       const p=new URLSearchParams(result.subject).toString();
       links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang === 'zh-tw' ? '檢視全部事件' : lang === 'zh' ? '查看全部事件' : 'View events'},
-        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang === 'zh-tw' ? '此物件和關係' : lang === 'zh' ? '此对象和关系' : 'This entry and role'});
+        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang === 'zh-tw' ? '此條目和關係' : lang === 'zh' ? '此对象和关系' : 'This entry and role'});
     } else if ('selection' in result && result.selection) {
       const {key,ids}=result.selection;
       const tech=key==='uses';

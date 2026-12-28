@@ -43,7 +43,7 @@ const {lang,path,title,id}=Astro.props;
     <div class="index-page">
       <span class="folio">{lang === 'zh-tw' ? '資料索引' : lang === 'zh' ? '资料索引' : 'EVIDENCE'} / {archive.sources.length}</span>
       <h1>{lang === 'zh-tw' ? '來源與證據' : lang === 'zh' ? '来源与证据' : 'Sources & evidence'}</h1>
-      <p class="lead">{lang === 'zh-tw' ? '等級說明來源類型。已查閱表示編輯開啟過原文。' : lang === 'zh' ? '等级说明来源类型。已查阅表示编辑打开过原文。' : 'Grades identify source types. A check means the source was consulted.'}
+      <p class="lead">{lang === 'zh-tw' ? '等級說明來源類型。「已查閱」表示編輯曾查閱原文。' : lang === 'zh' ? '等级说明来源类型。已查阅表示编辑打开过原文。' : 'Grades identify source types. A check means the source was consulted.'}
        {!published && (lang === 'zh-tw' ? '內容仍須獨立審核。' : lang === 'zh' ? '内容仍须独立审核。' : ' Editorial approval is separate.')}</p>
       <div class="legend">{Object.entries(grades).map(([key,label])=><span><b class="grade">{key}</b><strong>{archive.sources.filter(item=>item.grade===key).length}</strong><span class="grade-name">{label[lang]}</span></span>)}</div>
       <form class="source-filters interactive" role="search">

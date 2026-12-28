@@ -1,3 +1,5 @@
+import { roles } from '../site/src/lib/functions';
+import { displayAuthor, grades, stageNames } from '../site/src/lib/i18n';
 import { describe, expect, it } from 'vitest';
 import { languages } from '../schemas/archive';
 import { loadArchive, readWiki } from '../tools/archive';
@@ -31,9 +33,41 @@ describe('Taiwan Chinese publication inputs', () => {
     expect(run.status).toBe('submitted');
   });
 
+  it('keeps circuit terminology distinct from simulation and software triggers', () => {
+    expect(roles.analog['zh-tw']).toBe('類比與混合訊號');
+    expect(roles.soc['zh-tw']).toBe('系統單晶片');
+    expect(grades.S['zh-tw']).toBe('第一手文件');
+    expect(stageNames.returned['zh-tw']).toBe('已收到晶片');
+    const summary = (id: string) => data.events.find(e => e.id === id)!.summary['zh-tw'];
+    expect(summary('openroad-dpo')).toContain('細部擺置');
+    expect(summary('cocotb-commit')).toContain('觸發器');
+    expect(wiki['auc-oshw']['zh-tw']).toContain('正反器');
+    expect(wiki['mini-mosbius']['zh-tw']).toContain('栓鎖器');
+    expect(wiki['sg13-pll']['zh-tw']).toMatch(/鎖相迴路.*相位雜訊/);
+    expect(wiki['vco-analog-agent']['zh-tw']).toMatch(/佈局後模擬.*訊號對雜訊失真比/);
+    expect(wiki.dreamplace['zh-tw']).toContain('運算子');
+    expect(wiki.opendb['zh-tw']).toContain('二進位資料');
+  });
+
+  it('localizes institution bylines in the reading view without editing source credits', () => {
+    for (const [id, original, label] of [
+      ['hanyang-catalog', '韩国国会图书馆', '韓國國會圖書館'],
+      ['pcl-shenzhen', '南方日报', '南方日報'],
+    ]) {
+      const author = data.sources.find(s => s.id === id)!.author;
+      expect(author).toContain(original);
+      expect(displayAuthor(author, 'zh-tw')).toBe(author.replace(original, label));
+      expect(displayAuthor(author, 'en')).toBe(author);
+      expect(displayAuthor(author, 'zh')).toBe(author);
+      expect(foldChinese(label)).toEqual(foldChinese(original));
+    }
+    expect(displayAuthor('@南方日报', 'zh-tw')).toBe('@南方日报');
+  });
+
   it('normalizes query variants without rewriting stored evidence or Simplified Chinese interrogatives', () => {
     for (const [first, second] of [
       ['雁棲湖','雁栖湖'], ['晶片','芯片'], ['硬體描述語言','硬件描述语言'], ['製程','工艺'],
+      ['鎖相迴路','锁相环'], ['類比電路','模拟电路'], ['細部擺置','详细布局'],
     ]) {
       const ids = (query:string) => index.rank(query).map(hit => hit.entry.row.id);
       expect(ids(first).length).toBeGreaterThan(0);

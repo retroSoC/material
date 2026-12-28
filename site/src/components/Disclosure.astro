@@ -13,19 +13,19 @@ const definitions=layers.map(key=>{
   const claim=evidence?.layers.find(c=>c.layer===key);
   return {name:layerNames[key][lang],value:claim&&accessNames[claim.access][lang],ref:claim?.source};
 });
-definitions.push({name:lang === 'zh-tw' ? '矽驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
+definitions.push({name:lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
 definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 ---
 <section class="disclosure">
   <div class:list={['section-heading',{'repo-title':!!repo}]}>
     <h2><Icon name="layers" size={20}/>{lang === 'zh-tw' ? '開放範圍與驗證' : lang === 'zh' ? '开放范围与验证' : 'Access & validation'}</h2>
-    {evidence&&<span class="version">{repo&&evidence.silicon?(lang === 'zh-tw' ? '矽進度 · ' : lang === 'zh' ? '硅进度 · ' : 'Silicon scope · '):''}{evidence.version}</span>}
+    {evidence&&<span class="version">{repo&&evidence.silicon?(lang === 'zh-tw' ? '晶片製作進度 · ' : lang === 'zh' ? '硅进度 · ' : 'Silicon scope · '):''}{evidence.version}</span>}
   </div>
   <dl>
     {repo&&<div data-repository={repo.name}><dt>{lang === 'zh-tw' ? '程式碼歸屬與版本' : lang === 'zh' ? '代码归属与版本' : 'Repository and revision'}</dt>
       <dd><a href={source(repo.source).url} rel="noopener noreferrer" target="_blank">{repo.name} · {repo.revision.slice(0,10)} ↗</a></dd>
     </div>}
-    {repo&&<div><dt>{lang === 'zh-tw' ? '儲存庫許可宣告' : lang === 'zh' ? '仓库许可声明' : 'Repository terms'}</dt>
+    {repo&&<div><dt>{lang === 'zh-tw' ? '儲存庫授權聲明' : lang === 'zh' ? '仓库许可声明' : 'Repository terms'}</dt>
       <dd>{repo.licenseSource?<a href={source(repo.licenseSource).url} rel="noopener noreferrer" target="_blank">{repo.license?.replace('(software)',lang === 'zh-tw' ? '（軟體）' : lang === 'zh' ? '（软件）' : '(software)').replace('(benchmark content)',lang === 'zh-tw' ? '（評測內容）' : lang === 'zh' ? '（评测内容）' : '(benchmark content)')} ↗</a>:
         <span>{lang === 'zh-tw' ? '未核實' : lang === 'zh' ? '未核实' : 'Unconfirmed'}</span>}</dd>
     </div>}
@@ -40,8 +40,8 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
       </dd>
     </div>)}
   </dl>
-  {repo&&evidence?.silicon&&<p>{lang === 'zh-tw' ? '儲存庫快照與矽進度分別核對。沒有證據表明該提交對應這一批次。' : lang === 'zh' ? '仓库快照与硅进度分别核对。没有证据表明该提交对应这一批次。' : 'The code snapshot is separate from the silicon record. The evidence does not link that commit to this shuttle.'}</p>}
-  {repo&&<p>{lang === 'zh-tw' ? '開放層以所引檔案為限。儲存庫宣告不覆蓋整顆晶片的授權，也不能單獨證明維護者身份。' : lang === 'zh' ? '开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。' : 'The layer assessment covers the cited files. Repository terms alone do not establish chip-wide rights or maintainer roles.'}</p>}
+  {repo&&evidence?.silicon&&<p>{lang === 'zh-tw' ? '儲存庫快照與晶片製作進度分別核對。沒有證據表明該提交對應這一批次。' : lang === 'zh' ? '仓库快照与硅进度分别核对。没有证据表明该提交对应这一批次。' : 'The code snapshot is separate from the silicon record. The evidence does not link that commit to this shuttle.'}</p>}
+  {repo&&<p>{lang === 'zh-tw' ? '開放層以所引檔案為限。儲存庫的聲明不代表整顆晶片的授權範圍，也無法單獨證明維護者身分。' : lang === 'zh' ? '开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。' : 'The layer assessment covers the cited files. Repository terms alone do not establish chip-wide rights or maintainer roles.'}</p>}
   {datedEvidence.map(s=>
     <p class="layer-proof">{lang === 'zh-tw' ? '依據日期' : lang === 'zh' ? '依据日期' : 'Evidence date'} · <a href={s.url}>{s.published} · {s.name[lang]} ↗</a></p>)}
   <p>{lang === 'zh-tw' ? '僅列出所引資料能證明的範圍。未說明的專案仍需核實。' : lang === 'zh' ? '仅列出所引资料能证明的范围。未说明的项目仍需核实。' : 'Each assessment applies to the cited version. Missing evidence leaves a field unclassified.'}</p>

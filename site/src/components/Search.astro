@@ -26,7 +26,7 @@ const {lang}=Astro.props as {lang:Language};
   <div class="empty-icon"><Icon name="search" size={40}/></div>
   <p role="status" aria-live="polite"></p>
   <div class="lookup-recovery" hidden>
-    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵詞。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try a project name, alias or a shorter search.'}</div>
+    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵字。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try a project name, alias or a shorter search.'}</div>
     <div class="suggestions" aria-label={lang === 'zh-tw' ? '搜尋建議' : lang === 'zh' ? '搜索建议' : 'Suggestions'}></div>
     <button class="outline" type="button" data-retry hidden>{lang === 'zh-tw' ? '重新載入索引' : lang === 'zh' ? '重新加载索引' : 'Retry search'}</button>
     <button class="outline" type="button" data-clear-search>{lang === 'zh-tw' ? '清除搜尋' : lang === 'zh' ? '清空搜索' : 'Clear search'}</button>
@@ -73,7 +73,7 @@ const {lang}=Astro.props as {lang:Language};
   function render(hits:Hit[],q:string,restricted=false){
     status.textContent=(!hits.length?(lang === 'zh-tw' ? '找不到符合條件的檔案' : lang === 'zh' ? '没有找到匹配的档案' : 'No matches found') :
       q ? (zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(lang === 'zh-tw' ? '瀏覽檔案' : lang === 'zh' ? '浏览档案' : 'Browse the archive'))+
-      (restricted?(lang === 'zh-tw' ? ' · 全文索引不可用，顯示快速檢索結果' : lang === 'zh' ? ' · 全文索引不可用，显示快速检索结果' : ' · Full text unavailable, showing quick matches'):'');
+      (restricted?(lang === 'zh-tw' ? ' · 無法使用全文索引，改為顯示快速搜尋結果' : lang === 'zh' ? ' · 全文索引不可用，显示快速检索结果' : ' · Full text unavailable, showing quick matches'):'');
     recovery.hidden=!!hits.length && !restricted;
     recovery.classList.toggle('restricted',restricted && hits.length>0);
     retry.hidden=!restricted;
@@ -154,7 +154,7 @@ const {lang}=Astro.props as {lang:Language};
       list.replaceChildren();
       recovery.hidden=false;
       retry.hidden=false;
-      status.textContent=lang === 'zh-tw' ? '搜尋暫不可用，請重試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please retry.';
+      status.textContent=lang === 'zh-tw' ? '暫時無法搜尋，請稍後再試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please retry.';
     } finally {loading=undefined}
   }
   function switchMode(asking:boolean) {

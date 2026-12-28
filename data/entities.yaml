@@ -95,7 +95,7 @@
   aliases: [SPARC V8, VHDL, Jiri Gaisler, ESA]
   intro:
     zh: LEON 是面向空间应用的 32 位 SPARC V8 处理器。公开的 VHDL 模型使其他设计者可以阅读和复用它的逻辑。
-    zh-tw: "LEON 是針對空間應用的 32 位元 SPARC V8 處理器。公開的 VHDL 模型使其他設計者可以閱讀和重複使用它的邏輯。"
+    zh-tw: "LEON 是為太空任務設計的 32 位元 SPARC V8 處理器。公開的 VHDL 模型使其他設計者可以閱讀和重複使用它的邏輯。"
     en: LEON is a 32-bit SPARC V8 processor designed for space applications. Its public VHDL model let other engineers study and reuse the logic.
   disclosure:
     version: LEON / 1999
@@ -182,7 +182,7 @@
   aliases: [ECOS, ECOS Open Silicon]
   intro:
     zh: ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。
-    zh-tw: "ECOS 組織了基於 ICsprout 55 nm 製程的社群投片。其首輪結果記錄了處理器、儲存與介面電路的實測情況。"
+    zh-tw: "ECOS 採用 ICsprout 55 nm 製程，舉辦社群共乘投片。首輪成果記錄了處理器、記憶體與介面電路的實測結果。"
     en: ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests.
   sources: [ecos-results]
 
@@ -254,7 +254,7 @@
   aliases: [iEDA]
   intro:
     zh: iEDA 提供从芯片布局到布线的开源工具和程序库，供研究者实现和评估物理设计方法。
-    zh-tw: "iEDA 提供從晶片佈局到繞線的開源工具和程式庫，供研究者實作和評估實體設計方法。"
+    zh-tw: "iEDA 提供從元件擺置到繞線的開源工具和程式庫，供研究者實作和評估實體設計方法。"
     en: iEDA provides open tools and libraries for placement and routing so researchers can implement and evaluate physical design methods.
   disclosure:
     version: iEDA / arXiv v1
@@ -307,7 +307,7 @@
   aliases: ["qflow", "Qflow"]
   intro:
     zh: qflow 把数字芯片设计中的综合、布局和布线工具串联起来。设计者可以为不同的目标工艺选择相应的技术文件。
-    zh-tw: "qflow 把數位晶片設計中的合成、佈局和繞線工具串聯起來。設計者可以為不同的目標製程選擇相應的技術檔案。"
+    zh-tw: "qflow 把數位晶片設計中的邏輯合成、擺置與繞線工具串聯起來。設計者可以為不同的目標製程選擇相應的技術檔案。"
     en: qflow connects synthesis, placement and routing tools for digital chip design. Designers can select a set of technology files for each target process.
   disclosure:
     version: qflow 1.4
@@ -359,7 +359,7 @@
     - SRAM compiler
   intro:
     zh: OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。
-    zh-tw: "OpenRAM 為晶片設計生成靜態隨機存取記憶體（SRAM）。同一份配置可以生成佈局、網表、時序和功耗模型。"
+    zh-tw: "OpenRAM 可為晶片設計產生靜態隨機存取記憶體（SRAM）。同一份設定可用來產生佈局、網表、時序模型與功耗模型。"
     en: OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models.
   disclosure:
     version: OpenRAM
@@ -425,22 +425,22 @@
 
 - id: dreamplace
   kind: "project"
-  name: {"zh":"DREAMPlace 布局器","zh-tw":"DREAMPlace 佈局器", "en":"DREAMPlace placer"}
+  name: {"zh":"DREAMPlace 布局器","zh-tw":"DREAMPlace 元件擺置工具", "en":"DREAMPlace placer"}
   aliases: ["DREAMPlace", "GPU placement"]
   intro:
     zh: "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。"
-    zh-tw: "DREAMPlace 把晶片佈局的最佳化問題轉化為類似訓練神經網路的計算，用 PyTorch 和 GPU 加速求解。"
+    zh-tw: "DREAMPlace 把元件擺置的最佳化問題轉化為類似訓練神經網路的計算，用 PyTorch 和 GPU 加速求解。"
     en: "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
   disclosure: {"version":"DREAMPlace placer","layers":[{"layer":"tools","access":"open","source":"dreamplace-repo"}]}
   sources: ["dreamplace-pdf", "dreamplace-page", "dreamplace-repo"]
 
 - id: chipyard
   kind: "project"
-  name: {"zh":"Chipyard 系统芯片框架","zh-tw":"Chipyard 系統晶片框架", "en":"Chipyard SoC framework"}
+  name: {"zh":"Chipyard 系统芯片框架","zh-tw":"Chipyard 系統單晶片框架", "en":"Chipyard SoC framework"}
   aliases: ["Chipyard", "Rocket Chip"]
   intro:
     zh: "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。"
-    zh-tw: "Chipyard 把可配置的硬體生成器、模擬環境和實體實現工具組織到同一套系統晶片開發流程中。"
+    zh-tw: "Chipyard 把可調整組態的硬體產生器、模擬環境和實體實作工具組織到同一套系統單晶片開發流程中。"
     en: "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
   disclosure: {"version":"Chipyard SoC framework","layers":[{"layer":"tools","access":"open","source":"chipyard-repo"}]}
   sources: ["chipyard-paper", "chipyard-repo"]
@@ -500,22 +500,22 @@
 
 - id: basilisk
   kind: "project"
-  name: {"zh":"Basilisk 系统芯片","zh-tw":"Basilisk 系統晶片", "en":"Basilisk SoC"}
+  name: {"zh":"Basilisk 系统芯片","zh-tw":"Basilisk 系統單晶片", "en":"Basilisk SoC"}
   aliases: ["Basilisk", "Iguana"]
   intro:
     zh: "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。"
-    zh-tw: "Basilisk 是 PULP 團隊針對 IHP 130 nm 製程開發的 64 位元 RISC-V 系統晶片，設計目標包括執行 Linux。"
+    zh-tw: "Basilisk 是 PULP 團隊針對 IHP 130 nm 製程開發的 64 位元 RISC-V 系統單晶片，設計目標包括執行 Linux。"
     en: "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
   disclosure: {"version":"Basilisk / 2024","layers":[{"layer":"rtl","access":"open","source":"basilisk-repo"},{"layer":"tools","access":"open","source":"basilisk-preprint"},{"layer":"pdk","access":"open","source":"basilisk-repo"}],"silicon":{"stage":"submitted","source":"basilisk-preprint"}}
   sources: ["basilisk-preprint", "basilisk-post", "basilisk-repo"]
 
 - id: greyhound
   kind: "project"
-  name: {"zh":"Greyhound 系统芯片","zh-tw":"Greyhound 系統晶片", "en":"Greyhound SoC"}
+  name: {"zh":"Greyhound 系统芯片","zh-tw":"Greyhound 系統單晶片", "en":"Greyhound SoC"}
   aliases: ["Greyhound", "CV32E40X"]
   intro:
     zh: "Greyhound 将 RISC-V 处理器与可重配置逻辑集成在同一块芯片上，采用 IHP SG13G2 工艺。"
-    zh-tw: "Greyhound 將 RISC-V 處理器與可重配置邏輯整合在同一塊晶片上，採用 IHP SG13G2 製程。"
+    zh-tw: "Greyhound 將 RISC-V 處理器與可重組邏輯整合在同一塊晶片上，採用 IHP SG13G2 製程。"
     en: "Greyhound combines a RISC-V processor and reconfigurable logic on one chip using the IHP SG13G2 process."
   disclosure: {"version":"Greyhound / 2025","layers":[{"layer":"pdk","access":"open","source":"greyhound-fsic"},{"layer":"tools","access":"open","source":"greyhound-fsic"}],"silicon":{"stage":"returned","source":"greyhound-post"}}
   sources: ["greyhound-fsic", "greyhound-post"]
@@ -537,7 +537,7 @@
   aliases: ["Spade", "Spade HDL"]
   intro:
     zh: "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。"
-    zh-tw: "Spade 把管線延遲寫進語言的型別系統，讓設計者在硬體描述中直接表達流水級。"
+    zh-tw: "Spade 把管線延遲納入型別系統，讓設計者可在硬體描述中直接表達各管線階段。"
     en: "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions."
   sources: ["spade-language", "spade-counter"]
 
@@ -593,7 +593,7 @@
   aliases: ["SDR", "GNU Radio", "TT06 ADC", "TT07 mixer"]
   intro:
     zh: "Sylvain Munaut 把两个批次的模拟芯片设计组合成一台软件定义无线电接收机。"
-    zh-tw: "Sylvain Munaut 把兩個批次的類比晶片設計組合成一臺軟體定義無線電接收機。"
+    zh-tw: "Sylvain Munaut 把兩個批次的類比晶片設計組合成一台軟體定義無線電接收機。"
     en: "Sylvain Munaut combined analog designs from two Tiny Tapeout runs to build a software-defined radio receiver."
   sources: ["sdr-demonstration", "sdr-hackaday", "tt06-sar-adc", "tt07-gilbert"]
 
@@ -650,11 +650,11 @@
 
 - id: sg13-pll
   kind: "project"
-  name: {"zh":"2.4 GHz 分数分频锁相环","zh-tw":"2.4 GHz 分數分頻鎖相環", "en":"2.4 GHz fractional-N PLL"}
+  name: {"zh":"2.4 GHz 分数分频锁相环","zh-tw":"2.4 GHz 小數型鎖相迴路", "en":"2.4 GHz fractional-N PLL"}
   aliases: ["LC-VCO", "UNIC-CASS", "ΔΣ PLL"]
   intro:
     zh: "这项锁相环设计采用 IHP SG13G2 工艺，把带有定制螺旋电感的压控振荡器集成进电路。"
-    zh-tw: "這項鎖相環設計採用 IHP SG13G2 製程，把帶有客製化螺旋電感的壓控振盪器整合進電路。"
+    zh-tw: "這項鎖相迴路設計採用 IHP SG13G2 製程，將配備客製化螺旋電感的壓控振盪器整合至電路中。"
     en: "This phase-locked loop design uses IHP SG13G2 and incorporates a voltage-controlled oscillator with a custom spiral inductor."
   disclosure: {"version":"UNIC-CASS / 2026","layers":[{"layer":"tools","access":"open","source":"pll-paper"}],"silicon":{"stage":"submitted","source":"pll-submission"}}
   sources: ["pll-paper", "pll-submission"]
@@ -734,7 +734,7 @@
   kind: project
   name:
     zh: TinyQV RISC-V 系统芯片
-    zh-tw: "TinyQV RISC-V 系統晶片"
+    zh-tw: "TinyQV RISC-V 系統單晶片"
     en: TinyQV RISC-V SoC
   aliases:
     - TinyQV
@@ -795,7 +795,7 @@
 
 - id: croc
   kind: "project"
-  name: {"zh":"Croc 教学系统芯片","zh-tw":"Croc 教學系統晶片", "en":"Croc teaching SoC"}
+  name: {"zh":"Croc 教学系统芯片","zh-tw":"Croc 教學系統單晶片", "en":"Croc teaching SoC"}
   aliases: ["Croc", "MLEM", "VLSI2"]
   intro:
     zh: "Croc 是 PULP 团队开发的可扩展微控制器平台，用于教授 RISC-V 芯片设计与实现。"
@@ -810,7 +810,7 @@
   aliases: ["dtu-soc-2026", "DTU Compute"]
   intro:
     zh: "丹麦技术大学把芯片设计引入本科教学，学生使用个人电脑完成数字设计和物理实现。"
-    zh-tw: "丹麥技術大學把晶片設計引入大學部教學，學生使用個人電腦完成數位設計和實體實現。"
+    zh-tw: "丹麥技術大學把晶片設計引入大學部教學，學生使用個人電腦完成數位設計與實體實作。"
     en: "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
   disclosure: {"version":"dtu-soc-2026","layers":[{"layer":"tools","access":"open","source":"dtu-course-slides"}],"silicon":{"stage":"submitted","source":"dtu-course-slides"}}
   sources: ["dtu-course-slides", "dtu-project", "dtu-workshop-report"]
@@ -851,7 +851,7 @@
   aliases: ["Design Your Chip", "AEMY", "Hochschule München"]
   intro:
     zh: "慕尼黑应用科技大学的 AEMY 团队开设集中课程，学生在两周内完成电路设计、测试与物理实现。"
-    zh-tw: "慕尼黑應用科技大學的 AEMY 團隊開設集中課程，學生在兩週內完成電路設計、測試與實體實現。"
+    zh-tw: "慕尼黑應用科技大學的 AEMY 團隊開設集中課程，學生在兩週內完成電路設計、測試與實體實作。"
     en: "The AEMY group at Hochschule München ran a two-week intensive course covering design, testing and physical implementation."
   sources: ["aemy-report"]
 
@@ -911,7 +911,7 @@
   aliases: ["EECS151", "DeCal"]
   intro:
     zh: "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。"
-    zh-tw: "學生組織的課程讓參與者把電路模組整合進系統晶片，並練習實體設計。"
+    zh-tw: "學生組織的課程讓參與者把電路模組整合進系統單晶片，並練習實體設計。"
     en: "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
   sources: ["berkeley-tapeout"]
 
@@ -1103,18 +1103,18 @@
   aliases: ["AION", "AI-Optimized Netlist-to-Layout"]
   intro:
     zh: "AION 为目标电路生成定制单元，用开源设计工具判断单元能否进入库中。"
-    zh-tw: "AION 為目標電路生成客製化單元，用開源設計工具判斷單元能否進入庫中。"
+    zh-tw: "AION 為目標電路產生客製化元件，再透過開源設計工具評估哪些元件可納入元件庫。"
     en: "AION generates cells for a specific circuit and uses open design tools to decide which cells can enter the library."
   disclosure: {"version":"AION / TTIHP26b","layers":[{"layer":"tools","access":"open","source":"aion-study"}],"silicon":{"stage":"submitted","source":"aion-study"}}
   sources: ["aion-study", "aion-tile"]
 
 - id: agent-placement
   kind: "project"
-  name: {"zh":"智能体布局布线实验","zh-tw":"代理程式佈局繞線實驗", "en":"Agent-written placement and routing experiment"}
+  name: {"zh":"智能体布局布线实验","zh-tw":"代理程式開發擺置與繞線工具的實驗", "en":"Agent-written placement and routing experiment"}
   aliases: ["Agent PPA", "PPA"]
   intro:
     zh: "研究团队让模型为不同的处理器设计编写专用布局布线工具，再与两条现有流程进行比较。"
-    zh-tw: "研究團隊讓模型為不同的處理器設計編寫專用佈局繞線工具，再與兩條現有流程進行比較。"
+    zh-tw: "研究團隊讓模型為不同的處理器設計編寫專用擺置與繞線工具，再與兩條現有流程進行比較。"
     en: "Researchers had a model write placement and routing tools for individual processor designs and compared them with two existing flows."
   sources: ["ppa-study", "ppa-full", "ppa-discussion", "ppa-author-note"]
 
@@ -1360,11 +1360,11 @@
 
 - id: nju-placement-team
   kind: "organization"
-  name: {"zh":"南京大学布局布线研究团队","zh-tw":"南京大學佈局繞線研究團隊", "en":"Nanjing University placement and routing researchers"}
+  name: {"zh":"南京大学布局布线研究团队","zh-tw":"南京大學擺置與繞線研究團隊", "en":"Nanjing University placement and routing researchers"}
   aliases: ["NJU", "Ke Xue", "Chao Qian"]
   intro:
     zh: "南京大学研究人员参与了由智能体编写专用布局布线工具的对照研究。"
-    zh-tw: "南京大學研究人員參與了由代理程式編寫專用佈局繞線工具的對照研究。"
+    zh-tw: "南京大學研究人員參與了由代理程式編寫專用擺置與繞線工具的對照研究。"
     en: "Nanjing University researchers contributed to a comparison of placement and routing tools written by AI agents."
   sources: ["ppa-full"]
 
@@ -1394,7 +1394,7 @@
   aliases: ["MERL", "Ghazi SoC", "Ibtida", "@MERLUIT"]
   intro:
     zh: "巴基斯坦 UIT 大学的 MERL 团队参与设计了 Ibtida 和 Ghazi 两款 RISC-V 系统芯片。"
-    zh-tw: "巴基斯坦 UIT 大學的 MERL 團隊參與設計了 Ibtida 和 Ghazi 兩款 RISC-V 系統晶片。"
+    zh-tw: "巴基斯坦 UIT 大學的 MERL 團隊參與設計了 Ibtida 和 Ghazi 兩款 RISC-V 系統單晶片。"
     en: "The MERL team at UIT University in Pakistan helped design the Ibtida and Ghazi RISC-V systems on chip."
   sources: ["uit-merl", "merl-ghazi"]
 
@@ -1420,7 +1420,7 @@
 
 - id: icsprout-layout
   kind: "project"
-  name: {"zh":"面向 ICSprout 的存储器与锁相环版图","zh-tw":"針對 ICSprout 的記憶體與鎖相環佈局", "en":"Memory and PLL layout targeting ICSprout"}
+  name: {"zh":"面向 ICSprout 的存储器与锁相环版图","zh-tw":"針對 ICSprout 的記憶體與鎖相迴路佈局", "en":"Memory and PLL layout targeting ICSprout"}
   aliases: ["@regymm0", "OpenRAM"]
   intro:
     zh: "设计者展示了一份面向 ICSprout 55 nm 工艺的 GDS 版图。"
@@ -1434,7 +1434,7 @@
   aliases: ["UNIC-CASS PLL"]
   intro:
     zh: "Manimohan Thiriloganathan 是一篇 2.4 GHz 分数分频锁相环设计论文的第一作者。"
-    zh-tw: "Manimohan Thiriloganathan 是一篇 2.4 GHz 分數分頻鎖相環設計論文的第一作者。"
+    zh-tw: "Manimohan Thiriloganathan 是一篇 2.4 GHz 小數型鎖相迴路設計論文的第一作者。"
     en: "Manimohan Thiriloganathan is the first author of a paper on a 2.4 GHz fractional-N phase-locked loop."
   sources: ["pll-paper"]
 
@@ -1481,7 +1481,7 @@
     - "@splinedrive"
   intro:
     zh: KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。
-    zh-tw: "KianV 是一系列 RISC-V 處理器設計，其中包括用於 Tiny Tapeout 和 wafer.space 的系統晶片。"
+    zh-tw: "KianV 是一系列 RISC-V 處理器設計，其中包括用於 Tiny Tapeout 和 wafer.space 的系統單晶片。"
     en: The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space.
   sources:
     - kianv-tt06
@@ -1532,7 +1532,7 @@
   aliases: ["YosysHQ GmbH", "@YosysHQ", "OSS CAD Suite"]
   intro:
     zh: "YosysHQ 维护开放的数字设计工具，覆盖逻辑综合和形式验证。"
-    zh-tw: "YosysHQ 維護開放的數位設計工具，覆蓋邏輯合成和形式驗證。"
+    zh-tw: "YosysHQ 維護開放的數位設計工具，涵蓋邏輯合成和形式驗證。"
     en: "YosysHQ maintains open digital design tools for logic synthesis and formal verification."
   sources: ["yosys-org", "yosys-meetup"]
 
@@ -1650,7 +1650,7 @@
   aliases: ["Mike Bell", "TinyQV"]
   intro:
     zh: "Michael Bell 为 Tiny Tapeout 设计了 TinyQV RISC-V 系统芯片。"
-    zh-tw: "Michael Bell 為 Tiny Tapeout 設計了 TinyQV RISC-V 系統晶片。"
+    zh-tw: "Michael Bell 為 Tiny Tapeout 設計了 TinyQV RISC-V 系統單晶片。"
     en: "Michael Bell designed the TinyQV RISC-V system on chip for Tiny Tapeout."
   sources: ["tinyqv-layout"]
 
@@ -1680,7 +1680,7 @@
   aliases: ["LIP6", "Coriolis"]
   intro:
     zh: "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。"
-    zh-tw: "LIP6 的 Coriolis 為積體電路設計提供資料庫、佈局和繞線工具。"
+    zh-tw: "LIP6 的 Coriolis 為積體電路設計提供資料庫、擺置與繞線工具。"
     en: "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
   sources: ["coriolis-lip6", "coriolis-snapshot"]
   disclosure:
@@ -1734,7 +1734,7 @@
   aliases: ["ROIC-CIM", "Emmanuel Innocent"]
   intro:
     zh: "Emmanuel Innocent 介绍了团队在 MOSbius 赛道提出的存内计算读出电路。"
-    zh-tw: "Emmanuel Innocent 介紹了團隊在 MOSbius 賽道提出的記憶體內運算讀出電路。"
+    zh-tw: "Emmanuel Innocent 介紹了團隊在 MOSbius 競賽組別提出的記憶體內運算讀出電路。"
     en: "Emmanuel Innocent described a team proposal for a compute-in-memory readout circuit in the MOSbius track."
   sources: ["mosbius-readout"]
 
@@ -1854,7 +1854,7 @@
   aliases: ["Mehdi Saligane", "University of Michigan"]
   intro:
     zh: "OpenFASoC 提供基于可综合单元的模拟电路生成器。"
-    zh-tw: "OpenFASoC 提供基於可合成單元的類比電路生成器。"
+    zh-tw: "OpenFASoC 提供基於可合成元件的類比電路生成器。"
     en: "OpenFASoC provides generators for analog circuits built from synthesizable cells."
   sources: ["openfasoc-upstream", "openfasoc-snapshot"]
   disclosure:
@@ -1968,7 +1968,7 @@
 
 - id: ufjf-pixel-study
   kind: "project"
-  name: {"zh":"UFJF 三晶体管像素研究","zh-tw":"UFJF 三電晶體像素研究", "en":"Three-transistor pixel research at UFJF"}
+  name: {"zh":"UFJF 三晶体管像素研究","zh-tw":"UFJF 三電晶體畫素研究", "en":"Three-transistor pixel research at UFJF"}
   aliases: ["Estêvão Coelho Teixeira", "3T-APS", "Estevao Teixeira"]
   intro:
     zh: "Estêvão Coelho Teixeira 等人使用开放的 SKY130 工艺资料研究有源像素的读出电路。"
@@ -2068,7 +2068,7 @@
     - 三模冗余
   intro:
     zh: TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。
-    zh-tw: "TMRX 是一款在網表中選擇性插入三模冗餘的 Yosys 外掛。"
+    zh-tw: "TMRX 是一款在網表的指定位置加入三重模組冗餘的 Yosys 外掛。"
     en: TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist.
   sources:
     - tmrx-paper
@@ -2101,21 +2101,21 @@
 
 - id: analog-layout-text
   kind: "technology"
-  name: {"zh":"模拟版图自动生成","zh-tw":"類比佈局自動生成", "en":"Automated analog layout"}
+  name: {"zh":"模拟版图自动生成","zh-tw":"類比佈局自動產生", "en":"Automated analog layout"}
   aliases: ["From Code to Chip", "Open-Source Automated Analog Layout Design"]
   intro:
     zh: "模拟版图自动化工具可以从 SPICE 网表生成电路版图。"
-    zh-tw: "類比佈局自動化工具可以從 SPICE 網表生成電路佈局。"
+    zh-tw: "類比佈局自動化工具可以從 SPICE 網表產生電路佈局。"
     en: "Analog layout automation tools can turn a SPICE netlist into a circuit layout."
   sources: ["springer-layout"]
 
 - id: ecos-factory-ip
   kind: "project"
-  name: {"zh":"ECOS Factory 宏单元库","zh-tw":"ECOS Factory 巨集單元庫", "en":"ECOS Factory macro library"}
+  name: {"zh":"ECOS Factory 宏单元库","zh-tw":"ECOS Factory 巨集元件庫", "en":"ECOS Factory macro library"}
   aliases: ["ECOS Factory", "ICsprout", "SRAM Compiler"]
   intro:
     zh: "ECOS Factory 为 ICsprout 55 nm 设计提供存储器和锁相环等宏单元资料。"
-    zh-tw: "ECOS Factory 為 ICsprout 55 nm 設計提供記憶體和鎖相環等巨集單元資料。"
+    zh-tw: "ECOS Factory 為 ICsprout 55 nm 設計提供記憶體和鎖相迴路等巨集元件資料。"
     en: "ECOS Factory supplies memory, PLL and other macro resources for ICsprout 55 nm designs."
   sources: ["ecos-results", "factory-sram-pll-post", "factory-ip-tools-post"]
 
@@ -2203,7 +2203,7 @@
     - ic-eda-flow
   intro:
     zh: 这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。
-    zh-tw: "這組針對 Codex 的指南覆蓋類比電路設計、數位驗證和實體實現。"
+    zh-tw: "這套 Codex 指南涵蓋類比電路設計、數位驗證和實體實作。"
     en: These guides for Codex cover analog design, digital verification and physical implementation.
   sources:
     - codex-ic-flow
@@ -2232,7 +2232,7 @@
   aliases: ["SKY130A"]
   intro:
     zh: "BeyondDRC 比较通过基础验证的自动生成版图与工程师绘制的参考版图。"
-    zh-tw: "BeyondDRC 比較通過基礎驗證的自動生成佈局與工程師繪製的參考佈局。"
+    zh-tw: "BeyondDRC 比較通過基礎驗證的自動產生佈局與工程師繪製的參考佈局。"
     en: "BeyondDRC compares automatically generated layouts that pass basic verification with reference layouts by engineers."
   sources: ["beyonddrc-paper", "beyonddrc-study-post"]
 

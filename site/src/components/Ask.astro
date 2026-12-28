@@ -10,7 +10,7 @@ import '../styles/ask.css';
 const {lang}=Astro.props as {lang:Language};
 const examples=[
   {available:archive.tapeouts.some(t=>t.id==='tt02' && t.progress?.some(p=>p.stage==='submitted')) &&
-    archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:lang === 'zh-tw' ? '投稿與送製' : lang === 'zh' ? '投稿与送制' : 'Counting designs',
+    archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:lang === 'zh-tw' ? '投稿與送交製造' : lang === 'zh' ? '投稿与送制' : 'Counting designs',
     zh:'TT02 的 165 和 164 有何区别？', 'zh-tw':'TT02 的 165 和 164 有何差異？', en:'Why do TT02 counts differ between 165 and 164?'},
   {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Design tools',
     zh:'哪些案例同时使用 Yosys 和 OpenROAD？', 'zh-tw':'哪些案例同時使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?'},

@@ -1,17 +1,17 @@
 {
   "batch": "measured-silicon",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "bd4c1f1a33a6a21ac55337eb21785700f706d88cbe3fe50a4ad798b4ba5c020a",
-    "zh": "54c1e545fe499c2f63e3240a83095cc9fd6dacbc5d3ab64b7ab6f8b30f8c997a",
-    "en": "329bab245cf383bf33a34ef862be6e1cf9854fe500499eaab78d27fd4ea9cb37",
+    "facts": "31e4e55a9afd2832d37ef74198fa055a865f60ab6034d407243a28b096abded2",
+    "zh": "90c63714cecbf30598aeb292d2e96aca254cd7915cfacd986e1832111e883b6b",
+    "en": "e6cb021e32a3e02127623b3b3036897af46c92980955e83d490a71f3f3c4e771",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "a4820a7275c2805d5fcf6f3b4c80c14cdb2045188f20a5e0ccf239fbf9832c09"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "f7b96f8bba52da9153a035f4c1b61972b88564ab5a68437b7df2660ab7efe1d0"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.008Z",
+  "reviewedAt": "2026-12-28T14:13:28.421Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,72 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-ciel-cli",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ciel-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-first-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky-preview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-pll",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-pll-gds",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-meta",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-openfasoc-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-fet",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p10b-mini-entry",
       "original": true,
@@ -241,5 +307,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 780795209433。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 c6b68e1901bf。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

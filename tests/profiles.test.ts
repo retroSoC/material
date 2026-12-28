@@ -28,7 +28,10 @@ it('keeps exact process names and removes unavailable evidence in a partial rele
   expect(runs).not.toContain('tt10');
   expect(new Set(runs).size).toBe(runs.length);
   const changed={...data,sources:data.sources.filter(s=>!['ecos-results','ecc-ics-toolchain','sky-preview'].includes(s.id))};
-  expect(()=>profilesFor(changed,text,true)).toThrow('Missing kit evidence');
+  expect(()=>profilesFor(changed,text,true)).toThrow('Missing project function evidence ecos-factory-ip');
+  expect(profilesFor(changed,text).byEntity.has('ecos-factory-ip')).toBe(false);
+  const kitOnly={...data,sources:data.sources.filter(s=>s.id!=='sky-preview')};
+  expect(()=>profilesFor(kitOnly,text,true)).toThrow('Missing kit evidence');
   const filtered=profilesFor(changed,text).kits;
   expect(filtered.find(k=>k.id==='ics55')).toMatchObject({tools:[],design:undefined});
   expect(filtered.some(k=>k.id==='sky130')).toBe(false);

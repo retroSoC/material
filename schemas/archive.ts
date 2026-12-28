@@ -14,7 +14,7 @@ const date = z.union([
 ]);
 
 export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
-export const purposes = ['design','tool','platform','course','conference','model','batch','predictive-pdk'] as const;
+export const purposes = ['design','tool','platform','course','conference','model','batch','predictive-pdk','program','study','resource'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 

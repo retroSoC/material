@@ -1,17 +1,17 @@
 {
   "batch": "university-labs",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "cb34edc475dc692a438c1e67c2c3ae3e31ac030ae4e707e8c9901321c0004b86",
-    "zh": "9820fba724d9b028195e8be73a0dc1e3b429fce02a8d5358676aa474693c2e81",
-    "en": "7a423d854d1c37d16af9ab0c29ab0abf6a69c727ceff3457fa1fec960baf88cf",
+    "facts": "ba491febb2ff7a17b1837f82c3c19ae2e2ba08a05ac508a26096ce56f5b7a1bf",
+    "zh": "03e35ed8fe62d8e000084666f8240b8aca04dfdfdbd75fb740c61eae5a40775c",
+    "en": "12feffa2d225ad3d66772dd371df4cbb49e4635f75665236bc8d8533fd78bde5",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "7970ab5a70e02887abb6ddbd14c35af47414e1cd14ebf4dacbbe92076ca85604"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "281813a74efa01383948ef145cbad5f7d1555d044865e30ac6da5ed1086b1c30"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.306Z",
+  "reviewedAt": "2026-12-28T14:13:28.917Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,60 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-simproc-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-page",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-test",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26a-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev82-mlem",
       "original": true,
@@ -271,5 +325,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 5b820a17c96f。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 33e9f17bc3c1。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

@@ -1,17 +1,17 @@
 {
   "batch": "reconciled-reports",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "06dd43a447fbc2e2ebcde749ac4dbf49167d04b5f4a92cdda66f7772c2888938",
-    "zh": "114e6939a5ffa400260c33ea4fad02e6dc29a1589839cfea46178b4da6d44706",
-    "en": "3f3b6247d47c3ad8522c0a00278f25d34184b95fad1df4c620368c7cd9edb2c8",
+    "facts": "30d4f9e2040bcc26160a5edf971c9b1d967b0627efbdcd51792ec06cbca194ad",
+    "zh": "758b1bfc159640b9f05473468b992cd01ad3144f5b5e39095acde136cb1a0a3c",
+    "en": "1f8d75dded2f3d7a5951a7010ec4e1f2b5bb4508f050d12150162f47844489ae",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "eb9aed2796c4a2b8526c3de0d36a46b85a9e0f21e238a56124eba35514c4e68d"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "4d067b9740b6b37a3fe83644c9ed7646170d2988af5abc470b2070ba5a3506aa"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:16.162Z",
+  "reviewedAt": "2026-12-28T14:13:31.725Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-scl-download",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "scl-open-12",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-umsa-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "gf180-announcement",
       "original": true,
@@ -217,5 +241,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 f39285329f4b。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 aaffb0ebd0cd。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

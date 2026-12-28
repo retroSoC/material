@@ -1,17 +1,17 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "65fc99e95b88feefcbe5def03b037d555fc7a86f94c8176476bfc34d7519d071",
-    "zh": "506da74fc0c35d0b755d9f24af970ad0ffeb63d84018e010a5ad31cd823dae74",
-    "en": "07556df7d4b5bb47760879c57da1190feec79d336ce86617db10e2a2d7a83956",
+    "facts": "69212afde7eb2124b6589a5aab02d45efe2be82ab374bf41138749e9e935f5fc",
+    "zh": "b44831ee625d5eb1b4ba6574e5d2d5c83061f212b4b17d7185ba1249e3ddd76e",
+    "en": "70429b4f733edee3e0533b3d550b79454b30ec6f25c4d4651a046726c28706d0",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "d1f03ede8b753757d0057541ec0a81c64850873c05e42829eff9982e471d6396"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "45fdad869888ae5109c090ef7d5c195ddf397b446944de76be19f4de7cadf169"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.341Z",
+  "reviewedAt": "2026-12-28T14:13:30.927Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "mpw-register-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "tt09-index",
       "original": true,
@@ -313,5 +319,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，chip-delivery-reports 校样 53e0da8e0662，界面 29605738a038。本批次涉及 7 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 48 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 50696c35bfda。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

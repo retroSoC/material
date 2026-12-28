@@ -1,17 +1,17 @@
 {
   "batch": "model-layout-studies",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "db304da61bbd6bbf84ed31dfcae1f513e41ce0d4a0609b1202db9fe7b4cc2811",
-    "zh": "3e5daa19b27f006ca851a31369d746928feb1291ec182bc8939a4de1d8b24378",
-    "en": "ab3fb7271f548b31a3a4e146b817b7c813bda0334697cea27502ff4526823896",
+    "facts": "0ec373f5e3402f4ae26a854c51804265a669039ec9b1a141872ece559af2c978",
+    "zh": "a77e94ddc696f064d5b0888bfce9112c4cbf4d6c9829861538a87226009aa8e6",
+    "en": "95ab9328ff0451aca69eac9caebf246111a7f1708318458ad39d433dd280178d",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "4dee4b9619efd0c517da3b36ce450347f5ce7e51631cd22acc667c2769c1e3ff"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "99fc28b82ba665c5edbe73f1b608eef654df8109313bb54f85af77e8f1d1a6fd"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.580Z",
+  "reviewedAt": "2026-12-28T14:13:31.395Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,120 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-drc-eval",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-drc-terms",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-int8-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-int8-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-int8-mac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-int8-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-entry",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-gen",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-gds",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vco-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26e-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky-preview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-december",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-iic-shell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-blueqat-cmos",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ttgf26g-directory",
       "original": true,
@@ -295,5 +409,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，model-layout-studies 校样 43aa8aa01b7a，界面 29605738a038。本批次涉及 16 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 45 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 1627b1398cde。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

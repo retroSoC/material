@@ -25,6 +25,20 @@
   sources: [tt01-report, shuttle-list]
 
 - id: xiangshan
+  projectReview:
+    purpose: design
+    source: xiangshan-docs
+    scope:
+      zh: 第一代香山处理器雁栖湖的回片运行了 Debian。RTL 记录只覆盖 XSCore.scala，未确认该提交就是投片版本。
+      zh-tw: 第一代香山處理器雁棲湖的樣片成功執行 Debian。RTL 紀錄僅涵蓋 XSCore.scala，尚未確認該提交即為投片版本。
+      en: First-generation Yanqihu silicon ran Debian. The RTL record covers XSCore.scala. The exact revision used for fabrication remains unconfirmed.
+    locator:
+      zh: 官方流片页 Gen1 雁栖湖一节报告回片与实测。f633dc2311 版 XSCore.scala 第 5 行标注木兰宽松许可第 2 版，第 316 行定义 XSCore。
+      zh-tw: 官方投片頁 Gen1 雁棲湖一節記錄收到晶片與實測結果。f633dc2311 版 XSCore.scala 第 5 行標示木蘭寬鬆授權第 2 版，第 316 行定義 XSCore。
+      en: See Gen1 Yanqihu on the tapeout page for chip return and tests. In XSCore.scala at f633dc2311, line 5 cites Mulan PSL v2 and line 316 defines XSCore.
+    functions:
+      - role: ip
+        source: xiangshan-docs
   kind: project
   name:
     zh: 香山 · 雁栖湖
@@ -37,14 +51,20 @@
     - 雁栖湖
     - Yanqihu
   disclosure:
-    version: YQH / Gen 1 · f633dc23
+    version: YQH / Gen 1
     layers:
       - layer: rtl
-        source: xiangshan-layer
         access: open
+        source: xiangshan-layer
     silicon:
       stage: validated
       source: xiangshan-docs
+    repository:
+      name: OpenXiangShan/XiangShan
+      revision: f633dc23114ade05a22afe9cfff151e413b15bed
+      source: xiangshan-layer
+      license: MulanPSL-2.0
+      licenseSource: p90b-xiangshan-license
   silicon:
     processNm: 28
     frequencyGHz: 1.3
@@ -56,8 +76,23 @@
   sources:
     - xiangshan-docs
     - xiangshan-layer
+    - p90b-xiangshan-license
 
 - id: retrosoc
+  projectReview:
+    purpose: design
+    source: p90b-retrosoc
+    scope:
+      zh: retroSoC 是 RISC-V 片上系统平台。RTL 记录限于管理核心封装模块。作者曾考虑向 TT10 投稿，该批次后来取消。
+      zh-tw: retroSoC 是 RISC-V 系統單晶片平台。RTL 紀錄限於管理核心包裝模組。作者曾考慮向 TT10 投稿，該批次後來取消。
+      en: retroSoC is a RISC-V SoC platform. The RTL record covers the management core wrapper. The author considered entering TT10, a run later cancelled.
+    locator:
+      zh: 707d40eeca 版 README 第 3 行说明平台用途，mgmt_core_wrapper.sv 第 2、13 行标注许可和模块。TT10 原帖只表达意向，批次表列出取消状态。
+      zh-tw: 707d40eeca 版 README 第 3 行說明平台用途，mgmt_core_wrapper.sv 第 2、13 行標示授權與模組。TT10 原文僅表達意向，批次表列出取消狀態。
+      en: See README line 3 and mgmt_core_wrapper.sv lines 2 and 13 at 707d40eeca. The post records an intention and the run list marks TT10 cancelled.
+    functions:
+      - role: soc
+        source: p90b-retrosoc
   kind: project
   name:
     zh: retroSoC
@@ -90,6 +125,7 @@
     - shuttle-list
     - retrosoc-files-p8
     - retrosoc-license-p8
+    - p90b-retrosoc
 
 - id: opencores
   kind: organization
@@ -102,6 +138,20 @@
   sources: [fossi-retrospective]
 
 - id: leon
+  projectReview:
+    purpose: design
+    source: p90a-leon-release
+    scope:
+      zh: LEON 是可综合的 SPARC V8 处理器。1999 年 10 月发布的 VHDL 模型采用 GPL，后续 2.0 版和容错版的条款不同。
+      zh-tw: LEON 是可合成的 SPARC V8 處理器。1999 年 10 月釋出的 VHDL 模型採 GPL，後續 2.0 版與容錯版的條款不同。
+      en: LEON is a synthesizable SPARC V8 processor. The October 1999 VHDL release used the GPL. The later 2.0 and fault-tolerant versions had different terms.
+    locator:
+      zh: Gaisler 的 LEON-1 评估报告第 5 页将 1.2 版、改用 LGPL 的 2.0 版和单独授权的 LEON-FT 分开说明。
+      zh-tw: Gaisler 的 LEON-1 評估報告第 5 頁分別說明 1.2 版、改採 LGPL 的 2.0 版與另行授權的 LEON-FT。
+      en: Page 5 of Gaisler’s LEON-1 evaluation distinguishes version 1.2, the switch to LGPL for version 2.0 and the separate terms for LEON-FT.
+    functions:
+      - role: ip
+        source: p90a-leon-release
   kind: project
   name: { zh: LEON 处理器, "zh-tw":"LEON 處理器", en: LEON }
   aliases: [SPARC V8, VHDL, Jiri Gaisler, ESA]
@@ -110,9 +160,12 @@
     zh-tw: "LEON 是為太空任務設計的 32 位元 SPARC V8 處理器。公開的 VHDL 模型使其他設計者可以閱讀和重複使用它的邏輯。"
     en: LEON is a 32-bit SPARC V8 processor designed for space applications. Its public VHDL model let other engineers study and reuse the logic.
   disclosure:
-    version: LEON / 1999
-    layers: [{ layer: rtl, access: open, source: fossi-retrospective }]
-  sources: [fossi-retrospective]
+    version: LEON 1.2 / 1999
+    layers:
+      - layer: rtl
+        access: open
+        source: p90a-leon-release
+  sources: [fossi-retrospective, p90a-leon-release]
 
 - id: risc-v
   kind: technology
@@ -128,6 +181,20 @@
   sources: [riscv-birthday]
 
 - id: open-mpw
+  projectReview:
+    purpose: platform
+    source: skywater-shuttle
+    scope:
+      zh: Google 资助的首轮多项目晶圆班车收满 40 个名额。2021 年的提交和开放工艺套件记录只覆盖首轮。
+      zh-tw: Google 資助的首輪多專案晶圓共乘收滿 40 個名額。2021 年的提交與開放製程套件紀錄僅涵蓋首輪。
+      en: The first Google-sponsored shared wafer run filled all 40 slots. The 2021 submission and open process kit records cover that run alone.
+    locator:
+      zh: SkyWater 2021 年 4 月 6 日的公告前两段列出 Efabless 的组织工作、名额和 130 nm 开放工艺套件。
+      zh-tw: SkyWater 2021 年 4 月 6 日公告前兩段列出 Efabless 的協調工作、名額與 130 nm 開放製程套件。
+      en: The first two paragraphs of SkyWater’s April 6, 2021 announcement describe Efabless’s role, the slots and the open 130 nm process kit.
+    functions:
+      - role: shuttle
+        source: skywater-shuttle
   kind: project
   name: { zh: Google Open MPW, "zh-tw":"Google Open MPW", en: Google Open MPW }
   aliases: [MPW, 多项目晶圆, Google, Efabless, SkyWater]
@@ -175,6 +242,20 @@
   sources: [sky130-talk]
 
 - id: ysyx
+  projectReview:
+    purpose: program
+    source: ysyx-intro
+    scope:
+      zh: 一生一芯培养学生设计处理器。开放指令集和运行 Linux 的实测记录仅指 2020 年公布的首期 64 位 RISC-V 芯片。
+      zh-tw: 一生一芯培養學生設計處理器。開放指令集與執行 Linux 的實測紀錄僅指 2020 年公布的首期 64 位元 RISC-V 晶片。
+      en: One Student One Chip teaches processor design. The open ISA and Linux test records cover the first cohort’s 64-bit RISC-V chip reported in 2020.
+    locator:
+      zh: 项目简介说明处理器教学目标。国科大报道首段列出首期芯片和操作系统，回顾 2019 年 5 月的段落说明 RISC-V 指令集开放。
+      zh-tw: 計畫簡介說明處理器教學目標。國科大報導首段列出首期晶片與作業系統，回顧 2019 年 5 月的段落說明 RISC-V 指令集開放。
+      en: The program introduction describes processor training. The UCAS report opens with the first chip and operating systems. The passage about May 2019 identifies the open RISC-V ISA.
+    functions:
+      - role: ip
+        source: ysyx-intro
   kind: project
   name: { zh: 一生一芯, "zh-tw":"一生一芯", en: One Student One Chip }
   aliases: [一生一芯, YSYX, OSOC, UCAS, 国科大]
@@ -199,6 +280,20 @@
   sources: [ecos-results]
 
 - id: tiny-platform
+  projectReview:
+    purpose: platform
+    source: ihp-pilot-report
+    scope:
+      zh: Tiny Tapeout 汇集多项设计共享芯片。提交记录仅指 2024 年 IHP 试验批次。开放工具记录另指 tt_tool.py。
+      zh-tw: Tiny Tapeout 讓多個設計共用一顆晶片。提交紀錄僅指 2024 年 IHP 試驗批次。開放工具紀錄另指 tt_tool.py。
+      en: Tiny Tapeout combines multiple designs on one chip. The submission record covers the 2024 IHP pilot. The separate tool record covers tt_tool.py.
+    locator:
+      zh: 2024 年 8 月 10 日公告列出首批 SG13G2 芯片上的 24 项设计。18d837117b 版 tt_tool.py 第 174–176 行检查文档并读取项目，许可见 LICENSE。
+      zh-tw: 2024 年 8 月 10 日公告列出首批 SG13G2 晶片上的 24 項設計。18d837117b 版 tt_tool.py 第 174–176 行檢查文件並讀取專案，授權見 LICENSE。
+      en: The August 10, 2024 announcement lists 24 designs on the first SG13G2 pilot chip. At 18d837117b, tt_tool.py lines 174–176 check documentation and load the project. See LICENSE.
+    functions:
+      - role: shuttle
+        source: ihp-pilot-report
   kind: project
   name:
     zh: Tiny Tapeout
@@ -235,6 +330,27 @@
     - tiny-platform-license-p8
 
 - id: magic
+  projectReview:
+    purpose: tool
+    source: magic-retrospective
+    scope:
+      zh: Magic 用于模拟电路的版图设计与验证。开放记录限于论文列出的工具功能，未涉及具体工艺的规则文件。
+      zh-tw: Magic 用於類比電路的佈局設計與驗證。開放紀錄僅涵蓋論文列出的工具功能，未涉及特定製程的規則檔案。
+      en: Magic supports analog layout and verification. The open entry covers the tool functions listed in the paper. Process-specific rule files are outside this scope.
+    locator:
+      zh: ISPD 2024 论文第 137 页表 1 在模拟设计步骤中列出 Magic 的版图编辑、设计规则检查、版图与原理图比对及寄生参数提取。
+      zh-tw: ISPD 2024 論文第 137 頁表 1 在類比設計步驟中列出 Magic 的佈局編輯、設計規則檢查、佈局與電路圖比對及寄生參數萃取。
+      en: Table 1 on page 137 of the ISPD 2024 paper lists Magic for analog layout, design rule checks, layout versus schematic checks and parasitic extraction.
+    functions:
+      - role: eda
+        source: magic-retrospective
+      - role: analog
+        source: magic-retrospective
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: Magic 版图编辑器, "zh-tw":"Magic 佈局編輯器", en: Magic layout editor }
   aliases: [Magic, Magic VLSI]
@@ -248,6 +364,25 @@
   sources: [magic-berkeley, magic-retrospective]
 
 - id: openlane
+  projectReview:
+    purpose: tool
+    source: mpw-call
+    scope:
+      zh: 2020 年 Efabless 发布了支持 SKY130 的 OpenLane 数字设计流程。公告列出的 Apache-2.0 适用于当时的工具。
+      zh-tw: 2020 年 Efabless 發布支援 SKY130 的 OpenLane 數位設計流程。公告列出的 Apache-2.0 適用於當時的工具。
+      en: Efabless released an OpenLane digital design flow supporting SKY130 in 2020. The announcement identifies Apache-2.0 for that tool release.
+    locator:
+      zh: 查 SkyWater 2020 年 11 月 12 日征集公告中介绍 openLANE 的段落，列有 RTL 到 GDS 的流程与许可。
+      zh-tw: 見 SkyWater 2020 年 11 月 12 日徵件公告介紹 openLANE 的段落，列有 RTL 到 GDS 的流程與授權。
+      en: The openLANE paragraph in SkyWater’s November 12, 2020 call describes the RTL-to-GDS flow and its license.
+    functions:
+      - role: eda
+        source: mpw-call
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: OpenLane, "zh-tw":"OpenLane", en: OpenLane }
   aliases: [openLANE]
@@ -261,6 +396,22 @@
   sources: [mpw-call]
 
 - id: ieda
+  projectReview:
+    purpose: tool
+    source: ieda-preprint
+    scope:
+      zh: iEDA 提供物理实现和分析工具。首版论文报告三款芯片已投片，其中仅一款 110 nm 五级流水处理器当时已确认启动。
+      zh-tw: iEDA 提供實體設計與分析工具。首版論文報告三款晶片已投片，當時僅確認一款 110 nm 五級管線處理器已啟動。
+      en: iEDA provides physical implementation and analysis tools. The first paper reports three tapeouts. At that point, only the five-stage 110 nm processor had a confirmed boot.
+    locator:
+      zh: arXiv 2308.01857v1 摘要列出布局、时钟树综合和布线等功能。第 3 页区分已启动的芯片与另外两款等待回片的设计。
+      zh-tw: arXiv 2308.01857v1 摘要列出元件擺置、時脈樹合成與繞線等功能。第 3 頁說明一款晶片已啟動，另外兩款仍在等待樣品。
+      en: The abstract of arXiv 2308.01857v1 lists placement, clock tree synthesis and routing. Page 3 distinguishes the booted chip from the two still awaiting silicon.
+    functions:
+      - role: eda
+        source: ieda-preprint
+    notApplicable:
+      - isa
   kind: project
   name: { zh: iEDA 物理设计工具, "zh-tw":"iEDA 實體設計工具", en: iEDA physical design tools }
   aliases: [iEDA]
@@ -272,7 +423,7 @@
     version: iEDA / arXiv v1
     layers: [{ layer: tools, access: open, source: ieda-preprint }]
     silicon: { stage: submitted, source: ieda-preprint }
-  sources: [ieda-preprint]
+  sources: [ieda-preprint, p90a-ieda-v1]
 
 - id: ics55
   kind: technology
@@ -288,6 +439,27 @@
   sources: [ics55-docs]
 
 - id: verilator
+  projectReview:
+    purpose: tool
+    source: verilator-guide
+    scope:
+      zh: Verilator 检查 Verilog 和 SystemVerilog 代码并生成仿真模型。工具采用 LGPL 第 3 版或 Artistic 2.0。
+      zh-tw: Verilator 檢查 Verilog 與 SystemVerilog 程式碼並產生模擬模型。工具採用 LGPL 第 3 版或 Artistic 2.0。
+      en: Verilator checks Verilog and SystemVerilog code and generates simulation models. The tool offers a choice of LGPL version 3 or Artistic 2.0.
+    locator:
+      zh: 官网 What Verilator Does 说明语言输入与模型输出。9089007659 版 README.rst 第 5 行及 Open License 一节列出两种许可。
+      zh-tw: 官網 What Verilator Does 說明輸入語言與輸出模型。9089007659 版 README.rst 第 5 行及 Open License 一節列出兩種授權。
+      en: See What Verilator Does for inputs and model generation. README.rst line 5 and Open License at 9089007659 identify the alternatives.
+    functions:
+      - role: eda
+        source: verilator-guide
+      - role: hdl
+        source: verilator-guide
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: "Verilator", "zh-tw":"Verilator", en: "Verilator" }
   aliases: ["Verilator2", "Verilog 仿真器"]
@@ -297,10 +469,38 @@
     en: Verilator translates Verilog or SystemVerilog designs into C++ or SystemC models. Designers compile the models to run simulations in software.
   disclosure:
     version: Verilator
-    layers: [{ layer: tools, access: open, source: verilator-guide }]
-  sources: [verilator-guide, verilator-origins]
+    layers:
+      - layer: tools
+        access: open
+        source: verilator-guide
+    repository:
+      name: verilator/verilator
+      revision: 9089007659c2a1085cf95ad5c836cca5ced386cb
+      source: p90b-verilator
+      license: LGPL-3.0-only OR Artistic-2.0
+      licenseSource: p90b-verilator
+  sources: [verilator-guide, verilator-origins, p90b-verilator]
 
 - id: yosys
+  projectReview:
+    purpose: tool
+    source: yosys-guide
+    scope:
+      zh: Yosys 将 RTL 综合为网表。0.72 版框架采用 ISC 许可，abc 和 libs 目录中的第三方软件另有条款。
+      zh-tw: Yosys 對 RTL 進行邏輯合成以產生網表。0.72 版框架採用 ISC 授權，abc 和 libs 目錄中的第三方軟體另有條款。
+      en: Yosys synthesizes RTL into netlists. The 0.72 framework uses the ISC license. Third-party software in abc and libs has separate terms.
+    locator:
+      zh: 发布页将 v0.72 对应到 fef5737。该版 README 第 4–6 行介绍综合功能，第 16–22 行区分框架和第三方软件的许可。
+      zh-tw: 發布頁將 v0.72 對應到 fef5737。該版 README 第 4–6 行介紹邏輯合成功能，第 16–22 行區分框架與第三方軟體的授權。
+      en: The release page links v0.72 to fef5737. README lines 4–6 describe synthesis and lines 16–22 separate the framework license from third-party terms.
+    functions:
+      - role: eda
+        source: yosys-guide
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: "Yosys 逻辑综合框架", "zh-tw":"Yosys 邏輯合成框架", en: "Yosys synthesis framework" }
   aliases: ["Yosys", "Yosys Open Synthesis Suite"]
@@ -309,11 +509,39 @@
     zh-tw: "Yosys 是一套開源的暫存器傳輸層級合成框架。它讓設計者把硬體描述轉換成邏輯網表，也讓研究者試驗不同的合成演算法。"
     en: Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms.
   disclosure:
-    version: Yosys
-    layers: [{ layer: tools, access: open, source: yosys-guide }]
-  sources: [yosys-guide, yosys-bibliography, yosys-example]
+    version: Yosys 0.72
+    layers:
+      - layer: tools
+        access: open
+        source: yosys-guide
+    repository:
+      name: YosysHQ/yosys
+      revision: fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026
+      source: p90b-yosys
+      license: ISC
+      licenseSource: p90b-yosys
+  sources: [yosys-guide, yosys-bibliography, yosys-example, p90b-yosys, yosys-072-source]
 
 - id: qflow
+  projectReview:
+    purpose: tool
+    source: p90b-qflow
+    scope:
+      zh: qflow 1.4 串联数字电路设计工具。README 标注 GPL，未注明版本号。各外部工具的许可需分别核对。
+      zh-tw: qflow 1.4 串接數位電路設計工具。README 標示 GPL，未註明版本號。各外部工具的授權需分別核對。
+      en: qflow 1.4 connects digital design tools. Its README names the GPL without a version number. External tools have separate terms.
+    locator:
+      zh: 52ecda1053 版 README 第 2–14 行列出版本和许可，第 26–50 行列出所需工具及工艺文件目录。
+      zh-tw: 52ecda1053 版 README 第 2–14 行列出版本與授權，第 26–50 行列出所需工具及製程檔案目錄。
+      en: See README lines 2–14 at 52ecda1053 for the version and license, then lines 26–50 for dependencies and the technology directory.
+    functions:
+      - role: eda
+        source: p90b-qflow
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: "qflow 数字设计流程", "zh-tw":"qflow 數位設計流程", en: "qflow digital design flow" }
   aliases: ["qflow", "Qflow"]
@@ -323,10 +551,38 @@
     en: qflow connects synthesis, placement and routing tools for digital chip design. Designers can select a set of technology files for each target process.
   disclosure:
     version: qflow 1.4
-    layers: [{ layer: tools, access: open, source: qflow-versions }]
-  sources: [qflow-versions]
+    layers:
+      - layer: tools
+        access: open
+        source: qflow-versions
+    repository:
+      name: RTimothyEdwards/qflow
+      revision: 52ecda1053bcbd2f6ec88b8379c8179e2a849f7a
+      source: p90b-qflow
+      license: GPL
+      licenseSource: p90b-qflow
+  sources: [qflow-versions, p90b-qflow]
 
 - id: cocotb
+  projectReview:
+    purpose: tool
+    source: cocotb-code
+    scope:
+      zh: cocotb 用 Python 驱动硬件仿真。项目文档列出六名分工维护者，软件包元数据列出其中五人。
+      zh-tw: cocotb 以 Python 驅動硬體模擬。專案文件列出六名共同維護者，套件中繼資料列出其中五人。
+      en: cocotb drives hardware simulations from Python. The project guide lists six maintainers with shared responsibilities. Package metadata names five of them.
+    locator:
+      zh: 对照贡献者文档的 Maintainers 节和 3c0c207560 版 pyproject.toml 第 21–27 行。src/cocotb/__init__.py 第 5 行标明 BSD-3-Clause。
+      zh-tw: 比對貢獻者文件的 Maintainers 一節與 3c0c207560 版 pyproject.toml 第 21–27 行。src/cocotb/__init__.py 第 5 行標示 BSD-3-Clause。
+      en: Compare Maintainers in the contributors guide with pyproject.toml lines 21–27 at 3c0c207560. Line 5 of src/cocotb/__init__.py identifies BSD-3-Clause.
+    functions:
+      - role: eda
+        source: cocotb-code
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name:
     zh: cocotb 验证框架
@@ -340,11 +596,7 @@
     zh-tw: "cocotb 讓工程師用 Python 編寫測試平台，驅動模擬器中的 VHDL 或 Verilog 設計，並檢查輸出訊號。"
     en: cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs.
   disclosure:
-    version: cocotb
-    layers:
-      - layer: tools
-        access: open
-        source: cocotb-code
+    version: cocotb · 3c0c207560
     maintainers:
       names:
         - Kaleb Barrett
@@ -354,12 +606,43 @@
         - Philipp Wagner
         - Eric Wieser
       source: cocotb-maintainers
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-cocotb-module
+    repository:
+      name: cocotb/cocotb
+      revision: 3c0c207560a815b1ada3b4853dfc3dd762319f2c
+      source: p90a-cocotb-module
+      license: BSD-3-Clause
+      licenseSource: p90a-cocotb-module
   sources:
     - cocotb-code
     - cocotb-ten
     - cocotb-maintainers
+    - p90a-cocotb-package
+    - p90a-cocotb-module
 
 - id: openram
+  projectReview:
+    purpose: tool
+    source: openram-project
+    scope:
+      zh: VLSIDA 维护的 OpenRAM 可生成 SRAM 版图和时序模型。本条仅记录编译器本身的 BSD 三条款许可。
+      zh-tw: VLSIDA 維護的 OpenRAM 可產生 SRAM 佈局與時序模型。BSD 三條款授權僅就編譯器本身記錄。
+      en: VLSIDA maintains OpenRAM, which generates SRAM layouts and timing models. The BSD 3-Clause entry covers the compiler itself.
+    locator:
+      zh: 官网页首列出维护方。2f7b386641 版 README 的 What is OpenRAM 和 License 两节说明输出与许可。
+      zh-tw: 官網頁首列出維護單位。2f7b386641 版 README 的 What is OpenRAM 和 License 兩節說明輸出與授權。
+      en: The project page names the maintainer at the top. See What is OpenRAM and License in the README at 2f7b386641 for outputs and terms.
+    functions:
+      - role: eda
+        source: openram-project
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name:
     zh: OpenRAM 存储器编译器
@@ -375,19 +658,45 @@
     en: OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models.
   disclosure:
     version: OpenRAM
-    layers:
-      - layer: tools
-        access: open
-        source: openram-project
     maintainers:
       names:
         - VLSIDA
       source: openram-project
+    layers:
+      - layer: tools
+        access: open
+        source: openram-project
+    repository:
+      name: VLSIDA/OpenRAM
+      revision: 2f7b3866418ac1ce17ad959207a1489033d8c577
+      source: p90b-openram
+      license: BSD-3-Clause
+      licenseSource: p90b-openram
   sources:
     - openram-project
     - openram-paper
+    - p90b-openram
 
 - id: openroad
+  projectReview:
+    purpose: tool
+    source: openroad-guide
+    scope:
+      zh: OpenROAD 为数字电路布局布线。BSD 三条款许可记录限于该应用，整套流程还调用其他工具。
+      zh-tw: OpenROAD 負責數位電路的擺置與繞線。BSD 三條款授權紀錄限於該應用程式，完整流程還會呼叫其他工具。
+      en: OpenROAD places and routes digital circuits. The BSD 3-Clause record covers the application. The full flow invokes additional tools.
+    locator:
+      zh: 文档首页分列 Application 和 Flow。9680a565b9 版 README 的 About OpenROAD 和 License 两节说明用途与许可。
+      zh-tw: 文件首頁分列 Application 與 Flow。9680a565b9 版 README 的 About OpenROAD 與 License 兩節說明用途與授權。
+      en: The documentation lists Application and Flow separately. See About OpenROAD and License in the README at 9680a565b9.
+    functions:
+      - role: eda
+        source: openroad-guide
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: "OpenROAD", "zh-tw":"OpenROAD", en: "OpenROAD" }
   aliases: ["OpenROAD Project", "OpenROAD 项目"]
@@ -397,10 +706,38 @@
     en: OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team.
   disclosure:
     version: OpenROAD
-    layers: [{ layer: tools, access: open, source: openroad-guide }]
-  sources: [openroad-guide, openroad-history, openroad-grant]
+    layers:
+      - layer: tools
+        access: open
+        source: openroad-guide
+    repository:
+      name: The-OpenROAD-Project/OpenROAD
+      revision: 9680a565b9701d3933fc26b31707ecb0cf340242
+      source: p90b-openroad
+      license: BSD-3-Clause
+      licenseSource: p90b-openroad
+  sources: [openroad-guide, openroad-history, openroad-grant, p90b-openroad]
 
 - id: opensta
+  projectReview:
+    purpose: tool
+    source: p90b-opensta
+    scope:
+      zh: OpenSTA 检查门级网表的时序。开放版本采用 GPL 第 3 版或后续版本，Parallax Software 另提供商业许可。
+      zh-tw: OpenSTA 檢查閘級網表的時序。開放版本採用 GPL 第 3 版或後續版本，Parallax Software 另提供商業授權。
+      en: OpenSTA checks timing in gate-level netlists. The open edition uses GPL version 3 or later. Parallax Software also offers commercial terms.
+    locator:
+      zh: 16719e0cbf 版 README 开头列出输入文件，第 63–65 行介绍两类许可，第 364–367 行说明开放版本条款。
+      zh-tw: 16719e0cbf 版 README 開頭列出輸入檔案，第 63–65 行介紹兩類授權，第 364–367 行說明開放版本條款。
+      en: At 16719e0cbf the README opens with the input formats. Lines 63–65 describe both licensing options and lines 364–367 specify the open terms.
+    functions:
+      - role: eda
+        source: p90b-opensta
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name: { zh: "OpenSTA 静态时序分析器", "zh-tw":"OpenSTA 靜態時序分析器", en: "OpenSTA static timing analyzer" }
   aliases: ["OpenSTA", "Parallax Static Timing Analyzer"]
@@ -410,10 +747,40 @@
     en: OpenSTA checks signal timing on gate-level netlists. It reads cell libraries, timing constraints and delay data to report paths that miss design requirements.
   disclosure:
     version: OpenSTA
-    layers: [{ layer: tools, access: open, source: opensta-guide }]
-  sources: [opensta-guide, opensta-changes]
+    layers:
+      - layer: tools
+        access: open
+        source: opensta-guide
+    repository:
+      name: parallaxsw/OpenSTA
+      revision: 16719e0cbf9bee20eb9c3a635951e12081c87a1b
+      source: p90b-opensta
+      license: GPL-3.0-or-later
+      licenseSource: p90b-opensta
+  sources: [opensta-guide, opensta-changes, p90b-opensta]
 
 - id: ngspice
+  projectReview:
+    purpose: tool
+    source: ngspice-site
+    scope:
+      zh: ngspice 可在同一网表中仿真模拟与数字电路。FAQ 将程序的修订版 BSD 许可与手册的许可分开。
+      zh-tw: ngspice 可在同一份網表中模擬類比與數位電路。FAQ 區分程式的修訂版 BSD 授權與手冊的授權。
+      en: ngspice simulates analog and digital circuits in one netlist. Its FAQ distinguishes the simulator’s modified BSD license from the manual’s terms.
+    locator:
+      zh: 官网开头两段介绍混合信号仿真。FAQ 第 1.5 节分别列出程序、组件和手册的条款。
+      zh-tw: 官網開頭兩段介紹混合訊號模擬。FAQ 第 1.5 節分別列出程式、元件與手冊的條款。
+      en: The first two paragraphs of the home page describe mixed-signal simulation. FAQ §1.5 lists separate terms for the program, components and manual.
+    functions:
+      - role: eda
+        source: ngspice-site
+      - role: analog
+        source: ngspice-site
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"ngspice 电路仿真器","zh-tw":"ngspice 電路模擬器", "en":"ngspice circuit simulator"}
   aliases: ["ngspice", "NGSPICE"]
@@ -422,9 +789,30 @@
     zh-tw: "ngspice 用網表描述電路，可以在同一次模擬中處理類比元件和數位訊號。"
     en: "ngspice reads circuit netlists and can simulate analog components and digital signals together."
   disclosure: {"version":"ngspice circuit simulator","layers":[{"layer":"tools","access":"open","source":"ngspice-site"}]}
-  sources: ["ngspice-site", "ngspice-pre", "ngspice-log", "ngspice-47-notes"]
+  sources: [ngspice-site, ngspice-pre, ngspice-log, ngspice-47-notes, p90b-ngspice-faq]
 
 - id: ghdl
+  projectReview:
+    purpose: tool
+    source: p90a-ghdl-readme
+    scope:
+      zh: GHDL 用于分析和仿真 VHDL。主驱动文件采用 GPL-2.0 或后续版本，文档及部分运行库另有条款。
+      zh-tw: GHDL 用於分析與模擬 VHDL。主驅動程式檔案採 GPL-2.0 或後續版本，文件與部分執行階段函式庫另有條款。
+      en: GHDL analyzes and simulates VHDL. The main driver file uses GPL-2.0-or-later. Documentation and some runtime libraries have separate terms.
+    locator:
+      zh: 4946954156 版 README 第 24、54–58 行列出功能和授权范围，src/ghdldrv/ghdlmain.adb 第 4–7 行注明主驱动适用的版本。
+      zh-tw: 4946954156 版 README 第 24、54–58 行列出功能與授權範圍，src/ghdldrv/ghdlmain.adb 第 4–7 行註明主驅動程式適用的版本。
+      en: At 4946954156, README lines 24 and 54–58 cover functionality and licenses. See src/ghdldrv/ghdlmain.adb lines 4–7 for the driver’s license version.
+    functions:
+      - role: eda
+        source: p90a-ghdl-readme
+      - role: hdl
+        source: p90a-ghdl-readme
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"GHDL 仿真器","zh-tw":"GHDL 模擬器", "en":"GHDL simulator"}
   aliases: ["GHDL", "VHDL simulator"]
@@ -432,10 +820,40 @@
     zh: "GHDL 可以分析、编译和仿真 VHDL 设计。项目还提供实验性的综合功能。"
     zh-tw: "GHDL 可以分析、編譯和模擬 VHDL 設計。專案還提供實驗性的合成功能。"
     en: "GHDL analyzes, compiles and simulates VHDL designs. The project also offers experimental synthesis support."
-  disclosure: {"version":"GHDL simulator","layers":[{"layer":"tools","access":"open","source":"ghdl-repo"}]}
-  sources: ["ghdl-repo", "ghdl-index", "antmicro-can"]
+  disclosure:
+    version: GHDL · 4946954156
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-ghdl-driver
+    repository:
+      name: ghdl/ghdl
+      revision: 49469541560db04fa5864e50b091364ef246b9bc
+      source: p90a-ghdl-driver
+      license: GPL-2.0-or-later (ghdlmain.adb)
+      licenseSource: p90a-ghdl-driver
+  sources: [ghdl-repo, ghdl-index, antmicro-can, p90a-ghdl-readme, p90a-ghdl-driver]
 
 - id: dreamplace
+  projectReview:
+    purpose: tool
+    source: dreamplace-page
+    scope:
+      zh: DREAMPlace 借助 PyTorch 和 GPU 加速元件布局。开放结论只覆盖布局程序，外部依赖另计。
+      zh-tw: DREAMPlace 利用 PyTorch 與 GPU 加速元件擺置。開放紀錄僅涵蓋擺置程式，外部相依套件另計。
+      en: DREAMPlace uses PyTorch and GPUs to accelerate cell placement. This review covers the placer only. Dependencies have separate terms.
+    locator:
+      zh: NVIDIA 的论文介绍解释布局求解方法。4adf954dfc 版 dreamplace/Placer.py 第 27 行定义 place，根目录 LICENSE 列出 BSD-3-Clause。
+      zh-tw: NVIDIA 的論文介紹說明擺置求解方法。4adf954dfc 版 dreamplace/Placer.py 第 27 行定義 place，根目錄 LICENSE 列出 BSD-3-Clause。
+      en: NVIDIA’s paper summary explains the placement method. In 4adf954dfc, dreamplace/Placer.py line 27 defines place. The root LICENSE specifies BSD-3-Clause.
+    functions:
+      - role: eda
+        source: dreamplace-page
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"DREAMPlace 布局器","zh-tw":"DREAMPlace 元件擺置工具", "en":"DREAMPlace placer"}
   aliases: ["DREAMPlace", "GPU placement"]
@@ -443,10 +861,35 @@
     zh: "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。"
     zh-tw: "DREAMPlace 把元件擺置的最佳化問題轉化為類似訓練神經網路的計算，用 PyTorch 和 GPU 加速求解。"
     en: "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
-  disclosure: {"version":"DREAMPlace placer","layers":[{"layer":"tools","access":"open","source":"dreamplace-repo"}]}
-  sources: ["dreamplace-pdf", "dreamplace-page", "dreamplace-repo"]
+  disclosure:
+    version: DREAMPlace · 4adf954dfc
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-dreamplace-placer
+    repository:
+      name: limbo018/DREAMPlace
+      revision: 4adf954dfce83712c4cbee541b5208ca315fda11
+      source: p90a-dreamplace-placer
+      license: BSD-3-Clause
+      licenseSource: p90a-dreamplace-license
+  sources: [dreamplace-pdf, dreamplace-page, dreamplace-repo, p90a-dreamplace-placer, p90a-dreamplace-license]
 
 - id: chipyard
+  projectReview:
+    purpose: tool
+    source: chipyard-paper
+    scope:
+      zh: Chipyard 整合片上系统生成、仿真和物理实现流程。外部 IP 的许可需逐项核对。
+      zh-tw: Chipyard 整合系統單晶片的產生、模擬與實體設計流程。外部 IP 的授權須逐項核對。
+      en: Chipyard integrates processor generators, simulation and physical implementation for SoC development. External IP requires its own license checks.
+    locator:
+      zh: 论文首页概述框架。a7946ede9b 版 build.sbt 第 191–202 行列出依赖，LICENSE 列出 BSD-3-Clause，LICENSE.SiFive 另列 Apache-2.0。
+      zh-tw: 論文首頁概述框架。a7946ede9b 版 build.sbt 第 191–202 行列出相依項目，LICENSE 記載 BSD-3-Clause，LICENSE.SiFive 另列 Apache-2.0。
+      en: The first page of the paper describes the framework. At a7946ede9b, build.sbt lines 191–202 list dependencies. LICENSE lists BSD-3-Clause and LICENSE.SiFive lists Apache-2.0.
+    functions:
+      - role: soc
+        source: chipyard-paper
   kind: "project"
   name: {"zh":"Chipyard 系统芯片框架","zh-tw":"Chipyard 系統單晶片框架", "en":"Chipyard SoC framework"}
   aliases: ["Chipyard", "Rocket Chip"]
@@ -454,8 +897,19 @@
     zh: "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。"
     zh-tw: "Chipyard 把可調整組態的硬體產生器、模擬環境和實體實作工具組織到同一套系統單晶片開發流程中。"
     en: "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
-  disclosure: {"version":"Chipyard SoC framework","layers":[{"layer":"tools","access":"open","source":"chipyard-repo"}]}
-  sources: ["chipyard-paper", "chipyard-repo"]
+  disclosure:
+    version: Chipyard · a7946ede9b
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-yard-build
+    repository:
+      name: ucb-bar/chipyard
+      revision: a7946ede9bd625204435715dc40c750e2f8a251f
+      source: p90a-yard-build
+      license: BSD-3-Clause (root LICENSE)
+      licenseSource: p90a-yard-license
+  sources: [chipyard-paper, chipyard-repo, p90a-yard-sifive, p90a-yard-build, p90a-yard-license]
 
 - id: auc-oshw
   kind: "organization"
@@ -468,6 +922,27 @@
   sources: ["auc-lab"]
 
 - id: surelog
+  projectReview:
+    purpose: tool
+    source: sv-ecosystem
+    scope:
+      zh: Surelog 解析 SystemVerilog 并生成 UHDM 设计模型。Apache-2.0 记录仅覆盖前端工具。
+      zh-tw: Surelog 剖析 SystemVerilog 並產生 UHDM 設計模型。Apache-2.0 紀錄僅涵蓋前端工具。
+      en: Surelog parses SystemVerilog and produces a UHDM design model. The Apache-2.0 record covers the frontend.
+    locator:
+      zh: Google 开源博客的 Surelog and UHDM 一节说明工具分工。查 f22b4af297 版 README 第 3–6 行和根目录 LICENSE。
+      zh-tw: Google 開放原始碼部落格的 Surelog and UHDM 一節說明工具分工。見 f22b4af297 版 README 第 3–6 行及根目錄 LICENSE。
+      en: The Surelog and UHDM section of the Google Open Source Blog explains the frontend’s role. See README lines 3–6 and the root LICENSE at f22b4af297.
+    functions:
+      - role: eda
+        source: sv-ecosystem
+      - role: hdl
+        source: sv-ecosystem
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Surelog 前端","zh-tw":"Surelog 前端", "en":"Surelog frontend"}
   aliases: ["Surelog", "UHDM"]
@@ -475,10 +950,39 @@
     zh: "Surelog 解析 SystemVerilog 设计，向其他工具提供可读取的中间表示。"
     zh-tw: "Surelog 解析 SystemVerilog 設計，向其他工具提供可讀取的中間表示。"
     en: "Surelog processes SystemVerilog designs and provides an intermediate representation for other tools."
-  disclosure: {"version":"Surelog frontend","layers":[{"layer":"tools","access":"open","source":"sv-ecosystem"}]}
-  sources: ["sv-ecosystem", "antmicro-tiny"]
+  disclosure:
+    version: Surelog frontend
+    layers:
+      - layer: tools
+        access: open
+        source: sv-ecosystem
+    repository:
+      name: chipsalliance/Surelog
+      revision: f22b4af2974a27ddc719d9b59207bfc2561312a0
+      source: p90b-surelog
+      license: Apache-2.0
+      licenseSource: p90b-surelog-license
+  sources: [sv-ecosystem, antmicro-tiny, p90b-surelog, p90b-surelog-license]
 
 - id: iic-osic-tools
+  projectReview:
+    purpose: tool
+    source: iic-december
+    scope:
+      zh: 该容器为模拟与数字设计提供工具环境。启动脚本采用 Apache-2.0，预装工具和工艺套件需要逐项核对许可。
+      zh-tw: 這套容器提供類比與數位設計工具環境。啟動指令碼採 Apache-2.0，預裝工具與製程套件須逐項核對授權。
+      en: The container provides analog and digital design tools. The launch script uses Apache-2.0. Bundled tools and process kits require individual license checks.
+    locator:
+      zh: 50f397eb48 版 README 第 13 行说明用途，Installed PDKs 节列出预装工艺套件。start_shell.sh 第 3–12 行注明脚本职责和许可。
+      zh-tw: 50f397eb48 版 README 第 13 行說明用途，Installed PDKs 一節列出預裝製程套件。start_shell.sh 第 3–12 行註明指令碼用途與授權。
+      en: At 50f397eb48, README line 13 describes the design flows. Installed PDKs lists the included kits. See start_shell.sh lines 3–12 for the script’s role and license.
+    functions:
+      - role: eda
+        source: iic-december
+      - role: analog
+        source: iic-december
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"IIC-OSIC-TOOLS 设计环境","zh-tw":"IIC-OSIC-TOOLS 設計環境", "en":"IIC-OSIC-TOOLS design environment"}
   aliases: ["IIC-OSIC-TOOLS", "JKU"]
@@ -486,8 +990,19 @@
     zh: "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。"
     zh-tw: "林茨約翰內斯·開普勒大學積體電路研究所把類比和數位晶片設計工具打包到 Docker 映像檔中。"
     en: "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
-  disclosure: {"version":"IIC-OSIC-TOOLS design environment","layers":[{"layer":"tools","access":"open","source":"iic-tools-repo"}]}
-  sources: ["iic-tools-tag", "iic-tools-repo"]
+  disclosure:
+    version: IIC-OSIC-TOOLS · 50f397eb48
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-iic-shell
+    repository:
+      name: iic-jku/IIC-OSIC-TOOLS
+      revision: 50f397eb4819278ac4127fbc5d689ad659401dbd
+      source: p90a-iic-shell
+      license: Apache-2.0 (start_shell.sh)
+      licenseSource: p90a-iic-shell
+  sources: [iic-tools-tag, iic-tools-repo, iic-december, p90a-iic-shell]
 
 - id: openroad-initiative
   kind: "organization"
@@ -500,6 +1015,25 @@
   sources: ["openroad-governance", "openroad-history"]
 
 - id: librelane
+  projectReview:
+    purpose: tool
+    source: p90a-ll-package
+    scope:
+      zh: LibreLane 把芯片实现步骤组织成可配置流程。3.1.0 版的维护与许可记录只针对框架本身。
+      zh-tw: LibreLane 將晶片實作步驟組成可設定的流程。3.1.0 版的維護與授權紀錄僅適用於框架本身。
+      en: LibreLane organizes chip implementation steps into configurable flows. The 3.1.0 maintainer and license records cover the framework itself.
+    locator:
+      zh: 0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、两名维护者和 Apache-2.0。librelane/flows/flow.py 第 216 行定义 Flow 基类。
+      zh-tw: 0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、兩名維護者與 Apache-2.0。librelane/flows/flow.py 第 216 行定義 Flow 基底類別。
+      en: At 0bd32f686e, pyproject.toml lines 3–10 identify the version, both maintainers and Apache-2.0. Line 216 of librelane/flows/flow.py defines the Flow base class.
+    functions:
+      - role: eda
+        source: librelane-repo
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"LibreLane","zh-tw":"LibreLane", "en":"LibreLane"}
   aliases: ["OpenLane 2", "OpenLane2"]
@@ -507,10 +1041,40 @@
     zh: "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。"
     zh-tw: "LibreLane 是從 OpenLane 2 延續而來的開源 ASIC 實作框架，支援設計者組合、修改和共享設計流程。"
     en: "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows."
-  disclosure: {"version":"LibreLane","layers":[{"layer":"tools","access":"open","source":"librelane-repo"}]}
-  sources: ["librelane-history", "librelane-repo", "librelane-followup", "openlane-april"]
+  disclosure:
+    version: LibreLane 3.1.0 · 0bd32f686e
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-ll-flow
+    repository:
+      name: librelane/librelane
+      revision: 0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4
+      source: p90a-ll-flow
+      license: Apache-2.0
+      licenseSource: p90a-ll-package
+    maintainers:
+      names:
+        - Mohamed Gaber
+        - Leo Moser
+      source: p90a-ll-package
+  sources: [librelane-history, librelane-repo, librelane-followup, openlane-april, p90a-ll-package, p90a-ll-flow]
 
 - id: basilisk
+  projectReview:
+    purpose: design
+    source: basilisk-preprint
+    scope:
+      zh: Basilisk 是面向 IHP 130 nm 工艺的 RISC-V 片上系统。顶层 RTL 采用 SHL-0.51，软件另用 Apache-2.0，投片阶段以 2024 年论文为准。
+      zh-tw: Basilisk 是採用 IHP 130 nm 製程的 RISC-V 系統單晶片。頂層 RTL 採 SHL-0.51，軟體另採 Apache-2.0，投片階段依 2024 年論文記錄。
+      en: Basilisk is a RISC-V SoC targeting IHP 130 nm. The top-level RTL uses SHL-0.51 and the software uses Apache-2.0. The tapeout status follows the 2024 paper.
+    locator:
+      zh: 论文摘要列出工艺、工具和投片。560f00f1c1 版 README 第 3–5、15 行说明 Iguana 旧名和许可例外，hw/iguana_chip.sv 第 1–10 行注明顶层授权。
+      zh-tw: 論文摘要列出製程、工具與投片。560f00f1c1 版 README 第 3–5、15 行說明 Iguana 舊名與授權例外，hw/iguana_chip.sv 第 1–10 行註明頂層授權。
+      en: The abstract identifies the process, tools and tapeout. At 560f00f1c1, README lines 3–5 and 15 explain the Iguana name and license exceptions. See hw/iguana_chip.sv lines 1–10 for the top level.
+    functions:
+      - role: soc
+        source: basilisk-preprint
   kind: "project"
   name: {"zh":"Basilisk 系统芯片","zh-tw":"Basilisk 系統單晶片", "en":"Basilisk SoC"}
   aliases: ["Basilisk", "Iguana"]
@@ -518,10 +1082,44 @@
     zh: "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。"
     zh-tw: "Basilisk 是 PULP 團隊針對 IHP 130 nm 製程開發的 64 位元 RISC-V 系統單晶片，設計目標包括執行 Linux。"
     en: "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
-  disclosure: {"version":"Basilisk / 2024","layers":[{"layer":"rtl","access":"open","source":"basilisk-repo"},{"layer":"tools","access":"open","source":"basilisk-preprint"},{"layer":"pdk","access":"open","source":"basilisk-repo"}],"silicon":{"stage":"submitted","source":"basilisk-preprint"}}
-  sources: ["basilisk-preprint", "basilisk-post", "basilisk-repo"]
+  disclosure:
+    version: Basilisk / 2024
+    layers:
+      - layer: rtl
+        access: open
+        source: p90a-basilisk-rtl
+      - layer: tools
+        access: open
+        source: basilisk-preprint
+      - layer: pdk
+        access: open
+        source: basilisk-repo
+    silicon:
+      stage: submitted
+      source: basilisk-preprint
+    repository:
+      name: pulp-platform/cheshire-ihp130-o
+      revision: 560f00f1c14a7f2f22861df6bb4816eacf7f2e7e
+      source: p90a-basilisk-rtl
+      license: SHL-0.51 (top-level RTL) / Apache-2.0 (software)
+      licenseSource: p90a-basilisk-readme
+  sources: [basilisk-preprint, basilisk-post, basilisk-repo, p90a-basilisk-rtl, p90a-basilisk-readme]
 
 - id: greyhound
+  projectReview:
+    purpose: design
+    source: greyhound-fsic
+    scope:
+      zh: Greyhound 将 RISC-V 处理器与嵌入式 FPGA 集成在同一芯片上。开放记录限于设计工具和 IHP SG13G2 工艺套件，收片消息未确认实测。
+      zh-tw: Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。
+      en: Greyhound combines a RISC-V processor and an embedded FPGA. The open entries cover design tools and the IHP SG13G2 kit. Receipt of the chip does not establish test results.
+    locator:
+      zh: 2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。
+      zh-tw: 2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。
+      en: The opening paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. Moser confirms receipt at the start of his December update.
+    functions:
+      - role: soc
+        source: greyhound-fsic
   kind: "project"
   name: {"zh":"Greyhound 系统芯片","zh-tw":"Greyhound 系統單晶片", "en":"Greyhound SoC"}
   aliases: ["Greyhound", "CV32E40X"]
@@ -533,6 +1131,22 @@
   sources: ["greyhound-fsic", "greyhound-post"]
 
 - id: fabulous
+  projectReview:
+    purpose: tool
+    source: fabulous-project
+    scope:
+      zh: FABulous 用于生成嵌入式 FPGA 阵列。工具层只核对框架入口，生成设计与外部工具的许可需另查。
+      zh-tw: FABulous 用來產生嵌入式 FPGA 陣列。工具層僅核對框架進入點，產出的設計與外部工具須另查授權。
+      en: FABulous generates embedded FPGA fabrics. The tools entry covers its command-line interface. Generated designs and external tools require separate checks.
+    locator:
+      zh: README 的框架介绍列出 Yosys 与 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行说明入口，根目录 LICENSE 列出 Apache-2.0。
+      zh-tw: README 的框架介紹列出 Yosys 與 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行說明進入點，根目錄 LICENSE 列出 Apache-2.0。
+      en: The framework overview names Yosys and nextpnr. At 245e1cab7a, fabulous/fabulous.py lines 1–5 describe the entry point. The root LICENSE specifies Apache-2.0.
+    functions:
+      - role: eda
+        source: fabulous-project
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"FABulous 嵌入式 FPGA 框架","zh-tw":"FABulous 嵌入式 FPGA 框架", "en":"FABulous embedded FPGA framework"}
   aliases: ["FABulous", "eFPGA"]
@@ -540,8 +1154,19 @@
     zh: "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。"
     zh-tw: "FABulous 根據架構描述生成可嵌入晶片的 FPGA 陣列，併為使用者設計提供配套工具。"
     en: "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it."
-  disclosure: {"version":"FABulous embedded FPGA framework","layers":[{"layer":"tools","access":"open","source":"fabulous-project"}]}
-  sources: ["fabulous-docs", "fabulous-project", "greyhound-fsic"]
+  disclosure:
+    version: FABulous · 245e1cab7a
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-fabulous-cli
+    repository:
+      name: FPGA-Research/FABulous
+      revision: 245e1cab7aec5387ad876543af8cbd48ab1d1ec9
+      source: p90a-fabulous-cli
+      license: Apache-2.0
+      licenseSource: p90a-fabulous-license
+  sources: [fabulous-docs, fabulous-project, greyhound-fsic, p90a-fabulous-cli, p90a-fabulous-license]
 
 - id: spade
   projectReview:
@@ -617,6 +1242,24 @@
   sources: ["ihp-repo", "ihp-discussion"]
 
 - id: glayout
+  projectReview:
+    purpose: tool
+    source: p90a-glayout-meta
+    scope:
+      zh: GLayout 生成模拟电路版图。OpenFASOC 根目录列出 Apache-2.0，GLayout 的软件包标记为 MIT，具体适用条款仍待确认。
+      zh-tw: GLayout 產生類比電路佈局。OpenFASOC 根目錄列出 Apache-2.0，GLayout 套件標示 MIT，實際適用條款仍待確認。
+      en: GLayout generates analog layouts. OpenFASOC lists Apache-2.0 at the root, while the GLayout package classifier says MIT. The terms governing this generator remain unresolved.
+    locator:
+      zh: 426c17025c 版 glayout/setup.py 第 6、9、16 行列出版本、用途和许可分类。对照根目录 LICENSE 与 flow/primitives/fet.py 第 354 行的 nmos。
+      zh-tw: 426c17025c 版 glayout/setup.py 第 6、9、16 行列出版本、用途與授權分類。比對根目錄 LICENSE 及 flow/primitives/fet.py 第 354 行的 nmos。
+      en: At 426c17025c, glayout/setup.py lines 6, 9 and 16 give the version, purpose and license classifier. Compare the root LICENSE and nmos in flow/primitives/fet.py at line 354.
+    functions:
+      - role: eda
+        source: p90a-glayout-meta
+      - role: analog
+        source: p90a-glayout-meta
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"GLayout 模拟版图框架","zh-tw":"GLayout 類比佈局框架", "en":"GLayout analog layout framework"}
   aliases: ["GLayout", "OpenFASOC"]
@@ -624,11 +1267,17 @@
     zh: "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。"
     zh-tw: "GLayout 用文字描述類比佈局，使研究者能夠從自然語言指令生成電路佈局。"
     en: "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
-  sources: ["glayout-paper", "glayout-proceedings", "glayout-repo", "glayout-snapshot"]
+  sources: [glayout-paper, glayout-proceedings, glayout-repo, glayout-snapshot, p90a-glayout-meta, p90a-openfasoc-license, p90a-glayout-fet]
   disclosure:
-    version: "GLayout · 426c17025c"
+    version: GLayout 0.0.7 · 426c17025c
     layers:
-      - { layer: tools, access: open, source: glayout-snapshot }
+      - layer: tools
+        access: open
+        source: p90a-glayout-fet
+    repository:
+      name: idea-fasoc/OpenFASOC
+      revision: 426c17025c7c01d6e7d4d259fb7f9e7d741cc5c4
+      source: p90a-glayout-fet
 
 - id: tt-sdr
   projectReview:
@@ -655,6 +1304,25 @@
   sources: ["sdr-demonstration", "sdr-hackaday", "tt06-sar-adc", "tt07-gilbert"]
 
 - id: ciel
+  projectReview:
+    purpose: tool
+    source: ciel-code
+    scope:
+      zh: Ciel 构建和切换工艺设计套件。这里只记录管理程序的许可，各工艺包的使用条款需另查。
+      zh-tw: Ciel 可建置及切換製程設計套件。此處僅記錄管理程式的授權，各製程套件的使用條款需另查。
+      en: Ciel builds and switches between process design kits. The license covers the manager. Each kit has its own terms.
+    locator:
+      zh: 7bd69733de 版 pyproject.toml 第 6–11 行列出 3.3.0 和 Apache-2.0。ciel/__main__.py 第 258、300 行定义启用与获取命令。
+      zh-tw: 7bd69733de 版 pyproject.toml 第 6–11 行列出 3.3.0 與 Apache-2.0。ciel/__main__.py 第 258、300 行定義啟用與取得指令。
+      en: At 7bd69733de, pyproject.toml lines 6–11 give version 3.3.0 and Apache-2.0. In ciel/__main__.py, lines 258 and 300 define enable_cmd and fetch_cmd.
+    functions:
+      - role: eda
+        source: ciel-code
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Ciel 工艺套件版本管理器","zh-tw":"Ciel 製程套件版本管理器", "en":"Ciel PDK version manager"}
   aliases: ["Ciel", "open_pdks"]
@@ -662,10 +1330,44 @@
     zh: "Ciel 帮助设计团队构建和切换开源工艺设计套件的版本。"
     zh-tw: "Ciel 幫助設計團隊建置和切換開源製程設計套件的版本。"
     en: "Ciel helps design teams build and switch between versions of open process design kits."
-  disclosure: {"version":"Ciel PDK version manager","layers":[{"layer":"tools","access":"open","source":"ciel-code"}]}
-  sources: ["ciel-code", "ciel-package", "ciel-jku"]
+  disclosure:
+    version: Ciel 3.3.0 · 7bd69733de
+    layers:
+      - layer: tools
+        access: open
+        source: p90a-ciel-cli
+    repository:
+      name: fossi-foundation/ciel
+      revision: 7bd69733de6bff7d541cb4295dddc5856e618d0b
+      source: p90a-ciel-cli
+      license: Apache-2.0
+      licenseSource: p90a-ciel-package
+  sources: [ciel-code, ciel-package, ciel-jku, p90a-ciel-cli, p90a-ciel-package]
 
 - id: chipalooza
+  projectReview:
+    purpose: program
+    source: chipalooza-first-89
+    scope:
+      zh: 首届模拟电路挑战赛使用 SKY130。各模块和测试芯片的许可须分别核对。
+      zh-tw: 首屆類比電路挑戰賽採用 SKY130。各模組和測試晶片的授權條款須分別核對。
+      en: The first analog design challenge used SKY130. Check individual IP blocks and test chips separately for license terms.
+    locator:
+      zh: 首届回顾开头说明两颗测试芯片及模块迁移，工艺库范围见 Google 的 SKY130 仓库。
+      zh-tw: 首屆回顧開頭說明兩顆測試晶片和模組移轉，製程套件範圍見 Google 的 SKY130 儲存庫。
+      en: "The Challenge #1 introduction identifies the two chips and IP migration. See Google’s SKY130 repository for the kit scope."
+    functions:
+      - role: analog
+        source: chipalooza-first-89
+  disclosure:
+    version: "Chipalooza #1 · SKY130 (2024)"
+    layers:
+      - layer: pdk
+        access: open
+        source: sky-preview
+    silicon:
+      stage: submitted
+      source: chipalooza-site
   kind: "project"
   name: {"zh":"Chipalooza 模拟设计挑战赛","zh-tw":"Chipalooza 類比設計挑戰賽", "en":"Chipalooza analog design challenge"}
   aliases: ["Chipalooza", "Chipalooza Challenge"]
@@ -673,9 +1375,21 @@
     zh: "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。"
     zh-tw: "Chipalooza 徵集開源類比電路模組，把多項設計整合到共享測試晶片上。"
     en: "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
-  sources: ["chipalooza-site", "chipalooza-schedule"]
+  sources: [chipalooza-site, chipalooza-schedule, chipalooza-first-89, sky-preview]
 
 - id: jku-gallery-project
+  projectReview:
+    purpose: resource
+    source: jku-gallery
+    functions: []
+    scope:
+      zh: 画廊收录多个设计。版图记录只对应 TTSKY25b 的 IQ 调制器。
+      zh-tw: 圖庫收錄多項設計。佈局紀錄僅對應 TTSKY25b 的 IQ 調變器。
+      en: The gallery contains several chips. The layout finding covers only the IQ modulator on TTSKY25b.
+    locator:
+      zh: 索引表的 IQ Modulator 行及 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目录下的顶层 GDS。
+      zh-tw: 索引表的 IQ Modulator 列與 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目錄下的頂層 GDS。
+      en: See the IQ Modulator row and the top-level GDS in sky130A-iqmod-ttsky25b at ff5c1a5644.
   kind: project
   name:
     zh: JKU 开源芯片画廊
@@ -706,6 +1420,22 @@
         source: jku-gallery-project-files-p8
 
 - id: sg13-pll
+  projectReview:
+    purpose: design
+    source: p90b-pll
+    scope:
+      zh: 团队在 2026 年报告向 UNIC-CASS 2025 提交了 2.4 GHz 锁相环。版图开放记录只涵盖独立 PLL，联合版提交资料沿用上游条款。尚无回片实测依据。
+      zh-tw: 團隊於 2026 年報告向 UNIC-CASS 2025 提交了 2.4 GHz 鎖相迴路。佈局開放紀錄僅涵蓋獨立 PLL，聯合版本的送件資料沿用上游條款。尚無樣片實測依據。
+      en: In 2026 the team reported submitting a 2.4 GHz PLL to UNIC-CASS 2025. The layout entry covers the standalone PLL. The shared submission files retain upstream terms. Silicon measurements remain unconfirmed.
+    locator:
+      zh: 摘要介绍 LC-VCO 和开放工具。9d133dd3b5 版 README 第 10 节列出联合版与 gds/LC_VCO_FPLL.gds 的两层差异，第 14 节列出 Apache-2.0 及上游例外。
+      zh-tw: 摘要介紹 LC-VCO 與開放工具。9d133dd3b5 版 README 第 10 節列出聯合版與 gds/LC_VCO_FPLL.gds 的兩層差異，第 14 節列出 Apache-2.0 與上游例外。
+      en: The abstract describes the LC-VCO and open tools. At 9d133dd3b5, README §10 identifies two layers where the shared chip differs from gds/LC_VCO_FPLL.gds. Section 14 explains Apache-2.0 and third-party exceptions.
+    functions:
+      - role: ip
+        source: pll-paper
+      - role: analog
+        source: pll-paper
   kind: "project"
   name: {"zh":"2.4 GHz 分数分频锁相环","zh-tw":"2.4 GHz 小數型鎖相迴路", "en":"2.4 GHz fractional-N PLL"}
   aliases: ["LC-VCO", "UNIC-CASS", "ΔΣ PLL"]
@@ -713,8 +1443,25 @@
     zh: "这项锁相环设计采用 IHP SG13G2 工艺，把带有定制螺旋电感的压控振荡器集成进电路。"
     zh-tw: "這項鎖相迴路設計採用 IHP SG13G2 製程，將配備客製化螺旋電感的壓控振盪器整合至電路中。"
     en: "This phase-locked loop design uses IHP SG13G2 and incorporates a voltage-controlled oscillator with a custom spiral inductor."
-  disclosure: {"version":"UNIC-CASS / 2026","layers":[{"layer":"tools","access":"open","source":"pll-paper"}],"silicon":{"stage":"submitted","source":"pll-submission"}}
-  sources: ["pll-paper", "pll-submission"]
+  disclosure:
+    version: 2.4 GHz PLL · UNIC-CASS 2025
+    layers:
+      - layer: tools
+        access: open
+        source: pll-paper
+      - layer: gds
+        access: open
+        source: p90b-pll-gds
+    silicon:
+      stage: submitted
+      source: pll-submission
+    repository:
+      name: Manimohan05/SG13G2_2.4GHz_LC_VCO_FPLL
+      revision: 9d133dd3b5281fbdbf08ac13226a142d3f22eabf
+      source: p90b-pll-gds
+      license: Apache-2.0
+      licenseSource: p90b-pll
+  sources: [pll-paper, pll-submission, p90b-pll, p90b-pll-gds]
 
 - id: mini-mosbius
   projectReview:
@@ -756,6 +1503,26 @@
   sources: ["mini-mosbius-guide","p10b-mini-entry","p10b-mini-commit","p10b-mini-gds","p10b-mini-license"]
 
 - id: ihp-free-mpw
+  projectReview:
+    purpose: platform
+    source: ihp-mpw-intake
+    scope:
+      zh: 非商业流片计划使用 IHP 开放工艺套件。SG13CMOS 不提供 SG13G2 中的 HBT 器件。
+      zh-tw: 非商業投片計畫採用 IHP 開放製程套件。SG13CMOS 未提供 SG13G2 的 HBT 元件。
+      en: The noncommercial shuttle uses the IHP open kit. SG13CMOS omits the HBT devices available in SG13G2.
+    locator:
+      zh: 设计库首页的批次表下注释比较两种工艺，遴选标准另列设计许可要求。
+      zh-tw: 設計庫首頁的批次表下方比較兩種製程，遴選標準另列設計授權要求。
+      en: See the process note below the run table and the separate selection criteria in the design library.
+    functions:
+      - role: shuttle
+        source: ihp-mpw-intake
+  disclosure:
+    version: IHP Free MPW · SG13G2
+    layers:
+      - layer: pdk
+        access: open
+        source: ihp-mpw-intake
   kind: "project"
   name: {"zh":"IHP 免费多项目晶圆计划","zh-tw":"IHP 免費多專案晶圓計畫", "en":"IHP Free MPW"}
   aliases: ["Free MPW", "IHP-Open-DesignLib", "FMD-QNC"]
@@ -819,6 +1586,29 @@
   sources: ["wafer-run-one","gf180-announcement","p10a-wafer-kit","p10a-wafer-g801","wafer-first-return"]
 
 - id: opensusi
+  projectReview:
+    purpose: platform
+    source: opensusi-call
+    scope:
+      zh: 首轮使用东海理化 1 µm 开放 PDK。运营方已委托制造，尚不能确认回片或全部版图公开。
+      zh-tw: 首輪採用東海理化 1 µm 開放 PDK。營運方已委託製造，尚無法確認晶片交付或全部佈局公開。
+      en: The first run used Tokai Rika’s open 1 µm PDK. The fabrication order does not establish chip delivery or publication of every layout.
+    locator:
+      zh: 首轮公告首段记录委托制造，背景及工艺表说明 PDK 和金属层。
+      zh-tw: 首輪公告首段記錄委託製造，背景與製程表說明 PDK 和金屬層。
+      en: See the opening announcement of the order, the PDK background and the process table.
+    functions:
+      - role: shuttle
+        source: opensusi-call
+  disclosure:
+    version: "OpenSUSI-MPW #1 · TR-1µm"
+    layers:
+      - layer: pdk
+        access: open
+        source: opensusi-call
+    silicon:
+      stage: submitted
+      source: opensusi-call
   kind: "project"
   name: {"zh":"OpenSUSI-MPW 共享流片","zh-tw":"OpenSUSI-MPW 共享投片", "en":"OpenSUSI-MPW shared wafer service"}
   aliases: ["OpenSUSI", "OpenSUSI-MPW"]
@@ -840,6 +1630,22 @@
   sources: ["opensusi-call", "opensusi-service"]
 
 - id: tinyqv
+  projectReview:
+    purpose: design
+    source: tinyqv-layout
+    scope:
+      zh: Michael Bell 的 TinyQV 将处理器核心和外设集成在同一系统中。RTL 记录限于 GF 0.2 第 039 项的顶层文件。
+      zh-tw: Michael Bell 的 TinyQV 將處理器核心與周邊裝置整合在同一系統中。RTL 紀錄僅涵蓋 GF 0.2 第 039 項的頂層檔案。
+      en: Michael Bell’s TinyQV integrates a processor core and peripherals. The RTL entry covers the top-level file for project 039 on GF 0.2.
+    locator:
+      zh: TTGF0p2 的 commit_id.json 指向 05c3ee5be9。src/project.v 第 3 行标注 Apache-2.0，第 156、206 行连接核心和外设。后续 82c1b8df96 版仅确认该文件相同。
+      zh-tw: TTGF0p2 的 commit_id.json 指向 05c3ee5be9。src/project.v 第 3 行標示 Apache-2.0，第 156、206 行連接核心與周邊裝置。後續 82c1b8df96 版僅確認此檔相同。
+      en: TTGF0p2 pins 05c3ee5be9 in commit_id.json. See src/project.v line 3 for Apache-2.0 and lines 156 and 206 for core and peripherals. Only this file was confirmed identical at 82c1b8df96.
+    functions:
+      - role: ip
+        source: tinyqv-039-rtl
+      - role: soc
+        source: tinyqv-layout
   kind: project
   name:
     zh: TinyQV RISC-V 系统芯片
@@ -855,14 +1661,42 @@
   sources:
     - tinyqv-layout
     - tinyqv-layer
+    - tinyqv-039-pin
+    - tinyqv-039-rtl
+    - tinyqv-039-license
   disclosure:
-    version: TinyQV / TTGF0p2 · 82c1b8df
+    version: "TinyQV · TTGF0p2 #039 · 05c3ee5be9"
     layers:
       - layer: rtl
-        source: tinyqv-layer
         access: open
+        source: tinyqv-039-rtl
+    repository:
+      name: MichaelBell/ttgf0p2-tinyQV
+      revision: 05c3ee5be9221ce617564e19ce953a90410641c7
+      source: tinyqv-039-rtl
+      license: Apache-2.0
+      licenseSource: tinyqv-039-license
 
 - id: sscs-pico
+  projectReview:
+    purpose: program
+    source: pico-timeline
+    scope:
+      zh: IEEE SSCS PICO 通过工作坊、资助和竞赛支持芯片设计，多个团队可以共用一个制造名额。
+      zh-tw: IEEE SSCS PICO 透過工作坊、補助與競賽支持晶片設計，多個團隊可以共用一個製造名額。
+      en: IEEE SSCS PICO supports chip design through workshops, grants and contests. Several teams can share one fabrication slot.
+    locator:
+      zh: PICO 年表的 2021 年 7 月和 2022 年 3 月条目分别列出 18 队共用 6 个名额、22 队共用 8 个名额。
+      zh-tw: PICO 年表的 2021 年 7 月與 2022 年 3 月紀錄分別列出 18 隊共用 6 個名額、22 隊共用 8 個名額。
+      en: The July 2021 and March 2022 PICO entries report 18 teams sharing six slots and 22 teams sharing eight slots, respectively.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"IEEE SSCS PICO 计划","zh-tw":"IEEE SSCS PICO 計畫", "en":"IEEE SSCS PICO"}
   aliases: ["Chipathon", "Platform for Integrated Circuit Design Outreach"]
@@ -902,6 +1736,25 @@
   sources: ["fsic-2022-program","fsic-paris-2023","fsic-ihp","fsic-ljubljana"]
 
 - id: stanford-vlsi
+  projectReview:
+    purpose: course
+    source: ee372-spring
+    scope:
+      zh: 斯坦福课程把设计、验证和投片准备串联起来，学生可选择不同的工具流程。
+      zh-tw: 史丹佛課程涵蓋設計、驗證與投片準備，學生可選擇不同的工具流程。
+      en: Stanford’s courses connect design, verification and tapeout preparation. Students can choose different tool flows.
+    locator:
+      zh: EE272B 2021 年春季大纲区分 OpenLane 和商业工具。EE372 2022 年春季的 Technology and Design Flows 一节介绍存储器选项。
+      zh-tw: EE272B 2021 年春季大綱區分 OpenLane 與商用工具。EE372 2022 年春季的 Technology and Design Flows 一節介紹記憶體選項。
+      en: The spring 2021 EE272B syllabus distinguishes OpenLane and commercial flows. See Technology and Design Flows in spring 2022 EE372 for memory options.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"斯坦福 VLSI 项目课","zh-tw":"史丹佛 VLSI 專案課", "en":"Stanford VLSI design projects"}
   aliases: ["EE272B", "EE372", "Design Projects in VLSI Systems II"]
@@ -912,6 +1765,25 @@
   sources: ["ee272b-spring", "ee372-spring"]
 
 - id: cmu-18224
+  projectReview:
+    purpose: course
+    source: cmu-ece-story
+    scope:
+      zh: 卡内基梅隆大学 18-224 课程让学生用开源工具设计数字电路，课设的许可需逐项核对。
+      zh-tw: 卡內基美隆大學 18-224 課程讓學生使用開源工具設計數位電路，課程專題的授權須逐項核對。
+      en: Carnegie Mellon’s 18-224 teaches digital design with open tools. Reuse terms require review for each student project.
+    locator:
+      zh: 校方报道开篇列出首期 27 名学生。课程仓库的 The Course 一节将 2023 年春季课程与先前的工作坊区分开。
+      zh-tw: 校方報導開頭列出首期 27 名學生。課程儲存庫的 The Course 一節區分 2023 年春季課程與先前的工作坊。
+      en: The university report counts 27 students in the first class. The Course section in the repository distinguishes the spring 2023 course from the earlier workshop.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"卡内基梅隆大学开源芯片设计课","zh-tw":"卡內基梅隆大學開源晶片設計課", "en":"Carnegie Mellon open chip design course"}
   aliases: ["CMU 18-224", "18-224"]
@@ -947,6 +1819,20 @@
   sources: ["croc-paper","croc-source","croc-team-post","vlsi2-notice","ev82-mlem","p10a-croc-mlem-soc"]
 
 - id: dtu-teaching
+  projectReview:
+    purpose: design
+    source: p90a-dtu-design
+    scope:
+      zh: DTU 2026 年的学生芯片集成了 Wildcat 处理器和外设。团队使用开源工具，报告 5 月已投片，未确认实测。
+      zh-tw: DTU 學生於 2026 年設計的系統單晶片整合 Wildcat 處理器與周邊。團隊採用開源工具，報告已於 5 月投片，尚未確認實測。
+      en: The DTU student SoC integrates Wildcat and peripherals using an open-source flow. The team reported tapeout in May 2026. Silicon tests remain unconfirmed.
+    locator:
+      zh: 6792d454c5 版 README 的 Chip Content 节列出处理器和外设。学生流片报告第 7–8 页介绍 LibreLane，第 17 页总结投片月份。
+      zh-tw: 6792d454c5 版 README 的 Chip Content 一節列出處理器與周邊。學生投片報告第 7–8 頁介紹 LibreLane，第 17 頁總結投片月份。
+      en: The Chip Content section of README at 6792d454c5 lists the processor and peripherals. See pages 7–8 of the student report for LibreLane and page 17 for the tapeout month.
+    functions:
+      - role: soc
+        source: p90a-dtu-design
   kind: "project"
   name: {"zh":"丹麦技术大学教学芯片","zh-tw":"丹麥技術大學教學晶片", "en":"DTU teaching SoC"}
   aliases: ["dtu-soc-2026", "DTU Compute"]
@@ -955,9 +1841,28 @@
     zh-tw: "丹麥技術大學把晶片設計引入大學部教學，學生使用個人電腦完成數位設計與實體實作。"
     en: "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
   disclosure: {"version":"dtu-soc-2026","layers":[{"layer":"tools","access":"open","source":"dtu-course-slides"}],"silicon":{"stage":"submitted","source":"dtu-course-slides"}}
-  sources: ["dtu-course-slides", "dtu-project", "dtu-workshop-report"]
+  sources: [dtu-course-slides, dtu-project, dtu-workshop-report, p90a-dtu-design]
 
 - id: cornell-c2s2
+  projectReview:
+    purpose: program
+    source: cornell-report
+    scope:
+      zh: 康奈尔大学本科生团队与鸟类学实验室合作探索低功耗录音芯片，校方未列出统一的设计许可。
+      zh-tw: 康乃爾大學大學生團隊與鳥類學實驗室合作研究低功耗錄音晶片，未見涵蓋全部設計的統一授權。
+      en: Cornell undergraduates worked with an ornithology lab on a low-power recording chip. The report lists no common license for the team’s designs.
+    locator:
+      zh: Cornell Chronicle 2024 年 5 月 6 日报道的开头两段介绍 C2S2 与鸟类学实验室的合作目标。
+      zh-tw: Cornell Chronicle 2024 年 5 月 6 日報導前兩段說明 C2S2 與鳥類學實驗室的合作目標。
+      en: The first two paragraphs of the May 6, 2024 Cornell Chronicle article describe the goals of C2S2’s work with the Lab of Ornithology.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"康奈尔学生芯片团队","zh-tw":"康乃爾學生晶片團隊", "en":"Cornell Custom Silicon Systems"}
   aliases: ["C2S2"]
@@ -968,6 +1873,29 @@
   sources: ["cornell-report"]
 
 - id: utfsm-rv
+  projectReview:
+    purpose: design
+    source: utfsm-report
+    scope:
+      zh: UTFSM 团队将单周期处理器扩展至 RV32I。报道确认芯片到达供测试，未注明到达年份。
+      zh-tw: UTFSM 團隊將單週期處理器擴充至 RV32I。報導確認已收到供測試的晶片，未註明收到年份。
+      en: The UTFSM team extended a single-cycle processor to RV32I. The report confirms receipt for testing without specifying the year of arrival.
+    locator:
+      zh: RISC-V International 的 Research and Development Projects 一节首项列出 SKY130、OpenLane 与 8 月到货，未给出实测结论。
+      zh-tw: RISC-V International 的 Research and Development Projects 一節首項列出 SKY130、OpenLane 及 8 月到貨，未提供實測結論。
+      en: The first item under Research and Development Projects names SKY130 and OpenLane and reports receipt in August without test results.
+    functions:
+      - role: ip
+        source: utfsm-report
+  disclosure:
+    version: UTFSM RV32I · SKY130 / 2024 report
+    layers:
+      - layer: pdk
+        access: open
+        source: sky-preview
+    silicon:
+      stage: returned
+      source: utfsm-report
   kind: "project"
   name: {"zh":"智利 UTFSM 的 RISC-V 教学项目","zh-tw":"智利 UTFSM 的 RISC-V 教學專案", "en":"RISC-V education at UTFSM in Chile"}
   aliases: ["UTFSM", "Universidad Técnica Federico Santa María"]
@@ -975,9 +1903,28 @@
     zh: "智利费德里科圣玛丽亚理工大学的团队把单周期处理器扩展到 RV32I，并使用开放工艺资料完成设计。"
     zh-tw: "智利費德里科聖瑪麗亞理工大學的團隊把單週期處理器擴充到 RV32I，並使用開放製程資料完成設計。"
     en: "A team at Universidad Técnica Federico Santa María in Chile extended a single-cycle processor to RV32I and used open process data for implementation."
-  sources: ["utfsm-report", "chile-repost"]
+  sources: [utfsm-report, chile-repost, sky-preview]
 
 - id: ladib
+  projectReview:
+    purpose: course
+    source: p89c-ladib-recap
+    scope:
+      zh: LADIB 用五天教授数字集成电路设计，课程举办记录未确认学员作品已经送制。
+      zh-tw: LADIB 以五天教授數位積體電路設計，課程紀錄未確認學員作品已送交製造。
+      en: LADIB taught digital IC design over five days. The course report does not confirm fabrication submissions.
+    locator:
+      zh: 伽利略大学 7 月 18 日回顾首段确认课程举办。6 月招生公告另列拟开展的 Tiny Tapeout 实践。
+      zh-tw: 伽利略大學 7 月 18 日回顧首段確認課程已舉辦。6 月招生公告另列預計進行的 Tiny Tapeout 實作。
+      en: The opening paragraph of the July 18 university recap confirms the course took place. The June announcement discusses a possible Tiny Tapeout opportunity.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"拉丁美洲数字集成电路设计训练营","zh-tw":"拉丁美洲數位積體電路設計訓練營", "en":"Latin American Digital IC Design Bootcamp"}
   aliases: ["LADIB", "LATAM Digital IC Design Bootcamp"]
@@ -985,7 +1932,7 @@
     zh: "LADIB 通过短期密集课程教授数字集成电路的设计和实现。"
     zh-tw: "LADIB 透過短期密集課程教授數位積體電路的設計和實作。"
     en: "LADIB is an intensive program on digital integrated circuit design and implementation."
-  sources: ["galileo-ladib"]
+  sources: [galileo-ladib, p89c-ladib-recap]
 
 - id: design-your-chip
   projectReview:
@@ -1017,6 +1964,36 @@
   sources: ["aemy-report"]
 
 - id: browser-vga-lab
+  projectReview:
+    purpose: study
+    source: rptu-vga-paper
+    scope:
+      zh: 学生借助浏览器中的对话助手生成 VGA 电路。开放层仅核对水族箱示例，具备投片条件不代表已经制造。
+      zh-tw: 學生借助瀏覽器中的對話助理產生 VGA 電路。開放層只核對水族箱範例，可供投片的設計仍待確認製造進度。
+      en: Students used a browser assistant to generate VGA circuits. The disclosure covers the aquarium example. Tapeout readiness does not establish fabrication.
+    locator:
+      zh: 论文首页摘要记录 18 名学生完成八项设计，脚注 1 链接配套仓库。e227d07048 版 aquarium.v 文件头注明许可，第 8 行定义模块。
+      zh-tw: 論文首頁摘要記錄 18 名學生完成八項設計，註腳 1 連到配套儲存庫。e227d07048 版 aquarium.v 檔頭列明授權，第 8 行定義模組。
+      en: The abstract reports eight designs by 18 students. Footnote 1 links the repository. At e227d07048, the aquarium.v header identifies the license and line 8 names the module.
+    functions:
+      - role: ai
+        source: rptu-vga-paper
+      - role: eda
+        source: rptu-vga-paper
+    notApplicable:
+      - isa
+  disclosure:
+    version: Prompt2Silicon · aquarium.v · e227d07048
+    layers:
+      - layer: rtl
+        access: open
+        source: p89c-vga-rtl
+    repository:
+      name: tukl-msd/prompt2silicon
+      revision: e227d070480a3217dfb02f29a4577b8ecd3b7c12
+      source: p89c-vga-rtl
+      license: Apache-2.0
+      licenseSource: p89c-vga-license
   kind: "project"
   name: {"zh":"浏览器端 VGA 芯片设计实验","zh-tw":"瀏覽器端 VGA 晶片設計實驗", "en":"Browser-based VGA chip design lab"}
   aliases: ["Prompt coding", "VGA lab", "RPTU"]
@@ -1024,9 +2001,28 @@
     zh: "RPTU 与 Tiny Tapeout 的研究者把对话助手接入浏览器，帮助初学者把想法转成可验证的硬件描述。"
     zh-tw: "RPTU 與 Tiny Tapeout 的研究者把對話助手接入瀏覽器，幫助初學者把想法轉成可驗證的硬體描述。"
     en: "Researchers at RPTU and Tiny Tapeout added a conversational assistant to a browser workflow to help beginners turn ideas into hardware descriptions."
-  sources: ["rptu-paper", "rptu-vga-paper"]
+  sources: [rptu-paper, rptu-vga-paper, p89c-vga-rtl, p89c-vga-license]
 
 - id: lacss-workshop
+  projectReview:
+    purpose: course
+    source: lacss-report
+    scope:
+      zh: 巴拿马工作坊的 41 名学员完成了设计，TTSKY26d 是计划采用的制造批次。
+      zh-tw: 巴拿馬工作坊的 41 名學員完成設計，預計透過 TTSKY26d 批次送交製造。
+      en: All 41 participants completed designs at the Panama workshop. The report names TTSKY26d as the intended run.
+    locator:
+      zh: Tiny Tapeout 的 LACSS 2026 回顾首两段列出两天的会期、八个国家及拟用批次。
+      zh-tw: Tiny Tapeout 的 LACSS 2026 回顧前兩段列出兩天的活動日期、八個國家及預定批次。
+      en: The first two paragraphs of the LACSS 2026 recap list the two workshop dates, eight countries and intended run.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"LACSS 巴拿马芯片设计工作坊","zh-tw":"LACSS 巴拿馬晶片設計工作坊", "en":"LACSS chip design workshop in Panama"}
   aliases: ["IEEE LACSS 2026", "Panama City"]
@@ -1037,6 +2033,25 @@
   sources: ["lacss-report", "lacss-day-one", "lacss-followup"]
 
 - id: edu4chip
+  projectReview:
+    purpose: program
+    source: edu4chip-preprint
+    scope:
+      zh: Edu4Chip 协调五所大学的硕士培养目标，课程实施和具体芯片仍由各校分别安排。
+      zh-tw: Edu4Chip 協調五所大學的碩士培育目標，課程實施與個別晶片仍由各校安排。
+      en: Edu4Chip aligns master’s learning goals across five universities. Each university implements its own courses and chip projects.
+    locator:
+      zh: arXiv 2609.26970 摘要将共同培养目标、各校课程和共享制造框架分开说明。
+      zh-tw: arXiv 2609.26970 摘要分別說明共同培育目標、各校課程和共用製造架構。
+      en: The abstract of arXiv 2609.26970 distinguishes shared learning outcomes, local courses and a common design-to-silicon framework.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Edu4Chip 高校合作计划","zh-tw":"Edu4Chip 大專院校合作計畫", "en":"Edu4Chip"}
   aliases: ["Edu4Chip", "European chip design education"]
@@ -1047,6 +2062,35 @@
   sources: ["edu4chip-preprint", "edu4chip-share"]
 
 - id: uoft-asic
+  projectReview:
+    purpose: program
+    source: uoft-chips
+    scope:
+      zh: 多伦多大学学生团队设计多款芯片。这里的 RTL 和回片记录只覆盖 SimProc，12 月 4 日报道时仍在进行板级调试。
+      zh-tw: 多倫多大學學生團隊設計多款晶片。此處的 RTL 與收到晶片的紀錄限於 SimProc，12 月 4 日報導時仍在進行電路板除錯。
+      en: The University of Toronto team designs several chips. The RTL and sample receipt here concern SimProc only. Board bring-up was still underway in the December 4 report.
+    locator:
+      zh: TTSKY25b 的 commit_id.json 指向 1d97772cd9，见 simproc_system.sv 中的 simproc 模块。12 月 4 日回顾首段记录收到展示板。
+      zh-tw: TTSKY25b 的 commit_id.json 指向 1d97772cd9，見 simproc_system.sv 中的 simproc 模組。12 月 4 日回顧首段記錄收到展示板。
+      en: TTSKY25b pins 1d97772cd9 in commit_id.json. See the simproc module in simproc_system.sv. The December 4 report opens with receipt of the demo board.
+    functions:
+      - role: ip
+        source: p89c-simproc-page
+  disclosure:
+    version: UofT ASIC · SimProc / TTSKY25b · 1d97772cd9
+    layers:
+      - layer: rtl
+        access: open
+        source: p89c-simproc-rtl
+    repository:
+      name: uoftasic/simproc
+      revision: 1d97772cd933faeb5d330074d0dc58b07378f15c
+      source: p89c-simproc-rtl
+      license: Apache-2.0
+      licenseSource: p89c-simproc-license
+    silicon:
+      stage: returned
+      source: uoft-simproc
   kind: "project"
   name: {"zh":"多伦多大学 ASIC 团队","zh-tw":"多倫多大學 ASIC 團隊", "en":"UofT ASIC"}
   aliases: ["UofT ASIC", "SimProc", "tinyCGRA", "PCS Lite"]
@@ -1054,9 +2098,48 @@
     zh: "多伦多大学本科生团队用开源流程设计、验证和提交集成电路。"
     zh-tw: "多倫多大學的大學部學生組隊使用開源流程設計、驗證並提交積體電路。"
     en: "An undergraduate team at the University of Toronto uses an open flow to design, verify and submit integrated circuits."
-  sources: ["uoft-chips", "uoft-pair", "uoft-simproc"]
+  sources: [uoft-chips, uoft-pair, uoft-simproc, p89c-simproc-pin, p89c-simproc-page, p89c-simproc-rtl, p89c-simproc-license]
 
 - id: iitd-neuro
+  projectReview:
+    purpose: design
+    source: iitd-chips
+    scope:
+      zh: 德里团队展示了混合信号神经形态模块。制造记录限于 SKY130 系列，代码只核对其中的随机神经元。
+      zh-tw: 德里團隊展示混合訊號神經形態模組。製造紀錄限於 SKY130 系列，程式碼只核對其中的隨機神經元。
+      en: IIT Delhi’s gallery covers mixed-signal neuromorphic blocks. Fabrication is recorded for the SKY130 series. The code review covers its stochastic neuron only.
+    locator:
+      zh: 实验室 Tapeout Roadmap 将 SKY130 列为已制造。TTSKY26a 的 commit_id.json 指向 225ce6e781，见 src/project.v 和 test/test.py 文件头。
+      zh-tw: 實驗室 Tapeout Roadmap 將 SKY130 列為已製造。TTSKY26a 的 commit_id.json 指向 225ce6e781，見 src/project.v 與 test/test.py 檔頭。
+      en: The lab’s Tapeout Roadmap lists SKY130 as fabricated. TTSKY26a pins 225ce6e781 in commit_id.json. See the headers in src/project.v and test/test.py.
+    functions:
+      - role: ip
+        source: iitd-chips
+      - role: analog
+        source: iitd-chips
+    notApplicable:
+      - isa
+  disclosure:
+    version: IIT Delhi · SKY130 stochastic neuron · 225ce6e781
+    layers:
+      - layer: rtl
+        access: open
+        source: p89c-iitd-rtl
+      - layer: verification
+        access: open
+        source: p89c-iitd-test
+      - layer: pdk
+        access: open
+        source: ttsky26a-directory
+    repository:
+      name: santhoshs93/tt_um_santhosh_stoch_neuron
+      revision: 225ce6e781b143a3bf05c25812468d187c808e46
+      source: p89c-iitd-rtl
+      license: Apache-2.0
+      licenseSource: p89c-iitd-license
+    silicon:
+      stage: fabricated
+      source: iitd-chips
   kind: "project"
   name: {"zh":"德里神经形态芯片项目","zh-tw":"德里神經形態晶片專案", "en":"IIT Delhi neuromorphic silicon"}
   aliases: ["INTRINSIC Lab", "IIT Delhi"]
@@ -1064,9 +2147,28 @@
     zh: "实验室展示了在 SKY130 上制造的神经形态电路模块和集成设计。"
     zh-tw: "實驗室展示了在 SKY130 上製造的神經形態電路模組和整合設計。"
     en: "The lab exhibits neuromorphic blocks and an integrated design fabricated on SKY130."
-  sources: ["iitd-chips"]
+  sources: [iitd-chips, p89c-iitd-pin, p89c-iitd-rtl, p89c-iitd-test, p89c-iitd-license, ttsky26a-directory]
 
 - id: eecs151-tapeout
+  projectReview:
+    purpose: course
+    source: berkeley-tapeout
+    scope:
+      zh: 伯克利学生组织课程，让同学在共同的 SoC 中集成设计。大纲列出学期末的投片计划。
+      zh-tw: 柏克萊學生籌辦課程，讓同學在共用的系統單晶片中整合設計。大綱列出學期末的投片計畫。
+      en: Students at Berkeley run this course on integrating designs into a class SoC. The syllabus describes a planned end-of-term tapeout.
+    locator:
+      zh: 课程介绍开篇列出 Chisel、Chipyard 与 SkyWater 130 nm，物理设计段说明通过 Hammer 使用商业工具。
+      zh-tw: 課程介紹開頭列出 Chisel、Chipyard 與 SkyWater 130 nm，實體設計段落說明如何透過 Hammer 使用商業工具。
+      en: The course introduction names Chisel, Chipyard and SkyWater 130 nm. The physical design paragraph describes using commercial tools through Hammer.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"伯克利 EECS151 流片课","zh-tw":"柏克萊 EECS151 投片課", "en":"Berkeley EECS151 Tapeout"}
   aliases: ["EECS151", "DeCal"]
@@ -1077,6 +2179,22 @@
   sources: ["berkeley-tapeout"]
 
 - id: chip-chat
+  projectReview:
+    purpose: design
+    source: p90a-qt-model
+    scope:
+      zh: QTcore-C1 是通过与 GPT-4 对话设计的八位处理器。制造记录与扫描链测试代码均限定于 C1，早期 A1 是另一版。
+      zh-tw: QTcore-C1 是透過與 GPT-4 對話設計的八位元處理器。製造紀錄和掃描鏈測試程式碼均限定於 C1，早期 A1 是另一個版本。
+      en: QTcore-C1 is an eight-bit processor designed through conversations with GPT-4. The fabrication report and scan-chain testbench cover C1. The earlier A1 is a separate design.
+    locator:
+      zh: 1608f36d 版 README 第 7–20 行区分两版。qtcore_c1_4baddr_scan_test.v 第 11 行定义测试模块，根目录 LICENSE 列出 Apache-2.0。纽约大学的制成报道点名 C1。
+      zh-tw: 1608f36d 版 README 第 7–20 行區分兩版。qtcore_c1_4baddr_scan_test.v 第 11 行定義測試模組，根目錄 LICENSE 列出 Apache-2.0。紐約大學的製造報導指明 C1。
+      en: At 1608f36d, README lines 7–20 distinguish the two designs. See qtcore_c1_4baddr_scan_test.v line 11 and the Apache-2.0 root LICENSE. NYU names C1 in its fabrication report.
+    functions:
+      - role: ip
+        source: p90a-qt-model
+      - role: ai
+        source: p90a-qt-model
   kind: project
   name:
     zh: Chip-Chat 对话式硬件设计
@@ -1093,19 +2211,43 @@
     version: QTcore-C1 · 1608f36d
     layers:
       - layer: verification
-        source: chip-chat-layer
         access: open
+        source: chip-chat-layer
     silicon:
       stage: fabricated
       source: qtcore-nyu
+    repository:
+      name: kiwih/qtcore-C1
+      revision: 1608f36d1ad1efd5b1f63922a629169bad680f26
+      source: chip-chat-layer
+      license: Apache-2.0
+      licenseSource: p90a-qt-license
   sources:
     - chipchat-preprint
     - chipchat-prize-report
     - efabless-prize-note
     - qtcore-nyu
     - chip-chat-layer
+    - p90a-qt-model
+    - p90a-qt-license
 
 - id: rtllm
+  projectReview:
+    purpose: resource
+    source: rtllm-study
+    scope:
+      zh: RTLLM 评估语言模型按文字描述生成的 RTL。开放记录限于 accu 累加器的参考代码和测试平台。
+      zh-tw: RTLLM 評測語言模型依文字描述產生的 RTL。開放紀錄限於 accu 累加器的參考程式碼與測試平台。
+      en: RTLLM evaluates RTL generated by language models from text descriptions. The access records cover the accu reference design and testbench.
+    locator:
+      zh: 摘要列出语法、功能和设计质量。51ed553d0f 版 accu 目录的 verified_accu.v 和 testbench.v 均在第 3 行声明模块，根目录 LICENSE 标注 MIT。
+      zh-tw: 摘要列出語法、功能與設計品質。51ed553d0f 版 accu 目錄的 verified_accu.v 和 testbench.v 均在第 3 行宣告模組，根目錄 LICENSE 標示 MIT。
+      en: The abstract lists syntax, functionality and design quality. In accu at 51ed553d0f, both verified_accu.v and testbench.v declare modules on line 3. See the root MIT license.
+    functions:
+      - role: hdl
+        source: rtllm-study
+      - role: ai
+        source: rtllm-study
   kind: project
   name:
     zh: RTLLM 评测基准
@@ -1121,17 +2263,45 @@
   sources:
     - rtllm-study
     - rtllm-layer
+    - p90b-rtllm-accu
+    - p90b-rtllm-tb
+    - p90b-rtllm-license
   disclosure:
     version: RTLLM / accu · 51ed553d
     layers:
       - layer: rtl
-        source: rtllm-layer
         access: open
+        source: p90b-rtllm-accu
       - layer: verification
-        source: rtllm-layer
         access: open
+        source: p90b-rtllm-tb
+    repository:
+      name: hkust-zhiyao/RTLLM
+      revision: 51ed553d0ffd32797a1a0a13e051656bf302c81f
+      source: p90b-rtllm-accu
+      license: MIT
+      licenseSource: p90b-rtllm-license
 
 - id: chateda
+  projectReview:
+    purpose: tool
+    source: chateda-study
+    scope:
+      zh: ChatEDA 用语言模型规划设计任务并调用 EDA 工具。只核实了 OpenROAD 接口模块，模型权重的许可未确认。
+      zh-tw: ChatEDA 透過語言模型規劃設計工作並呼叫 EDA 工具。僅核實 OpenROAD 介面模組，模型權重的授權尚未確認。
+      en: ChatEDA uses a language model to plan tasks and invoke EDA tools. Evidence covers only the OpenROAD interface. Model weight licensing is unconfirmed.
+    locator:
+      zh: 论文摘要介绍 AutoMage 与工具的分工。a4e7249f 版 api_doc/openroad_api_impl.py 第 205、334 行分别定义综合和布局接口，根目录 LICENSE 列出 Apache-2.0。
+      zh-tw: 論文摘要介紹 AutoMage 與工具的分工。a4e7249f 版 api_doc/openroad_api_impl.py 第 205、334 行分別定義邏輯合成與擺置介面，根目錄 LICENSE 列出 Apache-2.0。
+      en: The abstract describes AutoMage and the EDA tools. At a4e7249f, api_doc/openroad_api_impl.py lines 205 and 334 define the synthesis and placement interfaces. The root LICENSE states Apache-2.0.
+    functions:
+      - role: eda
+        source: chateda-study
+      - role: ai
+        source: chateda-study
+    notApplicable:
+      - isa
+      - pdk
   kind: project
   name:
     zh: ChatEDA 设计自动化智能体
@@ -1147,14 +2317,37 @@
   sources:
     - chateda-study
     - chateda-layer
+    - p90a-chateda-license
   disclosure:
     version: ChatEDAv1 / OpenROAD API · a4e7249f
     layers:
       - layer: tools
-        source: chateda-layer
         access: partial
+        source: chateda-layer
+    repository:
+      name: zewei/ChatEDAv1
+      revision: a4e7249fa2395331e909c820f208ee8ce49eaa10
+      source: chateda-layer
+      license: Apache-2.0
+      licenseSource: p90a-chateda-license
 
 - id: verilogeval
+  projectReview:
+    purpose: resource
+    source: verilogeval-study
+    functions:
+      - role: hdl
+        source: verilogeval-study
+      - role: ai
+        source: verilogeval-study
+    scope:
+      zh: 评测用仿真检验模型生成的 Verilog，工具层限于第二版评测脚本。
+      zh-tw: 評測以模擬檢驗模型產生的 Verilog，工具層限於第二版評測指令碼。
+      en: Simulation checks model-generated Verilog. The tool finding covers the second edition’s evaluation scripts.
+    locator:
+      zh: 论文摘要说明仿真比较，仓库 Overview 及 c498220d0a 版 scripts 目录对应修订版。
+      zh-tw: 論文摘要說明模擬比對，儲存庫 Overview 與 c498220d0a 版 scripts 目錄對應修訂版。
+      en: See the simulation comparison in the abstract, then Overview and scripts at c498220d0a for the revision.
   kind: "project"
   name: {"zh":"VerilogEval 功能评测","zh-tw":"VerilogEval 功能評測", "en":"VerilogEval functional evaluation"}
   aliases: ["VerilogEval", "HDLBits"]
@@ -1198,6 +2391,28 @@
   sources: ["chipnemo-study","p10b-chipnemo-v1"]
 
 - id: autochip-flow
+  projectReview:
+    purpose: tool
+    source: autochip-study
+    scope:
+      zh: AutoChip 将编译和仿真结果交给语言模型修改 Verilog。部分开放仅指已核对的生成脚本，模型授权需另查。
+      zh-tw: AutoChip 將編譯與模擬結果交給語言模型修改 Verilog。部分開放僅指已核對的產生器指令碼，模型授權需另查。
+      en: AutoChip feeds compiler and simulation results back to a language model to revise Verilog. Partial coverage is limited to the generation script and excludes model access.
+    locator:
+      zh: 论文摘要说明反馈机制。3abe0b60 版 autochip_scripts/generate_verilog.py 第 62 行调用 verilog_loop，同目录 LICENCE 列出 Apache-2.0。
+      zh-tw: 論文摘要說明回饋機制。3abe0b60 版 autochip_scripts/generate_verilog.py 第 62 行呼叫 verilog_loop，同目錄 LICENCE 列出 Apache-2.0。
+      en: The paper’s abstract explains the feedback loop. At 3abe0b60, autochip_scripts/generate_verilog.py line 62 calls verilog_loop. LICENCE in that directory specifies Apache-2.0.
+    functions:
+      - role: eda
+        source: autochip-study
+      - role: hdl
+        source: autochip-study
+      - role: ai
+        source: autochip-study
+    notApplicable:
+      - isa
+      - pdk
+      - gds
   kind: project
   name:
     zh: AutoChip 反馈式硬件生成
@@ -1213,14 +2428,43 @@
     - autochip-study
     - autochip-results
     - autochip-flow-layer
+    - p90a-autochip-license
   disclosure:
     version: AutoChip / generate_verilog · 3abe0b60
     layers:
       - layer: tools
-        source: autochip-flow-layer
         access: partial
+        source: autochip-flow-layer
+    repository:
+      name: shailja-thakur/AutoChip
+      revision: 3abe0b606d8819dfe548661b0245b55a1ebab40b
+      source: autochip-flow-layer
+      license: Apache-2.0 (autochip_scripts/)
+      licenseSource: p90a-autochip-license
 
 - id: analogcoder
+  projectReview:
+    purpose: tool
+    source: analogcoder-study
+    scope:
+      zh: AnalogCoder 用语言模型生成模拟电路并利用仿真反馈修正设计。验证层只覆盖放大器增益检查脚本。
+      zh-tw: AnalogCoder 以語言模型產生類比電路，並依模擬結果修正設計。驗證層僅涵蓋放大器增益檢查指令碼。
+      en: AnalogCoder uses language models and simulation feedback to refine analog circuits. Verification evidence covers only the amplifier gain checker.
+    locator:
+      zh: 论文摘要说明反馈流程。591a8654 版 problem_check/Amplifier.py 第 29–45 行检查 100 Hz 增益，根目录 LICENSE 列出 MIT 条款。
+      zh-tw: 論文摘要說明回饋流程。591a8654 版 problem_check/Amplifier.py 第 29–45 行檢查 100 Hz 增益，根目錄 LICENSE 列出 MIT 條款。
+      en: The abstract describes the feedback loop. At 591a8654, problem_check/Amplifier.py lines 29–45 check gain at 100 Hz. The root LICENSE gives the MIT terms.
+    functions:
+      - role: eda
+        source: analogcoder-study
+      - role: analog
+        source: analogcoder-study
+      - role: ai
+        source: analogcoder-study
+    notApplicable:
+      - isa
+      - rtl
+      - gds
   kind: project
   name:
     zh: AnalogCoder 模拟电路生成
@@ -1237,14 +2481,37 @@
     - analogcoder-study
     - analogcoder-pro-study
     - analogcoder-layer
+    - p90a-ac-license
   disclosure:
     version: AnalogCoder / Amplifier · 591a8654
     layers:
       - layer: verification
-        source: analogcoder-layer
         access: open
+        source: analogcoder-layer
+    repository:
+      name: laiyao1/AnalogCoder
+      revision: 591a865427bc1e271c8b1f3c88d8be13c350df4f
+      source: analogcoder-layer
+      license: MIT
+      licenseSource: p90a-ac-license
 
 - id: openllm-rtl
+  projectReview:
+    purpose: resource
+    source: openllm-rtl-study
+    scope:
+      zh: OpenLLM-RTL 提供语言模型生成 RTL 和验证断言的评测资料。验证层只记录论文公开的 AssertEval 基准。
+      zh-tw: OpenLLM-RTL 提供語言模型產生 RTL 與驗證斷言的評測資料。驗證層僅記錄論文公開的 AssertEval 基準。
+      en: OpenLLM-RTL offers benchmarks for generating RTL and verification assertions with language models. The verification entry covers the authors’ open AssertEval benchmark.
+    locator:
+      zh: arXiv 2503.15112 摘要第 1、2 项区分 RTLLM 2.0 的 50 项设计与 AssertEval 的 18 项设计。
+      zh-tw: arXiv 2503.15112 摘要第 1、2 項區分 RTLLM 2.0 的 50 項設計與 AssertEval 的 18 項設計。
+      en: Items 1 and 2 of the abstract of arXiv 2503.15112 distinguish the 50 RTLLM 2.0 designs from the 18 AssertEval designs.
+    functions:
+      - role: hdl
+        source: openllm-rtl-study
+      - role: ai
+        source: openllm-rtl-study
   kind: project
   name:
     zh: OpenLLM-RTL 数据与评测
@@ -1268,6 +2535,32 @@
         access: open
 
 - id: relay-layout
+  projectReview:
+    purpose: study
+    source: relay-layout-study
+    scope:
+      zh: ReLay 从模拟版图恢复生成器程序，研究其在尺寸调整和工艺迁移中的复用。
+      zh-tw: ReLay 從類比佈局還原產生器程式，研究如何在調整尺寸與移植製程時重用程式。
+      en: ReLay reconstructs generator programs from analog layouts and studies reuse across sizes and processes.
+    locator:
+      zh: arXiv 2611.25328 摘要分列版图转代码、函数复用与语言模型实验。仅凭三种开放工艺套件，无法确定生成器的许可。
+      zh-tw: arXiv 2611.25328 摘要分列佈局轉程式碼、函式重用與語言模型實驗。僅憑三種開放製程套件的授權，無法判定產生器本身的授權條款。
+      en: The abstract of arXiv 2611.25328 describes code recovery, function reuse and model experiments. Its three open PDKs do not establish the generator’s license.
+    functions:
+      - role: analog
+        source: relay-layout-study
+      - role: ai
+        source: relay-layout-study
+      - role: eda
+        source: relay-layout-study
+    notApplicable:
+      - isa
+  disclosure:
+    version: ReLay · arXiv 2611.25328 · 27 circuit families
+    layers:
+      - layer: pdk
+        access: open
+        source: relay-layout-study
   kind: "project"
   name: {"zh":"ReLay 模拟版图生成器","zh-tw":"ReLay 類比佈局生成器", "en":"ReLay analog layout generators"}
   aliases: ["ReLay", "layout-code"]
@@ -1278,6 +2571,22 @@
   sources: ["relay-layout-study"]
 
 - id: aion
+  projectReview:
+    purpose: tool
+    source: aion-study
+    functions:
+      - role: eda
+        source: aion-study
+      - role: ai
+        source: aion-study
+    scope:
+      zh: 模型为指定网表生成标准单元版图，设计工具负责验收。投稿证据限于 TTIHP26b 的算术单元。
+      zh-tw: 模型為指定網表產生標準元件佈局，由設計工具驗收。投件證據僅涵蓋 TTIHP26b 的算術單元。
+      en: A model draws standard cells for a target netlist and design tools check them. Submission evidence covers the TTIHP26b arithmetic unit.
+    locator:
+      zh: 论文摘要的单元筛选步骤及 AION 第 42 项。
+      zh-tw: 論文摘要的元件篩選步驟與 AION 第 42 項。
+      en: See cell selection in the abstract and AION at address 42.
   kind: "project"
   name: {"zh":"AION 定制标准单元流程","zh-tw":"AION 客製化標準元件流程", "en":"AION custom standard cell flow"}
   aliases: ["AION", "AI-Optimized Netlist-to-Layout"]
@@ -1289,6 +2598,25 @@
   sources: ["aion-study", "aion-tile"]
 
 - id: agent-placement
+  projectReview:
+    purpose: study
+    source: ppa-full
+    scope:
+      zh: 研究让智能体为七个 RISC-V 设计编写布局布线工具，结果限于论文评估的两种工艺节点。
+      zh-tw: 研究以代理程式為七個 RISC-V 設計撰寫擺置與繞線工具，結果僅適用於論文評估的兩種製程節點。
+      en: The study tasks agents with writing placement and routing tools for seven RISC-V designs. Results cover two process nodes.
+    locator:
+      zh: arXiv 2612.35488v1 摘要的第一项实验比较 45 nm 和 7 nm 下的 14 种组合，未给出整套程序的统一许可。
+      zh-tw: arXiv 2612.35488v1 摘要的第一項實驗比較 45 nm 和 7 nm 下的 14 種組合，未列出整套程式的統一授權條款。
+      en: The first experiment in the abstract of arXiv 2612.35488v1 compares 14 combinations at 45 nm and 7 nm. It specifies no common license for the programs.
+    functions:
+      - role: ai
+        source: ppa-full
+      - role: eda
+        source: ppa-full
+    notApplicable:
+      - isa
+      - rtl
   kind: "project"
   name: {"zh":"智能体布局布线实验","zh-tw":"代理程式開發擺置與繞線工具的實驗", "en":"Agent-written placement and routing experiment"}
   aliases: ["Agent PPA", "PPA"]
@@ -1299,6 +2627,22 @@
   sources: ["ppa-study", "ppa-full", "ppa-discussion", "ppa-author-note"]
 
 - id: npu-array
+  projectReview:
+    purpose: design
+    source: npu-conversation
+    scope:
+      zh: 作者借助语言模型设计了由 128 个单元组成的 NPU 阵列。开放记录限于阵列 RTL，ASAP7 版图仍是研究结果。
+      zh-tw: 作者借助語言模型設計由 128 個單元構成的 NPU 陣列。開放紀錄限於陣列 RTL，ASAP7 佈局仍是研究成果。
+      en: The author used a language model to design a 128-tile NPU array. The access record covers the array RTL. The ASAP7 layout remains a research result.
+    locator:
+      zh: 论文摘要说明设计与时序限制。4cfd8883ac 版 npu_chip.v 第 3、28 行给出结构和顶层模块。README 的许可段另列第三方文件。
+      zh-tw: 論文摘要說明設計與時序限制。4cfd8883ac 版 npu_chip.v 第 3、28 行列出結構與頂層模組。README 的授權段另列第三方檔案。
+      en: The abstract states the timing limits. At 4cfd8883ac, lines 3 and 28 of npu_chip.v describe the array and declare the top module. The README license section separates third-party files.
+    functions:
+      - role: ip
+        source: npu-array-files-p8
+      - role: ai
+        source: npu-conversation
   kind: project
   name:
     zh: 对话式设计的 NPU 阵列
@@ -1315,6 +2659,7 @@
     - npu-conversation
     - npu-array-files-p8
     - npu-array-license-p8
+    - npu-flow-p8
   disclosure:
     version: AnonymousR2021/chip-design-by-conversation · 4cfd8883ac
     repository:
@@ -1360,6 +2705,20 @@
       - { layer: verification, access: open, source: opentitan-snapshot }
 
 - id: hazard3
+  projectReview:
+    purpose: design
+    source: hazard3-source
+    functions:
+      - role: ip
+        source: hazard3-source
+    scope:
+      zh: 三级流水线 RISC-V 内核的开放结论不延伸到集成它的 RP2350 芯片。
+      zh-tw: 三級管線 RISC-V 核心的開放結論不延伸至採用該核心的 RP2350 晶片。
+      en: The RTL finding covers the three-stage RISC-V core. It does not cover the full RP2350 chip.
+    locator:
+      zh: 仓库首页的架构介绍、hdl 目录和 Apache-2.0 许可文件。
+      zh-tw: 儲存庫首頁的架構介紹、hdl 目錄與 Apache-2.0 授權檔。
+      en: See the architecture overview, hdl directory and Apache-2.0 license file.
   kind: "project"
   name: {"zh":"Hazard3","zh-tw":"Hazard3", "en":"Hazard3"}
   aliases: ["Hazard 3", "RP2350", "Pico 2"]
@@ -1371,6 +2730,22 @@
   sources: ["hazard3-source", "hazard3-metadata", "hazard3-pico"]
 
 - id: core-v-devkit
+  projectReview:
+    purpose: design
+    source: core-v-manual
+    functions:
+      - role: ip
+        source: core-v-manual
+      - role: soc
+        source: core-v-manual
+    scope:
+      zh: CORE-V MCU 集成 CV32E40P 内核。公开 RTL 的说明明确排除了嵌入式 FPGA。
+      zh-tw: CORE-V MCU 整合 CV32E40P 核心。公開 RTL 的說明明確排除嵌入式 FPGA。
+      en: The CORE-V MCU integrates CV32E40P. Its RTL release explicitly excludes the embedded FPGA.
+    locator:
+      zh: 硬件手册中 MCU 逻辑的许可说明及处理器和 eFPGA 小节。
+      zh-tw: 硬體手冊中 MCU 邏輯的授權說明、處理器與 eFPGA 小節。
+      en: See the MCU logic license paragraph and the processor and eFPGA sections.
   kind: "project"
   name: {"zh":"CORE-V MCU 开发套件","zh-tw":"CORE-V MCU 開發套件", "en":"CORE-V MCU DevKit"}
   aliases: ["CORE-V MCU", "CV32E40P"]
@@ -1382,6 +2757,22 @@
   sources: ["core-v-manual", "core-v-orders"]
 
 - id: hunity
+  projectReview:
+    purpose: platform
+    source: hunity-interview
+    scope:
+      zh: HUNITY 卫星搭载芯片实验板，飞行平台与板上各项设计的开放范围分别核对。
+      zh-tw: HUNITY 衛星搭載晶片實驗板，衛星平台與板上各項設計的開放範圍分別核對。
+      en: HUNITY carries a chip experiment board. The spacecraft and the designs on the board require separate evidence.
+    locator:
+      zh: Tiny Tapeout 访谈的任务介绍和 RP2040 段说明载荷控制方式。该访谈未报告在轨实测。
+      zh-tw: Tiny Tapeout 訪談的任務介紹和 RP2040 段落說明酬載控制方式。該訪談未報告在軌實測。
+      en: The mission overview and RP2040 discussion in the Tiny Tapeout interview explain payload control. The interview gives no in-orbit test results.
+    functions: []
+    notApplicable:
+      - isa
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"HUNITY 卫星","zh-tw":"HUNITY 衛星", "en":"HUNITY satellite"}
   aliases: ["HUNITY", "Hungarian University and Unity", "PocketQube"]
@@ -1392,6 +2783,20 @@
   sources: ["hunity-interview"]
 
 - id: tropic01
+  projectReview:
+    purpose: design
+    source: tropic-guide
+    functions:
+      - role: soc
+        source: tropic-guide
+    scope:
+      zh: TROPIC01 集成 RISC-V 内核与 SPECT 协处理器。厂商只公开了可供审查的部分 RTL。
+      zh-tw: TROPIC01 整合 RISC-V 核心與 SPECT 協同處理器。廠商僅公開可供審查的部分 RTL。
+      en: TROPIC01 combines a RISC-V core and SPECT coprocessor. The vendor publishes a subset of the RTL for audit.
+    locator:
+      zh: 总览仓库首段说明架构，RTL 仓库开头限定审查范围。
+      zh-tw: 總覽儲存庫首段說明架構，RTL 儲存庫開頭限定審查範圍。
+      en: Compare the architecture in the main README with the opening scope statement in the RTL repository.
   kind: "project"
   name: {"zh":"TROPIC01","zh-tw":"TROPIC01", "en":"TROPIC01"}
   aliases: ["Tropic Square", "SPECT"]
@@ -1403,6 +2808,20 @@
   sources: ["tropic-guide", "tropic-hw", "tropic-shipping"]
 
 - id: as2650
+  projectReview:
+    purpose: design
+    source: as2650-feature
+    scope:
+      zh: AS2650 系列扩展了 2650 处理器架构。这里只核对原仓库的 GPIO 模块，后续型号需分别查证。
+      zh-tw: AS2650 系列擴充了 2650 處理器架構。此處僅核對原始儲存庫的 GPIO 模組，後續型號需分別查證。
+      en: The AS2650 family extends the 2650 processor architecture. The RTL evidence covers the original repository’s GPIO module only. Later variants require separate evidence.
+    locator:
+      zh: wafer.space 报道分别介绍 AS2650 和后续型号。24ec9dd956 版 verilog/rtl/IO_Block/gpios.v 第 3 行定义 gpios 模块，根目录 LICENSE 列出 Apache-2.0。
+      zh-tw: wafer.space 報導分別介紹 AS2650 與後續型號。24ec9dd956 版 verilog/rtl/IO_Block/gpios.v 第 3 行定義 gpios 模組，根目錄 LICENSE 列出 Apache-2.0。
+      en: The wafer.space profile distinguishes the AS2650 variants. At 24ec9dd956, verilog/rtl/IO_Block/gpios.v line 3 declares gpios. The root LICENSE specifies Apache-2.0.
+    functions:
+      - role: ip
+        source: as2650-feature
   kind: project
   name:
     zh: AS2650 系列
@@ -1475,6 +2894,42 @@
   sources: ["okamura-aist"]
 
 - id: ternary-flow
+  projectReview:
+    purpose: tool
+    source: p89c-trit-notebook
+    scope:
+      zh: TritFlow 将平衡三值逻辑描述转换为版图。参赛笔记本说明了工具链，未证实整个示例已经实测。
+      zh-tw: TritFlow 將平衡三值邏輯描述轉成佈局。參賽筆記本說明工具流程，未證實整個範例已完成實測。
+      en: TritFlow converts balanced ternary HDL to layout. The competition notebook describes the flow without establishing a silicon test of the full example.
+    locator:
+      zh: 参赛 README 的 Source code 指向 658ddf89e0。见 tritflow/flow.py、单元等价性测试和 NOTICE。OpenSUSI 工艺文件另行获取。
+      zh-tw: 參賽 README 的 Source code 指向 658ddf89e0。見 tritflow/flow.py、元件等價性測試及 NOTICE。OpenSUSI 製程檔案另行取得。
+      en: The submission README pins 658ddf89e0 under Source code. See tritflow/flow.py, the cell equivalence tests and NOTICE. The OpenSUSI PDK is fetched separately.
+    functions:
+      - role: hdl
+        source: p89c-trit-notebook
+      - role: eda
+        source: p89c-trit-notebook
+    notApplicable:
+      - isa
+  disclosure:
+    version: TritFlow · ISSCC 2027 notebook source · 658ddf89e0
+    layers:
+      - layer: tools
+        access: open
+        source: p89c-trit-flow
+      - layer: verification
+        access: open
+        source: p89c-trit-check
+      - layer: pdk
+        access: open
+        source: p89c-trit-notice
+    repository:
+      name: PenguinEino/tritflow
+      revision: 658ddf89e0f7e4ae116519425e09b801e51144f2
+      source: p89c-trit-flow
+      license: Apache-2.0
+      licenseSource: p89c-trit-notice
   kind: "project"
   name: {"zh":"三值逻辑设计流程","zh-tw":"三值邏輯設計流程", "en":"Ternary logic design flow"}
   aliases: ["OpenSUSI TR-1um", "@Penguininin_"]
@@ -1482,9 +2937,33 @@
     zh: "设计者介绍了一条利用 OpenSUSI TR-1um 工艺套件实现三值逻辑的流程。"
     zh-tw: "設計者介紹了一條利用 OpenSUSI TR-1um 製程套件實作三值邏輯的流程。"
     en: "A designer described a ternary logic flow using the OpenSUSI TR-1um process kit."
-  sources: ["tr-ternary"]
+  sources: [tr-ternary, p89c-trit-notebook, r83-trit, p89c-trit-flow, p89c-trit-check, p89c-trit-notice]
 
 - id: blueqat-control
+  projectReview:
+    purpose: design
+    source: p89c-blueqat-cmos
+    scope:
+      zh: blueqat 用智能体和开放的 SG13G2 套件设计单量子比特控制芯片。公司称设计已具备试制条件。
+      zh-tw: blueqat 使用代理程式與開放的 SG13G2 套件設計單量子位元控制晶片。公司表示設計已可送交試製。
+      en: blueqat used AI agents and the open SG13G2 kit to design a controller for one qubit. The company described it as ready for prototyping.
+    locator:
+      zh: 12 月 12 日技术稿开头列出工艺，电路说明分列数字控制与模拟输出。文末将制造和实测列为后续工作。
+      zh-tw: 12 月 12 日技術文章開頭列出製程，電路說明分列數位控制與類比輸出。文末將製造與實測列為後續工作。
+      en: The December 12 article identifies the process at the start, describes digital control and analog outputs, and lists fabrication and measurement as future work.
+    functions:
+      - role: ai
+        source: p89c-blueqat-cmos
+      - role: analog
+        source: p89c-blueqat-cmos
+    notApplicable:
+      - isa
+  disclosure:
+    version: blueqat · 130 nm cryo-CMOS / 2026-12-12
+    layers:
+      - layer: pdk
+        access: open
+        source: p89c-blueqat-cmos
   kind: "project"
   name: {"zh":"blueqat 低温控制芯片","zh-tw":"blueqat 低溫控制晶片", "en":"blueqat cryogenic controller"}
   aliases: ["cryo-CMOS", "@blueqat_os"]
@@ -1492,7 +2971,7 @@
     zh: "blueqat 介绍了一款用于量子比特控制的 130 nm 低温 CMOS 设计。"
     zh-tw: "blueqat 介紹了一款用於量子位元控制的 130 nm 低溫 CMOS 設計。"
     en: "blueqat described a 130 nm cryogenic CMOS design for qubit control."
-  sources: ["blueqat-design"]
+  sources: [blueqat-design, p89c-blueqat-cmos]
 
 - id: johan-euphrosine
   kind: "person"
@@ -1505,6 +2984,22 @@
   sources: ["proppy-xls", "proppy-profile"]
 
 - id: uart-sky-layout
+  projectReview:
+    purpose: design
+    source: uart-sky-post
+    scope:
+      zh: 设计者报告用 OpenLane 2 完成 UART 版图，尚无公开 GDS 下载和芯片实测依据。
+      zh-tw: 設計者表示已用 OpenLane 2 完成 UART 佈局，尚無公開 GDS 下載與晶片實測依據。
+      en: The designer reports a UART layout made with OpenLane 2. A public GDS download and silicon tests remain unconfirmed.
+    locator:
+      zh: 据原素材第 1546 行的作者自述摘要，作者 @ssamarth27 的实现记录列出 515 个标准单元、利用率和时序裕量，数值来自布局布线流程。
+      zh-tw: 依原始資料第 1546 行的貼文摘要，作者 @ssamarth27 的實作紀錄列出 515 個標準元件、使用率和時序餘裕，數值來自擺置與繞線流程。
+      en: Post summary in archive line 1546. The implementation post by @ssamarth27 reports 515 standard cells, utilization and timing slack from place and route.
+    functions:
+      - role: ip
+        source: uart-sky-post
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"SKY130 串口收发器版图","zh-tw":"SKY130 串列埠收發器佈局", "en":"SKY130 UART layout"}
   aliases: ["UART", "@ssamarth27"]
@@ -1525,6 +3020,29 @@
   sources: ["vsd-program"]
 
 - id: echiphub-scl
+  projectReview:
+    purpose: platform
+    source: echiphub-report
+    scope:
+      zh: SCL 将 1.2 µm 套件列为开源。7 月公告计划为下载启用 Aadhaar 身份验证，实际执行情况及复用条款待核。
+      zh-tw: SCL 將 1.2 µm 套件列為開放原始碼。7 月公告規劃以 Aadhaar 驗證下載者身分，實施情形與再利用條款待核。
+      en: SCL describes its 1.2 µm kit as open source. A July announcement proposed Aadhaar verification for downloads. Implementation and reuse terms remain unconfirmed.
+    locator:
+      zh: SCL 工艺页列出套件和下载入口。印度政府年度回顾第 2.5 节提及两版套件，7 月 23 日公告的下载计划只涉及 1.2 µm。
+      zh-tw: SCL 製程頁列出套件與下載連結。印度政府年度回顧第 2.5 節提及兩版套件，7 月 23 日公告的下載規劃僅涉及 1.2 µm。
+      en: See SCL’s kit page and download link. Section 2.5 of the government review covers two kits. The July 23 access proposal covers only 1.2 µm.
+    functions:
+      - role: shuttle
+        source: echiphub-report
+    notApplicable:
+      - isa
+      - rtl
+  disclosure:
+    version: SCL · 1.2 µm CMOS
+    layers:
+      - layer: pdk
+        access: open
+        source: scl-open-12
   kind: "project"
   name: {"zh":"eChipHub 与 SCL","zh-tw":"eChipHub 與 SCL", "en":"eChipHub and SCL"}
   aliases: ["eChipHub", "NIELIT", "Semi-Conductor Laboratory"]
@@ -1532,9 +3050,30 @@
     zh: "印度 SCL 通过 NIELIT 的 eChipHub 平台提供两套开放工艺设计套件。"
     zh-tw: "印度 SCL 透過 NIELIT 的 eChipHub 平台提供兩套開放製程設計套件。"
     en: "India’s SCL distributes two open process design kits through NIELIT’s eChipHub platform."
-  sources: ["echiphub-report"]
+  sources: [echiphub-report, p89c-scl-download, scl-open-12]
 
 - id: tapeloop
+  projectReview:
+    purpose: tool
+    source: tapeloop-post
+    scope:
+      zh: 开发者称 TapeLoop 是用于准备 Tiny Tapeout 投稿的终端助手，未确认实际提交。
+      zh-tw: 開發者表示 TapeLoop 是協助準備 Tiny Tapeout 投稿的終端機助理，未確認實際提交。
+      en: The developer describes TapeLoop as a terminal assistant for preparing Tiny Tapeout entries. No actual submission is confirmed.
+    locator:
+      zh: 据原素材第 1575 行的作者自述摘要，作者 @nikhilrdev 的产品介绍提到 Pi 框架和多模型接入，未指明工具许可。
+      zh-tw: 依原始資料第 1575 行的貼文摘要，作者 @nikhilrdev 的產品介紹提到 Pi 框架及多種模型的支援，未說明工具授權。
+      en: Post summary in archive line 1575. The introduction by @nikhilrdev identifies the Pi framework and support for multiple models. It gives no tool license.
+    functions:
+      - role: ai
+        source: tapeloop-post
+      - role: eda
+        source: tapeloop-post
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"TapeLoop","zh-tw":"TapeLoop", "en":"TapeLoop"}
   aliases: ["@nikhilrdev"]
@@ -1545,6 +3084,22 @@
   sources: ["tapeloop-post"]
 
 - id: tan-eeg-design
+  projectReview:
+    purpose: design
+    source: tan-eeg
+    scope:
+      zh: Jackie Tan 回顾了脑电放大器设计。采集板的开放说明不能确定放大器芯片的许可。
+      zh-tw: Jackie Tan 回顧腦電放大器設計。擷取板的開放說明無法確認放大器晶片的授權條款。
+      en: Jackie Tan described an EEG amplifier design. The acquisition board’s open status does not establish licensing for the amplifier chip.
+    locator:
+      zh: 据原素材第 1566 行的作者自述摘要，作者的活动回顾分别提到改造采集板和为 Tiny Tapeout 设计放大器，未给出芯片实测报告。
+      zh-tw: 依原始資料第 1566 行的貼文摘要，作者的活動回顧分別提到改造擷取板和為 Tiny Tapeout 設計放大器，未提供晶片實測報告。
+      en: Post summary in archive line 1566. The author’s recap separates the board redesign from the amplifier for Tiny Tapeout and provides no silicon measurements.
+    functions:
+      - role: analog
+        source: tan-eeg
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"Jackie Tan 的脑电放大器设计","zh-tw":"Jackie Tan 的腦電放大器設計", "en":"Jackie Tan’s EEG amplifier design"}
   aliases: ["EEG", "@jackietanyen"]
@@ -1565,6 +3120,31 @@
   sources: ["ppa-full"]
 
 - id: shakti-iris
+  projectReview:
+    purpose: design
+    source: shakti-chips
+    scope:
+      zh: IRIS-LV 集成 C-Class 处理器。开放结论只适用于 RISC-V 指令集，芯片 RTL 许可待核。
+      zh-tw: IRIS-LV 整合 C-Class 處理器。開放結論僅適用於 RISC-V 指令集，晶片 RTL 授權待核。
+      en: IRIS-LV integrates a C-Class processor. The open ISA finding covers RISC-V only. The chip RTL license remains unconfirmed.
+    locator:
+      zh: IRIS-LV 的核心设计表列出 RV64IMAFC，芯片表列出 SCL 及封装，规范引言列出开放目标。
+      zh-tw: IRIS-LV 核心設計表列出 RV64IMAFC，晶片表列出 SCL 及封裝，規格引言列出開放目標。
+      en: See IRIS-LV Core Design Details for RV64IMAFC, Chip details for SCL and packaging, and the ISA introduction for openness.
+    functions:
+      - role: ip
+        source: shakti-chips
+      - role: soc
+        source: shakti-chips
+  disclosure:
+    version: IRIS-LV · RV64IMAFC
+    layers:
+      - layer: isa
+        access: open
+        source: riscv-isa-89
+    silicon:
+      stage: fabricated
+      source: shakti-chips
   kind: "project"
   name: {"zh":"SHAKTI IRIS-LV","zh-tw":"SHAKTI IRIS-LV", "en":"SHAKTI IRIS-LV"}
   aliases: ["IRIS-LV", "IIT Madras", "SHAKTI C-Class"]
@@ -1572,7 +3152,7 @@
     zh: "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。"
     zh-tw: "印度理工學院馬德拉斯分校設計的 SHAKTI C-Class 處理器用於 IRIS-LV 晶片。"
     en: "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
-  sources: ["shakti-chips"]
+  sources: [shakti-chips, riscv-isa-89]
 
 - id: uri-shaked
   kind: "person"
@@ -1615,6 +3195,22 @@
   sources: ["itb-team", "genyz-recap"]
 
 - id: icsprout-layout
+  projectReview:
+    purpose: design
+    source: regymm-layout
+    scope:
+      zh: 设计者展示了面向 55 nm 工艺的存储器和全数字锁相环硬宏，未说明版图能否下载和复用。
+      zh-tw: 設計者展示了用於 55 nm 製程的記憶體與全數位鎖相迴路硬巨集，未說明佈局能否下載及重用。
+      en: The designer showed memory and all-digital PLL hard macros for a 55 nm process. Layout download and reuse terms are unspecified.
+    locator:
+      zh: 据原素材第 1532 行的作者自述摘要，作者 @regymm0 在版图配图说明中指出右上角的 OpenRAM 与锁相环，并列出所用工具。
+      zh-tw: 依原始資料第 1532 行的貼文摘要，作者 @regymm0 在佈局圖說中指出右上角的 OpenRAM 與鎖相迴路，並列出所用工具。
+      en: Post summary in archive line 1532. The layout caption by @regymm0 identifies OpenRAM and the PLL in the upper-right corner and names the tools.
+    functions:
+      - role: ip
+        source: regymm-layout
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"面向 ICSprout 的存储器与锁相环版图","zh-tw":"針對 ICSprout 的記憶體與鎖相迴路佈局", "en":"Memory and PLL layout targeting ICSprout"}
   aliases: ["@regymm0", "OpenRAM"]
@@ -1665,6 +3261,22 @@
   sources: ["tt-people", "matt-venn-site"]
 
 - id: kianv
+  projectReview:
+    purpose: design
+    source: kianv-tt06
+    scope:
+      zh: TT06 的 KianV 将 RISC-V 处理器与串口等外设集成在一起。RTL 记录仅限算术逻辑单元，该文件有独立的许可声明。
+      zh-tw: TT06 的 KianV 整合 RISC-V 處理器與序列埠等周邊。RTL 紀錄僅限算術邏輯單元，該檔案另有授權聲明。
+      en: KianV on TT06 combines a RISC-V processor with peripherals including a UART. The RTL entry covers only the arithmetic logic unit, whose file has its own license notice.
+    locator:
+      zh: TT06 第 910 项列出处理器和外设。e6f0d3f5a9 版根目录 LICENSE 为 Apache-2.0，src/alu.v 第 4–16 行另有保留声明的要求。
+      zh-tw: TT06 第 910 項列出處理器與周邊。e6f0d3f5a9 版根目錄 LICENSE 為 Apache-2.0，src/alu.v 第 4–16 行另有保留聲明的要求。
+      en: TT06 entry 910 lists the processor and peripherals. The root LICENSE at e6f0d3f5a9 states Apache-2.0. Lines 4–16 of src/alu.v separately require retaining its notices.
+    functions:
+      - role: ip
+        source: kianv-tt06
+      - role: soc
+        source: kianv-tt06
   kind: project
   name:
     zh: KianV 系列
@@ -1691,7 +3303,7 @@
       name: splinedrive/KianV-RV32IMA-RISC-V-uLinux-SoC
       revision: e6f0d3f5a993a98d58ac7218903bd57402c3b31f
       source: kianv-files-p8
-      license: Apache-2.0
+      license: Apache-2.0 (root LICENSE) / separate notice in src/alu.v
       licenseSource: kianv-license-p8
     layers:
       - layer: rtl
@@ -1699,6 +3311,22 @@
         source: kianv-files-p8
 
 - id: pulp-platform
+  projectReview:
+    purpose: platform
+    source: pulp-background
+    functions:
+      - role: ip
+        source: pulp-background
+      - role: soc
+        source: pulp-platform-snapshot
+    scope:
+      zh: 平台发布处理器 IP，分层证据限于 PULP 片上系统的 RTL。
+      zh-tw: 平台發布處理器 IP，分層證據僅涵蓋 PULP 系統單晶片的 RTL。
+      en: The platform publishes processor IP. The layer finding covers only the PULP SoC RTL.
+    locator:
+      zh: 项目介绍中的开放平台段落及 c496e05a02 版 rtl/pulp 目录。
+      zh-tw: 專案介紹中的開放平台段落與 c496e05a02 版 rtl/pulp 目錄。
+      en: See PULP as an open-source platform and rtl/pulp at c496e05a02.
   kind: "project"
   name: {"zh":"PULP 平台","zh-tw":"PULP 平台", "en":"PULP Platform"}
   aliases: ["Parallel Ultra Low Power", "PULP"]
@@ -1763,6 +3391,20 @@
   sources: ["olof-profile", "serv-core", "olof-fusesoc"]
 
 - id: greek-inventors-mux
+  projectReview:
+    purpose: design
+    source: greek-mux-post
+    scope:
+      zh: 作者报告完成二选一多路选择器的输入测试并生成版图，未提供可复用的设计文件许可。
+      zh-tw: 作者表示已完成二選一多工器的輸入測試並產生佈局，未提供可重用設計檔的授權條款。
+      en: The authors report testing a two-input multiplexer and generating a layout. They give no license for reuse of the files.
+    locator:
+      zh: 据原素材第 1756 行的作者自述摘要，Greek Inventors 的首次设计记录列出八种输入组合，并展示 KLayout 视图。
+      zh-tw: 依原始資料第 1756 行的貼文摘要，Greek Inventors 的首次設計紀錄列出八種輸入組合，並展示 KLayout 畫面。
+      en: Post summary in archive line 1756. The first-design post by Greek Inventors lists eight input combinations and shows a KLayout view.
+    functions: []
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"Greek Inventors 的二选一多路选择器","zh-tw":"Greek Inventors 的二選一多工器", "en":"A two-input multiplexer from Greek Inventors"}
   aliases: ["@GreekInventors", "MUX"]
@@ -1793,6 +3435,27 @@
   sources: ["wulff-ntnu", "tt06-sar-adc", "sdr-hackaday"]
 
 - id: xschem
+  projectReview:
+    purpose: tool
+    source: xschem-repo
+    scope:
+      zh: Xschem 可绘制模拟电路图并输出 SPICE 网表。GPL 第 2 版或后续版本的记录仅适用于编辑器。
+      zh-tw: Xschem 可繪製類比電路圖並輸出 SPICE 網表。GPL 第 2 版或後續版本的紀錄僅適用於編輯器。
+      en: Xschem captures analog schematics and exports SPICE netlists. The GPL version 2 or later record covers the editor.
+    locator:
+      zh: 项目 README 开头列出模拟设计与网表格式。e21a076c3f 版 src/xschem.h 第 4–11 行和根目录 LICENSE 给出用途与条款。
+      zh-tw: 專案 README 開頭列出類比設計與網表格式。e21a076c3f 版 src/xschem.h 第 4–11 行及根目錄 LICENSE 列出用途與條款。
+      en: The README introduces analog design and netlist formats. At e21a076c3f see src/xschem.h lines 4–11 and the root LICENSE for the tool and terms.
+    functions:
+      - role: eda
+        source: xschem-repo
+      - role: analog
+        source: xschem-repo
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Xschem 原理图编辑器","zh-tw":"Xschem 電路圖編輯器", "en":"Xschem schematic editor"}
   aliases: ["Xschem", "Stefan Schippers"]
@@ -1800,13 +3463,37 @@
     zh: "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。"
     zh-tw: "Stefan Schippers 的 Xschem 針對積體電路和類比電路的電路圖設計。"
     en: "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
-  sources: ["xschem-repo", "xschem-snapshot"]
+  sources: [xschem-repo, xschem-snapshot, p90b-xschem, p90b-xschem-license]
   disclosure:
-    version: "Xschem · e21a076c3f"
+    version: Xschem · e21a076c3f
     layers:
-      - { layer: tools, access: open, source: xschem-snapshot }
+      - layer: tools
+        access: open
+        source: xschem-snapshot
+    repository:
+      name: StefanSchippers/xschem
+      revision: e21a076c3f2de0c9360264219c7241e476522c87
+      source: p90b-xschem
+      license: GPL-2.0-or-later
+      licenseSource: p90b-xschem-license
 
 - id: tinywhisper
+  projectReview:
+    purpose: design
+    source: tinywhisper-repo
+    functions:
+      - role: analog
+        source: tinywhisper-repo
+      - role: soc
+        source: tinywhisper-repo
+    scope:
+      zh: 短波发射芯片集成数字控制与模拟调制电路。版图证据限于 IHP130 版本。
+      zh-tw: 短波發射晶片整合數位控制與類比調變電路。佈局證據限於 IHP130 版本。
+      en: The transmitter combines digital control and analog modulation. Layout evidence covers only the IHP130 implementation.
+    locator:
+      zh: 项目说明的发射机架构及 fef492849a 版 ihp130/layout。
+      zh-tw: 專案說明中的發射器架構與 fef492849a 版 ihp130/layout。
+      en: See the transmitter architecture and ihp130/layout at fef492849a.
   kind: "project"
   name: {"zh":"TinyWhisper 短波发射机","zh-tw":"TinyWhisper 短波發射機", "en":"TinyWhisper shortwave transmitter"}
   aliases: ["WSPR", "Simon Dorrer", "Harald Pretl"]
@@ -1871,6 +3558,25 @@
   sources: ["sdr-hackaday"]
 
 - id: coriolis
+  projectReview:
+    purpose: tool
+    source: coriolis-lip6
+    scope:
+      zh: Coriolis 提供芯片布局和布线工具。此处的开放记录只覆盖 Hurricane 数据库中的单元实现，其他组件适用不同许可。
+      zh-tw: Coriolis 提供晶片元件擺置與繞線工具。此處的開放紀錄僅涵蓋 Hurricane 資料庫的元件實作，其他元件另有授權。
+      en: Coriolis supports chip placement and routing. The tools entry covers the Hurricane database cell implementation. Other components have different terms.
+    locator:
+      zh: 项目说明的 Purpose 节区分数据库和布局布线组件。03d27aef89 版 Hurricane 的 Cell.cpp 第 6–10 行注明 LGPL-3.0 或后续版本，COPYRIGHT.rst 分列组件。
+      zh-tw: 專案說明的 Purpose 一節區分資料庫與擺置繞線元件。03d27aef89 版 Hurricane 的 Cell.cpp 第 6–10 行註明 LGPL-3.0 或後續版本，COPYRIGHT.rst 分列元件。
+      en: The Purpose section distinguishes the database from placement and routing. At 03d27aef89, Hurricane’s Cell.cpp lines 6–10 specify LGPL-3.0-or-later. COPYRIGHT.rst lists the components.
+    functions:
+      - role: eda
+        source: coriolis-lip6
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Coriolis 物理设计工具","zh-tw":"Coriolis 實體設計工具", "en":"Coriolis physical design tools"}
   aliases: ["LIP6", "Coriolis"]
@@ -1878,11 +3584,19 @@
     zh: "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。"
     zh-tw: "LIP6 的 Coriolis 為積體電路設計提供資料庫、擺置與繞線工具。"
     en: "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
-  sources: ["coriolis-lip6", "coriolis-snapshot"]
+  sources: [coriolis-lip6, coriolis-snapshot, p90a-coriolis-notices, p90a-hurricane-cell]
   disclosure:
-    version: "Hurricane · 03d27aef89"
+    version: Hurricane · 03d27aef89
     layers:
-      - { layer: tools, access: open, source: coriolis-snapshot }
+      - layer: tools
+        access: open
+        source: p90a-hurricane-cell
+    repository:
+      name: lip6/coriolis
+      revision: 03d27aef89e68ebc25a71994f0c5a0a00faaa52e
+      source: p90a-hurricane-cell
+      license: LGPL-3.0-or-later (Hurricane Cell.cpp)
+      licenseSource: p90a-hurricane-cell
 
 - id: lowrisc
   kind: "organization"
@@ -1905,6 +3619,25 @@
   sources: ["spade-fpl", "skarman-profile"]
 
 - id: bsc-chip-workshop
+  projectReview:
+    purpose: course
+    source: bsc-report
+    scope:
+      zh: 巴塞罗那工作坊带领参与者设计芯片，64 是到场人数。
+      zh-tw: 巴塞隆納工作坊帶領學員設計晶片，64 是到場人數。
+      en: The Barcelona workshop taught chip design. The count of 64 refers to attendees.
+    locator:
+      zh: Tiny Tapeout 回顾首段列出主办单位和加泰罗尼亚理工大学，随后按参加者统计，未列提交设计总数。
+      zh-tw: Tiny Tapeout 回顧首段列出主辦單位與加泰隆尼亞理工大學，接著統計參與人數，未列出提交的設計總數。
+      en: The opening paragraph of Tiny Tapeout’s report names the organizers and the Polytechnic University of Catalonia. The next heading counts attendees without giving a submission total.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"巴塞罗那芯片设计工作坊","zh-tw":"巴塞羅那晶片設計工作坊", "en":"Barcelona chip design workshop"}
   aliases: ["BSC", "UPC", "Barcelona Supercomputing Center"]
@@ -1915,6 +3648,25 @@
   sources: ["bsc-report"]
 
 - id: tampere-implementation
+  projectReview:
+    purpose: course
+    source: p89c-tampere-course-fi
+    scope:
+      zh: 坦佩雷大学引导学员把先修课的 SoC 子系统推进到物理实现，测试另设课程。
+      zh-tw: 坦佩雷大學引導學生將先修課程的系統單晶片子系統推進到實體實作，測試另設課程。
+      en: Tampere students take a SoC subsystem from an earlier course through physical implementation. Testing is planned separately.
+    locator:
+      zh: 校方芬兰语报道在 Edu4Chip 介绍后给出首期约 40 人的规模，教学流程段列出 RTL 到 GDSII 的步骤。
+      zh-tw: 校方芬蘭文報導在 Edu4Chip 介紹後列出首期約 40 人，教學流程段落說明 RTL 到 GDSII 的步驟。
+      en: The Finnish university report gives first-course enrollment of about 40 after introducing Edu4Chip. Its implementation section describes the RTL-to-GDSII steps.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"坦佩雷大学芯片实现课程","zh-tw":"坦佩雷大學晶片實作課程", "en":"Chip implementation at Tampere University"}
   aliases: ["SocHub", "Edu4Chip", "Tampere University"]
@@ -1922,9 +3674,25 @@
     zh: "坦佩雷大学在欧洲 Edu4Chip 项目中开设芯片实现课程。"
     zh-tw: "坦佩雷大學在歐洲 Edu4Chip 專案中開設晶片實作課程。"
     en: "Tampere University offers a chip implementation course through the European Edu4Chip project."
-  sources: ["tampere-course"]
+  sources: [tampere-course, p89c-tampere-course-fi]
 
 - id: mosbius-readout-proposal
+  projectReview:
+    purpose: design
+    source: mosbius-readout
+    scope:
+      zh: Emmanuel Innocent 介绍了用于存内计算的读出电路提案，未证实已送制。
+      zh-tw: Emmanuel Innocent 介紹用於記憶體內運算的讀出電路提案，未證實已送交製造。
+      en: Emmanuel Innocent described a readout circuit proposal for compute-in-memory. Submission for fabrication remains unconfirmed.
+    locator:
+      zh: 据原素材第 1746 行的作者自述摘要，作者在 MOSbius 赛道的参赛回顾中将提案称为 ROIC-CIM，未附测试结果。
+      zh-tw: 依原始資料第 1746 行的貼文摘要，作者在 MOSbius 組別的參賽回顧中將提案稱為 ROIC-CIM，未附測試結果。
+      en: Post summary in archive line 1746. The author’s MOSbius track recap names the proposal ROIC-CIM and gives no test results.
+    functions:
+      - role: analog
+        source: mosbius-readout
+    notApplicable:
+      - isa
   kind: "project"
   name: {"zh":"面向存内计算的 MOSbius 读出电路提案","zh-tw":"針對記憶體內運算的 MOSbius 讀出電路提案", "en":"A MOSbius readout proposal for compute-in-memory"}
   aliases: ["ROIC-CIM", "Emmanuel Innocent"]
@@ -1975,6 +3743,25 @@
   sources: ["hazard3-pico", "hazard3-source"]
 
 - id: kit-chipdesign
+  projectReview:
+    purpose: course
+    source: kit-tt
+    scope:
+      zh: KIT 的工作坊让初学者动手设计电路，后续芯片测试另有安排。
+      zh-tw: KIT 工作坊讓初學者動手設計電路，後續晶片測試另有安排。
+      en: Beginners designed circuits at the KIT workshop. Chip testing was planned for a later session.
+    locator:
+      zh: KIT 会后报道开篇记录 2026 年 2 月 7 日的教学活动与 Matt Venn 的指导，末段介绍收到芯片后的测试计划。
+      zh-tw: KIT 會後報導開頭記錄 2026 年 2 月 7 日的教學活動與 Matt Venn 的指導，末段介紹收到晶片後的測試計畫。
+      en: The KIT recap identifies the February 7, 2026 workshop and instructor Matt Venn. Its closing paragraph discusses testing after delivery.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"KIT 芯片设计工作坊","zh-tw":"KIT 晶片設計工作坊", "en":"KIT chip design workshop"}
   aliases: ["KIT Chipdesign House", "Karlsruhe Institute of Technology"]
@@ -1982,7 +3769,7 @@
     zh: "卡尔斯鲁厄理工学院的 KIT Chipdesign House 为初学者安排 Tiny Tapeout 工作坊。"
     zh-tw: "卡爾斯魯厄理工學院的 KIT Chipdesign House 為初學者安排 Tiny Tapeout 工作坊。"
     en: "KIT Chipdesign House at Karlsruhe Institute of Technology scheduled a Tiny Tapeout workshop for beginners."
-  sources: ["kit-intro"]
+  sources: [kit-intro, kit-tt]
 
 - id: epfl-esl
   kind: "organization"
@@ -2015,6 +3802,25 @@
   sources: ["tt-orbit", "spasics-results"]
 
 - id: tiny-tpot
+  projectReview:
+    purpose: program
+    source: tiny-tpot-note
+    scope:
+      zh: tiny tpot 公告提供八个投稿赞助名额，未披露实际使用数量。
+      zh-tw: tiny tpot 公告提供八個投稿補助名額，未公布實際使用數量。
+      en: The tiny tpot announcement offered eight sponsored entries without reporting how many were used.
+    locator:
+      zh: 据原素材第 1360 行的作者自述摘要，@i2cjak 的公告把资助对象限定为需要投稿费用支持的设计者，并注明模拟和数字项目均可申请。
+      zh-tw: 依原始資料第 1360 行的貼文摘要，@i2cjak 的公告說明補助對象為需要投稿費用支援的設計者，類比與數位專案均可申請。
+      en: Post summary in archive line 1360. @i2cjak’s call invites analog and digital designers who need help covering the submission fee.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"tiny tpot 投稿赞助","zh-tw":"tiny tpot 投稿贊助", "en":"tiny tpot submission sponsorships"}
   aliases: ["American Embedded", "@i2cjak"]
@@ -2045,6 +3851,27 @@
   sources: ["zero-team", "zero-history", "zero-sc-note"]
 
 - id: openfasoc
+  projectReview:
+    purpose: tool
+    source: openfasoc-upstream
+    functions:
+      - role: eda
+        source: openfasoc-upstream
+      - role: analog
+        source: openfasoc-upstream
+    scope:
+      zh: 生成器使用可综合单元实现模拟电路，生成的版图需另查许可。
+      zh-tw: 產生器使用可合成元件實作類比電路，產生的佈局須另查授權。
+      en: The generators implement analog circuits with synthesizable cells. Resulting layouts need separate license checks.
+    locator:
+      zh: 项目说明中的生成器清单及 426c17025c 版 openfasoc/generators。
+      zh-tw: 專案說明中的產生器清單與 426c17025c 版 openfasoc/generators。
+      en: See the generator list and openfasoc/generators at 426c17025c.
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"OpenFASoC","zh-tw":"OpenFASoC", "en":"OpenFASoC"}
   aliases: ["Mehdi Saligane", "University of Michigan"]
@@ -2059,6 +3886,25 @@
       - { layer: tools, access: open, source: openfasoc-snapshot }
 
 - id: siliconcompiler
+  projectReview:
+    purpose: tool
+    source: sc-code
+    functions:
+      - role: eda
+        source: sc-code
+    scope:
+      zh: Python 工具编排芯片设计流程，各外部工具的许可需分别确认。
+      zh-tw: Python 工具協調晶片設計流程，外部工具須分別核對授權。
+      en: The Python package orchestrates chip design flows. External tools have their own terms.
+    locator:
+      zh: 仓库 Introduction 及 3794279ae1 版 siliconcompiler 软件包。
+      zh-tw: 儲存庫 Introduction 與 3794279ae1 版 siliconcompiler 套件。
+      en: See Introduction and the siliconcompiler package at 3794279ae1.
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"SiliconCompiler","zh-tw":"SiliconCompiler", "en":"SiliconCompiler"}
   aliases: ["Silicon Compiler"]
@@ -2163,6 +4009,28 @@
   sources: ["kinget-columbia"]
 
 - id: ufjf-pixel-study
+  projectReview:
+    purpose: study
+    source: ufjf-pixel
+    scope:
+      zh: 研究比较三晶体管有源像素的读出电路，观察器件选择和偏置条件如何影响线性输出范围。
+      zh-tw: 研究比較三電晶體主動式像素的讀出電路，觀察元件選擇與偏壓條件如何影響線性輸出範圍。
+      en: The study compares three-transistor active pixel readout circuits, testing how device choices and bias conditions affect the linear output range.
+    locator:
+      zh: 2024 年论文首页摘要说明 SKY130 器件和电压组合。资料未证明像素已制成芯片。
+      zh-tw: 2024 年論文首頁摘要說明 SKY130 元件與電壓組合。資料未證實像素已製成晶片。
+      en: The abstract on page one of the 2024 paper describes SKY130 device and voltage combinations. It does not establish fabrication.
+    functions:
+      - role: analog
+        source: ufjf-pixel
+    notApplicable:
+      - isa
+  disclosure:
+    version: UFJF · SKY130 · 2024
+    layers:
+      - layer: pdk
+        access: open
+        source: ufjf-pixel
   kind: "project"
   name: {"zh":"UFJF 三晶体管像素研究","zh-tw":"UFJF 三電晶體畫素研究", "en":"Three-transistor pixel research at UFJF"}
   aliases: ["Estêvão Coelho Teixeira", "3T-APS", "Estevao Teixeira"]
@@ -2173,6 +4041,25 @@
   sources: ["ufjf-pixel"]
 
 - id: umsa-bootcamp
+  projectReview:
+    purpose: course
+    source: p89c-umsa-program
+    scope:
+      zh: 玻利维亚 UMSA 训练营采用现场和在线教学，课程日程无法证明作品已投片。
+      zh-tw: 玻利維亞 UMSA 訓練營結合現場與線上教學，課程表無法證明作品已投片。
+      en: UMSA’s bootcamp in Bolivia offered in-person and online teaching. The schedule does not establish a tapeout.
+    locator:
+      zh: IEEE 活动页的 Fechas 和 Modalidad híbrida 两段列出 9 月四次课程及拉巴斯 K-Lab 教室。
+      zh-tw: IEEE 活動頁的 Fechas 與 Modalidad híbrida 兩段列出 9 月四次課程和拉巴斯 K-Lab 教室。
+      en: The Fechas and Modalidad híbrida entries in IEEE’s listing give four September sessions and the K-Lab venue in La Paz.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"玻利维亚芯片设计训练营","zh-tw":"玻利維亞晶片設計訓練營", "en":"Chip design bootcamp in Bolivia"}
   aliases: ["UMSA", "K-Lab Bolivia", "IEEE CASS UMSA"]
@@ -2180,7 +4067,7 @@
     zh: "IEEE CASS 和 IEEE NANO 的 UMSA 学生分会与 K-Lab Bolivia 合作组织了 Tiny Tapeout 训练营。"
     zh-tw: "IEEE CASS 和 IEEE NANO 的 UMSA 學生分會與 K-Lab Bolivia 合作組織了 Tiny Tapeout 訓練營。"
     en: "The IEEE CASS and IEEE NANO student chapters at UMSA worked with K-Lab Bolivia on a Tiny Tapeout bootcamp."
-  sources: ["bolivia-bootcamp"]
+  sources: [bolivia-bootcamp, p89c-umsa-program]
 
 - id: cubesat-team
   kind: "organization"
@@ -2203,6 +4090,25 @@
   sources: ["verilogeval-team", "verilogeval-update"]
 
 - id: down-underflow-conference
+  projectReview:
+    purpose: conference
+    source: underflow-schedule
+    scope:
+      zh: 悉尼首届 Down Underflow 将技术报告与设计工作坊分两天举行，会议本身不对应单一芯片。
+      zh-tw: 雪梨首屆 Down Underflow 分兩天舉辦技術報告與設計工作坊，會議本身不對應單一晶片。
+      en: The first Down Underflow in Sydney devoted separate days to talks and a workshop. The conference covers multiple projects.
+    locator:
+      zh: FOSSi 的 2026 年议程将 2 月 28 日列为会议日，3 月 1 日安排 Tiny Tapeout 工作坊。
+      zh-tw: FOSSi 的 2026 年議程將 2 月 28 日列為會議日，3 月 1 日安排 Tiny Tapeout 工作坊。
+      en: The 2026 FOSSi program lists the conference on February 28 and the Tiny Tapeout workshop on March 1.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"Down Underflow 会议","zh-tw":"Down Underflow 會議", "en":"Down Underflow conference"}
   aliases: ["Down Underflow", "FOSSi Sydney"]
@@ -2233,6 +4139,25 @@
   sources: ["librelane-authors", "auc-lab"]
 
 - id: opendb
+  projectReview:
+    purpose: tool
+    source: opendb-repo
+    functions:
+      - role: eda
+        source: opendb-repo
+    scope:
+      zh: 物理设计工具通过 OpenDB 共享设计数据。数据库软件的许可不决定导入设计的权利。
+      zh-tw: 實體設計工具透過 OpenDB 共用設計資料。資料庫軟體的授權不決定匯入設計的權利。
+      en: OpenDB shares data between physical design tools. Its software terms do not determine rights to imported designs.
+    locator:
+      zh: 仓库 Introduction 对数据库的定义及同仓库的 LICENSE。
+      zh-tw: 儲存庫 Introduction 對資料庫的定義與同一儲存庫的 LICENSE。
+      en: See Introduction in the repository README and the separate LICENSE file.
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"OpenDB 物理设计数据库","zh-tw":"OpenDB 實體設計資料庫", "en":"OpenDB physical design database"}
   aliases: ["OpenDB", "OpenROAD database"]
@@ -2244,6 +4169,25 @@
   sources: ["opendb-terms", "opendb-repo", "opendb-bsd-post"]
 
 - id: ecos-studio
+  projectReview:
+    purpose: tool
+    source: ecos-meetup
+    scope:
+      zh: ECOS Studio 组织芯片设计流程。公开演示覆盖 55 nm retroSoC 从 RTL 到版图的步骤，未明确 IDE 自身的许可。
+      zh-tw: ECOS Studio 整合晶片設計流程。公開示範涵蓋 55 nm retroSoC 從 RTL 到佈局的步驟，未說明 IDE 本身的授權條款。
+      en: ECOS Studio coordinates chip design flows. A 55 nm retroSoC demo shows the path from RTL to layout without establishing a license for the IDE.
+    locator:
+      zh: 深圳聚会回顾中，Biwei Xie 的报告介绍如何用 ECOS Studio 生成 55 nm retroSoC 的送制版图。
+      zh-tw: 深圳聚會回顧中，Biwei Xie 的報告介紹如何用 ECOS Studio 產生 55 nm retroSoC 的投片佈局。
+      en: The Shenzhen meetup report summarizes Biwei Xie’s talk on preparing the 55 nm retroSoC layout in ECOS Studio.
+    functions:
+      - role: eda
+        source: ecos-meetup
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"ECOS Studio","zh-tw":"ECOS Studio", "en":"ECOS Studio"}
   aliases: ["ICsprout 55nm"]
@@ -2254,6 +4198,25 @@
   sources: ["ecos-studio-intro-post", "ecos-meetup"]
 
 - id: tmrx
+  projectReview:
+    purpose: tool
+    source: p90b-tmrx
+    scope:
+      zh: TMRX 为 Yosys 中选定的逻辑添加三模冗余。仓库标明插件仍在开发，工具许可仅覆盖插件本身。
+      zh-tw: TMRX 為 Yosys 中選定的邏輯加入三重模組冗餘。儲存庫標示此外掛仍在開發，工具授權僅就外掛本身記錄。
+      en: TMRX adds triple modular redundancy to selected logic in Yosys. Its authors mark it as under development. The tool license entry covers the plugin.
+    locator:
+      zh: 438484b6b9 版 README 第 3–7 行说明状态和用途，第 29 行标明 Apache-2.0。src/tmrx.cc 第 3–9 行定义共享数据。
+      zh-tw: 438484b6b9 版 README 第 3–7 行說明狀態與用途，第 29 行標示 Apache-2.0。src/tmrx.cc 第 3–9 行定義共用資料。
+      en: At 438484b6b9, README lines 3–7 describe the status and purpose and line 29 names Apache-2.0. See src/tmrx.cc lines 3–9 for shared data.
+    functions:
+      - role: eda
+        source: p90b-tmrx
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: project
   name:
     zh: TMRX
@@ -2271,6 +4234,7 @@
     - tmrx-demo-post
     - tmrx-files-p8
     - tmrx-license-p8
+    - p90b-tmrx
   disclosure:
     version: Xelef2000/TMRX · 438484b6b9
     repository:
@@ -2321,6 +4285,30 @@
   sources: ["springer-layout"]
 
 - id: ecos-factory-ip
+  projectReview:
+    purpose: platform
+    source: ecos-results
+    scope:
+      zh: ECOS Factory 提供存储器和锁相环宏单元。T1、T2 上的锁相环通过测试，公开的接口模型未说明完整实现的复用许可。
+      zh-tw: ECOS Factory 提供記憶體和鎖相迴路巨集。T1、T2 的鎖相迴路通過測試，公開的介面模型未說明完整實作的重用授權。
+      en: ECOS Factory provides memory and PLL macros. Both the T1 and T2 PLLs passed the reported tests. The published interface models establish no reuse license for the full implementation.
+    locator:
+      zh: 首轮报告的 T1/T2 测试段和第 03 节列出波形与接口资料。815af244af 版 README 将 PLL_V02p2 的许可标为待定。
+      zh-tw: 首輪報告的 T1/T2 測試段落及第 03 節列出波形與介面資料。815af244af 版 README 將 PLL_V02p2 的授權標為待定。
+      en: See the T1/T2 tests and section 03 of the first-run report for waveforms and interfaces. The README at 815af244af lists the PLL_V02p2 license as undecided.
+    functions:
+      - role: ip
+        source: ecos-results
+      - role: analog
+        source: ecos-results
+    notApplicable:
+      - isa
+  disclosure:
+    version: ECOS T1 / T2 · ICS55 PLL tests · 2026-09
+    layers: []
+    silicon:
+      stage: validated
+      source: ecos-results
   kind: "project"
   name: {"zh":"ECOS Factory 宏单元库","zh-tw":"ECOS Factory 巨集元件庫", "en":"ECOS Factory macro library"}
   aliases: ["ECOS Factory", "ICsprout", "SRAM Compiler"]
@@ -2328,7 +4316,7 @@
     zh: "ECOS Factory 为 ICsprout 55 nm 设计提供存储器和锁相环等宏单元资料。"
     zh-tw: "ECOS Factory 為 ICsprout 55 nm 設計提供記憶體和鎖相迴路等巨集元件資料。"
     en: "ECOS Factory supplies memory, PLL and other macro resources for ICsprout 55 nm designs."
-  sources: ["ecos-results", "factory-sram-pll-post", "factory-ip-tools-post"]
+  sources: [ecos-results, factory-sram-pll-post, factory-ip-tools-post, p89c-ecos-pll]
 
 - id: chip-design-disclosure
   kind: "technology"
@@ -2341,6 +4329,18 @@
   sources: ["chip-openness-essay"]
 
 - id: jaramillo-test-design
+  projectReview:
+    purpose: design
+    source: mpw-register-2023
+    scope:
+      zh: OpenLane 名录将 1291 号测试设计归于 Uriel Jaramillo Toral，登记信息不足以确认设计文件的开放范围。
+      zh-tw: OpenLane 名錄將編號 1291 的測試設計列在 Uriel Jaramillo Toral 名下，登錄資料不足以確認設計檔的開放範圍。
+      en: The OpenLane directory credits Uriel Jaramillo Toral for test design 1291. Its listing does not establish access to the files.
+    locator:
+      zh: 设计名录快照 007b83e9 的 1291 号条目列出项目和作者。快照时间无法确定实际流片日。
+      zh-tw: 設計名錄快照 007b83e9 的第 1291 項列出專案與作者。快照時間無法確定實際投片日。
+      en: Entry 1291 in directory snapshot 007b83e9 names the project and author. The snapshot does not date a tapeout.
+    functions: []
   kind: "project"
   name: {"zh":"Uriel Jaramillo 的测试芯片项目","zh-tw":"Uriel Jaramillo 的測試晶片專案", "en":"Uriel Jaramillo’s test chip project"}
   aliases: ["crypto_aes128", "Project 1291"]
@@ -2348,9 +4348,30 @@
     zh: "OpenLane 多项目晶圆名录将编号 1291 的测试设计归于 Uriel Jaramillo Toral。"
     zh-tw: "OpenLane 多專案晶圓名錄將編號 1291 的測試設計歸於 Uriel Jaramillo Toral。"
     en: "The OpenLane MPW register credits Uriel Jaramillo Toral with test design 1291."
-  sources: ["mpw-ci-list"]
+  sources: [mpw-ci-list, mpw-register-2023]
 
 - id: klayoutclaw
+  projectReview:
+    purpose: tool
+    source: klayoutclaw-code
+    functions:
+      - role: eda
+        source: klayoutclaw-code
+      - role: ai
+        source: klayoutclaw-code
+    scope:
+      zh: 该插件把设计助手连接到 KLayout。工具层只覆盖插件代码。
+      zh-tw: 此外掛將設計助理連接至 KLayout。工具層僅涵蓋外掛程式碼。
+      en: The plugin connects an assistant to KLayout. The tool finding covers only the plugin code.
+    locator:
+      zh: 说明文档的 MCP Server 条目及 26d9c3d21c 版 plugin 目录。
+      zh-tw: 說明文件的 MCP Server 項目與 26d9c3d21c 版 plugin 目錄。
+      en: See the MCP Server entry and plugin directory at 26d9c3d21c.
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"KlayoutClaw","zh-tw":"KlayoutClaw", "en":"KlayoutClaw"}
   aliases: ["KLayout MCP"]
@@ -2365,6 +4386,45 @@
       - { layer: tools, access: open, source: klayoutclaw-snapshot }
 
 - id: tsumiki
+  projectReview:
+    purpose: tool
+    source: tsumiki-study
+    scope:
+      zh: TSUMIKI 把模拟版图意图编译为 GDS。工具与验证仅记录版图接口和几何检查程序，工艺层只覆盖 README 安装步骤中的 SKY130A。
+      zh-tw: TSUMIKI 將類比佈局意圖編譯成 GDS。工具與驗證僅記錄佈局介面和幾何檢查程式，製程層僅涵蓋 README 安裝步驟中的 SKY130A。
+      en: TSUMIKI compiles analog layout intent into GDS. The review covers the layout API and geometry checker. The PDK finding applies only to SKY130A in the README installation instructions.
+    locator:
+      zh: arXiv 2612.03056v1 摘要报告 155/164。项目页 v3.0 另列 152/164。代码依据为 208901a21c 版的 LayoutV2 类及 verifier/gds.py。
+      zh-tw: arXiv 2612.03056v1 摘要記載 155/164。專案頁 v3.0 另列 152/164。程式碼依據為 208901a21c 版的 LayoutV2 類別及 verifier/gds.py。
+      en: The abstract of arXiv 2612.03056v1 reports 155/164. The v3.0 project page lists 152/164 separately. The code references are LayoutV2 and verifier/gds.py at 208901a21c.
+    functions:
+      - role: ai
+        source: tsumiki-study
+      - role: eda
+        source: tsumiki-study
+      - role: analog
+        source: tsumiki-study
+    notApplicable:
+      - isa
+      - rtl
+  disclosure:
+    version: TSUMIKI · LayoutV2 and GDS checker · 208901a21c
+    layers:
+      - layer: tools
+        access: open
+        source: p89c-tsumiki-api
+      - layer: verification
+        access: open
+        source: p89c-tsumiki-gds
+      - layer: pdk
+        access: open
+        source: tsumiki-sky-89
+    repository:
+      name: Keio-CSG/tsumiki
+      revision: 208901a21cfc5fe50357c3208e33139b24e0b39c
+      source: p89c-tsumiki-api
+      license: Apache-2.0
+      licenseSource: p89c-tsumiki-license
   kind: "project"
   name: {"zh":"TSUMIKI","zh-tw":"TSUMIKI", "en":"TSUMIKI"}
   aliases: ["Kentaro Yoshioka"]
@@ -2372,9 +4432,29 @@
     zh: "TSUMIKI 用语言模型描述模拟版图意图，再由确定性的编译器和布线工具生成 GDS。"
     zh-tw: "TSUMIKI 用語言模型描述類比佈局意圖，再由確定性的編譯器和繞線工具生成 GDS。"
     en: "TSUMIKI uses a language model to describe analog layout intent and a deterministic compiler and router to produce GDS."
-  sources: ["tsumiki-study"]
+  sources: [tsumiki-study, ev82-tsumiki, p89c-tsumiki-api, p89c-tsumiki-gds, p89c-tsumiki-license, tsumiki-sky-89]
 
 - id: analog-design-bench
+  projectReview:
+    purpose: resource
+    source: analog-bench-report
+    scope:
+      zh: 这套题库评测 AI 的模拟电路设计能力。开放验证代码只指八选一多路选择器的 Python 脚本，题目和电路资料另按 CC BY-NC 4.0 授权。
+      zh-tw: 這套題庫評測 AI 設計類比電路的能力。開放的驗證程式碼僅指八選一多工器的 Python 指令碼，題目與電路資料另採 CC BY-NC 4.0 授權。
+      en: The benchmark evaluates AI on analog design. The open verification entry covers the 8-to-1 multiplexer’s Python checker. Tasks and circuit assets use CC BY-NC 4.0.
+    locator:
+      zh: MiniMax 报告介绍 50 道题。6c6e2c2ce8 版 tests/verify.py 第 78–99 行调用 ngspice，LICENSE 第 1、2 节区分 Apache-2.0 软件与题库内容。
+      zh-tw: MiniMax 報告說明 50 道題。6c6e2c2ce8 版 tests/verify.py 第 78–99 行呼叫 ngspice，LICENSE 第 1、2 節區分 Apache-2.0 軟體與題庫內容。
+      en: The MiniMax report describes 50 tasks. At 6c6e2c2ce8, tests/verify.py lines 78–99 invoke ngspice. Sections 1 and 2 of LICENSE separate Apache-2.0 software from benchmark content.
+    functions:
+      - role: analog
+        source: analog-bench-docs
+      - role: ai
+        source: analog-bench-report
+    notApplicable:
+      - isa
+      - rtl
+      - gds
   kind: project
   name:
     zh: Analog Design Bench
@@ -2447,6 +4527,25 @@
     layers: []
 
 - id: montebianco
+  projectReview:
+    purpose: study
+    source: montebianco-paper
+    scope:
+      zh: 作者使用语言模型将香山的一个 Chisel 配置转换为 SystemVerilog。生成代码和转换工具的许可待核。
+      zh-tw: 作者使用語言模型將香山的一項 Chisel 設定轉為 SystemVerilog。產生的程式碼與轉換工具授權待核。
+      en: The authors translated one XiangShan Chisel configuration into SystemVerilog using a language model. Licenses for the output and pipeline remain unconfirmed.
+    locator:
+      zh: 摘要首段指定昆明湖 MinimalConfig 和提交 8604d87ff，后段报告等价性检查。
+      zh-tw: 摘要首段指定昆明湖 MinimalConfig 與提交版本 8604d87ff，後段報告等價性檢查。
+      en: The abstract identifies Kunminghu MinimalConfig at 8604d87ff before reporting equivalence checks.
+    functions:
+      - role: hdl
+        source: montebianco-paper
+      - role: ai
+        source: montebianco-paper
+  disclosure:
+    version: MonteBianco · Kunminghu MinimalConfig 8604d87ff
+    layers: []
   kind: "project"
   name: {"zh":"MonteBianco","zh-tw":"MonteBianco", "en":"MonteBianco"}
   aliases: ["XiangShan Kunminghu", "Chisel", "SystemVerilog"]
@@ -2457,6 +4556,39 @@
   sources: ["montebianco-paper", "montebianco-share-post"]
 
 - id: beyonddrc
+  projectReview:
+    purpose: study
+    source: beyonddrc-paper
+    scope:
+      zh: BeyondDRC 将自动生成的模拟版图与人工参考版图比较。开放记录仅限评估软件，基准内容另有非商业条款。
+      zh-tw: BeyondDRC 比較自動產生的類比佈局與人工參考佈局。開放紀錄僅涵蓋評估軟體，評測內容另有非商業條款。
+      en: BeyondDRC compares generated analog layouts with human references. The open entry covers evaluation software. Benchmark content has separate noncommercial terms.
+    locator:
+      zh: 论文摘要说明 30 个电路和五项应力测试。39068d698f 版 evaluator.py 的 evaluate_stage2 执行评估，README 的 License 节区分软件和基准内容。
+      zh-tw: 論文摘要說明 30 個電路與五項應力測試。39068d698f 版 evaluator.py 的 evaluate_stage2 執行評估，README 的 License 一節區分軟體與評測內容。
+      en: The abstract describes 30 circuits and five stress tests. At 39068d698f, see evaluate_stage2 in evaluator.py and the separate terms under License in the README.
+    functions:
+      - role: ai
+        source: beyonddrc-paper
+      - role: analog
+        source: beyonddrc-paper
+      - role: eda
+        source: beyonddrc-paper
+    notApplicable:
+      - isa
+      - rtl
+  disclosure:
+    version: BeyondDRC · Stage 2 evaluator · 39068d698f
+    layers:
+      - layer: tools
+        access: open
+        source: p89c-drc-eval
+    repository:
+      name: LiixTT/BeyondDRC
+      revision: 39068d698f9b8a286a891b14699b3813052b5753
+      source: p89c-drc-eval
+      license: Apache-2.0 (software)
+      licenseSource: p89c-drc-terms
   kind: "project"
   name: {"zh":"BeyondDRC","zh-tw":"BeyondDRC", "en":"BeyondDRC"}
   aliases: ["SKY130A"]
@@ -2464,9 +4596,25 @@
     zh: "BeyondDRC 比较通过基础验证的自动生成版图与工程师绘制的参考版图。"
     zh-tw: "BeyondDRC 比較通過基礎驗證的自動產生佈局與工程師繪製的參考佈局。"
     en: "BeyondDRC compares automatically generated layouts that pass basic verification with reference layouts by engineers."
-  sources: ["beyonddrc-paper", "beyonddrc-study-post"]
+  sources: [beyonddrc-paper, beyonddrc-study-post, p89c-drc-eval, p89c-drc-terms]
 
 - id: rv328
+  projectReview:
+    purpose: design
+    source: rv328-preview-post
+    scope:
+      zh: 作者借助 Claude 设计 RV328 微控制器，32 引脚兼容性仍是设计目标。
+      zh-tw: 作者借助 Claude 設計 RV328 微控制器，32 支接腳的相容性仍是設計目標。
+      en: The author used Claude to design the RV328 microcontroller. Compatibility with the 32-pin layout remained a goal.
+    locator:
+      zh: 据原素材第 1859 行的作者自述摘要，Bobrow 在预览中点名 RISC-V 和 ATmega328PB，并说明当时尚无实物芯片可供测试。
+      zh-tw: 依原始資料第 1859 行的貼文摘要，Bobrow 在預覽中提及 RISC-V 和 ATmega328PB，並說明當時尚無實體晶片可供測試。
+      en: Post summary in archive line 1859. Bobrow’s preview names RISC-V and the ATmega328PB and states that no physical chip was available to test.
+    functions:
+      - role: ip
+        source: rv328-preview-post
+      - role: ai
+        source: rv328-preview-post
   kind: "project"
   name: {"zh":"RV328","zh-tw":"RV328", "en":"RV328"}
   aliases: ["Jonathan Bobrow"]
@@ -2477,6 +4625,37 @@
   sources: ["rv328-preview-post"]
 
 - id: int8-engine
+  projectReview:
+    purpose: design
+    source: p89c-int8-readme
+    scope:
+      zh: Chipotle 的 INT8 引擎有 FPGA 与 ASIC 两条实现流程。逐位一致的硬件测试来自 FPGA，开放层只核对 ASIC 文件。
+      zh-tw: Chipotle 的 INT8 引擎有 FPGA 與 ASIC 兩種實作。逐位元一致的硬體測試來自 FPGA，開放層只核對 ASIC 檔案。
+      en: Chipotle implements INT8 inference on FPGA and ASIC paths. The bit-exact hardware result concerns the FPGA. The disclosure covers ASIC files only.
+    locator:
+      zh: 85271859a3 版的 IHP 顶层与乘累加测试平台分别位于 asic/asic/rtl 和 asic。NOTICE 第 13–19 行说明 FPGA 子目录另用 Apache-2.0。
+      zh-tw: 85271859a3 版的 IHP 頂層與乘加測試平台分別位於 asic/asic/rtl 和 asic。NOTICE 第 13–19 行說明 FPGA 子目錄另採 Apache-2.0。
+      en: At 85271859a3, see the IHP top in asic/asic/rtl and the MAC testbench in asic. NOTICE lines 13–19 identify separate Apache-2.0 terms for the FPGA subtree.
+    functions:
+      - role: ip
+        source: p89c-int8-readme
+      - role: ai
+        source: p89c-int8-readme
+  disclosure:
+    version: Chipotle · ASIC RTL and MAC testbench · 85271859a3
+    layers:
+      - layer: rtl
+        access: open
+        source: p89c-int8-rtl
+      - layer: verification
+        access: open
+        source: p89c-int8-mac
+    repository:
+      name: pryzmatpl/chipotle
+      revision: 85271859a345813c19da08c282edaa2b5ec77aae
+      source: p89c-int8-rtl
+      license: GPL-3.0
+      licenseSource: p89c-int8-notice
   kind: "project"
   name: {"zh":"INT8 推理引擎的两种实现","zh-tw":"INT8 推理引擎的兩種實作", "en":"Two implementations of an INT8 inference engine"}
   aliases: ["IHP SG13G2", "FPGA"]
@@ -2484,7 +4663,7 @@
     zh: "项目介绍将同一推理引擎的 FPGA 板上运行结果与 ASIC 版图进度分开。"
     zh-tw: "專案介紹將同一推理引擎的 FPGA 板上執行結果與 ASIC 佈局進度分開。"
     en: "The project reports separate FPGA board results and ASIC layout progress for one inference engine."
-  sources: ["int8-lanes-post", "int8-second-note"]
+  sources: [int8-lanes-post, int8-second-note, p89c-int8-readme, p89c-int8-rtl, p89c-int8-mac, p89c-int8-notice]
 
 - id: layout-to-physics
   kind: "technology"
@@ -2497,6 +4676,48 @@
   sources: ["l2p-paper"]
 
 - id: vco-analog-agent
+  projectReview:
+    purpose: design
+    source: vco-adc-paper
+    scope:
+      zh: 这款 AI 辅助设计的模数转换器列入 TTSKY26e。数字 RTL 只覆盖抽取滤波器，论文的信噪失真比来自版图后仿真。
+      zh-tw: 這款 AI 輔助設計的類比數位轉換器列入 TTSKY26e。數位 RTL 僅涵蓋降採樣濾波器，論文的訊號對雜訊失真比來自佈局後模擬。
+      en: TTSKY26e lists the AI-assisted ADC. The RTL entry covers its digital decimator only. The paper reports SNDR from post-layout simulation.
+    locator:
+      zh: 第 774 项的 commit_id.json 指向 b3f02de6c7，核对 gds、digital 和 layout 三个目录以及根目录 LICENSE。论文摘要列出仿真条件。 TTSKY26e 的 config.yaml 指定 sky130A。
+      zh-tw: 第 774 項的 commit_id.json 指向 b3f02de6c7，核對 gds、digital 與 layout 三個目錄及根目錄 LICENSE。論文摘要列出模擬條件。 TTSKY26e 的 config.yaml 指定 sky130A。
+      en: Entry 774 is pinned to b3f02de6c7 in commit_id.json. See gds, digital, layout and the root LICENSE. The paper abstract states the simulation conditions. TTSKY26e selects sky130A in config.yaml.
+    functions:
+      - role: ai
+        source: vco-adc-paper
+      - role: analog
+        source: vco-adc-paper
+    notApplicable:
+      - isa
+  disclosure:
+    version: VCO ADC · TTSKY26e 774 · b3f02de6c7
+    layers:
+      - layer: rtl
+        access: open
+        source: p89c-vco-rtl
+      - layer: tools
+        access: open
+        source: p89c-vco-gen
+      - layer: gds
+        access: open
+        source: p89c-vco-gds
+      - layer: pdk
+        access: open
+        source: sky-preview
+    repository:
+      name: Arcadia-1/tt-vco-adc
+      revision: b3f02de6c7a6575a045ffb84ed7c7efb1c99e21e
+      source: p89c-vco-gds
+      license: Apache-2.0
+      licenseSource: p89c-vco-license
+    silicon:
+      stage: submitted
+      source: p89c-vco-entry
   kind: "project"
   name: {"zh":"AI 辅助设计的压控振荡器模数转换器","zh-tw":"AI 輔助設計的壓控振盪器類比數位轉換器", "en":"AI-assisted VCO analog-to-digital converter"}
   aliases: ["VCO ADC", "Zhishuai Zhang"]
@@ -2504,7 +4725,7 @@
     zh: "Zhishuai Zhang 介绍了一款使用开放工具和多个模型设计的 130 nm 模数转换器。"
     zh-tw: "Zhishuai Zhang 介紹了一款使用開放工具和多個模型設計的 130 nm 類比數位轉換器。"
     en: "Zhishuai Zhang describes a 130 nm analog-to-digital converter designed with open tools and multiple models."
-  sources: ["vco-adc-paper", "agent-adc-report-post"]
+  sources: [vco-adc-paper, agent-adc-report-post, p89c-vco-pin, p89c-vco-entry, p89c-vco-rtl, p89c-vco-gen, p89c-vco-gds, p89c-vco-license, ttsky26e-pdk-config, sky-preview]
 
 - id: kolos-koblasz
   kind: "person"
@@ -2517,6 +4738,20 @@
   sources: ["tt07-gilbert", "sdr-hackaday", "gilbert-design"]
 
 - id: openrisc
+  projectReview:
+    purpose: design
+    source: or1k-site
+    scope:
+      zh: OpenRISC 1000 定义开放的处理器指令集。OR1200 和 mor1kx 各有实现，指令集的开放记录不涵盖这些实现的许可。
+      zh-tw: OpenRISC 1000 定義開放的處理器指令集。OR1200 與 mor1kx 各有實作，指令集的開放紀錄不涵蓋這些實作的授權。
+      en: OpenRISC 1000 defines an open processor instruction set. OR1200 and mor1kx are separate implementations whose licenses fall outside the ISA record.
+    locator:
+      zh: 项目概览开头列出指令集和处理器实现。Processor cores 一节分别介绍 OR1200 和 mor1kx。
+      zh-tw: 專案概覽開頭列出指令集與處理器實作。Processor cores 一節分別介紹 OR1200 與 mor1kx。
+      en: The Project Overview lists the ISA and implementations separately. Processor cores describes OR1200 and mor1kx.
+    functions:
+      - role: ip
+        source: or1k-site
   name:
     zh: OpenRISC
     zh-tw: "OpenRISC"
@@ -2543,6 +4778,20 @@
     - or1k-manual
 
 - id: opensparc
+  projectReview:
+    purpose: design
+    source: sparc-t1
+    functions:
+      - role: ip
+        source: sparc-t1
+    scope:
+      zh: 处理器 RTL 的开放记录限定为 T1。各源文件及二进制程序的许可有别。
+      zh-tw: 處理器 RTL 的開放紀錄限於 T1。原始碼與二進位程式的授權條款各異。
+      en: The processor RTL finding covers T1. Source components and binary programs have different terms.
+    locator:
+      zh: Oracle 的 T1 页面列出 Verilog RTL 和各类组件的许可。
+      zh-tw: Oracle 的 T1 頁面列出 Verilog RTL 與各類元件的授權。
+      en: See the Verilog RTL entry and licensing section on Oracle’s T1 page.
   name:
     zh: OpenSPARC
     zh-tw: "OpenSPARC"

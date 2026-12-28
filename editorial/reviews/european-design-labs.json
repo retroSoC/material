@@ -1,17 +1,17 @@
 {
   "batch": "european-design-labs",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "59e76ed67964ff2d0bebf057241e9cac1f122a7d3cbeb848a4e606aa58f14728",
-    "zh": "f81de8450ea82723feaeb66e23af17f528a82f38ca36eb0ea78ca0fd716e0ca7",
-    "en": "b47fd14f3730b067d5e7c4691a6e9943a8407fd734a5ca4962b07d8d76d8d75a",
+    "facts": "72de2a9901fada5e53aff3b18dc34118158f6d7b5e1de0a43cb7d8a42f9810ff",
+    "zh": "192e70c75b25449c960cd5e17c382acdf117d262d684b952bad0fe929d5de572",
+    "en": "4e2aae43f72c165a5121d6d51923081ba6d8897c34bd53b2591848e9be7f8acd",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "18cb320c553e656b3be49e47c5a2d3698e016497ffc22f2f48f5630aa0c54090"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "aefeba34249d20de3b291d33dcff863c3e3008d8d351fc0fd7146f409add25f7"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.853Z",
+  "reviewedAt": "2026-12-28T14:13:29.797Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-xschem",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xschem-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-coriolis-notices",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-hurricane-cell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "xschem-snapshot",
       "original": true,
@@ -175,5 +199,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，european-design-labs 校样 e599067d36c8，界面 29605738a038。本批次涉及 8 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 25 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 52b5eb05e42c。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

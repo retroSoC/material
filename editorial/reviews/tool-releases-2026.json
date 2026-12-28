@@ -1,17 +1,17 @@
 {
   "batch": "tool-releases-2026",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "2320a380201b0a02e6b13c9178d4586636e9f40f8e6b4272f3b523fb5b5f83d7",
-    "zh": "c30bc19764ff5e8511d3ac893da3512a120e4c94acdec91c0653608535369a8f",
-    "en": "dd9f145843576cfa06ac83aa8c2bf8be2fb74299a3bcc5b36a241db987b5cb5c",
+    "facts": "4485f2b19498958ca66946830dbd8529a93756579be1635ccfb2c8192b10dc54",
+    "zh": "96e4b6d337a4f8eb689239d6afabae0f13c0fdf213b095c344659851ada45c41",
+    "en": "037a4e80bc76b4141bb2f179c2b43f3d6a5d7541a44a42d57f7e6e74469f915e",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "9ec0a0a5d178aded3ab1bdae994f377cb3bd534b48d490849a27bebd14409b07"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "09bc1a84488c22d1728ed16d9c074af7498331023ac5d1986932388f2e4a131a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.135Z",
+  "reviewedAt": "2026-12-28T14:13:30.504Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,120 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-tmrx",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-december",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-iic-shell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-cli",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-notebook",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83-trit",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-check",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-verilator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openram",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83a-foundation",
       "original": true,
@@ -415,5 +529,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，tool-releases-2026 校样 b5ffe7cf1989，界面 29605738a038。本批次涉及 32 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 65 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 2f07a1557b5a。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

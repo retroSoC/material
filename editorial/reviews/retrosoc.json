@@ -1,17 +1,17 @@
 {
   "batch": "retrosoc",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "b5490bad74b6601a79707b0ca0b2cd81fdc8119302e95bd6a25b51e816671db8",
-    "zh": "c53b8bf184ec6441621d7f54d06adeb3a8e4f8c7c2c9c89d11f4d395dfcbb50b",
-    "en": "72d386a574f5ed15f0c06df20e29c3b14748d29928a89e88371b955b6af89f26",
+    "facts": "ba3da55171753b9a6e9dc3aa3af6375b1adcae8561e8bef1a6f5f46919580886",
+    "zh": "76283dcc75f7d8b2a139e01fcd3b17eab65e96890599cd74233bc6172957d214",
+    "en": "4f6add8127357a76c7e1dd80843c158b1bf1d49ff596cf6f2da636516ef6b750",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "1c50f6b82e5bb8a6d6a4d2d879e34488bf4bfcdb529d35f987b8acf83455e0e0"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "cc8815c89528873be822b76cc9a06a324adc00cd3a8df0b079801590e2c7babc"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.127Z",
+  "reviewedAt": "2026-12-28T14:13:27.608Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-retrosoc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "tt10-post",
       "original": true,
@@ -49,5 +55,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，retrosoc 校样 15475286909b，界面 29605738a038。批次正文未改，共用术语及界面更新。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 4 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 3aff64273d15。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

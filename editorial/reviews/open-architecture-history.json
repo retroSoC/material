@@ -1,17 +1,17 @@
 {
   "batch": "open-architecture-history",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "995d092b96eed5abe5281b81a12bed30ecf5583a44ba5dfe5d1366c78cc8a87b",
-    "zh": "95310931151f30b9fe581a9b1510c1ba2b49e241a246981e1b30a39aef25200b",
-    "en": "e8cb058e82ada13bc37c25ea6147ad6e46eb547776e497696c192ae81bcae7af",
+    "facts": "add0509d84918b91cf05bc7a7844326b0fa2e4b178a8b11926f2244558f8b867",
+    "zh": "13bea1566e00395e52f9426703d80d9f8e27749821825f6a135e484e0e9ba98f",
+    "en": "a4e6e5c306a853b1730cc8efaeff3274c86f275f7d2baef7c6201486fad4d58f",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "37dece5e77ae4ac6b93e78c2ce4dcbed434d441bce0c5bc76e19c2ee4d075545"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "4692d5353704ad254d0a3a71fd4cc895312acb2f5d188ec0dc3d3e9c2ef0e9d2"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.770Z",
+  "reviewedAt": "2026-12-28T14:13:31.981Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-ieda-v1",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-tampere-course-fi",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-ehsm",
       "original": true,
@@ -181,5 +193,5 @@
       "identityEvidence": "https://x.com/WGOV"
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，open-architecture-history 校样 478cb4039bf7，界面 29605738a038。本批次涉及 8 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 26 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 6a652e34ad1d。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

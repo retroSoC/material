@@ -1,17 +1,17 @@
 {
   "batch": "asian-design-teams",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "60b6d0a7548c6d723be31113e087c79c32384d69f35560b7b2babc2bb1fe0a85",
-    "zh": "841529753f4abe8f65d6004f8f21df3eae78d2e7bb4576ce72fa5170538d4f7e",
-    "en": "5f99a615396a4ae8f62d31b5dd5f5df25d37dbd141076d6155359755b7916eec",
+    "facts": "6916b4b7964dc432f939f730c5a8cf42f6ac45b50463cdd6b4f664a60219e641",
+    "zh": "c69275dd75c09e878b42f3d83dcffbd5342aafaaad12410fc659859257a6089c",
+    "en": "a6f58bbf539dfea15942eccea1d4ca475c7c1401182df4c7ff3d60d20c00fcc5",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "78a1c219b48f151f0bfe7b393b17578d368e71dee26d8f746f7e1194620b2cc3"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "4d531ef34d1b189e02968059d923756c9f69105c58f8407107b90797b4542806"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.556Z",
+  "reviewedAt": "2026-12-28T14:13:29.639Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,72 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-verilator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "riscv-isa-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xiangshan-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-dreamplace-placer",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-dreamplace-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ac-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-test",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-iitd-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26a-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "gf180-announcement",
       "original": true,
@@ -241,5 +307,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 e184f172a6ee。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 f28b719a6f6a。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

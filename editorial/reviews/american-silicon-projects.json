@@ -1,17 +1,17 @@
 {
   "batch": "american-silicon-projects",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "34d21c10e09b00f45a933fe03735875331542f7d7994aced7cbc100b770502af",
-    "zh": "5983df46a3bd6750e39a0a8429d4b6f4c341975d9f1d332ec986c01f15818113",
-    "en": "1f2bd7ab6531353a4540d6fcfeb71b11291a9013d1d679240931095791b4ce41",
+    "facts": "0d08a2f7e46f03965b0a7b02c2afae24bd499599e1b5efbfcb16732d2367a524",
+    "zh": "6f8fbf901d8c5d253e861c15805cd3ece793e5b30229f5a7c66afd9fedeada18",
+    "en": "f3db5cb76e102194680e5d0d54aa76f2923c3aaabb8b2e0383d9433499d42464",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "23c8b4008ead1f67f9e54ef6e1a0792a07479833bc312bd4bb61197f94d07404"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "5ef54f70d74bdf71d145d56a1c95d119ee4b8601f5e7e627df9bbfca38d4a99a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.918Z",
+  "reviewedAt": "2026-12-28T14:13:29.959Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "openfasoc-snapshot",
       "original": true,
@@ -241,5 +247,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，american-silicon-projects 校样 9bb6efb320cb，界面 29605738a038。本批次涉及 4 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 36 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 53417ee81ad9。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

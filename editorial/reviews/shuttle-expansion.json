@@ -1,17 +1,17 @@
 {
   "batch": "shuttle-expansion",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "a76ed582998d5aa6f590c6b60b96271e6f383d03c566fc28f1cba6fc6ddbdd9a",
-    "zh": "a749fb0257159d127ec69a59b14ddb04c6c9bc9ab21e450d0d059eb23de99152",
-    "en": "6b01be1b7dfb87d74d4cd8268a73141e7dace4483f3351b8225d381dd8d0ebe6",
+    "facts": "3862a7dec123c34ac97c3a7ae6d70536e0011466a0dea4afc930ac64d4a8fe92",
+    "zh": "7e4cbdf0dcc1bf52fb503a953bdb544222b3c6d1bdd663d990185c2ebd20891f",
+    "en": "70a833106688fd0e60608eb51cae3aefe03c08cfb88f0f088e8259442bb643cd",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "aea5de4d49929704f593b766e5523a221d6119cc69779d829f3e8c91542feb8b"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "f0e438867b7477b117b1d3c5da201bda431420c7ad251846d30ebb037c854d4e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.109Z",
+  "reviewedAt": "2026-12-28T14:13:28.563Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,36 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "tinyqv-039-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tinyqv-039-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tinyqv-039-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p10a-wafer-kit",
       "original": true,
@@ -205,5 +235,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 454590c034b6。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 fc9e6226d054。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

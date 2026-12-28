@@ -7,7 +7,8 @@ test('repository terms and project roles lead to their own evidence',async({page
   await expect(source).toHaveAttribute('href',/707d40eeca.*mgmt_core_wrapper.sv/);
   await expect(page.locator('.disclosure')).toContainText('MulanPSL-2.0');
   await expect(page.locator('.disclosure')).toContainText('投稿意向');
-  await expect(page.locator('[data-function-source]')).toHaveCount(1);
+  await page.locator('[data-tag-source=soc]').click();
+  await expect(page.locator('li:target .source-link')).toHaveAttribute('href',/^https:\/\//);
   await page.goto('en/wiki/cocotb/');
   await expect(page.locator('[data-maintainers]')).toContainText('Hemperek');
   await page.goto('zh/wiki/openram/');

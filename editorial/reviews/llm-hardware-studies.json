@@ -1,17 +1,17 @@
 {
   "batch": "llm-hardware-studies",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "51fd596c8954fda332fc8d468211ad5c0518e0e30bad5da46537fa4e906af102",
-    "zh": "063e0f89f514d612ff625604ded5a2480f5d6410c4f3ab216ab7aec3fbffbb82",
-    "en": "ef0c70673e0f039a87031ccc4896dd62e525956ef746da76e5cc83f523176428",
+    "facts": "73d8847cdf0cd702e7b195278468d72ff49ecbd5d66db9e022ece073b4dcd353",
+    "zh": "ec462c9df6de85d188fb116cc173cb19f64f4545197540f4eada8bb5699c0a96",
+    "en": "064e8351a275e446572a733d08eb943f58f1601c7ded7dc29576fe049e834649",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "8a216d397f50a80bb0e848916c082a2d331016106f345037b41078300f906b36"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "fe39cb76068c79d0bc4f2db96d0bc961e790d74cdc2058397c3a3d1131caf578"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.351Z",
+  "reviewedAt": "2026-12-28T14:13:28.980Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,48 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-qt-model",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-qt-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-accu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-tb",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-chateda-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-autochip-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p10b-chipnemo-v1",
       "original": true,
@@ -163,5 +205,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 0c4f9a16b8ee。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 6fa1513464cf。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

@@ -1,17 +1,17 @@
 {
   "batch": "physical-design",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "cad37e70edce74d4af067b4e34dc2e2ff9661d7a9c0477f96c11096276cfaeaf",
-    "zh": "039714988d5a4c4e8d4ac8f77b78c57e7f84af0a213036bc96c684a325fb0ec4",
-    "en": "744c54f358e8dae8b57d975b727579b4094a4c34aa2acc70cb0ac85fcb6cd71d",
+    "facts": "c4e7b5f722d9631623776d86b914d3f65fdbbe8ed9131a10ed378c2847bb41ec",
+    "zh": "bbecf264d6b3265d68b24e22d2874c15c955b95edc5c28056fee7a5f0a053884",
+    "en": "18853ffe5f10c694d1b4a2c050d31b46d721646cb96ad1d181a94bdb92fc891f",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "6df4e573d7214d14c3777ee12050f39778149537a6f6f8a4f4f9a60d3693c346"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "712344d5db01e7bf5191c369899a4c97d7a0fef94fa6c852d1ecc750dd449f8c"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.196Z",
+  "reviewedAt": "2026-12-28T14:13:27.962Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -25,6 +25,12 @@
   },
   "evidence": [
     {
+      "id": "p90a-ieda-v1",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
       "id": "ieda-preprint",
       "original": true,
       "identity": false,
@@ -37,5 +43,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，physical-design 校样 76a2fc46e3b4，界面 29605738a038。本批次涉及 5 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 2 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 c64c457a3c24。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

@@ -1,17 +1,17 @@
 {
   "batch": "design-flow-reports",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "fe9af92c81f8e4b009c4112aaa46f9d955b7f31cfaad5c00c6db67df357a8ced",
-    "zh": "958dd2f5b3b204997f770dba10e1dfc017ffdbf1e71e1dd1cd24d9e79ab006c8",
-    "en": "8647e24c6681fdd077b1c1939010259116131bf346b4832b49fe203dc8938f64",
+    "facts": "085992cab71eea5b35eb1f1c55b0ba1a312b33c2ad9be30a3eb479691ee761e5",
+    "zh": "c297393f87cf8bf20ba646a6c95bd658d89759fbf4efbe73dc1d856871a5500e",
+    "en": "8bec7014ed377b0109f4fd30467f5bb20413e4e9197494c04489dc00a488e5e1",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "0b4850230158a940cde5026a649c53fbdef14ff561202164974f791c40e05d06"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "b52981c32cdbe1d90bc1946e1ce3dec2c1eefcdda75e9156c3864ebe096489ce"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.044Z",
+  "reviewedAt": "2026-12-28T14:13:30.329Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,54 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xschem",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xschem-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openram",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "iic-december",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-iic-shell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-dac",
       "original": true,
@@ -307,5 +355,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，design-flow-reports 校样 7d355d53cac6，界面 29605738a038。本批次涉及 22 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 47 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 264edac94006。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

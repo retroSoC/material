@@ -1,17 +1,17 @@
 {
   "batch": "asian-contributors",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "c0dd625707cf62590987585c87ea22456fa4830d1eed2530a6ce5db7de8b4de4",
-    "zh": "37ab29e21c87dc80749d5d0a9272b0914a903f74f8a4ab1748a998c02bbc5336",
-    "en": "42171bb6fda8688b0c5749cd46d6436948e7efb4d4f9f4a50900b2d7e1015b76",
+    "facts": "4c3eddd360e22be95baff75b80b89f2467a07cff0197486a9c4e40f0ae6016d3",
+    "zh": "45e555d73fff01e0b409a4f2807828d3776e8f77d00ebe4128069bd9589ad152",
+    "en": "01982b0b0e2e5eaf67186df3712aeaf3c430504381b24c9640c1aaf1fc30698f",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "3f5c2c350b8d3791351fe1d92e586b091be03b73ad6c6ecd84e790f118f1dcab"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "7bcbffca2970cf8a59182afc12480fa01a08e3193a3c9961ce72cc526eac4287"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.763Z",
+  "reviewedAt": "2026-12-28T14:13:29.544Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,84 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-trit-notebook",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83-trit",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-check",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-trit-notice",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-blueqat-cmos",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-scl-download",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "scl-open-12",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ieda-v1",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-accu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-tb",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-chateda-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "miao-profile",
       "original": true,
@@ -175,5 +253,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，asian-contributors 校样 c4e341c95bbc，界面 29605738a038。本批次涉及 9 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 25 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 204e48625f7d。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

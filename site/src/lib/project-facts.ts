@@ -10,6 +10,9 @@ export const purposeNames={
   conference:{zh:'会议','zh-tw':'研討會',en:'Conference'},
   model:{zh:'研究模型','zh-tw':'研究模型',en:'Research model'},
   batch:{zh:'流片批次','zh-tw':'投片批次',en:'Shuttle run'},
+  program:{zh:'项目与社群计划','zh-tw':'專案與社群計畫',en:'Community program'},
+  study:{zh:'研究实验','zh-tw':'研究實驗',en:'Research study'},
+  resource:{zh:'资料与评测集','zh-tw':'資料與評測集',en:'Resources'},
   'predictive-pdk':{zh:'预测性工艺套件','zh-tw':'預測性製程套件',en:'Predictive PDK'},
 } satisfies Record<Review['purpose'],Record<Language,string>>;
 export const accessOptions={

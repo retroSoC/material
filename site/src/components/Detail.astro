@@ -15,6 +15,7 @@ import Section from './Section.astro';
 import Profile from './Profile.astro';
 import Disclosure from './Disclosure.astro';
 import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
+import {placeIndex,geography,geoLabels} from '../lib/places';
 import {eventPlaces} from '../lib/records';
 import Icon from './Icon';
 import Correction from './Correction.astro';
@@ -31,6 +32,7 @@ const event = events.find(row => row.id === id);
 const report = reports.find(row => row.id === id);
 const selected = event ? [event] : report ? relatedEvents(report) : forEntity(id);
 const projects = archive.entities.filter(p => p.id!==id && selected.some(e => participants(e).includes(p.id)));
+const geoGroup=event&&geography(event,placeIndex(archive)).geo;
 const places=event ? eventPlaces(event) : [];
 const scheduled=(event?.placeLinks??[]).filter(l=>l.status==='planned');
 const related=relatedReports(selected);
@@ -102,6 +104,7 @@ const Content = story && (await render(story)).Content;
         {event.topics?.map(topic=><a href={href(lang,'timeline')+'?topic='+topic}>{topicNames[topic][lang]}</a>)}
       </div>}
       {event?.placeReview && <aside class="notice" data-place-note>
+        {geoGroup && <a href={href(lang,'atlas')+'?geo='+geoGroup+'#atlas-'+event.id}>{geoLabels[geoGroup][lang]} ↗</a>}{' '}
         {event.placeReview.note[lang]}{' '}
         <span>{zh?'地点依据':'Location evidence'} {placeEvidence.map((sid,i)=>
           <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>

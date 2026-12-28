@@ -58,8 +58,15 @@ export function readOffer(params:URLSearchParams, projects:string[], topics:stri
 }
 
 export function followRequest(params:URLSearchParams,projects:string[],topics:string[],
-  entities:string[],targets:string[]):Rule|null|undefined {
+  entities:string[],targets:string[],regions:string[]=[]):Rule|null|undefined {
   try {
+    if(params.has('placeRole')||params.has('region')) {
+      const region=params.get('region')!;
+      const placeRole=params.get('placeRole')??'';
+      if(!regions.includes(region)||params.getAll('region').length!==1||params.getAll('placeRole').length>1
+        || params.has('placeRole')&&!placeRole || [...params.keys()].some(k=>!['region','placeRole'].includes(k)))return null;
+      return parseRules([{region,placeRole}])[0];
+    }
     if (params.has('uses')) {
       if (params.size!==1) return null;
       const ids=params.get('uses')!.split(',');

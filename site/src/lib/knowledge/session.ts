@@ -21,7 +21,11 @@ export function buildEngine({data,delta,kits,subjects}:Verified) {
     if (!q || q.length>240) throw Error('Invalid question length');
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
-    if (result.subject) {
+    const event=result.claims[0] && db.events.get(result.claims[0].id);
+    if(event && /^(?:locations? for|location evidence for|地点证据|地点|venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s/i.test(q)){
+      const params=new URLSearchParams({geo:db.geo(event).geo});
+      links.push({kind:'selection',path:href(lang,'atlas')+'?'+params+'#atlas-'+event.id,label:lang==='zh'?'在地图核对':'Check in Atlas'});
+    } else if (result.subject) {
       const p=new URLSearchParams(result.subject).toString();
       links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang==='zh'?'查看全部事件':'View events'},
         {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang==='zh'?'此对象和关系':'This entry and role'});
@@ -45,7 +49,9 @@ export function buildEngine({data,delta,kits,subjects}:Verified) {
         : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
       const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang==='zh'?' · 投稿指标':' · Submissions'):
         title(entry,lang);
-      return {...c,links:i===0?links:[],path:recordPath(c.id,lang),date,group:entry.group,name};
+      const path=entry.group==='geography' && event
+        ? href(lang,'events/'+event.id)+'#'+c.evidence[0].id : recordPath(c.id,lang);
+      return {...c,links:i===0?links:[],path,date,group:entry.group,name};
     })};
   }
   return {ask};

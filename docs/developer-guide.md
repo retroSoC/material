@@ -135,3 +135,10 @@ Strict readers should load the updated schema for optional repository and mainta
 第 89 版为单个样品的进度增加可选字段 `sample`。严格读取器应同步 Schema。仓库快照版本和硅进度版本分别返回，不能将本次代码提交当成旧批次所用版本。
 
 The optional progress field `sample` narrows a stage to a named sample. Keep the separate repository revision and silicon scope distinct. Refresh strict readers before loading this edition.
+
+
+## 地理证据与地区订阅 · Geography and regional feeds
+
+[新版查询与验收示例](phase9-acceptance.md)涵盖 `geo`、`region`、`placeRole`、`locations.json` 及按地区订阅。静态索引包含全部事件和带来源的地点关联。
+
+[Geography examples](phase9-acceptance.md#english-query-examples) cover event evidence, region and role filters, the new versioned location index and the regional feeds. Read the current edition before resolving a link.

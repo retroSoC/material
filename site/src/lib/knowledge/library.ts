@@ -1,4 +1,4 @@
-import {eventRegions,documentedPlaces} from '../places';
+import {geography, eventRegions,documentedPlaces} from '../places';
 import type { SubjectRows } from '../subject-file';
 import type { Scope } from '../subjects';
 import { roleMatch } from '../functions';
@@ -13,7 +13,7 @@ type Row = Archive[Group][number];
 export type Entry = { group: Group; row: Row };
 export type Filters = {
   entity?:string; scope?:Scope; roles?:string[]; kind?:Archive['entities'][number]['kind'];
-  project?:string; year?:string; yearBasis?:YearBasis; region?:string; source?:string;
+  project?:string; year?:string; yearBasis?:YearBasis; region?:string; placeRole?:string; geo?:string; source?:string;
   status?:Archive['tapeouts'][number]['status']; topic?:string; milestone?:boolean;
 };
 export type Snapshot = Published & { wiki: Record<string, Record<Language,string>> };
@@ -63,6 +63,7 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     return { from, to, counts: Object.fromEntries(kinds.map((k) => [k, delta[k].length])),
       total: rows.length, items: rows.slice(offset, offset + limit) };
   }
+  const geo = (e:Milestone)=>geography(e,places);
   const regions = (e: Milestone) => eventRegions(e,places);
   const locations = (e: Milestone) => documentedPlaces(e,places);
   function matches({ row }: Entry, f: Filters) {
@@ -73,17 +74,23 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
       if (f.roles && (!directory || !roleMatch(directory.get(row.id)?.roles??[],f.roles.join(',')))) return false;
     }
     if (f.source && !sourceIds(row).includes(f.source)) return false;
-    const extra = f.topic || f.milestone || f.entity;
+    const extra = f.topic || f.milestone || f.entity || f.geo || f.placeRole;
     if (!extra && !f.year && !f.region && !f.project && !f.status) return true;
     if (!extra && !f.year && !f.region && !f.project && f.status) {
       if ('status' in row) return row.status === f.status;
       if ('measure' in row) return runs.get(row.shuttle)?.status === f.status;
     }
-    if ('aliases' in row) return !extra && row.id === f.project && !f.year && !f.region && !f.status;
+    if ('aliases' in row) {
+      if(f.region||f.geo||f.placeRole) return data.events.some(e=>
+        (e.entity===row.id || e.related?.includes(row.id)) &&
+        matchesEvent(eventFacet(e,regions(e),undefined,geo(e)),'event',f) &&
+        (!f.status || !!e.shuttle && runs.get(e.shuttle)?.status===f.status));
+      return !extra && row.id === f.project && !f.year && !f.status;
+    }
     const associated = 'on' in row ? [row] : 'events' in row ? row.events.map((id) => events.get(id)!) : [];
     const isNews = 'events' in row;
     const published = isNews ? sources.get(row.source)?.published?.slice(0,4) ?? 'undated' : undefined;
-    return associated.some(e => matchesEvent(eventFacet(e,regions(e),published),
+    return associated.some(e => matchesEvent(eventFacet(e,regions(e),published,geo(e)),
       isNews ? f.yearBasis ?? 'event' : 'event', f) &&
       (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status)));
   }
@@ -100,6 +107,6 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     });
   }
   const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
-  return { revision, data, entries, events, runs, regions, locations, record, evidence, compare, matches, trail, configurations, directory, ...query };
+  return { revision, data, entries, events, runs, geo, regions, locations, record, evidence, compare, matches, trail, configurations, directory, ...query };
 }
 export type Library = ReturnType<typeof knowledge>;

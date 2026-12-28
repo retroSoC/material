@@ -1,16 +1,16 @@
 {
   "batch": "design-flow-reports",
-  "base": 88,
+  "base": 94,
   "versions": {
-    "facts": "fafd2d11c1825ae3a0582b5a97291499fafa6f4b1c67f18d1e22d758ffc32b3d",
-    "zh": "6fc486f08cac45d9c2e411c16d54922aafb76c2fdfbb0969dd4aa71889e1af9b",
-    "en": "fd1853a5856e858d8df5591255fbc2cc9b5ef8519a761f9b26407223d1b48349",
+    "facts": "fe9af92c81f8e4b009c4112aaa46f9d955b7f31cfaad5c00c6db67df357a8ced",
+    "zh": "958dd2f5b3b204997f770dba10e1dfc017ffdbf1e71e1dd1cd24d9e79ab006c8",
+    "en": "8647e24c6681fdd077b1c1939010259116131bf346b4832b49fe203dc8938f64",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:19.528Z",
+  "reviewedAt": "2026-12-28T05:29:41.642Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83b-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "waterloo-meeting",
       "original": true,
@@ -299,5 +305,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-03、81-05、81-06、81-09、82-01、82-02、82-04、82-05、82-06、82-07、82-10 · 校样 623b50bf4394。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-02、83-03 · 校样 4e108541078f。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

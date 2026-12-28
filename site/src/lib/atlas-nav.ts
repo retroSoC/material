@@ -1,10 +1,11 @@
 import type { Language } from '../../../schemas/archive';
 import { matchesScope, groupEvents, intensity, type MapPoint } from './atlas';
+import { geoGroups, geoLabels, matchesGeo, type GeoGroup } from './places';
 import { href, nav } from './i18n';
 
 function atlasQuery(input: URLSearchParams) {
   const params = new URLSearchParams();
-  for (const key of ['role', 'year', 'topic', 'region', 'zoom']) {
+  for (const key of ['role', 'year', 'topic', 'region', 'zoom','geo']) {
     const values=input.getAll(key);
     if(values.length) params.set(key,values.length===1 && /^[a-z0-9-]{1,64}$/.test(values[0]) ? values[0] : 'invalid');
   }
@@ -42,11 +43,26 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
   const region = form.querySelector<HTMLSelectElement>('[name=region]')!;
   const rows = [...page.querySelectorAll<HTMLElement>('[data-atlas-row]')].map(node=>({
     node, matches: JSON.parse(node.dataset.atlasRow!) as MapPoint[],
-    link: node.querySelector<HTMLAnchorElement>('.atlas-event')!,
+
   }));
   const points = rows.flatMap(r=>r.matches);
   const missing = JSON.parse(page.querySelector<HTMLElement>('[data-missing]')!.dataset.missing!) as [string,string[]][];
   const unknownLink = page.querySelector<HTMLAnchorElement>('.atlas-overview a')!;
+  const tabs=[...page.querySelectorAll<HTMLButtonElement>('[data-geo]')];
+  const role=form.querySelector<HTMLSelectElement>('[name=role]')!;
+  const unplaced=[...page.querySelectorAll<HTMLElement>('[data-unplaced]')].map(node=>({
+    node, event: JSON.parse(node.dataset.unplaced!) as {id:string;year:string;topics:string[];geo:GeoGroup}
+  }));
+  let mode='located';
+  function linkEvent(node:HTMLElement,id:string,params:URLSearchParams) {
+    const url=new URL(href(lang,'events/'+id),location.href);
+    url.search=params.toString();
+    url.searchParams.set('from','atlas');
+    url.searchParams.set('at',id);
+    node.querySelector<HTMLAnchorElement>('.atlas-event')!.href=url.href;
+    url.hash='correction';
+    node.querySelector<HTMLAnchorElement>('.geo-correct')!.href=url.href;
+  }
   const regions = [...page.querySelectorAll<HTMLButtonElement>('.atlas-list [data-region]')];
   const european = new Set(regions.filter(b=>b.dataset.europe==='true').map(b=>b.dataset.region!));
   const buttons = [...page.querySelectorAll<HTMLButtonElement>('[data-region]')];
@@ -59,6 +75,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
   function render(write = true) {
     const params = new URLSearchParams();
     fields.forEach(field=>{ if (field.value) params.set(field.name,field.value); });
+    if(mode!=='located') params.set('geo',mode);
     if (zoom==='europe') params.set('zoom',zoom);
     const {counts,visible,total} = groupEvents(points,{
       role: params.get('role')??'', year: params.get('year')??'', topic: params.get('topic')??'',
@@ -69,6 +86,48 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const known=groupEvents(points,{...scope,role:'',region:''}).total;
     const unknown=missing.filter(([year,topics])=>matchesScope({year,topics},scope)).length;
     const denominator=known+unknown;
+    const mapped=mode==='located'||mode==='all';
+    const scoped=unplaced.filter(({event})=>matchesScope(event,scope));
+    const valid=geoGroups.includes(mode as keyof typeof geoLabels);
+    const evidenceOnly=valid && !mapped;
+    for (const tab of tabs) {
+      const key=tab.dataset.geo!;
+      tab.setAttribute('aria-pressed',String(mode===key));
+      tab.querySelector('b')!.textContent=String(key==='all'?denominator:key==='located'?known:
+        scoped.filter(({event})=>event.geo===key).length);
+    }
+    page.querySelector<HTMLElement>('.atlas-grid')!.hidden=evidenceOnly;
+    const explain=page.querySelector<HTMLElement>('[data-explain]')!;
+    explain.hidden=!evidenceOnly;
+    explain.textContent=mode==='online'?(zh?'线上参与不代表实体会场。':'An online session does not establish a physical venue.'):
+      mode==='planned'?(zh?'这些是预定会场。活动是否举行需查阅后续记录。':'These venues were announced. Check later records for confirmation.'):
+      (zh?'证据暂时无法确认地区。可在事件下提交更正线索。':'A region could not be verified. Suggest a correction below an event.');
+    for(const field of [region,role])field.parentElement!.hidden=evidenceOnly && !field.value;
+    const geoParams=new URLSearchParams(params);
+    geoParams.delete('zoom');
+    if(role.value) geoParams.set('placeRole',role.value);
+    geoParams.delete('role');
+    if(!geoParams.has('geo'))geoParams.set('geo','located');
+    for(const a of page.querySelectorAll<HTMLAnchorElement>('[data-geo-link]')){
+      const section=a.dataset.geoLink!;
+      const query=new URLSearchParams(geoParams);
+      if(section==='news')query.set('yearBasis','event');
+      a.href=href(lang,section)+'?'+query;
+    }
+    const follow=page.querySelector<HTMLAnchorElement>('[data-geo-follow]')!;
+    follow.hidden=!mapped || !region.value || !visible.size || !!scope.year || !!scope.topic;
+    if(!follow.hidden){
+      const query=new URLSearchParams({region:region.value});
+      if(role.value)query.set('placeRole',role.value);
+      follow.href=href(lang,'resources')+'?'+query+'#following';
+    }
+    let unmatched=0;
+    for(const {node,event} of unplaced) {
+      node.hidden=!matchesScope(event,scope) || !matchesGeo({geo:event.geo,pairs:[]},
+        {geo:mode,region:region.value,placeRole:role.value});
+      if(!node.hidden){unmatched++;linkEvent(node,event.id,params)}
+    }
+    const resultCount=(mapped?visible.size:0)+unmatched;
     page.querySelector('[data-coverage-count]')!.textContent=known+' / '+denominator;
     page.querySelector('[data-percent]')!.textContent=denominator?(100*known/denominator).toFixed(1)+'%':'—';
     const query=new URLSearchParams({region:'unknown'});
@@ -119,25 +178,21 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const active = region.value ? region.selectedOptions[0].text : '';
     page.querySelector('[data-map-total]')!.textContent = active
       ? active+' · '+visible.size+' / '+total+' ↓'
-      : (zh?'查看 ':'View ')+total+(zh?' 个事件 ↓':total===1?' event ↓':' events ↓');
-    for (const {node,matches,link} of rows) {
+      : (zh?'查看 ':'View ')+resultCount+(zh?' 个事件 ↓':resultCount===1?' event ↓':' events ↓');
+    for (const {node,matches} of rows) {
       const point=matches[0];
-      node.hidden = !visible.has(point.id);
+      node.hidden = !mapped || !visible.has(point.id);
       if (node.hidden) continue;
       const included=matches.map(p=>(!region.value || region.value===p.region) &&
         (!params.get('role') || params.get('role')===p.role));
       for(const el of node.querySelectorAll<HTMLElement>('[data-match]')) el.hidden=!included[Number(el.dataset.match)];
       for(const el of node.querySelectorAll<HTMLElement>('[data-evidence-for]'))
         el.hidden=!el.dataset.evidenceFor!.split(',').some(idx=>included[Number(idx)]);
-      const target = new URL(link.href);
-      target.search = params.toString();
-      target.searchParams.set('at',point.id);
-      target.searchParams.set('from','atlas');
-      link.href = target.href;
+      linkEvent(node,point.id,params);
     }
-    const label = active || (zh?'关联事件':'Matching events');
-    page.querySelector('[data-results]')!.textContent = label + ' · ' + visible.size;
-    empty.hidden = !!visible.size;
+    const label = active || (valid?geoLabels[mode as keyof typeof geoLabels][lang]:(zh?'无效筛选':'Invalid selection'));
+    page.querySelector('[data-results]')!.textContent = label + ' · ' + resultCount;
+    empty.hidden = !!resultCount;
     if (write) {
       const url = new URL(location.href);
       url.search = params.toString();
@@ -156,6 +211,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
   }
   function restore() {
     const query = atlasQuery(new URLSearchParams(location.search));
+    mode=query.get('geo')??'located';
     for (const field of fields) {
       const value = query.get(field.name)??'';
       // Never broaden a saved selection when a country has no outline or a
@@ -171,9 +227,13 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const id = location.hash.slice(1);
     if (id.startsWith('atlas-')) requestAnimationFrame(()=>document.getElementById(id)?.focus());
   }
+  for(const tab of tabs)tab.onclick=()=>{
+    mode=tab.dataset.geo!;
+    region.value='';role.value='';zoom='world';render();
+  };
   form.addEventListener('change',e=>{if(e.target===region) focusRegion();render()});
   form.addEventListener('submit',e=>e.preventDefault());
-  form.addEventListener('reset',()=>window.setTimeout(()=>{zoom='world';render()},0));
+  form.addEventListener('reset',()=>window.setTimeout(()=>{zoom='world';mode='located';render()},0));
   empty.querySelector('button')!.onclick = () => {form.reset();fields[0].focus()};
   for (const button of buttons) button.onclick = () => select(button.dataset.region!);
   for (const view of views) view.onclick = () => {zoom=view.dataset.view!;render()};

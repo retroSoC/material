@@ -63,7 +63,7 @@ function linkContext() {
     const next=new URL(peer);
     // A malformed or repeated condition must stay invalid across translation.
     for (const [key,value] of searchParams)
-      if (['project','topic','entity','scope','uses'].includes(key)) next.searchParams.append(key,value);
+      if (['project','topic','entity','scope','uses','region','placeRole'].includes(key)) next.searchParams.append(key,value);
       else next.searchParams.set('invalid','1');
     next.hash='following';
     language.href=next.href;
@@ -211,7 +211,11 @@ if (view && form) {
 
   function refresh(update: boolean) {
     const values = new URLSearchParams();
-    new FormData(form!).forEach((value, key) => values.append(key, String(value)));
+    new FormData(form!).forEach((value, key) => {
+      // Unselected controls are absent. Empty values in shared URLs still fail closed.
+      if(value==='' && ['geo','region','placeRole'].includes(key)) return;
+      values.append(key,String(value));
+    });
     if (badRole) values.set('role','invalid');
     const roles = values.getAll('role');
     if (roles.length) values.set('role',roles.join(','));
@@ -338,7 +342,7 @@ if (view && form) {
     // A navigation link can outlive a year, topic or region. Validate
     // against actual options before a native select can drop a constraint.
     if (scope && idFilter) {
-      for (const name of ['year','topic','region','yearBasis','milestone','type','role','q','view','order']) {
+      for (const name of ['year','topic','region','geo','placeRole','yearBasis','milestone','type','role','q','view','order']) {
         if (!raw.has(name)) continue;
         const value=raw.get(name)!;
         const fields=[...form!.querySelectorAll<HTMLInputElement|HTMLSelectElement>('[name="'+name+'"]')];
@@ -353,6 +357,10 @@ if (view && form) {
     const alternate = coverage ? 'events' : 'tracks';
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
       const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
+      if(el instanceof HTMLSelectElement && ['placeRole','geo','region','year','topic'].includes(el.name) &&
+         value && ![...el.options].some(o=>o.value===value)) {
+        el.add(new Option((zh?'无匹配条件':'Unavailable')+' · '+value,value));
+      }
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
         el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== alternate ? '' : value);
       else {

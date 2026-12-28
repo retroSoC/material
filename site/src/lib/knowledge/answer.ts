@@ -1,5 +1,7 @@
 import type { Language, Milestone } from '../../../../schemas/archive';
 import type { Library } from './library';
+import {regionRoles} from '../i18n';
+import {geoLabels} from '../places';
 import { comparison } from './comparisons';
 import { normalize, type Index } from './search';
 
@@ -94,6 +96,37 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  // Geography answers are tied to one event, never to a project-wide guess.
+  const questionText=question.normalize('NFKC').trim().toLowerCase().replace(/[?.。]+$/u,'').trim();
+  const placeQuery=questionText.match(/^(?:locations? for|location evidence for|地点证据|地点)\s+([a-z][a-z0-9-]*)$/);
+  const requested=questionText.match(/^(venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s+([a-z][a-z0-9-]*)$/);
+  const fab=questionText.match(/^where was ([a-z][a-z0-9-]*) (?:fabricated|manufactured)$/)
+    ?? questionText.match(/^([a-z][a-z0-9-]*)\s*的?制造地在哪里$/);
+  if(placeQuery||requested||fab){
+    const id=placeQuery?.[1]??requested?.[2]??fab![1];
+    const e=db.events.get(id);
+    if(!e)return unsure();
+    const key=requested?.[1];
+    const planned=key==='planned venue'||key==='计划会场';
+    const role=fab||key==='制造地'||key==='fabrication site'?'foundry':
+      key==='机构'||key==='institution'?'institution':key?'venue':undefined;
+    const reviewed=e.placeReview;
+    const selected=planned?(e.placeLinks??[]).filter(l=>l.status==='planned')
+      .flatMap(l=>db.data.geography.filter(g=>g.id===l.place)):
+      db.locations(e).filter(g=>!role||g.role===role);
+    if(role && !selected.length)return unsure();
+    const claims=selected.map(g=>claim(g.id,(planned?(zh?'计划会场':'Planned venue'):regionRoles[g.role][lang])+' · '+g.name[lang]));
+    const group=db.geo(e).geo;
+    if(!claims.length && !reviewed)return unsure();
+    const context=claim(e.id,e.title[lang]+' · '+geoLabels[group][lang]);
+    // A review note can mention both a confirmed affiliation and a planned
+    // venue. Cite every underlying link even when the question asks for one.
+    const ids=[e.location,...(e.placeLinks??[]).map(l=>l.place)];
+    const refs=ids.flatMap(id=>id?db.evidence(id,lang):[]);
+    context.evidence=[...new Map([...context.evidence,...refs].map(ref=>[ref.id,ref])).values()];
+    if(!selected.length && group==='insufficient')return result('insufficient',[context],reviewed?.note[lang]);
+    return result(planned||!selected.length?'qualified':'answered',[context,...claims],reviewed?.note[lang]);
+  }
   // Only an entire subject phrase can restrict a count. Do not discard
   // unknown qualifiers, places or years, or combine events via a shared story.
   const patterns = [

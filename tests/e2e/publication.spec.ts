@@ -145,7 +145,13 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await trail.locator('summary').press('Enter');
     await expect(trail.locator('[data-trace-record="tt01-opens"]')).toContainText('2022-08-17');
     await expect(trail.locator('[data-trace-source="tt01-report"]')).toContainText('2022-09-04');
-    await expect(trail.locator('[data-trace-source]')).toHaveCount(2);
+    // The submission report and register are joined by independent evidence
+    // of the shuttle operator's address. No manufacturing site is inferred.
+    await expect(trail.locator('[data-trace-source]')).toHaveCount(3);
+    await expect(trail.locator('[data-trace-source="shuttle-list"]')).toHaveCount(1);
+    await expect(trail.locator('[data-trace-source="ev81-ef"]')).toHaveCount(1);
+    await expect(page.locator('.aliases a[href*="role=institution"]')).toHaveCount(1);
+    await expect(page.locator('.aliases a[href*="role=foundry"]')).toHaveCount(0);
     await trail.locator('summary').press('Space');
     await page.locator('#correction summary').click();
     await page.locator('#correct-note').fill('Please check the date.');
@@ -279,7 +285,16 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       expect(atlas.match(/class="map-pin"/g)).toHaveLength(1);
       expect(atlas).toContain('id="atlas-yanqihu-tapeout"');
       expect(atlas).toContain('data-region="cn"');
-      expect(atlas).not.toMatch(/atlas-yanqihu-return|tt01-opens|retrosoc-plan/);
+      // The all-events view keeps the unlocated return in its own row.
+      const missing = await page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html,'text/html');
+        return [...doc.querySelectorAll('[data-unplaced]')].map(row=>({
+          id:row.querySelector('.atlas-event')?.id, hidden:row.hasAttribute('hidden'),
+          kind:JSON.parse(row.getAttribute('data-unplaced')!).geo,
+        }));
+      },atlas);
+      expect(missing).toEqual([{id:'atlas-yanqihu-return',hidden:true,kind:'insufficient'}]);
+      expect(atlas).not.toMatch(/tt01-opens|retrosoc-plan/);
       const stats = read(file(lang + '/statistics/index.html'));
       expect(stats).toContain('data-stat="events">2<');
       expect(stats).not.toContain('/tapeouts/tt01/');

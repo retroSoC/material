@@ -1,4 +1,5 @@
 import type { Archive, Language } from '../../../schemas/archive';
+import {placeIndex,eventRegions} from './places';
 import { topicNames } from './i18n';
 
 export const formats = [
@@ -14,10 +15,12 @@ export function channels(data: Archive, lang: Language) {
     (a, b) => (dates.get(b.source) ?? '').localeCompare(dates.get(a.source) ?? '') || a.id.localeCompare(b.id),
   );
   const byId = new Map(data.events.map((event) => [event.id, event]));
-  function channel(type: 'project' | 'topic', id: string, label: string) {
+  const index=placeIndex(data);
+  function channel(type: 'project' | 'topic' | 'region', id: string, label: string) {
     const reports = news.filter((report) =>
       report.events.some((eventId) => {
         const event = byId.get(eventId)!;
+        if(type==='region')return eventRegions(event,index).includes(id);
         return type === 'project'
           ? event.entity === id || event.related?.includes(id)
           : event.topics?.some((topic) => topic === id);
@@ -34,6 +37,8 @@ export function channels(data: Archive, lang: Language) {
       directory: '',
       path: 'news/',
     },
+    ...[...new Map(data.geography.flatMap(p=>p.region?[[p.region,p.name[lang]] as const]:[]))]
+      .map(([code,name])=>channel('region',code,name)),
     ...data.entities
       .filter((item) => item.kind === 'project')
       .map((item) => channel('project', item.id, item.name[lang])),

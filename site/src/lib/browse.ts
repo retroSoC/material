@@ -5,7 +5,7 @@ export type { Facet } from './event-filter';
 
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
+export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'geo', 'placeRole', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface FilterRow {
@@ -35,7 +35,7 @@ export function matches(row: FilterRow, params: URLSearchParams) {
     return false;
   const criteria = {
     entity:choice('entity'), scope:choice('scope'), year:choice('year'), project:choice('project'), topic:choice('topic'),
-    region:choice('region'), milestone:choice('milestone')==='1',
+    region:choice('region'),geo:choice('geo'),placeRole:choice('placeRole'), milestone:choice('milestone')==='1',
   };
   return row.facets.some(f => matchesEvent(f,
     f.publishedYear !== undefined && choice('yearBasis')!=='event' ? 'published' : 'event', criteria));
@@ -45,6 +45,11 @@ export function listParams(raw: URLSearchParams) {
   const clean = new URLSearchParams();
   for (const name of filters) {
     const value = raw.get(name);
+    if ((['geo','placeRole','region'].includes(name) || (raw.has('geo') && ['year','topic'].includes(name) && !!value)) && raw.has(name) &&
+        (raw.getAll(name).length!==1 || !value || !/^[a-z0-9-]{1,40}$/.test(value))) {
+      clean.set(name,'invalid');
+      continue;
+    }
     if (name==='trail') {
       if (value && ['origins','community','china'].includes(value)) clean.set(name,value);
       continue;

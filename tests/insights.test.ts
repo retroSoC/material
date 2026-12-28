@@ -7,7 +7,11 @@ import { bounds, classify } from '../tools/intake/digest';
 const log = history('.');
 const data = replay(log.slice(0, 68)).data;
 // The v92 reviews change event evidence for the week and the year.
-const geoText=read('data/insights.yaml');
+const current=read('data/insights.yaml');
+const v94=parseIssues(current);
+v94.find(i=>i.period==='month')!.pin='87c338d9ca67523665840215b84e01a088f9317bcf565281b4f7fcc71b69150f';
+v94.find(i=>i.period==='week')!.pin='f32511ca75f4b273f0198c21553d77f48f09168eab7c0cf11f2c9c7583615d80';
+const geoText=JSON.stringify(v94);
 const oldIssues=parseIssues(geoText);
 oldIssues.find(i=>i.period==='month')!.pin='61c87057820244fbea027c74e08ecb273c0e428dfb81b07d3af3c651b89ec8d0';
 oldIssues.find(i=>i.period==='week')!.pin='6c94cc67090b724ab2cca9c3d98248e2514f9de511c7a2febfaa159e3cf93296';
@@ -79,9 +83,13 @@ test('the pilot rebases exactly two reviewed features without changing their cop
 },30000);
 
 test('the full location review refreshes the monthly and weekly pins only',async()=>{
-  const {loadArchive}=await import('../tools/archive');
-  const reviewed=loadArchive();
+  const reviewed=replay(log.slice(0,94)).data;
   expect(approvedIssues(reviewed,geoText).map(i=>i.period)).toEqual(['month','week','year']);
   expect(approvedIssues(reviewed,now).map(i=>i.period)).toEqual(['year']);
   expect(approvedIssues(replay(log.slice(0,93)).data,geoText).map(i=>i.period)).toEqual(['year']);
 },30000);
+
+test('the follow-up review keeps all three signed features available',async()=>{
+  const {loadArchive}=await import('../tools/archive');
+  expect(approvedIssues(loadArchive(),current)).toHaveLength(3);
+});

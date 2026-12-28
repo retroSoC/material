@@ -1,4 +1,5 @@
 ---
+import {placeIndex,geography,geoGroups,geoLabels} from '../lib/places';
 import {locatedEvents} from '../lib/statistics';
 import type { Language } from '../../../schemas/archive';
 import { archive, source } from '../lib/catalog';
@@ -29,6 +30,8 @@ const slices=byGrade.map(({sources},i)=>{
   return tones[i]+' '+start+'% '+offset+'%';
 });
 const series=['events','news'] as const;
+const places=placeIndex(archive);
+const states=archive.events.map(e=>geography(e,places).geo);
 const completeness=[
   [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',locatedEvents(archive)],
   [zh?'有发布日期的报道':'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
@@ -99,6 +102,11 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       <section class="stat-block">
         <h2>{zh?'数据完整性':'Data coverage'} <a href={href(lang,'atlas')} class="more">{zh?'地图':'Atlas'} ↗</a></h2>
         <p>{zh?'各项使用对应类型的记录总数。未记录的属性保持未知。':'Each fraction uses the total for its record type. Missing fields remain unknown.'}</p>
+        {geoGroups.filter(g=>g!=='all').map(key=>
+          <a class="stat-line" href={href(lang,'atlas')+'?geo='+key} data-geo-total={key}>
+            <span>{geoLabels[key][lang]}</span><b>{states.filter(s=>s===key).length}</b>
+            <small>{pct(states.filter(s=>s===key).length,states.length)}</small>
+          </a>)}
         {completeness.map(([label,n,total,path,items])=><details data-coverage>
           <summary>{label} · <b>{n}/{total}</b> ({pct(n,total)})</summary>
           <div class="stat-scroll" data-pagefind-ignore>{items.map(item=>

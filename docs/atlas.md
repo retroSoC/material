@@ -4,6 +4,8 @@
 
 [第 67 版的地点与技术关系核对 · Edition 67 evidence review](phase5-evidence.md)
 
+[第 95 版地图查询、二次补证和验收 · Map filters and acceptance](phase9-acceptance.md)
+
 [第 94 版全量复核与 23 份校样清单 · Review of 424 events](phase9-geography.md)
 
 [第 92 版地图核对及 12 条试点 · Edition 92 pilot and audit](phase9-atlas.md)

@@ -711,7 +711,7 @@
   region: "in"
   name: {"zh":"印度","en":"India"}
   role: "venue"
-  sources: ["openroad-vlsid-post"]
+  sources: ["openroad-vlsid-post","r83b-vlsid"]
 
 - id: geo-opensparc-t1-rtl-us
   region: "us"
@@ -1197,7 +1197,7 @@
   region: "ch"
   name: {"zh":"瑞士","en":"Switzerland"}
   role: "venue"
-  sources: ["pulp-eth-plan-post","ev81-eth"]
+  sources: ["pulp-eth-plan-post","ev81-eth","r83b-zhw"]
 
 - id: geo-sg13-pll-submitted-lk
   region: "lk"
@@ -2194,3 +2194,291 @@
   name: {"zh":"德国","en":"Germany"}
   role: "institution"
   sources: ["tinywhisper-repo","jku-gallery","dorrer-submissions"]
+
+- id: geo-as2650-profile-sg
+  name: {"zh":"新加坡","en":"Singapore"}
+  region: "sg"
+  role: "institution"
+  sources: ["as2650-feature","wafer-run-one","wafer-origins"]
+
+- id: geo-basilisk-linux-ch
+  name: {"zh":"瑞士","en":"Switzerland"}
+  region: "ch"
+  role: "institution"
+  sources: ["basilisk-linux-demo","ev81-basilisk","basilisk-affiliations"]
+
+- id: geo-basilisk-linux-it
+  name: {"zh":"意大利","en":"Italy"}
+  region: "it"
+  role: "institution"
+  sources: ["basilisk-linux-demo","ev81-basilisk","basilisk-affiliations"]
+
+- id: geo-chipathon-2021-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["pico-timeline","r83a-sscs21"]
+
+- id: geo-chipathon-2022-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["pico-timeline","r83a-sscs22"]
+
+- id: geo-chipathon-2023-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["pico-timeline","r83a-sscs23","pico-slides"]
+
+- id: geo-chipathon-2025-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["chipathon-2025-files","r83a-sscs25"]
+
+- id: geo-chipathon-call-2022-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["pico-timeline","r83a-sscs22"]
+
+- id: geo-chipathon-oscillator-listing-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["chipathon-projects-2022","ev81-ef"]
+
+- id: geo-ecl-november-2021-gb
+  name: {"zh":"英国","en":"United Kingdom"}
+  region: "gb"
+  role: "institution"
+  sources: ["ecl-november-2021-post","r83a-foundation","r83a-fossi"]
+
+- id: geo-ecl-pdk-roundup-gb
+  name: {"zh":"英国","en":"United Kingdom"}
+  region: "gb"
+  role: "institution"
+  sources: ["ecl-pdk-roundup-post","r83a-foundation","r83a-fossi","r83-ecl"]
+
+- id: geo-gf180-bringup-interview-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["gf180-bringup-interview-post","ev81-ef"]
+
+- id: geo-hazard3-pico-report-gb
+  name: {"zh":"英国","en":"United Kingdom"}
+  region: "gb"
+  role: "institution"
+  sources: ["hazard3-pico","r83a-pi","r83a-pim"]
+
+- id: geo-ieda-chip-001-tapeout-cn
+  name: {"zh":"中国","en":"China"}
+  region: "cn"
+  role: "institution"
+  sources: ["ieda-chip-001","ysyx-intro","ieda-author-list"]
+
+- id: geo-ieda-chip-002-tapeout-cn
+  name: {"zh":"中国","en":"China"}
+  region: "cn"
+  role: "institution"
+  sources: ["ieda-chip-002","ysyx-intro","ieda-author-list"]
+
+- id: geo-indonesia-eligibility-id
+  name: {"zh":"印度尼西亚","en":"Indonesia"}
+  region: "id"
+  role: "institution"
+  sources: ["genyz-recap","itb-team","r83a-itb"]
+
+- id: geo-ishi-award-reports-jp
+  name: {"zh":"日本","en":"Japan"}
+  region: "jp"
+  role: "institution"
+  sources: ["ishi-award-reports-post","r83-trit","r83-ishi-award"]
+
+- id: geo-ishi-run2-arrival-sg
+  name: {"zh":"新加坡","en":"Singapore"}
+  region: "sg"
+  role: "institution"
+  sources: ["ishi-run2-arrival-post","r83a-ws","wafer-origins","r83-ishi"]
+
+- id: geo-kianv-ws02-arrival-sg
+  name: {"zh":"新加坡","en":"Singapore"}
+  region: "sg"
+  role: "institution"
+  sources: ["kianv-legacy","r83a-kian","r83a-ws"]
+
+- id: geo-librelane-3-gb
+  name: {"zh":"英国","en":"United Kingdom"}
+  region: "gb"
+  role: "institution"
+  sources: ["librelane-3-blog","r83a-foundation","r83a-fossi"]
+
+- id: geo-librelane-announcement-gb
+  name: {"zh":"英国","en":"United Kingdom"}
+  region: "gb"
+  role: "institution"
+  sources: ["librelane-history","r83a-foundation","r83a-fossi"]
+
+- id: geo-mosbius-interview-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["mosbius-interview-post","kinget-columbia"]
+
+- id: geo-mpw-3-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["mpw-3-post","r83a-mpw3","ev81-ef"]
+
+- id: geo-mpw3-preparation-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["mpw3-preparation-post","r83a-mpw3","r83a-mpw-note","ev81-ef"]
+
+- id: geo-openlane-design-coverage-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["openlane-design-coverage-post","r83a-rr","ev81-ef"]
+
+- id: geo-openroad-chips-alliance-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["openroad-chips-alliance-post","openroad-grant","openroad-history"]
+
+- id: geo-openroad-first-post-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["openroad-greeting","openroad-grant","openroad-history"]
+
+- id: geo-or1k-mor1kx-talk-de
+  name: {"zh":"德国","en":"Germany"}
+  region: "de"
+  role: "venue"
+  sources: ["or1k-cores","r83b-ehsm","r83b-ehsm-video"]
+
+- id: geo-run-three-adc-report-sg
+  name: {"zh":"新加坡","en":"Singapore"}
+  region: "sg"
+  role: "institution"
+  sources: ["run-three-adc-post","wafer-third-offer","wafer-origins"]
+
+- id: geo-sc-090-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["sc-090-post","zero-history","r83b-dac"]
+
+- id: geo-sc-dependencies-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["zero-sc-note","zero-history","r83b-dac","r83b-za"]
+
+- id: geo-sc-single-command-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["sc-single-command-post","zero-history","r83b-dac","r83b-za"]
+
+- id: geo-sc-stars-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["sc-stars-post","zero-history","r83b-dac"]
+
+- id: geo-smolcpu-report-sg
+  name: {"zh":"新加坡","en":"Singapore"}
+  region: "sg"
+  role: "institution"
+  sources: ["smolcpu-list","ttgf26g-directory","shuttle-list","wafer-third-offer","wafer-origins"]
+
+- id: geo-software-shuttle-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["antmicro-shuttle","skywater-shuttle","ev81-ef"]
+
+- id: geo-sscs-2026-deadline-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["sscs-2026-call","r83-date26"]
+
+- id: geo-tt01-opens-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt01-report","ev81-ef"]
+
+- id: geo-tt02-boot-report-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt02-working","tt02-index","ev81-ef"]
+
+- id: geo-tt02-extended-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt02-extension","tt02-index","ev81-ef"]
+
+- id: geo-tt02-opens-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt02-index","ev81-ef"]
+
+- id: geo-tt02-sent-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt02-sent-post","tt02-working","ev81-ef"]
+
+- id: geo-tt06-opens-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt06-index","ev81-ef"]
+
+- id: geo-tt09-documentation-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["tt09-report","tt09-index","ev81-ef"]
+
+- id: geo-venn-rf-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["venn-rf-post","r83b-ook","ttsky26d-directory","shuttle-list","ev81-ci-register","ev81-cf"]
+
+- id: geo-verilator-start-us
+  name: {"zh":"美国","en":"United States"}
+  region: "us"
+  role: "institution"
+  sources: ["verilator-origins","r83b-dec94"]
+
+- id: geo-xiangshan-forks-1000-cn
+  name: {"zh":"中国","en":"China"}
+  region: "cn"
+  role: "institution"
+  sources: ["xiangshan-forks-report"]
+
+- id: geo-yosys-072-release-at
+  name: {"zh":"奥地利","en":"Austria"}
+  region: "at"
+  role: "institution"
+  sources: ["yosys-072-source","r83b-yosys"]
+
+- id: geo-ysyx-third-cohort-cn
+  name: {"zh":"中国","en":"China"}
+  region: "cn"
+  role: "institution"
+  sources: ["ysyx-cohorts","ysyx-intro","ucas-linux"]

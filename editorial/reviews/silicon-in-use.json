@@ -1,16 +1,16 @@
 {
   "batch": "silicon-in-use",
-  "base": 88,
+  "base": 94,
   "versions": {
-    "facts": "8c6c5d6ea99200f1bebf9c1172d457c82d3f4d81a32e6351e7b47d393c9092d5",
-    "zh": "27780d12c7a3385a686288b1972977e6209f9f391f9d9341ffb1dd3693672f88",
-    "en": "ca3e4704cd5eae1e2f377f4a1fafdcbc6e677011749027c8f3bee68f35dd23b6",
+    "facts": "744c1780a272d7cf74761d40cea4f8f3989a115d51abe509d828f9ec9e887cf1",
+    "zh": "1a28f452cbcd16977f4eead1b29bff618d61a06aef74ad5bd3cbea1c0eed7e94",
+    "en": "e7806fc8c1599b5203a2ccab6087e40b2659849ec85d455cd2464651695335d1",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:18.955Z",
+  "reviewedAt": "2026-12-28T05:29:41.339Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "wafer-run-one",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-tropic",
       "original": true,
@@ -143,5 +155,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 80-03、81-07、82-01、82-03 · 校样 870d7ae22843。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-01 · 校样 5f6c982808f1。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

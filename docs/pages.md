@@ -11,6 +11,18 @@
 
 PR 不上传站点。失败、跳过、手动触发的预览检查或已被更新取代的推送均不能自动上线。部署工作流的手动入口仅接收来自该仓库、已通过验证且仍有产物的 `main` 推送。
 
+## 检查耗时和故障定位
+
+[v91 主分支首次检查](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/1)中，160 个 Playwright 用例耗时约 491 秒，随后公开包验证耗时约 302 秒。计入准备环境、类型检查、单元测试和构建后，任务在上传前达到 15 分钟上限。[同一提交重跑](https://github.com/retroSoC/material/actions/runs/52129392991/attempts/2)耗时 14 分 37 秒。[同机并行试验](https://github.com/retroSoC/material/actions/runs/52197109234)中，草稿全站遍历与公开包验证争用资源，桌面遍历触发原有时限。
+
+本地继续用 `pnpm check` 串行执行完整套件。Actions 在同一提交上分配以下任务，每个运行器都按锁文件独立安装，不共享草稿或构建目录。
+
+- `quality` 执行类型检查和全部单元测试。
+- `browser_1` 和 `browser_2` 分别执行含数据校验的 `pnpm build`，再用 Playwright [分片](https://playwright.dev/docs/test-sharding)执行完整测试集的两半。可在本地构建后依次运行 `pnpm test:e2e --shard=1/2` 和 `pnpm test:e2e --shard=2/2` 排查问题。
+- 必需检查 `preview` [始终检查前置结果](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)。前三项都成功且提交、运行编号、尝试编号一致后，才执行 `pnpm release:verify`。桌面与手机模拟独立遍历同一份签核公开包，并分别核对每个锚点。仅通过验证的主分支包可暂存上传。
+
+出现失败时先查看各任务的首个失败步骤。若确认需重试，请重跑整个工作流，单独重试失败任务不能为当前尝试补齐其他任务的凭据。比较耗时时按最早任务开始到最后任务完成计算，另行记录排队时间。并发任务的运行器用时需分别计入资源消耗。
+
 ## 恢复已验证的产物
 
 出现搜索、链接或翻译异常时，先查明上一次可用的检查运行编号和 40 位提交 SHA。确认恢复不会重新公开已撤回的内容。使用以前的 `Check bilingual preview` 推送运行编号。请区分检查编号、部署编号和产物编号。

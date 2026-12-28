@@ -48,7 +48,6 @@ const known = new Set(
   readdirSync(out, { recursive: true, encoding: 'utf8' }).map((s) => s.replaceAll('\\', '/')),
 );
 const links = new Set<string>();
-const anchors = new Map<string, string[]>();
 const targets = new Set<string>();
 const errors = new Set<string>();
 const screenshots = process.argv.includes('--screenshots');
@@ -63,10 +62,13 @@ const samples = [
   ['RISC-V', 'risc-v'],
 ];
 let views = 0;
+const widths = [1320, 390];
 try {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
   try {
-    for (const width of [1320, 390]) {
+    // One isolated browser context per viewport. Both traverse the same immutable build.
+    const inventories = await Promise.all(widths.map(async (width) => {
+      const anchors = new Map<string, string[]>();
       const page = await browser.newPage({
         viewport: { width, height: width === 390 ? 844 : 880 },
         reducedMotion: 'reduce',
@@ -172,6 +174,15 @@ try {
         }
       }
       await page.close();
+      assert.equal(anchors.size, paths.length, 'Incomplete or duplicate pages at width ' + width);
+      return { width, anchors };
+    }));
+    // The last viewport must never overwrite missing anchors from the other one.
+    for (const target of targets) {
+      const [url, id] = target.split('#');
+      for (const { width, anchors } of inventories) {
+        assert(anchors.get(url)?.includes(decodeURIComponent(id)), 'Unknown fragment ' + target + ' at ' + width);
+      }
     }
   } finally {
     await browser.close();
@@ -179,10 +190,7 @@ try {
 } finally {
   await server.stop();
 }
-for (const target of targets) {
-  const [url, id] = target.split('#');
-  assert(anchors.get(url)?.includes(decodeURIComponent(id)), 'Unknown fragment ' + target);
-}
+assert.equal(views, widths.length * paths.length);
 assert.deepEqual([...errors], []);
 const hashes = readdirSync(out, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile())

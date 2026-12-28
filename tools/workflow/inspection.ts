@@ -1,5 +1,6 @@
 // Only the collector and reporter have a checkout. Neither receives the model
 // credential. Keep this file runnable by pinned Node without a package install.
+import { historicalPreview, prerequisiteStep } from './preview-jobs.ts';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
 
@@ -89,13 +90,12 @@ export function failureStage(jobs: Job[], conclusion: string | null) {
   if (match.length !== 1 || match[0].conclusion !== conclusion) throw new Error('Ambiguous preview job');
   const steps = match[0].steps;
   if (conclusion === 'success') {
-    const checks = steps.filter(s => s.name === 'Run full preview checks');
-    if (checks.length !== 1 || checks[0].conclusion !== 'success') throw new Error('Full checks missing');
+    if (!historicalPreview(jobs)) throw new Error('Full checks missing');
     return 'passed';
   }
   if (conclusion === 'timed_out') return 'timeout';
   const failed = steps.find(s => s.conclusion === 'failure')?.name;
-  if (failed === 'Run full preview checks') return 'checks';
+  if (failed === 'Run full preview checks' || failed === prerequisiteStep) return 'checks';
   if (failed === 'Install locked dependencies') return 'install';
   if (failed === 'Record preview environment') return 'browser';
   return 'unknown';

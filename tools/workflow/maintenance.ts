@@ -1,5 +1,6 @@
 // A single pre-authorized, non-executable target. No untrusted issue text,
 // model output or candidate code can supply a branch, path or command.
+import { passedPreview } from './preview-jobs.ts';
 import { appendFileSync } from 'node:fs';
 import { fullSha, operator, positive, read, repo, requireState, verifyOperator, verifyLive,
   onlyMaterial, createTaskRef, commitRepair, requireTaskRules, openInventory, readyInventory } from './authority.ts';
@@ -31,12 +32,10 @@ function baseline(sha: string) {
   const runs = read('actions/workflows/check.yml/runs?event=push&branch=main&head_sha=' + sha + '&per_page=2');
   const run = runs.workflow_runs[0];
   if (runs.total_count !== 1 || run?.head_sha !== sha || run.path !== '.github/workflows/check.yml' ||
-      run.event !== 'push' || run.conclusion !== 'success' || run.status !== 'completed' || !positive(run.id)) return false;
-  const jobs = read('actions/runs/' + run.id + '/jobs?filter=latest');
-  const job = jobs.jobs[0];
-  return jobs.total_count === 1 && job.name === 'preview' && job.conclusion === 'success' &&
-    job.steps.some((s: {name: string; conclusion: string}) =>
-      s.name === 'Run full preview checks' && s.conclusion === 'success');
+      run.event !== 'push' || run.conclusion !== 'success' || run.status !== 'completed' || !positive(run.id) ||
+      !positive(run.run_attempt)) return false;
+  const jobs = read('actions/runs/' + run.id + '/attempts/' + run.run_attempt + '/jobs?per_page=100');
+  return jobs.total_count === jobs.jobs.length && !!passedPreview(jobs.jobs);
 }
 
 type Pull = {
@@ -128,7 +127,7 @@ export function lookup(base: string) {
   if (run.event !== 'pull_request' || run.path !== '.github/workflows/check.yml' ||
     run.head_sha !== pr.head.sha || matches[0].head_sha !== base || matches[0].run_attempt !== 1 ||
     matches[0].event !== 'workflow_run' || matches[0].path !== '.github/workflows/diagnose.yml' ||
-    !executed(previewJobs, 'preview', ['Run full preview checks']) ||
+    !passedPreview(previewJobs) ||
     !executed(reviewJobs, 'diagnose', ['Report failure category or verify protected associations',
       'Inspect new engineering tools and paired tests from trusted main'])) return;
   return { pr, preview: run.id as number, review: matches[0].id as number };

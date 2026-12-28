@@ -1,6 +1,7 @@
 // The hosted diagnostic runs from the default branch without installing PR
 // dependencies. Keep this file executable by the repository's pinned Node.
 import { execFileSync } from 'node:child_process';
+import { historicalPreview, prerequisiteStep } from './preview-jobs.ts';
 import { compareLinks, tables } from './associations.ts';
 
 const repo = 'retroSoC/material';
@@ -35,7 +36,7 @@ export function classify(step: string, log: string): keyof typeof advice {
   if (/schema\.json is stale|Run pnpm migrate, then review/i.test(log)) return 'drift';
   if (/AssertionError|expect\(.*?\)\.|Test Files\s+\d+ failed/i.test(log)) return 'assertion';
   if (/error TS\d+|\berror ts\(\d+\)/i.test(log)) return 'types';
-  if (/pnpm check|full preview checks/i.test(step)) return 'checks';
+  if (step === prerequisiteStep || /pnpm check|full preview checks|check types|run unit tests|validate data and build the draft|run browser tests/i.test(step)) return 'checks';
   if (/checkout|setup-node|set up job/i.test(step)) return 'setup';
   return 'unknown';
 }
@@ -47,7 +48,12 @@ export function diagnostic(run: Run, jobs: Job[], failedLog: (id: number) => str
   }
   const previews = jobs.filter(job => job.name === 'preview');
   if (previews.length !== 1) throw new Error('Expected exactly one preview job.');
-  const [job] = previews;
+  const [gate] = previews;
+  const upstream = jobs.filter(j => ['quality', 'browser_1', 'browser_2'].includes(j.name) &&
+    ['failure', 'timed_out'].includes(j.conclusion));
+  // Inspect an upstream log only when a unique failing job explains the gate.
+  const job = upstream.length === 1 && gate.steps.some(s => s.name === prerequisiteStep && s.conclusion === 'failure')
+    ? upstream[0] : gate;
   const failures = job.steps.filter(step => step.conclusion === 'failure');
   const [failed] = failures;
   // --log-failed combines all failed steps. A cleanup error must not cause a
@@ -60,7 +66,7 @@ export function diagnostic(run: Run, jobs: Job[], failedLog: (id: number) => str
   const key = [scope, run.head_sha, label].join('/');
   const step = failed ? 'step ' + (Number.isSafeInteger(failed.number) ? failed.number : job.steps.indexOf(failed) + 1)
     : 'no failed step reported';
-  return { key, label, step, advice: advice[label] };
+  return { key, label, step: job === gate ? step : job.name + ' ' + step, advice: advice[label] };
 }
 
 function gh(...args: string[]) {
@@ -82,10 +88,7 @@ export function reviewRefs(run: Run, trustedBase: string) {
 
 export function verifiedMerge(refs: ReturnType<typeof reviewRefs>, jobs: Job[],
   merge: { sha: string; parents: string[] }) {
-  const previews = jobs.filter(job => job.name === 'preview');
-  const checks = previews[0]?.steps.filter(step => step.name === 'Run full preview checks');
-  if (previews.length !== 1 || previews[0].conclusion !== 'success' ||
-      checks?.length !== 1 || checks[0].conclusion !== 'success' ||
+  if (!historicalPreview(jobs) ||
       !/^[0-9a-f]{40}$/.test(merge.sha) || merge.parents.length !== 2 ||
       merge.parents[0] !== refs.base || merge.parents[1] !== refs.head) {
     throw new Error('Missing preview execution or stale PR merge tree.');

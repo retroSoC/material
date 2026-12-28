@@ -1,5 +1,6 @@
 // This module is checked out from protected main. It never imports a
 // candidate module, accepts log instructions or executes repository scripts.
+import { passedPreview } from './preview-jobs.ts';
 import { fullSha, onlyMaterial, operator, positive, read, repo, requireState,
   squash, verifyLive, verifyOperator } from './authority.ts';
 import { pair, reviewPair } from './engineering-review.ts';
@@ -79,7 +80,8 @@ export function verifyEvidence(t: Ticket, preview: Run, review: Run, jobs: Job[]
     pr.base.sha === t.base && pr.base.ref === 'main' && pr.head.sha === t.head &&
     review.head_branch === 'main' && review.display_title === 'Review preview ' + t.preview + ' attempt 1' &&
     Date.parse(review.created_at) >= Date.parse(preview.created_at), 'Review does not cover this preview');
-  const job = successfulJob(jobs, 'preview', 'Run full preview checks');
+  const job = passedPreview(jobs);
+  requireState(job && positive(job.id), 'Missing or ambiguous preview execution');
   successfulJob(independent, 'diagnose', 'Report failure category or verify protected associations');
   successfulJob(independent, 'diagnose', 'Inspect new engineering tools and paired tests from trusted main');
   const [check] = checks;

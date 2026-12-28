@@ -1,3 +1,4 @@
+import { verifiedPagesJob } from '../workflow/preview-jobs.ts';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
@@ -73,18 +74,9 @@ function run() {
     );
     const workflow = get('actions/workflows/check.yml');
     assert.equal(source.workflow_id, workflow.id);
-    const jobs = get('actions/runs/' + id + '/attempts/' + attempt + '/jobs').jobs as {
-      name: string;
-      conclusion: string;
-      steps: { name: string; conclusion: string }[];
-    }[];
-    const preview = jobs.find((job) => job.name === 'preview' && job.conclusion === 'success');
-    for (const name of ['Run full preview checks', 'Keep verified Pages bundle']) {
-      assert(
-        preview?.steps.some((s) => s.name === name && s.conclusion === 'success'),
-        'Missing trusted step ' + name,
-      );
-    }
+    const jobs = get('actions/runs/' + id + '/attempts/' + attempt + '/jobs');
+    assert(jobs.total_count === jobs.jobs.length && verifiedPagesJob(jobs.jobs, env.GITHUB_EVENT_NAME === 'workflow_dispatch'),
+      'Missing or ambiguous trusted preview jobs');
     appendFileSync(env.GITHUB_OUTPUT!, 'attempt=' + attempt + '\n');
   } else {
     assert.equal(command, 'verify');

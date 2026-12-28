@@ -1,3 +1,4 @@
+import { parallelJobs } from './preview-fixture';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -146,6 +147,11 @@ describe('public engineering evidence', () => {
   it('does not describe skipped or missing checks as a successful preview', () => {
     const job = { name: 'preview', conclusion: 'success', steps: [{ name: 'Run full preview checks', conclusion: 'success' }] };
     expect(failureStage([job], 'success')).toBe('passed');
+    expect(failureStage(parallelJobs(), 'success')).toBe('passed');
+    expect(() => failureStage(parallelJobs().slice(1), 'success')).toThrow('Full checks missing');
+    expect(failureStage([{ ...job, conclusion: 'failure', steps: [
+      { name: 'Require all checks from this revision and attempt', conclusion: 'failure' },
+    ] }], 'failure')).toBe('checks');
     expect(() => failureStage([job, job], 'success')).toThrow();
     expect(() => failureStage([{ ...job, steps: [] }], 'success')).toThrow();
     expect(() => failureStage([{ ...job, steps: [{ ...job.steps[0], conclusion: 'skipped' }] }], 'success')).toThrow();

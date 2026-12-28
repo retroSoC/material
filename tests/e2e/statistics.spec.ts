@@ -20,7 +20,13 @@ test('the statistics tables reconcile to the archive and lead to their records',
     await calls.locator('summary').click();
     await expect(calls.locator('a')).toHaveCount(archive.tapeouts.filter(t=>t.status==='open').length);
     await expect(calls.locator('a').first()).toHaveAttribute('href',/ttihp27a\/$/);
-    await expect(page.locator('[data-coverage]').first().locator('a')).toHaveCount(archive.events.filter(e=>e.location).length);
+    const coded=new Set(archive.geography.filter(p=>p.region).map(p=>p.id));
+    const expected=archive.events.filter(e=>(e.location && coded.has(e.location)) ||
+      e.placeLinks?.some(link=>link.status==='documented' && coded.has(link.place)));
+    const links=page.locator('[data-coverage]').first().locator('a');
+    await expect(links).toHaveCount(expected.length);
+    const paths=await links.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')!.split('/').at(-2)));
+    expect(paths.sort()).toEqual(expected.map(e=>e.id).sort());
     const topic=page.locator('[data-stat-topic=eda]');
     const count=Number(await topic.locator('b').textContent());
     await topic.click();

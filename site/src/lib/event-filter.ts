@@ -9,11 +9,13 @@ export interface Facet {
   publishedYear?: string;
   projects: string[];
   topics: string[];
-  region: string;
+  // A report links to events by position. Keep one facet per occurrence,
+  // including when several countries share the same event.
+  region: string | string[];
   milestone: boolean;
 }
 
-export function eventFacet(event: Milestone, region: string, publishedYear?: string): Facet {
+export function eventFacet(event: Milestone, region: Facet["region"], publishedYear?: string): Facet {
   return {
     year: event.on.slice(0,4), publishedYear,
     projects: [event.entity,...(event.related ?? [])],
@@ -29,6 +31,10 @@ type Criteria = { entity?:string; scope?:string; year?: string; project?: string
 
 // The publication year belongs to the report. Every other filter must
 // intersect on one occurrence, even when an article covers multiple years.
+export function hasRegion(f: Facet, code: string) {
+  return typeof f.region==='string' ? f.region===code : f.region.includes(code);
+}
+
 export function matchesEvent(f: Facet, basis: YearBasis, filter: Criteria) {
   if (filter.scope && !filter.entity) return false;
   // eventFacet places the primary subject first, followed by participants.
@@ -37,6 +43,6 @@ export function matchesEvent(f: Facet, basis: YearBasis, filter: Criteria) {
   return (!filter.year || yearOf(f,basis) === filter.year) &&
     (!filter.project || f.projects.includes(filter.project)) &&
     (!filter.topic || f.topics.includes(filter.topic)) &&
-    (!filter.region || f.region === filter.region) &&
+    (!filter.region || hasRegion(f,filter.region)) &&
     (!filter.milestone || f.milestone);
 }

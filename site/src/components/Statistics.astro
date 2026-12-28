@@ -1,4 +1,5 @@
 ---
+import {locatedEvents} from '../lib/statistics';
 import type { Language } from '../../../schemas/archive';
 import { archive, source } from '../lib/catalog';
 import { statistics } from '../lib/statistics';
@@ -29,7 +30,7 @@ const slices=byGrade.map(({sources},i)=>{
 });
 const series=['events','news'] as const;
 const completeness=[
-  [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',archive.events.filter(e=>e.location)],
+  [zh?'有地点记录的事件':'Events with location',coverage.location,archive.events.length,'events',locatedEvents(archive)],
   [zh?'有发布日期的报道':'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
   [zh?'有版本说明的项目':'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
   [zh?'有硅验证阶段的项目':'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],

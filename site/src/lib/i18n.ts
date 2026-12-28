@@ -28,7 +28,8 @@ export const kinds = {
 
 // A meeting or a course can open without accepting chip submissions.
 export function eventLabel(event: Milestone, lang: Language) {
-  if (event.kind==='opening' && !event.shuttle && event.location && !event.topics?.includes('fabrication'))
+  if (event.openingType==='registration') return lang==='zh'?'开放报名':'Registration opens';
+  if (event.openingType==='event')
     return lang==='zh'?'活动开始':'Event start';
   return kinds[event.kind][lang];
 }

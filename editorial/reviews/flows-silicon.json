@@ -1,16 +1,16 @@
 {
   "batch": "flows-silicon",
-  "base": 67,
+  "base": 80,
   "versions": {
-    "facts": "de523fb934e6222d40f42e62b66dde9c0a7a5c43e4ceca0087a5b4d260b5f7a6",
-    "zh": "d3fb1c94926538072a15da18f5bb238ef6934855f6c149faa86e7ceb2376f441",
-    "en": "b677c248b6d04725b90a50bc8049c1485d22fcc1523d8590f72616ba666a0cc9",
+    "facts": "01fb7d812242d718674f77ae130dcdf54fc36b325dfdb221f9ccfee0b30e4002",
+    "zh": "825d552b85319fb73189a9303fb0fcbf0c8596900eb7d9aca03b26e2e4d7de73",
+    "en": "d9fda0f2d80ef26d16be620fa2ed3431dc184c56d215db9798d6d48a0cde106e",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "203869fa5bafdee6e34f43e54736d1fe19227d898dfc800ef17800af69006d7e"
+    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T16:48:50.059Z",
+  "reviewedAt": "2026-12-28T02:17:30.993Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "basilisk-affiliations",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "openlane-april",
       "original": true,
@@ -203,5 +209,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 62–65 · d53db85f29。核对Greyhound 的两条技术证据、LibreLane 公告署名及 VLSI Korea 刊载角色、双语日期和术语、归因与界面。沿用指纹一致的既有原文与身份核验，不将其视作本次重新查阅旧社交帖。"
+  "reason": "受托复核 76–79 · 校样 26f72487820c。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
 }

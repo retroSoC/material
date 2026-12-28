@@ -1,3 +1,4 @@
+import {documentedPlaces, eventRegions, placeIndex} from './places';
 import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
 import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
@@ -9,13 +10,15 @@ export function hasPendingEvidence(item: Milestone | Project | Report, resolve =
   return ids.some((id) => resolve(id).verification === 'pending');
 }
 
-export function location(event: Milestone) {
-  return archive.geography.find((place) => place.id === event.location);
+const places = placeIndex(archive);
+
+export function eventPlaces(event: Milestone) {
+  return documentedPlaces(event,places);
 }
 
 function facet(event: Milestone): Facet {
-  const place = location(event);
-  return eventFacet(event, place?.region ?? place?.id ?? 'unknown');
+  const regions=eventRegions(event,places);
+  return eventFacet(event,regions.length===1?regions[0]:regions);
 }
 
 export function metadata(item: Milestone | Report | Project, occurrence?: Milestone): FilterRow {

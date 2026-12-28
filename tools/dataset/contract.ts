@@ -24,6 +24,7 @@ function references(row: Row) {
     for (const id of sourceIds(row)) refs.push(keyOf('sources', id));
   if ('entity' in row) {
     for (const id of [row.entity, ...(row.related ?? [])]) refs.push(keyOf('entities', id));
+    for (const link of row.placeLinks??[]) refs.push(keyOf('geography',link.place));
     if (row.location) refs.push(keyOf('geography', row.location));
   }
   if ('events' in row) for (const id of row.events) refs.push(keyOf('events', id));

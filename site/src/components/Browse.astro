@@ -1,10 +1,11 @@
 ---
+import {hasRegion} from '../lib/event-filter';
 import type { Language } from '../../../schemas/archive';
 import { roles, roleKeys } from '../lib/profiles';
 import { archive,featured,events,insights,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
 import { href,base,grades,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
-import { listing,location,hasPendingEvidence,metadata } from '../lib/records';
+import { listing,eventPlaces,hasPendingEvidence,metadata } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Tracks from './Tracks.astro';
@@ -24,7 +25,7 @@ const objects=Object.entries(entityKinds).map(([kind,names])=>({
     .sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)),
 }));
 const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
-const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
+const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>hasRegion(f,code)));
 const grouped=timeline?years.map(y=>({year:y,rows:items.filter(row=>row.date?.startsWith(y))})):[{year:'',rows:items}];
 const title = timeline ? (zh?'开源芯片时间线':'Open silicon timeline') : wiki ? (zh?'开源芯片百科':'Open silicon wiki') : (zh?'开源芯片新闻':'Open silicon news');
 const start=Number(years.at(-1));
@@ -150,7 +151,7 @@ const descriptions={
         <label class="region-choice"><span class="sr-only">{zh?'地区':'Region'}</span>
           <select name="region"><option value="">{zh?'全部地区':'All regions'}</option>
             {places.map(([key,value])=><option value={key}>{value}</option>)}
-            {facets.some(f=>f.region==='unknown')&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
+            {facets.some(f=>hasRegion(f,'unknown'))&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
           </select>
         </label>
         <label class="only"><input type="checkbox" name="milestone" value="1"/>{zh?'仅里程碑':'Milestones only'}</label>
@@ -212,7 +213,7 @@ const descriptions={
         {group.year&&<h2 id={'year-'+group.year} tabindex="-1">{group.year}</h2>}
         <ul>{group.rows.map(({id,url,title,description,date,meta,item,label})=>{
           const linked='source' in item?relatedEvents(item):'name' in item?forEntity(item.id):[item];
-          const place='on' in item?location(item):undefined;
+          const eventLocations='on' in item?eventPlaces(item):[];
           const ref=source('source' in item?item.source:item.sources[0]);
           const story='source' in item?{title,author:ref.author,pending:hasPendingEvidence(item),
             links:linked.map(e=>({id:e.id,on:e.on,end:e.end,title:e.title[lang],text:metadata(item,e).text}))}:undefined;
@@ -255,7 +256,7 @@ const descriptions={
               <div class="record-meta">
                 <span class="grade">{ref.grade}</span><span>{project(linked[0].entity).name[lang]}</span>
                 {linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
-                {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}
+                {eventLocations.map(place=><span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>)}
                 {linked[0].topics?.map(topic=><span>{topicNames[topic][lang]}</span>)}
               </div>
             </details>}

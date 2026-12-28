@@ -74,6 +74,9 @@ export function validateArchive(input: unknown): Archive {
       errors.push(`${at('entities', i, 'silicon.source')}: measurement must cite an entity source`);
     }
   });
+  data.geography.forEach((place,i)=>{
+    if(place.region && !/^[a-z]{2}$/.test(place.region)) errors.push(at('geography',i,'region')+': invalid region code');
+  });
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     const edges = new Set<string>();
@@ -99,6 +102,33 @@ export function validateArchive(input: unknown): Archive {
       edges.add(key);
     }
     if (event.location) checkRefs(at('events', i, 'location'), 'geography', [event.location]);
+    const path = at('events',i,'placeLinks');
+    const links = event.placeLinks ?? [];
+    if (event.location && links.length) errors.push(path+': use either location or placeLinks');
+    if (event.openingType && (event.kind !== 'opening' || (event.shuttle && event.openingType !== 'submission')))
+      errors.push(path+': opening type conflicts with event');
+    checkRefs(path,'geography',links.map(l=>l.place));
+    const places = data.geography.filter(g=>g.id===event.location ||
+      links.some(l=>l.status==='documented' && l.place===g.id));
+    for (const link of links) {
+      const place = data.geography.find(g=>g.id===link.place);
+      if (!place?.sources.includes(link.source)) errors.push(path+': link must cite its place evidence');
+      if (link.end && (!link.on || link.on.length!==link.end.length || link.end<link.on))
+        errors.push(path+': invalid place interval');
+      if (link.status==='planned' && place?.role!=='venue') errors.push(path+': only a venue can be scheduled');
+    }
+    const review = event.placeReview;
+    if (links.length && !review) errors.push(path+': missing place review');
+    if (review) {
+      if (!event.sources.includes(review.source)) errors.push(path+': review must cite event evidence');
+      const known = places.some(g=>g.region);
+      const venue = places.some(g=>g.role==='venue');
+      if ((['located','hybrid'].includes(review.status) && !known) ||
+        (['insufficient','conflict','planned'].includes(review.status) && known) ||
+        (review.status==='online' && venue) || (review.status==='hybrid' && !venue) ||
+        (review.status==='planned' && !links.some(l=>l.status==='planned')))
+        errors.push(path+': location evidence conflicts with review');
+    }
     if (event.shuttle) checkRefs(at('events', i, 'shuttle'), 'tapeouts', [event.shuttle]);
     if (event.shuttle && (event.kind === 'tapeout' || event.kind === 'return')) {
       const run = data.tapeouts.find(item => item.id === event.shuttle);

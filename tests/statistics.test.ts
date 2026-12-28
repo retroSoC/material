@@ -14,7 +14,7 @@ it('counts each event, report, source and project at its own grain', () => {
     expect(row.documented).toBe(evidence.length);
     expect(row.open).toBe(evidence.filter(l=>l.access==='open').length);
   }
-  expect(s.coverage.location).toBe(a.events.filter(e=>e.location).length);
+  expect(s.coverage.location).toBe(a.events.filter(e=>e.location || e.placeLinks?.some(l=>l.status==='documented')).length);
   expect(s.runs.submissions).toBe(a.metrics.reduce((n,m)=>n+m.value,0));
 });
 

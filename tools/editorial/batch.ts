@@ -206,6 +206,11 @@ export function revisions(snapshot: Snapshot) {
         for (const lang of languages) copy[lang].push([row.id, field, pair[lang]]);
         delete facts[field];
       }
+      if (group === 'events' && 'placeReview' in row && row.placeReview) {
+        const {note,...entry}=row.placeReview;
+        for (const lang of languages) copy[lang].push([row.id, 'placeReview.note', note[lang]]);
+        facts.placeReview=entry;
+      }
       if (group === 'events' && 'contributions' in row && row.contributions) {
         facts.contributions = row.contributions.map(({ role, ...entry }) => {
           for (const lang of languages) copy[lang].push([row.id, 'role.'+entry.actor, role[lang]]);

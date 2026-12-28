@@ -272,8 +272,14 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
         };
       }, read(file(lang + '/landscape/index.html')));
       const atlas = read(file(lang + '/atlas/index.html'));
-      expect(atlas).toContain('data-coverage-count>0 / 2<');
-      expect(atlas).not.toMatch(/data-atlas-row=|class="map-pin"|tt01-opens|retrosoc-plan/);
+      // The surviving tapeout has a documented partner. Neither the return
+      // nor any of the withdrawn events may inherit that affiliation.
+      expect(atlas).toContain('data-coverage-count>1 / 2<');
+      expect(atlas.match(/data-atlas-row=/g)).toHaveLength(1);
+      expect(atlas.match(/class="map-pin"/g)).toHaveLength(1);
+      expect(atlas).toContain('id="atlas-yanqihu-tapeout"');
+      expect(atlas).toContain('data-region="cn"');
+      expect(atlas).not.toMatch(/atlas-yanqihu-return|tt01-opens|retrosoc-plan/);
       const stats = read(file(lang + '/statistics/index.html'));
       expect(stats).toContain('data-stat="events">2<');
       expect(stats).not.toContain('/tapeouts/tt01/');

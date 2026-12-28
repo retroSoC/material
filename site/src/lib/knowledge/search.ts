@@ -79,8 +79,10 @@ export function makeIndex(db: Library) {
 
   function describe(entry: Entry, lang: Language) {
     const { row, group } = entry;
-    const location = 'on' in row && row.location
-      ? db.data.geography.find((g) => g.id === row.location) : undefined;
+    const locations = 'on' in row ? db.locations(row).map(place=>({
+      id:place.id, role:place.role, region:place.region, name:place.name[lang], evidence:db.evidence(place.id,lang)
+    })) : [];
+    const regions = 'on' in row ? db.regions(row) : [];
     const newsDates = 'events' in row ? {
       published:db.evidence(row.id,lang)[0].published ?? null,
       eventDates:row.events.map(id=>{
@@ -90,9 +92,9 @@ export function makeIndex(db: Library) {
     } : {};
     return { id: row.id, group, title: title(entry, lang), ...newsDates,
       on: 'on' in row ? row.on : undefined, end: 'end' in row ? row.end : undefined,
-      region: 'on' in row ? db.region(row) : undefined,
-      location: location && { id: location.id, role: location.role,
-        name: location.name[lang], evidence: db.evidence(location.id, lang) },
+      region: regions.length===1 ? regions[0] : undefined,
+      location: locations.length===1 ? locations[0] : undefined,
+      ...('on' in row && row.placeReview ? {locations,placeNote:row.placeReview.note[lang]} : {}),
       evidence: db.evidence(row.id, lang) };
   }
   return { rank, describe };

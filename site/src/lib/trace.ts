@@ -45,6 +45,8 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
           link.relation==='uses-pdk'?(zh?'使用工艺套件':'Uses PDK'):(zh?'使用工具':'Uses tool');
         row.notes.push(verb+' '+target.name[lang]+' · '+link.version+' · '+link.source);
       }
+      for (const link of item.placeLinks??[]) add(link.place);
+      if (item.placeReview) row.notes.push(item.placeReview.note[lang]);
       if (item.location) add(item.location);
     } else if ('events' in item) {
       item.events.forEach(add);

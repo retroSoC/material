@@ -33,6 +33,10 @@ function material(root: string, id: string, to: Language) {
     }
     if (group==='events')
       for (const item of roleFields.parse(row.contributions)) copy['role.'+item.actor]=item.role[lang]??'';
+    if (group==='events' && row.placeReview) {
+      const review=z.object({note:z.object({zh:z.string().optional(),en:z.string().optional()})}).parse(row.placeReview);
+      copy['placeReview.note']=review.note[lang]??'';
+    }
     if (group === 'entities') copy.body = article(root, id, lang);
     return copy;
   };
@@ -84,10 +88,12 @@ export function applyTranslation(root: string, id: string, to: Language) {
   if (document.errors.length || digest(document.toJS()[index]) !== digest(context.record))
     throw new Error(id + ': draft changed while importing translation');
   const roles = context.group==='events' ? roleFields.parse(context.record.contributions) : [];
-  const metadataChanged = fields.some((key) => target[key] !== original[key]) ||
+  const placeChanged=target['placeReview.note']!==original['placeReview.note'];
+  const metadataChanged = placeChanged || fields.some((key) => target[key] !== original[key]) ||
     roles.some(item=>target['role.'+item.actor]!==original['role.'+item.actor]);
   if (metadataChanged) {
     for (const key of fields) document.setIn([index, key, to], target[key]);
+    if (placeChanged) document.setIn([index,'placeReview','note',to],target['placeReview.note']);
     roles.forEach((item,i)=>document.setIn([index,'contributions',i,'role',to],target['role.'+item.actor]));
     archiveSchema.shape[context.group].element.parse(document.toJS()[index]);
   }

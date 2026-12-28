@@ -1,3 +1,4 @@
+import {placeIndex,documentedPlaces} from './places';
 import type { Archive } from '../../../schemas/archive';
 import { layers, topics } from '../../../schemas/archive';
 import { tapeoutIndex, tapeoutSummary } from '../../../tools/tapeouts';
@@ -28,10 +29,15 @@ export function statistics(data: Archive) {
       return {key, documented:claims.length, open:claims.filter(l => l.access === 'open').length};
     }),
     coverage: {
-      location: data.events.filter(e => e.location).length,
+      location: locatedEvents(data).length,
       disclosure: projects.filter(p=>p.disclosure).length,
       silicon: projects.filter(p=>p.disclosure?.silicon).length,
       dated: data.news.filter(n=>published.get(n.source)).length,
     },
   };
+}
+
+export function locatedEvents(data: Archive) {
+  const places=placeIndex(data);
+  return data.events.filter(e=>documentedPlaces(e,places).length>0);
 }

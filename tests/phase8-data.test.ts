@@ -23,7 +23,10 @@ test('the v82 reference set and the new material stay independently auditable',(
   expect(profile.functionSources.size).toBe(24);
   expect(projects.filter(p=>profile.byEntity.has(p.id))).toHaveLength(54);
   expect(projects.filter(p=>p.disclosure?.layers.length)).toHaveLength(62);
-  expect(data.events.filter(e=>e.location)).toHaveLength(71);
+  const v89=replay(history('.').slice(0,89)).data;
+  const baseline=v89.events.filter(e=>e.location);
+  expect(baseline).toHaveLength(71);
+  for(const row of baseline) expect(data.events.find(e=>e.id===row.id)?.location).toBe(row.location);
   expect(base.tapeouts.filter(t=>t.progress?.length)).toHaveLength(21);
   expect(data.tapeouts.filter(t=>t.progress?.length)).toHaveLength(23);
   const added=data.tapeouts.flatMap(t=>(t.progress??[]).filter(p=>

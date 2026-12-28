@@ -137,3 +137,9 @@
   .atlas .atlas-filters label:first-child { flex-basis:56%; }
   .atlas .atlas-filters label:nth-child(2) { flex-basis:35%; }
 }
+
+.atlas-inset { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 17px 0; color:var(--mid); font-size:13px; }
+.atlas-inset .map-pin { position:static; transform:none; min-height:32px; padding:4px 10px; }
+.atlas-where > div + div:not([hidden]) { margin-top:6px; }
+.atlas [hidden] { display:none !important; }
+.atlas-where, .atlas-evidence { overflow-wrap:anywhere; }

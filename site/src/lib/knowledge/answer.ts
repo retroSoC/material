@@ -5,7 +5,7 @@ import { normalize, type Index } from './search';
 
 // A date interrogative alone does not establish the kind of fact being asked
 // for. Match supported predicates to the event or its documented subject.
-function supports(q: string, event: Milestone) {
+function supports(q: string, event: Milestone, revision: number) {
   const text = normalize([event.id, ...Object.values(event.title), ...Object.values(event.summary)].join(' '));
   const topic = q.replace(/tiny tapeout/g, '');
   // The broad event kind is a browsing category. An activity start does
@@ -28,7 +28,17 @@ function supports(q: string, event: Milestone) {
       (!!manual && /手册|manual/.test(topic) && manual.test(topic));
   }
   if (event.id === 'rv-bcn-partnership' && !/合作|partnership/.test(topic)) return false;
-  if (event.kind === 'opening' && event.location && !event.shuttle && !event.topics?.includes('fabrication')) {
+  if (event.openingType==='registration') {
+    // The signed date covers the opening of registration only.
+    if (event.id!=='efcl-bari-call') return false;
+    return /^(?:pulp的?)?efcl巴里暑校(?:的)?(?:(?:何时|什么时候|哪天)(?:开放|开始)(?:报名|注册)|(?:报名|注册)(?:何时|什么时候|哪天)(?:开放|开始))$/.test(topic.replaceAll(' ','')) ||
+      /^when did (?:registration for (?:the )?(?:pulp )?efcl (?:bari summer school|summer school in bari)|(?:the )?(?:pulp )?efcl (?:bari summer school|summer school in bari) registration) (?:open|begin|start)$/.test(topic);
+
+  }
+  // Editions through v91 predate the explicit opening subtype.
+  const legacyStart = revision<=91 && !event.openingType && event.kind==='opening' &&
+    event.location && !event.shuttle && !event.topics?.includes('fabrication');
+  if (event.openingType === 'event' || legacyStart) {
     return /(?:训练营|课程|研讨会|会议|bootcamp|workshop|conference)/.test(topic) &&
       /(?:何时|什么时候|哪年)(?:开始|开幕|举行|举办)$|^when did .+ (?:begin|start)$|^when was .+ held$/.test(topic) &&
       !/投稿|提交|征稿|开放|报名|注册|发布|submit|submission|registration|release|call for|accept/.test(topic);
@@ -211,10 +221,11 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     ];
     if (!asksVenue.some((pattern) => pattern.test(venueQuery))) return unsure();
     const matches = db.data.events.filter((e) => e.on.startsWith(year) &&
-      normalize(e.title.en).includes(series) && e.location);
+      normalize(e.title.en).includes(series) && db.locations(e).some(g=>g.role==='venue'));
     if (matches.length !== 1) return unsure();
     const [e] = matches;
-    const venue = db.data.geography.find((g) => g.id === e.location && g.role === 'venue');
+    const venues = db.locations(e).filter(g=>g.role==='venue');
+    const venue = venues.length===1 ? venues[0] : undefined;
     if (!venue) return unsure();
     return result('answered', [eventClaim(e), claim(venue.id, (zh ? '活动举办地 · ' : 'Venue · ') + venue.name[lang])]);
   }
@@ -246,7 +257,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
       truncated: change.total > change.items.length } };
   }
   if (/国家.*最多|全球.*排名|which country.*most|country ranking/.test(q)) {
-    const known = db.data.events.filter((e) => db.region(e) !== 'unknown').length;
+    const known = db.data.events.filter((e) => db.locations(e).length>0).length;
     return { ...unsure(), coverage: { revision, known, total: db.data.events.length,
       path: 'api/v1/editions/' + revision + '/archive.json',
       scope: zh ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' :
@@ -403,7 +414,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const exact = normalize(e.id) === q;
   if (!exact && !/何时|什么时候|哪年|哪天|日期|几月|时间|何年|哪一年|when|what (year|date|day|month)|^date |是否|吗$|did |was |发布了什么|what changed/.test(q))
     return unsure();
-  if (!exact && !supports(q, e)) return unsure();
+  if (!exact && !supports(q, e, revision)) return unsure();
   if (/具体哪天|具体日期|精确到日|exact day|exact date|what day/.test(q) && e.on.length < 10)
     return unsure([eventClaim(e)]);
   if (!exact) {

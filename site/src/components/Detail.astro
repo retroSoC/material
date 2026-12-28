@@ -15,7 +15,7 @@ import Section from './Section.astro';
 import Profile from './Profile.astro';
 import Disclosure from './Disclosure.astro';
 import {entityKinds, regionRoles,topicNames} from '../lib/i18n';
-import {location as eventPlace} from '../lib/records';
+import {eventPlaces} from '../lib/records';
 import Icon from './Icon';
 import Correction from './Correction.astro';
 import ProjectList from './ProjectList.astro';
@@ -31,7 +31,8 @@ const event = events.find(row => row.id === id);
 const report = reports.find(row => row.id === id);
 const selected = event ? [event] : report ? relatedEvents(report) : forEntity(id);
 const projects = archive.entities.filter(p => p.id!==id && selected.some(e => participants(e).includes(p.id)));
-const place=event && eventPlace(event);
+const places=event ? eventPlaces(event) : [];
+const scheduled=(event?.placeLinks??[]).filter(l=>l.status==='planned');
 const related=relatedReports(selected);
 const suggested=report ? offers(archive.entities,selected,lang) : [];
 const peers = report ? related.filter(r=>r.id!==id) : [];
@@ -45,10 +46,15 @@ const reportSteps = report ? runs.flatMap(run=>
     .map(step=>({run,step}))) : [];
 const returnEvidence = event?.kind==='return' && projects.find(p=>
   p.id===event.entity && p.silicon && event.sources.includes(p.silicon.source))?.silicon;
+const placeEvidence = [...new Set([
+  ...(event?.placeReview ? [event.placeReview.source] : []),
+  ...places.flatMap(p=>p.sources),
+  ...scheduled.flatMap(l=>archive.geography.find(g=>g.id===l.place)?.sources??[]),
+])];
 const references = new Set([
   ...(entity?.sources ?? []), ...(report ? [report.source] : []),
   ...selected.flatMap(e => e.sources), ...runs.flatMap(r => r.sources),
-  ...(silicon ? [silicon.source] : []), ...(place?.sources??[]),
+  ...(silicon ? [silicon.source] : []), ...placeEvidence,
 ]);
 const citations = Array.from(references,source);
 const illustrated = featured.find(item=>item.id === (event?.entity ?? entity?.id));
@@ -91,10 +97,15 @@ const Content = story && (await render(story)).Content;
         <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{zh?'阅读原文':'Read original'} <Icon name="external" size={14}/></a></div>}
       {event && <div class="aliases">
         {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
-        {place && (place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
+        {places.map(place=>place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
           <span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>)}
         {event.topics?.map(topic=><a href={href(lang,'timeline')+'?topic='+topic}>{topicNames[topic][lang]}</a>)}
       </div>}
+      {event?.placeReview && <aside class="notice" data-place-note>
+        {event.placeReview.note[lang]}{' '}
+        <span>{zh?'地点依据':'Location evidence'} {placeEvidence.map((sid,i)=>
+          <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>
+      </aside>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
         {zh ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}

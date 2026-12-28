@@ -324,6 +324,49 @@
           },
           "location": {
             "$ref": "#/$defs/__schema0"
+          },
+          "placeLinks": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "placeReview": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "located",
+                  "online",
+                  "hybrid",
+                  "planned",
+                  "insufficient",
+                  "conflict"
+                ]
+              },
+              "note": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "source": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "status",
+              "note",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "openingType": {
+            "type": "string",
+            "enum": [
+              "event",
+              "registration",
+              "submission"
+            ]
           }
         },
         "required": [
@@ -432,7 +475,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema9"
+              "$ref": "#/$defs/__schema10"
             }
           },
           "sources": {
@@ -644,6 +687,36 @@
       "additionalProperties": false
     },
     "__schema9": {
+      "type": "object",
+      "properties": {
+        "place": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "documented",
+            "planned"
+          ]
+        },
+        "on": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "end": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "required": [
+        "place",
+        "source",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
       "type": "object",
       "properties": {
         "stage": {

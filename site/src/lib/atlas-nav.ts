@@ -1,12 +1,12 @@
 import type { Language } from '../../../schemas/archive';
-import { groupEvents, intensity, type MapPoint } from './atlas';
+import { matchesScope, groupEvents, intensity, type MapPoint } from './atlas';
 import { href, nav } from './i18n';
 
 function atlasQuery(input: URLSearchParams) {
   const params = new URLSearchParams();
   for (const key of ['role', 'year', 'topic', 'region', 'zoom']) {
-    const value = input.get(key);
-    if (value && /^[a-z0-9-]{1,64}$/.test(value)) params.set(key,value);
+    const values=input.getAll(key);
+    if(values.length) params.set(key,values.length===1 && /^[a-z0-9-]{1,64}$/.test(values[0]) ? values[0] : 'invalid');
   }
   return params;
 }
@@ -41,10 +41,12 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
   const fields = [...form.querySelectorAll('select')];
   const region = form.querySelector<HTMLSelectElement>('[name=region]')!;
   const rows = [...page.querySelectorAll<HTMLElement>('[data-atlas-row]')].map(node=>({
-    node, point: JSON.parse(node.dataset.atlasRow!) as MapPoint,
+    node, matches: JSON.parse(node.dataset.atlasRow!) as MapPoint[],
     link: node.querySelector<HTMLAnchorElement>('.atlas-event')!,
   }));
-  const points = rows.map(r=>r.point);
+  const points = rows.flatMap(r=>r.matches);
+  const missing = JSON.parse(page.querySelector<HTMLElement>('[data-missing]')!.dataset.missing!) as [string,string[]][];
+  const unknownLink = page.querySelector<HTMLAnchorElement>('.atlas-overview a')!;
   const regions = [...page.querySelectorAll<HTMLButtonElement>('.atlas-list [data-region]')];
   const european = new Set(regions.filter(b=>b.dataset.europe==='true').map(b=>b.dataset.region!));
   const buttons = [...page.querySelectorAll<HTMLButtonElement>('[data-region]')];
@@ -62,7 +64,19 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       role: params.get('role')??'', year: params.get('year')??'', topic: params.get('topic')??'',
       region: region.value,
     });
-    const euroCount = [...european].reduce((n,k)=>n+(counts.get(k)??0),0);
+    const scope={year:params.get('year')??'',topic:params.get('topic')??''};
+    const euroCount=groupEvents(points.filter(p=>european.has(p.region)),{...scope,role:params.get('role')??'',region:''}).total;
+    const known=groupEvents(points,{...scope,role:'',region:''}).total;
+    const unknown=missing.filter(([year,topics])=>matchesScope({year,topics},scope)).length;
+    const denominator=known+unknown;
+    page.querySelector('[data-coverage-count]')!.textContent=known+' / '+denominator;
+    page.querySelector('[data-percent]')!.textContent=denominator?(100*known/denominator).toFixed(1)+'%':'—';
+    const query=new URLSearchParams({region:'unknown'});
+    if(scope.year) query.set('year',scope.year);
+    if(scope.topic) query.set('topic',scope.topic);
+    unknownLink.href=href(lang,'timeline')+'?'+query;
+    unknownLink.hidden=!unknown;
+    unknownLink.textContent=unknown+(zh?' 个事件无已核实地区 ↗':' events without a confirmed region ↗');
     const max = Math.max(1,...counts.values());
     for (const node of page.querySelectorAll<HTMLElement>('[data-overlay]')) {
       node.hidden = node.dataset.overlay !== zoom;
@@ -99,14 +113,22 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
         button.hidden = !n && !selected;
       } else button.hidden = !n;
     }
+    const inset=page.querySelector<HTMLElement>('[data-inset]');
+    if(inset) inset.hidden=!inset.querySelector('button:not([hidden])');
     page.querySelector('[data-region-count]')!.textContent = String(counts.size);
     const active = region.value ? region.selectedOptions[0].text : '';
     page.querySelector('[data-map-total]')!.textContent = active
       ? active+' · '+visible.size+' / '+total+' ↓'
       : (zh?'查看 ':'View ')+total+(zh?' 个事件 ↓':total===1?' event ↓':' events ↓');
-    for (const {node,point,link} of rows) {
+    for (const {node,matches,link} of rows) {
+      const point=matches[0];
       node.hidden = !visible.has(point.id);
       if (node.hidden) continue;
+      const included=matches.map(p=>(!region.value || region.value===p.region) &&
+        (!params.get('role') || params.get('role')===p.role));
+      for(const el of node.querySelectorAll<HTMLElement>('[data-match]')) el.hidden=!included[Number(el.dataset.match)];
+      for(const el of node.querySelectorAll<HTMLElement>('[data-evidence-for]'))
+        el.hidden=!el.dataset.evidenceFor!.split(',').some(idx=>included[Number(idx)]);
       const target = new URL(link.href);
       target.search = params.toString();
       target.searchParams.set('at',point.id);
@@ -138,9 +160,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       const value = query.get(field.name)??'';
       // Never broaden a saved selection when a country has no outline or a
       // withdrawal removed the last event in a year. Use the reviewed options.
-      const preserve = (field === region && /^[a-z]{2}$/.test(value)) ||
-        (field.name === 'year' && /^[1-9]\d{3}$/.test(value));
-      if (preserve && ![...field.options].some(o=>o.value===value)) {
+      if (value && ![...field.options].some(o=>o.value===value)) {
         field.add(new Option(value.toUpperCase()+(zh?' · 数据不足':' · Insufficient data'),value));
       }
       field.value = value;

@@ -1,17 +1,17 @@
 {
   "batch": "tiny-multi-process",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "998470a1272cab0d21a27411a2dabad6da9d7a07913b1c93ee62a7e0b3beb10c",
-    "zh": "dd82c7ee212ee77c9a354aa89549b1684510c9a67c357a37405321f555fd3223",
-    "en": "9a5297ee759b4c833dabd0333b875c357c6aa1ad35549af5480aea414cbbea20",
+    "facts": "8b6ad886748580a6f552973710fd394633cbfcbe69a06a371d24df9018e80afa",
+    "zh": "4fe401689bbe510ff7543807548429381bae9cc37f030c7b26db1f9c34b515db",
+    "en": "e0d57eec9e9cc7244e1fc2ffb5446c371a3f5c3b0d61c1fa12ff5fb63042c198",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "ff664bb76f3119dbc031a79fc2efbe9943aa04bea34a5da4e0fe30955042bed7"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "54e35488add027676ff101871705069e06679a3016f286b83646c71ca503ebac"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.701Z",
+  "reviewedAt": "2026-12-28T14:13:29.351Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "ttsky26b-release-91",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev80-ihp",
       "original": true,
@@ -211,5 +217,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，tiny-multi-process 校样 5961d46586e5，界面 29605738a038。本批次涉及 13 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 31 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 967a716b66c1。核对用途、逐项功能来源、版本和开放层、提交包与公告日期、阶段和计量边界及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

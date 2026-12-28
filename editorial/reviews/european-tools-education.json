@@ -1,17 +1,17 @@
 {
   "batch": "european-tools-education",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "f18caac437bb54101ab634133a7e01a1d4e41ddb1aaf3fd3227d38da885ac415",
-    "zh": "febfe8a8eba548ce0f3f1b1549bf276323544669d46a59a0b68db0a0591d5e69",
-    "en": "0efd4be09f32f3bdbfffd48f92e36359c8a1e329aca4f048a9f5feebf33fa041",
+    "facts": "d2671d080e95f66b619169931c8363e3576852f3d96a26e1cc8729ae34a0039a",
+    "zh": "fd299e29df8333871ab8148b1630e57b9e17fc0598006224efdec2fae3dfdb20",
+    "en": "b61f78165dff5c3580340e9c64798bd09beddce0a0d9edaec414421121542019",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "5da9ac27f1a8e08ae1396d55c826b356cff1ddab1d2341bad6205e841d3ed87f"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "7e2340561757a80c1606df3b08395c1c88165fb14a5590fb15b1647d351a8208"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.654Z",
+  "reviewedAt": "2026-12-28T14:13:29.881Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-tampere-course-fi",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kit-tt",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vga-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vga-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "spade-fpl",
       "original": true,
@@ -175,5 +199,5 @@
       "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 989d97211669。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 0891194ce127。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

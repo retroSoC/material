@@ -1,17 +1,17 @@
 {
   "batch": "design-agent-studies",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "0bf424eb847958b25a3ec049dce6ea373d50a98700deeaa5303e2517036ebf65",
-    "zh": "9d2ec206b4654f16a85c308616931777bf2031132f4ebcdb997fa979c1db0909",
-    "en": "3318dc9d7e8e03797387981c456b706f04fd6efa265473465e040c1a8a7325cd",
+    "facts": "62799e0cb384e2af8e82ca08bf2a26709c1bdc560e5c33c5b4d2e052c585ea74",
+    "zh": "7196b3088e340a080e9e629531d89289f6caf7dc0ae7331b0b64a7cfe57b76cb",
+    "en": "0025718b6da8bae22f79a31147cb4df9ad4872477a447fc9cac727f98cfe3e71",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "e93301646f1c3531fc8c34954be198fc8a8108efd386464af56c45c9249a9e2f"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "a7079aeaa13cee779005de669d964a0b75332fef6e55442c1a21f2edd4da75a7"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.411Z",
+  "reviewedAt": "2026-12-28T14:13:29.059Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,48 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-ac-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-accu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-tb",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-rtllm-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p10a-asap7-asu",
       "original": true,
@@ -247,5 +289,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 42be4072d055。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 552b03803012。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

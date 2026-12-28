@@ -1,17 +1,17 @@
 {
   "batch": "early-silicon",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "42bf1e55a22a14eeb66b121d947ca02ce50f2b7c7e9b62a08bbeafb6d01c18b2",
-    "zh": "a6be06033da6f4530ea6031b9a9c37767ec9f634db53925208a2d038b57a3e4d",
-    "en": "3f31dd39c0feaabfae9e4f50f00546e059ca61f8aea3b2017c4447b0ac77930b",
+    "facts": "84e6ab833709f8bf737c9bc57a4c9aebaa6c265ea45a7462b4ce88d7c03da266",
+    "zh": "156f662204cd0acda19b83248310bafa58d75807962941f9995fed000cfa2c69",
+    "en": "986e9207a5874d4bc5f9e2f352885314bb469b4097a4e9295b517853fed65977",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "82f96486f0dd1aefaf122983031db7a661faca2ab3b4f8dc97a12364d53fce2b"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "56da3479a628912deaa87a131c9f50f9f84aca5bfea10008124a10d3051d2e13"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.138Z",
+  "reviewedAt": "2026-12-28T14:13:27.691Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-leon-release",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev80-estec",
       "original": true,
@@ -49,5 +55,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，early-silicon 校样 84b9599240d6，界面 29605738a038。本批次涉及 6 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 4 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 7a87a75a6f9e。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

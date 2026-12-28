@@ -64,7 +64,18 @@ it('does not turn a matching shuttle into an automatic event merge or match unre
     },
     'Fixture',
   );
-  const [group] = replayRows([item], false, refs).report.groups;
+  // The original bulletin now attests a shuttle stage. A different report
+  // about the same shuttle must still take the candidate-event path.
+  const [bulletin] = replayRows([item], false, refs).report.groups;
+  expect(bulletin.route).toBe('known-source');
+  expect(bulletin.sources).toEqual(['ttihp26b-news-91']);
+  expect(bulletin.events).toEqual([]);
+  const followup = observation({
+    ...item,
+    nativeId: 'secondary-report',
+    url: 'https://tinytapeout.com/news/ttihp26b-fixture-followup/',
+  }, 'Independent fixture');
+  const [group] = replayRows([followup], false, refs).report.groups;
   expect(group.route).toBe('possible-event');
   expect(group.similar.map((m) => m.event)).toEqual(['ttihp26b-closes']);
   expect(group.events).toEqual([]);

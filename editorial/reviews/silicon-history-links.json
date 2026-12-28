@@ -1,17 +1,17 @@
 {
   "batch": "silicon-history-links",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "3b3603e339698813d329d4d3328db63564d1f9715edd4c3427bc729a897d9acb",
-    "zh": "ef7be05e90751d6bea9831bd1bb3f4bf573476662d4416d9220456e7794489cd",
-    "en": "91a9061d3cfd8aa4c0f7501995950ed6913a0a3c8051071a89be4705988dd185",
+    "facts": "856e55be1afea18e83d19818c6861292c29118e5aa57b6a4ee5dfa30fa645c1f",
+    "zh": "d4a92f159cf134b12226ebc48d628f0002bb1f831e395d496b4a0306b894ff68",
+    "en": "7ec7c17a3c8b42c6c7afc4bede97ad376ec48f782581394c0e3c40bca9e9f062",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "099fa7ceedecbbea3abe85241e9ac3edcf73b94da056ddc42d670b48e19ea2fa"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "a3c478a522fb1316f942a600198aafde3b6f134962f0c920a6b28960c1866c35"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.826Z",
+  "reviewedAt": "2026-12-28T14:13:32.176Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "riscv-isa-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-umsa-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-coriolis-notices",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-hurricane-cell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev82-lip6",
       "original": true,
@@ -151,5 +175,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，silicon-history-links 校样 10d7c8bdacfa，界面 29605738a038。本批次涉及 5 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 21 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 7eaae3cc7259。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

@@ -1,17 +1,17 @@
 {
   "batch": "design-workshops",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "1f6829ac6dcf75e53918c96fbef5b9aa8db75ec284f7d4f89e5c6633ec1f88f8",
-    "zh": "143944cd5b076c56aaf3cc283eb6cc4d06c5c2c5b14f0effe21349a57517a3fb",
-    "en": "9a5e5f0a306473be56957634dbd569d2091602bf58e6b3aeb0e5d84f919f0e2a",
+    "facts": "59cf9128cbd7fd8ca7dc249944c1e929bce2380ff6e2ada9973a7ca479ab3896",
+    "zh": "e92e767db06f2794f2b605bd9eb6fbd4c0d06547418401d1c94b5c9bdfc81b59",
+    "en": "ef04b113bd95291d79d23b94c299d4a952f03b7a8fd0909289208e976c2b075a",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "d8273f42e6f5c6a9a2656493a51ccac0c1de4f93bf8632d7f5da8a1833849f18"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "ff06a2e5fa4c5cca11b7bef994d21cb6f7ac9a54dddac50d2695e20def8de151"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:15.255Z",
+  "reviewedAt": "2026-12-28T14:13:28.835Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-vga-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-vga-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-guatemala",
       "original": true,
@@ -121,5 +133,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 096d73094752。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 4b63640d3f8a。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

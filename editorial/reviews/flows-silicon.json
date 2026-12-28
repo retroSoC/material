@@ -1,17 +1,17 @@
 {
   "batch": "flows-silicon",
-  "base": 99,
+  "base": 100,
   "versions": {
-    "facts": "e90c9ebffe699d5c6a4dee2177a9275e14cc63cfc330623022c37f06cc97e4f9",
-    "zh": "9390a4709468e891ce4e4137753bf32a5f14e39a3f06efaba3fb30b1ce757ac9",
-    "en": "35be2c67c42256bcead77635924ebca4910614f82f11577984e073e41b6714a0",
+    "facts": "93e5da3cc928c779254ade5db8b7a3867519d6c2b1d725de62e7b1696e1439b1",
+    "zh": "a3e31f1f097eb9807a12908e7974a894351d23c8597119075971ef7434bc995e",
+    "en": "c9bada42a1e498c0d9365e477cdbb364c79507075c0a0d971c2c58eca05d5288",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
-    "zh-tw": "b14316b6f3fa25296fa994511812778d2beb924e75f9beab1978ea4eeece62a0"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "a5ef0e2279478cb6dd2f7ebedb54d5b4f68d9ecea2e996899c2241072f4a36a5"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T13:02:14.891Z",
+  "reviewedAt": "2026-12-28T14:13:28.265Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,66 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90a-ll-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-basilisk-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-cli",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-iic-shell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p10a-spade-compiler",
       "original": true,
@@ -259,5 +319,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 86–88 · 校样 9c43ed1cfc8a。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
+  "reason": "受托复核任务 89–91 · 校样 84f19816994c。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

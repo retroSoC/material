@@ -11,6 +11,16 @@ const review=entity.projectReview;
 const evidence=entity.disclosure;
 const repo=evidence?.repository;
 const maintainers=evidence?.maintainers;
+const qualifiers:Record<string,[string,string]>={
+  '(software)':['（软件）','（軟體）'],
+  '(benchmark content)':['（评测内容）','（評測內容）'],
+  '(top-level RTL)':['（顶层 RTL）','（頂層 RTL）'],
+  '(root LICENSE)':['（根目录 LICENSE）','（根目錄 LICENSE）'],
+  'separate notice in src/alu.v':['src/alu.v 另有声明','src/alu.v 另有聲明'],
+};
+const license=lang==='en'?repo?.license:Object.entries(qualifiers).reduce(
+  (label,[key,copy])=>label?.replace(key,copy[lang==='zh'?0:1]),repo?.license
+);
 const datedEvidence=[...new Set(evidence?.layers.map(l=>l.source))].map(source).filter(s=>s.published);
 const definitions=layers.map(key=>{
   const claim=evidence?.layers.find(c=>c.layer===key);
@@ -37,7 +47,7 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
       <dd><a href={source(repo.source).url} rel="noopener noreferrer" target="_blank">{repo.name} · {repo.revision.slice(0,10)} ↗</a></dd>
     </div>}
     {repo&&<div><dt>{lang === 'zh-tw' ? '儲存庫授權聲明' : lang === 'zh' ? '仓库许可声明' : 'Repository terms'}</dt>
-      <dd>{repo.licenseSource?<a href={source(repo.licenseSource).url} rel="noopener noreferrer" target="_blank">{repo.license?.replace('(software)',lang === 'zh-tw' ? '（軟體）' : lang === 'zh' ? '（软件）' : '(software)').replace('(benchmark content)',lang === 'zh-tw' ? '（評測內容）' : lang === 'zh' ? '（评测内容）' : '(benchmark content)')} ↗</a>:
+      <dd>{repo.licenseSource?<a href={source(repo.licenseSource).url} rel="noopener noreferrer" target="_blank">{license} ↗</a>:
         <span>{lang === 'zh-tw' ? '未核實' : lang === 'zh' ? '未核实' : 'Unconfirmed'}</span>}</dd>
     </div>}
     {maintainers&&<div data-maintainers><dt>{lang === 'zh-tw' ? '文件列出的維護者' : lang === 'zh' ? '文档列出的维护者' : 'Documented maintainers'}</dt>
@@ -65,5 +75,5 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 .assessment a {color:var(--action);font-weight:650}
 .tag-evidence {display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:10px}
 
-@media(max-width:680px){.disclosure .repo-title{display:grid;gap:6px;overflow-wrap:anywhere}}
+@media(max-width:680px){.disclosure .section-heading{display:grid;gap:6px;overflow-wrap:anywhere}}
 </style>

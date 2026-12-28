@@ -1,17 +1,17 @@
 {
   "batch": "yanqihu",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "955b99f96c8a50cddfd596831831e3584c809abae88194510984e36310b5d9c6",
-    "zh": "bbb77f09849451166aecb4178d606595544b443be3d3136285861ef84b5cb53f",
-    "en": "28370f94f104d65ff0ddc28c72b4a03603d514ef4a615a732fc55fde4046a8f5",
+    "facts": "0c1c66f286b3fddbc22953780c583a12eb476f8f18e493830ced647d8ed91037",
+    "zh": "1caec62a4306c9876565061e1ac240c1fe05fba864165e0e374945e00c793230",
+    "en": "dce7ba149a9f47b7e570afda609639fd79d0ded5d9835ab9b1bc79743e3f4e4f",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "2f88cf081596d39cbe1264b463c3e88ae881ee8bb5d42104f4225faf4ab2a0f8"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "37f4b8c03c1b88ef23432113ebd87ddac17e5b06dc2ce7c7b843ac70f0ee4a4d"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.116Z",
+  "reviewedAt": "2026-12-28T14:13:27.530Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-xiangshan-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pcl-shenzhen",
       "original": true,
@@ -43,5 +49,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，yanqihu 校样 383616b4f872，界面 29605738a038。本批次涉及 1 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 3 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 fa30f2517a03。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

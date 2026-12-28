@@ -1,17 +1,17 @@
 {
   "batch": "analog-layout-and-testing",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "da5706614c2d023d63dee39ec8ad454dcacf099f3cf81f211ea3ecc9b4c184f4",
-    "zh": "85a997a191e5031147a6ffee6cfd12b7199ae40714941834bcf1858566387773",
-    "en": "6d2b94e9945f813d49eac9cbe044fa3affba6fab4b1eb66a6bc57a689409804d",
+    "facts": "94197c9bb00e3e2ef86e578002bd2fd0ba35792ad5c09a2fa45f670449106c52",
+    "zh": "70607ba75394b140be238b1cc9270c74ae0f16958888db925aed86ca994e36dd",
+    "en": "96000a2fa8a5a45bd830d13b834888f1d71f6c866f9bfc20786d3e555d245e34",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "ece79eeab18a6dfb1ec7417827769f049ca8abe84639e7b15bd598e868bbeed3"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "ce30ea263644757de73f3e29b8148bbfd53175f3219d37f4f6f7f208a6d517f2"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.215Z",
+  "reviewedAt": "2026-12-28T14:13:30.673Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,36 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "chipalooza-first-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky-preview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-meta",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-openfasoc-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-fet",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-ef",
       "original": true,
@@ -301,5 +331,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，analog-layout-and-testing 校样 889710df4496，界面 29605738a038。本批次涉及 8 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 46 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 affb7d2bb286。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

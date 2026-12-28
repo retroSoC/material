@@ -1,17 +1,17 @@
 {
   "batch": "remaining-catalog-evidence",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "c2f132c5121a04ca494ec79edb7b5e9d824662bd4d3109f2bec00ea6502f47a6",
-    "zh": "e389ac3403fa48142ba99fc8601de82f5422b12ac30a3feb131a5faf788f29f1",
-    "en": "e20d04feef7c31560a063e30a40cdff60440090c58627f62aae8d6deb5929eff",
+    "facts": "43b17645abcea973d8d7b00fc0c28eadf7bb56fd776511334c723a6507fd1da2",
+    "zh": "9b07fbc38147953579550443c242811e5a953df379e7b5dfe14fee9a39659907",
+    "en": "c53dd07c43b3f2fb1c4e62c5a5302a90c83cd6ef3a619377b611d1235f4834e4",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "95f52a1c70b42f5e72d703af8bebf2f8aaa577c0d9f11d814033ca99a0146e78"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "594fbe34ffae9bf5fbdd0427512b13aaa1d6736e79666e9834dbb088d9b7c2ac"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.736Z",
+  "reviewedAt": "2026-12-28T14:13:31.814Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "riscv-isa-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-coriolis-notices",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-hurricane-cell",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-ef",
       "original": true,
@@ -139,5 +157,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，remaining-catalog-evidence 校样 9f412ee319e0，界面 29605738a038。本批次涉及 6 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 19 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 06c09f3f5bf1。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

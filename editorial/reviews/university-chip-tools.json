@@ -1,17 +1,17 @@
 {
   "batch": "university-chip-tools",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "11a978330ae982d022112efe31b01463a0f78228555e1b35f141211224ea50ae",
-    "zh": "e8019741f94f7f7a47c6bcfbf93aa292c9be66aad72ef783c4051262e6bf9194",
-    "en": "d4a4617ed59cd4ba5c37198e59605ec17231663ea587f323c86f102f8ac34a41",
+    "facts": "b98d0300b34fe453e4cf4b619e1dfb51e8dbf3924abbd01fc14984047e0250e7",
+    "zh": "9f8d9082aa662c6aaf6a2a90f2bd6fa6ef949a5c9c8aaf326d85e75817b718c8",
+    "en": "f047f79833045134eed40bca37240ae3211d84220cce70a548f72a6359d004c0",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "fe1f9af0390b4447d3465ee83b5c623508c5a8e88daedf57ecf15d061636dbab"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "3a2797f5f7b97d7c41944f69466db726af7e6ffc0a447a9081903641406eca38"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.957Z",
+  "reviewedAt": "2026-12-28T14:13:30.052Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,102 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p89c-umsa-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "chipalooza-first-89",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sky-preview",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-yard-sifive",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-yard-build",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-yard-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-module",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-meta",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-openfasoc-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-glayout-fet",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-page",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-rtl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-simproc-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p89c-ladib-recap",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "glayout-snapshot",
       "original": true,
@@ -217,5 +313,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，university-chip-tools 校样 b17590f9e463，界面 29605738a038。本批次涉及 10 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 32 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 2f353a7d76ba。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

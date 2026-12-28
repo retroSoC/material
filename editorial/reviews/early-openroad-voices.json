@@ -1,17 +1,17 @@
 {
   "batch": "early-openroad-voices",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "afee13baa015789b4ba96259e3a165ebc85cb6e3a1c01159a3819c0b0abd02f4",
-    "zh": "6148497833fdf0adb5b5e666eabf6cc356a6e51b8a577c0d4ca2558cecdc3487",
-    "en": "8e24d36ef00719221599c0d8582782556091cabc202cc3798163b59f803431e5",
+    "facts": "2d16f24c5bb1ed18f4274754ff409c363960fcc4ab2d4db22bff4b3a5694e965",
+    "zh": "b953d2f5f88141059ba97e6f3a3b4c583cfbfe7ca79ee2d38ee5a7345d1d9ce9",
+    "en": "a9f623d66356c20061ec5714dfc1e00482cdac4f94c562064ddc562ffa436992",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "012e99c2bb8d415e4f589ab09ca0193289ef56992e8f05a34de0973ecb2c594a"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "f04140b90a51be1e515dfac963896a7a72613a3d0defe852ffd4c8c5fc5f7503"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.006Z",
+  "reviewedAt": "2026-12-28T14:13:30.243Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xschem",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-xschem-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-vlsid",
       "original": true,
@@ -253,5 +271,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，early-openroad-voices 校样 191eb48463ba，界面 29605738a038。本批次涉及 16 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 38 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 a788b96c3f94。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

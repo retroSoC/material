@@ -1,17 +1,17 @@
 {
   "batch": "eda-history",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "98170f901e91bf31ae965cd1a97d2c8a683e0eafa748df47c212e1aea4fd4681",
-    "zh": "bfe2e8d0e69c19a2baa576a89d04b66fe04aeede94668a4694c62c1297dae783",
-    "en": "cbad9f813367f86962dab808d9409c6c5d7f1e1327136cf54e4c997cbec43e38",
+    "facts": "409e7cfab1e9daef7ec2a786b508208a343d5d7779ad15fa2455be57dde15cf4",
+    "zh": "36794da5fc743c2e2bab6f683a5c7ebbea71426f345950ef4118e179e2f2a4d1",
+    "en": "8710e61c988917c71fb83d26edb201e2d3474a7a0f5cac69fe965f9503f76428",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "cd48d2dd9b0ee1ee17711a3a314c09d207e919778febc44a458e0aa8c93d7f95"
+    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
+    "zh-tw": "218bc3592bc8fce1d6e813b7f2d34436f4aa03d389821e7c89e76ffd0e2575bf"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.215Z",
+  "reviewedAt": "2026-12-28T14:13:28.027Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,60 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p90b-verilator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-qflow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-module",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openram",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-openroad",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-opensta",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-dec94",
       "original": true,
@@ -145,5 +199,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，eda-history 校样 c73b93b3453f，界面 29605738a038。本批次涉及 13 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 20 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 89–91 · 校样 50cc7bb411da。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
 }

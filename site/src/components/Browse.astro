@@ -4,7 +4,7 @@ import { roles, roleKeys } from '../lib/profiles';
 import { archive,featured,events,insights,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
 import { href,base,grades,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
-import { listing,location,hasPendingEvidence,metadata } from '../lib/records';
+import { listing,eventPlaces,hasPendingEvidence,metadata } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
 import Tracks from './Tracks.astro';
@@ -212,7 +212,7 @@ const descriptions={
         {group.year&&<h2 id={'year-'+group.year} tabindex="-1">{group.year}</h2>}
         <ul>{group.rows.map(({id,url,title,description,date,meta,item,label})=>{
           const linked='source' in item?relatedEvents(item):'name' in item?forEntity(item.id):[item];
-          const place='on' in item?location(item):undefined;
+          const eventLocations='on' in item?eventPlaces(item):[];
           const ref=source('source' in item?item.source:item.sources[0]);
           const story='source' in item?{title,author:ref.author,pending:hasPendingEvidence(item),
             links:linked.map(e=>({id:e.id,on:e.on,end:e.end,title:e.title[lang],text:metadata(item,e).text}))}:undefined;
@@ -255,7 +255,7 @@ const descriptions={
               <div class="record-meta">
                 <span class="grade">{ref.grade}</span><span>{project(linked[0].entity).name[lang]}</span>
                 {linked[0].milestone&&<span class="milestone"><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
-                {place&&<span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>}
+                {eventLocations.map(place=><span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>)}
                 {linked[0].topics?.map(topic=><span>{topicNames[topic][lang]}</span>)}
               </div>
             </details>}

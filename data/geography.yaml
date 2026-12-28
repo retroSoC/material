@@ -544,3 +544,75 @@
   role: institution
   sources:
     - rptu-vga-paper
+
+- id: geo-singapore-museum-sg
+  region: "sg"
+  name: {"zh":"新加坡","en":"Singapore"}
+  role: "venue"
+  sources: ["singapore-schedule"]
+
+- id: geo-yanqihu-tapeout-cn
+  region: "cn"
+  name: {"zh":"中国","en":"China"}
+  role: "institution"
+  sources: ["xiangshan-docs","pcl-shenzhen"]
+
+- id: geo-basilisk-release-ch
+  region: "ch"
+  name: {"zh":"瑞士","en":"Switzerland"}
+  role: "institution"
+  sources: ["basilisk-preprint","basilisk-affiliations"]
+
+- id: geo-basilisk-release-it
+  region: "it"
+  name: {"zh":"意大利","en":"Italy"}
+  role: "institution"
+  sources: ["basilisk-preprint","basilisk-affiliations"]
+
+- id: geo-openroad-ucsd-us
+  region: "us"
+  name: {"zh":"美国","en":"United States"}
+  role: "institution"
+  sources: ["openroad-ucsd-post","ucsd-contacts"]
+
+- id: geo-oshcamp-talks-gb
+  region: "gb"
+  name: {"zh":"英国","en":"United Kingdom"}
+  role: "venue"
+  sources: ["oshcamp-tt"]
+
+- id: geo-munich-submission-de
+  region: "de"
+  name: {"zh":"德国","en":"Germany"}
+  role: "institution"
+  sources: ["aemy-report"]
+
+- id: geo-efcl-bari-call-it
+  region: "it"
+  name: {"zh":"意大利","en":"Italy"}
+  role: "venue"
+  sources: ["bari-schedule"]
+
+- id: geo-croc-release-ch
+  region: "ch"
+  name: {"zh":"瑞士","en":"Switzerland"}
+  role: "institution"
+  sources: ["croc-paper","croc-affiliations","basilisk-affiliations"]
+
+- id: geo-croc-release-it
+  region: "it"
+  name: {"zh":"意大利","en":"Italy"}
+  role: "institution"
+  sources: ["croc-paper","croc-affiliations","basilisk-affiliations"]
+
+- id: geo-agent-ppa-cn
+  region: "cn"
+  name: {"zh":"中国","en":"China"}
+  role: "institution"
+  sources: ["ppa-full"]
+
+- id: geo-hanyang-tiny-thesis-kr
+  region: "kr"
+  name: {"zh":"韩国","en":"South Korea"}
+  role: "institution"
+  sources: ["hanyang-catalog","hanyang-campuses"]

@@ -6,7 +6,12 @@ import { bounds, classify } from '../tools/intake/digest';
 
 const log = history('.');
 const data = replay(log.slice(0, 68)).data;
-const currentText = read('data/insights.yaml');
+// The v92 reviews change event evidence for the week and the year.
+const now = read('data/insights.yaml');
+const v80 = parseIssues(now);
+v80.find(i=>i.period==='week')!.pin='c4a5bffa4d48d13da169ee7d7b6dbea8cd58709e492c87462c81904f85875d5d';
+v80.find(i=>i.period==='year')!.pin='15f971ba9e58cd01a1b3c2f8d242d846b0f1efafb171b5e92b0edcab89bb2ae8';
+const currentText=JSON.stringify(v80);
 // v80 adds the Nanjing affiliation to agent-ppa. Keep the published v68
 // fingerprint with the v68 snapshot, never recompute it from the test input.
 const legacy = parseIssues(currentText);
@@ -61,3 +66,11 @@ test('removing or correcting referenced evidence hides that edition of the artic
   expect(() => parseIssues(JSON.stringify(invalid))).toThrow();
   expect(() => parseIssues(JSON.stringify([invalid[1], invalid[1]]))).toThrow();
 });
+
+test('the pilot rebases exactly two reviewed features without changing their copy',async()=>{
+  const {loadArchive}=await import('../tools/archive');
+  const draft=loadArchive();
+  expect(approvedIssues(draft,now).map(i=>i.period)).toEqual(['month','week','year']);
+  expect(approvedIssues(draft,currentText).map(i=>i.period)).toEqual(['month']);
+  expect(approvedIssues(replay(log.slice(0,91)).data,now).map(i=>i.period)).toEqual(['month']);
+},30000);

@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const origin = 'http://127.0.0.1:4382';
+// Keep the usual CI port. Some Windows hosts reserve it even with no listener.
+const port=Number(process.env.MATERIAL_TEST_PORT ?? 4382);
+if (!Number.isInteger(port) || port<1024 || port>65535) throw Error('Invalid local test port');
+const origin = 'http://127.0.0.1:'+port;
 const root = (process.env.SITE_BASE || '/').replace(/\/$/, '') + '/';
 
 export default defineConfig({

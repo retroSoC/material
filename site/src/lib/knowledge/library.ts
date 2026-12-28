@@ -1,3 +1,4 @@
+import {eventRegions,documentedPlaces} from '../places';
 import type { SubjectRows } from '../subject-file';
 import type { Scope } from '../subjects';
 import { roleMatch } from '../functions';
@@ -62,7 +63,8 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     return { from, to, counts: Object.fromEntries(kinds.map((k) => [k, delta[k].length])),
       total: rows.length, items: rows.slice(offset, offset + limit) };
   }
-  const region = (e: Milestone) => (e.location && places.get(e.location)?.region) || 'unknown';
+  const regions = (e: Milestone) => eventRegions(e,places);
+  const locations = (e: Milestone) => documentedPlaces(e,places);
   function matches({ row }: Entry, f: Filters) {
     if (f.scope && !f.entity || f.entity && f.project && f.entity!==f.project) return false;
     if (f.entity && !('on' in row || 'events' in row)) return false;
@@ -81,9 +83,9 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     const associated = 'on' in row ? [row] : 'events' in row ? row.events.map((id) => events.get(id)!) : [];
     const isNews = 'events' in row;
     const published = isNews ? sources.get(row.source)?.published?.slice(0,4) ?? 'undated' : undefined;
-    return associated.some(e => matchesEvent(eventFacet(e,region(e),published),
+    return associated.some(e => regions(e).some(code=>matchesEvent(eventFacet(e,code,published),
       isNews ? f.yearBasis ?? 'event' : 'event', f) &&
-      (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status)));
+      (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status))));
   }
   function configurations(lang:Language,filter:{kit?:string;tool?:string}={}) {
     return kits.flatMap(k=>{
@@ -98,6 +100,6 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     });
   }
   const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
-  return { revision, data, entries, events, runs, region, record, evidence, compare, matches, trail, configurations, directory, ...query };
+  return { revision, data, entries, events, runs, regions, locations, record, evidence, compare, matches, trail, configurations, directory, ...query };
 }
 export type Library = ReturnType<typeof knowledge>;

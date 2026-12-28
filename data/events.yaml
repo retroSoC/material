@@ -1,4 +1,6 @@
 - id: yanqihu-tapeout
+  placeReview: {"source":"xiangshan-docs","status":"located","note":{"zh":"合作单位鹏城实验室位于中国深圳。晶圆制造地未核实。","en":"Peng Cheng Laboratory, a project partner, is in Shenzhen, China. The fabrication site is unconfirmed."}}
+  location: "geo-yanqihu-tapeout-cn"
   on: '2021-07'
   kind: tapeout
   entity: xiangshan
@@ -539,6 +541,8 @@
   sources: ["openlane-april"]
 
 - id: basilisk-release
+  placeReview: {"source":"basilisk-preprint","status":"located","note":{"zh":"论文署名单位包括瑞士苏黎世联邦理工学院和意大利博洛尼亚大学。署名不能确定晶圆制造地。","en":"The paper lists ETH Zurich in Switzerland and the University of Bologna in Italy. These affiliations do not establish the fabrication site."}}
+  placeLinks: [{"place":"geo-basilisk-release-ch","status":"documented","source":"basilisk-affiliations"},{"place":"geo-basilisk-release-it","status":"documented","source":"basilisk-affiliations"}]
   on: 2024-06-21
   kind: release
   entity: basilisk
@@ -1270,6 +1274,7 @@
   sources: ["opensusi-call"]
 
 - id: pico-workshop
+  placeReview: {"source":"pico-timeline","status":"online","note":{"zh":"IEEE 说明工作坊在线举行，未指定实体会场。","en":"IEEE describes an online workshop and gives no physical venue."}}
   on: "2021-04"
   kind: "results"
   entity: "sscs-pico"
@@ -1433,6 +1438,8 @@
   sources: ["croc-source"]
 
 - id: croc-release
+  placeReview: {"source":"croc-paper","status":"located","note":{"zh":"论文署名单位包括瑞士苏黎世联邦理工学院和意大利博洛尼亚大学。两地共享同一事件。","en":"The paper lists ETH Zurich in Switzerland and the University of Bologna in Italy. Both places refer to the same event."}}
+  placeLinks: [{"place":"geo-croc-release-ch","status":"documented","source":"croc-affiliations"},{"place":"geo-croc-release-it","status":"documented","source":"croc-affiliations"}]
   on: 2025-02
   kind: release
   entity: croc
@@ -1493,6 +1500,8 @@
   end: "2025-07-11"
 
 - id: hanyang-tiny-thesis
+  placeReview: {"source":"hanyang-catalog","status":"located","note":{"zh":"韩国为授予学位的汉阳大学所在地。无法从论文目录确定实验地点或制造地。","en":"South Korea is the location of Hanyang University, the degree-granting institution. The catalog does not establish a testing or fabrication site."}}
+  location: "geo-hanyang-tiny-thesis-kr"
   on: "2025-08"
   kind: "release"
   entity: "tiny-platform"
@@ -1568,6 +1577,8 @@
   end: "2026-02-20"
 
 - id: munich-submission
+  placeReview: {"source":"aemy-report","status":"located","note":{"zh":"课程所在院校为德国慕尼黑应用科学大学。课程项目的提交记录不能确定晶圆制造地。","en":"The course was held at Munich University of Applied Sciences in Germany. The submission record does not identify a fabrication site."}}
+  location: "geo-munich-submission-de"
   on: "2026-03"
   kind: "results"
   entity: "design-your-chip"
@@ -1737,6 +1748,8 @@
   sources: ["croc-class"]
 
 - id: oshcamp-talks
+  placeReview: {"source":"oshcamp-tt","status":"located","note":{"zh":"Tiny Tapeout 在英国赫布登布里奇的 OSHCamp 作了两场报告，合计一个事件。","en":"Tiny Tapeout gave two talks at OSHCamp in Hebden Bridge, UK. They count as one event."}}
+  location: "geo-oshcamp-talks-gb"
   on: "2026-08"
   kind: "results"
   entity: "tiny-platform"
@@ -2028,6 +2041,8 @@
   location: institution-aion-preprint
 
 - id: agent-ppa
+  placeReview: {"source":"ppa-full","status":"located","note":{"zh":"论文列明南京大学位于中国。华为诺亚方舟实验室的署名未注明具体研究地点，未据此推断其他地区。","en":"The paper places Nanjing University in China. The Huawei Noah’s Ark Lab affiliation gives no specific research site, so no further region is inferred."}}
+  location: "geo-agent-ppa-cn"
   on: 2026-12-21
   kind: release
   entity: agent-placement
@@ -2804,6 +2819,8 @@
   sources: ["opendb-woset-post"]
 
 - id: openroad-ucsd
+  placeReview: {"source":"openroad-ucsd-post","status":"located","note":{"zh":"美国为受赠机构加州大学圣迭戈分校的所在地。捐赠发生地点未核实。","en":"The United States is the location of the recipient, UC San Diego. The location of the transaction is unconfirmed."}}
+  location: "geo-openroad-ucsd-us"
   on: "2019-11-18"
   kind: "release"
   entity: "openroad"
@@ -4022,6 +4039,7 @@
   sources: ["gmid-toolbox-post"]
 
 - id: tool-opinion
+  placeReview: {"source":"tool-opinion-post","status":"insufficient","note":{"zh":"评论中提到的工具和高校不能用来判断发帖地点。","en":"The tools and university mentioned in the comment do not establish where it was posted."}}
   on: "2026-12-03"
   kind: "release"
   entity: "iic-osic-tools"
@@ -4745,6 +4763,9 @@
   sources: ["netstream-prize-post"]
 
 - id: efcl-bari-call
+  placeReview: {"source":"bari-schedule","status":"planned","note":{"zh":"主办方计划于 2027 年 7 月 5 日至 9 日在意大利巴里举行暑校。此处记录的是开放报名，计划会场不计入已举办活动。","en":"The organizers scheduled the school for 5–9 July 2027 in Bari, Italy. This record covers registration. The planned venue is excluded from counts of events held."}}
+  openingType: "registration"
+  placeLinks: [{"place":"geo-efcl-bari-call-it","status":"planned","source":"bari-schedule","on":"2027-07-05","end":"2027-07-09"}]
   on: "2026-11-04"
   kind: "opening"
   entity: "pulp-platform"
@@ -4778,6 +4799,8 @@
   sources: ["tokyo-workshop-submission-post"]
 
 - id: singapore-museum
+  placeReview: {"source":"singapore-schedule","status":"located","note":{"zh":"场地为新加坡艺术科学博物馆。馆方列出六个公开活动日，事件日期取自项目方的总结。","en":"The ArtScience Museum in Singapore lists six public dates. The event date is the date of the project’s recap."}}
+  location: "geo-singapore-museum-sg"
   on: "2026-12-22"
   kind: "results"
   entity: "tiny-platform"
@@ -5878,6 +5901,7 @@
   location: place-tampere-chip-course
 
 - id: orconf-2012
+  openingType: "event"
   entity: openrisc
   on: 2012-10-13
   end: 2012-10-14
@@ -5898,6 +5922,7 @@
     - opencores
 
 - id: orconf-2013
+  openingType: "event"
   entity: openrisc
   on: 2013-10-05
   end: 2013-10-06
@@ -5916,6 +5941,7 @@
   location: place-orconf-2013
 
 - id: orconf-2014
+  openingType: "event"
   entity: openrisc
   on: 2014-10-11
   end: 2014-10-12
@@ -5934,6 +5960,7 @@
   location: place-orconf-2014
 
 - id: orconf-2016
+  openingType: "event"
   entity: fossi
   on: 2016-10-07
   end: 2016-10-09
@@ -5954,6 +5981,7 @@
     - risc-v
 
 - id: orconf-2017
+  openingType: "event"
   entity: fossi
   on: 2017-09-08
   end: 2017-09-10
@@ -5975,6 +6003,7 @@
     - pulp-platform
 
 - id: orconf-2018
+  openingType: "event"
   entity: fossi
   on: 2018-09-21
   end: 2018-09-23
@@ -5996,6 +6025,7 @@
     - risc-v
 
 - id: orconf-2019
+  openingType: "event"
   entity: fossi
   on: 2019-09-27
   end: 2019-09-29
@@ -6014,6 +6044,7 @@
   location: place-orconf-2019
 
 - id: orconf-2023
+  openingType: "event"
   entity: fossi
   on: 2023-09-15
   end: 2023-09-17
@@ -6034,6 +6065,7 @@
     - openroad
 
 - id: orconf-2024
+  openingType: "event"
   entity: fossi
   on: 2024-09-13
   end: 2024-09-15
@@ -6054,6 +6086,7 @@
     - risc-v
 
 - id: orconf-2025
+  openingType: "event"
   entity: fossi
   on: 2025-09-12
   end: 2025-09-14
@@ -6074,6 +6107,7 @@
     - verilator
 
 - id: latch-up-2019
+  openingType: "event"
   entity: fossi
   on: 2019-05-04
   end: 2019-05-05
@@ -6091,6 +6125,7 @@
   location: place-latch-up-2019
 
 - id: latch-up-2023
+  openingType: "event"
   entity: fossi
   on: 2023-03-31
   end: 2023-04-02
@@ -6108,6 +6143,7 @@
   location: place-latch-up-2023
 
 - id: latch-up-2024
+  openingType: "event"
   entity: fossi
   on: 2024-04-19
   end: 2024-04-21
@@ -6129,6 +6165,7 @@
     - risc-v
 
 - id: latch-up-2025
+  openingType: "event"
   entity: fossi
   on: 2025-05-02
   kind: opening
@@ -6149,6 +6186,7 @@
     - risc-v
 
 - id: fossi-wosh-2019
+  openingType: "event"
   entity: fossi
   on: 2019-06-13
   end: 2019-06-14
@@ -6166,6 +6204,7 @@
   location: place-fossi-wosh-2019
 
 - id: fossi-fiesta-2018
+  openingType: "event"
   entity: fossi
   on: 2018-10-14
   kind: opening
@@ -6182,6 +6221,7 @@
   location: place-fossi-fiesta-2018
 
 - id: fossi-riscv-2017
+  openingType: "event"
   entity: fossi
   on: 2017-03-23
   kind: opening
@@ -6267,6 +6307,7 @@
     - rv-case-2014
 
 - id: rv-hot-chips
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2014-08-10
@@ -6286,6 +6327,7 @@
     - rv-ten-photos
 
 - id: rv-monterey
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2015-01
@@ -6304,6 +6346,7 @@
     - rv-fifteen
 
 - id: rv-berkeley
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2015-06
@@ -6321,6 +6364,7 @@
     - rv-ten-photos
 
 - id: rv-redwood
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2016-01
@@ -6338,6 +6382,7 @@
     - rv-ten-photos
 
 - id: rv-fourth
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2016-07
@@ -6356,6 +6401,7 @@
     - rv-fifteen
 
 - id: rv-mountain-view
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2016-11-29
@@ -6375,6 +6421,7 @@
     - rv-w4-notes
 
 - id: rv-shanghai
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2017-05-08
@@ -6393,6 +6440,7 @@
     - rv-w6-record
 
 - id: rv-milpitas
+  openingType: "event"
   entity: risc-v
   kind: opening
   on: 2017-11
@@ -6446,6 +6494,7 @@
     - shakti-chips
 
 - id: umsa-sessions
+  openingType: "event"
   entity: umsa-bootcamp
   kind: opening
   on: 2026-09-02

@@ -1,16 +1,16 @@
 {
   "batch": "early-openroad-voices",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "3c92e2f507d67ad9655b4133e193ebd4c5d01ed9f0a7227d9563101afb4f6733",
-    "zh": "77a74010fcb5412e679e5a6feaeaad0e74695f3a635b10c3329431728a96c483",
-    "en": "5739e4786f4bf78782f8832e7330066bb3ebb534ff4a4221961d257c1a59c83c",
+    "facts": "69826985ad02ae52c68f685aed63c817b3f22fe4aaf080b4cf8ea00afc3fa614",
+    "zh": "92ea0302e32194867a4d028ad287d36e185e860d6f606aa24555f5cbabde8b2a",
+    "en": "cf6fa46f96a6840bf0a4be7288608c325d18d5ceaac081ef688c33d962d3aadc",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:21.128Z",
+  "reviewedAt": "2026-12-28T02:17:31.377Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ucsd-contacts",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "xschem-snapshot",
       "original": true,
@@ -191,5 +197,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 c1ed8042。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 76–79 · 校样 a30fddabde6d。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
 }

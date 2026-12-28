@@ -1,3 +1,4 @@
+import {documentedPlaces, eventRegions, placeIndex} from './places';
 import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
 import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
@@ -9,18 +10,19 @@ export function hasPendingEvidence(item: Milestone | Project | Report, resolve =
   return ids.some((id) => resolve(id).verification === 'pending');
 }
 
-export function location(event: Milestone) {
-  return archive.geography.find((place) => place.id === event.location);
+const places = placeIndex(archive);
+
+export function eventPlaces(event: Milestone) {
+  return documentedPlaces(event,places);
 }
 
-function facet(event: Milestone): Facet {
-  const place = location(event);
-  return eventFacet(event, place?.region ?? place?.id ?? 'unknown');
+function facetsFor(event: Milestone): Facet[] {
+  return eventRegions(event,places).map(region=>eventFacet(event,region));
 }
 
 export function metadata(item: Milestone | Report | Project, occurrence?: Milestone): FilterRow {
   const related = occurrence ? [occurrence] : 'events' in item ? relatedEvents(item) : 'on' in item ? [item] : forEntity(item.id);
-  const facets = related.map(facet);
+  const facets = related.flatMap(facetsFor);
   const labels =
     'name' in item
       ? [...Object.values(item.name), ...Object.values(item.intro), ...item.aliases]

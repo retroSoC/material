@@ -1,16 +1,16 @@
 {
   "batch": "yanqihu",
-  "base": 1,
+  "base": 73,
   "versions": {
-    "facts": "6b1cd44110bdc0d23c3f1e30bde699afac46160ba525b04d256f3c4366440b37",
-    "zh": "b0a31e86f56e14156079da64287f5d2aed33aff361878be9d524ecbe749d9ed2",
-    "en": "34ddf6561ab620b7252c548863c5010c357535982d14a86568a26194c6a07728",
+    "facts": "7d0b3b3c5382519d2bfbd4ba5398054b5f612f6cd2c943b8a472bce7c3315040",
+    "zh": "aa7b2718c5bb2a2010d6b4e73ccc2917fcec48501bf47b70292fc5651af82f89",
+    "en": "452cb8a65aa2eb8d675b8cde9548312cfdcefe1102f496403c8c59a961356c29",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T13:06:07.363Z",
+  "reviewedAt": "2026-12-28T02:17:30.924Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "pcl-shenzhen",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "xiangshan-docs",
       "original": true,
@@ -35,5 +41,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 49–52 · bd8b1b206e。核对雁栖湖分支的核实现与原流片记录分列、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+  "reason": "受托复核 76–79 · 校样 ec56a7cfa57f。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
 }

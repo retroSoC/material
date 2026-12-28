@@ -1,3 +1,4 @@
+import {eventRegions,placeIndex} from '../../site/src/lib/places';
 import { subjectRows } from '../../site/src/lib/subject-file';
 import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
@@ -26,17 +27,17 @@ function pages(base: string, group: Group, id: string) {
 }
 
 export function eventIndexes(data: Archive) {
-  const locations = new Map(data.geography.map((row) => [row.id, row]));
+  const locations = placeIndex(data);
   const indexes = new Map<string, string[]>();
   function add(path: string, id: string) {
     if (!indexes.has(path)) indexes.set(path, []);
     indexes.get(path)!.push(id);
   }
   for (const event of data.events) {
-    const region = event.location ? locations.get(event.location)?.region : undefined;
-    if (region === 'unknown') throw new Error('Reserved region code');
     add('years/' + event.on.slice(0, 4) + '.json', event.id);
-    add('regions/' + slug.parse(region ?? 'unknown') + '.json', event.id);
+    for(const region of eventRegions(event,locations)) {
+      add('regions/' + slug.parse(region) + '.json', event.id);
+    }
   }
   return indexes;
 }

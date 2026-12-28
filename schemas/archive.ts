@@ -75,7 +75,18 @@ const event = z.strictObject({
   })).min(1).optional(),
   on: date, end: date.optional(),
   entity: id, shuttle: id.optional(), sources: links,
+  // A legacy location is one documented place. Never project a multi-place
+  // event or a future venue onto that field. Each place owns its role and sources.
   location: id.optional(),
+  placeLinks: z.array(z.strictObject({
+    place: id, source: id, status: z.enum(['documented','planned']),
+    on: date.optional(), end: date.optional(),
+  })).min(1).optional(),
+  placeReview: z.strictObject({
+    status: z.enum(['located','online','hybrid','planned','insufficient','conflict']),
+    note: localized, source: id,
+  }).optional(),
+  openingType: z.enum(['event','registration','submission']).optional(),
 });
 
 const news = z.strictObject({

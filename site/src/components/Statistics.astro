@@ -36,14 +36,14 @@ const completeness=[
   [lang === 'zh-tw' ? '有地點紀錄的事件' : lang === 'zh' ? '有地点记录的事件' : 'Events with location',coverage.location,archive.events.length,'events',locatedEvents(archive)],
   [lang === 'zh-tw' ? '有發布日期的報導' : lang === 'zh' ? '有发布日期的报道' : 'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
   [lang === 'zh-tw' ? '有版本說明的專案' : lang === 'zh' ? '有版本说明的项目' : 'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
-  [lang === 'zh-tw' ? '有矽驗證階段的專案' : lang === 'zh' ? '有硅验证阶段的项目' : 'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
+  [lang === 'zh-tw' ? '有晶片驗證紀錄的專案' : lang === 'zh' ? '有硅验证阶段的项目' : 'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
 ] as const;
 const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
 <div class="stats">
   <header class="page-heading">
     <div><span class="folio">{lang === 'zh-tw' ? '探索 / 資料' : lang === 'zh' ? '探索 / 数据' : 'Explore / Data'}</span><h1>{lang === 'zh-tw' ? '檔案統計' : lang === 'zh' ? '档案统计' : 'Archive statistics'}</h1>
-      <p>{lang === 'zh-tw' ? '僅統計本站收錄的紀錄，不代表行業總量。展開明細可核對來源。' : lang === 'zh' ? '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。' : 'Based on records in this archive. Follow the links to inspect the evidence.'}</p>
+      <p>{lang === 'zh-tw' ? '僅統計本站收錄的紀錄，不代表整體產業規模。展開明細可核對來源。' : lang === 'zh' ? '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。' : 'Based on records in this archive. Follow the links to inspect the evidence.'}</p>
     </div>
     <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{lang === 'zh-tw' ? '下載資料' : lang === 'zh' ? '下载数据' : 'Downloads'}</a>
   </header>
@@ -116,13 +116,13 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
     </div>
     <section class="stat-block">
       <h2>{lang === 'zh-tw' ? '投片批次與投稿' : lang === 'zh' ? '流片批次与投稿' : 'Shuttles and submissions'}</h2>
-      <p>{lang === 'zh-tw' ? '按歸檔時的狀態統計，開放批次以核實日程為準。提交設計不代表製造完成。' : lang === 'zh' ? '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。' : 'Recorded status at review time. Check the schedule for current availability. Submission does not confirm fabrication.'}</p>
+      <p>{lang === 'zh-tw' ? '依建檔時的狀態統計。開放中的批次以核對過的時程為準，提交設計不代表已完成製造。' : lang === 'zh' ? '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。' : 'Recorded status at review time. Check the schedule for current availability. Submission does not confirm fabrication.'}</p>
       <div class="run-split">{(['host','submitted','open','cancelled'] as const).map(k=>
         <details data-stat-run={k}><summary>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></summary>
           {archive.tapeouts.filter(run=>run.status===k).map(run=>
             <a class="stat-item" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a>)}
         </details>)}</div>
-      <p>{lang === 'zh-tw' ? '僅彙總有計量紀錄的已提交批次，母批次不重複計數。' : lang === 'zh' ? '仅汇总有计量记录的已提交批次，母批次不重复计数。' : 'Only measured submissions count. Hosts add no duplicate submissions.'}</p>
+      <p>{lang === 'zh-tw' ? '僅統計已提交且有投稿數紀錄的批次，母批次不重複計算。' : lang === 'zh' ? '仅汇总有计量记录的已提交批次，母批次不重复计数。' : 'Only measured submissions count. Hosts add no duplicate submissions.'}</p>
       <details open><summary>{lang === 'zh-tw' ? '投稿專案合計' : lang === 'zh' ? '投稿项目合计' : 'Total submissions'} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {zh?'批':'runs'})</summary>
         <div class="stat-scroll">{measured.map(({run,metric})=><a class="stat-value" href={href(lang,'tapeouts/'+run.id)}>
           <span>{run.name}</span><i aria-hidden="true" style={bar(metric!.value,measured[0].metric!.value)}></i>{metric!.value}</a>)}</div>

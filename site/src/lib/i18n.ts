@@ -24,7 +24,7 @@ export const nav = {
 export const kinds = {
   plan: { zh: '计划', 'zh-tw':'計畫', en: 'Proposal' },
   opening: { zh: '开放投稿', 'zh-tw':'開放投稿', en: 'Opened' },
-  deadline: { zh: '截止投稿', 'zh-tw':'截止投稿', en: 'Closed' },
+  deadline: { zh: '截止投稿', 'zh-tw':'投稿截止', en: 'Closed' },
   tapeout: { zh: '流片', 'zh-tw':'投片', en: 'Tapeout' },
   return: { zh: '回片', 'zh-tw':'收到晶片', en: 'Silicon' },
   launch: { zh: '启动', 'zh-tw':'啟動', en: 'Launch' },
@@ -41,7 +41,7 @@ export function eventLabel(event: Milestone, lang: Language) {
 }
 
 export const grades = {
-  S: { zh: '一手文档', 'zh-tw':'第第一手文件', en: 'Primary document' },
+  S: { zh: '一手文档', 'zh-tw':'第一手文件', en: 'Primary document' },
   A: { zh: '维护者自述', 'zh-tw':'維護者說明', en: 'Maintainer account' },
   B: { zh: '媒体报道', 'zh-tw':'媒體報導', en: 'Press report' },
   C: { zh: '社区动态', 'zh-tw':'社群動態', en: 'Community post' },
@@ -109,7 +109,7 @@ export const stageNames = {
   proposed: { zh: '投稿意向', 'zh-tw':'投稿意向', en: 'Proposed' },
   submitted: { zh: '已提交设计', 'zh-tw':'已提交設計', en: 'Design submitted' },
   fabricated: { zh: '已制造', 'zh-tw':'已製造', en: 'Fabricated' },
-  returned: { zh: '已回片', 'zh-tw':'已回片', en: 'Silicon received' },
+  returned: { zh: '已回片', 'zh-tw':'已收到晶片', en: 'Silicon received' },
   validated: { zh: '已实测', 'zh-tw':'已實測', en: 'Silicon tested' },
 };
 
@@ -120,8 +120,19 @@ const aliasLabels: Record<string,string> = {
   '共享流片':'共乘投片', '浙江创芯':'浙江創芯', 'Verilog 仿真器':'Verilog 模擬器',
   'Python RTL 验证':'Python RTL 驗證', 'SRAM 编译器':'SRAM 編譯器',
   'OpenROAD 项目':'OpenROAD 專案', 'OpenROAD 非营利组织':'OpenROAD 非營利組織',
-  '量产签核':'量產簽核', '东海理化':'東海理化', '硅信任根':'矽信任根', 'ISHI会':'ISHI會', '三模冗余':'三模冗餘',
+  '量产签核':'量產簽核', '东海理化':'東海理化', '硅信任根':'矽信任根', 'ISHI会':'ISHI會', '三模冗余':'三重模組冗餘',
 };
 export function taiwanAlias(value:string) {
   return Object.hasOwn(aliasLabels, value) ? aliasLabels[value] : value;
+}
+
+// Preserve the credited byline in the archive. Localize only known institution names in reader views.
+const institutionNames: Record<string, string> = {
+  '韩国国会图书馆': '韓國國會圖書館',
+  '南方日报': '南方日報',
+};
+
+export function displayAuthor(author: string, lang: Language) {
+  if (lang !== 'zh-tw') return author;
+  return author.split(' · ').map(name => Object.hasOwn(institutionNames, name) ? institutionNames[name] : name).join(' · ');
 }

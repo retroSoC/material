@@ -133,7 +133,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     if(scope.topic) query.set('topic',scope.topic);
     unknownLink.href=href(lang,'timeline')+'?'+query;
     unknownLink.hidden=!unknown;
-    unknownLink.textContent=unknown+(lang === 'zh-tw' ? ' 個事件無已核實地區 ↗' : lang === 'zh' ? ' 个事件无已核实地区 ↗' : ' events without a confirmed region ↗');
+    unknownLink.textContent=unknown+(lang === 'zh-tw' ? ' 筆事件尚未確認地區 ↗' : lang === 'zh' ? ' 个事件无已核实地区 ↗' : ' events without a confirmed region ↗');
     const max = Math.max(1,...counts.values());
     for (const node of page.querySelectorAll<HTMLElement>('[data-overlay]')) {
       node.hidden = node.dataset.overlay !== zoom;

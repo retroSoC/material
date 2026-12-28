@@ -48,7 +48,7 @@ export function queries(index:Relations) {
     if (selected.length<2 || selected.length>3) throw Error('Choose two or three distinct shuttles');
     const {measured,submissions}=tapeoutSummary(selected);
     return {measured,submissions,
-      note:lang === 'zh-tw' ? '僅統計有投稿指標的批次。階段日期是證據上界，未列階段未知。' : lang === 'zh' ? '仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。' : 'Only measured runs count. Stage dates are evidence cutoffs. Unlisted stages remain unknown.',
+      note:lang === 'zh-tw' ? '僅統計有投稿指標的批次。依現有證據，最遲在所列日期已達到該階段，未列出的階段仍待查證。' : lang === 'zh' ? '仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。' : 'Only measured runs count. Stage dates are evidence cutoffs. Unlisted stages remain unknown.',
       items:selected.map(({run,metric,events})=>({
         id:run.id,name:run.name,status:run.status,host:run.parent??null,
         process:run.process??null,processSource:run.processSource??null,call:run.call??null,events,

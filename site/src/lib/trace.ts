@@ -41,7 +41,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
       for (const link of item.technologyLinks??[]) {
         const target=data.entities.find(e=>e.id===link.target);
         if (!target) throw Error('Unavailable target');
-        const verb=link.relation==='implements-isa'?(lang === 'zh-tw' ? '實現' : lang === 'zh' ? '实现' : 'Implements'):
+        const verb=link.relation==='implements-isa'?(lang === 'zh-tw' ? '實作' : lang === 'zh' ? '实现' : 'Implements'):
           link.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件' : lang === 'zh' ? '使用工艺套件' : 'Uses PDK'):(zh?'使用工具':'Uses tool');
         row.notes.push(verb+' '+target.name[lang]+' · '+link.version+' · '+link.source);
       }
@@ -58,7 +58,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
           const code=repository.name+' @ '+repository.revision;
           row.versions.push(code);
           row.notes.push((lang === 'zh-tw' ? '儲存庫快照 · ' : lang === 'zh' ? '仓库快照 · ' : 'Repository snapshot · ')+code+' · '+repository.source);
-          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的矽進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Separate silicon scope · ')+version+' · '+silicon.source);
+          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的晶片製作進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Separate silicon scope · ')+version+' · '+silicon.source);
         }
       }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);

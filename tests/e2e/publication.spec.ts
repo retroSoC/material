@@ -438,7 +438,7 @@ test('published search, subscription scopes and language links agree on the proj
       await page.route(host+'/api/v1/editions.json',r=>r.abort());
       await prompt.fill('When did TT01 close?');
       await prompt.press('Enter');
-      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh-tw'?'無法核實':lang==='zh'?'无法核实':'Cannot verify');
+      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh-tw'?'無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。':lang==='zh'?'无法核实':'Cannot verify');
       await expect(page.locator('#answer-body a')).toHaveCount(0);
       await page.unroute(host+'/api/v1/editions.json');
       await page.locator('#search-mode').click();

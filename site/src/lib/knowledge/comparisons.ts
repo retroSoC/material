@@ -20,7 +20,7 @@ export function comparison(db: Library, question: string, lang: Language) {
   const done=(claims:ReturnType<typeof claim>[],note='')=>{
     if (!claims.length || claims.some(c=>!c.evidence.length)) return {
       status:'insufficient' as const,claims:[],candidates:[],
-      note:lang === 'zh-tw' ? '本版沒有足以比較的同口徑證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks comparable evidence.',
+      note:lang === 'zh-tw' ? '本版缺少可依相同標準比較的證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks comparable evidence.',
     };
     return {status:note?'qualified' as const:'answered' as const,claims,note,
       candidates:[...new Set(claims.map(c=>c.id))].slice(0,3)};
@@ -46,7 +46,7 @@ export function comparison(db: Library, question: string, lang: Language) {
         requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
-        const verb=e.relation==='implements-isa'?(lang === 'zh-tw' ? '實現 ' : lang === 'zh' ? '实现 ' : 'implements '):
+        const verb=e.relation==='implements-isa'?(lang === 'zh-tw' ? '實作 ' : lang === 'zh' ? '实现 ' : 'implements '):
           e.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件 ' : lang === 'zh' ? '使用工艺套件 ' : 'uses PDK '):(zh?'使用工具 ':'uses tool ');
         const target=db.data.entities.find(t=>t.id===e.target)!;
         return verb+target.name[lang];
@@ -86,7 +86,7 @@ export function comparison(db: Library, question: string, lang: Language) {
       }
       return done([claim(metric.id,(lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
         claim(id,(zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
-        lang === 'zh-tw' ? '送製紀錄與投稿指標分別列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'The layout count and submission metric have different scopes. Do not add them.');
+        lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'The layout count and submission metric have different scopes. Do not add them.');
     }
     if (/^@\s*的(?:投稿)?截止日和报道日(?:期)?分别(?:是什么|是哪天)$|^what were the @ deadline and report date$|^when was the @ deadline and when was it reported$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');

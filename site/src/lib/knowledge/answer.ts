@@ -336,7 +336,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     const fact = claim(shuttle.id, (zh ? '截至 ' : 'By ') + step.asOf + ' · ' + step.note[lang]);
     fact.evidence = fact.evidence.filter((s) => s.id === step.source);
     if (/具体|精确|确切|exact|what day/.test(q)) return unsure([fact]);
-    return result('qualified', [fact], lang === 'zh-tw' ? '這是證據時間上界。' : lang === 'zh' ? '这是证据时间上界。' : 'This is an evidence cutoff.');
+    return result('qualified', [fact], lang === 'zh-tw' ? '依現有證據，最遲在這個時間點已達到該階段。' : lang === 'zh' ? '这是证据时间上界。' : 'This is an evidence cutoff.');
   }
   if (run && db.runs.get(run)?.status === 'cancelled') {
     if (!/取消|cancel|状态|status|提交|投稿|流片|回片|submit|tape.?out/.test(q)) return unsure();

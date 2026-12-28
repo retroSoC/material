@@ -42,7 +42,7 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
   <Section title={lang === 'zh-tw' ? '最新報導' : lang === 'zh' ? '最新报道' : 'Latest news'} icon="feed" more={lang === 'zh-tw' ? '全部新聞' : lang === 'zh' ? '全部新闻' : 'All news'} href={href(lang,'news')}>
     <ReportList {lang} items={reports.slice(0,4)} compact/>
   </Section>
-  <Section title={lang === 'zh-tw' ? '歷史裡程碑' : lang === 'zh' ? '历史里程碑' : 'Milestones'} icon="milestone" more={lang === 'zh-tw' ? '完整時間軸' : lang === 'zh' ? '完整时间线' : 'Timeline'} href={href(lang,'timeline')}>
+  <Section title={lang === 'zh-tw' ? '歷史里程碑' : lang === 'zh' ? '历史里程碑' : 'Milestones'} icon="milestone" more={lang === 'zh-tw' ? '完整時間軸' : lang === 'zh' ? '完整时间线' : 'Timeline'} href={href(lang,'timeline')}>
     <ol class="milestones" aria-label={lang === 'zh-tw' ? '精選節點' : lang === 'zh' ? '精选节点' : 'Selected milestones'}>
       {milestones.map(event=><li><a href={href(lang,'events/'+event.id)}>
         <b>{event.on.slice(0,4)}</b><span>{event.title[lang]}</span>

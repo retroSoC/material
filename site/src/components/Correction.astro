@@ -14,13 +14,13 @@ const zh = lang !== 'en';
   <small class="correction-id">{id} · {published ? 'v' + publicRevision : lang === 'zh-tw' ? '預覽' : lang === 'zh' ? '预览' : 'Preview'}</small>
   <h3>{title}</h3>
   <form>
-    <label>{lang === 'zh-tw' ? '原出處' : lang === 'zh' ? '原出处' : 'Original source'}
+    <label>{lang === 'zh-tw' ? '原始出處' : lang === 'zh' ? '原出处' : 'Original source'}
       <select id="correct-source" required>
         {refs.map(source).map((s)=><option value={s.url} data-ref={s.id}>{s.name[lang]}</option>)}
       </select>
     </label>
     <a id="correct-original" target="_blank" rel="noopener noreferrer" href={source(refs[0]).url}>
-      {lang === 'zh-tw' ? '開啟原出處核對' : lang === 'zh' ? '打开原出处核对' : 'Check the original source'} ↗
+      {lang === 'zh-tw' ? '開啟原始出處核對' : lang === 'zh' ? '打开原出处核对' : 'Check the original source'} ↗
     </a>
     <label>{lang === 'zh-tw' ? '建議如何修改？' : lang === 'zh' ? '建议如何修改？' : 'What should change?'}
       <textarea id="correct-note" rows="3" placeholder={lang === 'zh-tw' ? '請說明具體欄位和更正理由。' : lang === 'zh' ? '请说明具体字段和更正理由。' : 'Describe the field and why it needs updating.'} required maxlength="1200"></textarea>
@@ -28,7 +28,7 @@ const zh = lang !== 'en';
     <label>{lang === 'zh-tw' ? '新證據連結' : lang === 'zh' ? '新证据链接' : 'Evidence URL'}
       <input id="correct-url" type="url" placeholder="https://" required maxlength="2048" />
     </label>
-  <p>{lang === 'zh-tw' ? '先在本機生成三語草稿。提交至 GitHub 後內容公開，請勿填寫個人隱私、金鑰或內部連結。' : lang === 'zh' ? '先在本机生成三语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。' : 'Draft locally with trilingual labels. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
+  <p>{lang === 'zh-tw' ? '先在本機產生三語草稿。提交至 GitHub 後內容公開，請勿填寫個人資料、金鑰或內部連結。' : lang === 'zh' ? '先在本机生成三语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。' : 'Draft locally with trilingual labels. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
     <div class="draft-actions">
       <small>{zh?'尚未提交':'Not submitted'}</small>
       <button type="submit" class="outline">{zh?'生成草稿':'Create draft'}　→</button>
@@ -40,7 +40,7 @@ const zh = lang !== 'en';
     {published && <div class="actions">
       <button id="correct-copy" class="outline">{lang === 'zh-tw' ? '複製草稿' : lang === 'zh' ? '复制草稿' : 'Copy draft'}</button>
       <a href="https://github.com/retroSoC/material/issues/new" target="_blank" rel="noopener noreferrer">
-        {lang === 'zh-tw' ? '去 GitHub 貼上並提交 ↗' : lang === 'zh' ? '去 GitHub 粘贴并提交 ↗' : 'Paste and submit on GitHub ↗'}
+        {lang === 'zh-tw' ? '前往 GitHub 貼上並送出 ↗' : lang === 'zh' ? '去 GitHub 粘贴并提交 ↗' : 'Paste and submit on GitHub ↗'}
       </a>
     </div>}
   </div>
@@ -126,13 +126,13 @@ const zh = lang !== 'en';
             item.group !== box.dataset.group || original.record.url !== draft.source ||
             !item.sourceIds.includes(original.record.id)) throw new Error();
         text.value = correctionDraft(draft);
-        status.textContent = lang === 'zh-tw' ? '草稿已生成，尚未傳送。' : lang === 'zh' ? '草稿已生成，尚未发送。' : 'Draft ready. Nothing has been sent.';
+        status.textContent = lang === 'zh-tw' ? '已產生草稿，尚未傳送。' : lang === 'zh' ? '草稿已生成，尚未发送。' : 'Draft ready. Nothing has been sent.';
       }
       result.hidden = false;
     } catch {
       if (token !== request) return;
       status.textContent = valid
-        ? (lang === 'zh-tw' ? '版本核對失敗。請保留建議，聯網重新整理頁面後重試。' : lang === 'zh' ? '版本核对失败。请保留建议，联网刷新页面后重试。' : 'Version check failed. Refresh after saving your note and reconnecting.')
+        ? (lang === 'zh-tw' ? '版本核對失敗。請保留建議，連上網路後重新整理頁面後重試。' : lang === 'zh' ? '版本核对失败。请保留建议，联网刷新页面后重试。' : 'Version check failed. Refresh after saving your note and reconnecting.')
         : (lang === 'zh-tw' ? '請填寫建議及不含帳號密碼的 HTTPS 證據連結。' : lang === 'zh' ? '请填写建议及不含账号密码的 HTTPS 证据链接。' : 'Enter a suggestion and an HTTPS link without credentials.');
     }
   };

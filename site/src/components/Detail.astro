@@ -111,7 +111,7 @@ const Content = story && (await render(story)).Content;
           <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>
       </aside>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
-        {lang === 'zh-tw' ? '待複核 · 本地樣例引用素材庫摘記，尚未核實原貼文。' : lang === 'zh' ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
+        {lang === 'zh-tw' ? '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。' : lang === 'zh' ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
       {event && sequence && <div class="sequence">
@@ -120,15 +120,15 @@ const Content = story && (await render(story)).Content;
       {returnEvidence && <Section icon="chip" title={lang === 'zh-tw' ? '專案實測依據' : lang === 'zh' ? '项目实测依据' : 'Project measurements'}>
         <dl class="facts">
           <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process'}</dt><dd>{returnEvidence.processNm} nm</dd></div>
-          <div><dt>{lang === 'zh-tw' ? '實測主頻' : lang === 'zh' ? '实测主频' : 'Measured clock'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
+          <div><dt>{lang === 'zh-tw' ? '實測時脈頻率' : lang === 'zh' ? '实测主频' : 'Measured clock'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
         </dl>
         <a class="source-by" href={'#'+returnEvidence.source}>{source(returnEvidence.source).name[lang]} ↘</a>
       </Section>}
       {silicon && <div class="spec-strip"><dl class="facts">
         <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process node'}</dt><dd><a href={'#'+silicon.source}>{silicon.processNm} nm</a></dd></div>
-        <div><dt>{lang === 'zh-tw' ? '主頻' : lang === 'zh' ? '主频' : 'Clock speed'}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
+        <div><dt>{lang === 'zh-tw' ? '時脈頻率' : lang === 'zh' ? '主频' : 'Clock speed'}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
       </dl>
-      {siliconStage && <dl class="stage-summary"><div><dt>{lang === 'zh-tw' ? '矽驗證' : lang === 'zh' ? '硅验证' : 'Silicon stage'}</dt>
+      {siliconStage && <dl class="stage-summary"><div><dt>{lang === 'zh-tw' ? '晶片驗證' : lang === 'zh' ? '硅验证' : 'Silicon stage'}</dt>
         <dd><a href={'#'+siliconStage.source}>{stageNames[siliconStage.stage][lang]}</a></dd></div></dl>}
       </div>}
       {!report && <RunFacts {lang} {runs}/>}
@@ -151,7 +151,7 @@ const Content = story && (await render(story)).Content;
       {report && selected.length > 0 && <Section icon="clock" title={lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
-      {reportSteps.map(({run,step})=><Section icon="chip" title={lang === 'zh-tw' ? '樣片與測試' : lang === 'zh' ? '样片与测试' : 'Samples and tests'}>
+      {reportSteps.map(({run,step})=><Section icon="chip" title={lang === 'zh-tw' ? '晶片樣品與測試' : lang === 'zh' ? '样片与测试' : 'Samples and tests'}>
         <div class="prose"><p>{step.note[lang]}</p></div>
         <a class="source-by" href={href(lang,'tapeouts/'+run.id)}>
           {run.name} · {runStages(lang)[step.stage]} · {zh?'截至':'By'} {step.asOf} ↗
@@ -194,7 +194,7 @@ const Content = story && (await render(story)).Content;
       {entity && <SubjectLinks {id} {lang}/>}
       <Trace ids={[id]} {lang}/>
       {report&&projects.length>0&&<details class="watch-actors">
-        <summary>{lang === 'zh-tw' ? '追蹤報導中的物件' : lang === 'zh' ? '关注报道中的对象' : 'Follow an entry in this story'}</summary>
+        <summary>{lang === 'zh-tw' ? '追蹤報導中的條目' : lang === 'zh' ? '关注报道中的对象' : 'Follow an entry in this story'}</summary>
         <div class="offer-list">{projects.map(p=>
           <a href={href(lang,'resources')+'?entity='+p.id+'&scope=all#following'}>{p.name[lang]} →</a>)}</div>
       </details>}

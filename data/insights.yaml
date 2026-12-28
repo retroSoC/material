@@ -47,7 +47,7 @@
         en: What a scan-chain test tells us
       body:
         zh: 到 2023 年 10 月 21 日，TT02 的上电记录已能证明芯片回到团队手中，也记录了扫描链测试。这个日期给出了回片时间的上界。要判断某项用户设计是否正常，还需查看针对它的测试。
-        zh-tw: "截至 2023 年 10 月 21 日，TT02 的上電報告已確認團隊收到晶片，並記錄了掃描鏈測試。這只能說明團隊最遲在當天已收到晶片。要判斷某項使用者設計是否正常，還得查看該設計的測試結果。"
+        zh-tw: "截至 2023 年 10 月 21 日，TT02 的通電報告已確認團隊收到晶片，並記錄了掃描鏈測試。這只能說明團隊最遲在當天已收到晶片。要判斷某項使用者設計是否正常，還得查看該設計的測試結果。"
         en: By 21 October 2023 the bring-up report placed TT02 chips in the team’s hands and described scan-chain tests. The report bounds the arrival date. A claim about an individual design still needs its own test evidence.
     - event: ics55-release
       sources:
@@ -73,7 +73,7 @@
         zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
         zh-tw: "9 月 22 日，ECOS 公布首輪 55 nm 晶片的板級測試結果。團隊在 7 月中旬已取得封裝完成的晶片。C2 和 C3 的 UART1 與 I²C 出現異常。晶片能啟動，並不代表所有介面都通過驗證。"
         en: On 22 September ECOS reported board tests on its first 55 nm run. Packaged chips were available by mid-July. UART1 and I²C showed anomalies on C2 and C3. Recording those exceptions distinguishes a successful bring-up from passing every interface test.
-  pin: 7ea8fa4f6ad60499258638cc7689a7e9a3a7ff97520e00df33c522d526fa4a4b
+  pin: f9217733854e6d529f40392e1b8dd96ff7f3ef48baa01f19650e4d071564623e
 - id: verification-week
   period: week
   until: 2026-12-21
@@ -83,7 +83,7 @@
     en: Where does verification begin?
   intro:
     zh: 从设计展开、随机激励到布局布线对照实验，本周选出三个看似相邻、检验对象却不同的环节。
-    zh-tw: "本週選出三個驗證環節，從設計展開、隨機激勵到佈局繞線的對照實驗。這些步驟彼此相關，檢查的對象卻各不相同。"
+    zh-tw: "本週選出三個驗證環節，從設計展開、隨機測試向量到擺置與繞線的對照實驗。這些步驟彼此相關，檢查的對象卻各不相同。"
     en: Three stops in a design flow, three distinct questions about evidence. This week covers elaboration, random stimulus and physical design comparisons.
   sections:
     - event: yosys-072-release
@@ -103,7 +103,7 @@
         - chips-verilator
       heading:
         zh: 确认随机激励的分布
-        zh-tw: "確認隨機激勵的分佈"
+        zh-tw: "確認隨機測試向量的分布"
         en: Check the stimulus distribution
       body:
         zh: CHIPS Alliance 介绍了 Verilator 约束随机化的改进。这里关注满足约束的结果如何分布。时间线记的是分享日，技术文章发表于此前。
@@ -121,7 +121,7 @@
         zh: 论文作者将七个设计分别放在 45 nm 和 7 nm 条件下比较。十四个案例来自这两组条件，不能当作十四个独立设计。
         zh-tw: "論文作者將七個設計分別放在 45 nm 和 7 nm 條件下比較。十四個案例來自這兩組條件，不能當作十四個獨立設計。"
         en: The authors evaluated seven designs at both 45 nm and 7 nm. Those two conditions produce fourteen cases from seven designs. Conclusions should stay within the reported evaluation setup.
-  pin: 7450637e0a77eabc6b44129c5ba534cd2d22f727206b9d1fa872fd07fabf9b52
+  pin: 101111f2086f07038c89a184ae5bfe0c802b452b8d0e9f85b939ce15e978e0df
 - id: learning-in-2025
   period: year
   until: 2025-12-31

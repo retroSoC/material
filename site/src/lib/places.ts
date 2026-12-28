@@ -25,7 +25,7 @@ export const geoLabels = {
   all:{zh:'全部事件', 'zh-tw':'全部事件',en:'All events'},
   located:{zh:'已定位', 'zh-tw':'已定位',en:'Located'},
   online:{zh:'线上活动', 'zh-tw':'線上活動',en:'Online'},
-  planned:{zh:'仅计划会场', 'zh-tw':'僅計畫會場',en:'Planned only'},
+  planned:{zh:'仅计划会场', 'zh-tw':'僅有預定會場',en:'Planned only'},
   insufficient:{zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence'},
 } as const;
 export type GeoGroup = Exclude<keyof typeof geoLabels,'all'>;

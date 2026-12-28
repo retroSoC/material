@@ -16,7 +16,7 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
       <div class="call-status"><span class="led"></span><span data-window>{zh?'官方日程':'Listed window'}</span>{!expanded && <span>{archive.tapeouts.find(t=>t.id===run.parent)?.name ?? run.process}</span>}</div>
       <h3><a href={href(lang,'tapeouts/'+run.id)}>{run.name} <Icon name="external" size={17}/></a></h3>
       {expanded && <div class="call-process">{[archive.tapeouts.find(t=>t.id===run.parent)?.name,run.process].filter(Boolean).join('　/　')}</div>}
-      <p>{expanded ? <span>{lang === 'zh-tw' ? '徵集視窗' : lang === 'zh' ? '征集窗口' : 'Submission window'}</span> : <Icon name="calendar" size={16}/>}{expanded && <><time datetime={call.opens}>{call.opens}</time> <b aria-hidden="true">→</b></>}{!expanded && (zh?'投稿截止':'Deadline')} <time datetime={call.deadline} aria-label={formatDate(call.deadline,lang)}>{call.deadline}</time></p>
+      <p>{expanded ? <span>{lang === 'zh-tw' ? '徵稿期間' : lang === 'zh' ? '征集窗口' : 'Submission window'}</span> : <Icon name="calendar" size={16}/>}{expanded && <><time datetime={call.opens}>{call.opens}</time> <b aria-hidden="true">→</b></>}{!expanded && (zh?'投稿截止':'Deadline')} <time datetime={call.deadline} aria-label={formatDate(call.deadline,lang)}>{call.deadline}</time></p>
       <div class="call-bottom">
         <small>{lang === 'zh-tw' ? '核對於' : lang === 'zh' ? '核对于' : 'Checked'} {call.asOf}</small>
         <a href={ref.url} target="_blank" rel="noopener noreferrer">{zh?'官方批次表':'Official schedule'}<Icon name="external" size={14}/></a>

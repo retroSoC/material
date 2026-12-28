@@ -40,7 +40,7 @@ const datasets=[
         {formats.map(f=><li data-format={f.file}>
           <strong>{f.name}</strong>
           {published ? <><a href={feeds[0].prefix+f.file}>{lang === 'zh-tw' ? '開啟' : lang === 'zh' ? '打开' : 'Open'} <Icon name="external" size={13}/></a>
-          <button class="outline" type="button">{lang === 'zh-tw' ? '複製地址' : lang === 'zh' ? '复制地址' : 'Copy URL'}</button></> : <span>{lang === 'zh-tw' ? '待發布' : lang === 'zh' ? '待发布' : 'Not published'}</span>}
+          <button class="outline" type="button">{lang === 'zh-tw' ? '複製網址' : lang === 'zh' ? '复制地址' : 'Copy URL'}</button></> : <span>{lang === 'zh-tw' ? '待發布' : lang === 'zh' ? '待发布' : 'Not published'}</span>}
         </li>)}
       </ul>
     </section>
@@ -84,8 +84,8 @@ const datasets=[
       try {
         await navigator.clipboard.writeText(link);
         button.textContent=lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
-        setTimeout(()=>{button.textContent=lang === 'zh-tw' ? '複製地址' : lang === 'zh' ? '复制地址' : 'Copy URL'},1600);
-      } catch {window.prompt(lang === 'zh-tw' ? '複製訂閱地址' : lang === 'zh' ? '复制订阅地址' : 'Copy feed URL',link)}
+        setTimeout(()=>{button.textContent=lang === 'zh-tw' ? '複製網址' : lang === 'zh' ? '复制地址' : 'Copy URL'},1600);
+      } catch {window.prompt(lang === 'zh-tw' ? '複製訂閱網址' : lang === 'zh' ? '复制订阅地址' : 'Copy feed URL',link)}
     });
   }
 </script>

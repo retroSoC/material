@@ -47,26 +47,26 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
       <h3>{lang === 'zh-tw' ? '符合條件的投片批次' : lang === 'zh' ? '匹配的流片批次' : 'Matching runs'} · {kit.runs.length}</h3>
       <div class="tags">{kit.runs.map(r=><a data-kit-run={r.id} href={href(lang,'tapeouts/'+r.id)}>{r.name}</a>)}</div>
     </>}
-    <p>{lang === 'zh-tw' ? '工具支援、具體設計與批次分別取證。工具配置不證明某個設計採用該工具。' : lang === 'zh' ? '工具支持、具体设计与批次分别取证。工具配置不证明某个设计采用该工具。' : 'Tool support, design use and shuttle records have separate evidence. A configuration alone cannot establish use in a design.'}</p>
+    <p>{lang === 'zh-tw' ? '工具支援、設計案例與投片批次分別查證。工具設定無法證明特定設計曾使用該工具。' : lang === 'zh' ? '工具支持、具体设计与批次分别取证。工具配置不证明某个设计采用该工具。' : 'Tool support, design use and shuttle records have separate evidence. A configuration alone cannot establish use in a design.'}</p>
   </div>}
   {using.map(k=>{
     const tool=k.tools.find(t=>t.id===id);
     const ref=tool?.source ?? k.evidence;
     return <div class="case" data-kit={k.id}>
-      <h3>{tool?(lang === 'zh-tw' ? '有配置說明的製程' : lang === 'zh' ? '有配置说明的工艺' : 'Documented tool support'):(lang === 'zh-tw' ? '設計使用的製程' : lang === 'zh' ? '设计使用的工艺' : 'Process used in this design')}</h3>
+      <h3>{tool?(lang === 'zh-tw' ? '有設定說明的製程' : lang === 'zh' ? '有配置说明的工艺' : 'Documented tool support'):(lang === 'zh-tw' ? '設計使用的製程' : lang === 'zh' ? '设计使用的工艺' : 'Process used in this design')}</h3>
       <a href={href(lang,'wiki/'+k.id)+'#kit'}>{project(k.id).name[lang]} ↗</a>
       <p>{tool ? tool.detail[lang] : k.design?.summary[lang]}</p>
       <a class="proof" href={source(ref).url}>{cite(ref)}</a>
     </div>
   })}
   {isPlatform && <div class="case">
-    <h3>{lang === 'zh-tw' ? '平臺批次與投稿' : lang === 'zh' ? '平台批次与投稿' : 'Runs and submissions'}</h3>
-    <p>{lang === 'zh-tw' ? '僅統計以本平臺為主體並標註批次的事件。' : lang === 'zh' ? '仅统计以本平台为主体并标注批次的事件。' : 'Only events naming this platform and a run are included.'}</p>
+    <h3>{lang === 'zh-tw' ? '平台批次與投稿' : lang === 'zh' ? '平台批次与投稿' : 'Runs and submissions'}</h3>
+    <p>{lang === 'zh-tw' ? '僅統計以本平台為主體並標註批次的事件。' : lang === 'zh' ? '仅统计以本平台为主体并标注批次的事件。' : 'Only events naming this platform and a run are included.'}</p>
     <div class="tags">{[...runIds].map(key=><a href={href(lang,'tapeouts/'+key)}>{evidence.runs.get(key)!.run.name}</a>)}</div>
     <a href={href(lang,'tapeouts')}>{lang === 'zh-tw' ? '瀏覽和比較全部批次' : lang === 'zh' ? '浏览和比较全部批次' : 'Browse and compare all runs'} ↗</a>
   </div>}
   {own && (isTool || isDesign) && <div class="case">
-    <h3>{isDesign?(lang === 'zh-tw' ? '設計與矽進展' : lang === 'zh' ? '设计与硅进展' : 'Design and silicon evidence'):(lang === 'zh-tw' ? '工具相關事件' : lang === 'zh' ? '工具相关事件' : 'Tool activity')}</h3>
+    <h3>{isDesign?(lang === 'zh-tw' ? '設計與晶片製作進度' : lang === 'zh' ? '设计与硅进展' : 'Design and silicon evidence'):(lang === 'zh-tw' ? '工具相關事件' : lang === 'zh' ? '工具相关事件' : 'Tool activity')}</h3>
     <a href={href(lang,'events/'+own.id)}>{own.on} · {own.title[lang]} ↗</a>
   </div>}
   {direct.map(c=><div class="case">

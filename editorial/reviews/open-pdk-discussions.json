@@ -1,16 +1,16 @@
 {
   "batch": "open-pdk-discussions",
-  "base": 54,
+  "base": 61,
   "versions": {
-    "facts": "88a52cf47bda814228d3e8f92b9e0ef2a55fbdb2d3ea34a0f06ae59b4813344c",
-    "zh": "130de5d024ccd7e96a5c755fa263eb372a11ee1bf4382fd97425945308113223",
-    "en": "9b9c49c5b1d4543b9d85f29e0c6e328a8bc363ffdb4ef1157e2dc2a901b9080d",
+    "facts": "f5dfdb892aae1ab9bf99f09f010a613d8c0ae31c5dca6fd1706d000527306fa1",
+    "zh": "56125f0aa5312b9903d777479c55ee2f262731e07cf63c073fc3cbaba035a428",
+    "en": "02becaa650909f03dfb88fbf2dab2d7328ade65bc52153932d0a48ff6bd6d9b1",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:23.426Z",
+  "reviewedAt": "2026-12-28T03:14:19.764Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,42 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev80-asu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-mich",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-iic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-tt03",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-sensor",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "openfasoc-snapshot",
       "original": true,
@@ -227,5 +263,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 5d5d3478。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 80–82 · 80-01、81-03、81-04、81-05、81-06、82-02、82-03、82-04、82-06、82-08 · 校样 51ed6b281c42。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

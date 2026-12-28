@@ -1,16 +1,16 @@
 {
   "batch": "measured-silicon",
-  "base": 80,
+  "base": 88,
   "versions": {
-    "facts": "637c01f4234a8dd53f8d7d164e4f01e94b0501a0e4f495fc16001654ad45bce2",
-    "zh": "786cebe5f309dc295adeb45a55a849e4335b0e5a8092d37c7575233e8046431b",
-    "en": "dcd86c6bc1fea2c7c3f3f116a229ee0837b2f1315bd09426edbff2b23a761e17",
+    "facts": "af3a63f0b4faa069d7cf4a750af819b31bcc1fb69f72ceec4e322c573fde20b8",
+    "zh": "130babbc719f9d51efbb3cc51f69663a7f80571c345c3f0f75e5cae45107a02b",
+    "en": "7180d6a3484e53e8e5a2553800f28edb07d84de071b3ca63028d06b9da179b55",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:42:01.564Z",
+  "reviewedAt": "2026-12-28T03:14:18.207Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,48 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "basilisk-affiliations",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-basilisk",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-jmu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-pll",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-layout",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev80-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "glayout-snapshot",
       "original": true,
@@ -173,5 +215,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 1c0699889d。核对 jku-gallery-project 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
+  "reason": "受托复核 80–82 · 80-01、81-01、81-02、81-04、81-05、82-05 · 校样 fb73bbb755e5。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

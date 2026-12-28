@@ -1,16 +1,16 @@
 {
   "batch": "early-community-notes",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "877b8f84afd8761c3947cc1cb53644e8bb39ae963fe95c5dd983a80e11d62a8a",
-    "zh": "1356fe3361961e8460e36f1710ff4aaf110ae5a97086ec40324788aeafaf6086",
-    "en": "36cef998cb8dc9014f4f59ca72ad750b3cfc19287eca450c8db1e42bb021e073",
+    "facts": "5f66e23603f223287d4cb5ecf004df4133f5c699dba9fcaceede822d37630283",
+    "zh": "6a64908f12e48106383532e9da1a1810370e56f92134a54f583165bb98ba69dc",
+    "en": "ec93713e5552ed0a5795255e6742a89e9f8e97cfefb1d9719dc3d1a6812856f1",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.877Z",
+  "reviewedAt": "2026-12-28T03:14:20.514Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,30 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "fossi-venues",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "orconf-2013-agenda",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "orconf-2024-agenda",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-flex",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pulp-platform-snapshot",
       "original": true,
@@ -245,5 +269,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 099e0ee45f。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 81-02、81-05、81-06、81-09、82-02、82-06、82-07、82-08、82-10 · 校样 0a95a28dcbe0。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

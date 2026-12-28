@@ -1,16 +1,16 @@
 {
   "batch": "yosys-072",
-  "base": 0,
+  "base": 64,
   "versions": {
-    "facts": "c00ec3a286858161a7d200592df7464fc77f5a153758b0015938b5c20ace1925",
-    "zh": "549f5058236f2cd1699ed8fe075a68e940b65d773e544c79957e7321cf0d37be",
-    "en": "7c2359171452e1ad99e22e33f302d19f5054acc1c107b8f8a212d057e35fbdee",
+    "facts": "7a91d97714905acf89ca0382025c5ed1b62899c9a2b76b51134730c6e5f6dd96",
+    "zh": "ee66812fc83f79d2d71ecd88cb042c7f0d97f03987f029ee3879b85051e8abd0",
+    "en": "9765c849cd1bc3a5c6381dd44cdf73728b3fd500d3c1a87c48de3cfe71fc2ca5",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "464d4e9c8a166f4dacbf07a083baedeafa03364d72392280c36b856182b70b88"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T04:45:55.076Z",
+  "reviewedAt": "2026-12-28T03:14:20.804Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -47,5 +47,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "任务 20–21，校样 a5033b0f。经维护者委托复核Yosys v0.72 标签、发布时间、prep -formal 和 pmux2bmux 的双语说明。仅记录软件发布，不推断实测性能。复核双语、术语、日期单位、归因与不确定性、界面和图注。复用原项目及三份官方资料，未修改历史资料。"
+  "reason": "受托复核 80–82 · 82-10 · 校样 1950289a7c28。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

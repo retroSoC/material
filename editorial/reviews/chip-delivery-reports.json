@@ -1,16 +1,16 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "dcd76d072181588caee4c99ff615255349820f08e9cc16bb45d8ba1c949b47b4",
-    "zh": "9fa7d0d95db5123f8f720da22b6f6fb2ea20aa3a6525f3932f3dda4906528159",
-    "en": "4228403303a08d5c4e353e96fa14b6d39e9a4898998b1af17df1bc4430a677f4",
+    "facts": "12f90166d90b34a6e3a9c91b468a40b33fa04c78ae033879e479f830b8bb5b67",
+    "zh": "16e3ce5a02697cf5322f347dd80a6cd44de57d043fd1756c6a9fbacb7b8aed71",
+    "en": "0f12c30c020b186b0314110e419374e51d42897c4b1e23f4e530eaeb7d3e578f",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.825Z",
+  "reviewedAt": "2026-12-28T03:14:20.074Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,24 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-ef",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "sheffield-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-cf",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "cf-roundup",
       "original": true,
@@ -287,5 +305,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 115da78601。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 81-01、81-02、81-04、81-05、81-07、82-02、82-04、82-05、82-08、82-09 · 校样 5ff27ca3c67d。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

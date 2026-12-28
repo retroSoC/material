@@ -1,16 +1,16 @@
 {
   "batch": "design-agent-studies",
-  "base": 88,
+  "base": 92,
   "versions": {
-    "facts": "6aae4cb2e9346d75cd77459ad9a3dcaf9fc53d5a3c241ee3eec13909fd4e5a32",
-    "zh": "86a3eebaeb5d74dd808cb90a646818fba08753722021682d5995dac1f38354d1",
-    "en": "61c585cf3d861c34f0c6d2713a7c5fa87577358a4488fa7f67c94a238240f897",
+    "facts": "7ec2861c38ffc441d9484d5e3b25b7a915cb786095d369b66533bfecf4d820d0",
+    "zh": "012a2b73870d6b630ed1d8905b373d9f30eeeab06e03bcedd5a45be1278be894",
+    "en": "9b7ca7a46d105c836699ce051a945b9dc5b4c51e547a1251c2e4c3b1cd8e9de4",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T02:17:31.264Z",
+  "reviewedAt": "2026-12-28T03:14:18.764Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,30 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev82-acoder",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-openllm",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-apro",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-relay",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "verilogeval-snapshot",
       "original": true,
@@ -215,5 +239,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 76–79 · 校样 6ffb0f473c3d。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
+  "reason": "受托复核 80–82 · 81-01、82-01、82-05、82-06、82-07、82-09 · 校样 bcc4b9f2230b。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

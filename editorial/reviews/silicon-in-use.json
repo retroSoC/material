@@ -1,16 +1,16 @@
 {
   "batch": "silicon-in-use",
-  "base": 67,
+  "base": 88,
   "versions": {
-    "facts": "d288fa501b95bc2462f3d3c261844b43569c13e8e94113eff33bb4dd8537367f",
-    "zh": "0de5241d729523409a8620af39ba3993168b0df258661ecb238ee58c033c31cf",
-    "en": "d6c829219931d6aa358f035cbb1035d00a3972b7d3989ed7ff35d22d4864c319",
+    "facts": "8c6c5d6ea99200f1bebf9c1172d457c82d3f4d81a32e6351e7b47d393c9092d5",
+    "zh": "27780d12c7a3385a686288b1972977e6209f9f391f9d9341ffb1dd3693672f88",
+    "en": "ca3e4704cd5eae1e2f377f4a1fafdcbc6e677011749027c8f3bee68f35dd23b6",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "570f10c2f3cce11e11bfdc852b73544e256dfcad074d8413e824f0bffdc53566"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:42:01.635Z",
+  "reviewedAt": "2026-12-28T03:14:18.955Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-tropic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "hunity-interview",
       "original": true,
@@ -137,5 +143,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 460c80fbf1。核对 as2650 的双语原文依据、日期、范围、术语与界面。旧来源按相同记录指纹沿用审核，未重新查阅旧社交帖。"
+  "reason": "受托复核 80–82 · 80-03、81-07、82-01、82-03 · 校样 870d7ae22843。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

@@ -1,16 +1,16 @@
 {
   "batch": "community-and-prototypes",
-  "base": 88,
+  "base": 89,
   "versions": {
-    "facts": "181393e60d20ef7801324b0676c9262f12ba930f6ccbcea160572dc8d22e91d7",
-    "zh": "4a01b3b769030b8d50da1ad135a1108d9335f348b774481fbe956af331048cab",
-    "en": "5c58237b4fb6873f8dacd26fc56ee60c25bf676bad2ef0726044618a3bf3f32e",
+    "facts": "a455c3d9c174246f18fbbc756b52dbe86536011cf7fab0398ff745b467bc5f72",
+    "zh": "538d4195e9608ccc1538d160e6d00f95d1a32d36bede06a459822eff8d50a122",
+    "en": "64003b179aa9235a22fbf49d0c9f36cc5b460bb303c632d579dc74803f0912a8",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.900Z",
+  "reviewedAt": "2026-12-28T03:14:20.644Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "bme-launch",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-tropic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pulp-platform-snapshot",
       "original": true,
@@ -251,5 +263,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · d0c288cb14。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "受托复核 80–82 · 81-02、81-03、81-04、81-06、81-07、82-01、82-04、82-05、82-06、82-09 · 校样 626171be2007。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

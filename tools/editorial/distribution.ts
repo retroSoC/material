@@ -158,10 +158,10 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
     }),
   );
   const api = join(out, 'api/v1');
-  write(
-    join(api, 'archive.json'),
-    json({ ...stamp, totals, ...data, wiki, versions: Object.fromEntries(versions) }),
-  );
+  // v94 adds the full location review. Omit indentation from the shared
+  // query snapshot, retaining the exact historical encoding for old pins.
+  const archive = { ...stamp, totals, ...data, wiki, versions: Object.fromEntries(versions) };
+  write(join(api, 'archive.json'), stamp.revision < 94 ? json(archive) : JSON.stringify(archive)+'\n');
   write(join(out, 'sitemap.xml'), sitemap(site, paths));
   if (!last) return;
   const source = new Map(data.sources.map((s) => [s.id, s.url]));

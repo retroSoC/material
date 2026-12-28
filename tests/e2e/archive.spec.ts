@@ -40,7 +40,12 @@ test('month precision and cancellation are preserved in both languages', async (
     await expect(page.locator('time').nth(1)).toHaveAttribute('datetime','2022-01');
     await expect(page.locator('time').last()).toHaveAttribute('datetime','2021-07');
     await page.goto(lang + '/events/retrosoc-plan/');
-    await expect(page.locator('.notice')).toHaveCount(0);
+    // A reviewed location limitation must not be mistaken for a pending source.
+    await expect(page.locator('.notice:not([data-place-note])')).toHaveCount(0);
+    await expect(page.locator('[data-place-note]')).toContainText(
+      lang==='zh'?'收到 TT07 开发板不能定位该计划':'Receiving a TT07 board does not locate that proposal',
+    );
+    await expect(page.locator('.aliases a[href*="/atlas/"]')).toHaveCount(0);
     await expect(page.locator('.sources .checked')).toHaveCount(2);
     await expect(page.locator('.cancelled')).toHaveText(lang === 'en' ? 'Cancelled':'已取消');
     await expect(page.locator('.grade')).toHaveText(['A','S']);

@@ -1,16 +1,16 @@
 {
   "batch": "open-silicon-systems",
-  "base": 53,
+  "base": 61,
   "versions": {
-    "facts": "0d30e7f80d908ef204c27331c303eef4dc21a77110601fe65f0cfcaba4407072",
-    "zh": "1021b5b19a9ec468c175aac12e7629492d4412a7b9b72f704cfcf919e3f95cb2",
-    "en": "4fb673c3b5cecf972b7e762d892fc0b7929f9bbb9bfa83d659a45d4918835f9d",
+    "facts": "4dd13fdf9619fd16eac2bfa6170c4574a6a84a8694aa943eca632c0552fedd44",
+    "zh": "521f29a8a5ab2ba2be2504eae970a06e2b2559c127dce06128603b0e3b2a9d16",
+    "en": "f8874ad34be513158f5d7b954acca31cebb669c6ed041243e7826c89f9dff39d",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d0b12e4ebd84ada68ded15da4202e041a684e4b2ec10cbc9b47ceae462b5a617"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T00:31:17.596Z",
+  "reviewedAt": "2026-12-28T03:14:18.868Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,30 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev80-low",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-lowrisc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-core-registration",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "basilisk-affiliations",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "opentitan-snapshot",
       "original": true,
@@ -107,5 +131,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "任务 14，校样 53833ec4。经维护者委托复核地理角色与项目开放层级的增量证据，按活动或机构所在国分别标注，开放判断仅限所引提交中的指定实现，不推定作者归属、依赖、制造或验证结果。复核双语、术语、日期单位、归因与不确定性、界面和图注。保留未改变的既有证据核验及此前版本。"
+  "reason": "受托复核 80–82 · 80-02、81-02、81-03、81-05、82-03、82-06 · 校样 c4b73787c530。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

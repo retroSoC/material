@@ -7,7 +7,11 @@ import { bounds, classify } from '../tools/intake/digest';
 const log = history('.');
 const data = replay(log.slice(0, 68)).data;
 // The v92 reviews change event evidence for the week and the year.
-const now = read('data/insights.yaml');
+const geoText=read('data/insights.yaml');
+const oldIssues=parseIssues(geoText);
+oldIssues.find(i=>i.period==='month')!.pin='61c87057820244fbea027c74e08ecb273c0e428dfb81b07d3af3c651b89ec8d0';
+oldIssues.find(i=>i.period==='week')!.pin='6c94cc67090b724ab2cca9c3d98248e2514f9de511c7a2febfaa159e3cf93296';
+const now=JSON.stringify(oldIssues);
 const v80 = parseIssues(now);
 v80.find(i=>i.period==='week')!.pin='c4a5bffa4d48d13da169ee7d7b6dbea8cd58709e492c87462c81904f85875d5d';
 v80.find(i=>i.period==='year')!.pin='15f971ba9e58cd01a1b3c2f8d242d846b0f1efafb171b5e92b0edcab89bb2ae8';
@@ -68,9 +72,16 @@ test('removing or correcting referenced evidence hides that edition of the artic
 });
 
 test('the pilot rebases exactly two reviewed features without changing their copy',async()=>{
-  const {loadArchive}=await import('../tools/archive');
-  const draft=loadArchive();
+  const draft=replay(log.slice(0,92)).data;
   expect(approvedIssues(draft,now).map(i=>i.period)).toEqual(['month','week','year']);
   expect(approvedIssues(draft,currentText).map(i=>i.period)).toEqual(['month']);
   expect(approvedIssues(replay(log.slice(0,91)).data,now).map(i=>i.period)).toEqual(['month']);
+},30000);
+
+test('the full location review refreshes the monthly and weekly pins only',async()=>{
+  const {loadArchive}=await import('../tools/archive');
+  const reviewed=loadArchive();
+  expect(approvedIssues(reviewed,geoText).map(i=>i.period)).toEqual(['month','week','year']);
+  expect(approvedIssues(reviewed,now).map(i=>i.period)).toEqual(['year']);
+  expect(approvedIssues(replay(log.slice(0,93)).data,geoText).map(i=>i.period)).toEqual(['year']);
 },30000);

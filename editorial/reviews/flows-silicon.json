@@ -1,16 +1,16 @@
 {
   "batch": "flows-silicon",
-  "base": 80,
+  "base": 92,
   "versions": {
-    "facts": "01fb7d812242d718674f77ae130dcdf54fc36b325dfdb221f9ccfee0b30e4002",
-    "zh": "825d552b85319fb73189a9303fb0fcbf0c8596900eb7d9aca03b26e2e4d7de73",
-    "en": "d9fda0f2d80ef26d16be620fa2ed3431dc184c56d215db9798d6d48a0cde106e",
+    "facts": "f4b0ef5999f9573db8509efb9e8196e1fa8c119439371db212af8213cc812c47",
+    "zh": "b7a262b5b9c47d821ff1e8e8c326158fdcc3eafe275182d22e21897cfdaa257c",
+    "en": "4d6b1fb74f481a53fd187d14f715554536926289a0f41bf84fbcebe579a9c9f6",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T02:17:30.993Z",
+  "reviewedAt": "2026-12-28T03:14:18.066Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,30 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "ev81-ef",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-grey-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-grey-thesis",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev81-jku",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "basilisk-affiliations",
       "original": true,
@@ -209,5 +233,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 76–79 · 校样 26f72487820c。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
+  "reason": "受托复核 80–82 · 80-01、81-03、81-06、82-06、82-07 · 校样 9415d2d37a48。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

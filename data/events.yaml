@@ -13,6 +13,7 @@
   sources: [xiangshan-docs]
 
 - id: yanqihu-return
+  placeReview: {"status":"insufficient","note":{"zh":"记录确认回片月份，未说明谁在何处签收。","en":"The account dates the return but does not locate the recipient."},"source":"xiangshan-docs"}
   on: '2022-01'
   kind: return
   entity: xiangshan
@@ -25,6 +26,7 @@
   sources: [xiangshan-docs]
 
 - id: tt01-opens
+  placeReview: {"status":"insufficient","note":{"zh":"首轮征集使用云端工具，未说明有实体会场。","en":"The first call used cloud tools. No physical venue is specified."},"source":"tt01-report"}
   on: '2022-08-17'
   kind: opening
   milestone: true
@@ -38,6 +40,8 @@
   sources: [tt01-report, shuttle-list]
 
 - id: tt01-closes
+  placeReview: {"status":"located","note":{"zh":"TT01 经美国 Efabless 参加 MPW7。152 份投稿不按机构所在地拆分。","en":"TT01 joined MPW7 via US-based Efabless. The 152 submissions have no breakdown by institutional location."},"source":"tt01-report"}
+  location: "geo-tt01-closes-us"
   on: '2022-09-01'
   kind: deadline
   entity: tiny-tapeout
@@ -50,6 +54,7 @@
   sources: [tt01-report, shuttle-list]
 
 - id: retrosoc-plan
+  placeReview: {"status":"insufficient","note":{"zh":"向 TT10 投稿只是个人计划，收到 TT07 开发板不能定位该计划。","en":"The TT10 proposal was personal. Receiving a TT07 board does not locate that proposal."},"source":"tt10-post"}
   on: '2025-02-13'
   kind: plan
   entity: retrosoc
@@ -62,6 +67,7 @@
   sources: [tt10-post]
 
 - id: opencores-start
+  placeReview: {"status":"insufficient","note":{"zh":"创办人的后续学校署名不能确定社区的创办地点。","en":"A later student affiliation does not locate the founding of OpenCores."},"source":"fossi-retrospective"}
   on: '1999'
   kind: launch
   entity: opencores
@@ -74,6 +80,8 @@
   sources: [fossi-retrospective]
 
 - id: leon-model
+  placeReview: {"status":"located","note":{"zh":"LEON 由欧洲空间局位于荷兰的 ESTEC 开发。","en":"ESA developed LEON at ESTEC in the Netherlands."},"source":"fossi-retrospective"}
+  location: "geo-leon-model-nl"
   on: '1999-10'
   kind: release
   entity: leon
@@ -111,6 +119,7 @@
   sources: [ysyx-intro]
 
 - id: sky130-launch
+  placeReview: {"status":"online","note":{"zh":"FOSSi 将 Dial-Up 明确列为线上讲座。","en":"FOSSi describes Dial-Up as an online series."},"source":"sky130-talk"}
   on: '2020-06-30'
   kind: release
   entity: open-mpw
@@ -121,7 +130,7 @@
   summary:
     zh: Tim Ansell 在 FOSSi Dial-Up 介绍了开放的 SKY130 工艺资料和由 Google 支持的共享流片计划。
     en: Tim Ansell presented the open SKY130 process data and plans for shared fabrication backed by Google at FOSSi Dial-Up.
-  sources: [sky130-talk]
+  sources: ["sky130-talk","ev80-dial"]
 
 - id: ysyx-linux
   on: '2020-07-25'
@@ -149,6 +158,8 @@
   sources: [skywater-shuttle]
 
 - id: tt-ihp-pilot
+  placeReview: {"status":"located","note":{"zh":"项目方致谢苏黎世联邦理工学院，地点仅指支持机构。","en":"Tiny Tapeout credits ETH Zurich for support. This identifies a supporting institution."},"source":"ihp-pilot-report"}
+  location: "geo-tt-ihp-pilot-ch"
   on: '2024-08-10'
   kind: results
   entity: tiny-platform
@@ -161,6 +172,8 @@
   sources: [ihp-pilot-report]
 
 - id: ecos-first-results
+  placeReview: {"status":"located","note":{"zh":"按参与测试的中科院计算所 ECOS 团队定位，测试地点未披露。","en":"The ECOS team at ICT, CAS participated. The test site is unspecified."},"source":"ecos-results"}
+  location: "geo-ecos-first-results-cn"
   on: 2026-09-22
   kind: results
   entity: ysyx
@@ -187,6 +200,8 @@
   shuttle: ecos-55-first
 
 - id: ttihp-call
+  placeReview: {"status":"located","note":{"zh":"征集表列出德国 IHP 的 2703 班车，未据此确认已提交。","en":"The call lists shuttle 2703 from Germany’s IHP. Submission is unconfirmed."},"source":"shuttle-list"}
+  location: "geo-ttihp-call-de"
   on: '2026-12-10'
   kind: opening
   entity: tiny-platform
@@ -248,6 +263,8 @@
   location: institution-ieda-paper
 
 - id: ics55-release
+  placeReview: {"status":"located","note":{"zh":"套件由浙江创芯和浙江大学联合开发，中科院计算所团队维护发布。","en":"ICsprout and Zhejiang University developed the kit. The ECOS team at ICT, CAS maintains and publishes it."},"source":"ics55-docs"}
+  location: "geo-ics55-release-cn"
   on: '2025-10'
   kind: release
   entity: ics55
@@ -261,6 +278,7 @@
   sources: [ics55-docs]
 
 - id: verilator-start
+  placeReview: {"status":"insufficient","note":{"zh":"项目史未说明 DEC 核心逻辑组当年的工作地点。","en":"The history does not locate the DEC Core Logic Group in 1994."},"source":"verilator-origins"}
   on: '1994'
   kind: launch
   entity: verilator
@@ -272,6 +290,8 @@
   sources: [verilator-origins]
 
 - id: verilator-open
+  placeReview: {"status":"located","note":{"zh":"DEC 当年登记的营业地址在美国马萨诸塞州，授权决定地点未载。","en":"DEC listed a Massachusetts business address. The decision site is unknown."},"source":"verilator-origins"}
+  location: "geo-verilator-open-us"
   on: '1998'
   kind: release
   entity: verilator
@@ -284,6 +304,7 @@
   sources: [verilator-origins]
 
 - id: verilator-package
+  placeReview: {"status":"insufficient","note":{"zh":"SystemC 打包版本的记录未注明发布地。","en":"The SystemC packaging history does not locate the release."},"source":"verilator-origins"}
   on: '2001'
   kind: release
   entity: verilator
@@ -295,6 +316,8 @@
   sources: [verilator-origins]
 
 - id: yosys-thesis
+  placeReview: {"status":"located","note":{"zh":"论文归属奥地利维也纳工业大学。","en":"The thesis is affiliated with TU Wien in Austria."},"source":"yosys-bibliography"}
+  location: "geo-yosys-thesis-at"
   on: '2013'
   kind: release
   entity: yosys
@@ -307,6 +330,7 @@
   sources: [yosys-bibliography]
 
 - id: qflow-v1
+  placeReview: {"status":"insufficient","note":{"zh":"qflow 版本表只给出发布日期。","en":"The qflow log dates the release without a location."},"source":"qflow-versions"}
   on: '2013-04'
   kind: release
   entity: qflow
@@ -318,6 +342,7 @@
   sources: [qflow-versions]
 
 - id: cocotb-commit
+  placeReview: {"status":"insufficient","note":{"zh":"首次公开提交的日期不能确定开发者所在地。","en":"The first public commit does not locate the developer."},"source":"cocotb-ten"}
   on: '2013-06-12'
   kind: launch
   entity: cocotb
@@ -329,6 +354,8 @@
   sources: [cocotb-ten]
 
 - id: openram-iccad
+  placeReview: {"status":"located","note":{"zh":"IEEE 将该论文的 ICCAD 会场列为美国奥斯汀。","en":"IEEE lists Austin, Texas as the ICCAD venue for this paper."},"source":"openram-paper"}
+  location: "geo-openram-iccad-us"
   on: '2016-11'
   kind: release
   entity: openram
@@ -359,6 +386,7 @@
   location: institution-openroad-darpa
 
 - id: opensta-v2
+  placeReview: {"status":"insufficient","note":{"zh":"OpenSTA 变更日志未给出发布地点。","en":"The OpenSTA changelog does not locate the release."},"source":"opensta-changes"}
   on: '2018-09-28'
   kind: release
   entity: opensta
@@ -370,6 +398,7 @@
   sources: [opensta-changes]
 
 - id: ngspice-rework-4
+  placeReview: {"status":"insufficient","note":{"zh":"早期软件包目录没有注明此次发布地点。","en":"The early package archive gives no release location."},"source":"ngspice-log"}
   on: "1999-12-22"
   kind: "release"
   entity: "ngspice"
@@ -381,6 +410,7 @@
   sources: ["ngspice-log", "ngspice-pre"]
 
 - id: ghdl-start
+  placeReview: {"status":"insufficient","note":{"zh":"目录和版权署名都没有说明 GHDL 的开发地点。","en":"Neither the catalog nor the credit locates GHDL development."},"source":"ghdl-index"}
   on: "2002"
   kind: launch
   entity: ghdl
@@ -405,6 +435,8 @@
         en: The GHDL credits name Tristan Gingold as author of the program as a whole. The copyright year gives no month or day of first release.
 
 - id: dreamplace-dac
+  placeReview: {"status":"located","note":{"zh":"论文署名包含得克萨斯大学奥斯汀分校电气与计算机工程系。","en":"The paper lists Texas ECE at UT Austin."},"source":"dreamplace-pdf"}
+  location: "geo-dreamplace-dac-us"
   on: "2019-06"
   kind: "release"
   entity: "dreamplace"
@@ -435,6 +467,8 @@
   location: institution-chipyard-micro
 
 - id: auc-openlane-iccad
+  placeReview: {"status":"located","note":{"zh":"开罗美国大学实验室将 OpenLane 论文列为研究成果，关联埃及。ICCAD 2020 在线举行。","en":"The American University in Cairo lists the OpenLane paper among its research outputs in Egypt. ICCAD 2020 was virtual."},"source":"auc-lab"}
+  location: "geo-auc-openlane-iccad-eg"
   on: "2020"
   kind: "release"
   entity: "auc-oshw"
@@ -447,6 +481,7 @@
   sources: ["auc-lab"]
 
 - id: sv-chips-transfer
+  placeReview: {"status":"insufficient","note":{"zh":"Google 博客记录了向 CHIPS Alliance 移交工具的进展，未提及实体交接地点。","en":"The Google post documents tool transfers to CHIPS Alliance without specifying a physical handover site."},"source":"sv-ecosystem"}
   on: "2021-09-16"
   kind: "release"
   entity: "surelog"
@@ -459,6 +494,7 @@
   sources: ["sv-ecosystem"]
 
 - id: can-vhdl-integration
+  placeReview: {"status":"insufficient","note":{"zh":"Antmicro 说明了 CAN 核转换流程，未指明由哪处办公室完成。","en":"Antmicro describes the CAN conversion without identifying the office responsible."},"source":"antmicro-can"}
   on: "2022-12-01"
   kind: "results"
   entity: "ghdl"
@@ -471,6 +507,8 @@
   sources: ["antmicro-can"]
 
 - id: osic-tools-2022
+  placeReview: {"status":"located","note":{"zh":"2022.12 标签属于奥地利林茨约翰内斯·开普勒大学 IIC 的工具镜像项目。","en":"The 2022.12 tag belongs to the IIC tools project at Johannes Kepler University Linz in Austria."},"source":"iic-tools-tag"}
+  location: "geo-osic-tools-2022-at"
   on: "2022-12"
   kind: "release"
   entity: "iic-osic-tools"
@@ -482,6 +520,8 @@
   sources: ["iic-tools-tag"]
 
 - id: openroad-nonprofit
+  placeReview: {"status":"located","note":{"zh":"档案列出美国圣迭戈的机构地址，未注明成立活动地点。","en":"The directory lists a San Diego address, not a venue for the founding."},"source":"openroad-governance"}
+  location: "geo-openroad-nonprofit-us"
   on: "2023-02"
   kind: "launch"
   entity: "openroad-initiative"
@@ -494,6 +534,7 @@
   sources: ["openroad-governance", "openroad-history"]
 
 - id: opentitan-fpga-tiny
+  placeReview: {"status":"insufficient","note":{"zh":"Antmicro 的 FPGA 配置说明没有指定承担适配工作的办公室。","en":"Antmicro’s FPGA configuration note does not identify the office that adapted the design."},"source":"antmicro-tiny"}
   on: "2023-03-24"
   kind: "results"
   entity: "surelog"
@@ -506,6 +547,7 @@
   sources: ["antmicro-tiny"]
 
 - id: ngspice-v47
+  placeReview: {"status":"insufficient","note":{"zh":"ngspice 47 发布记录面向软件用户，未指出研发机构或线下发布活动。","en":"The ngspice 47 release notes identify no development institution or physical launch event."},"source":"ngspice-47-notes"}
   on: "2026-08-11"
   kind: "release"
   entity: "ngspice"
@@ -517,6 +559,8 @@
   sources: ["ngspice-47-notes"]
 
 - id: openlane2-preview
+  placeReview: {"status":"located","note":{"zh":"试用由美国 Efabless 推出，未定位使用者。","en":"US-based Efabless introduced the preview. User locations are unspecified."},"source":"librelane-history"}
+  location: "geo-openlane2-preview-us"
   on: "2024-02"
   kind: "release"
   entity: "librelane"
@@ -529,6 +573,8 @@
   sources: ["librelane-history"]
 
 - id: openlane2-announcement
+  placeReview: {"status":"located","note":{"zh":"公告方 Efabless 位于美国。原帖的 UTC 时间按档案采用的新加坡时区归日。","en":"Efabless was based in the US. The archive converts the post’s UTC timestamp to the calendar date in Singapore."},"source":"openlane-april"}
+  location: "geo-openlane2-announcement-us"
   on: "2024-04-19"
   kind: "release"
   entity: "librelane"
@@ -578,6 +624,7 @@
       relation: implements-isa
 
 - id: spade-tt04-demo
+  placeReview: {"status":"insufficient","note":{"zh":"计数器演示记录没有给出 TT04 测试地点。","en":"The counter demonstration gives no TT04 test location."},"source":"spade-counter"}
   on: "2024-06-27"
   kind: "results"
   entity: "spade"
@@ -589,6 +636,8 @@
   sources: ["spade-counter"]
 
 - id: greyhound-tapeout
+  placeReview: {"status":"located","note":{"zh":"奥地利格拉茨技术大学记录了 Greyhound 项目。工艺名称无法确定生产厂址。","en":"TU Graz in Austria documents the Greyhound project. The process name cannot identify the fab."},"source":"greyhound-fsic"}
+  location: "geo-greyhound-tapeout-at"
   on: 2025-04
   kind: tapeout
   entity: greyhound
@@ -617,6 +666,7 @@
       source: greyhound-fsic
 
 - id: librelane-announcement
+  placeReview: {"status":"insufficient","note":{"zh":"更名文章未说明项目交接或公告地点。","en":"The renaming article gives no location for the handover or announcement."},"source":"librelane-history"}
   on: 2025-07-17
   kind: release
   entity: librelane
@@ -643,6 +693,7 @@
         en: Mohamed Gaber wrote the foundation announcement explaining the renaming of OpenLane 2 to LibreLane.
 
 - id: greyhound-return
+  placeReview: {"status":"insufficient","note":{"zh":"设计者确认收到 Greyhound，未公布收件地。","en":"The designer confirmed receiving Greyhound without specifying a delivery location."},"source":"greyhound-post"}
   on: "2025-12"
   kind: "return"
   entity: "greyhound"
@@ -655,6 +706,7 @@
   sources: ["greyhound-post"]
 
 - id: signoff-analysis
+  placeReview: {"status":"insufficient","note":{"zh":"VLSI Korea 是署名媒体，文章没有定位某一次量产签核活动。","en":"VLSI Korea is the byline. The analysis identifies no site for a specific production signoff."},"source":"vlsi-signoff"}
   on: 2026-11-17
   kind: release
   entity: design-signoff
@@ -679,6 +731,8 @@
         en: VLSI Korea published the analysis of open design flows and sign-off requirements.
 
 - id: iic-process-list
+  placeReview: {"status":"located","note":{"zh":"镜像来自奥地利林茨 JKU 团队。预装的工艺套件来自多家机构。","en":"The image comes from JKU in Linz, Austria. It bundles process kits from several providers."},"source":"iic-december"}
+  location: "geo-iic-process-list-at"
   on: "2026-12"
   kind: "results"
   entity: "iic-osic-tools"
@@ -690,6 +744,8 @@
   sources: ["iic-december"]
 
 - id: gf180-open
+  placeReview: {"status":"located","note":{"zh":"合作方格芯当时的总部在美国纽约州，不能据此定位晶圆厂。","en":"Partner GlobalFoundries had its headquarters in New York. This does not locate a fab."},"source":"gf180-announcement"}
+  location: "geo-gf180-open-us"
   on: "2022-08-03"
   kind: "release"
   entity: "gf180mcu"
@@ -703,6 +759,8 @@
   milestone: true
 
 - id: mpw-2022-report
+  placeReview: {"status":"located","note":{"zh":"该计划的合作方包括美国 SkyWater，汇总数没有按厂址拆分。","en":"The program involved US-based SkyWater. The figures are not broken down by fab."},"source":"gf180-announcement"}
+  location: "geo-mpw-2022-report-us"
   on: "2022-08-03"
   kind: "results"
   entity: "open-mpw"
@@ -715,6 +773,8 @@
   sources: ["gf180-announcement"]
 
 - id: ihp-open
+  placeReview: {"status":"located","note":{"zh":"工艺套件维护机构 IHP 位于德国法兰克福（奥得河畔）。","en":"PDK maintainer IHP is based in Frankfurt (Oder), Germany."},"source":"ihp-repo"}
+  location: "geo-ihp-open-de"
   on: "2023-03"
   kind: "release"
   entity: "sg13g2"
@@ -727,6 +787,8 @@
   milestone: true
 
 - id: mpw-2023-report
+  placeReview: {"status":"located","note":{"zh":"Google 列出美国 SkyWater 等合作方，19 个投稿国家另计。","en":"Google lists US-based SkyWater among the partners. The 19 countries of origin refer to submissions."},"source":"mpw-report-2023"}
+  location: "geo-mpw-2023-report-us"
   on: "2023-11-08"
   kind: "results"
   entity: "open-mpw"
@@ -739,6 +801,8 @@
   sources: ["mpw-report-2023"]
 
 - id: glayout-mlcad
+  placeReview: {"status":"located","note":{"zh":"MLCAD 会址为美国犹他州斯诺伯德。GLayout 论文署名包括美国密歇根大学和印度海得拉巴国际信息技术学院。","en":"MLCAD met in Snowbird, Utah, USA. GLayout affiliations include the University of Michigan in the US and IIIT Hyderabad in India."},"source":"glayout-paper"}
+  placeLinks: [{"place":"geo-glayout-mlcad-us-venue","status":"documented","source":"glayout-proceedings","on":"2024-09-09","end":"2024-09-11"},{"place":"geo-glayout-mlcad-us-institution","status":"documented","source":"glayout-paper"},{"place":"geo-glayout-mlcad-in","status":"documented","source":"glayout-paper"}]
   on: "2024-09-09"
   kind: "release"
   entity: "glayout"
@@ -751,6 +815,7 @@
   end: "2024-09-11"
 
 - id: tt06-analog-result
+  placeReview: {"status":"insufficient","note":{"zh":"锯齿波记录可验证接口表现，无法定位测试台。","en":"The sawtooth trace documents interface behavior without locating the test bench."},"source":"tt06-analog-note"}
   on: "2024-11-06"
   kind: "results"
   entity: "tiny-platform"
@@ -762,6 +827,7 @@
   sources: ["tt06-analog-note"]
 
 - id: tt-sdr-demo
+  placeReview: {"status":"insufficient","note":{"zh":"无线电演示组合两轮设计，视频未明确演示地点。","en":"The radio demo combines two runs. The recording gives no confirmed demonstration site."},"source":"sdr-demonstration"}
   on: 2025-02-09
   kind: results
   entity: tt-sdr
@@ -796,6 +862,8 @@
         en: Kolos Koblász designed the TT07 Gilbert cell mixer used in the demonstration.
 
 - id: basilisk-bringup
+  placeReview: {"status":"located","note":{"zh":"Basilisk 由瑞士苏黎世联邦理工学院和意大利博洛尼亚大学合作研发。上电地点未披露。","en":"Basilisk partners include ETH Zurich in Switzerland and the University of Bologna in Italy. The bring-up site is unspecified."},"source":"basilisk-hello"}
+  placeLinks: [{"place":"geo-basilisk-bringup-ch","status":"documented","source":"basilisk-hello"},{"place":"geo-basilisk-bringup-it","status":"documented","source":"basilisk-hello"}]
   on: "2025-03"
   kind: "results"
   entity: "basilisk"
@@ -807,6 +875,7 @@
   sources: ["basilisk-hello"]
 
 - id: basilisk-linux
+  placeReview: {"status":"insufficient","note":{"zh":"演示视频未注明启动测试的地点。","en":"The video does not identify where the boot test ran."},"source":"basilisk-linux-demo"}
   on: "2025-05"
   kind: "results"
   entity: "basilisk"
@@ -819,6 +888,8 @@
   milestone: true
 
 - id: basilisk-paper
+  placeReview: {"status":"located","note":{"zh":"实测论文列出瑞士和意大利两所合作高校，未把频率数据归到具体实验室。","en":"The measurements paper lists Swiss and Italian universities without assigning the frequency results to individual labs."},"source":"basilisk-measurements"}
+  placeLinks: [{"place":"geo-basilisk-paper-ch","status":"documented","source":"basilisk-measurements"},{"place":"geo-basilisk-paper-it","status":"documented","source":"basilisk-measurements"}]
   on: "2025-05"
   kind: "results"
   entity: "basilisk"
@@ -830,6 +901,7 @@
   sources: ["basilisk-measurements"]
 
 - id: ciel-repository
+  placeReview: {"status":"insufficient","note":{"zh":"Ciel 的仓库创建时间和软件包记录无法确定开发地点。","en":"Ciel’s repository and package dates do not locate development."},"source":"ciel-code"}
   on: "2025-04-06"
   kind: "launch"
   entity: "ciel"
@@ -841,6 +913,8 @@
   sources: ["ciel-code", "ciel-package"]
 
 - id: jku-sky
+  placeReview: {"status":"located","note":{"zh":"TTSKY25b 的 IQ 调制器出自奥地利林茨 JKU 团队。","en":"The TTSKY25b IQ modulator came from JKU in Linz, Austria."},"source":"jku-gallery"}
+  location: "geo-jku-sky-at"
   on: "2025-11"
   kind: "tapeout"
   entity: "jku-gallery-project"
@@ -852,6 +926,8 @@
   sources: ["jku-gallery"]
 
 - id: jku-gf
+  placeReview: {"status":"located","note":{"zh":"画廊将首轮多项目芯片列为奥地利林茨 JKU 的设计。","en":"The gallery credits JKU in Linz, Austria, with the first-run multi-project chip."},"source":"jku-gallery"}
+  location: "geo-jku-gf-at"
   on: "2025-12"
   kind: "tapeout"
   entity: "jku-gallery-project"
@@ -863,6 +939,8 @@
   sources: ["jku-gallery"]
 
 - id: jku-sparx
+  placeReview: {"status":"located","note":{"zh":"SPARX 来自奥地利 JKU，TinyWhisper 由 JKU 与德国维尔茨堡大学合作。","en":"JKU in Austria designed SPARX and collaborated with the University of Würzburg in Germany on TinyWhisper."},"source":"jku-gallery"}
+  placeLinks: [{"place":"geo-jku-sparx-at","status":"documented","source":"jku-gallery"},{"place":"geo-jku-sparx-de","status":"documented","source":"jku-gallery"}]
   on: "2026-03"
   kind: "tapeout"
   entity: "jku-gallery-project"
@@ -874,6 +952,7 @@
   sources: ["jku-gallery"]
 
 - id: mosbius-tutorial
+  placeReview: {"status":"insufficient","note":{"zh":"Mini MOSBius 指南是接线与测试说明，未列实施实验的单位。","en":"The Mini MOSBius wiring guide specifies no institution conducting the experiments."},"source":"mini-mosbius-guide"}
   on: "2026-06-01"
   kind: "release"
   entity: "mini-mosbius"
@@ -885,6 +964,8 @@
   sources: ["mini-mosbius-guide"]
 
 - id: sg13-pll-submitted
+  placeReview: {"status":"located","note":{"zh":"论文列出斯里兰卡莫拉图瓦大学、芬兰阿尔托大学和加拿大不列颠哥伦比亚大学。仅标署名单位。","en":"The paper lists Moratuwa in Sri Lanka, Aalto in Finland and the University of British Columbia in Canada. Only affiliations are shown."},"source":"pll-paper"}
+  placeLinks: [{"place":"geo-sg13-pll-submitted-lk","status":"documented","source":"pll-paper"},{"place":"geo-sg13-pll-submitted-fi","status":"documented","source":"pll-paper"},{"place":"geo-sg13-pll-submitted-ca","status":"documented","source":"pll-paper"}]
   on: 2026-09-27
   kind: results
   entity: sg13-pll
@@ -916,6 +997,8 @@
       source: pll-paper
 
 - id: layout-code-study
+  placeReview: {"status":"located","note":{"zh":"生成器对照研究列出美国布朗大学与密歇根大学安娜堡分校。","en":"The layout generator comparison credits Brown University and the University of Michigan in Ann Arbor, both in the US."},"source":"layout-generators"}
+  location: "geo-layout-code-study-us"
   on: "2026-10-28"
   kind: "release"
   entity: "glayout"
@@ -927,6 +1010,8 @@
   sources: ["layout-generators"]
 
 - id: chipalooza-2
+  placeReview: {"status":"located","note":{"zh":"第二轮将 18 个模块交给德国 IHP，未核定厂址。","en":"The second round sent 18 blocks to IHP in Germany. The fab site is unconfirmed."},"source":"chipalooza-site"}
+  location: "geo-chipalooza-2-de"
   on: 2026-11-09
   kind: tapeout
   entity: chipalooza
@@ -952,6 +1037,8 @@
         en: Open Circuit Design ran the second analog circuit challenge.
 
 - id: chipalooza-3
+  placeReview: {"status":"located","note":{"zh":"第三轮通过新加坡的 wafer.space 提交。承办方的地址不能定位晶圆厂。","en":"Round three used Singapore-based wafer.space. The operator’s address does not locate the fab."},"source":"chipalooza-site"}
+  location: "geo-chipalooza-3-sg"
   on: 2026-12-15
   kind: tapeout
   entity: chipalooza
@@ -978,6 +1065,7 @@
         en: Open Circuit Design ran the third challenge, which used GF180MCU.
 
 - id: software-shuttle
+  placeReview: {"status":"insufficient","note":{"zh":"Antmicro 介绍软件与班车设计的结合，未指明该设计使用的制造厂房。","en":"Antmicro describes software integration for shuttle designs without locating a fab for this design."},"source":"antmicro-shuttle"}
   on: "2021-12-13"
   kind: "release"
   entity: "open-mpw"
@@ -990,6 +1078,8 @@
   sources: ["antmicro-shuttle"]
 
 - id: ihp-first-tapein
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 列出首轮收件安排。10 mm² 是可用面积。","en":"IHP in Germany listed the first intake. The 10 mm² figure is available area."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-first-tapein-de"
   on: "2024-05-10"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1001,6 +1091,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-tapein-schedule
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 对这轮 SG13CMOS 收件列出 220 mm²，厂址未确认。","en":"Germany’s IHP lists 220 mm² for this SG13CMOS intake. The fab location is unconfirmed."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-tapein-schedule-de"
   on: "2024-11-11"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1012,6 +1104,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2024-11-22
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 发布本轮收件日，20 mm² 额度未指定厂址。","en":"IHP in Germany listed this intake. Its 20 mm² allocation names no fab."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-intake-2024-11-22-de"
   on: "2024-11-22"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1023,6 +1117,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2025-04-07
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 管理四月这轮收件，140 mm² 是计划额度。","en":"Germany’s IHP managed the April intake with 140 mm² allocated."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-intake-2025-04-07-de"
   on: "2025-04-07"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1034,6 +1130,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2025-05-09
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 的五月收件表列出 30 mm²，未确认实际加工。","en":"Germany’s IHP lists 30 mm² for May intake without confirming production."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-intake-2025-05-09-de"
   on: "2025-05-09"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1045,6 +1143,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2025-07-18
+  placeReview: {"status":"located","note":{"zh":"七月的 30 mm² 额度来自德国 IHP 收件表，制造地未列。","en":"Germany’s IHP lists a July allocation of 30 mm² without identifying a fab."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-intake-2025-07-18-de"
   on: "2025-07-18"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1056,6 +1156,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2025-09-14
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 将初始申请和最终版图分开截止，此处为版图期限。","en":"Germany’s IHP distinguishes initial applications from final layouts. This deadline concerns layouts."},"source":"ihp-mpw-intake"}
+  location: "geo-ihp-intake-2025-09-14-de"
   on: "2025-09-14"
   kind: "deadline"
   entity: "ihp-free-mpw"
@@ -1067,6 +1169,8 @@
   sources: ["ihp-mpw-intake"]
 
 - id: efabless-closure
+  placeReview: {"status":"located","note":{"zh":"Efabless 的公开资料将公司总部列在美国，不能据此定位受影响的晶圆厂。","en":"Efabless identified its headquarters in the US. This does not locate any affected fab."},"source":"efabless-tt-notice"}
+  location: "geo-efabless-closure-us"
   on: "2025-03"
   kind: "results"
   entity: "efabless"
@@ -1079,6 +1183,8 @@
   milestone: true
 
 - id: chipfoundry-acquisition
+  placeReview: {"status":"located","note":{"zh":"收购方 ChipFoundry 公示的联系地址在美国加州。交易签署地点未披露。","en":"ChipFoundry, the buyer, lists a California address in the US. The signing location is unspecified."},"source":"chipfoundry-release"}
+  location: "geo-chipfoundry-acquisition-us"
   on: "2025-09-03"
   kind: "results"
   entity: "chipfoundry"
@@ -1091,6 +1197,8 @@
   sources: ["chipfoundry-release"]
 
 - id: wafer-space-first
+  placeReview: {"status":"located","note":{"zh":"发布认购时间的班车运营方 wafer.space 位于新加坡。","en":"The run operator announcing the purchase window, wafer.space, is based in Singapore."},"source":"wafer-run-one"}
+  location: "geo-wafer-space-first-sg"
   on: "2025-10-02"
   kind: "opening"
   entity: "wafer-space"
@@ -1102,6 +1210,7 @@
   sources: ["wafer-run-one"]
 
 - id: shutdown-response
+  placeReview: {"status":"insufficient","note":{"zh":"多位社区成员讨论关停消息，没有共同会址。","en":"The separate community responses to the closure establish no shared venue."},"source":"ec-cnx"}
   on: "2025-03-02"
   kind: "results"
   entity: "efabless"
@@ -1114,6 +1223,8 @@
   end: "2025-03-15"
 
 - id: wafer-space-founding
+  placeReview: {"status":"located","note":{"zh":"创办方资料和合作公告均指向新加坡的 wafer.space 机构。","en":"The founding account and partner announcement place wafer.space in Singapore."},"source":"wafer-origins"}
+  location: "geo-wafer-space-founding-sg"
   on: "2025"
   kind: "launch"
   entity: "wafer-space"
@@ -1125,6 +1236,8 @@
   sources: ["wafer-origins", "tt-wafer-partners"]
 
 - id: tt-cc2509-confirmed
+  placeReview: {"status":"located","note":{"zh":"美国 ChipFoundry 确认项目承诺，实际加工地没有由此确定。","en":"US-based ChipFoundry confirmed project commitments without locating fabrication."},"source":"tt-cc2509"}
+  location: "geo-tt-cc2509-confirmed-us"
   on: "2025-06-26"
   kind: "plan"
   entity: "tiny-platform"
@@ -1137,6 +1250,8 @@
   sources: ["tt-cc2509"]
 
 - id: tt-gf-port
+  placeReview: {"status":"located","note":{"zh":"提供资助的 Tillitis AB 位于瑞典哥德堡。四项工作的实施地点未公布。","en":"Sponsor Tillitis AB is based in Gothenburg, Sweden. The sites of the four work packages were not specified."},"source":"tt-tillitis"}
+  location: "geo-tt-gf-port-se"
   on: "2025-08-01"
   kind: "plan"
   entity: "tiny-platform"
@@ -1149,6 +1264,8 @@
   sources: ["tt-tillitis"]
 
 - id: tt-wafer-partnership
+  placeReview: {"status":"located","note":{"zh":"合作方 wafer.space 在新加坡，设计移植未指明加工地点。","en":"Partner wafer.space is based in Singapore. The design port provides no fabrication site."},"source":"tt-wafer-partners"}
+  location: "geo-tt-wafer-partnership-sg"
   on: "2025-09-26"
   kind: "launch"
   entity: "tiny-platform"
@@ -1161,6 +1278,8 @@
   sources: ["tt-wafer-partners"]
 
 - id: tr1-pdk
+  placeReview: {"status":"located","note":{"zh":"OpenSUSI 将与东海理化的工艺开放合作置于日本国内项目中。资料公开本身不能确认制造厂址。","en":"OpenSUSI places the process collaboration with Tokai Rika in its Japanese initiative. Disclosure alone leaves the fab site open."},"source":"opensusi-call"}
+  location: "geo-tr1-pdk-jp"
   on: "2025-10"
   kind: "release"
   entity: "tr-one"
@@ -1173,6 +1292,8 @@
   sources: ["opensusi-call"]
 
 - id: tinyqv-gf02
+  placeReview: {"status":"located","note":{"zh":"TinyQV 载于新加坡 wafer.space 的班车，项目档案不确定生产厂址。","en":"TinyQV used a run operated by Singapore-based wafer.space. The archive does not locate production."},"source":"tinyqv-layout"}
+  location: "geo-tinyqv-gf02-sg"
   on: 2025-11
   kind: results
   entity: tinyqv
@@ -1203,6 +1324,8 @@
       source: tinyqv-layout
 
 - id: tt-review-2025
+  placeReview: {"status":"located","note":{"zh":"年报列出的合作方包括德国 IHP、美国 ChipFoundry 和新加坡 wafer.space。机构所在国不等于三家工厂的位置。","en":"The review names IHP in Germany, ChipFoundry in the US and wafer.space in Singapore as partners. These are organizational locations, not a map of the three fabs."},"source":"tt-recap-2025"}
+  placeLinks: [{"place":"geo-tt-review-2025-de","status":"documented","source":"tt-recap-2025"},{"place":"geo-tt-review-2025-us","status":"documented","source":"tt-recap-2025"},{"place":"geo-tt-review-2025-sg","status":"documented","source":"tt-recap-2025"}]
   on: "2025"
   kind: "results"
   entity: "tiny-platform"
@@ -1214,6 +1337,8 @@
   sources: ["tt-recap-2025"]
 
 - id: tt-wafer-test
+  placeReview: {"status":"located","note":{"zh":"合作机构 wafer.space 位于新加坡，VGA 实测场所未披露。","en":"Partner wafer.space is based in Singapore. The VGA test site is unspecified."},"source":"tt-wafer-vga"}
+  location: "geo-tt-wafer-test-sg"
   on: "2026-04-30"
   kind: "results"
   entity: "tiny-platform"
@@ -1226,6 +1351,8 @@
   sources: ["tt-wafer-vga"]
 
 - id: wafer-space-return
+  placeReview: {"status":"located","note":{"zh":"报告回片的 wafer.space 位于新加坡。格芯名称未说明实际生产厂址。","en":"Singapore-based wafer.space reported the return. Naming GlobalFoundries does not identify the fab."},"source":"wafer-first-return"}
+  location: "geo-wafer-space-return-sg"
   on: "2026-05-27"
   kind: "return"
   entity: "wafer-space"
@@ -1238,6 +1365,8 @@
   sources: ["wafer-first-return"]
 
 - id: opensusi-first-open
+  placeReview: {"status":"located","note":{"zh":"首轮受理机构 OpenSUSI 的公告列出日本东京地址。","en":"OpenSUSI, the first call’s organizer, lists an address in Tokyo, Japan."},"source":"opensusi-call"}
+  location: "geo-opensusi-first-open-jp"
   on: "2026-06"
   kind: "opening"
   entity: "opensusi"
@@ -1250,6 +1379,8 @@
   sources: ["opensusi-call"]
 
 - id: wafer-space-third
+  placeReview: {"status":"located","note":{"zh":"新加坡机构 wafer.space 开放第三轮认购，地点指运营机构。","en":"Singapore-based wafer.space opened purchases for its third run. The location identifies the operator."},"source":"wafer-third-offer"}
+  location: "geo-wafer-space-third-sg"
   on: "2026-08-01"
   kind: "opening"
   entity: "wafer-space"
@@ -1262,6 +1393,8 @@
   sources: ["wafer-third-offer"]
 
 - id: opensusi-first-close
+  placeReview: {"status":"located","note":{"zh":"首轮征集由总部位于日本东京的 OpenSUSI 组织。制造委托另记。","en":"Tokyo-based OpenSUSI organized the first Japanese call. The manufacturing contract is separate."},"source":"opensusi-call"}
+  location: "geo-opensusi-first-close-jp"
   on: "2026-09-18"
   kind: "deadline"
   entity: "opensusi"
@@ -1286,6 +1419,8 @@
   sources: ["pico-timeline"]
 
 - id: pico-sponsorship
+  placeReview: {"status":"located","note":{"zh":"资助通过美国 Efabless 的 chipIgnite 项目提供，四项设计的厂址未列。","en":"Funding went through US-based Efabless’s chipIgnite program. No fab is identified for the four designs."},"source":"pico-timeline"}
+  location: "geo-pico-sponsorship-us"
   on: "2021-06"
   kind: "launch"
   entity: "sscs-pico"
@@ -1297,6 +1432,7 @@
   sources: ["pico-timeline"]
 
 - id: chipathon-2021
+  placeReview: {"status":"insufficient","note":{"zh":"九国参赛统计不能用于逐个确认团队所在地。","en":"The nine-country total does not identify individual teams’ locations."},"source":"pico-timeline"}
   on: "2021-07"
   kind: "launch"
   entity: "sscs-pico"
@@ -1309,6 +1445,7 @@
   milestone: true
 
 - id: stanford-ee272b
+  placeReview: {"status":"online","note":{"zh":"斯坦福 EE272B 的课程页明确列出 Zoom 授课与答疑。","en":"Stanford’s EE272B schedule lists lectures and office hours on Zoom."},"source":"ee272b-spring"}
   on: "2021"
   kind: "launch"
   entity: "stanford-vlsi"
@@ -1321,6 +1458,8 @@
   sources: ["ee272b-spring"]
 
 - id: stanford-ee372
+  placeReview: {"status":"located","note":{"zh":"EE372 由美国斯坦福大学开设。课程中的工艺和班车未指明生产地点。","en":"Stanford University in the US offered EE372. The course process and shuttle do not establish a fab site."},"source":"ee372-spring"}
+  location: "geo-stanford-ee372-us"
   on: "2022"
   kind: "launch"
   entity: "stanford-vlsi"
@@ -1333,6 +1472,7 @@
   sources: ["ee372-spring"]
 
 - id: chipathon-2022
+  placeReview: {"status":"insufficient","note":{"zh":"入选团队来自十国，人数分布无法确定竞赛启动地。","en":"Selected teams represented ten countries. Participation figures give no contest launch venue."},"source":"pico-timeline"}
   on: 2022-03
   kind: launch
   entity: sscs-pico
@@ -1378,6 +1518,7 @@
   location: place-fsic-2022
 
 - id: chipathon-2023
+  placeReview: {"status":"insufficient","note":{"zh":"七国团队共同设计片上实验台，未找到统一举办地的依据。","en":"Teams from seven countries collaborated on the test bench. No single venue is documented."},"source":"pico-timeline"}
   on: "2023-03"
   kind: "launch"
   entity: "sscs-pico"
@@ -1415,6 +1556,8 @@
   sources: ["cornell-report"]
 
 - id: chile-riscv
+  placeReview: {"status":"located","note":{"zh":"报道明确列出智利 UTFSM 设计团队，未给出晶圆厂地址。","en":"The report identifies the UTFSM design team in Chile and gives no fab address."},"source":"utfsm-report"}
+  location: "geo-chile-riscv-cl"
   on: "2024-10-11"
   kind: "results"
   entity: "utfsm-rv"
@@ -1427,6 +1570,8 @@
   sources: ["utfsm-report", "chile-repost"]
 
 - id: mlem-tapeout
+  placeReview: {"status":"located","note":{"zh":"项目记录把 MLEM 设计和流片准备归于瑞士苏黎世联邦理工学院的本科生。","en":"The project credits ETH Zurich undergraduates in Switzerland with MLEM design and tapeout preparation."},"source":"croc-source"}
+  location: "geo-mlem-tapeout-ch"
   on: "2024-11"
   kind: "tapeout"
   entity: "croc"
@@ -1477,6 +1622,8 @@
   sources: ["dtu-workshop-report"]
 
 - id: croc-course
+  placeReview: {"status":"located","note":{"zh":"课程论文将 2025 年引入 Croc 的教学改革定位在瑞士苏黎世联邦理工学院。","en":"The course paper places the 2025 adoption of Croc at ETH Zurich in Switzerland."},"source":"vlsi2-notice"}
+  location: "geo-croc-course-ch"
   on: "2025-02-21"
   kind: "release"
   entity: "croc"
@@ -1488,6 +1635,8 @@
   sources: ["vlsi2-notice"]
 
 - id: ladib-2025
+  placeReview: {"status":"planned","note":{"zh":"校方预告在危地马拉伽利略大学上课。日程未确认实际出席。","en":"The course was scheduled at Universidad Galileo in Guatemala. The notice does not confirm attendance."},"source":"galileo-ladib"}
+  placeLinks: [{"place":"geo-ladib-2025-gt","status":"planned","source":"galileo-ladib","on":"2025-07-07","end":"2025-07-11"}]
   on: "2025-07-07"
   kind: "plan"
   entity: "ladib"
@@ -1635,6 +1784,8 @@
     - bsc-chip-workshop
 
 - id: guatemala-workshop
+  placeReview: {"status":"located","note":{"zh":"IEEE 的现场记录确认危地马拉城的会场，39 份提交不代表当地制造。","en":"IEEE documents the workshop in Guatemala City. The 39 submissions do not establish local fabrication."},"source":"guatemala-report"}
+  placeLinks: [{"place":"geo-guatemala-workshop-gt","status":"documented","source":"guatemala-report","on":"2026-11-10","end":"2026-11-11"}]
   on: "2026-11-10"
   kind: "results"
   entity: "tiny-platform"
@@ -1660,6 +1811,8 @@
   sources: ["iitd-chips"]
 
 - id: eecs151-class
+  placeReview: {"status":"located","note":{"zh":"加州大学伯克利分校是课程所属机构。集成计划未确定制造地点。","en":"The course belongs to UC Berkeley in the US. Its integration plan gives no manufacturing location."},"source":"berkeley-tapeout"}
+  location: "geo-eecs151-class-us"
   on: "2026"
   kind: "plan"
   entity: "eecs151-tapeout"
@@ -1690,6 +1843,8 @@
     - kit-chipdesign
 
 - id: swisschips-tt
+  placeReview: {"status":"located","note":{"zh":"SwissChips 的牵头单位在瑞士。居民资格不确定实际制造地。","en":"SwissChips is led by institutions in Switzerland. Residency eligibility does not locate fabrication."},"source":"swiss-tt"}
+  location: "geo-swisschips-tt-ch"
   on: "2026-02-27"
   kind: "opening"
   entity: "tiny-platform"
@@ -1713,6 +1868,7 @@
   sources: ["australia-tt"]
 
 - id: sscs-2026-deadline
+  placeReview: {"status":"insufficient","note":{"zh":"报名入口列出期限和目标工艺，没有列出比赛地点。","en":"The registration page provides a deadline and target process but no competition venue."},"source":"sscs-2026-call"}
   on: "2026-05-01"
   kind: "deadline"
   entity: "sscs-pico"
@@ -1737,6 +1893,8 @@
   sources: ["uoft-pair"]
 
 - id: croc-teaching-study
+  placeReview: {"status":"located","note":{"zh":"Croc 课程在瑞士苏黎世联邦理工学院开展。论文还列出英国 lowRISC 和意大利博洛尼亚大学。","en":"ETH Zurich in Switzerland ran the Croc course. The paper also credits lowRISC in the UK and the University of Bologna in Italy."},"source":"croc-class"}
+  placeLinks: [{"place":"geo-croc-teaching-study-ch","status":"documented","source":"ev82-course"},{"place":"geo-croc-teaching-study-gb","status":"documented","source":"ev82-course"},{"place":"geo-croc-teaching-study-it","status":"documented","source":"ev82-course"}]
   on: "2026-06-24"
   kind: "release"
   entity: "croc"
@@ -1761,6 +1919,8 @@
   sources: ["oshcamp-tt"]
 
 - id: edu4chip-paper
+  placeReview: {"status":"located","note":{"zh":"Edu4Chip 论文列出丹麦技术大学、芬兰坦佩雷大学、瑞典皇家理工学院、法国圣艾蒂安矿业学院与 CEA-Leti、德国慕尼黑工业大学。","en":"Edu4Chip lists DTU in Denmark, Tampere University in Finland, KTH in Sweden, Mines Saint-Étienne and CEA-Leti in France, and TUM in Germany."},"source":"edu4chip-preprint"}
+  placeLinks: [{"place":"geo-edu4chip-paper-dk","status":"documented","source":"ev82-edu"},{"place":"geo-edu4chip-paper-fi","status":"documented","source":"ev82-edu"},{"place":"geo-edu4chip-paper-se","status":"documented","source":"ev82-edu"},{"place":"geo-edu4chip-paper-fr","status":"documented","source":"ev82-edu"},{"place":"geo-edu4chip-paper-de","status":"documented","source":"ev82-edu"}]
   on: "2026-09-22"
   kind: "release"
   entity: "edu4chip"
@@ -1822,6 +1982,8 @@
   sources: ["portugal-tt"]
 
 - id: simproc-received
+  placeReview: {"status":"located","note":{"zh":"SimProc 团队隶属加拿大多伦多大学，收件地址未单独确认。","en":"The SimProc team belongs to the University of Toronto in Canada. The delivery address is unconfirmed."},"source":"uoft-simproc"}
+  location: "geo-simproc-received-ca"
   on: "2026-12"
   kind: "return"
   entity: "uoft-asic"
@@ -1834,6 +1996,8 @@
   sources: ["uoft-simproc"]
 
 - id: chip-chat-paper
+  placeReview: {"status":"located","note":{"zh":"Chip-Chat 首版列出的作者单位为美国纽约大学与澳大利亚新南威尔士大学。","en":"The first Chip-Chat preprint lists New York University in the US and the University of New South Wales in Australia."},"source":"chipchat-preprint"}
+  placeLinks: [{"place":"geo-chip-chat-paper-us","status":"documented","source":"ev82-chipchat"},{"place":"geo-chip-chat-paper-au","status":"documented","source":"ev82-chipchat"}]
   on: "2023-05"
   kind: "release"
   entity: "chip-chat"
@@ -1845,6 +2009,8 @@
   sources: ["chipchat-preprint"]
 
 - id: chip-chat-prize
+  placeReview: {"status":"located","note":{"zh":"校方确认获奖团队来自美国纽约大学坦登工程学院。","en":"NYU confirms the winning team came from its Tandon School of Engineering in the US."},"source":"chipchat-prize-report"}
+  location: "geo-chip-chat-prize-us"
   on: "2023-06"
   kind: "results"
   entity: "chip-chat"
@@ -1856,6 +2022,8 @@
   sources: ["chipchat-prize-report", "efabless-prize-note"]
 
 - id: rtllm-paper
+  placeReview: {"status":"located","note":{"zh":"RTLLM 论文将四位作者的单位列为香港科技大学。","en":"The RTLLM paper lists the Hong Kong University of Science and Technology for all four authors."},"source":"rtllm-study"}
+  location: "geo-rtllm-paper-hk"
   on: "2023-08"
   kind: "release"
   entity: "rtllm"
@@ -1867,6 +2035,8 @@
   sources: ["rtllm-study"]
 
 - id: chateda-paper
+  placeReview: {"status":"located","note":{"zh":"ChatEDA 首版列出香港中文大学和上海人工智能实验室。这里采用首次提交时的署名。","en":"The original ChatEDA submission lists the Chinese University of Hong Kong and Shanghai AI Laboratory. The affiliations follow that version."},"source":"chateda-study"}
+  placeLinks: [{"place":"geo-chateda-paper-hk","status":"documented","source":"ev82-chat"},{"place":"geo-chateda-paper-cn","status":"documented","source":"ev82-chat"}]
   on: "2023-08-20"
   kind: "release"
   entity: "chateda"
@@ -1878,6 +2048,8 @@
   sources: ["chateda-study"]
 
 - id: verilogeval-paper
+  placeReview: {"status":"located","note":{"zh":"署名机构英伟达在美国设有主要办公室，未定位各作者。","en":"NVIDIA lists its principal office in the US. Individual authors are not located."},"source":"verilogeval-study"}
+  location: "geo-verilogeval-paper-us"
   on: "2023-09"
   kind: "release"
   entity: "verilogeval"
@@ -1889,6 +2061,8 @@
   sources: ["verilogeval-study"]
 
 - id: chipnemo
+  placeReview: {"status":"located","note":{"zh":"记录署名机构英伟达的美国办公地址，训练地点未确认。","en":"The US office belongs to the listed affiliation, NVIDIA. The training site is unknown."},"source":"chipnemo-study"}
+  location: "geo-chipnemo-us"
   on: "2023-10-31"
   kind: "release"
   entity: "chipnemo-models"
@@ -1900,6 +2074,8 @@
   sources: ["chipnemo-study"]
 
 - id: autochip
+  placeReview: {"status":"located","note":{"zh":"AutoChip 的署名单位包括美国纽约大学、澳大利亚新南威尔士大学和加拿大卡尔加里大学。","en":"AutoChip credits New York University in the US, the University of New South Wales in Australia and the University of Calgary in Canada."},"source":"autochip-study"}
+  placeLinks: [{"place":"geo-autochip-us","status":"documented","source":"autochip-results"},{"place":"geo-autochip-au","status":"documented","source":"autochip-results"},{"place":"geo-autochip-ca","status":"documented","source":"autochip-results"}]
   on: "2023-11-08"
   kind: "release"
   entity: "autochip-flow"
@@ -1930,6 +2106,8 @@
   location: institution-qtcore-announcement
 
 - id: analogcoder-publication
+  placeReview: {"status":"located","note":{"zh":"AnalogCoder 首版列出香港大学、得克萨斯大学奥斯汀分校和香港中文大学。新加坡时间仅用于换算日期。","en":"AnalogCoder lists the University of Hong Kong, UT Austin and the Chinese University of Hong Kong. Singapore time is a date conversion."},"source":"analogcoder-study"}
+  placeLinks: [{"place":"geo-analogcoder-publication-hk","status":"documented","source":"ev82-acoder"},{"place":"geo-analogcoder-publication-us","status":"documented","source":"ev82-acoder"}]
   on: "2024-05-23"
   kind: "release"
   entity: "analogcoder"
@@ -1941,6 +2119,8 @@
   sources: ["analogcoder-study"]
 
 - id: verilogeval-revisit
+  placeReview: {"status":"located","note":{"zh":"VerilogEval 后续论文明确列出美国的 NVIDIA 和康奈尔大学。","en":"The VerilogEval follow-up places both NVIDIA and Cornell University in the US."},"source":"verilogeval-update"}
+  location: "geo-verilogeval-revisit-us"
   on: 2024-08-20
   kind: release
   entity: verilogeval
@@ -1964,6 +2144,8 @@
         en: The five authors of the follow-up study analyzed how prompting affects hardware code generation evaluations.
 
 - id: openllm-release
+  placeReview: {"status":"located","note":{"zh":"OpenLLM-RTL 论文列出的研究单位为香港科技大学。","en":"The OpenLLM-RTL paper lists the Hong Kong University of Science and Technology."},"source":"openllm-rtl-study"}
+  location: "geo-openllm-release-hk"
   on: "2025-03-19"
   kind: "release"
   entity: "openllm-rtl"
@@ -1976,6 +2158,8 @@
   sources: ["openllm-rtl-study"]
 
 - id: analogcoder-pro
+  placeReview: {"status":"located","note":{"zh":"AnalogCoder-Pro 首版署名香港大学、香港中文大学及美国得克萨斯大学奥斯汀分校。","en":"The first AnalogCoder-Pro preprint lists the University of Hong Kong, the Chinese University of Hong Kong and the University of Texas at Austin."},"source":"analogcoder-pro-study"}
+  placeLinks: [{"place":"geo-analogcoder-pro-hk","status":"documented","source":"ev82-apro"},{"place":"geo-analogcoder-pro-us","status":"documented","source":"ev82-apro"}]
   on: "2025-08-04"
   kind: "release"
   entity: "analogcoder"
@@ -1987,6 +2171,8 @@
   sources: ["analogcoder-pro-study"]
 
 - id: aion-tapeout
+  placeReview: {"status":"located","note":{"zh":"AION 论文署名实验室在瑞士洛桑的 EPFL，批次号只标识投稿。","en":"The AION paper names EPFL’s lab in Lausanne, Switzerland. The run ID identifies the submission."},"source":"aion-study"}
+  location: "geo-aion-tapeout-ch"
   on: "2026-09"
   kind: "tapeout"
   entity: "aion"
@@ -1998,6 +2184,8 @@
   sources: ["aion-study", "aion-tile"]
 
 - id: relay-preprint
+  placeReview: {"status":"located","note":{"zh":"ReLay 作者分别署名美国布朗大学和密歇根大学安娜堡分校。","en":"ReLay lists Brown University and the University of Michigan in Ann Arbor, both in the US."},"source":"relay-layout-study"}
+  location: "geo-relay-preprint-us"
   on: "2026-11-19"
   kind: "release"
   entity: "relay-layout"
@@ -2069,6 +2257,7 @@
         en: Researchers who list Nanjing University as their affiliation coauthored the placement and routing evaluation.
 
 - id: npu-layout-report
+  placeReview: {"status":"insufficient","note":{"zh":"NPU 论文首页只列作者姓名。ASAP7 是预测性工艺，不能据此确定实体晶圆厂。","en":"The NPU paper gives only the author's name. The predictive ASAP7 process does not identify a physical fab."},"source":"npu-conversation"}
   on: 2026-12-22
   kind: release
   entity: npu-array
@@ -2103,6 +2292,8 @@
       source: npu-flow-p8
 
 - id: opentitan-announcement
+  placeReview: {"status":"located","note":{"zh":"负责项目管理的 lowRISC 在英国剑桥创办。","en":"Project steward lowRISC was founded in Cambridge, UK."},"source":"ot-history"}
+  location: "geo-opentitan-announcement-gb"
   on: "2019-11-05"
   kind: "launch"
   entity: "opentitan"
@@ -2128,6 +2319,7 @@
   milestone: true
 
 - id: hazard3-repo
+  placeReview: {"status":"insufficient","note":{"zh":"Hazard3 仓库创建记录不能定位作者或后续采用该内核的芯片。","en":"The Hazard3 repository date locates neither its author nor later chips using the core."},"source":"hazard3-metadata"}
   on: "2021-05-22"
   kind: "launch"
   entity: "hazard3"
@@ -2139,6 +2331,8 @@
   sources: ["hazard3-metadata", "hazard3-source", "hazard3-pico"]
 
 - id: opentitan-tapeout
+  placeReview: {"status":"located","note":{"zh":"英国 lowRISC 参与 OpenTitan 研发。月份分歧与晶圆厂地点分别处理。","en":"UK-based lowRISC contributed to OpenTitan. The disputed month and the fab location are separate issues."},"source":"ot-commercial"}
+  location: "geo-opentitan-tapeout-gb"
   on: "2023"
   kind: "tapeout"
   entity: "opentitan"
@@ -2150,6 +2344,8 @@
   sources: ["ot-history", "ot-integrated", "ot-commercial"]
 
 - id: opentitan-freeze
+  placeReview: {"status":"located","note":{"zh":"参与 RTL 冻结的 lowRISC 在英国剑桥设有工程团队。","en":"OpenTitan partner lowRISC has an engineering team in Cambridge, UK."},"source":"ot-history"}
+  location: "geo-opentitan-freeze-gb"
   on: "2023-06"
   kind: "release"
   entity: "opentitan"
@@ -2161,6 +2357,8 @@
   sources: ["ot-history", "ot-discrete"]
 
 - id: core-v-orders-open
+  placeReview: {"status":"located","note":{"zh":"公告方 OpenHW Group 当时在加拿大注册，未定位订购者或制造地。","en":"OpenHW Group was registered in Canada at the time. Customer and fab locations are unknown."},"source":"core-v-orders"}
+  location: "geo-core-v-orders-open-ca"
   on: "2023-08-16"
   kind: "opening"
   entity: "core-v-devkit"
@@ -2172,6 +2370,8 @@
   sources: ["core-v-orders", "core-v-manual"]
 
 - id: ot-environment
+  placeReview: {"status":"located","note":{"zh":"英国是联合发布方 lowRISC 的机构所在地，芯片制造地点未知。","en":"The UK is the location of co-announcer lowRISC. No fab location is established."},"source":"ot-integrated"}
+  location: "geo-ot-environment-gb"
   on: "2023-11-13"
   kind: "release"
   entity: "opentitan"
@@ -2183,6 +2383,8 @@
   sources: ["ot-integrated"]
 
 - id: opentitan-available
+  placeReview: {"status":"located","note":{"zh":"记录联合发布方 lowRISC 和联盟成员苏黎世联邦理工学院的机构所在地。","en":"The locations cover co-announcer lowRISC and coalition member ETH Zurich."},"source":"ot-commercial"}
+  placeLinks: [{"place":"geo-opentitan-available-gb","status":"documented","source":"ot-commercial"},{"place":"geo-opentitan-available-ch","status":"documented","source":"ot-commercial"}]
   on: "2024-02-13"
   kind: "results"
   entity: "opentitan"
@@ -2195,6 +2397,7 @@
   milestone: true
 
 - id: hazard3-pico-report
+  placeReview: {"status":"insufficient","note":{"zh":"Wren 描述了业余时间开发 Hazard3 的经历，未给出个人设计地点。","en":"Wren describes developing Hazard3 in his spare time without locating that work."},"source":"hazard3-pico"}
   on: "2024-09-25"
   kind: "release"
   entity: "hazard3"
@@ -2206,6 +2409,8 @@
   sources: ["hazard3-pico"]
 
 - id: tropic-main-repo
+  placeReview: {"status":"located","note":{"zh":"维护 TROPIC01 主仓库的 Tropic Square 公示捷克布拉格地址。","en":"Tropic Square, which maintains the main TROPIC01 repository, lists an address in Prague, Czechia."},"source":"tropic-guide"}
+  location: "geo-tropic-main-repo-cz"
   on: "2020-10-27"
   kind: "launch"
   entity: "tropic01"
@@ -2217,6 +2422,8 @@
   sources: ["tropic-main-date", "tropic-guide"]
 
 - id: hunity-payload
+  placeReview: {"status":"located","note":{"zh":"访谈明确 HUNITY 卫星由匈牙利布达佩斯技术与经济大学团队研制。","en":"The interview credits the Budapest University of Technology and Economics in Hungary with developing HUNITY."},"source":"hunity-interview"}
+  location: "geo-hunity-payload-hu"
   on: "2025-05-02"
   kind: "release"
   entity: "hunity"
@@ -2242,6 +2449,8 @@
   milestone: true
 
 - id: tropic-production
+  placeReview: {"status":"located","note":{"zh":"公告列出 Tropic Square 在捷克布拉格的地址。生产地点未核实。","en":"Tropic Square lists a Prague address. Its production site is unverified."},"source":"tropic-shipping"}
+  location: "geo-tropic-production-cz"
   on: "2025-10-06"
   kind: "results"
   entity: "tropic01"
@@ -2254,6 +2463,8 @@
   milestone: true
 
 - id: tropic-rtl-repo
+  placeReview: {"status":"located","note":{"zh":"RTL 仓库属于捷克 Tropic Square，代码托管地点未作研发地。","en":"The RTL repository belongs to Czech company Tropic Square. Hosting does not locate development."},"source":"tropic-hw"}
+  location: "geo-tropic-rtl-repo-cz"
   on: "2025-10-17"
   kind: "launch"
   entity: "tropic01"
@@ -2265,6 +2476,7 @@
   sources: ["tropic-hw-date", "tropic-hw"]
 
 - id: as2650-profile
+  placeReview: {"status":"insufficient","note":{"zh":"AS2650 回顾区分早期测试与新投稿，未交代上板测试地点。","en":"The AS2650 profile distinguishes earlier tests from a new submission but leaves the board test site unspecified."},"source":"as2650-feature"}
   on: "2025-11-14"
   kind: "release"
   entity: "as2650"
@@ -2332,6 +2544,7 @@
   milestone: true
 
 - id: tt02-opens
+  placeReview: {"status":"insufficient","note":{"zh":"官方批次表有开放日期，没有地区信息。","en":"The shuttle register lists the opening date but no place."},"source":"shuttle-list"}
   on: "2022-11-09"
   kind: "opening"
   entity: "tiny-platform"
@@ -2345,6 +2558,7 @@
   shuttle: "tt02"
 
 - id: tt02-extended
+  placeReview: {"status":"insufficient","note":{"zh":"TT02 的延期公告列出截止日期和名额，未指定实体收件地。","en":"The TT02 extension gives a deadline and capacity without naming a physical intake site."},"source":"tt02-extension"}
   on: "2022-11-23"
   kind: "release"
   entity: "tiny-platform"
@@ -2357,6 +2571,8 @@
   shuttle: "tt02"
 
 - id: tt02-closes
+  placeReview: {"status":"located","note":{"zh":"美国 Efabless 承接 TT02 的 chipIgnite 班车。165 份投稿与 164 项送制设计分别统计。","en":"US-based Efabless ran the TT02 chipIgnite shuttle. The 165 submissions and 164 designs sent for manufacture have different scopes."},"source":"tt02-index"}
+  location: "geo-tt02-closes-us"
   on: "2022-12-02"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2369,6 +2585,8 @@
   shuttle: "tt02"
 
 - id: tt04-closes
+  placeReview: {"status":"located","note":{"zh":"TT04 经美国 Efabless 的 2309C 班车提交。参与国家另计。","en":"TT04 used the 2309C shuttle operated by US-based Efabless. Participant countries are separate."},"source":"tt04-index"}
+  location: "geo-tt04-closes-us"
   on: "2023-09-08"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2381,6 +2599,8 @@
   shuttle: "tt04"
 
 - id: tt05-closes
+  placeReview: {"status":"located","note":{"zh":"TT05 通过美国 Efabless 的 2311C 班车提交，工艺名称不能确定厂址。","en":"TT05 used the 2311C shuttle from US-based Efabless. The process name cannot locate the fab."},"source":"tt05-index"}
+  location: "geo-tt05-closes-us"
   on: "2023-11-04"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2393,6 +2613,7 @@
   shuttle: "tt05"
 
 - id: tt06-opens
+  placeReview: {"status":"insufficient","note":{"zh":"投稿说明及电源功能介绍均未确定会场。","en":"Neither the call nor the power-gating description names a venue."},"source":"shuttle-list"}
   on: "2024-01-30"
   kind: "opening"
   entity: "tiny-platform"
@@ -2406,6 +2627,8 @@
   shuttle: "tt06"
 
 - id: tt06-closes
+  placeReview: {"status":"located","note":{"zh":"美国 Efabless 承办 TT06 所用的 2404C 班车。收货地点另核。","en":"US-based Efabless operated TT06’s 2404C shuttle. Delivery location requires separate evidence."},"source":"tt06-index"}
+  location: "geo-tt06-closes-us"
   on: "2024-04-19"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2418,6 +2641,8 @@
   shuttle: "tt06"
 
 - id: tt07-closes
+  placeReview: {"status":"located","note":{"zh":"TT07 经美国 Efabless 的 2406C 班车提交。后来收到芯片的地点未列。","en":"TT07 used the 2406C shuttle from US-based Efabless. The later receipt location is unspecified."},"source":"tt07-index"}
+  location: "geo-tt07-closes-us"
   on: "2024-06-01"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2448,6 +2673,8 @@
   location: place-tt-usa-2024
 
 - id: tt09-closes
+  placeReview: {"status":"located","note":{"zh":"TT09 使用美国 Efabless 的 2411C 班车。21 个国家指投稿来源。","en":"TT09 used the 2411C shuttle from US-based Efabless. The 21 countries refer to contributors."},"source":"tt09-index"}
+  location: "geo-tt09-closes-us"
   on: "2024-11-10"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2460,6 +2687,8 @@
   shuttle: "tt09"
 
 - id: ttihp0p2-closes
+  placeReview: {"status":"located","note":{"zh":"项目页写明向德国 IHP 提交试验批次，未安排向参与者寄送。","en":"The pilot page records submission to IHP in Germany without participant shipments."},"source":"ttihp0p2-directory"}
+  location: "geo-ttihp0p2-closes-de"
   on: 2024-11-04
   kind: deadline
   entity: tiny-platform
@@ -2486,6 +2715,8 @@
         en: The run directory credits Konrad Beckmann and Linus Mårtensson for project 107, the Flame demo. The deadline does not date their individual submission.
 
 - id: ttihp25a-closes
+  placeReview: {"status":"located","note":{"zh":"目录将 TTIHP25a 列入德国 IHP 的 IHP-2504 班车，仅标受理机构。","en":"The register links TTIHP25a to IHP-2504. Germany identifies the shuttle provider only."},"source":"shuttle-list"}
+  location: "geo-ttihp25a-closes-de"
   on: "2025-03-28"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2499,6 +2730,8 @@
   milestone: true
 
 - id: ttihp25b-closes
+  placeReview: {"status":"located","note":{"zh":"TTIHP25b 向德国 IHP 提交，地点指受理机构。","en":"TTIHP25b was submitted to IHP in Germany. The location identifies the receiving institution."},"source":"ttihp25b-directory"}
+  location: "geo-ttihp25b-closes-de"
   on: "2025-09-01"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2511,6 +2744,8 @@
   shuttle: "ttihp25b"
 
 - id: ttsky25a-closes
+  placeReview: {"status":"located","note":{"zh":"目录确认美国 ChipFoundry 承办 CI2509，旧编号为 CC2509。","en":"The directory names US-based ChipFoundry as operator of CI2509, formerly CC2509."},"source":"ttsky25a-directory"}
+  location: "geo-ttsky25a-closes-us"
   on: "2025-09-15"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2523,6 +2758,8 @@
   shuttle: "ttsky25a"
 
 - id: ttsky25b-closes
+  placeReview: {"status":"located","note":{"zh":"项目方确认美国 ChipFoundry 承接 CI2511 班车的设计。","en":"The project confirms that US-based ChipFoundry received the CI2511 designs."},"source":"ttsky25b-directory"}
+  location: "geo-ttsky25b-closes-us"
   on: "2025-11-10"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2535,6 +2772,8 @@
   shuttle: "ttsky25b"
 
 - id: ttgf0p2-closes
+  placeReview: {"status":"located","note":{"zh":"GF 0.2 试验目录写明通过新加坡机构 wafer.space 提交。","en":"The GF 0.2 pilot directory identifies Singapore-based wafer.space as the submission partner."},"source":"ttgf0p2-directory"}
+  location: "geo-ttgf0p2-closes-sg"
   on: "2025-11-24"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2547,6 +2786,8 @@
   shuttle: "ttgf0p2"
 
 - id: ttihp26a-closes
+  placeReview: {"status":"located","note":{"zh":"跨年度征集的受理机构为德国 IHP，工厂地点另核。","en":"IHP in Germany received this cross-year call’s submission. The fab site is a separate question."},"source":"ttihp26a-directory"}
+  location: "geo-ttihp26a-closes-de"
   on: "2026-03-23"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2559,6 +2800,8 @@
   shuttle: "ttihp26a"
 
 - id: ttsky26a-closes
+  placeReview: {"status":"located","note":{"zh":"TTSKY26a 通过美国 ChipFoundry 的 CI2605 班车提交。","en":"TTSKY26a used the CI2605 shuttle from US-based ChipFoundry."},"source":"ttsky26a-directory"}
+  location: "geo-ttsky26a-closes-us"
   on: "2026-05-11"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2571,6 +2814,8 @@
   shuttle: "ttsky26a"
 
 - id: ttsky26b-closes
+  placeReview: {"status":"located","note":{"zh":"TTSKY26b 与 26a 同属美国 ChipFoundry 的 CI2605，截止日期各自独立。","en":"TTSKY26b and 26a share US-based ChipFoundry’s CI2605 shuttle with separate deadlines."},"source":"shuttle-list"}
+  location: "geo-ttsky26b-closes-us"
   on: "2026-05-18"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2583,6 +2828,8 @@
   shuttle: "ttsky26b"
 
 - id: ttgf26a-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26a 由新加坡 wafer.space 的第二轮班车承载。","en":"Singapore-based wafer.space hosted TTGF26a on its second run."},"source":"shuttle-list"}
+  location: "geo-ttgf26a-closes-sg"
   on: "2026-06-22"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2595,6 +2842,8 @@
   shuttle: "ttgf26a"
 
 - id: ttgf26b-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26b 与 26a 共用新加坡 wafer.space 的第二轮班车，目录独立。","en":"TTGF26b shares Singapore-based wafer.space’s second run with 26a but has its own directory."},"source":"shuttle-list"}
+  location: "geo-ttgf26b-closes-sg"
   on: "2026-06-22"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2607,6 +2856,8 @@
   shuttle: "ttgf26b"
 
 - id: ttgf0p3-closes
+  placeReview: {"status":"located","note":{"zh":"GF 0.3 试验使用新加坡 wafer.space 的班车，截止日单独列示。","en":"The GF 0.3 pilot used a shuttle from Singapore-based wafer.space with its own deadline."},"source":"ttgf0p3-directory"}
+  location: "geo-ttgf0p3-closes-sg"
   on: "2026-07-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2619,6 +2870,8 @@
   shuttle: "ttgf0p3"
 
 - id: ttsky26c-closes
+  placeReview: {"status":"located","note":{"zh":"批次表的 CI-2609 对应美国 ChipFoundry 的班车，实际厂址未核。","en":"CI-2609 matches the shuttle listed by US-based ChipFoundry. The fab site is unconfirmed."},"source":"shuttle-list"}
+  location: "geo-ttsky26c-closes-us"
   on: "2026-09-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2631,6 +2884,8 @@
   shuttle: "ttsky26c"
 
 - id: ttihp26b-closes
+  placeReview: {"status":"located","note":{"zh":"TTIHP26b 对应德国 IHP 的 2609 班车。123 项投稿不代表当地设计数量。","en":"TTIHP26b maps to IHP’s 2609 shuttle in Germany. Its 123 submissions do not count locally designed projects."},"source":"shuttle-list"}
+  location: "geo-ttihp26b-closes-de"
   on: "2026-09-21"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2643,6 +2898,8 @@
   shuttle: "ttihp26b"
 
 - id: ttsky26d-closes
+  placeReview: {"status":"located","note":{"zh":"批次表的 CI-2612 对应美国 ChipFoundry 的班车，实际厂址未核。","en":"CI-2612 matches the shuttle listed by US-based ChipFoundry. The fab site is unconfirmed."},"source":"shuttle-list"}
+  location: "geo-ttsky26d-closes-us"
   on: "2026-11-30"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2655,6 +2912,8 @@
   shuttle: "ttsky26d"
 
 - id: ttsky26e-closes
+  placeReview: {"status":"located","note":{"zh":"批次表的 CI-2612 对应美国 ChipFoundry 的班车，实际厂址未核。","en":"CI-2612 matches the shuttle listed by US-based ChipFoundry. The fab site is unconfirmed."},"source":"shuttle-list"}
+  location: "geo-ttsky26e-closes-us"
   on: "2026-11-30"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2667,6 +2926,8 @@
   shuttle: "ttsky26e"
 
 - id: ttgf26c-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26c 挂靠新加坡 wafer.space 第三轮，投稿国别未列。","en":"TTGF26c belongs to the third run of Singapore-based wafer.space. Submission countries are unspecified."},"source":"shuttle-list"}
+  location: "geo-ttgf26c-closes-sg"
   on: "2026-12-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2679,6 +2940,8 @@
   shuttle: "ttgf26c"
 
 - id: ttgf26d-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26d 与 26c 的承办方均为新加坡机构 wafer.space。","en":"Singapore-based wafer.space hosted TTGF26d and 26c."},"source":"shuttle-list"}
+  location: "geo-ttgf26d-closes-sg"
   on: "2026-12-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2691,6 +2954,8 @@
   shuttle: "ttgf26d"
 
 - id: ttgf26e-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26e 单列 140 个设计，承载班车来自新加坡 wafer.space。","en":"TTGF26e lists 140 designs on a shuttle operated by Singapore-based wafer.space."},"source":"shuttle-list"}
+  location: "geo-ttgf26e-closes-sg"
   on: "2026-12-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2703,6 +2968,8 @@
   shuttle: "ttgf26e"
 
 - id: ttgf26f-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26f 挂靠新加坡 wafer.space 第三轮，独立于同日截止的 26e。","en":"Singapore-based wafer.space hosted TTGF26f on its third run, separately from 26e."},"source":"shuttle-list"}
+  location: "geo-ttgf26f-closes-sg"
   on: "2026-12-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2715,6 +2982,8 @@
   shuttle: "ttgf26f"
 
 - id: ttboat26-closes
+  placeReview: {"status":"located","note":{"zh":"BOAT 目录归入新加坡机构 wafer.space 的第三轮班车，未定位参与者。","en":"BOAT is listed under the third run of Singapore-based wafer.space. Contributor locations are unspecified."},"source":"shuttle-list"}
+  location: "geo-ttboat26-closes-sg"
   on: "2026-12-07"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2727,6 +2996,8 @@
   shuttle: "ttboat26"
 
 - id: ttgf26g-closes
+  placeReview: {"status":"located","note":{"zh":"TTGF26g 另设征集窗口，同属新加坡 wafer.space 的第三轮。","en":"TTGF26g had a separate window within the third run of Singapore-based wafer.space."},"source":"shuttle-list"}
+  location: "geo-ttgf26g-closes-sg"
   on: "2026-12-11"
   kind: "deadline"
   entity: "tiny-platform"
@@ -2739,6 +3010,7 @@
   shuttle: "ttgf26g"
 
 - id: openroad-first-post
+  placeReview: {"status":"insufficient","note":{"zh":"首帖网址和发帖时区都不能定位发帖人。","en":"The project URL and time zone do not locate the poster."},"source":"openroad-greeting"}
   on: "2019-08-31"
   kind: "release"
   entity: "openroad"
@@ -2750,6 +3022,8 @@
   sources: ["openroad-greeting"]
 
 - id: fastroute-community-award
+  placeReview: {"status":"located","note":{"zh":"项目方将获奖工作归于巴西南里奥格兰德联邦大学的本科生。","en":"OpenROAD credits undergraduate work at UFRGS in Brazil."},"source":"fastroute-community-award-post"}
+  location: "geo-fastroute-community-award-br"
   on: "2019-09-06"
   kind: "results"
   entity: "openroad"
@@ -2761,6 +3035,8 @@
   sources: ["fastroute-community-award-post"]
 
 - id: opendb-bsd
+  placeReview: {"status":"located","note":{"zh":"同期 OpenDB 工具论文由加州大学圣迭戈分校团队署名。","en":"The contemporary OpenDB paper lists UC San Diego."},"source":"opendb-bsd-post"}
+  location: "geo-opendb-bsd-us"
   on: "2019-10-07"
   kind: "release"
   entity: "opendb"
@@ -2774,6 +3050,7 @@
   milestone: true
 
 - id: vsdopen-kahng
+  placeReview: {"status":"online","note":{"zh":"VSDOpen 2019 的主办方明确说明采用线上形式。","en":"The organizers identify VSDOpen 2019 as an online conference."},"source":"vsdopen-kahng-post"}
   on: "2019-10-19"
   kind: "release"
   entity: "openroad"
@@ -2782,9 +3059,11 @@
   summary:
     zh: "OpenROAD 邀请在线听众向 Andrew Kahng 教授提问，并分享了参会入口。"
     en: "OpenROAD invited online attendees to send questions to Professor Andrew Kahng and shared the meeting link."
-  sources: ["vsdopen-kahng-post"]
+  sources: ["vsdopen-kahng-post","ev80-vsd"]
 
 - id: openroad-korea
+  placeReview: {"status":"located","note":{"zh":"浦项科技大学的 Seokhyeong Kang 协助联络，地点仅指任职机构。","en":"Seokhyeong Kang helped with outreach. South Korea identifies the affiliated institution, POSTECH."},"source":"openroad-korea-post"}
+  location: "geo-openroad-korea-kr"
   on: "2019-10-19"
   kind: "release"
   entity: "openroad"
@@ -2796,6 +3075,7 @@
   sources: ["openroad-korea-post"]
 
 - id: xschem-ngspice
+  placeReview: {"status":"insufficient","note":{"zh":"作者在文章中演示仿真接口，未说明演示地点。","en":"The author does not locate the simulation demonstration."},"source":"xschem-spice"}
   on: "2019-11-02"
   kind: "release"
   entity: "xschem"
@@ -2807,6 +3087,8 @@
   sources: ["xschem-spice"]
 
 - id: opendb-woset
+  placeReview: {"status":"located","note":{"zh":"WOSET 收录的 OpenDB 论文署名单位为加州大学圣迭戈分校。","en":"The WOSET paper on OpenDB lists UC San Diego."},"source":"opendb-woset-post"}
+  location: "geo-opendb-woset-us"
   on: "2019-11-17"
   kind: "results"
   entity: "opendb"
@@ -2833,6 +3115,7 @@
   sources: ["openroad-ucsd-post"]
 
 - id: openroad-chips-alliance
+  placeReview: {"status":"insufficient","note":{"zh":"加入联盟的声明未给出签署地点。","en":"The membership announcement does not locate the signing."},"source":"openroad-chips-alliance-post"}
   on: "2019-12-12"
   kind: "release"
   entity: "openroad"
@@ -2844,6 +3127,8 @@
   sources: ["openroad-chips-alliance-post"]
 
 - id: openroad-vlsid
+  placeReview: {"status":"planned","note":{"zh":"教程预告提到印度班加罗尔，不能确认实际举行。","en":"The tutorial was announced for Bengaluru, India. The notice does not confirm it took place."},"source":"openroad-vlsid-post"}
+  placeLinks: [{"place":"geo-openroad-vlsid-in","status":"planned","source":"openroad-vlsid-post"}]
   on: "2019-12-13"
   kind: "plan"
   entity: "openroad"
@@ -2855,6 +3140,8 @@
   sources: ["openroad-vlsid-post"]
 
 - id: openroad-gift-followup
+  placeReview: {"status":"located","note":{"zh":"公告点名美国加州大学圣迭戈分校为获支持的研究机构。","en":"The announcement names the University of California San Diego in the US as the research beneficiary."},"source":"openroad-gift-followup-post"}
+  location: "geo-openroad-gift-followup-us"
   on: "2020-12-24"
   kind: "release"
   entity: "openroad"
@@ -2867,6 +3154,8 @@
   sources: ["openroad-gift-followup-post"]
 
 - id: fasoc-gf12-report
+  placeReview: {"status":"located","note":{"zh":"FASoC 由美国密歇根大学牵头，未确定该批次制造地。","en":"The University of Michigan leads FASoC. The fabrication site is unknown."},"source":"fasoc-gf12-report-post"}
+  location: "geo-fasoc-gf12-report-us"
   on: "2021-07-22"
   kind: "results"
   entity: "openroad"
@@ -2878,6 +3167,7 @@
   sources: ["fasoc-gf12-report-post"]
 
 - id: openlane-design-coverage
+  placeReview: {"status":"insufficient","note":{"zh":"报道提到 OpenROAD 与 Efabless 的合作，未具体列出商业芯片项目的设计地点。","en":"Coverage of OpenROAD and Efabless gives no design site for the commercial chip work."},"source":"openlane-design-coverage-post"}
   on: "2021-07-30"
   kind: "release"
   entity: "openroad"
@@ -2890,6 +3180,7 @@
   sources: ["openlane-design-coverage-post"]
 
 - id: sky130-docker-trial
+  placeReview: {"status":"insufficient","note":{"zh":"浏览器和 Docker 是运行方式，试用记录未给出物理地点。","en":"The browser and Docker describe how the trial ran. The physical site remains unspecified."},"source":"sky130-docker-trial-post"}
   on: "2021-10-25"
   kind: "release"
   entity: "openlane"
@@ -2901,6 +3192,7 @@
   sources: ["sky130-docker-trial-post"]
 
 - id: fusesoc-sc-preview
+  placeReview: {"status":"insufficient","note":{"zh":"FuseSoC 与 SiliconCompiler 的集成预览未指明演示地点。","en":"The FuseSoC and SiliconCompiler integration preview gives no demonstration site."},"source":"fusesoc-sc-preview-post"}
   on: "2021-12-19"
   kind: "release"
   entity: "siliconcompiler"
@@ -2912,6 +3204,8 @@
   sources: ["fusesoc-sc-preview-post"]
 
 - id: openroad-dpo
+  placeReview: {"status":"located","note":{"zh":"OpenROAD 明确将优化器归功于加拿大滑铁卢大学的 Andrew Kennings。","en":"OpenROAD credits Andrew Kennings at the University of Waterloo in Canada for the optimizer."},"source":"openroad-dpo-post"}
+  location: "geo-openroad-dpo-ca"
   on: "2021-12-30"
   kind: "release"
   entity: "openroad"
@@ -2923,6 +3217,7 @@
   sources: ["openroad-dpo-post"]
 
 - id: openroad-access-video
+  placeReview: {"status":"insufficient","note":{"zh":"视频推荐围绕工具成本与可及性，未说明线下放映或录制地点。","en":"The video recommendation discusses cost and access without naming a screening or recording site."},"source":"openroad-access-video-post"}
   on: "2022-01-11"
   kind: "release"
   entity: "openroad"
@@ -2935,6 +3230,7 @@
   sources: ["openroad-access-video-post"]
 
 - id: misato-openlane
+  placeReview: {"status":"insufficient","note":{"zh":"Misato 内核的工具链试验未标注实验室或实际流片地点。","en":"The Misato toolchain trial identifies no lab or fabrication site."},"source":"misato-openlane-post"}
   on: "2022-01-20"
   kind: "release"
   entity: "openlane"
@@ -2946,6 +3242,7 @@
   sources: ["misato-openlane-post"]
 
 - id: xschem-waves
+  placeReview: {"status":"insufficient","note":{"zh":"Xschem 文章描述波形显示与保存功能，未注明开发机构或演示会场。","en":"The Xschem article describes displaying and saving waveforms without identifying an institution or demonstration venue."},"source":"xschem-waves-article"}
   on: "2022-02-01"
   kind: "release"
   entity: "xschem"
@@ -2957,6 +3254,7 @@
   sources: ["xschem-waves-article"]
 
 - id: sc-stars
+  placeReview: {"status":"insufficient","note":{"zh":"400 个星标是 GitHub 仓库指标，未提供参与者地域信息。","en":"The 400 stars are a repository metric without geographic information about participants."},"source":"sc-stars-post"}
   on: "2022-03-12"
   kind: "release"
   entity: "siliconcompiler"
@@ -2968,6 +3266,7 @@
   sources: ["sc-stars-post"]
 
 - id: sc-090
+  placeReview: {"status":"insufficient","note":{"zh":"SiliconCompiler 公告给出 pip 更新方法，东八区仅用于记日。","en":"The SiliconCompiler announcement explains the pip update. UTC+8 only sets the archive date."},"source":"sc-090-post"}
   on: "2022-05-21"
   kind: "release"
   entity: "siliconcompiler"
@@ -2979,6 +3278,7 @@
   sources: ["sc-090-post"]
 
 - id: sc-finfet-report
+  placeReview: {"status":"insufficient","note":{"zh":"FinFET 消息未披露第三方团队和具体代工厂。","en":"The FinFET report names neither the third-party team nor the specific fab."},"source":"sc-finfet-report-post"}
   on: "2022-08-16"
   kind: "results"
   entity: "siliconcompiler"
@@ -2990,6 +3290,8 @@
   sources: ["sc-finfet-report-post"]
 
 - id: openroad-ucsc-plan
+  placeReview: {"status":"located","note":{"zh":"课程预告点名美国加州大学圣克鲁兹分校的继续教育项目，未指定教室。","en":"The notice names UC Santa Cruz’s extension program in the US without identifying a classroom."},"source":"openroad-ucsc-plan-post"}
+  location: "geo-openroad-ucsc-plan-us"
   on: "2022-09-28"
   kind: "plan"
   entity: "openroad"
@@ -3001,6 +3303,7 @@
   sources: ["openroad-ucsc-plan-post"]
 
 - id: openram-home
+  placeReview: {"status":"insufficient","note":{"zh":"存储器比较列出面积与频率估计，没有可定位的硅片测试记录。","en":"The memory comparison gives area and frequency estimates without a documented silicon test site."},"source":"openram-home-post"}
   on: "2022-10-16"
   kind: "release"
   entity: "openram"
@@ -3012,6 +3315,7 @@
   sources: ["openram-home-post"]
 
 - id: chisel-tt-example
+  placeReview: {"status":"insufficient","note":{"zh":"Chisel 示例的运行记录未注明实验室，也未报告制造地点。","en":"The Chisel example ran successfully, with no lab or fabrication site specified."},"source":"schoeberl-chisel"}
   on: "2023-07-13"
   kind: "release"
   entity: "martin-schoeberl"
@@ -3023,6 +3327,7 @@
   sources: ["schoeberl-chisel"]
 
 - id: iic-browser
+  placeReview: {"status":"insufficient","note":{"zh":"浏览器启动工具的记录没有指明参与者所在的实验室，容器来源无法定位使用者。","en":"The browser session identifies no participant lab. The container's origin cannot locate its user."},"source":"iic-browser-post"}
   on: "2023-07-17"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3035,6 +3340,7 @@
   sources: ["iic-browser-post"]
 
 - id: chipathon-m1
+  placeReview: {"status":"insufficient","note":{"zh":"日本队是参赛分组。个人的 M1 Mac 配置记录未说明操作地点。","en":"The Japanese team is a competition grouping. The M1 Mac setup report gives no work site."},"source":"chipathon-m1-post"}
   on: "2023-07-23"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3046,6 +3352,7 @@
   sources: ["chipathon-m1-post"]
 
 - id: yosys-users-preview
+  placeReview: {"status":"online","note":{"zh":"用户组将早期交流列为线上会议。未据后来的入口推断当时所用平台。","en":"The group describes its early meetings as calls. The platform used at the time is unspecified."},"source":"yosys-meetup"}
   on: "2023-08-18"
   kind: "plan"
   entity: "yosyshq"
@@ -3054,9 +3361,10 @@
   summary:
     zh: "主办方计划于 9 月 7 日演示面向 OpenLane 流程的新工具，并邀请参加者自带设计。"
     en: "The organizers planned a September 7 demonstration of a new tool for OpenLane flows and invited attendees to bring their own designs."
-  sources: ["yosys-meetup"]
+  sources: ["yosys-meetup","ev81-yug","ev81-yug-calls"]
 
 - id: iic-simulation-issue
+  placeReview: {"status":"insufficient","note":{"zh":"Sadakata Lab 的错误报告未说明实验室所属学校或调试地点。","en":"The Sadakata Lab error report omits the host school and debugging site."},"source":"iic-simulation-issue-post"}
   on: "2023-08-24"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3069,6 +3377,7 @@
   sources: ["iic-simulation-issue-post"]
 
 - id: tinyml-mcu-plan
+  placeReview: {"status":"online","note":{"zh":"tinyML 预告在线介绍微控制器设计。","en":"tinyML advertised a webcast on microcontroller design."},"source":"tinyml-mcu-plan-post"}
   on: "2023-10-24"
   kind: "plan"
   entity: "mohamed-shalan"
@@ -3080,6 +3389,8 @@
   sources: ["tinyml-mcu-plan-post"]
 
 - id: iitg-openroad-notice
+  placeReview: {"status":"planned","note":{"zh":"印度理工学院古瓦哈提分校预告线上与校内结合的工作坊。此条记录报名提醒。","en":"IIT Guwahati in India advertised online and campus participation. This record concerns the registration reminder."},"source":"iitg-openroad-notice-post"}
+  placeLinks: [{"place":"geo-iitg-openroad-notice-in","status":"planned","source":"iitg-openroad-notice-post","on":"2024-01-17","end":"2024-01-24"}]
   on: "2024-01-12"
   kind: "plan"
   entity: "openroad"
@@ -3091,6 +3402,8 @@
   sources: ["iitg-openroad-notice-post"]
 
 - id: basilisk-munich
+  placeReview: {"status":"located","note":{"zh":"PULP 将 Basilisk 海报展示定位在德国慕尼黑的 RISC-V 欧洲峰会。","en":"PULP places the Basilisk poster at the RISC-V Summit Europe in Munich, Germany."},"source":"basilisk-munich-post"}
+  location: "geo-basilisk-munich-de"
   on: "2024-06-26"
   kind: "release"
   entity: "basilisk"
@@ -3102,6 +3415,8 @@
   sources: ["basilisk-munich-post"]
 
 - id: basilisk-bruges
+  placeReview: {"status":"located","note":{"zh":"Basilisk 报告资料标明 ESSERC 在比利时布鲁日举行。9 月 11 日是分享日，另列大会日程。","en":"The Basilisk slides identify ESSERC in Bruges, Belgium. September 11 marks the post, with the conference dates recorded separately."},"source":"basilisk-bruges-post"}
+  placeLinks: [{"place":"geo-basilisk-bruges-be","status":"documented","source":"basilisk-bruges-post","on":"2024-09-09","end":"2024-09-12"}]
   on: "2024-09-11"
   kind: "release"
   entity: "basilisk"
@@ -3113,6 +3428,7 @@
   sources: ["basilisk-bruges-post"]
 
 - id: sc-single-command
+  placeReview: {"status":"insufficient","note":{"zh":"单条命令的演示没有注明实现流程的运行地点。","en":"The single-command demonstration leaves the location of the implementation run unspecified."},"source":"sc-single-command-post"}
   on: "2024-02-02"
   kind: "release"
   entity: "siliconcompiler"
@@ -3124,6 +3440,7 @@
   sources: ["sc-single-command-post"]
 
 - id: edalize-tiny-backend
+  placeReview: {"status":"insufficient","note":{"zh":"抽中 Latch-Up 名额是开发背景，无法确定 Edalize 代码编写地点。","en":"The Latch-Up prize explains the project’s origin but does not locate development of the Edalize backend."},"source":"edalize-tiny-backend-post"}
   on: "2024-05-08"
   kind: "plan"
   entity: "olof-kindgren"
@@ -3135,6 +3452,7 @@
   sources: ["edalize-tiny-backend-post"]
 
 - id: silice-terrain
+  placeReview: {"status":"insufficient","note":{"zh":"两个设计单元描述版图资源，地形渲染示例没有注明实验场地。","en":"Two tiles describe layout resources. The terrain rendering example identifies no lab."},"source":"silice-terrain-post"}
   on: "2024-06-03"
   kind: "release"
   entity: "silice"
@@ -3146,6 +3464,8 @@
   sources: ["silice-terrain-post"]
 
 - id: european-roadmap-plan
+  placeReview: {"status":"planned","note":{"zh":"基金会拟在瑞典哥德堡 ORConf 介绍路线图。欧洲是研究范围。","en":"The foundation planned to present at ORConf in Gothenburg, Sweden. Europe is the study area."},"source":"european-roadmap-plan-post"}
+  placeLinks: [{"place":"geo-european-roadmap-plan-se","status":"planned","source":"european-roadmap-plan-post","on":"2024-09-13"}]
   on: "2024-08-19"
   kind: "plan"
   entity: "fossi"
@@ -3157,6 +3477,7 @@
   sources: ["european-roadmap-plan-post"]
 
 - id: silice-template-release
+  placeReview: {"status":"insufficient","note":{"zh":"Silice 模板仓库面向 TT09 投稿，未提供此前批次的制造或收件地点。","en":"The TT09 Silice template provides no fabrication or delivery sites for earlier runs."},"source":"silice-announcement"}
   on: "2024-09-11"
   kind: "release"
   entity: "silice"
@@ -3168,6 +3489,7 @@
   sources: ["silice-announcement", "silice-tt09"]
 
 - id: silice-actions
+  placeReview: {"status":"insufficient","note":{"zh":"GitHub Actions 自动综合记录未指明执行服务器或提交机构。","en":"The GitHub Actions synthesis account does not locate a runner or submitting institution."},"source":"silice-actions-post"}
   on: "2024-09-11"
   kind: "release"
   entity: "silice"
@@ -3179,6 +3501,7 @@
   sources: ["silice-actions-post"]
 
 - id: sc-dependencies
+  placeReview: {"status":"insufficient","note":{"zh":"UMI 依赖管理示例未注明演示地点或使用机构。","en":"The UMI dependency example gives no demonstration site or user institution."},"source":"zero-sc-note"}
   on: "2024-09-19"
   kind: "release"
   entity: "siliconcompiler"
@@ -3190,6 +3513,7 @@
   sources: ["zero-sc-note"]
 
 - id: fusesoc-24
+  placeReview: {"status":"insufficient","note":{"zh":"FuseSoC 2.4 的更新说明聚焦 EDAM 过滤器，未列开发机构或发布会场地。","en":"The FuseSoC 2.4 notes describe EDAM filters without naming a development institution or launch venue."},"source":"olof-fusesoc"}
   on: "2024-10-07"
   kind: "release"
   entity: "olof-kindgren"
@@ -3201,6 +3525,8 @@
   sources: ["olof-fusesoc"]
 
 - id: mlem-render
+  placeReview: {"status":"located","note":{"zh":"苏黎世联邦理工学院芯片目录收录了 MLEM 课程先导设计，关联瑞士。渲染计算地点未披露。","en":"ETH Zurich's chip gallery identifies MLEM as a teaching pilot in Switzerland. The rendering location is unspecified."},"source":"mlem-render-post"}
+  location: "geo-mlem-render-ch"
   on: "2025-02-24"
   kind: "release"
   entity: "pulp-platform"
@@ -3212,6 +3538,8 @@
   sources: ["mlem-render-post"]
 
 - id: retrosoc-latch-up
+  placeReview: {"status":"planned","note":{"zh":"圣巴巴拉为议程列出的报告地点。分享日早于报告日。","en":"The program lists Santa Barbara for the talk. The slides were shared earlier."},"source":"latchup-2025-schedule"}
+  placeLinks: [{"place":"geo-retrosoc-latch-up-us","status":"planned","source":"latchup-2025-schedule","on":"2025-05-02"}]
   on: "2025-05-01"
   kind: "release"
   entity: "retrosoc"
@@ -3225,6 +3553,7 @@
   milestone: true
 
 - id: iic-setup-guide
+  placeReview: {"status":"insufficient","note":{"zh":"Docker 安装教程未给出培训机构或授课场地。","en":"The Docker setup tutorial specifies neither a training institution nor a teaching venue."},"source":"iic-setup-guide-post"}
   on: "2025-05-12"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3236,6 +3565,8 @@
   sources: ["iic-setup-guide-post"]
 
 - id: fsic-platform-slides
+  placeReview: {"status":"located","note":{"zh":"FSiC 会址为德国奥得河畔法兰克福的 IHP。三位报告人的单位为中国科学院计算技术研究所。","en":"FSiC met at IHP in Frankfurt (Oder), Germany. The program credits the three speakers to the Institute of Computing Technology of the Chinese Academy of Sciences."},"source":"fsic-platform-slides-post"}
+  placeLinks: [{"place":"geo-fsic-platform-slides-de","status":"documented","source":"fsic-germany-program","on":"2025-07-02","end":"2025-07-04"},{"place":"geo-fsic-platform-slides-cn","status":"documented","source":"fsic-germany-program"}]
   on: "2025-07-02"
   kind: "release"
   entity: "yuchi-miao"
@@ -3247,6 +3578,8 @@
   sources: ["fsic-platform-slides-post", "fsic-germany-program"]
 
 - id: iic-image-transition
+  placeReview: {"status":"located","note":{"zh":"2025.07 版镜像由奥地利林茨约翰内斯·开普勒大学 IIC 发布。","en":"The IIC at Johannes Kepler University Linz, Austria, published the 2025.07 image."},"source":"iic-202507-note"}
+  location: "geo-iic-image-transition-at"
   on: "2025-07-29"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3258,6 +3591,8 @@
   sources: ["iic-202507-note", "ciel-jku"]
 
 - id: heichips-librelane
+  placeReview: {"status":"located","note":{"zh":"HeiChips 暑校设在德国海德堡的欧洲神经形态计算研究所。8 月 18 日是回顾发布日期。","en":"HeiChips met at the European Institute for Neuromorphic Computing in Heidelberg, Germany. August 18 marks the recap."},"source":"heichips-librelane-post"}
+  placeLinks: [{"place":"geo-heichips-librelane-de","status":"documented","source":"heichips-librelane-post","on":"2025-08-04","end":"2025-08-08"}]
   on: "2025-08-18"
   kind: "release"
   entity: "pulp-platform"
@@ -3270,6 +3605,7 @@
   sources: ["heichips-librelane-post"]
 
 - id: kianv-gf-tools
+  placeReview: {"status":"insufficient","note":{"zh":"GF180MCU 是 KianV 的目标工艺，进展帖未列出制造厂址。","en":"GF180MCU is the KianV target process. The update specifies no fab site."},"source":"kianv-gf-tools-post"}
   on: "2025-11-26"
   kind: "release"
   entity: "kianv"
@@ -3281,6 +3617,7 @@
   sources: ["kianv-gf-tools-post"]
 
 - id: spade-librelane
+  placeReview: {"status":"insufficient","note":{"zh":"Spade 到 LibreLane 的实现路径未标明设计地点，语言作者单位也无法定位使用者。","en":"The Spade-to-LibreLane flow gives no work site. The language authors' affiliations cannot locate a user."},"source":"spade-librelane-post"}
   on: "2025-12-04"
   kind: "release"
   entity: "spade"
@@ -3292,6 +3629,8 @@
   sources: ["spade-librelane-post"]
 
 - id: chipshub-librelane
+  placeReview: {"status":"located","note":{"zh":"普渡大学介绍了其在美国建设的 Chipshub 平台。这里标注平台机构，用户访问地点不详。","en":"Purdue University describes its US Chipshub project. This identifies the platform institution, leaving users' locations open."},"source":"chipshub-librelane-post"}
+  location: "geo-chipshub-librelane-us"
   on: "2025-12-31"
   kind: "release"
   entity: "librelane"
@@ -3303,6 +3642,7 @@
   sources: ["chipshub-librelane-post"]
 
 - id: librelane-3
+  placeReview: {"status":"insufficient","note":{"zh":"版本文章列出的工艺支持不能定位开发团队。","en":"The supported process list does not locate the developers."},"source":"librelane-3-blog"}
   on: 2026-03-25
   kind: release
   entity: librelane
@@ -3344,6 +3684,7 @@
       relation: uses-tool
 
 - id: uart-gds
+  placeReview: {"status":"insufficient","note":{"zh":"UART 报告的单元数量和时序裕量是版图指标，未指定验证实验室。","en":"The UART cell count and timing slack are layout metrics without an identified verification lab."},"source":"uart-sky-post"}
   on: "2026-04-03"
   kind: "release"
   entity: "uart-sky-layout"
@@ -3355,6 +3696,8 @@
   sources: ["uart-sky-post"]
 
 - id: iic-april-update
+  placeReview: {"status":"located","note":{"zh":"4 月镜像的发行记录由奥地利林茨约翰内斯·开普勒大学 IIC 团队维护。","en":"The IIC group at Johannes Kepler University Linz, Austria, maintains the April image notes."},"source":"iic-april-update-post"}
+  location: "geo-iic-april-update-at"
   on: "2026-05-07"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3366,6 +3709,8 @@
   sources: ["iic-april-update-post", "iic-april-notes"]
 
 - id: ecos-studio-intro
+  placeReview: {"status":"located","note":{"zh":"ECOS Studio 的发布方为 ECOS。科技门户将该项目的牵头机构列为中国科学院计算技术研究所。","en":"ECOS announced Studio. Science Portal identifies the Institute of Computing Technology of the Chinese Academy of Sciences as a lead institution in China."},"source":"ecos-studio-intro-post"}
+  location: "geo-ecos-studio-intro-cn"
   on: "2026-05-28"
   kind: "release"
   entity: "ecos-studio"
@@ -3377,6 +3722,8 @@
   sources: ["ecos-studio-intro-post"]
 
 - id: pulp-benchmarks
+  placeReview: {"status":"located","note":{"zh":"PULP 平台由瑞士苏黎世联邦理工学院和意大利博洛尼亚大学共同发起。仅标注发布项目的合作机构。","en":"ETH Zurich in Switzerland and the University of Bologna in Italy launched PULP together. These are the releasing project's partner institutions."},"source":"pulp-benchmarks-post"}
+  placeLinks: [{"place":"geo-pulp-benchmarks-ch","status":"documented","source":"pulp-benchmarks-post"},{"place":"geo-pulp-benchmarks-it","status":"documented","source":"pulp-benchmarks-post"}]
   on: "2026-10-28"
   kind: "release"
   entity: "pulp-platform"
@@ -3388,6 +3735,7 @@
   sources: ["pulp-benchmarks-post"]
 
 - id: icsprout-macros
+  placeReview: {"status":"insufficient","note":{"zh":"硬宏版图使用 ICsprout 资料和 Cadence 工具，未说明实现地点。","en":"The macro layouts use ICsprout data and Cadence tools without specifying an implementation site."},"source":"regymm-layout"}
   on: "2026-11-02"
   kind: "release"
   entity: "icsprout-layout"
@@ -3399,6 +3747,8 @@
   sources: ["regymm-layout"]
 
 - id: pulp-eth-plan
+  placeReview: {"status":"planned","note":{"zh":"预告将讲座安排在瑞士苏黎世，案例芯片的制造地另核。","en":"The talk was announced for Zurich, Switzerland. The example chips require separate fabrication evidence."},"source":"pulp-eth-plan-post"}
+  placeLinks: [{"place":"geo-pulp-eth-plan-ch","status":"planned","source":"pulp-eth-plan-post"}]
   on: "2026-11-26"
   kind: "plan"
   entity: "pulp-platform"
@@ -3410,6 +3760,7 @@
   sources: ["pulp-eth-plan-post"]
 
 - id: tiny-fabric-mention
+  placeReview: {"status":"insufficient","note":{"zh":"FABulous 阵列与配套工具的推荐没有注明实现团队的机构或试验地点。","en":"The FABulous recommendation identifies no implementing institution or test site."},"source":"tiny-fabric-mention-post"}
   on: "2026-12-01"
   kind: "release"
   entity: "fabulous"
@@ -3421,6 +3772,8 @@
   sources: ["tiny-fabric-mention-post"]
 
 - id: ternary-poster-plan
+  placeReview: {"status":"planned","note":{"zh":"作者拟参加在美国旧金山举办的 ISSCC 2027，海报实际展出情况待核。","en":"The author planned to attend ISSCC 2027 in San Francisco, USA. The poster appearance is unconfirmed."},"source":"tr-ternary"}
+  placeLinks: [{"place":"geo-ternary-poster-plan-us","status":"planned","source":"tr-ternary","on":"2027-02-14","end":"2027-02-18"}]
   on: "2026-12-06"
   kind: "plan"
   entity: "ternary-flow"
@@ -3432,6 +3785,7 @@
   sources: ["tr-ternary"]
 
 - id: topwrap-library-update
+  placeReview: {"status":"insufficient","note":{"zh":"Topwrap 资料中的本地与远端指组件存储方式，无法确定开发地点。","en":"Local and remote refer to component storage in Topwrap. The development site is unspecified."},"source":"topwrap-library-update-post"}
   on: "2026-12-10"
   kind: "release"
   entity: "antmicro"
@@ -3443,6 +3797,7 @@
   sources: ["topwrap-library-update-post", "topwrap-libraries"]
 
 - id: ishi-photonics
+  placeReview: {"status":"insufficient","note":{"zh":"KLayout 硅光专题介绍了工具配置，未注明实验室或活动地点。","en":"The KLayout photonics article describes the setup without identifying a lab or venue."},"source":"ishi-photonics-post"}
   on: "2026-12-11"
   kind: "release"
   entity: "ishi-kai"
@@ -3454,6 +3809,7 @@
   sources: ["ishi-photonics-post"]
 
 - id: basilisk-size-comment
+  placeReview: {"status":"insufficient","note":{"zh":"约 270 万门是个人检索到的规模，未交代检索或研究单位。","en":"The 2.7 million gate figure comes from a personal search with no named research site."},"source":"basilisk-size-comment-post"}
   on: "2026-12-15"
   kind: "release"
   entity: "basilisk"
@@ -3465,6 +3821,8 @@
   sources: ["basilisk-size-comment-post"]
 
 - id: tmrx-demo
+  placeReview: {"status":"located","note":{"zh":"TMRX 论文署名瑞士苏黎世联邦理工学院和意大利博洛尼亚大学。","en":"TMRX credits ETH Zurich in Switzerland and the University of Bologna in Italy."},"source":"tmrx-demo-post"}
+  placeLinks: [{"place":"geo-tmrx-demo-ch","status":"documented","source":"ev82-tmrx"},{"place":"geo-tmrx-demo-it","status":"documented","source":"ev82-tmrx"}]
   on: 2026-12-16
   kind: release
   entity: tmrx
@@ -3494,6 +3852,7 @@
       source: tmrx-paper
 
 - id: verilator-sampling
+  placeReview: {"status":"insufficient","note":{"zh":"CHIPS Alliance 的文章介绍 Antmicro 的采样算法工作，未标注研发分部。","en":"The CHIPS Alliance article credits Antmicro for sampling improvements without naming a research site."},"source":"verilator-sampling-post"}
   on: "2026-12-16"
   kind: "release"
   entity: "verilator"
@@ -3505,6 +3864,7 @@
   sources: ["verilator-sampling-post", "chips-verilator"]
 
 - id: education-flow-comment
+  placeReview: {"status":"insufficient","note":{"zh":"从仿真到 FPGA 的学习建议未指向具体课程或学校。","en":"The simulation-to-FPGA advice identifies no course or school."},"source":"education-flow-comment-post"}
   on: "2026-12-17"
   kind: "release"
   entity: "verilator"
@@ -3516,6 +3876,8 @@
   sources: ["education-flow-comment-post"]
 
 - id: stine-openram-recall
+  placeReview: {"status":"located","note":{"zh":"OpenRAM 原论文将 Guthaus 与 Stine 的合作关联到美国加州大学圣克鲁兹分校和俄克拉何马州立大学。","en":"The original OpenRAM paper links Guthaus and Stine to UC Santa Cruz and Oklahoma State University in the US."},"source":"stine-memory"}
+  location: "geo-stine-openram-recall-us"
   on: "2026-12-22"
   kind: "release"
   entity: "james-stine"
@@ -3527,6 +3889,7 @@
   sources: ["stine-memory"]
 
 - id: openlatch-note
+  placeReview: {"status":"insufficient","note":{"zh":"OpenLATCH 生成器针对 SKY130，未给出开发实验室。","en":"The OpenLATCH generator targets SKY130 without identifying a development lab."},"source":"openlatch-note-post"}
   on: "2026-12-22"
   kind: "release"
   entity: "openram"
@@ -3538,6 +3901,7 @@
   sources: ["openlatch-note-post"]
 
 - id: pdk-dialup-date
+  placeReview: {"status":"online","note":{"zh":"团队更正了线上 Dial-Up 演讲时间。GMT 只是时间基准。","en":"The correction concerns an online Dial-Up talk. GMT identifies the time standard."},"source":"dialup-2020"}
   on: "2020-06-28"
   kind: "plan"
   entity: "fossi"
@@ -3550,6 +3914,7 @@
   sources: ["pdk-dialup-date-post", "dialup-2020", "dialup-support"]
 
 - id: strive-session-plan
+  placeReview: {"status":"online","note":{"zh":"striVe 专题是 FOSSi Dial-Up 的线上报告。","en":"The striVe presentation was part of the online FOSSi Dial-Up series."},"source":"dialup-2020"}
   on: "2020-08-22"
   kind: "plan"
   entity: "fossi"
@@ -3561,6 +3926,7 @@
   sources: ["strive-session-plan-post", "dialup-2020"]
 
 - id: skywater-hack-chat
+  placeReview: {"status":"online","note":{"zh":"预告采用线上群聊，太平洋时间仅为时间基准。","en":"The notice advertised an online group chat and gave the time in Pacific time."},"source":"skywater-hack-chat-post"}
   on: "2020-09-15"
   kind: "plan"
   entity: "sky130"
@@ -3572,6 +3938,7 @@
   sources: ["skywater-hack-chat-post"]
 
 - id: sky-cells-session
+  placeReview: {"status":"online","note":{"zh":"标准单元讲座预定在 Dial-Up 在线举行。","en":"The standard-cell talk was scheduled for the online Dial-Up series."},"source":"dialup-2020"}
   on: "2020-09-18"
   kind: "plan"
   entity: "fossi"
@@ -3583,6 +3950,7 @@
   sources: ["sky-cells-session-post", "dialup-2020"]
 
 - id: openram-session-plan
+  placeReview: {"status":"online","note":{"zh":"OpenRAM 讲座是 FOSSi Dial-Up 在线系列的一期。","en":"The OpenRAM talk belonged to the online FOSSi Dial-Up series."},"source":"dialup-2020"}
   on: "2020-10-19"
   kind: "plan"
   entity: "fossi"
@@ -3595,6 +3963,7 @@
   sources: ["openram-session-plan-post", "dialup-2020", "openram-reminder"]
 
 - id: sky-verification-question
+  placeReview: {"status":"insufficient","note":{"zh":"SKY130 验证提问未提供请求方所在实验室或具体测试场地。","en":"The SKY130 verification question leaves the requesting lab and test site unspecified."},"source":"sky-verification-question-post"}
   on: "2020-11-05"
   kind: "release"
   entity: "sky130"
@@ -3606,6 +3975,7 @@
   sources: ["sky-verification-question-post"]
 
 - id: sky-drc-session
+  placeReview: {"status":"online","note":{"zh":"SkyWater 设计规则讲座属于线上 Dial-Up 系列。","en":"The SkyWater design-rule talk belonged to the online Dial-Up series."},"source":"dialup-2020"}
   on: "2020-11-13"
   kind: "plan"
   entity: "fossi"
@@ -3618,6 +3988,8 @@
   sources: ["sky-drc-session-post", "dialup-2020"]
 
 - id: asap7-bsd
+  placeReview: {"status":"located","note":{"zh":"受致谢的亚利桑那州立大学位于美国。","en":"The release credits Arizona State University in the US."},"source":"asap7-bsd-post"}
+  location: "geo-asap7-bsd-us"
   on: "2020-12-16"
   kind: "release"
   entity: "asap7"
@@ -3630,6 +4002,8 @@
   milestone: true
 
 - id: fasoc-dual-process
+  placeReview: {"status":"located","note":{"zh":"OpenROAD 将双工艺设计归于美国密歇根大学。工艺名称无法定位制造厂房。","en":"OpenROAD credits the University of Michigan in the US for the two designs. Process names do not locate fabrication."},"source":"fasoc-dual-process-post"}
+  location: "geo-fasoc-dual-process-us"
   on: "2021-12-24"
   kind: "release"
   entity: "openfasoc"
@@ -3641,6 +4015,7 @@
   sources: ["fasoc-dual-process-post"]
 
 - id: ecl-pdk-roundup
+  placeReview: {"status":"insufficient","note":{"zh":"简报提到的两家晶圆厂提供工艺资料，未指定生产线或会场。","en":"The roundup names two PDK providers without assigning a production line or meeting venue."},"source":"ecl-pdk-roundup-post"}
   on: "2022-08-10"
   kind: "release"
   entity: "fossi"
@@ -3652,6 +4027,8 @@
   sources: ["ecl-pdk-roundup-post"]
 
 - id: ihp-opening-post
+  placeReview: {"status":"located","note":{"zh":"招聘涉及德国奥得河畔法兰克福的 IHP。此处仅标示机构，岗位具体办公地点未核实。","en":"The recruitment notice concerns IHP in Frankfurt (Oder), Germany. The specific workplace remains unconfirmed."},"source":"ihp-opening-post-post"}
+  location: "geo-ihp-opening-post-de"
   on: "2023-03-06"
   kind: "release"
   entity: "sg13g2"
@@ -3663,6 +4040,8 @@
   sources: ["ihp-opening-post-post"]
 
 - id: hammoud-code-chip
+  placeReview: {"status":"located","note":{"zh":"获奖项目来自美国密歇根大学，地点只对应学校。","en":"The winning project came from the University of Michigan in the US. The location identifies the university only."},"source":"hammoud-code-chip-post"}
+  location: "geo-hammoud-code-chip-us"
   on: "2023-03-08"
   kind: "results"
   entity: "openfasoc"
@@ -3674,6 +4053,8 @@
   sources: ["hammoud-code-chip-post"]
 
 - id: iic-ihp-preview
+  placeReview: {"status":"located","note":{"zh":"整理工具环境的是奥地利林茨约翰内斯·开普勒大学 IIC 团队，IHP 提供工艺资料。","en":"The IIC team at Johannes Kepler University Linz, Austria, maintains the environment. IHP supplied process data."},"source":"grabinski-share"}
+  location: "geo-iic-ihp-preview-at"
   on: "2023-03-17"
   kind: "release"
   entity: "iic-osic-tools"
@@ -3685,6 +4066,7 @@
   sources: ["grabinski-share"]
 
 - id: japan-chipathon-roster
+  placeReview: {"status":"insufficient","note":{"zh":"日本队名单表明参赛分组，预告的团队会议没有可核实的会址。","en":"The Japanese roster identifies a team. The planned team meeting has no verified venue."},"source":"japan-chipathon-roster-post"}
   on: "2023-07-05"
   kind: "release"
   entity: "ieee-sscs"
@@ -3696,6 +4078,8 @@
   sources: ["japan-chipathon-roster-post"]
 
 - id: pretl-mixed-signal
+  placeReview: {"status":"located","note":{"zh":"TT03 的可综合温度传感器仓库注明由奥地利林茨约翰内斯·开普勒大学 IIC 开发。访谈录制地点未明。","en":"The TT03 synthesizable temperature sensor repository credits the IIC at Johannes Kepler University Linz, Austria. The interview location is unspecified."},"source":"pretl-mixed-signal-post"}
+  location: "geo-pretl-mixed-signal-at"
   on: "2023-09-19"
   kind: "release"
   entity: "matthew-venn"
@@ -3707,6 +4091,7 @@
   sources: ["pretl-mixed-signal-post"]
 
 - id: gf180-bringup-interview
+  placeReview: {"status":"insufficient","note":{"zh":"访谈讨论 GF180 上电调试，工艺代号无法确定测试台所在地点。","en":"The interview discusses GF180 bring-up. The process designation leaves the test bench location unknown."},"source":"gf180-bringup-interview-post"}
   on: "2023-08-24"
   kind: "release"
   entity: "gf180mcu"
@@ -3718,6 +4103,7 @@
   sources: ["gf180-bringup-interview-post"]
 
 - id: chipalooza-analog-workshop
+  placeReview: {"status":"online","note":{"zh":"Efabless 为模拟电路设计的线上工作坊开放报名。","en":"Efabless opened registration for an online analog design workshop."},"source":"chipalooza-analog-workshop-post"}
   on: "2024-03-04"
   kind: "plan"
   entity: "chipalooza"
@@ -3729,6 +4115,8 @@
   sources: ["chipalooza-analog-workshop-post"]
 
 - id: cace-event-notice
+  placeReview: {"status":"planned","note":{"zh":"CACE 报告预定在美国马萨诸塞州剑桥的 Latch-Up 举行。","en":"The CACE talk was scheduled at Latch-Up in Cambridge, Massachusetts, USA."},"source":"latchup-program-2024"}
+  placeLinks: [{"place":"geo-cace-event-notice-us","status":"planned","source":"cace-event-notice-post","on":"2024-04-20"}]
   on: "2024-04-18"
   kind: "plan"
   entity: "tim-edwards"
@@ -3740,6 +4128,8 @@
   sources: ["cace-event-notice-post", "latchup-program-2024"]
 
 - id: pat-latchup-review
+  placeReview: {"status":"located","note":{"zh":"Deegan 的报告列在美国马萨诸塞州剑桥市麻省理工学院的 Latch-Up 议程中。4 月 30 日是分享日。","en":"The Latch-Up agenda lists Deegan's talk at MIT in Cambridge, Massachusetts, USA. The post followed on April 30."},"source":"pat-latchup-review-post"}
+  placeLinks: [{"place":"geo-pat-latchup-review-us","status":"documented","source":"latchup-program-2024","on":"2024-04-19","end":"2024-04-21"}]
   on: "2024-04-30"
   kind: "release"
   entity: "pat-deegan"
@@ -3751,6 +4141,8 @@
   sources: ["pat-latchup-review-post", "latchup-program-2024"]
 
 - id: ihp-latchup-resources
+  placeReview: {"status":"located","note":{"zh":"Frank Vater 的报告列在美国马萨诸塞州剑桥市麻省理工学院举办的 Latch-Up 议程中。5 月为分享时间。","en":"The Latch-Up program lists Frank Vater at MIT in Cambridge, Massachusetts, USA. The slides were shared in May."},"source":"ihp-latchup-resources-post"}
+  placeLinks: [{"place":"geo-ihp-latchup-resources-us","status":"documented","source":"latchup-program-2024","on":"2024-04-19","end":"2024-04-21"}]
   on: "2024-05-06"
   kind: "release"
   entity: "sg13g2"
@@ -3762,6 +4154,8 @@
   sources: ["ihp-latchup-resources-post", "latchup-program-2024"]
 
 - id: tt05-secret-analog
+  placeReview: {"status":"located","note":{"zh":"奥地利林茨约翰内斯·开普勒大学 IIC 的 TT05 仓库收录了这项环形振荡器和数模转换器设计。","en":"The IIC repository at Johannes Kepler University Linz, Austria, documents the TT05 ring oscillator and DAC design."},"source":"tt05-secret-analog-post"}
+  location: "geo-tt05-secret-analog-at"
   on: "2024-06-15"
   kind: "release"
   entity: "tiny-platform"
@@ -3773,6 +4167,7 @@
   sources: ["tt05-secret-analog-post"]
 
 - id: tt05-analog-test
+  placeReview: {"status":"insufficient","note":{"zh":"两条消息指向同一模拟测试，未标出实验地点。","en":"The two reports concern one analog test and do not identify the lab."},"source":"tt05-analog-test-post"}
   on: "2024-06-16"
   kind: "results"
   entity: "tiny-platform"
@@ -3784,6 +4179,7 @@
   sources: ["tt05-analog-test-post", "tt05-test-feedback"]
 
 - id: mixed-support-reminder
+  placeReview: {"status":"insufficient","note":{"zh":"混合信号投稿提醒没有指定实体活动场地或参与单位。","en":"The mixed-signal submission reminder identifies no venue or participating institution."},"source":"mixed-support-reminder-post"}
   on: "2024-10-10"
   kind: "release"
   entity: "tiny-platform"
@@ -3795,6 +4191,7 @@
   sources: ["mixed-support-reminder-post", "mixed-share"]
 
 - id: ihp-metal-layers
+  placeReview: {"status":"insufficient","note":{"zh":"Z80 图示标明金属层与工艺，未提供设计机构或工厂地址。","en":"The Z80 image identifies metal layers and process, with no design institution or fab address."},"source":"ihp-metal-layers-post"}
   on: "2024-11-04"
   kind: "release"
   entity: "sg13g2"
@@ -3806,6 +4203,7 @@
   sources: ["ihp-metal-layers-post"]
 
 - id: sawtooth-dac-view
+  placeReview: {"status":"insufficient","note":{"zh":"左上与右下指图内电路位置，未给出芯片设计或制造地点。","en":"Upper left and lower right locate blocks in the image. The design and fabrication sites are unspecified."},"source":"sawtooth-dac-view-post"}
   on: "2024-11-29"
   kind: "release"
   entity: "matthew-venn"
@@ -3817,6 +4215,8 @@
   sources: ["sawtooth-dac-view-post"]
 
 - id: analog-layout-book
+  placeReview: {"status":"located","note":{"zh":"Springer 书目将两位作者的单位列为奥地利林茨约翰内斯·开普勒大学。","en":"Springer lists Johannes Kepler University Linz in Austria for both authors."},"source":"analog-layout-book-post"}
+  location: "geo-analog-layout-book-at"
   on: "2025-01-10"
   kind: "release"
   entity: "analog-layout-text"
@@ -3828,6 +4228,7 @@
   sources: ["analog-layout-book-post", "springer-layout"]
 
 - id: nunes-test
+  placeReview: {"status":"insufficient","note":{"zh":"TT07 目录对应模数转换器设计，未指明实测场所。","en":"The TT07 directory identifies the converter design but gives no measurement site."},"source":"nunes-test-post"}
   on: "2025-03-12"
   kind: "results"
   entity: "tiny-platform"
@@ -3839,6 +4240,8 @@
   sources: ["nunes-test-post", "tt07-nunes"]
 
 - id: glayout-tech-comment
+  placeReview: {"status":"located","note":{"zh":"所介绍的 GLayout 论文列出美国密歇根大学和印度海得拉巴国际信息技术学院。此处标注论文本身的机构。","en":"The featured GLayout paper credits the University of Michigan in the US and IIIT Hyderabad in India. These are research affiliations only."},"source":"grabinski-glayout"}
+  placeLinks: [{"place":"geo-glayout-tech-comment-us","status":"documented","source":"glayout-paper"},{"place":"geo-glayout-tech-comment-in","status":"documented","source":"glayout-paper"}]
   on: "2025-05-22"
   kind: "release"
   entity: "glayout"
@@ -3850,6 +4253,7 @@
   sources: ["grabinski-glayout"]
 
 - id: mosbius-interview
+  placeReview: {"status":"insufficient","note":{"zh":"MOSBius 访谈介绍学生实验方法，未指明访谈录制地或具体教学现场。","en":"The MOSBius interview discusses student experiments without identifying a recording site or classroom."},"source":"mosbius-interview-post"}
   on: "2025-06-25"
   kind: "release"
   entity: "peter-kinget"
@@ -3861,6 +4265,8 @@
   sources: ["mosbius-interview-post"]
 
 - id: esim-marathon-ihp
+  placeReview: {"status":"located","note":{"zh":"eSim 马拉松资料注明印度理工学院孟买分校 FOSSEE 团队参与。IHP 提供工艺资料。","en":"The eSim marathon identifies FOSSEE at IIT Bombay in India. IHP supplies the process kit."},"source":"esim-marathon-ihp-post"}
+  location: "geo-esim-marathon-ihp-in"
   on: "2025-09-12"
   kind: "release"
   entity: "sg13g2"
@@ -3872,6 +4278,7 @@
   sources: ["esim-marathon-ihp-post"]
 
 - id: sg13-learner
+  placeReview: {"status":"insufficient","note":{"zh":"学习 SG13G2 的意向无法确定学习者所在地。","en":"An intention to learn SG13G2 does not locate the learner."},"source":"sg13-learner-post"}
   on: "2025-03-03"
   kind: "plan"
   entity: "sg13g2"
@@ -3883,6 +4290,8 @@
   sources: ["sg13-learner-post"]
 
 - id: winter-designs
+  placeReview: {"status":"located","note":{"zh":"TinyWhisper 仓库列出奥地利林茨约翰内斯·开普勒大学和德国维尔茨堡大学。其他投稿的署名需分别核对。","en":"TinyWhisper credits Johannes Kepler University Linz in Austria and the University of Würzburg in Germany. These affiliations apply to that design alone."},"source":"dorrer-submissions"}
+  placeLinks: [{"place":"geo-winter-designs-at","status":"documented","source":"tinywhisper-repo"},{"place":"geo-winter-designs-de","status":"documented","source":"tinywhisper-repo"}]
   on: "2025-12-24"
   kind: "release"
   entity: "tinywhisper"
@@ -3894,6 +4303,7 @@
   sources: ["dorrer-submissions"]
 
 - id: mosbius-cim-announcement
+  placeReview: {"status":"insufficient","note":{"zh":"MOSbius 提案列出读出电路方案，未提供实施地点。","en":"The MOSbius proposal describes a readout circuit without locating its implementation."},"source":"mosbius-readout"}
   on: "2026-01-27"
   kind: "plan"
   entity: "mosbius-readout-proposal"
@@ -3905,6 +4315,7 @@
   sources: ["mosbius-readout"]
 
 - id: wulff-render
+  placeReview: {"status":"insufficient","note":{"zh":"TT06 渲染图标明 SAR ADC 设计者，未说明此设计的所属单位或渲染地点。","en":"The TT06 image credits the SAR ADC designer without identifying a project institution or rendering site."},"source":"wulff-render-post"}
   on: "2026-04-15"
   kind: "release"
   entity: "carsten-wulff"
@@ -3916,6 +4327,8 @@
   sources: ["wulff-render-post"]
 
 - id: ecos-power
+  placeReview: {"status":"located","note":{"zh":"机构指中科院计算所 ECOS 团队，上电地点未披露。","en":"The ECOS team is based at ICT, CAS. The power-up site is undisclosed."},"source":"ecos-power-post"}
+  location: "geo-ecos-power-cn"
   on: "2026-05-26"
   kind: "results"
   entity: "ecos"
@@ -3929,6 +4342,7 @@
   milestone: true
 
 - id: analog-mosbius-demo
+  placeReview: {"status":"insufficient","note":{"zh":"Mini MOSBius 教程交代了平台与改版的设计者，未指明本次示范场地。","en":"The Mini MOSBius guide credits the platform and its adaptation without placing this demonstration."},"source":"analog-mosbius-demo-post"}
   on: "2026-06-16"
   kind: "release"
   entity: "mini-mosbius"
@@ -3940,6 +4354,8 @@
   sources: ["analog-mosbius-demo-post", "mini-mosbius-guide"]
 
 - id: chipalooza-proposals
+  placeReview: {"status":"located","note":{"zh":"第三轮由新加坡机构 wafer.space 承办，提案期与实际送制分别记录。","en":"The third round used Singapore-based wafer.space. The proposal window is separate from submission for fabrication."},"source":"chipalooza-three-start"}
+  location: "geo-chipalooza-proposals-sg"
   on: "2026-08-17"
   kind: "opening"
   entity: "chipalooza"
@@ -3951,6 +4367,8 @@
   sources: ["chipalooza-three-start"]
 
 - id: factory-sram-pll
+  placeReview: {"status":"located","note":{"zh":"SRAM 和锁相环由中国科学院计算技术研究所牵头的 ECOS 项目介绍。测试厂址未明。","en":"The ECOS project led by the Institute of Computing Technology of the Chinese Academy of Sciences announced the IP. Test sites remain unspecified."},"source":"factory-sram-pll-post"}
+  location: "geo-factory-sram-pll-cn"
   on: "2026-09-04"
   kind: "release"
   entity: "ecos-factory-ip"
@@ -3962,6 +4380,8 @@
   sources: ["factory-sram-pll-post"]
 
 - id: factory-ip-tools
+  placeReview: {"status":"located","note":{"zh":"ECOS 将存储器生成器列为 Factory 的组成部分，项目由中国科学院计算技术研究所牵头。","en":"ECOS lists the memory generators under Factory. The project is led by the Institute of Computing Technology of the Chinese Academy of Sciences in China."},"source":"factory-ip-tools-post"}
+  location: "geo-factory-ip-tools-cn"
   on: "2026-09-22"
   kind: "release"
   entity: "ecos-factory-ip"
@@ -3973,6 +4393,7 @@
   sources: ["factory-ip-tools-post", "ecos-results"]
 
 - id: boat-selection
+  placeReview: {"status":"insufficient","note":{"zh":"BOAT 列出的拟收录设计无法确定征集或制造地点。","en":"The proposed BOAT designs establish no location for the call or fabrication."},"source":"boat-selection-post"}
   on: "2026-10-28"
   kind: "plan"
   entity: "tiny-platform"
@@ -3984,6 +4405,8 @@
   sources: ["boat-selection-post", "shuttle-list"]
 
 - id: power-detector-paper
+  placeReview: {"status":"located","note":{"zh":"奥地利林茨约翰内斯·开普勒大学的成果目录将 44 GHz 检测器论文列在集成电路系名下。","en":"Johannes Kepler University Linz in Austria lists the 44 GHz detector paper under its integrated circuits department."},"source":"power-detector-paper-post"}
+  location: "geo-power-detector-paper-at"
   on: "2026-10-30"
   kind: "release"
   entity: "wladek-grabinski"
@@ -3995,6 +4418,7 @@
   sources: ["power-detector-paper-post"]
 
 - id: gds-discussion
+  placeReview: {"status":"insufficient","note":{"zh":"GDS 公开范围是文章讨论的话题，转发未涉及具体查验场地。","en":"The essay discusses GDS disclosure. The share identifies no site where a chip was inspected."},"source":"gds-discussion-post"}
   on: "2026-11-26"
   kind: "release"
   entity: "chip-design-disclosure"
@@ -4006,6 +4430,7 @@
   sources: ["gds-discussion-post", "chip-openness-essay"]
 
 - id: eeg-amplifier-account
+  placeReview: {"status":"insufficient","note":{"zh":"脑电采集板的回顾未指明活动场地，也未定位放大器设计单位。","en":"The EEG board recap identifies neither an event venue nor an amplifier design institution."},"source":"tan-eeg"}
   on: "2026-12-04"
   kind: "release"
   entity: "tan-eeg-design"
@@ -4017,6 +4442,7 @@
   sources: ["tan-eeg"]
 
 - id: venn-radio
+  placeReview: {"status":"insufficient","note":{"zh":"433.92 MHz 是收发器频率，GF180 是工艺线索，均不能确定实测或制造地点。","en":"The transceiver frequency and GF180 process do not establish a test or fabrication site."},"source":"venn-radio-post"}
   on: "2026-12-04"
   kind: "release"
   entity: "matthew-venn"
@@ -4028,6 +4454,7 @@
   sources: ["venn-radio-post"]
 
 - id: gmid-toolbox
+  placeReview: {"status":"insufficient","note":{"zh":"SG13G2 是工具箱所用的器件工艺，未给出工具开发单位。","en":"SG13G2 identifies the device process. The toolbox's development site is unspecified."},"source":"gmid-toolbox-post"}
   on: "2026-12-05"
   kind: "release"
   entity: "sg13g2"
@@ -4051,6 +4478,7 @@
   sources: ["tool-opinion-post"]
 
 - id: inverter-workflow
+  placeReview: {"status":"insufficient","note":{"zh":"反相器的网表及 GDSII 导出步骤未给出工作地点。","en":"The inverter netlist and GDSII export steps give no work site."},"source":"inverter-workflow-post"}
   on: "2026-12-18"
   kind: "release"
   entity: "sky130"
@@ -4062,6 +4490,8 @@
   sources: ["inverter-workflow-post"]
 
 - id: ghazi-announcement
+  placeReview: {"status":"located","note":{"zh":"校方把 Ghazi 设计归于巴基斯坦卡拉奇 UIT 的 MERL。制造地点仍未确定。","en":"UIT credits MERL in Karachi, Pakistan, with Ghazi’s design. The fabrication site remains unknown."},"source":"uit-merl"}
+  location: "geo-ghazi-announcement-pk"
   on: "2021-01-01"
   kind: "results"
   entity: "merl-uit"
@@ -4073,6 +4503,7 @@
   sources: ["merl-ghazi", "uit-merl"]
 
 - id: first-mpw-session
+  placeReview: {"status":"online","note":{"zh":"FOSSi 在 Dial-Up 线上节目介绍首批入选设计。","en":"FOSSi presented the first selected designs in its online Dial-Up series."},"source":"dialup-mpw-selection"}
   on: "2021-03-02"
   kind: "plan"
   entity: "fossi"
@@ -4084,6 +4515,7 @@
   sources: ["first-mpw-session-post", "dialup-mpw-selection"]
 
 - id: mpw-dialup-recap
+  placeReview: {"status":"online","note":{"zh":"FOSSi 将该报告列入 Dial-Up 线上讲座系列。3 月的文章和转发均为回顾。","en":"FOSSi identifies the talk as part of its online Dial-Up series. Both March posts are recaps."},"source":"mpw-dialup-recap-post"}
   on: "2021-03-08"
   kind: "release"
   entity: "open-mpw"
@@ -4095,6 +4527,8 @@
   sources: ["mpw-dialup-recap-post", "dialup-mpw-selection"]
 
 - id: free-shuttle-community
+  placeReview: {"status":"located","note":{"zh":"首轮公告明确列出美国 SkyWater 为班车制造合作方。此处记录机构，无法据此定位转发者或某一批次的产线。","en":"The first shuttle announcement names US partner SkyWater. This locates the institution only, leaving the poster and individual production lines unlocated."},"source":"free-shuttle-community-post"}
+  location: "geo-free-shuttle-community-us"
   on: "2021-05-10"
   kind: "release"
   entity: "open-mpw"
@@ -4106,6 +4540,7 @@
   sources: ["free-shuttle-community-post", "skywater-shuttle"]
 
 - id: fossi-access-notice
+  placeReview: {"status":"online","note":{"zh":"链接指向 FOSSi Dial-Up 线上系列讲座，材料未指定线下会场。","en":"The links point to the online FOSSi Dial-Up series, with no physical venue identified."},"source":"fossi-access-notice-post"}
   on: "2021-05-21"
   kind: "release"
   entity: "fossi"
@@ -4117,6 +4552,7 @@
   sources: ["fossi-access-notice-post"]
 
 - id: designer-mpw-panel
+  placeReview: {"status":"online","note":{"zh":"首轮班车设计者受邀参加 FOSSi Dial-Up 线上特别节目。","en":"The first shuttle designers were invited to a special online FOSSi Dial-Up session."},"source":"designer-mpw-panel-post"}
   on: "2021-06-13"
   kind: "plan"
   entity: "fossi"
@@ -4128,6 +4564,8 @@
   sources: ["designer-mpw-panel-post"]
 
 - id: mpw-2021-july
+  placeReview: {"status":"located","note":{"zh":"计划合作方 Efabless 位于美国，统计未列出投稿地点。","en":"Program partner Efabless was based in the United States. The count does not locate submitters."},"source":"mpw-2021-july-post"}
+  location: "geo-mpw-2021-july-us"
   on: "2021-07-24"
   kind: "results"
   entity: "open-mpw"
@@ -4139,6 +4577,7 @@
   sources: ["mpw-2021-july-post"]
 
 - id: mpw3-preparation
+  placeReview: {"status":"insufficient","note":{"zh":"OpenRAM 集成和收稿进度未给出 MPW3 的实体地点。","en":"OpenRAM integration and incoming designs give no physical site for MPW3."},"source":"mpw3-preparation-post"}
   on: "2021-11-12"
   kind: "plan"
   entity: "matthew-venn"
@@ -4151,6 +4590,7 @@
   sources: ["mpw3-preparation-post"]
 
 - id: mpw4-ram-support
+  placeReview: {"status":"insufficient","note":{"zh":"MPW4 的 OpenRAM 支持更新只列协作者，没有注明开发单位。","en":"The MPW4 OpenRAM update credits contributors without identifying an institution."},"source":"mpw4-ram-support-post"}
   on: "2021-12-18"
   kind: "release"
   entity: "openram"
@@ -4162,6 +4602,7 @@
   sources: ["mpw4-ram-support-post"]
 
 - id: mpw-3
+  placeReview: {"status":"insufficient","note":{"zh":"MPW-3 的新增数量未按参与机构或厂址分列。","en":"The MPW-3 increment has no breakdown by institution or fab."},"source":"mpw-3-post"}
   on: "2021-12-22"
   kind: "results"
   entity: "openroad"
@@ -4173,6 +4614,7 @@
   sources: ["mpw-3-post"]
 
 - id: tiny-community-intros
+  placeReview: {"status":"insufficient","note":{"zh":"两则 Tiny Tapeout 介绍没有共同的会场或参与院校信息。","en":"The two Tiny Tapeout introductions give no shared venue or participating school."},"source":"tiny-community-intros-post"}
   on: "2022-08-31"
   kind: "release"
   entity: "tiny-platform"
@@ -4184,6 +4626,7 @@
   sources: ["tiny-community-intros-post", "tt-first-mention"]
 
 - id: encoder-submission
+  placeReview: {"status":"insufficient","note":{"zh":"编码器与译码器的投稿记录没有列出提交机构或实际制造地点。","en":"The encoder and decoder submission identifies no submitting institution or fabrication site."},"source":"encoder-submission-post"}
   on: "2022-09-01"
   kind: "release"
   entity: "tiny-platform"
@@ -4195,6 +4638,7 @@
   sources: ["encoder-submission-post"]
 
 - id: pooling-explained
+  placeReview: {"status":"insufficient","note":{"zh":"拼片原理的说明没有指向具体批次或制造厂房。","en":"The pooling explanation identifies no particular run or fabrication facility."},"source":"pooling-explained-post"}
   on: "2022-10-26"
   kind: "release"
   entity: "tiny-platform"
@@ -4206,6 +4650,8 @@
   sources: ["pooling-explained-post"]
 
 - id: tiny-gf-call
+  placeReview: {"status":"located","note":{"zh":"美国 Efabless 介绍了 GF180 投稿渠道，未指明具体工厂。","en":"US-based Efabless described the GF180 submission channel without naming a fab."},"source":"tiny-gf-call-post"}
+  location: "geo-tiny-gf-call-us"
   on: "2022-12-03"
   kind: "plan"
   entity: "gf180mcu"
@@ -4217,6 +4663,7 @@
   sources: ["tiny-gf-call-post"]
 
 - id: tiny-historical-price
+  placeReview: {"status":"insufficient","note":{"zh":"TT02 以美元报价，计价货币不能确定交易或制造地点。","en":"TT02 prices are in US dollars. The currency does not establish a transaction or fabrication site."},"source":"tiny-historical-price-post"}
   on: "2022-12-07"
   kind: "release"
   entity: "tiny-platform"
@@ -4228,6 +4675,7 @@
   sources: ["tiny-historical-price-post"]
 
 - id: tt02-video-share
+  placeReview: {"status":"insufficient","note":{"zh":"TT02 视频的分享日期可核对，录制或放映场地不详。","en":"The TT02 video share is dated, but the recording and screening sites are unspecified."},"source":"tt02-video-share-post"}
   on: "2022-11-11"
   kind: "release"
   entity: "tim-ansell"
@@ -4239,6 +4687,7 @@
   sources: ["tt02-video-share-post"]
 
 - id: tt-chinese-caption
+  placeReview: {"status":"insufficient","note":{"zh":"中文说明反映转发语言，无法据此确定设计机构或活动地点。","en":"The Chinese caption identifies the language of the share without locating a project institution or event."},"source":"tt-chinese-caption-post"}
   on: "2023-03-31"
   kind: "release"
   entity: "tiny-platform"
@@ -4250,6 +4699,8 @@
   sources: ["tt-chinese-caption-post"]
 
 - id: efabless-a1
+  placeReview: {"status":"located","note":{"zh":"融资方 Efabless 在美国设有总部，未披露签约地点。","en":"Efabless, the funding recipient, had US headquarters. The signing location is unknown."},"source":"efabless-a1-post"}
+  location: "geo-efabless-a1-us"
   on: "2023-10-10"
   kind: "release"
   entity: "efabless"
@@ -4261,6 +4712,7 @@
   sources: ["efabless-a1-post"]
 
 - id: tt02-sent
+  placeReview: {"status":"insufficient","note":{"zh":"发货公告附有直播链接，不能据此定位寄件地或收件地。","en":"The shipping notice links to a stream. It does not locate the sender or recipient."},"source":"tt02-sent-post"}
   on: 2023-10-19
   kind: release
   entity: tiny-platform
@@ -4278,6 +4730,7 @@
   shuttle: tt02
 
 - id: tt02-boot-report
+  placeReview: {"status":"insufficient","note":{"zh":"Venn 的初测记录确认芯片可运行，没有确认测试地点。","en":"Venn’s initial checks confirmed operation without identifying the test site."},"source":"tt02-working"}
   on: 2023-10-26
   kind: results
   entity: tiny-platform
@@ -4296,6 +4749,8 @@
   shuttle: tt02
 
 - id: gfmpw-one-call
+  placeReview: {"status":"located","note":{"zh":"美国 Efabless 发布 GFMPW-1 征集，工厂所在地仍待单独确认。","en":"US-based Efabless issued the GFMPW-1 call. The fab site requires separate confirmation."},"source":"gfmpw-one-call-post"}
+  location: "geo-gfmpw-one-call-us"
   on: "2023-10-30"
   kind: "opening"
   entity: "gf180mcu"
@@ -4307,6 +4762,7 @@
   sources: ["gfmpw-one-call-post"]
 
 - id: tt06-price-story
+  placeReview: {"status":"insufficient","note":{"zh":"TT06 报道中的美元价格是费用示例，未说明订单或生产地点。","en":"The dollar price in the TT06 story is an example without an order or production location."},"source":"tt06-price-story-post"}
   on: "2024-03-25"
   kind: "release"
   entity: "tiny-platform"
@@ -4318,6 +4774,7 @@
   sources: ["tt06-price-story-post"]
 
 - id: tt08-updates-post
+  placeReview: {"status":"insufficient","note":{"zh":"TT08 功能更新说明支持的电压与设计类型，未定位制造厂房。","en":"The TT08 feature list covers voltage and design options without identifying a fabrication facility."},"source":"tt08-updates-post-post"}
   on: "2024-08-10"
   kind: "release"
   entity: "tiny-platform"
@@ -4329,6 +4786,7 @@
   sources: ["tt08-updates-post-post"]
 
 - id: near-capacity-comment
+  placeReview: {"status":"insufficient","note":{"zh":"剩余空间的评论没有说明制造地点，亦未给出测算机构。","en":"The capacity comment identifies neither a fabrication site nor a measuring institution."},"source":"near-capacity-comment-post"}
   on: "2024-11-20"
   kind: "release"
   entity: "tiny-platform"
@@ -4340,6 +4798,7 @@
   sources: ["near-capacity-comment-post"]
 
 - id: tiny-intro-share
+  placeReview: {"status":"insufficient","note":{"zh":"项目入口面向个人开发者，转发未点名活动举办地或学校。","en":"The project link addresses individual developers without naming a host city or school."},"source":"tiny-intro-share-post"}
   on: "2024-11-22"
   kind: "release"
   entity: "tiny-platform"
@@ -4351,6 +4810,7 @@
   sources: ["tiny-intro-share-post"]
 
 - id: tt09-documentation
+  placeReview: {"status":"insufficient","note":{"zh":"TT09 手册和批次回顾汇总了多个设计，未给出统一的设计地点。","en":"The TT09 manual and recap cover many designs without a common design site."},"source":"tt09-datasheet-note"}
   on: "2024-11-27"
   kind: "release"
   entity: "matthew-venn"
@@ -4362,6 +4822,7 @@
   sources: ["tt09-datasheet-note", "tt09-report"]
 
 - id: kianv-boot-demo
+  placeReview: {"status":"insufficient","note":{"zh":"TT06 上的 Linux 启动演示只记录硬件配置，测试地点不详。","en":"The TT06 Linux demo documents the hardware setup but gives no test location."},"source":"kianv-boot-tt06"}
   on: "2024-12-31"
   kind: "results"
   entity: "kianv"
@@ -4373,6 +4834,7 @@
   sources: ["kianv-boot-tt06"]
 
 - id: chip-chat-five-invite
+  placeReview: {"status":"online","note":{"zh":"第五期 Chip Chat 邀请观众在线提问，直播未指定实体会场。","en":"The fifth Chip Chat invited live questions online and named no physical venue."},"source":"chip-chat-five-invite-post"}
   on: "2025-02-21"
   kind: "plan"
   entity: "efabless"
@@ -4384,6 +4846,7 @@
   sources: ["chip-chat-five-invite-post"]
 
 - id: ishi-service-comment
+  placeReview: {"status":"insufficient","note":{"zh":"服务商之间的关系尚属推测，也无可核实的运营地点。","en":"The link between services is speculative, with no verified operating site."},"source":"ishi-service-comment-post"}
   on: "2025-04-23"
   kind: "release"
   entity: "ishi-kai"
@@ -4395,6 +4858,8 @@
   sources: ["ishi-service-comment-post"]
 
 - id: sharc-wafer-submission
+  placeReview: {"status":"located","note":{"zh":"提交项目的 SHaRC 是英国谢菲尔德大学学生团队。","en":"SHaRC, the submitting team, is a student group at the University of Sheffield in the UK."},"source":"sharc-aeolus"}
+  location: "geo-sharc-wafer-submission-gb"
   on: "2025-11-25"
   kind: "results"
   entity: "sharc-sheffield"
@@ -4406,6 +4871,8 @@
   sources: ["sharc-aeolus"]
 
 - id: chipfoundry-review
+  placeReview: {"status":"located","note":{"zh":"美国 ChipFoundry 汇总两轮班车。统计未区分工厂所在地。","en":"US-based ChipFoundry reviewed two shuttles without distinguishing fabrication sites."},"source":"cf-roundup"}
+  location: "geo-chipfoundry-review-us"
   on: "2025-12-18"
   kind: "results"
   entity: "chipfoundry"
@@ -4417,6 +4884,7 @@
   sources: ["cf-roundup"]
 
 - id: tiny-tpot-call
+  placeReview: {"status":"insufficient","note":{"zh":"八个赞助名额不代表八个地区或实体活动地点。","en":"The eight sponsored slots establish neither eight regions nor a physical venue."},"source":"tiny-tpot-note"}
   on: "2025-09-29"
   kind: "plan"
   entity: "tiny-tpot"
@@ -4428,6 +4896,8 @@
   sources: ["tiny-tpot-note"]
 
 - id: wafer-gf-progress
+  placeReview: {"status":"located","note":{"zh":"合作项目的发布方 wafer.space 位于新加坡，未确认实际加工地点。","en":"Project partner wafer.space is based in Singapore. The manufacturing site is unconfirmed."},"source":"wafer-tt-followup"}
+  location: "geo-wafer-gf-progress-sg"
   on: "2025-11-25"
   kind: "release"
   entity: "wafer-space"
@@ -4440,6 +4910,8 @@
   sources: ["wafer-tt-followup"]
 
 - id: chipignite-q2-update
+  placeReview: {"status":"located","note":{"zh":"美国 ChipFoundry 提出调整日程，未确认合并后的生产地点。","en":"US-based ChipFoundry proposed schedule changes without confirming a production site."},"source":"cf-merge-dates"}
+  location: "geo-chipignite-q2-update-us"
   on: "2025-12-02"
   kind: "plan"
   entity: "chipfoundry"
@@ -4451,6 +4923,8 @@
   sources: ["cf-merge-dates"]
 
 - id: wafer-run1-production
+  placeReview: {"status":"located","note":{"zh":"首轮由新加坡机构 wafer.space 承办，生产消息未明确厂址。","en":"Singapore-based wafer.space operated the first run. The production report names no fab site."},"source":"moser-run1-post"}
+  location: "geo-wafer-run1-production-sg"
   on: "2026-01-23"
   kind: "results"
   entity: "wafer-space"
@@ -4463,6 +4937,7 @@
   sources: ["moser-run1-post"]
 
 - id: kianv-sv32
+  placeReview: {"status":"insufficient","note":{"zh":"IHP 工艺和 8 × 4 个单元描述设计配置，无法确定芯片生产地点。","en":"The IHP process and 8 × 4 tile footprint describe a configuration without locating fabrication."},"source":"kianv-sv32-post"}
   on: "2026-05-25"
   kind: "release"
   entity: "kianv"
@@ -4474,6 +4949,8 @@
   sources: ["kianv-sv32-post"]
 
 - id: ecos-cadence
+  placeReview: {"status":"located","note":{"zh":"共享流片安排由中国的 ECOS 团队提出，后续批次仍在规划。","en":"The ECOS team in China proposed the schedule. Later runs remained plans."},"source":"ecos-cadence-post"}
+  location: "geo-ecos-cadence-cn"
   on: "2026-05-29"
   kind: "plan"
   entity: "ecos"
@@ -4485,6 +4962,8 @@
   sources: ["ecos-cadence-post"]
 
 - id: ecos-2610-review
+  placeReview: {"status":"located","note":{"zh":"本轮由中国的 ECOS 团队组织。评审状态不指明晶圆厂地点。","en":"The ECOS team in China organized this round. Review status does not locate a fab."},"source":"ecos-2610-review-post"}
+  location: "geo-ecos-2610-review-cn"
   on: "2026-09-15"
   kind: "results"
   entity: "ecos"
@@ -4496,6 +4975,8 @@
   sources: ["ecos-2610-review-post"]
 
 - id: opensusi-delivery-forecast
+  placeReview: {"status":"located","note":{"zh":"日本是运营方 OpenSUSI 的所在地。计划交付时间不能确定收货地址。","en":"Japan is the location of operator OpenSUSI. The projected delivery date does not identify a destination."},"source":"opensusi-delivery-forecast-post"}
+  location: "geo-opensusi-delivery-forecast-jp"
   on: "2026-11-11"
   kind: "plan"
   entity: "opensusi"
@@ -4507,6 +4988,7 @@
   sources: ["opensusi-delivery-forecast-post"]
 
 - id: jane-protocol-plan
+  placeReview: {"status":"insufficient","note":{"zh":"规则列出截止日期与制造计划，未指定比赛场地或具体制造厂址。","en":"The rules give deadlines and a fabrication plan without naming a contest venue or fab site."},"source":"jane-protocol-plan-post"}
   on: "2026-11-17"
   kind: "release"
   entity: "tiny-platform"
@@ -4518,6 +5000,7 @@
   sources: ["jane-protocol-plan-post", "jane-protocol-contest"]
 
 - id: stealthv-ws03
+  placeReview: {"status":"insufficient","note":{"zh":"StealthV Lite 的时序结果和名额来源都不能定位制造。","en":"Timing results and slot sponsorship do not locate StealthV Lite fabrication."},"source":"stealthv-ws03-post"}
   on: "2026-12-01"
   kind: "plan"
   entity: "kianv"
@@ -4529,6 +5012,7 @@
   sources: ["stealthv-ws03-post", "ws03-credit"]
 
 - id: kianv-legacy-recall
+  placeReview: {"status":"insufficient","note":{"zh":"5 V 标准单元与 NetBSD 支持无法确定早期设计或测试地点。","en":"The 5 V cells and NetBSD support do not establish where the earlier design was built or tested."},"source":"kianv-legacy-recall-post"}
   on: "2026-12-02"
   kind: "release"
   entity: "kianv"
@@ -4540,6 +5024,7 @@
   sources: ["kianv-legacy-recall-post"]
 
 - id: bell-chip-demo
+  placeReview: {"status":"insufficient","note":{"zh":"TT08 声音组名次说明作品获奖，未说明这次展示的场地。","en":"The TT08 sound category ranking identifies the prize but leaves the later demonstration venue open."},"source":"bell-chip-demo-post"}
   on: "2026-12-03"
   kind: "release"
   entity: "michael-bell"
@@ -4551,6 +5036,7 @@
   sources: ["bell-chip-demo-post"]
 
 - id: ishi-run2-arrival
+  placeReview: {"status":"insufficient","note":{"zh":"ISHI 会确认收到转接板和芯片，未给出收件地。","en":"ISHI reported receipt of the adapter and chips without specifying the delivery site."},"source":"ishi-run2-arrival-post"}
   on: "2026-12-09"
   kind: "return"
   entity: "ishi-kai"
@@ -4562,6 +5048,7 @@
   sources: ["ishi-run2-arrival-post"]
 
 - id: kianv-ws02-arrival
+  placeReview: {"status":"insufficient","note":{"zh":"WS02 版本首次运行成功，收件地址和测试地点均不详。","en":"The WS02 version worked on its first run. Delivery and test locations remain unknown."},"source":"kianv-legacy"}
   on: "2026-12-15"
   kind: "return"
   entity: "kianv"
@@ -4573,6 +5060,7 @@
   sources: ["kianv-legacy"]
 
 - id: kianv-linux-ws02
+  placeReview: {"status":"insufficient","note":{"zh":"WS02 上运行 Linux 的说明未披露硬件所在地点。","en":"The WS02 Linux report does not locate the hardware."},"source":"kianv-linux-ws02-post"}
   on: "2026-12-19"
   kind: "results"
   entity: "kianv"
@@ -4584,6 +5072,7 @@
   sources: ["kianv-linux-ws02-post"]
 
 - id: ws3-students
+  placeReview: {"status":"insufficient","note":{"zh":"高中生的数量是估计值，消息没有指明学校或制造厂址。","en":"The student count is an estimate. The report names no school or fabrication site."},"source":"ws3-students-post"}
   on: "2026-12-20"
   kind: "results"
   entity: "wafer-space"
@@ -4595,6 +5084,8 @@
   sources: ["ws3-students-post"]
 
 - id: rafique-internship
+  placeReview: {"status":"located","note":{"zh":"发布入选消息的是巴基斯坦 UIT 大学。此处标注校方，实习开展地点未明。","en":"UIT University in Pakistan announced the selection. The internship location remains unspecified."},"source":"rafique-internship-post"}
+  location: "geo-rafique-internship-pk"
   on: "2021-05-19"
   kind: "release"
   entity: "fossi"
@@ -4606,6 +5097,7 @@
   sources: ["rafique-internship-post", "rafique-serv"]
 
 - id: chipathon-call-2022
+  placeReview: {"status":"insufficient","note":{"zh":"Chipathon 的提案征集面向多类参与者，未给出线下会址。","en":"The Chipathon call welcomes several groups of entrants and gives no physical venue."},"source":"pico-timeline"}
   on: "2022-03-20"
   kind: "opening"
   entity: "ieee-sscs"
@@ -4617,6 +5109,8 @@
   sources: ["chipathon-call-2022-post", "pico-timeline"]
 
 - id: ac3e-code-chip
+  placeReview: {"status":"located","note":{"zh":"获奖团队 AC3E 来自智利 UTFSM。","en":"The award-winning AC3E team is affiliated with UTFSM in Chile."},"source":"ac3e-award"}
+  location: "geo-ac3e-code-chip-cl"
   on: "2023-05-09"
   kind: "results"
   entity: "ac3e"
@@ -4641,6 +5135,8 @@
   end: "2023-07-12"
 
 - id: chipignite-university
+  placeReview: {"status":"located","note":{"zh":"计划提供方是美国 Efabless，参与高校的所在地另核。","en":"US-based Efabless offered the program. The campuses involved are unspecified."},"source":"chipignite-university-post"}
+  location: "geo-chipignite-university-us"
   on: "2023-09-02"
   kind: "release"
   entity: "efabless"
@@ -4652,6 +5148,8 @@
   sources: ["chipignite-university-post"]
 
 - id: copenhagen-outreach
+  placeReview: {"status":"located","note":{"zh":"丹麦技术大学将峰会地点列为哥本哈根的 Øksnehallen。11 月 10 日是会后回顾日期。","en":"DTU lists Øksnehallen in Copenhagen, Denmark, for the summit. November 10 dates the recap."},"source":"copenhagen-outreach-post"}
+  placeLinks: [{"place":"geo-copenhagen-outreach-dk","status":"documented","source":"copenhagen-outreach-post","on":"2023-11-08","end":"2023-11-09"}]
   on: "2023-11-10"
   kind: "release"
   entity: "martin-schoeberl"
@@ -4663,6 +5161,8 @@
   sources: ["copenhagen-outreach-post"]
 
 - id: basilisk-ssh
+  placeReview: {"status":"located","note":{"zh":"Basilisk 报告列入美国旧金山 SSH-SoC 的议程，获奖消息随后发布。","en":"SSH-SoC listed the Basilisk presentation in San Francisco, USA. The award announcement followed."},"source":"basilisk-ssh-post"}
+  placeLinks: [{"place":"geo-basilisk-ssh-us","status":"documented","source":"basilisk-ssh-post","on":"2024-06-23"}]
   on: "2024-06-25"
   kind: "results"
   entity: "basilisk"
@@ -4674,6 +5174,7 @@
   sources: ["basilisk-ssh-post"]
 
 - id: first-chip-webinar
+  placeReview: {"status":"online","note":{"zh":"分享内容明确为首款芯片设计网络讲座，日期采用视频转发日。","en":"The first-chip session was a webinar. The date marks the video share."},"source":"first-chip-webinar-post"}
   on: "2024-08-07"
   kind: "release"
   entity: "tiny-platform"
@@ -4685,6 +5186,8 @@
   sources: ["first-chip-webinar-post"]
 
 - id: rvce-course
+  placeReview: {"status":"located","note":{"zh":"学生设计回顾明确提到印度班加罗尔 RV 工程学院的集成电路与系统中心。各设计的生产地点未定。","en":"The student project recap identifies the Integrated Circuits and Systems centre at RV College of Engineering in Bengaluru, India. Fabrication sites remain unspecified."},"source":"rvce-recap"}
+  location: "geo-rvce-course-in"
   on: "2025-09-22"
   kind: "release"
   entity: "rvce-icas"
@@ -4696,6 +5199,8 @@
   sources: ["rvce-recap", "shuttle-list", "rvce-mbist"]
 
 - id: chiffre-class
+  placeReview: {"status":"located","note":{"zh":"苏黎世联邦理工学院芯片目录确认 Chiffre 是该校在瑞士开展的 VLSI 课程项目。","en":"The ETH Zurich chip gallery identifies Chiffre as a project in its Swiss VLSI course."},"source":"chiffre-class-post"}
+  location: "geo-chiffre-class-ch"
   on: "2025-11-24"
   kind: "release"
   entity: "pulp-platform"
@@ -4707,6 +5212,8 @@
   sources: ["chiffre-class-post", "croc-source"]
 
 - id: makatia-bootcamp
+  placeReview: {"status":"located","note":{"zh":"回顾点名美国得克萨斯农工大学的学生参加。资料未确定训练营所在校区。","en":"The account identifies participants from Texas A&M University in the US. The bootcamp campus remains unconfirmed."},"source":"fidel-bootcamp"}
+  location: "geo-makatia-bootcamp-us"
   on: "2026-03-05"
   kind: "release"
   entity: "fidel-makatia"
@@ -4718,6 +5225,8 @@
   sources: ["fidel-bootcamp"]
 
 - id: ecos-eth-schools
+  placeReview: {"status":"located","note":{"zh":"校方确认冬校在瑞士苏黎世联邦理工学院举行。6 月 16 日是助教展示的回顾发布日。","en":"ETH Zurich in Switzerland hosted the winter school. June 16 dates the recap of the teaching assistants’ presentation."},"source":"ecos-eth-schools-post"}
+  placeLinks: [{"place":"geo-ecos-eth-schools-ch","status":"documented","source":"ecos-eth-schools-post","on":"2026-02-09","end":"2026-02-12"}]
   on: "2026-06-16"
   kind: "release"
   entity: "ecos"
@@ -4730,6 +5239,7 @@
   sources: ["ecos-eth-schools-post"]
 
 - id: tt-online-plan
+  placeReview: {"status":"online","note":{"zh":"项目方预告两天线上工作坊，未给出实体会址。","en":"The project announced a two-day online workshop with no physical venue."},"source":"tt-online-plan-post"}
   on: "2026-07-01"
   kind: "plan"
   entity: "tiny-platform"
@@ -4741,6 +5251,7 @@
   sources: ["tt-online-plan-post"]
 
 - id: home-design-reflection
+  placeReview: {"status":"insufficient","note":{"zh":"家庭回顾只记录首次尝试设计时的年龄，未注明活动机构。","en":"The family account gives an age at first design without naming a host institution."},"source":"home-design-reflection-post"}
   on: "2026-10-24"
   kind: "release"
   entity: "tiny-platform"
@@ -4752,6 +5263,8 @@
   sources: ["home-design-reflection-post"]
 
 - id: netstream-prize
+  placeReview: {"status":"located","note":{"zh":"NetStream 获得美国 ChipFoundry 的资助，实际加工地尚未确定。","en":"US-based ChipFoundry sponsored NetStream. The fabrication site remains unconfirmed."},"source":"netstream-prize-post"}
+  location: "geo-netstream-prize-us"
   on: "2026-10-31"
   kind: "results"
   entity: "chipfoundry"
@@ -4777,6 +5290,7 @@
   sources: ["efcl-bari-call-post", "bari-schedule"]
 
 - id: ishi-award-reports
+  placeReview: {"status":"insufficient","note":{"zh":"日本社区转述获奖消息。工艺与平台名称不能确定颁奖地点。","en":"The Japanese community shared the award news. Process and platform names do not identify an award venue."},"source":"ishi-award-reports-post"}
   on: "2026-12-04"
   kind: "results"
   entity: "ternary-flow"
@@ -4788,6 +5302,8 @@
   sources: ["ishi-award-reports-post", "okazaki-support", "tr-ternary"]
 
 - id: tokyo-workshop-submission
+  placeReview: {"status":"located","note":{"zh":"东京大学本乡校区是反相器工作坊的会址。提交消息另于十二月发布，制造地未定。","en":"The inverter workshop venue was the University of Tokyo’s Hongo campus in Japan. The submission report appeared in December. The fab site remains unknown."},"source":"tokyo-workshop-submission-post"}
+  placeLinks: [{"place":"geo-tokyo-workshop-submission-jp","status":"documented","source":"tokyo-workshop-submission-post","on":"2026-11-11"}]
   on: "2026-12-15"
   kind: "results"
   entity: "ishi-kai"
@@ -4813,6 +5329,8 @@
   milestone: true
 
 - id: wevolver-ai-challenge
+  placeReview: {"status":"located","note":{"zh":"合作举办设计竞赛的 Efabless 位于美国，参赛者所在地另计。","en":"Contest partner Efabless was based in the US. Participant locations are separate."},"source":"wevolver-ai-challenge-post"}
+  location: "geo-wevolver-ai-challenge-us"
   on: "2023-05-23"
   kind: "opening"
   entity: "efabless"
@@ -4824,6 +5342,8 @@
   sources: ["wevolver-ai-challenge-post"]
 
 - id: tbsi-contest
+  placeReview: {"status":"located","note":{"zh":"获奖团队来自中国的清华-伯克利深圳学院，合作校名称不代表第二会场。","en":"The winning team belonged to TBSI in Shenzhen, China. The partner’s name does not establish a second venue."},"source":"tbsi-contest-post"}
+  location: "geo-tbsi-contest-cn"
   on: "2023-07-22"
   kind: "results"
   entity: "efabless"
@@ -4835,6 +5355,8 @@
   sources: ["tbsi-contest-post"]
 
 - id: pearce-judge
+  placeReview: {"status":"located","note":{"zh":"美国为挑战赛主办方 Efabless 的机构所在地，未推断评委所在地。","en":"The US affiliation is that of organizer Efabless. The location of the judge is unknown."},"source":"pearce-judge-post"}
+  location: "geo-pearce-judge-us"
   on: "2023-08-31"
   kind: "release"
   entity: "hammond-pearce"
@@ -4846,6 +5368,8 @@
   sources: ["pearce-judge-post"]
 
 - id: caravel-peripherals
+  placeReview: {"status":"located","note":{"zh":"竞赛由美国 Efabless 主办，未据此定位参赛团队。","en":"US-based Efabless organized the challenge. Team locations are unspecified."},"source":"caravel-peripherals-post"}
+  location: "geo-caravel-peripherals-us"
   on: "2023-09-26"
   kind: "release"
   entity: "efabless"
@@ -4857,6 +5381,7 @@
   sources: ["caravel-peripherals-post"]
 
 - id: pearce-webinar
+  placeReview: {"status":"online","note":{"zh":"Efabless 邀请听众注册参加在线硬件设计讲座。","en":"Efabless invited participants to register for a hardware design webinar."},"source":"pearce-webinar-post"}
   on: "2024-04-19"
   kind: "plan"
   entity: "hammond-pearce"
@@ -4868,6 +5393,7 @@
   sources: ["pearce-webinar-post"]
 
 - id: venn-rf
+  placeReview: {"status":"insufficient","note":{"zh":"提交射频设计的自述未说明制造地点。","en":"The RF design submission does not identify a fabrication site."},"source":"venn-rf-post"}
   on: "2026-10-23"
   kind: "results"
   entity: "matthew-venn"
@@ -4880,6 +5406,8 @@
   milestone: true
 
 - id: tsumiki-sharing
+  placeReview: {"status":"located","note":{"zh":"TSUMIKI 项目页将该预印本与日本庆应义塾大学电子电气工程系关联。","en":"The TSUMIKI project page identifies the Department of Electronics and Electrical Engineering at Keio University in Japan for this preprint."},"source":"tsumiki-sharing-post"}
+  location: "geo-tsumiki-sharing-jp"
   on: "2026-12-03"
   kind: "release"
   entity: "tsumiki"
@@ -4891,6 +5419,7 @@
   sources: ["tsumiki-sharing-post", "tsumiki-study"]
 
 - id: r2g-skills-post
+  placeReview: {"status":"insufficient","note":{"zh":"R2GSkills 分享介绍了物理设计流程，未列研究单位或设计场所。","en":"The R2GSkills post describes physical design without identifying a research institution or work site."},"source":"r2g-skills-post-post"}
   on: "2026-12-06"
   kind: "release"
   entity: "openroad"
@@ -4902,6 +5431,7 @@
   sources: ["r2g-skills-post-post", "r2g-repo"]
 
 - id: klayout-community
+  placeReview: {"status":"insufficient","note":{"zh":"KlayoutClaw 介绍了 MCP 操作方式，未给出演示地点或开发单位。","en":"The KlayoutClaw description explains MCP control without locating the demonstration or development team."},"source":"klayout-community-post"}
   on: "2026-12-07"
   kind: "release"
   entity: "klayoutclaw"
@@ -4913,6 +5443,7 @@
   sources: ["klayout-community-post", "klayoutclaw-code"]
 
 - id: ic-agent-community
+  placeReview: {"status":"insufficient","note":{"zh":"Codex 指南仅列出集成电路设计专题和代码仓库，未标注研发机构。","en":"The Codex guide lists chip design topics and a repository without identifying a research institution."},"source":"ic-agent-community-post"}
   on: "2026-12-19"
   kind: "release"
   entity: "agent-ic-flow"
@@ -4924,6 +5455,7 @@
   sources: ["ic-agent-community-post", "codex-ic-flow"]
 
 - id: tapeloop-intro
+  placeReview: {"status":"insufficient","note":{"zh":"终端助手的介绍没有给出开发地点。","en":"The introduction does not locate development of the terminal assistant."},"source":"tapeloop-post"}
   on: "2026-12-22"
   kind: "release"
   entity: "tapeloop"
@@ -4936,6 +5468,8 @@
   milestone: true
 
 - id: analog-bench-reporting
+  placeReview: {"status":"located","note":{"zh":"MiniMax 称评测由中国及其他地区共 12 家学术机构的研究者参与开发。该说明未逐一列明海外机构。","en":"MiniMax reports that researchers at 12 academic institutions in China and elsewhere helped develop the benchmark. The announcement leaves the other locations unspecified."},"source":"analog-bench-reporting-post"}
+  location: "geo-analog-bench-reporting-cn"
   on: "2026-12-22"
   kind: "release"
   entity: "analog-design-bench"
@@ -4947,6 +5481,7 @@
   sources: ["analog-bench-reporting-post", "analog-bench-docs", "analog-bench-report"]
 
 - id: analog-learning
+  placeReview: {"status":"insufficient","note":{"zh":"访谈谈及动手学习，未指明录制地或承办课程的学校。","en":"The interview covers hands-on learning without identifying a recording site or a host school."},"source":"analog-learning-post"}
   on: "2026-11-20"
   kind: "release"
   entity: "matthew-venn"
@@ -4958,6 +5493,7 @@
   sources: ["analog-learning-post", "interview-questions"]
 
 - id: neon-slot-plan
+  placeReview: {"status":"insufficient","note":{"zh":"neon 的设计试验没有提供实验地点或提交记录。","en":"The neon design experiment gives no lab location or submission record."},"source":"neon-slot-plan-post"}
   on: "2026-11-23"
   kind: "plan"
   entity: "tiny-platform"
@@ -4969,6 +5505,7 @@
   sources: ["neon-slot-plan-post"]
 
 - id: rv328-preview
+  placeReview: {"status":"insufficient","note":{"zh":"RV328 仍停留在设计尝试阶段，未指明开发单位或制造厂址。","en":"RV328 remained a design experiment without an identified development institution or fabrication site."},"source":"rv328-preview-post"}
   on: "2026-11-24"
   kind: "release"
   entity: "rv328"
@@ -4980,6 +5517,8 @@
   sources: ["rv328-preview-post"]
 
 - id: l2p-share
+  placeReview: {"status":"located","note":{"zh":"L2P 首版的署名单位为美国罗得岛州普罗维登斯的布朗大学。","en":"The original L2P paper lists Brown University in Providence, Rhode Island, USA."},"source":"l2p-share-post"}
+  location: "geo-l2p-share-us"
   on: "2026-12-01"
   kind: "release"
   entity: "layout-to-physics"
@@ -4991,6 +5530,8 @@
   sources: ["l2p-share-post", "l2p-paper"]
 
 - id: montebianco-share
+  placeReview: {"status":"located","note":{"zh":"MonteBianco 论文未列单位。香山项目的回顾明确提到瑞士苏黎世联邦理工学院参与，其他机构待核。","en":"The MonteBianco paper omits affiliations. XiangShan's account identifies ETH Zurich in Switzerland as a participant and leaves the other institutions unnamed."},"source":"montebianco-share-post"}
+  location: "geo-montebianco-share-ch"
   on: 2026-12-04
   kind: release
   entity: montebianco
@@ -5016,6 +5557,7 @@
       source: montebianco-checks
 
 - id: smolcpu-report
+  placeReview: {"status":"insufficient","note":{"zh":"smolcpu 目录列出程序存储方式，未记录投稿地点。","en":"The smolcpu listing describes program storage without a submission location."},"source":"smolcpu-report-post"}
   on: "2026-12-09"
   kind: "results"
   entity: "tiny-platform"
@@ -5027,6 +5569,7 @@
   sources: ["smolcpu-report-post", "smolcpu-list"]
 
 - id: iic-mcp-note
+  placeReview: {"status":"insufficient","note":{"zh":"安装脚本和 MCP 接口由用户另行开发，镜像维护单位不能代替脚本作者的单位。","en":"A user developed the installer and MCP interface independently. The image maintainer cannot establish the author's affiliation."},"source":"iic-mcp-note-post"}
   on: "2026-12-14"
   kind: "release"
   entity: "iic-osic-tools"
@@ -5038,6 +5581,8 @@
   sources: ["iic-mcp-note-post"]
 
 - id: blueqat-progress
+  placeReview: {"status":"located","note":{"zh":"发布进展的 blueqat 在日本东京。低温芯片尚无可核实的制造地点。","en":"The developer blueqat is based in Tokyo, Japan. The cryogenic chip has no confirmed fabrication site."},"source":"blueqat-design"}
+  location: "geo-blueqat-progress-jp"
   on: "2026-12-17"
   kind: "plan"
   entity: "blueqat-control"
@@ -5049,6 +5594,7 @@
   sources: ["blueqat-design"]
 
 - id: vibe-article
+  placeReview: {"status":"insufficient","note":{"zh":"ISHI 会推荐的是个人设计文章，未交代所述实践的机构或场地。","en":"ISHI-KAI recommends a personal design article without identifying a host institution or work site."},"source":"vibe-article-post"}
   on: "2026-12-18"
   kind: "release"
   entity: "ishi-kai"
@@ -5060,6 +5606,7 @@
   sources: ["vibe-article-post"]
 
 - id: int8-lanes
+  placeReview: {"status":"insufficient","note":{"zh":"两个账号都提到 FPGA 验证，未说明测试场所。","en":"Both accounts describe FPGA verification without identifying the test site."},"source":"int8-lanes-post"}
   on: "2026-12-19"
   kind: "results"
   entity: "int8-engine"
@@ -5071,6 +5618,8 @@
   sources: ["int8-lanes-post", "int8-second-note"]
 
 - id: agent-adc-report
+  placeReview: {"status":"located","note":{"zh":"论文署名单位是瑞士苏黎世联邦理工学院。版图仿真不提供制造地。","en":"The paper lists ETH Zurich in Switzerland. Layout simulations give no fabrication site."},"source":"vco-adc-paper"}
+  location: "geo-agent-adc-report-ch"
   on: "2026-12-20"
   kind: "results"
   entity: "vco-analog-agent"
@@ -5082,6 +5631,7 @@
   sources: ["agent-adc-report-post", "vco-adc-paper"]
 
 - id: opensusi-ai-plan
+  placeReview: {"status":"insufficient","note":{"zh":"社区讨论拟建平台，未确定开发团队的机构归属。","en":"The proposal does not identify an institutional home for the platform developers."},"source":"opensusi-ai-plan-post"}
   on: "2026-12-22"
   kind: "plan"
   entity: "opensusi"
@@ -5093,6 +5643,8 @@
   sources: ["opensusi-ai-plan-post"]
 
 - id: beyonddrc-study
+  placeReview: {"status":"located","note":{"zh":"BeyondDRC 论文列出中国的清华大学及瑞士的苏黎世联邦理工学院。","en":"BeyondDRC lists Tsinghua University in China and ETH Zurich in Switzerland."},"source":"beyonddrc-study-post"}
+  placeLinks: [{"place":"geo-beyonddrc-study-cn","status":"documented","source":"ev82-bdrc"},{"place":"geo-beyonddrc-study-ch","status":"documented","source":"ev82-bdrc"}]
   on: "2026-12-22"
   kind: "release"
   entity: "beyonddrc"
@@ -5104,6 +5656,7 @@
   sources: ["beyonddrc-study-post", "beyonddrc-paper"]
 
 - id: ecl-november-2021
+  placeReview: {"status":"insufficient","note":{"zh":"11 月简报汇总多个社区项目，未给出共同活动场地。","en":"The November newsletter groups several projects without a shared event venue."},"source":"ecl-november-2021-post"}
   on: "2021-11-09"
   kind: "release"
   entity: "fossi"
@@ -5115,6 +5668,8 @@
   sources: ["ecl-november-2021-post"]
 
 - id: fsic-2022-invite
+  placeReview: {"status":"planned","note":{"zh":"预告拟在法国巴黎举办，会议档案另行确认索邦会址。","en":"The notice proposed Paris, France. The conference archive later confirmed the Sorbonne venue."},"source":"fsic-2022-program"}
+  placeLinks: [{"place":"geo-fsic-2022-invite-fr","status":"planned","source":"fsic-2022-invite-post","on":"2022-07-07","end":"2022-07-09"}]
   on: "2022-02-07"
   kind: "plan"
   entity: "fsic"
@@ -5126,6 +5681,7 @@
   sources: ["fsic-2022-invite-post", "fsic-2022-program"]
 
 - id: tiny-early-submission
+  placeReview: {"status":"insufficient","note":{"zh":"首次投稿消息没有说明设计者的所在地。","en":"The first submission notice does not locate the designer."},"source":"tiny-early-submission-post"}
   on: "2022-08-30"
   kind: "results"
   entity: "tiny-platform"
@@ -5137,6 +5693,7 @@
   sources: ["tiny-early-submission-post"]
 
 - id: tiny-tag-exchange
+  placeReview: {"status":"insufficient","note":{"zh":"两则短帖的共同线索是项目标签，未涉及会场或研究机构。","en":"The short posts share a project tag and name no venue or research institution."},"source":"tiny-tag-exchange-post"}
   on: "2022-08-31"
   kind: "release"
   entity: "tiny-platform"
@@ -5148,6 +5705,7 @@
   sources: ["tiny-tag-exchange-post", "venn-tag"]
 
 - id: wren-serial-cpu
+  placeReview: {"status":"insufficient","note":{"zh":"TT02 第 93 号目录项确认 Whisk 的项目身份，未注明研发机构或制作场地。","en":"TT02 entry 93 identifies Whisk without giving a development institution or production site."},"source":"wren-serial-cpu-post"}
   on: "2022-11-27"
   kind: "release"
   entity: "luke-wren"
@@ -5159,6 +5717,8 @@
   sources: ["wren-serial-cpu-post", "tt02-index"]
 
 - id: fossi-dates-2023
+  placeReview: {"status":"planned","note":{"zh":"同一预告列出美国圣巴巴拉的 Latch-Up 和德国慕尼黑的 ORConf，各有独立会期。","en":"The notice lists Latch-Up in Santa Barbara, USA, and ORConf in Munich, Germany, with separate dates."},"source":"fossi-dates-2023-post"}
+  placeLinks: [{"place":"geo-fossi-dates-2023-us","status":"planned","source":"fossi-dates-2023-post","on":"2023-03-31","end":"2023-04-02"},{"place":"geo-fossi-dates-2023-de","status":"planned","source":"fossi-dates-2023-post","on":"2023-09-15","end":"2023-09-17"}]
   on: "2023-01-20"
   kind: "plan"
   entity: "fossi"
@@ -5170,6 +5730,7 @@
   sources: ["fossi-dates-2023-post"]
 
 - id: tiny-links-2023
+  placeReview: {"status":"insufficient","note":{"zh":"数次分享的是文章和项目链接，日期不同，也没有共同活动地点。","en":"The posts share articles and project links on different dates with no common venue."},"source":"tiny-links-2023-post"}
   on: "2023-01-26"
   kind: "release"
   entity: "tiny-platform"
@@ -5181,6 +5742,8 @@
   sources: ["tiny-links-2023-post", "asic-second-share", "asic-third-share", "tiny-link-may"]
 
 - id: pulp-origins
+  placeReview: {"status":"located","note":{"zh":"FOSSi 回顾的是 2013 年在英国剑桥举行的 ORConf。2023 年是回顾发布年份。","en":"FOSSi recalls ORConf 2013 in Cambridge, UK. The retrospective appeared in 2023."},"source":"pulp-origins-post"}
+  placeLinks: [{"place":"geo-pulp-origins-gb","status":"documented","source":"pulp-origins-post","on":"2013-10-05","end":"2013-10-06"}]
   on: 2023-07-12
   kind: release
   entity: pulp-platform
@@ -5200,6 +5763,8 @@
     - openrisc
 
 - id: orconf-2023-speakers
+  placeReview: {"status":"planned","note":{"zh":"预告所指的 ORConf 2023 会场在德国慕尼黑。","en":"The ORConf 2023 notice concerned the venue in Munich, Germany."},"source":"orconf-2023-speakers-post"}
+  placeLinks: [{"place":"geo-orconf-2023-speakers-de","status":"planned","source":"orconf-2023-speakers-post","on":"2023-09-15","end":"2023-09-17"}]
   on: "2023-08-14"
   kind: "plan"
   entity: "fossi"
@@ -5211,6 +5776,7 @@
   sources: ["orconf-2023-speakers-post"]
 
 - id: uri-tt05-result
+  placeReview: {"status":"insufficient","note":{"zh":"TT05 测试消息没有说明具体设计或测试地点。","en":"The TT05 test update identifies neither the design nor its test location."},"source":"urish-test"}
   on: "2024-06-30"
   kind: "results"
   entity: "uri-shaked"
@@ -5222,6 +5788,8 @@
   sources: ["urish-test", "uri-tt05-recap"]
 
 - id: orconf-gothenburg
+  placeReview: {"status":"planned","note":{"zh":"7 月公布讲者时，ORConf 预定于 9 月 13 至 15 日在瑞典哥德堡举行。","en":"At the July speaker announcement, ORConf was scheduled for September 13–15 in Gothenburg, Sweden."},"source":"orconf-gothenburg-post"}
+  placeLinks: [{"place":"geo-orconf-gothenburg-se","status":"planned","source":"orconf-gothenburg-post","on":"2024-09-13","end":"2024-09-15"}]
   on: "2024-07-18"
   kind: "release"
   entity: "fossi"
@@ -5233,6 +5801,8 @@
   sources: ["orconf-gothenburg-post"]
 
 - id: serv-flexible
+  placeReview: {"status":"located","note":{"zh":"柔性处理器论文列出英国 Pragmatic Semiconductor、美国哈佛大学和瑞典 Qamcom。","en":"The flexible processor paper lists Pragmatic Semiconductor in the UK, Harvard University in the US and Qamcom in Sweden."},"source":"serv-flexible-post"}
+  placeLinks: [{"place":"geo-serv-flexible-gb","status":"documented","source":"qamcom-serv"},{"place":"geo-serv-flexible-us","status":"documented","source":"qamcom-serv"},{"place":"geo-serv-flexible-se","status":"documented","source":"qamcom-serv"}]
   on: "2024-09-28"
   kind: "release"
   entity: "olof-kindgren"
@@ -5244,6 +5814,7 @@
   sources: ["serv-flexible-post", "qamcom-serv", "serv-core"]
 
 - id: tiny-vga-share
+  placeReview: {"status":"insufficient","note":{"zh":"VGA Playground 是共享的工具入口，未说明开发团队或使用地点。","en":"The VGA Playground link identifies neither the development institution nor a user location."},"source":"tiny-vga-share-post"}
   on: "2024-09-23"
   kind: "release"
   entity: "tiny-platform"
@@ -5255,6 +5826,7 @@
   sources: ["tiny-vga-share-post"]
 
 - id: venn-2024-recap
+  placeReview: {"status":"insufficient","note":{"zh":"年度回顾涉及多个项目，未明确视频录制地或统一的活动场地。","en":"The annual review covers multiple projects without a recording location or common event venue."},"source":"venn-year-recap"}
   on: "2025-01-15"
   kind: "release"
   entity: "matthew-venn"
@@ -5266,6 +5838,8 @@
   sources: ["venn-year-recap"]
 
 - id: ot-chromebook-notice
+  placeReview: {"status":"located","note":{"zh":"英国 lowRISC 是 OpenTitan 合作机构。量产消息没有确认制造地点。","en":"UK-based lowRISC is an OpenTitan partner. The production update names no manufacturing site."},"source":"ot-chromebook-notice-post"}
+  location: "geo-ot-chromebook-notice-gb"
   on: "2025-02-10"
   kind: "results"
   entity: "lowrisc"
@@ -5277,6 +5851,8 @@
   sources: ["ot-chromebook-notice-post"]
 
 - id: berlin-lightning
+  placeReview: {"status":"located","note":{"zh":"材料将这场结合音乐与芯片的闪电演讲定位在德国柏林。日期为分享日。","en":"The account places the lightning talk on music and chips in Berlin, Germany. The date marks the post."},"source":"berlin-lightning-post"}
+  location: "geo-berlin-lightning-de"
   on: "2025-03-25"
   kind: "release"
   entity: "matthew-venn"
@@ -5288,6 +5864,8 @@
   sources: ["berlin-lightning-post"]
 
 - id: japan-ic-workshop
+  placeReview: {"status":"located","note":{"zh":"OpenSUSI 将工作坊地点列为日本东京中央区日本桥。活动在 6 月 13 日举行，次日分享资料。","en":"OpenSUSI lists Nihonbashi in Chuo, Tokyo, Japan, for the June 13 workshop. Materials followed the next day."},"source":"japan-ic-workshop-post"}
+  placeLinks: [{"place":"geo-japan-ic-workshop-jp","status":"documented","source":"japan-ic-workshop-post","on":"2025-06-13"}]
   on: "2025-06-14"
   kind: "release"
   entity: "pulp-platform"
@@ -5299,6 +5877,8 @@
   sources: ["japan-ic-workshop-post"]
 
 - id: tropic-wafer-prague
+  placeReview: {"status":"located","note":{"zh":"Tropic Square 公布的展位位于捷克布拉格 PVA EXPO。晶圆照片无法证明当地制造。","en":"Tropic Square lists its booth at PVA EXPO in Prague, Czechia. The wafer photo provides no evidence of local fabrication."},"source":"tropic-wafer-prague-post"}
+  placeLinks: [{"place":"geo-tropic-wafer-prague-cz","status":"documented","source":"tropic-wafer-prague-post","on":"2025-06-19","end":"2025-06-21"}]
   on: "2025-06-19"
   kind: "release"
   entity: "tropic01"
@@ -5310,6 +5890,7 @@
   sources: ["tropic-wafer-prague-post"]
 
 - id: tiny-community-praise
+  placeReview: {"status":"insufficient","note":{"zh":"这则个人评价只提到项目与 Venn，未涉及具体场地。","en":"The personal endorsement names the project and Venn without identifying a venue."},"source":"tiny-community-praise-post"}
   on: "2025-07-05"
   kind: "release"
   entity: "tiny-platform"
@@ -5321,6 +5902,8 @@
   sources: ["tiny-community-praise-post"]
 
 - id: coscup-tiny-video
+  placeReview: {"status":"located","note":{"zh":"COSCUP 议程将 Venn 的报告排在 8 月 10 日台北的台湾科技大学 TR509 会场。8 月 21 日为视频转发日。","en":"COSCUP scheduled Venn's talk for August 10 in TR509 at National Taiwan University of Science and Technology in Taipei. The video was shared on August 21."},"source":"coscup-tiny-video-post"}
+  placeLinks: [{"place":"geo-coscup-tiny-video-tw","status":"documented","source":"coscup-tiny-video-post","on":"2025-08-10"}]
   on: "2025-08-21"
   kind: "release"
   entity: "matthew-venn"
@@ -5332,6 +5915,8 @@
   sources: ["coscup-tiny-video-post"]
 
 - id: wafer-teardown
+  placeReview: {"status":"located","note":{"zh":"节目介绍新加坡机构 wafer.space，录制地未披露。","en":"The interview features Singapore-based wafer.space. Its recording location is unknown."},"source":"wafer-teardown-post"}
+  location: "geo-wafer-teardown-sg"
   on: "2025-10-03"
   kind: "release"
   entity: "wafer-space"
@@ -5343,6 +5928,7 @@
   sources: ["wafer-teardown-post", "teardown-recap"]
 
 - id: soc-nickname
+  placeReview: {"status":"insufficient","note":{"zh":"账号昵称的由来没有涉及研发机构或活动场地。","en":"The nickname explanation identifies no research institution or venue."},"source":"soc-nickname-post"}
   on: "2025-10-16"
   kind: "release"
   entity: "kianv"
@@ -5354,6 +5940,8 @@
   sources: ["soc-nickname-post"]
 
 - id: spasics-launch
+  placeReview: {"status":"located","note":{"zh":"发射场在美国加利福尼亚州，卫星团队来自匈牙利的布达佩斯技术与经济大学。","en":"The launch site was in California, USA. The satellite team was at BME in Hungary."},"source":"bme-launch"}
+  placeLinks: [{"place":"geo-spasics-launch-us","status":"documented","source":"bme-launch"},{"place":"geo-spasics-launch-hu","status":"documented","source":"bme-launch"}]
   on: "2025-11-28"
   kind: "launch"
   entity: "hunity"
@@ -5402,6 +5990,8 @@
   location: place-shenzhen-meetup
 
 - id: spasics-first-data
+  placeReview: {"status":"located","note":{"zh":"搭载实验的卫星由匈牙利布达佩斯技术与经济大学团队研制，接收地未明。","en":"BME in Hungary built the host satellite. The ground reception site is unknown."},"source":"tt-orbit"}
+  location: "geo-spasics-first-data-hu"
   on: "2026-01-10"
   kind: "results"
   entity: "pat-deegan"
@@ -5413,6 +6003,7 @@
   sources: ["spasics-results", "tt-orbit"]
 
 - id: kianv-dual-boot
+  placeReview: {"status":"insufficient","note":{"zh":"双启动报告区分两版芯片，没有提供测试地点。","en":"The dual-boot report distinguishes two chip versions without locating the tests."},"source":"kianv-boot"}
   on: "2026-05-30"
   kind: "results"
   entity: "kianv"
@@ -5424,6 +6015,7 @@
   sources: ["kianv-boot", "zephyr-port"]
 
 - id: kianv-thanks
+  placeReview: {"status":"insufficient","note":{"zh":"致谢提及社区成员，未说明共同学习或授课的机构。","en":"The acknowledgments name community members without identifying a teaching institution."},"source":"kianv-thanks-post"}
   on: "2026-07-16"
   kind: "release"
   entity: "kianv"
@@ -5435,6 +6027,7 @@
   sources: ["kianv-thanks-post"]
 
 - id: kianv-pdk-comment
+  placeReview: {"status":"insufficient","note":{"zh":"关于开放工艺资料的倡议没有指向某一家实验室或会场。","en":"The call for open process data names no lab or venue."},"source":"kianv-pdk-comment-post"}
   on: "2026-08-17"
   kind: "release"
   entity: "kianv"
@@ -5446,6 +6039,7 @@
   sources: ["kianv-pdk-comment-post"]
 
 - id: kianv-rework
+  placeReview: {"status":"insufficient","note":{"zh":"KianV 改版说明给出设计频率，未指明开发或生产地点。","en":"The KianV revision describes design frequencies without locating development or production."},"source":"kianv-rework-post"}
   on: "2026-11-14"
   kind: "plan"
   entity: "kianv"
@@ -5457,6 +6051,8 @@
   sources: ["kianv-rework-post"]
 
 - id: jst-ecos-education
+  placeReview: {"status":"located","note":{"zh":"报道明确介绍中国科学院计算技术研究所牵头的中国芯片教学项目。","en":"The article identifies a Chinese teaching initiative led by the Institute of Computing Technology of the Chinese Academy of Sciences."},"source":"jst-ecos-education-post"}
+  location: "geo-jst-ecos-education-cn"
   on: "2026-11-30"
   kind: "release"
   entity: "ecos"
@@ -5468,6 +6064,8 @@
   sources: ["jst-ecos-education-post", "jst-ecos"]
 
 - id: tropic-disclosure-discussion
+  placeReview: {"status":"located","note":{"zh":"披露设计的 Tropic Square 在捷克布拉格，审查地点未披露。","en":"Tropic Square, the disclosing company, is in Prague, Czechia. The audit site is unspecified."},"source":"tropic-disclosure-discussion-post"}
+  location: "geo-tropic-disclosure-discussion-cz"
   on: "2026-12-10"
   kind: "release"
   entity: "tropic01"
@@ -5479,6 +6077,7 @@
   sources: ["tropic-disclosure-discussion-post", "tech-tropic-story", "tropic-open-comment", "tropic-hw"]
 
 - id: protocol-sram
+  placeReview: {"status":"insufficient","note":{"zh":"IHP 宏单元是 SRAM 实现选项，布线尝试没有指向实际生产地点。","en":"IHP macros are an SRAM design choice. The routing attempt does not identify a production site."},"source":"protocol-sram-post"}
   on: "2026-12-11"
   kind: "release"
   entity: "tiny-platform"
@@ -5490,6 +6089,8 @@
   sources: ["protocol-sram-post", "jane-protocol-contest"]
 
 - id: ecos-maker-fair
+  placeReview: {"status":"planned","note":{"zh":"ECOS 预告在中国深圳南山区的展位安排，现场参与情况另核。","en":"ECOS announced a booth in Nanshan, Shenzhen, China. Attendance requires separate confirmation."},"source":"ecos-maker-preview"}
+  placeLinks: [{"place":"geo-ecos-maker-fair-cn","status":"planned","source":"ecos-maker-preview","on":"2026-12-12","end":"2026-12-13"}]
   on: "2026-12-12"
   kind: "plan"
   entity: "ecos"
@@ -5501,6 +6102,7 @@
   sources: ["ecos-maker-fair-post", "ecos-maker-preview"]
 
 - id: greek-mux-demo
+  placeReview: {"status":"insufficient","note":{"zh":"Greek Inventors 是账号名，不能据此定位多路选择器测试。","en":"The account name Greek Inventors does not locate the multiplexer test."},"source":"greek-mux-post"}
   on: "2026-12-15"
   kind: "results"
   entity: "greek-inventors-mux"
@@ -5512,6 +6114,8 @@
   sources: ["greek-mux-post"]
 
 - id: tokyo-workshop-announcement
+  placeReview: {"status":"planned","note":{"zh":"主办方将工作坊安排在日本东京日本桥，日期是预定会期。","en":"The organizer scheduled the workshop in Nihonbashi, Tokyo, Japan. This is the planned date."},"source":"tokyo-2027-program"}
+  placeLinks: [{"place":"geo-tokyo-workshop-announcement-jp","status":"planned","source":"tokyo-2027-program","on":"2027-01-29"}]
   on: "2026-12-23"
   kind: "plan"
   entity: "pulp-platform"
@@ -5523,6 +6127,7 @@
   sources: ["tokyo-workshop-announcement-post", "tokyo-2027-program", "tokyo-host-note", "tokyo-calendar"]
 
 - id: amaar-flow-notes
+  placeReview: {"status":"insufficient","note":{"zh":"Icarus Verilog 到 OpenLane 2 的工具清单未说明开发单位或运行地点。","en":"The tool list from Icarus Verilog to OpenLane 2 leaves the developer's institution and work site unspecified."},"source":"amaar-tools"}
   on: "2026-12-23"
   kind: "release"
   entity: "amaar-sky-flow"
@@ -5534,6 +6139,8 @@
   sources: ["amaar-tools"]
 
 - id: ufjf-pixel-semic
+  placeReview: {"status":"located","note":{"zh":"研究来自巴西茹伊斯迪福拉联邦大学。12 月 10 日为校方排定的海报展示日，未确认出席。","en":"The study is from UFJF in Brazil. The university scheduled the poster for 10 December. Attendance is unconfirmed."},"source":"ufjf-pixel"}
+  placeLinks: [{"place":"geo-ufjf-pixel-semic-br-institution","status":"documented","source":"ufjf-pixel"},{"place":"geo-ufjf-pixel-semic-br-venue","status":"planned","source":"ev81-semic","on":"2024-12-10"}]
   on: "2024"
   kind: "results"
   entity: "ufjf-pixel-study"
@@ -5545,6 +6152,7 @@
   sources: ["ufjf-semic", "ufjf-pixel"]
 
 - id: chipathon-2025
+  placeReview: {"status":"insufficient","note":{"zh":"年度资料库列出竞赛项目，未说明各设计团队的工作地点。","en":"The annual repository lists contest projects without identifying team work sites."},"source":"chipathon-2025-files"}
   on: "2025"
   kind: "launch"
   entity: "ieee-sscs"
@@ -5556,6 +6164,7 @@
   sources: ["chipathon-2025-files"]
 
 - id: indonesia-eligibility
+  placeReview: {"status":"insufficient","note":{"zh":"印度尼西亚是参加者的分组口径，资格统计没有给出活动地点。","en":"Indonesia describes a participant group. The eligibility figures do not locate the event."},"source":"genyz-recap"}
   on: "2025"
   kind: "results"
   entity: "abdillah-aziz"
@@ -5568,6 +6177,8 @@
   sources: ["genyz-recap", "chipathon-2025-files"]
 
 - id: ecos-first-opens
+  placeReview: {"status":"located","note":{"zh":"首轮申请由中国的 ECOS 团队开放，回顾只给出月份。","en":"The ECOS team in China opened the first call. The retrospective gives only the month."},"source":"ecos-first-recap"}
+  location: "geo-ecos-first-opens-cn"
   on: 2025-09
   kind: opening
   entity: ecos
@@ -5584,6 +6195,8 @@
   shuttle: ecos-55-first
 
 - id: ecos-first-gds
+  placeReview: {"status":"located","note":{"zh":"首批版图由中国的 ECOS 团队组织提交。交付文件不确定生产厂址。","en":"The ECOS team in China coordinated the first layout submission. The file handoff does not locate production."},"source":"ecos-results"}
+  location: "geo-ecos-first-gds-cn"
   on: 2026-01
   kind: tapeout
   entity: ecos
@@ -5602,6 +6215,8 @@
   shuttle: ecos-55-first
 
 - id: scl-shuttle-report
+  placeReview: {"status":"located","note":{"zh":"印度政府资料将 eChipHub 上的工艺套件与位于莫哈利和昌迪加尔的 SCL 关联。具体生产线未定。","en":"The Indian government links the eChipHub kits to SCL in Mohali and Chandigarh. A production line is unspecified."},"source":"scl-faq"}
+  location: "geo-scl-shuttle-report-in"
   on: "2026-12-06"
   kind: "release"
   entity: "echiphub-scl"
@@ -5613,6 +6228,7 @@
   sources: ["scl-faq", "scl-sharing", "echiphub-report"]
 
 - id: r2g-license-note
+  placeReview: {"status":"insufficient","note":{"zh":"R2G 的 MIT 标记指软件许可证。时区与许可证均不能定位团队。","en":"MIT denotes the R2G software license. Neither the license nor the date conversion locates the team."},"source":"r2g-community-note"}
   on: "2026-12-21"
   kind: "release"
   entity: "openroad"
@@ -5624,6 +6240,8 @@
   sources: ["r2g-community-note", "r2g-repo", "r2g-license"]
 
 - id: tt03-closes
+  placeReview: {"status":"located","note":{"zh":"TT03 使用美国 Efabless 的 2304C 班车。截止日的分歧不影响承办方归属。","en":"TT03 used the 2304C shuttle from US-based Efabless. The disputed deadline does not change the operator."},"source":"tt03-projects-list"}
+  location: "geo-tt03-closes-us"
   on: "2023-04"
   kind: "deadline"
   entity: "tiny-platform"
@@ -5636,6 +6254,8 @@
   shuttle: "tt03"
 
 - id: tt08-closes
+  placeReview: {"status":"located","note":{"zh":"美国 Efabless 是 TT08 的 chipIgnite 班车承办方，回片地点未确认。","en":"US-based Efabless operated the TT08 chipIgnite shuttle. The return location is unconfirmed."},"source":"tt08-projects-list"}
+  location: "geo-tt08-closes-us"
   on: "2024-09-06"
   kind: "deadline"
   entity: "tiny-platform"
@@ -5648,6 +6268,7 @@
   shuttle: "tt08"
 
 - id: chipathon-oscillator-listing
+  placeReview: {"status":"insufficient","note":{"zh":"项目表第 882 号缺少团队和学校信息。演示文档的发布网站不足以定位项目。","en":"Entry 882 lacks a team or school. The site hosting the slides cannot locate the project."},"source":"chipathon-projects-2022"}
   on: "2022"
   kind: "release"
   entity: "sscs-pico"
@@ -5659,6 +6280,7 @@
   sources: ["chipathon-projects-2022"]
 
 - id: open-silicon-request
+  placeReview: {"status":"insufficient","note":{"zh":"简短呼吁没有点名任何芯片项目、研究单位或活动。","en":"The brief appeal names no project, institution or event."},"source":"open-silicon-request-post"}
   on: "2026-12-19"
   kind: "release"
   entity: "chip-design-disclosure"
@@ -5670,6 +6292,7 @@
   sources: ["open-silicon-request-post"]
 
 - id: run-three-adc-report
+  placeReview: {"status":"insufficient","note":{"zh":"ADC 设计者自述已提交流片，wafer.space 批次和设计指标无法确定厂址。","en":"The ADC submission report gives a wafer.space run and design targets without locating a fab."},"source":"run-three-adc-post"}
   on: "2026-12-24"
   kind: "release"
   entity: "wafer-space"
@@ -5681,6 +6304,7 @@
   sources: ["run-three-adc-post", "mg-generator"]
 
 - id: yosys-072-release
+  placeReview: {"status":"insufficient","note":{"zh":"Yosys 0.72 的发布说明列出新选项和命令，未说明开发分部或实体发布地点。","en":"The Yosys 0.72 notes describe new commands and options without identifying a development site or launch venue."},"source":"yosys-072-source"}
   on: 2026-12-15
   kind: release
   topics:
@@ -5696,6 +6320,7 @@
     en: The release adds a -formal option to prep for design elaboration before formal verification. The new pmux2bmux pass converts certain decoded multiplexer structures to binary multiplexers.
 
 - id: or1k-manual-public
+  placeReview: {"status":"insufficient","note":{"zh":"手册修订记录未注明首次公开地点。","en":"The revision table does not locate the manual’s first public release."},"source":"or1k-manual"}
   on: 2001-04-07
   kind: release
   entity: openrisc
@@ -5715,6 +6340,8 @@
     - opencores
 
 - id: opensparc-t1-rtl
+  placeReview: {"status":"located","note":{"zh":"Sun 在该财年的主要办公地点为美国加利福尼亚州。","en":"Sun listed its principal office in California for that fiscal year."},"source":"sparc-overview"}
+  location: "geo-opensparc-t1-rtl-us"
   on: 2006-03
   kind: release
   entity: opensparc
@@ -5733,6 +6360,7 @@
     - sparc-t1
 
 - id: or1k-linux-31
+  placeReview: {"status":"insufficient","note":{"zh":"内核变更记录不能确认 OpenRISC 补丁的开发地。","en":"The kernel changes do not locate work on the OpenRISC patches."},"source":"kernel-31"}
   on: 2011-10-24
   kind: release
   entity: openrisc
@@ -5750,6 +6378,8 @@
     - kernel-31
 
 - id: pulp-start
+  placeReview: {"status":"located","note":{"zh":"项目由瑞士苏黎世联邦理工学院和意大利博洛尼亚大学共同发起。","en":"ETH Zurich in Switzerland and the University of Bologna in Italy started the project."},"source":"pulp-background"}
+  placeLinks: [{"place":"geo-pulp-start-ch","status":"documented","source":"pulp-background"},{"place":"geo-pulp-start-it","status":"documented","source":"pulp-background"}]
   on: "2013"
   kind: launch
   entity: pulp-platform
@@ -5767,6 +6397,7 @@
     - pulp-background
 
 - id: or1k-mor1kx-talk
+  placeReview: {"status":"insufficient","note":{"zh":"项目页收录了报告，但未确认具体会址。","en":"The project lists the talk without a confirmed venue."},"source":"or1k-cores"}
   on: "2014"
   kind: release
   entity: openrisc
@@ -5784,6 +6415,8 @@
     - or1k-cores
 
 - id: pulpino-eth-report
+  placeReview: {"status":"located","note":{"zh":"校方报道明确提到瑞士和意大利的两支合作团队。","en":"The ETH report credits teams in Switzerland and Italy."},"source":"pulpino-eth"}
+  placeLinks: [{"place":"geo-pulpino-eth-report-ch","status":"documented","source":"pulpino-eth"},{"place":"geo-pulpino-eth-report-it","status":"documented","source":"pulpino-eth"}]
   on: 2016-03-30
   kind: release
   entity: pulp-platform
@@ -5808,6 +6441,8 @@
       relation: implements-isa
 
 - id: ysyx-second-cohort
+  placeReview: {"status":"located","note":{"zh":"第二期有浙江大学等中国高校参与，未指定单一会场。","en":"Participants included Zhejiang University in China. No single venue is specified."},"source":"ysyx-cohorts"}
+  location: "geo-ysyx-second-cohort-cn"
   on: "2020"
   kind: launch
   entity: ysyx
@@ -5825,6 +6460,7 @@
     - ysyx-cohorts
 
 - id: ysyx-third-cohort
+  placeReview: {"status":"insufficient","note":{"zh":"跨校报名统计未逐一列出 168 所学校的所在地。","en":"The registration figures do not identify the locations of all 168 schools."},"source":"ysyx-cohorts"}
   on: 2021-07-07
   kind: launch
   entity: ysyx
@@ -5842,6 +6478,7 @@
     - ysyx-cohorts
 
 - id: ieda-chip-001-tapeout
+  placeReview: {"status":"insufficient","note":{"zh":"首个案例的 110 nm 参数不能确定晶圆厂所在国家。","en":"The 110 nm process for the first case does not establish a fab location."},"source":"ieda-chip-001"}
   on: 2022-02-02
   kind: tapeout
   entity: ysyx
@@ -5862,6 +6499,7 @@
     - ieda
 
 - id: ieda-chip-002-tapeout
+  placeReview: {"status":"insufficient","note":{"zh":"第二个案例的届次和设计参数未注明制造地点。","en":"The second case names a cohort and specifications but no fabrication site."},"source":"ieda-chip-002"}
   on: 2022-08-12
   kind: tapeout
   entity: ysyx
@@ -6512,6 +7150,8 @@
     - bolivia-bootcamp
 
 - id: coriolis-timing-tests
+  placeReview: {"status":"located","note":{"zh":"项目仓库归属法国 LIP6 实验室，无法据此确定提交人的单位或工作地点。","en":"The project repository belongs to LIP6 in France. The contributor’s affiliation and work site remain unknown."},"source":"coriolis-test-change"}
+  location: "geo-coriolis-timing-tests-fr"
   entity: coriolis
   kind: release
   on: 2026-12-22
@@ -6527,6 +7167,7 @@
     - coriolis-test-change
 
 - id: mpw-1291-listing
+  placeReview: {"status":"insufficient","note":{"zh":"1291 号目录项只给出设计者姓名。记录未注明所属机构或流片地点。","en":"Entry 1291 names a designer without an affiliation or fabrication site."},"source":"mpw-register-2023"}
   entity: jaramillo-test-design
   kind: release
   on: 2023-02-21
@@ -6543,6 +7184,8 @@
     - mpw-ci-list
 
 - id: openrisc-origins
+  placeReview: {"status":"located","note":{"zh":"同期报道将设计负责人 Lampret 与斯洛文尼亚卢布尔雅那大学关联，未确定项目启动会址。","en":"A contemporary report links design lead Lampret to the University of Ljubljana, Slovenia. No launch venue is established."},"source":"fossi-retrospective"}
+  location: "geo-openrisc-origins-si"
   title:
     zh: OpenRISC 启动
     en: OpenRISC gets underway
@@ -6559,6 +7202,7 @@
     - fossi-retrospective
 
 - id: ngspice-rework-13
+  placeReview: {"status":"insufficient","note":{"zh":"修订日志只记录内存管理修复，没有地点。","en":"The log documents memory fixes without a location."},"source":"ngspice-log"}
   title:
     zh: ngspice Rework 13 加入可选垃圾回收
     en: ngspice Rework 13 adds optional garbage collection
@@ -6574,6 +7218,7 @@
     - ngspice-log
 
 - id: verilator-cpp-rewrite
+  placeReview: {"status":"insufficient","note":{"zh":"项目回顾没有说明 C++ 重写工作的地点。","en":"The project history does not locate the C++ rewrite."},"source":"verilator-origins"}
   title:
     zh: Wilson Snyder 用 C++ 重写 Verilator
     en: Wilson Snyder rewrites Verilator in C++
@@ -6589,6 +7234,7 @@
     - verilator-origins
 
 - id: ngspice-rework-15
+  placeReview: {"status":"insufficient","note":{"zh":"混合信号扩展的版本记录未注明开发地点。","en":"The release notes do not locate work on the mixed-signal extensions."},"source":"ngspice-log"}
   title:
     zh: ngspice Rework 15 引入混合信号仿真扩展
     en: ngspice Rework 15 adds mixed-signal extensions
@@ -6604,6 +7250,7 @@
     - ngspice-log
 
 - id: ngspice-rework-16
+  placeReview: {"status":"insufficient","note":{"zh":"Windows 构建支持不代表特定开发地区。","en":"Windows build support provides no evidence of a development location."},"source":"ngspice-log"}
   title:
     zh: ngspice Rework 16 支持用 MinGW 在 Windows 上构建
     en: ngspice Rework 16 supports Windows builds with MinGW
@@ -6619,6 +7266,7 @@
     - ngspice-log
 
 - id: verilator-systemverilog-dpi
+  placeReview: {"status":"insufficient","note":{"zh":"项目史未给出 DPI 支持的开发地点。","en":"The project history does not locate work on DPI support."},"source":"verilator-origins"}
   title:
     zh: Verilator 扩展 SystemVerilog 与 DPI 支持
     en: Verilator expands SystemVerilog and DPI support
@@ -6634,6 +7282,8 @@
     - verilator-origins
 
 - id: spade-fpl-paper
+  placeReview: {"status":"located","note":{"zh":"Spade 论文署名瑞典林雪平大学电气工程系，记录的是研究单位。","en":"The Spade paper identifies the Department of Electrical Engineering at Linköping University, Sweden."},"source":"spade-fpl"}
+  location: "geo-spade-fpl-paper-se"
   title:
     zh: Spade 论文介绍硬件描述语言设计
     en: A paper introduces the design of Spade
@@ -6658,6 +7308,7 @@
         en: Frans Skarman coauthored this paper about Spade with Oscar Gustafsson.
 
 - id: silicluster-article
+  placeReview: {"status":"insufficient","note":{"zh":"Silicluster 文章介绍电路设计方法，未给出可核实的设计机构或制作场地。","en":"The Silicluster article explains circuit design without identifying a verified project institution or work site."},"source":"silicluster-design"}
   title:
     zh: Uriel Jaramillo Toral 介绍 Silicluster 的设计
     en: Uriel Jaramillo Toral describes the design of Silicluster
@@ -6680,6 +7331,7 @@
         en: Uriel Jaramillo Toral wrote the design retrospective.
 
 - id: xiangshan-forks-1000
+  placeReview: {"status":"insufficient","note":{"zh":"GitHub 派生数没有提供用户所在地或单一研发场所。","en":"The GitHub fork count indicates neither user locations nor a single development site."},"source":"xiangshan-forks-report"}
   title:
     zh: 香山主仓库达到 1,000 次 Fork
     en: XiangShan’s main repository reaches 1,000 forks

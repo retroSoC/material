@@ -1,16 +1,16 @@
 {
   "batch": "analog-and-foundry-updates",
-  "base": 89,
+  "base": 92,
   "versions": {
-    "facts": "05d2b61f90a960e0c0f90e1abc051b112cafad2b966186d741e2a429f7d7e1bf",
-    "zh": "343f406721fec637b8e8aa902f1a738b70296bfb732cefd487dfb599b6682aa2",
-    "en": "53171f817e0b5845e467c8c034ea32e2d76b4c813b5e8c489d4249af7bed3106",
+    "facts": "670054436dfe3dc14357f92adf0c1e3c985da441187745928c85efa83e01d399",
+    "zh": "73e9d904cfe83775ed5131e885a2c6a0359c2970e92bc0029a112ac7fe136d73",
+    "en": "94a57b528fff70548e776abb60c043f5f53d3b84018bec01e0cc786b51d997d1",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "78b9faa3cbb59f01ce2a8871e14fae388d5a59eb2f65aa8b5382de04827bb7ce"
+    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T02:17:31.497Z",
+  "reviewedAt": "2026-12-28T03:14:19.925Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,36 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "jku-gallery",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "jst-ecos",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-fath",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ev82-iic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "tinywhisper-snapshot",
       "original": true,
@@ -275,5 +305,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 76–79 · 校样 25d9f554269e。核对地点说明和证据归属。复查中英文、日期单位、两篇关联专题和地图界面。机构和会场分开，计划及线上活动不作已举办会场。未变来源及身份依据按指纹沿用此前签核。"
+  "reason": "受托复核 80–82 · 80-01、81-01、81-04、81-05、82-01、82-02、82-03、82-04、82-06、82-09、82-10 · 校样 cc3d50c50191。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

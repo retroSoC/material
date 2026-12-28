@@ -1,6 +1,7 @@
 ---
-import type { Language } from '../../../schemas/archive';
-import { base, href, nav } from '../lib/i18n';
+import { languages, type Language } from '../../../schemas/archive';
+import { base, href, languageTags, nav } from '../lib/i18n';
+import { languageNames } from '../lib/language-preference';
 import Icon from './Icon';
 import { published, publicOrigin, publicRevision } from '../lib/edition';
 import { insights } from '../lib/catalog';
@@ -18,42 +19,44 @@ interface Props {
   title: string;
 }
 const { lang, path, title } = Astro.props;
-const zh = lang === 'zh';
-const other = zh ? 'en' : 'zh';
+const zh = lang !== 'en';
+const languageLabel = { zh: '选择语言', 'zh-tw': '選擇語言', en: 'Choose language' };
+const abbreviations = { zh: '简', 'zh-tw': '繁', en: 'EN' };
 const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || 'home';
 const primary = ['home','news','timeline','wiki','tapeouts'] as const;
 const explore = [
-  ...(insights.length ? [{key:'insights', title:zh?'专题与精选':'Insights', icon:'book' as const}] : []),
-  {key:'landscape', title:zh?'技术全景':'Landscape', icon:'filters'},
-  {key:'atlas', title:zh?'事件地图':'Atlas', icon:'globe'},
-  {key:'statistics', title:zh?'数据统计':'Statistics', icon:'stats'},
-  {key:'sources', title:zh?'来源与证据':'Sources', icon:'source'},
-  {key:'resources', title:zh?'订阅与下载':'Feeds & data', icon:'rss'},
+  ...(insights.length ? [{key:'insights', title:lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights', icon:'book' as const}] : []),
+  {key:'landscape', title:lang === 'zh-tw' ? '技術全景' : lang === 'zh' ? '技术全景' : 'Landscape', icon:'filters'},
+  {key:'atlas', title:lang === 'zh-tw' ? '事件地圖' : lang === 'zh' ? '事件地图' : 'Atlas', icon:'globe'},
+  {key:'statistics', title:lang === 'zh-tw' ? '資料統計' : lang === 'zh' ? '数据统计' : 'Statistics', icon:'stats'},
+  {key:'sources', title:lang === 'zh-tw' ? '來源與證據' : lang === 'zh' ? '来源与证据' : 'Sources', icon:'source'},
+  {key:'resources', title:lang === 'zh-tw' ? '訂閱與下載' : lang === 'zh' ? '订阅与下载' : 'Feeds & data', icon:'rss'},
 ] as const;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={languageTags[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {published ? <>
       <link rel="canonical" href={publicOrigin+href(lang,path)}/>
-      <link rel="alternate" hreflang={lang} href={publicOrigin+href(lang,path)} />
+
       {formats.map(format=><link rel="alternate" title={'Open Silicon · '+format.name} type={format.type} href={publicOrigin+href(lang)+format.file}/>)}
     </> : <meta name="robots" content="noindex,nofollow" />}
     <title>{title} · Open Silicon</title>
     <link rel="icon" type="image/svg+xml" href={base + '/mark.svg'} />
-    <link rel="alternate" hreflang={other} href={publicOrigin+href(other,path)} />
+    {languages.map(locale => (published || locale !== lang) &&
+      <link rel="alternate" hreflang={languageTags[locale]} href={publicOrigin+href(locale,path)} />)}
   </head>
   <body>
     <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <header class="mast">
       <div class="wrap head">
         <a class="brand" href={href(lang)}><img src={base + '/mark.svg'} width="34" height="34" alt=""/>Open Silicon</a>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={zh?'主菜单':'Main menu'}>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={lang === 'zh-tw' ? '主選單' : lang === 'zh' ? '主菜单' : 'Main menu'}>
           <Icon name="menu" size={21}/>
         </button>
-        <nav id="navigation" aria-label={zh ? '主导航' : 'Main navigation'}>
+        <nav id="navigation" aria-label={lang === 'zh-tw' ? '主導航' : lang === 'zh' ? '主导航' : 'Main navigation'}>
           <div class="primary-links">
             {primary.map(key=>
               <a href={href(lang,key==='home'?'':key)} aria-current={active===key?'page':undefined}>
@@ -77,18 +80,29 @@ const explore = [
         </nav>
         <div class="tools">
           <Search {lang}/>
-          <a class="language" href={href(other,path)} hreflang={other} lang={other}
-            aria-label={zh ? 'Switch to English' : '切换到中文'}><Icon name="globe" size={17}/>{zh ? 'EN' : '中文'}</a>
+          <details class="language-picker">
+            <summary class="language-toggle" aria-label={languageLabel[lang] + ' · ' + languageNames[lang]}>
+              <Icon name="globe" size={17}/>
+              <span class="language-name">{languageNames[lang]}</span>
+              <span class="language-short">{abbreviations[lang]}</span>
+              <Icon name="down" size={13}/>
+            </summary>
+            <div class="language-options">
+              {languages.map(locale => locale === lang ?
+                <span aria-current="true" lang={languageTags[lang]}>{languageNames[lang]}<Icon name="check" size={16}/></span> :
+                <a class="language" data-lang={locale} href={href(locale,path)} hreflang={languageTags[locale]} lang={languageTags[locale]}>{languageNames[locale]}</a>)}
+            </div>
+          </details>
         </div>
       </div>
     </header>
     <main id="main" class="wrap" data-pagefind-body><slot /></main>
     <footer class="wrap">
-      {published ? <span>{zh ? '开源芯片档案 · 中文与英文' : 'Open Silicon · Chinese and English'} · <small>v{publicRevision}</small></span> :
-        <span><span class="led"></span> {zh ? '本地双语预览 · 内容待编辑审核' : 'Local bilingual preview · Editorial review pending'}</span>}
-      {insights.length>0 && <a href={href(lang,'insights')}>{zh?'专题与精选':'Insights'}</a>}
-      <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{zh?'订阅与数据下载':'Feeds & downloads'}</a>
-      <a href={href(lang,'sources')}>{zh ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
+      {published ? <span>{lang === 'zh-tw' ? '開源晶片檔案 · 簡中、繁中與英文' : lang === 'zh' ? '开源芯片档案 · 简中、繁中与英文' : 'Open Silicon · Three languages'} · <small>v{publicRevision}</small></span> :
+        <span><span class="led"></span> {lang === 'zh-tw' ? '本地三語預覽 · 內容待編輯審核' : lang === 'zh' ? '本地三语预览 · 内容待编辑审核' : 'Local trilingual preview · Editorial review pending'}</span>}
+      {insights.length>0 && <a href={href(lang,'insights')}>{lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights'}</a>}
+      <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'}</a>
+      <a href={href(lang,'sources')}>{lang === 'zh-tw' ? '來源與證據等級' : lang === 'zh' ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
     </footer>
     <script>
       import '../lib/mast';

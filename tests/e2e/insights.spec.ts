@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { expect, test } from '@playwright/test';
 
 test('the homepage leads to a bilingual archive and cited monthly feature', async ({ page }) => {
@@ -10,7 +11,7 @@ test('the homepage leads to a bilingual archive and cited monthly feature', asyn
   // Edition 73 adds the September UMSA sessions as one event and no news report.
   await expect(page.locator('[data-insight-stats] dd')).toHaveText(['11', '4']);
   await expect(page.locator('[data-insight-event=tt02-closes]')).toContainText('164');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page).toHaveURL(/en\/insights\/from-pdk-to-silicon\/$/);
   await expect(page.locator('[data-insight-event=tt02-closes]')).toContainText('Background');
   const section = page.locator('[data-insight-event=ecos-first-results]');
@@ -39,7 +40,7 @@ test('archive entry metadata and linked records survive language switches', asyn
     const ids = await page
       .locator('[data-insight-event]')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-insight-event')));
-    await page.locator('.language').click();
+    await switchLanguage(page);
     expect(
       await page
         .locator('[data-insight-event]')

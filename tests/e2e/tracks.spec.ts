@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -20,7 +21,7 @@ test('track years count unique events and retain a keyboard selection across lan
   await expect(selected).toHaveText(String(ids.length));
   await expect(page.locator('[data-entry]:visible')).toHaveCount(ids.length);
   await page.locator('[data-entry="tt01-opens"] a').click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page).toHaveURL(/en\/timeline\/\?year=2022&topic=pdk&view=tracks#entry-tt01-opens$/);
   await expect(page.locator('#entry-tt01-opens')).toBeFocused();

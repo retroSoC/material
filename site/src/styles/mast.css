@@ -1,5 +1,5 @@
 .mast { position:relative; z-index:5; border-bottom:1px solid var(--line); background:var(--bg); }
-.head, .brand, .primary-links, .tools, .language, .repo, .launch-search, #explore a {
+.head, .brand, .primary-links, .tools, .language-toggle, .repo, .launch-search, #explore a {
   display:flex; align-items:center;
 }
 .head { position:relative; min-height:80px; gap:clamp(20px,5.1vw,74px); flex-wrap:wrap; }
@@ -17,7 +17,23 @@
 }
 .explore-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
 .tools { gap:22px; margin-left:auto; font-size:14px; font-weight:700; }
-.language { min-height:44px; gap:8px; justify-content:center; }
+.language-picker { position:relative; }
+.language-toggle { min-height:44px; gap:6px; justify-content:center; cursor:pointer; white-space:nowrap; list-style:none; }
+.language-toggle::-webkit-details-marker { display:none; }
+.language-short { display:none; }
+.language-picker[open] .language-toggle, .language-toggle:hover { color:var(--action); }
+.language-picker[open] .language-toggle svg:last-child { transform:rotate(180deg); }
+.language-options { position:absolute; right:0; top:calc(100% + 6px); z-index:2; width:160px; padding:6px;
+  border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 36px #21160921; background:var(--bg);
+  max-height:calc(100dvh - 86px); overflow:auto; }
+.language-options > * { display:flex; justify-content:space-between; align-items:center; min-height:44px; padding:8px 12px; border-radius:6px; }
+.language-options [aria-current] { background:var(--panel); color:var(--action); }
+.language-options a:hover, .language-options a:focus-visible { background:var(--panel); }
+@media(max-width:1200px) {
+  .language-toggle { min-width:44px; font-size:13px; gap:4px; }
+  .language-name { display:none; }
+  .language-short { display:inline; }
+}
 .repo { order:3; position:relative; min-height:44px; margin-left:calc(42px - clamp(20px,5.1vw,74px)); }
 .repo::before { content:''; height:22px; width:1px; background:var(--line); position:absolute; left:-21px; }
 .repo span, .menu-toggle, .explore-toggle { display:none; }
@@ -61,8 +77,7 @@
   .head { min-height:62px; gap:0; }
   .brand { font-size:21px; gap:7px; }
   .brand img { width:28px; height:28px; }
-  .language svg { display:none; }
-  .language { min-width:44px; font-size:13px; }
+  .language-toggle svg:first-child { display:none; }
   .tools { gap:0; }
   .head[data-ready] .menu-toggle { display:grid; place-items:center; width:44px; height:44px; order:1; margin-right:-8px; }
   .head[data-ready] .explore-toggle { display:none; }

@@ -2,12 +2,13 @@ import type { Archive, Language, Milestone } from '../../../schemas/archive';
 
 import {geography,matchesGeo,placeIndex,placeRoles,type GeoInfo} from './places';
 import { involves, scopes, type Scope } from './subjects';
+import { bilingualContent, lastBilingualRevision } from './record-keys';
 
 export type LegacyRule = { project:string; topic:string };
 export type Rule = LegacyRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
 export type CaseLink={event:string;version:string;targets:string[]};
 export type Item = {
-  id: string; path: string; title: string; date: string; hash: string; legacyHash?:string;
+  id: string; path: string; title: string; date: string; hash: string; legacyHash?:string; bilingualHash?:string;
   eventIds: string[]; conditions: { projects: string[]; topics: string[]; geography?:GeoInfo; cases?:CaseLink[] }[];
 };
 export type Seen = Record<string, string>;
@@ -37,13 +38,16 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
     const locations=related.flatMap(e=>[e.location,...(e.placeLinks??[]).map(l=>l.place)])
       .flatMap(id=>id&&places.has(id)?[places.get(id)!]:[]);
     // v94 and older saved only the event/report and their direct evidence.
-    const legacyHash=locations.length ? hash([row,related,[...ids].map(id=>sources.get(id))]) : undefined;
+    const legacyHash=locations.length
+      ? hash(bilingualContent([row,related,[...ids].map(id=>sources.get(id))])) : undefined;
     for(const p of locations)for(const id of p.sources)ids.add(id);
     const evidence = [...ids].map((id) => sources.get(id));
+    const payload = locations.length ? [row,related,evidence,locations] : [row,related,evidence];
+    const bilingualHash = Object.hasOwn(row.title, 'zh-tw') ? hash(bilingualContent(payload)) : undefined;
     return {
       id: row.id, path: report ? 'news' : 'events', title: row.title[lang],
       date: report ? sources.get(row.source)?.published ?? '' : row.on,
-      legacyHash, hash: hash(locations.length?[row,related,evidence,locations]:[row,related,evidence]), eventIds: related.map((e) => e.id), conditions: related.map(condition),
+      legacyHash, bilingualHash, hash: hash(payload), eventIds: related.map((e) => e.id), conditions: related.map(condition),
     };
   }
   // A report and its related events are one notification, even across several rules.
@@ -115,12 +119,15 @@ export function advance(previous: Baseline | undefined, revision: number, items:
   const seen: Seen = Object.fromEntries(items.filter((item) => matches(item, rules)).map((i) => [i.id, i.hash]));
   const updates = emptyUpdates();
   if (previous) {
-    const legacy=previous.revision<95 && revision>=95
-      ? new Map(items.map(item=>[item.id,item.legacyHash])) : undefined;
+    // A reader can skip both the location and the translation migration.
+    // Compare the evidence they actually saw, then store the full new hash.
+    const priorHashes = previous.revision <= lastBilingualRevision
+      ? new Map(items.map(item=>[item.id,previous.revision<95 && revision>=95 && item.legacyHash
+        ? item.legacyHash : item.bilingualHash])) : undefined;
     const active = new Set(items.flatMap((i) => [i.id, ...i.eventIds]));
     for (const id of Object.keys(seen)) {
       if (!Object.hasOwn(previous.seen, id)) updates.added.push(id);
-      else if (previous.seen[id] !== seen[id] && previous.seen[id] !== legacy?.get(id)) updates.corrected.push(id);
+      else if (previous.seen[id] !== seen[id] && previous.seen[id] !== priorHashes?.get(id)) updates.corrected.push(id);
     }
     for (const id of previous.updates.added) if (Object.hasOwn(seen, id)) {
       updates.added.push(id);

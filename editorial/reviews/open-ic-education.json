@@ -1,16 +1,17 @@
 {
   "batch": "open-ic-education",
-  "base": 94,
+  "base": 95,
   "versions": {
     "facts": "8c5e95d2f2840973d4358afdeaff2acb96c4aaeb62102f94a7b19f2a2fb106c3",
     "zh": "19d998d44ff82659f33a773ec4780867ab545746f81e99cf0ce3a8ec41513781",
     "en": "c26799ecfd49621ff2ffd351e2f84470c2e3d7502ccf838587e4af3ff48e31fd",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "8908aece4893b444fd8cfeca0f5c2e26075579a0ba81497315776aa015f8b31f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T05:29:41.058Z",
+  "reviewedAt": "2026-12-28T09:29:26.850Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -143,5 +145,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 83–85 · 83-01 · 校样 9c386753d0a3。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，open-ic-education 校样 fcd07a4d5189，界面 4c8bf6aa3196。核对 46 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 20 项原始来源核验及相应身份依据。"
 }

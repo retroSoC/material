@@ -9,7 +9,8 @@ test('one keyboard navigation across the menu breakpoint', async ({page})=>{
     const region = page.locator('#explore');
     await expect(page.locator('nav')).toHaveCount(1);
     await expect(page.locator('#lookup')).toHaveCount(1);
-    await expect(page.locator('.language')).toHaveCount(1);
+    await expect(page.locator('.language-picker')).toHaveCount(1);
+    await expect(page.locator('.language')).toHaveCount(2);
     await expect(region).toBeHidden();
     await button.press('Enter');
     await expect(button).toHaveAttribute('aria-expanded','true');

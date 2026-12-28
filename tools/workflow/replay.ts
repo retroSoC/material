@@ -1,3 +1,5 @@
+import { languages } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
 import { lockFingerprint } from './lock-fingerprint';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -33,7 +35,7 @@ const manifest = z.strictObject({
     tests: z.literal('not-run'),
   }),
   dist: z.strictObject({
-    files: count, zh: count, en: count, pathsSha256: digest, sha256: digest,
+    files: count, zh: count, 'zh-tw': count, en: count, pathsSha256: digest, sha256: digest,
   }),
 });
 
@@ -44,9 +46,10 @@ const hash = (input: string | Buffer) => createHash('sha256').update(input).dige
 // checkout path, filesystem ordering, timestamps and local path separators.
 export function summarizePreview(files: Map<string, Buffer>, base: string) {
   const names = [...files.keys()].sort();
-  const pages = { zh: 0, en: 0 };
-  const bad = () => new ReplayError('Missing or invalid bilingual preview for SITE_BASE.');
-  for (const path of ['index.html', 'zh/index.html', 'en/index.html']) {
+  const pages = { zh: 0, 'zh-tw': 0, en: 0 };
+  const bad = () => new ReplayError('Missing or invalid trilingual preview for SITE_BASE.');
+  for (const path of ['index.html', '404.html', ...languages.flatMap(lang =>
+    [lang + '/index.html', lang + '/search.json'])]) {
     if (!files.has(path)) throw bad();
   }
   const entries = names.map(path => {
@@ -55,26 +58,31 @@ export function summarizePreview(files: Map<string, Buffer>, base: string) {
     if (path.endsWith('.html')) {
       const html = bytes.toString('utf8');
       if (!html.includes('<meta name="robots" content="noindex,nofollow"')) throw bad();
-      if (path === 'index.html' || path === '404.html') {
-        if (!html.includes('href="' + base + 'zh/"') || !html.includes('href="' + base + 'en/"')) throw bad();
-      } else {
-        const route = /^(zh|en)\/((?:[\w-]+\/)*)index\.html$/.exec(path);
-        if (!route) throw bad();
-        const lang = route[1] === 'zh' ? 'zh' : 'en';
-        const peer = (lang === 'zh' ? 'en/' : 'zh/') + route[2];
-        if (!html.includes('<html lang="' + lang + '"') || !files.has(peer + 'index.html') ||
-            !html.includes('href="' + base + peer + '"')) throw bad();
-        pages[lang]++;
+      const links = (html.match(/<a\s[^>]*>/g) ?? []).filter(link => /\shreflang="/.test(link));
+      const entry = path === 'index.html' || path === '404.html';
+      const locale = languages.find(code => path.startsWith(code + '/'));
+      if (!entry) {
+        if (!locale || !/^(?:[\w-]+\/)+index\.html$/.test(path) ||
+            !html.includes('<html lang="' + languageTags[locale] + '"')) throw bad();
+        pages[locale]++;
       }
-    } else if (/^(zh|en)\/search\.json$/.test(path)) {
-      const prefix = base + path.slice(0, 3);
+      const peers = languages.filter(lang => lang !== locale);
+      if (links.length !== peers.length) throw bad();
+      for (const peer of peers) {
+        const target = peer + (locale ? path.slice(locale.length) : '/index.html');
+        if (!files.has(target) || !links.some(link =>
+          link.includes(' hreflang="' + languageTags[peer] + '"') &&
+          link.includes(' href="' + base + target.slice(0, -'index.html'.length) + '"'))) throw bad();
+      }
+    } else if (languages.some(lang => path === lang + '/search.json')) {
+      const prefix = base + path.slice(0, -'search.json'.length);
       const rows = z.array(z.strictObject({
         name: z.string(), kind: z.string(), info: z.string(), url: z.string(),
         terms: z.string(), aliases: z.array(z.string()),
       })).safeParse(JSON.parse(bytes.toString('utf8')));
-      if (!rows.success || rows.data.some(item => !item.url.startsWith(prefix) ||
+      if (!rows.success || !rows.data.length || rows.data.some(item => !item.url.startsWith(prefix) ||
         !files.has(item.url.slice(base.length) + 'index.html'))) throw bad();
-    } else if (!/^(mark\.svg|illustrations\/[\w-]+\.svg|licenses\/[\w-]+\.txt|_astro\/[\w.-]+\.(js|css|woff2?))$/.test(path)) {
+    } else if (!/^(mark\.svg|illustrations\/[\w-]+\.svg|licenses\/[\w-]+\.txt|_astro\/[\w.-]+\.(js|css|woff2?|webp))$/.test(path)) {
       throw new ReplayError('Unexpected file in preview output.');
     }
     return [path, hash(bytes)];

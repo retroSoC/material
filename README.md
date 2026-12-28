@@ -2,13 +2,13 @@
 
 [访问中文站](https://retrosoc.github.io/material/zh/) · [English site](https://retrosoc.github.io/material/en/) · [发布与恢复](docs/pages.md) · [English](#english) · [素材库](info.md) · [数据规范](docs/data-model.md) · [参与贡献](CONTRIBUTING.md) · [版权与来源](docs/credits.md)
 
-Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英文版本。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后的增量内容见[逐批审核记录](docs/batch-log.md)。[当前发布清单](https://retrosoc.github.io/material/manifest.json)列出有效版本、记录 ID 和页面数。
+Open Silicon 汇集全球开源芯片时间线、新闻与百科，本地预览提供简体中文、台湾繁体中文和英文。原始素材保存在 [info.md](info.md)，715 条原始记录均可追溯。[首版](docs/release-candidate.md)后的增量内容见[逐批审核记录](docs/batch-log.md)。[当前发布清单](https://retrosoc.github.io/material/manifest.json)列出有效版本、记录 ID 和页面数。
 
-[新闻采集](docs/intake.md) · [双语采编与内容 PR](docs/intake-editorial.md) · [运营与恢复手册](docs/intake-operations.md) · [试点验收](docs/phase3-acceptance.md)
+[新闻采集](docs/intake.md) · [三语采编与内容 PR](docs/intake-editorial.md) · [运营与恢复手册](docs/intake-operations.md) · [试点验收](docs/phase3-acceptance.md)
 
-[开发者指南 · Developer walkthrough](docs/developer-guide.md) · [数据接口 · Datasets](docs/dataset.md) · [MCP 与双语问答 · MCP and bilingual answers](docs/knowledge.md)
+[开发者指南 · Developer walkthrough](docs/developer-guide.md) · [数据接口 · Datasets](docs/dataset.md) · [MCP 与三语问答 · MCP and trilingual answers](docs/knowledge.md)
 
-[双语专题与读者反馈 · Insights and reader feedback](docs/insights.md)
+[三语专题与读者反馈 · Insights and reader feedback](docs/insights.md)
 
 ## 浏览档案
 
@@ -29,11 +29,11 @@ Open Silicon 汇集全球开源芯片时间线、新闻与百科，提供中英�
 
 [45 批审核计划](docs/review-plan.md)覆盖首版未关联的 679 条原始记录。运行 `pnpm review:plan` 查看实时关联进度，附加批次编号可查看该批的原文行号、去重目标、疑点和本版公开记录。
 
-## 双语审核与发布
+## 三语审核与发布
 
 [订阅与数据下载](docs/data-services.md) · [编辑操作指南](docs/editorial.md) · [审核批次](editorial/batches.yaml) · [术语和别名](editorial/glossary.yaml)
 
-用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成双语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。`pnpm release:verify` 在项目子路径下复核生效版本，输出验收记录至 `.cache/release/`。普通 `pnpm build` 仍构建草稿预览。
+用 `pnpm editorial status` 查看待审稿和生效版本，用 `pnpm editorial review tt01` 生成三语对照校样。`pnpm build:public` 只从已批准并选入发布的快照生成本地发布包。`pnpm release:verify` 在项目子路径下复核生效版本，输出验收记录至 `.cache/release/`。普通 `pnpm build` 仍构建草稿预览。
 
 ## 迁移与核查
 
@@ -50,9 +50,13 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开[中文首页](http://127.0.0.1:4321/zh/)或[英文首页](http://127.0.0.1:4321/en/)。首页可切换三个项目，在新闻、时间线、项目和原始来源之间跳转。开发服务仅监听本机。
+打开[简体中文](http://127.0.0.1:4321/zh/)、[繁體中文](http://127.0.0.1:4321/zh-tw/)或[英文首页](http://127.0.0.1:4321/en/)。首页可切换三个项目，在新闻、时间线、项目和原始来源之间跳转。开发服务仅监听本机。
 
-[站点入口](http://127.0.0.1:4321/)优先使用在本浏览器中通过页头手动选择的语言。没有可用记录时，按浏览器偏好顺序选择首个中文或英文，均未匹配时进入英文站。直接打开中英文链接不会改变偏好。禁用脚本时可在入口手动选择。
+[站点入口](http://127.0.0.1:4321/)优先使用在本浏览器中通过页头手动选择的语言。没有可用记录时，按浏览器偏好顺序匹配。明确的简繁文字标签优先于地区。台湾、香港和澳门的中文偏好默认进入台湾繁中版，其余中文默认简中，均未匹配时进入英文站。直接打开指定语言的链接不会改变偏好。禁用脚本时可在入口手动选择。
+
+## 三语预览与验收
+
+参阅[台湾繁中译稿、字体与三语 v1](docs/trilingual.md)。三种语言共用事实和来源，繁中译文独立保存。此版本需要三语首发签核，未签核时可执行 `pnpm release:rehearse:trilingual --screenshots` 在隔离副本中验证。演练不授权发布。
 
 ## 检查与构建
 
@@ -72,13 +76,13 @@ pnpm preview
 
 [Feeds, search and downloads](docs/data-services.md) · [Preview the directory](http://127.0.0.1:4321/en/resources/)
 
-This repository holds a bilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). See the [launch audit](docs/release-candidate.md), [subsequent reviews](docs/batch-log.md) and [current manifest](https://retrosoc.github.io/material/manifest.json). Run `pnpm review:plan` to inspect the [review plan](docs/review-plan.md) and its progress. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
+This repository holds a trilingual open silicon archive. The original [material library](info.md) remains intact. All 715 input records have been migrated to a separate [editorial archive](data/library/). See the [audit](docs/migration-report.md) and [reproduction guide](docs/migration.md). See the [launch audit](docs/release-candidate.md), [subsequent reviews](docs/batch-log.md) and [current manifest](https://retrosoc.github.io/material/manifest.json). Run `pnpm review:plan` to inspect the [review plan](docs/review-plan.md) and its progress. Use `/` to search or share a filtered URL. Language switching keeps the selected record and filter state. The development preview includes drafts. Run `pnpm release:verify` to test the approved edition.
 
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 
 The [editorial workflow](docs/editorial.md#english-quick-reference) separates translations, human approvals and versioned local releases. Use `pnpm editorial status` to inspect the queue.
 
-The [site entry](http://127.0.0.1:4321/) remembers your last language switch in this browser. Otherwise it uses the first supported language in your browser preferences, falling back to English. Direct links keep their language without changing your preference. With scripts disabled, choose either language at the entry page.
+The [site entry](http://127.0.0.1:4321/) remembers your last language switch in this browser. Otherwise it uses the first supported language in your browser preferences, falling back to English. Direct links keep their language without changing your preference. With scripts disabled, use the three links on the entry page.
 
 Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). Only a verified main push can trigger automatic publication. See [deployment and recovery](docs/pages.md).
 

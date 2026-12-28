@@ -3,11 +3,19 @@ import { matchLanguage } from '../site/src/lib/language-preference';
 
 describe('entry language', () => {
   it('uses the first supported browser language in preference order', () => {
-    expect(matchLanguage(['ja', 'zh-TW', 'en'])).toBe('zh');
+    expect(matchLanguage(['ja', 'zh-TW', 'en'])).toBe('zh-tw');
     expect(matchLanguage(['fr', 'en-GB', 'zh-CN'])).toBe('en');
-    for (const tag of ['zh', 'ZH-hans', 'zh-Hant-HK', 'zh-CN', 'zh-SG']) {
+    for (const tag of ['zh', 'ZH-hans', 'zh-CN', 'zh-SG', 'zh-MY', 'zh-Hans-HK', 'zh-Hans-TW']) {
       expect(matchLanguage([tag])).toBe('zh');
     }
+  });
+
+  it('respects the script before the region, including mixed casing', () => {
+    for (const tag of ['zh-Hant', 'ZH-Hant-HK', 'zh-Hant-CN', 'zh-Hant-SG', 'zh-TW', 'zh-hk', 'ZH-MO']) {
+      expect(matchLanguage([tag, 'zh', 'en']), tag).toBe('zh-tw');
+    }
+    expect(matchLanguage(['zh-Hans-MO', 'zh-Hant'])).toBe('zh');
+    expect(matchLanguage(['zh_', 'fr', 'en-US', 'zh-TW'])).toBe('en');
   });
 
   it('ignores malformed or unrelated tags and defaults to English', () => {
@@ -18,7 +26,7 @@ describe('entry language', () => {
   });
 
   it('uses the single language only if the list is unavailable or empty', () => {
-    expect(matchLanguage(undefined, 'zh-Hant')).toBe('zh');
+    expect(matchLanguage(undefined, 'zh-Hant')).toBe('zh-tw');
     expect(matchLanguage([], 'zh-CN')).toBe('zh');
     expect(matchLanguage(['en'], 'zh-TW')).toBe('en');
   });

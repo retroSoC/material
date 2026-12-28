@@ -1,3 +1,4 @@
+import {bilingualContent} from '../site/src/lib/record-keys';
 import {expect,it} from 'vitest';
 import {loadArchive,validateArchive} from '../tools/archive';
 import {eventIndexes} from '../tools/dataset/files';
@@ -22,7 +23,7 @@ it('reconciles the signed v91 event set, its 71 coded events and the 12 reviewed
   expect(original.filter(i=>i.point.year==='2026')).toHaveLength(21);
   expect(base.events.filter(e=>e.on.startsWith('2026'))).toHaveLength(160);
   for(const {event,place} of original){
-    expect(documentedPlaces(record(event.id),index)).toContainEqual(place);
+    expect(bilingualContent(documentedPlaces(record(event.id),index))).toContainEqual(place);
     expect(place.sources.every(id=>base.sources.find(s=>s.id===id)?.verification==='checked')).toBe(true);
   }
   const pilots=["singapore-museum","yanqihu-tapeout","basilisk-release","openroad-ucsd","oshcamp-talks","pico-workshop","munich-submission","efcl-bari-call","croc-release","agent-ppa","hanyang-tiny-thesis","tool-opinion"];

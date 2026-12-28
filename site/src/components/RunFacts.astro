@@ -4,21 +4,21 @@ import type { runDetails } from '../lib/catalog';
 import { formatDate, href } from '../lib/i18n';
 
 const {lang,runs}=Astro.props as {lang:Language; runs:ReturnType<typeof runDetails>};
-const zh=lang==='zh';
+const zh=lang !== 'en';
 ---
 {runs.map(run =>
   <dl class="facts">
     <div>
-      <dt>{zh ? '流片批次' : 'Shuttle'}</dt>
+      <dt>{lang === 'zh-tw' ? '投片批次' : lang === 'zh' ? '流片批次' : 'Shuttle'}</dt>
       <dd><a class="run-link" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a></dd>
     </div>
     <div>
-      <dt>{run.call ? (zh?'投稿截止':'Submission deadline') : (zh ? '批次状态' : 'Run status')}</dt>
+      <dt>{run.call ? (zh?'投稿截止':'Submission deadline') : (lang === 'zh-tw' ? '批次狀態' : lang === 'zh' ? '批次状态' : 'Run status')}</dt>
       <dd class:list={{cancelled: run.status === 'cancelled'}}>{run.call ? formatDate(run.call.deadline, lang) : run.status === 'cancelled' ?
         (zh ? '已取消' : 'Cancelled') : run.status === 'submitted' ? (zh ? '已提交' : 'Submitted') : (zh ? '母批次' : 'Host')}</dd>
     </div>
     {run.host && <div><dt>{zh ? '母批次' : 'Host shuttle'}</dt><dd><a class="run-link" href={href(lang,'tapeouts/'+run.host.id)}>{run.host.name}</a></dd></div>}
-    {run.process && <div><dt>{zh ? '工艺' : 'Process'}</dt><dd>{run.process}</dd></div>}
-    {run.count !== undefined && <div><dt>{zh ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={run.id}>{run.count}</dd></div>}
+    {run.process && <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}</dt><dd>{run.process}</dd></div>}
+    {run.count !== undefined && <div><dt>{lang === 'zh-tw' ? '投稿專案' : lang === 'zh' ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={run.id}>{run.count}</dd></div>}
   </dl>
 )}

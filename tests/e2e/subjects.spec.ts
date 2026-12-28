@@ -1,3 +1,4 @@
+import { switchLanguage, languageLink } from './navigation';
 import {test,expect} from '@playwright/test';
 
 test('an entity scope survives a shared event, both stories, keyboard return and locale change',async({page})=>{
@@ -16,8 +17,8 @@ test('an entity scope survives a shared event, both stories, keyboard return and
   await stories.first().click();
   await expect(page.locator('.peer-report .report-list a')).toHaveAttribute('href',/scope=related/);
   await page.locator('.peer-report .report-list a').click();
-  await expect(page.locator('.language')).toHaveAttribute('href',/scope=related/);
-  await page.locator('.language').click();
+  await expect(languageLink(page)).toHaveAttribute('href',/scope=related/);
+  await switchLanguage(page);
   await expect(page.locator('.crumb')).toHaveAttribute('href',/scope=related#entry-basilisk-release/);
   await page.locator('.crumb').click();
   await expect(event).toBeFocused();
@@ -35,7 +36,7 @@ test('news scope, unavailable IDs, conflicting conditions and retroSoC proposal'
   await page.goto('zh/timeline/?entity=retrosoc&project=yosys');
   await expect(page.locator('.invalid-subject')).toBeVisible();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.invalid-subject')).toBeVisible();
   await page.goto('zh/news/?entity=missing-entry');
   await expect(page.locator('.invalid-subject')).toBeVisible();
@@ -58,8 +59,8 @@ test('opening the selected entry returns to the same control, year, scope and mo
     const open=page.locator('#entry-subject-link');
     await expect(open).toBeVisible();
     await open.press('Enter');
-    await expect(page.locator('.language')).toHaveAttribute('href',/at=subject-link/);
-    await page.locator('.language').click();
+    await expect(languageLink(page)).toHaveAttribute('href',/at=subject-link/);
+    await switchLanguage(page);
     await expect(page.locator('.crumb')).toHaveAttribute('href',new RegExp('en/'+section+'/\\?'+filters+'#entry-subject-link$'));
     await page.locator('.crumb').click();
     await expect(open).toBeFocused();
@@ -74,7 +75,7 @@ test('missing, invalid or repeated refinements cannot broaden a subject query',a
     await page.goto('zh/news/?entity=risc-v&scope=related&'+extra);
     await expect(page.locator('.invalid-subject')).toBeVisible();
     await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator('.invalid-subject')).toBeVisible();
     await expect(page.locator('[data-entry]:visible')).toHaveCount(0);
   }

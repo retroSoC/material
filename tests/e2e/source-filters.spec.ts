@@ -1,3 +1,4 @@
+import { switchLanguage, languageLink } from './navigation';
 import { expect, test } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -35,7 +36,7 @@ for (const lang of ['zh', 'en'] as const) {
     const query = '?grade=S&grade=C&state=unknown#' + sample.id;
     await page.goto(lang + '/sources/' + query);
     await expect(form.locator('[aria-invalid=true]')).toHaveCount(2);
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page).toHaveURL(url => url.pathname.endsWith('/' + peer + '/sources/') && url.search + url.hash === query);
     await expect(form.locator('[aria-live]')).toHaveText(peer === 'zh' ? /无效或重复/ : /invalid or repeated/i);
     await expect(page.locator(visible)).toHaveCount(0);
@@ -60,6 +61,6 @@ for (const lang of ['zh', 'en'] as const) {
     await expect(page).toHaveURL(/\/sources\/$/);
     await expect(form.locator('[aria-invalid=true]')).toHaveCount(0);
     await expect(page.locator(visible)).toHaveCount(sources.length);
-    await expect(page.locator('.language')).toHaveAttribute('href', /\/sources\/$/);
+    await expect(languageLink(page)).toHaveAttribute('href', /\/sources\/$/);
   });
 }

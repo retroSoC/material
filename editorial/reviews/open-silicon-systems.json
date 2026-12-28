@@ -1,16 +1,17 @@
 {
   "batch": "open-silicon-systems",
-  "base": 94,
+  "base": 95,
   "versions": {
     "facts": "6262e4716f309723c87a8e7dd2ba87c050137261ac52453b143c590cae1a849f",
     "zh": "1bd86fd5f8a1483e0970c1985f631944fa81fbe21531ad52487cdb1a64e1d3af",
     "en": "582e17df84bc4c2a3682596f3b1abbf0cf7f9892165f4aa48fa14452a770c46f",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "2517caa2e570035e52fbe95d7220ffbd7184914ddcc4ddef98c8931c866ad1b1"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T05:29:41.260Z",
+  "reviewedAt": "2026-12-28T09:29:26.994Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -143,5 +145,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 83–85 · 83-01 · 校样 c12afe0cdd1a。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，open-silicon-systems 校样 98dbeec99211，界面 4c8bf6aa3196。核对 47 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 20 项原始来源核验及相应身份依据。"
 }

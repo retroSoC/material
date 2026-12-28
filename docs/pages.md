@@ -1,5 +1,7 @@
 # GitHub Pages 发布与恢复
 
+> 三语包另含 `zh-tw/` 与 `zh-tw/feed.json` 两项，线上校验共 9 项。下述双语七项校验保留给历史包的手动恢复。详见[三语迁移与演练](trilingual.md)。
+
 项目站点使用 [中文首页](https://retrosoc.github.io/material/zh/) 和 [English](https://retrosoc.github.io/material/en/)。仓库 Pages 的发布源为 GitHub Actions，源站为 `https://retrosoc.github.io`，所有内容位于 `/material/`。更改域名前同时检查组织站点的域名继承和两个语言版本的规范链接。
 
 ## 从审核到上线

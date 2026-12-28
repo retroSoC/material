@@ -5,36 +5,42 @@ import { relations } from '../../site/src/lib/relations';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { archiveSchema } from '../../schemas/archive';
+import { archiveSchema, legacyArchiveSchema } from '../../schemas/archive';
+import { datasetLanguages, legacyLanguages } from '../../site/src/lib/record-keys';
 import { digest, groups, hash, slug } from '../editorial/batch';
 import { validateArchive } from '../archive';
-import { catalog, groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, type Group } from './contract';
+import { catalog, groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, legacyWikiText, type Group } from './contract';
 import { bucketPath, fingerprint } from './files';
 
 const fileInfo = z.strictObject({ bytes: z.int().positive(), sha256: hash });
 type Info = z.infer<typeof fileInfo>;
 const version = z.int().positive();
 const header = z.object({ schemaVersion: z.literal(schemaVersion), revision: version });
-const rootSchema = header.extend({
+const editionHeader = header.extend({ format: z.string().optional(), languages: z.array(z.string()).optional() });
+const rootSchema = editionHeader.extend({
   manifest: fileInfo, available: z.tuple([version]),
   superseded: z.strictObject({ first: z.literal(1), last: version, replacement: version }).nullable(),
 }).strict();
-const manifestSchema = header.extend({
+const manifestSchema = editionHeader.extend({
   updatedAt: stamp.shape.updatedAt,
   counts: z.record(groupSchema, z.int().nonnegative()), total: z.int().nonnegative(),
   contentHash: hash, files: z.record(z.string(), fileInfo),
 }).strict();
 const count = z.int().nonnegative();
-const archive = archiveSchema.extend({
+const archiveFields = {
   ...stamp.shape, totals: z.strictObject({ pages: count, entities: count, events: count, news: count }),
-  wiki: z.record(slug, wikiText), versions: z.record(slug, stamp),
-});
+  versions: z.record(slug, stamp),
+};
+const archive = archiveSchema.extend({ ...archiveFields, wiki: z.record(slug, wikiText) });
+const oldArchive = legacyArchiveSchema.extend({ ...archiveFields, wiki: z.record(slug, legacyWikiText) });
 const bucketSchema = header.extend({ records: z.record(z.string(), fileInfo) });
-const recordSchema = header.extend({
+const recordHeader = header.extend({
   group: groupSchema, record: z.unknown(), batch: stamp, contentHash: hash,
   sourceIds: z.array(slug), references: z.array(z.string()),
-  pages: z.strictObject({ zh: z.string(), en: z.string() }), wiki: wikiText.optional(),
 }).strict();
+const oldPages = z.strictObject({ zh: z.string(), en: z.string() });
+const oldRecord = recordHeader.extend({ pages: oldPages, wiki: legacyWikiText.optional() });
+const recordSchema = recordHeader.extend({ pages: oldPages.extend({ 'zh-tw': z.string() }), wiki: wikiText.optional() });
 
 // The caller supplies a trusted current revision. Never derive a filesystem path
 // from a link in the downloaded manifest, or fall back to an old snapshot.
@@ -62,6 +68,9 @@ export function openDataset(api: string, expected: number) {
   const prefix = 'editions/' + revision + '/';
   const manifest = manifestSchema.parse(read(prefix + 'manifest.json', root.manifest));
   if (manifest.revision !== revision) throw new Error('Mixed edition manifest');
+  const languages = datasetLanguages(root);
+  if (datasetLanguages(manifest) !== languages) throw Error('Mixed edition language formats');
+  const legacy = languages === legacyLanguages;
   if (groups.reduce((sum, group) => sum + manifest.counts[group], 0) !== manifest.total)
     throw new Error('Inconsistent edition total');
   function checked(path: string, info?: Info) {
@@ -75,8 +84,10 @@ export function openDataset(api: string, expected: number) {
     const path = bucketPath(key);
     if (!catalogs.has(path))
       catalogs.set(path, bucketSchema.parse(checked(path, manifest.files[path])).records);
-    const item = recordSchema.parse(checked('records/' + key + '.json', catalogs.get(path)![key]));
-    const record = archiveSchema.shape[group].element.parse(item.record);
+    const item = (legacy ? oldRecord : recordSchema).parse(
+      checked('records/' + key + '.json', catalogs.get(path)![key]),
+    ) as z.infer<typeof recordSchema>;
+    const record = (legacy ? legacyArchiveSchema : archiveSchema).shape[group].element.parse(item.record);
     if (record.id !== id || item.group !== group || item.batch.revision > revision ||
         (group === 'entities') !== !!item.wiki ||
         digest([group, record, item.wiki ?? null]) !== item.contentHash ||
@@ -98,12 +109,14 @@ export function openDataset(api: string, expected: number) {
   function snapshot() {
     const path = prefix + 'archive.json';
     if (!manifest.files[path]) throw new Error('Missing snapshot');
-    const snapshot = archive.parse(read(path, manifest.files[path]));
+    // The public language list is validated before choosing a schema. Legacy
+    // readers must never invent the missing third text or accept a mixed file.
+    const snapshot = (legacy ? oldArchive : archive).parse(read(path, manifest.files[path])) as z.infer<typeof archive>;
     const { wiki, versions, totals, updatedAt, revision: number, ...rows } = snapshot;
     if (number !== revision || updatedAt !== manifest.updatedAt)
       throw new Error('Mixed edition snapshot');
-    const data = validateArchive(rows);
-    const entries = catalog({ data, wiki });
+    const data = validateArchive(rows, legacy);
+    const entries = catalog({ data, wiki, legacy });
     if (data.sources.some((s) => s.verification !== 'checked') ||
         groups.some((g) => data[g].length !== manifest.counts[g] || data[g].some(({ id }) =>
           !Object.hasOwn(versions, id) || versions[id].revision > revision)) ||
@@ -149,5 +162,5 @@ export function openDataset(api: string, expected: number) {
     if(digest(value)!==digest({schemaVersion,revision,events:expected})) throw Error('Invalid location index');
     return expected;
   }
-  return { manifest, get, events, locations, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
+  return { languages, manifest, get, events, locations, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

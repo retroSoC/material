@@ -1,16 +1,17 @@
 {
   "batch": "european-chip-builders",
-  "base": 88,
+  "base": 89,
   "versions": {
     "facts": "42f3b57f60f1dda360af21eeca5403604032af054c2f146f7f50381e869fc2e7",
     "zh": "cb9a1c2919509090d0a54337331a7b24ec45d033b4823e1196d28018c9399195",
     "en": "222054dc7dcd6e748450ec28546878063c7e633a2dff65047b31032b6272e93d",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "d66228f9c7a8873381843026060e2a8c6b55b76b42b5d3bbee5952d31ffa4137"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "ba70ae330a85ced92549774b92cd0cc73988fece44fdf3043ffc443f0dd82d81"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-27T01:51:27.752Z",
+  "reviewedAt": "2026-12-28T09:29:27.160Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -197,5 +199,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 72–75 · 244f17759f。核对 tiny-platform 的双语原文依据、日期、范围、术语与界面。分别核验硅进度与仓库提交，单份样品不得外推整批。来源未变化，按指纹复用原审核。"
+  "reason": "经维护者授权复核三语首发，european-chip-builders 校样 453d4cd4baea，界面 4c8bf6aa3196。核对 42 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 29 项原始来源核验及相应身份依据。"
 }

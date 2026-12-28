@@ -12,7 +12,7 @@ import '../styles/tapeouts.css';
 
 interface Props { lang: Language }
 const {lang} = Astro.props;
-const zh = lang === 'zh';
+const zh = lang !== 'en';
 const rows = [...shuttles].sort((a,b) =>
   (b.dates.at(-1) ?? '').localeCompare(a.dates.at(-1) ?? '') || a.run.name.localeCompare(b.run.name));
 const unique = (values:string[]) => [...new Set(values.filter(Boolean))].sort();
@@ -28,55 +28,55 @@ const citations = unique(rows.flatMap(r=>r.sources)).map(id=>{
 const years = unique(rows.flatMap(r=>r.years)).reverse();
 const platforms = unique(rows.map(series));
 const processes = unique(rows.map(r=>r.run.process ?? ''));
-const unknown = zh?'未注明':'Unknown';
+const unknown = lang === 'zh-tw' ? '未註明' : lang === 'zh' ? '未注明' : 'Unknown';
 const fields = [
   { name:'year',label:zh?'年份':'Years', choices:years.map(y=>[y,y]) },
-  { name:'platform',label:zh?'平台':'Series', choices:platforms.map(p=>[p,p]) },
-  { name:'process',label:zh?'工艺':'Processes', choices:processes.map(p=>[p,p]) },
+  { name:'platform',label:lang === 'zh-tw' ? '平臺' : lang === 'zh' ? '平台' : 'Series', choices:platforms.map(p=>[p,p]) },
+  { name:'process',label:lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Processes', choices:processes.map(p=>[p,p]) },
 ];
 ---
 <div class="run-index">
   <header class="run-intro">
     <div>
-      <div class="folio">Open Silicon / {zh?'制造与流片':'Fabrication'}</div>
-      <h1><span>{zh?'流片批次':'Shuttle runs'}</span><span>{zh?'批次对比':'Compare runs'}</span></h1>
-      <p class="compare-intro">{zh?'投稿只反映征集结果。送制、回片和测试各有独立证据。':'Submission totals describe entries. Check manufacturing, delivery and testing separately.'}</p>
-      <p>{zh?'查找投稿时间、工艺和母批次，沿每条记录回查原始证据。':'Trace submission windows, processes and host shuttles back to the original evidence.'}</p>
+      <div class="folio">Open Silicon / {lang === 'zh-tw' ? '製造與投片' : lang === 'zh' ? '制造与流片' : 'Fabrication'}</div>
+      <h1><span>{lang === 'zh-tw' ? '投片批次' : lang === 'zh' ? '流片批次' : 'Shuttle runs'}</span><span>{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'}</span></h1>
+      <p class="compare-intro">{lang === 'zh-tw' ? '投稿只反映徵集結果。送製、回片和測試各有獨立證據。' : lang === 'zh' ? '投稿只反映征集结果。送制、回片和测试各有独立证据。' : 'Submission totals describe entries. Check manufacturing, delivery and testing separately.'}</p>
+      <p>{lang === 'zh-tw' ? '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。' : lang === 'zh' ? '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。' : 'Trace submission windows, processes and host shuttles back to the original evidence.'}</p>
     </div>
-    <a href="#compare" class="interactive outline">{zh?'批次对比':'Compare runs'} <Icon name="arrow"/></a>
+    <a href="#compare" class="interactive outline">{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'} <Icon name="arrow"/></a>
   </header>
   <OpenRuns {lang} expanded/>
   <div class="run-tabs interactive">
     <button type="button" data-run-status="" aria-pressed="true">{zh?'全部批次':'All runs'} <b>{rows.length}</b></button>
     <button type="button" data-run-status="host" aria-pressed="false">{zh?'母批次':'Hosts'} <b>{totals.statuses.host}</b></button>
-    <button type="button" data-run-status="open" aria-pressed="false">{zh?'仅投稿期内':'Open only'} <b></b></button>
+    <button type="button" data-run-status="open" aria-pressed="false">{lang === 'zh-tw' ? '僅投稿期內' : lang === 'zh' ? '仅投稿期内' : 'Open only'} <b></b></button>
   </div>
   <CompareRuns client:load {lang} rows={comparison} {citations}/>
   <form class="run-select interactive" data-pagefind-ignore>
-    <label><span class="sr-only">{zh?'查找批次':'Find a run'}</span>
-      <input name="q" type="search" placeholder={zh?'批次或母批次名称':'Run or host name'} maxlength="80"/>
+    <label><span class="sr-only">{lang === 'zh-tw' ? '查詢批次' : lang === 'zh' ? '查找批次' : 'Find a run'}</span>
+      <input name="q" type="search" placeholder={lang === 'zh-tw' ? '批次或母批次名稱' : lang === 'zh' ? '批次或母批次名称' : 'Run or host name'} maxlength="80"/>
     </label>
     {fields.map(({name,label,choices})=><label><span class="sr-only">{label}</span><select {name}>
       <option value="">{zh?'全部'+label:label==='Series'?'All series':'All '+label.toLowerCase()}</option>
       {choices.map(([value,text])=><option {value}>{text}</option>)}
       <option value="unknown">{unknown}</option>
-      {name==='process'&&<option value="host">{zh?'不适用':'N/A'}</option>}
+      {name==='process'&&<option value="host">{lang === 'zh-tw' ? '不適用' : lang === 'zh' ? '不适用' : 'N/A'}</option>}
     </select></label>)}
-    <label><span class="sr-only">{zh?'状态':'Status'}</span><select name="status">
-      <option value="">{zh?'全部状态':'All statuses'}</option>
+    <label><span class="sr-only">{lang === 'zh-tw' ? '狀態' : lang === 'zh' ? '状态' : 'Status'}</span><select name="status">
+      <option value="">{lang === 'zh-tw' ? '全部狀態' : lang === 'zh' ? '全部状态' : 'All statuses'}</option>
       {(['open','upcoming','closed','submitted','cancelled','host'] as const).map(s=><option value={s}>{runLabels[s][lang]}</option>)}
     </select></label>
     <button type="reset">{zh?'重置':'Reset'}</button>
   </form>
   <div class="run-result">
-    <span aria-live="polite" data-run-count>{zh?'共 '+rows.length+' 条记录':rows.length+' records'}</span>
+    <span aria-live="polite" data-run-count>{zh?'共 '+rows.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):rows.length+' records'}</span>
     <span>{zh?'按最近批次日期排序':'Latest run dates first'}</span>
   </div>
   <div class="run-list">
     <div class="run-grid run-cols" aria-hidden="true">
-      <span>{zh?'批次':'Run'}</span><span>{zh?'状态':'Status'}</span><span>{zh?'母批次':'Host'}</span>
-      <span>{zh?'工艺':'Process'}</span><span>{zh?'最近日期':'Latest date'}</span><span>{zh?'投稿数':'Submissions'}</span>
-      <span>{zh?'对比':'Compare'}</span>
+      <span>{zh?'批次':'Run'}</span><span>{lang === 'zh-tw' ? '狀態' : lang === 'zh' ? '状态' : 'Status'}</span><span>{zh?'母批次':'Host'}</span>
+      <span>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}</span><span>{zh?'最近日期':'Latest date'}</span><span>{lang === 'zh-tw' ? '投稿數' : lang === 'zh' ? '投稿数' : 'Submissions'}</span>
+      <span>{lang === 'zh-tw' ? '比較' : lang === 'zh' ? '对比' : 'Compare'}</span>
     </div>
     {rows.map(row=>{
       const {run,host,metric,dates,years}=row;
@@ -87,23 +87,23 @@ const fields = [
         <strong>{run.name}</strong>
         <RunStatus {run} {lang}/>
         <span><small>{zh?'母批次':'Host'}</small>{host?.name ?? (run.status==='host'?'—':unknown)}</span>
-        <span><small>{zh?'工艺':'Process'}</small>{processLabel(row,lang)}</span>
+        <span><small>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}</small>{processLabel(row,lang)}</span>
         <span><small>{zh?'最近日期':'Latest date'}</small>{date?<time datetime={date}>{date}</time>:'—'}</span>
-        <span><small>{zh?'投稿数':'Submissions'}</small>{metric?.value ?? (run.status==='submitted'?unknown:'—')}</span>
+        <span><small>{lang === 'zh-tw' ? '投稿數' : lang === 'zh' ? '投稿数' : 'Submissions'}</small>{metric?.value ?? (run.status==='submitted'?unknown:'—')}</span>
         <Icon name="arrow" size={16}/>
       </a>
         <label class="interactive"><input type="checkbox" data-compare-run={run.id}
-          aria-label={(zh?'对比 ':'Compare ')+run.name}/></label>
+          aria-label={(lang === 'zh-tw' ? '比較 ' : lang === 'zh' ? '对比 ' : 'Compare ')+run.name}/></label>
       </div>
     })}
   </div>
-  <p class="run-empty" hidden>{zh?'未找到对应批次。':'No runs match these filters.'} <button type="button">{zh?'清除筛选':'Clear filters'}</button></p>
+  <p class="run-empty" hidden>{lang === 'zh-tw' ? '未找到對應批次。' : lang === 'zh' ? '未找到对应批次。' : 'No runs match these filters.'} <button type="button">{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清除筛选' : 'Clear filters'}</button></p>
   <dl class="run-stats">
-    {[[zh?'全部记录':'All records',totals.records],[zh?'母批次':'Hosts',totals.statuses.host],
+    {[[lang === 'zh-tw' ? '全部紀錄' : lang === 'zh' ? '全部记录' : 'All records',totals.records],[zh?'母批次':'Hosts',totals.statuses.host],
       [zh?'已提交批次':'Submitted runs',totals.statuses.submitted],
-      [zh?'投稿项目合计':'Total submissions',totals.submissions?.toLocaleString('en-US') ?? '—']].map(([label,value])=>
+      [lang === 'zh-tw' ? '投稿專案合計' : lang === 'zh' ? '投稿项目合计' : 'Total submissions',totals.submissions?.toLocaleString('en-US') ?? '—']].map(([label,value])=>
         <div><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
-  <p class="count-note">{zh?'投稿总数按有记录的 '+totals.measured+' 个批次汇总。母批次不重复计数，已提交不代表已制成。':
+  <p class="count-note">{zh?(lang === 'zh-tw' ? '投稿總數按有紀錄的 ' : '投稿总数按有记录的 ')+totals.measured+(lang === 'zh-tw' ? ' 個批次彙總。母批次不重複計數，已提交不代表已製成。' : ' 个批次汇总。母批次不重复计数，已提交不代表已制成。'):
     'Submissions across '+totals.measured+' measured runs. Hosts add no extra submissions. Submission does not confirm fabrication.'}</p>
 </div>

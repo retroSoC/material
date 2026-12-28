@@ -1,16 +1,17 @@
 {
   "batch": "campus-silicon",
-  "base": 92,
+  "base": 94,
   "versions": {
     "facts": "72949521eb204c79533d2f5e71e1875cba701a717c32f93199917790d9b2610d",
     "zh": "1487a9a6ea14113c05072da154b8a0d2de6ad162f7c226e3150a702262afa80b",
     "en": "5752b7dcd9923d927f15baa734b0358d1eda7c460e934110f910c959f540d711",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "0851578034df0a7c291dce7dc202d4557e73dc1352a2097fb71be30d7dcfc6cf"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:18.490Z",
+  "reviewedAt": "2026-12-28T09:29:26.871Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -209,5 +211,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-01、81-04、82-02 · 校样 3196b36f29f9。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，campus-silicon 校样 0de95c9a8d94，界面 4c8bf6aa3196。核对 66 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 31 项原始来源核验及相应身份依据。"
 }

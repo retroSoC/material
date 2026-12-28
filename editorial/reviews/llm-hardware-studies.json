@@ -1,16 +1,17 @@
 {
   "batch": "llm-hardware-studies",
-  "base": 88,
+  "base": 94,
   "versions": {
     "facts": "4e080b3465ac04b88a4634aee4c32532fefcc0b2888600e4c749bdc6c517a95a",
     "zh": "e1d9b132f6a0946650443a27cbdd7335f0a617b45c16e7a44c2ff1316b6022ef",
     "en": "7aefc705fe9ecd93fbc982227115fdc075c48289a7d1c74ed354bee1c9b1a725",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "6c0edcdcd487a6aca240aa27f7a71b4b8b730bc1027d3e0e8ceddfebe8e9f2c8"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:18.672Z",
+  "reviewedAt": "2026-12-28T09:29:26.944Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -155,5 +157,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-01、82-01、82-02、82-07、82-09 · 校样 4fe3781d82dd。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，llm-hardware-studies 校样 a0805850e387，界面 4c8bf6aa3196。核对 56 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 22 项原始来源核验及相应身份依据。"
 }

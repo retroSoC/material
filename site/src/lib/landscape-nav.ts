@@ -1,3 +1,4 @@
+import { updateLanguageLinks } from './language-preference';
 import { bindFunctions,roleParams } from './functions';
 import { retainSelection } from './selections';
 import type { Language } from '../../../schemas/archive';
@@ -16,14 +17,13 @@ export function landscapeParams(input: URLSearchParams) {
   return query;
 }
 
-export function landscapeLinks(lang: Language, peer: string) {
+export function landscapeLinks(lang: Language) {
   const page = document.querySelector<HTMLElement>('.landscape');
   const current = new URL(location.href);
   const returning = current.searchParams.get('from') === 'landscape' && document.querySelector('.detail');
   if (!page && !returning) return false;
   const selected = landscapeParams(current.searchParams);
   const anchor = current.searchParams.get('at');
-  const translated = new URL(peer);
   if (returning) {
     const back = returning.querySelector<HTMLAnchorElement>('.crumb')!;
     const target = new URL(href(lang, 'landscape'), location.href);
@@ -34,7 +34,7 @@ export function landscapeLinks(lang: Language, peer: string) {
     }
     selected.set('from','landscape');
     back.href = target.href;
-    back.querySelector('span')!.textContent = (lang === 'zh' ? '返回' : 'Back to ') + nav.landscape[lang];
+    back.querySelector('span')!.textContent = (lang !== 'en' ? '返回' : 'Back to ') + nav.landscape[lang];
   }
   if (page) {
     const query = new URLSearchParams(selected);
@@ -45,9 +45,7 @@ export function landscapeLinks(lang: Language, peer: string) {
       link.href = target.href;
     }
   }
-  translated.search = selected.toString();
-  translated.hash = current.hash;
-  document.querySelector<HTMLAnchorElement>('.language')!.href = translated.href;
+  updateLanguageLinks(selected.toString(), current.hash);
   return true;
 }
 
@@ -94,7 +92,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
       option.parentElement!.querySelector('small')!.textContent = String(
         matching.filter(({meta}) => !option.value || meta.topics.includes(option.value)).length);
     }
-    count.textContent = lang === 'zh' ? total + ' 个项目' : total + (total === 1 ? ' project' : ' projects');
+    count.textContent = lang !== 'en' ? total + (lang === 'zh-tw' ? ' 個專案' : ' 个项目') : total + (total === 1 ? ' project' : ' projects');
     empty.hidden = !!total;
     grid.hidden = !total;
     if (update) {
@@ -111,7 +109,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     const kits=form.querySelector<HTMLSelectElement>('[name=pdk]')!;
     const pdk=query.get('pdk');
     if(pdk && ![...kits.options].some(option=>option.value===pdk))
-      kits.add(new Option(lang==='zh'?'不可用的工艺套件':'Unavailable PDK',pdk));
+      kits.add(new Option(lang!=='en'?(lang === 'zh-tw' ? '不可用的製程套件' : '不可用的工艺套件'):'Unavailable PDK',pdk));
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
       if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.name==='role'?value.split(',').includes(field.value):field.value === value;

@@ -585,11 +585,15 @@
         },
         "en": {
           "$ref": "#/$defs/__schema2"
+        },
+        "zh-tw": {
+          "$ref": "#/$defs/__schema2"
         }
       },
       "required": [
         "zh",
-        "en"
+        "en",
+        "zh-tw"
       ],
       "additionalProperties": false
     },

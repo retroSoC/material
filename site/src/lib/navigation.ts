@@ -6,28 +6,27 @@ import { selection } from './selections';
 import { setupLandscape, landscapeLinks, landscapeParams } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
-import { href, nav } from './i18n';
-import { rememberLanguage } from './language-preference';
-import type { Language } from '../../../schemas/archive';
+import { href, languageFromTag, nav } from './i18n';
+import { rememberLanguage, updateLanguageLinks } from './language-preference';
 
-const lang = document.documentElement.lang as Language;
-const zh = lang === 'zh';
+const lang = languageFromTag(document.documentElement.lang);
+const zh = lang !== 'en';
 const view = document.querySelector<HTMLElement>('.browse');
 const form = view?.querySelector<HTMLFormElement>('.filter-panel');
-const language = document.querySelector<HTMLAnchorElement>('.language')!;
-const peer = language.href;
-// Keep the existing link (including its filters and fragment) in charge of navigation.
-language.addEventListener('click', event => {
-  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  rememberLanguage(language.hreflang);
-});
+// Preserve native navigation, including the target URL and modifier keys.
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    rememberLanguage(link.dataset.lang ?? '');
+  });
+}
 const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 
 function linkContext() {
   if (document.querySelector('.source-filters')) return;
-  if (atlasLinks(lang, peer)) return;
-  if (landscapeLinks(lang, peer)) return;
+  if (atlasLinks(lang)) return;
+  if (landscapeLinks(lang)) return;
   const { searchParams, hash } = new URL(location.href);
   if (document.querySelector('.run-index, .run-detail')) {
     const params = runParams(searchParams);
@@ -46,15 +45,12 @@ function linkContext() {
       const full = ids.length >= 3;
       if (!included && !full) ids.push(id);
       target.searchParams.set('compare',ids.join(','));
-      add.textContent = included ? (zh?'查看批次对比':'View comparison') :
-        full ? (zh?'已选 3 个批次，前往调整':'Three selected · edit comparison') :
-        (zh?'加入批次对比':'Add to comparison');
+      add.textContent = included ? (lang === 'zh-tw' ? '檢視批次比較' : lang === 'zh' ? '查看批次对比' : 'View comparison') :
+        full ? (lang === 'zh-tw' ? '已選 3 個批次，前往調整' : lang === 'zh' ? '已选 3 个批次，前往调整' : 'Three selected · edit comparison') :
+        (lang === 'zh-tw' ? '加入批次比較' : lang === 'zh' ? '加入批次对比' : 'Add to comparison');
       add.href = target.href;
     }
-    const translated = new URL(peer);
-    translated.search = detail && original ? context.toString() : params.toString();
-    translated.hash = hash;
-    language.href = translated.href;
+    updateLanguageLinks((detail && original ? context : params).toString(), hash);
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.run-detail .crumb, .run-detail .run-link')) {
       const target = new URL(link.href);
       if (link === add || target.origin !== location.origin) continue;
@@ -66,13 +62,12 @@ function linkContext() {
     return;
   }
   if (document.querySelector('#following') && searchParams.size) {
-    const next=new URL(peer);
+    const next = new URLSearchParams();
     // A malformed or repeated condition must stay invalid across translation.
     for (const [key,value] of searchParams)
-      if (['project','topic','entity','scope','uses','region','placeRole'].includes(key)) next.searchParams.append(key,value);
-      else next.searchParams.set('invalid','1');
-    next.hash='following';
-    language.href=next.href;
+      if (['project','topic','entity','scope','uses','region','placeRole'].includes(key)) next.append(key,value);
+      else next.set('invalid','1');
+    updateLanguageLinks(next.toString(),'following');
     return;
   }
   const query = listParams(searchParams);
@@ -102,11 +97,9 @@ function linkContext() {
     back.href = target.href;
     back.querySelector('span')!.textContent = (zh ? '返回' : 'Back to ') + nav[from][lang];
   }
-  const translated = new URL(peer);
-  translated.search = query.toString();
-  if (searchParams.has('feature')) translated.searchParams.set('feature', searchParams.get('feature')!);
-  translated.hash = hash;
-  language.href = translated.href;
+  const translated = new URLSearchParams(query);
+  if (searchParams.has('feature')) translated.set('feature', searchParams.get('feature')!);
+  updateLanguageLinks(translated.toString(), hash);
   if (!view && !retain) return;
   const area = view ?? details!;
   // This control sits outside any individual row, including in event view.
@@ -252,7 +245,7 @@ if (view && form) {
       const total=Number(selected?.dataset.total ?? entries.length);
       const marked=Number(selected?.dataset.marked ?? bars.reduce((n,b)=>n+Number(b.dataset.marked),0));
       view!.querySelector('[data-year-description]')!.textContent=zh?
-        total+' 条事件 · '+marked+' 个里程碑':total+' events · '+marked+' milestones';
+        total+(lang === 'zh-tw' ? ' 筆事件 · ' : ' 条事件 · ')+marked+(lang === 'zh-tw' ? ' 個里程碑' : ' 个里程碑'):total+' events · '+marked+' milestones';
     }
     const oldest = params.get('order') === 'oldest';
     let count = 0;
@@ -296,7 +289,7 @@ if (view && form) {
     empty.hidden = grouped ? !view!.querySelector<HTMLElement>('.coverage')!.hidden : !!count;
     results.hidden = grouped || !count;
     form!.querySelector('[data-count]')!.textContent = summary ?? (zh
-      ? '共 ' + count + ' 条记录'
+      ? '共 ' + count + (lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录')
       : count + (count === 1 ? ' result' : ' results'));
     form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view' && key !== 'trail');
     const chips = form!.querySelector<HTMLElement>('.active-filters')!;
@@ -314,7 +307,7 @@ if (view && form) {
           ? input.selectedOptions[0].text
           : input.parentElement!.textContent!.trim();
       chip.textContent = text;
-      chip.setAttribute('aria-label', (zh ? '移除筛选条件 ' : 'Remove filter ') + text);
+      chip.setAttribute('aria-label', (lang === 'zh-tw' ? '移除篩選條件 ' : lang === 'zh' ? '移除筛选条件 ' : 'Remove filter ') + text);
       chip.onclick = () => {
         if (input===picker) { entityMode=false; invalid=false; }
         if (input instanceof HTMLSelectElement) input.value = '';
@@ -365,7 +358,7 @@ if (view && form) {
       const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
       if(el instanceof HTMLSelectElement && ['placeRole','geo','region','year','topic'].includes(el.name) &&
          value && ![...el.options].some(o=>o.value===value)) {
-        el.add(new Option((zh?'无匹配条件':'Unavailable')+' · '+value,value));
+        el.add(new Option((lang === 'zh-tw' ? '無匹配條件' : lang === 'zh' ? '无匹配条件' : 'Unavailable')+' · '+value,value));
       }
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
         el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== alternate ? '' : value);
@@ -440,13 +433,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
     const address = shareAddress();
     try {
       await navigator.clipboard.writeText(address);
-      label.textContent = zh ? '已复制' : 'Copied';
+      label.textContent = lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        label.textContent = zh ? '复制链接' : 'Copy link';
+        label.textContent = lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link';
       }, 2000);
     } catch {
-      window.prompt(zh ? '复制以下链接' : 'Copy this link', address);
+      window.prompt(lang === 'zh-tw' ? '複製以下連結' : lang === 'zh' ? '复制以下链接' : 'Copy this link', address);
     }
   });
 });

@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { expect, test, type Page } from '@playwright/test';
 
 async function chooseTechnology(page:Page,id:string) {
@@ -28,7 +29,7 @@ test('follow confirmed tool links, intersect an ISA, share and return',async({pa
   await expect(visible).toHaveCount(1);
   await expect(visible).toContainText('Basilisk');
   await page.reload();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(visible).toHaveAttribute('data-case','basilisk-release');
   await visible.locator('a[href*="/events/"]').click();
   await page.locator('.crumb').click();
@@ -71,7 +72,7 @@ test('compare a child and host once, keep directory filters and edit with keyboa
   await page.locator('[data-add-run]').click();
   await expect(page.locator('.compare-total')).toContainText('317');
   await expect(picker).toBeDisabled();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('.run-select input')).toHaveValue('TT02');
   await page.getByRole('button',{name:'Remove Google MPW7'}).press('Enter');
   await expect(picker).toBeFocused();
@@ -86,7 +87,7 @@ test('replicate a comparison across browsers, preserve unknowns and stage eviden
   }));
   await page.goto('zh/tapeouts/?compare=tt01,tt02,ecos-55-first');
   await expect(page.locator('.compare-total')).toContainText('317');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.reload();
   await page.locator('#compare [data-share]').click();
   await expect(page.locator('html')).toHaveAttribute('data-copied',page.url());

@@ -1,4 +1,5 @@
-import { navigate } from './navigation';
+import { languageTags } from '../../site/src/lib/i18n';
+import { navigate, switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -6,8 +7,8 @@ test('the statistics tables reconcile to the archive and lead to their records',
   const archive = loadArchive();
   await page.goto('zh/');
   await navigate(page, 'statistics');
-  for (const lang of ['zh','en']) {
-    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+  for (const lang of ['zh','en'] as const) {
+    await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
     await expect(page.locator('[data-stat=events]')).toHaveText(String(archive.events.length));
     const years = await page.locator('[data-stat-year]').evaluateAll(rows =>
       rows.map(row=>[...row.querySelectorAll('td')].map(td=>Number(td.textContent))));
@@ -36,6 +37,6 @@ test('the statistics tables reconcile to the archive and lead to their records',
     await page.locator('[data-stat-grade=S] .stat-item').first().click();
     await expect(page.locator('li:target .source-link')).toBeVisible();
     await page.goto(lang+'/statistics/');
-    await page.locator('.language').click();
+    await switchLanguage(page);
   }
 });

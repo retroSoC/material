@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { history, issue } from '../../tools/editorial/history';
+import { candidates } from '../../tools/editorial/review';
+import { fixture } from '../editorial-fixture';
 import { bounds, classify, renderDigest, selectEntries } from '../../tools/intake/digest';
 
 const log = history('.').slice(0, 64);
@@ -41,10 +43,29 @@ it('separates publication dates from late additions and respects withdrawal of t
 }, 60000);
 it('gives Blit a bounded, traceable bilingual shortlist', () => {
   const brief = selectEntries(log, 64, 'blit', '2026-12-31');
+  expect(() => renderDigest(brief, 'zh-tw')).toThrow('No reviewed Taiwan translation');
   for (const lang of ['zh', 'en'] as const) {
     const text = renderDigest(brief, lang);
     expect(text.match(/### /g)).toHaveLength(5);
     expect(text).toContain(brief.history);
     expect(text).toContain('https://');
+  }
+}, 30000);
+
+it('renders Taiwan digests only from a reviewed trilingual batch', () => {
+  const f = fixture();
+  try {
+    f.decide('tt01');
+    const entry = issue(undefined, candidates(f.root, f.state(), ['tt01'], 'Isolated digest fixture'));
+    const selection = selectEntries([entry], 1, 'year', '2022-12-31');
+    const digest = renderDigest(selection, 'zh-tw');
+    expect(digest).toContain('開源晶片年度回顧');
+    expect(digest).toContain('本機草稿，尚未發布');
+    expect(digest).toContain('/zh-tw/news/tt01-on-mpw7/');
+    expect(digest).toContain(selection.news[0].summary['zh-tw']);
+    expect(digest).not.toContain('undefined');
+    expect(renderDigest(selectEntries([entry], 1, 'blit', '2022-09-30'), 'zh-tw')).toContain('選題依據');
+  } finally {
+    f.cleanup();
   }
 }, 30000);

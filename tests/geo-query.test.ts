@@ -1,3 +1,4 @@
+import {bilingualContent} from '../site/src/lib/record-keys';
 import {describe,it,expect} from 'vitest';
 import {loadArchive} from '../tools/archive';
 import {history,replay} from '../tools/editorial/history';
@@ -27,7 +28,7 @@ describe('second geography pass and role-specific queries',()=>{
     expect(new Set(rows.map(row=>row.id))).toEqual(new Set(prev.events.map(e=>e.id)));
     const old=placeIndex(prev);
     for(const e of prev.events){
-      if(geography(e,old).geo==='located') expect(get(e.id)).toEqual(e);
+      if(geography(e,old).geo==='located') expect(bilingualContent(get(e.id))).toEqual(e);
       else {
         const {placeReview,location,placeLinks,...original}=e;
         expect(get(e.id)).toMatchObject(original);

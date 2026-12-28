@@ -1,3 +1,6 @@
+import { languageTags } from '../../site/src/lib/i18n';
+import { languages } from '../../schemas/archive';
+import { switchLanguage } from './navigation';
 import { test, expect, type Page } from '@playwright/test';
 import { evidencePin, type Issue } from '../../site/src/lib/insights';
 import { parseCorrection, triage } from '../../site/src/lib/correction';
@@ -66,7 +69,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.decide('yanqihu');
     const first = candidates(f.root, f.state(), ['tt01', 'yanqihu'], 'Fixture release');
     await materialize(f.root, first);
-    expect(manifest().pages.length).toBe(40);
+    expect(manifest().pages.length).toBe(60);
     expect(manifest().records).not.toContain('retrosoc');
     expect(existsSync(file('illustrations/retrosoc.svg'))).toBe(false);
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
@@ -80,7 +83,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       'Fixture approval note',
       '1889856202001273007',
       'retrosoc-plan',
-      '本地双语预览',
+      '本地双语预览','本地三语预览','本地三語預覽','Local trilingual preview',
       'Local bilingual preview',
     ]) {
       expect(visible.includes(marker), marker).toBe(false);
@@ -204,7 +207,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await page.locator('#correction form button').click();
     await expect(page.locator('#correct-result textarea')).toHaveValue(/tt01-opens · v2/);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
-    expect(manifest().pages.length).toBe(48);
+    expect(manifest().pages.length).toBe(72);
     for (const lang of ['zh', 'en']) {
       expect(
         (await browserSearch(page, lang, sentinel)).some((path) => path.endsWith('/news/retrosoc-tt10/')),
@@ -231,7 +234,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       editor: 'Fixture editor',
       reason: 'Source retracted',
     });
-    expect(manifest().pages.length).toBe(28);
+    expect(manifest().pages.length).toBe(42);
     expect(manifest().revision).toBe(3);
     await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
     await expect(page.locator('.ask-feedback')).toContainText('无法核实');
@@ -348,7 +351,7 @@ test('published search, subscription scopes and language links agree on the proj
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'languages', { value: ['ja', 'zh-TW', 'en'] });
     });
-    await verifyLanguageEntry(page, host + '/', 'zh');
+    await verifyLanguageEntry(page, host + '/', 'zh-tw');
     const { site } = siteAddress();
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
     const documents = files
@@ -363,7 +366,7 @@ test('published search, subscription scopes and language links agree on the proj
       });
     }, documents);
     expect(errors).toEqual([]);
-    for (const lang of ['zh', 'en']) {
+    for (const lang of languages) {
       for (const [query, id] of [
         ['香山', 'xiangshan'],
         ['XiangShan', 'xiangshan'],
@@ -380,8 +383,8 @@ test('published search, subscription scopes and language links agree on the proj
       }
       await page.goto(host + '/' + lang + '/resources/');
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + lang + '/resources/');
-      for (const peer of ['zh', 'en']) {
-        await expect(page.locator('link[hreflang="' + peer + '"]')).toHaveAttribute(
+      for (const peer of languages) {
+        await expect(page.locator('link[hreflang="' + languageTags[peer] + '"]')).toHaveAttribute(
           'href',
           site + peer + '/resources/',
         );
@@ -410,7 +413,7 @@ test('published search, subscription scopes and language links agree on the proj
       const prompt=page.locator('#ask-query');
       await expect(prompt).toBeFocused();
       expect(requests.some(u=>u.includes('/api/v1/'))).toBe(false);
-      await prompt.fill(lang==='zh'?'TT01 有多少个投稿项目？':'How many projects were submitted to TT01?');
+      await prompt.fill(lang==='zh-tw'?'TT01 有多少件投稿？':lang==='zh'?'TT01 有多少个投稿项目？':'How many projects were submitted to TT01?');
       await prompt.press('Enter');
       const answer=page.locator('[data-claim=tt01-projects]');
       await expect(answer).toContainText('152');
@@ -419,7 +422,7 @@ test('published search, subscription scopes and language links agree on the proj
       const subscription=page.locator('#answer-body [data-action=preview][href*="topic=fabrication"]');
       const target='/resources/?project=tiny-tapeout&topic=fabrication#following';
       await expect(subscription).toHaveAttribute('href',base+'/'+lang+target);
-      await page.locator('#answer-language').click();
+      await page.locator('#answer-language').selectOption(lang==='zh'?'en':'zh');
       await expect(answer.locator('.answer-target')).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+'/tapeouts/tt01/');
       await expect(subscription).toHaveAttribute('href',base+'/'+(lang==='zh'?'en':'zh')+target);
       await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
@@ -435,7 +438,7 @@ test('published search, subscription scopes and language links agree on the proj
       await page.route(host+'/api/v1/editions.json',r=>r.abort());
       await prompt.fill('When did TT01 close?');
       await prompt.press('Enter');
-      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh'?'无法核实':'Cannot verify');
+      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh-tw'?'無法核實':lang==='zh'?'无法核实':'Cannot verify');
       await expect(page.locator('#answer-body a')).toHaveCount(0);
       await page.unroute(host+'/api/v1/editions.json');
       await page.locator('#search-mode').click();
@@ -454,7 +457,7 @@ test('a submitted correction needs editorial review and yields one bilingual upd
   try {
     const data = f.snapshot('tt01').data;
     const original = data.sources.find((s) => s.id === 'tt01-report')!;
-    const pair = { zh:'示例专题', en:'Fixture perspective' };
+    const pair = { zh:'示例专题', 'zh-tw':'範例專題', en:'Fixture perspective' };
     const issue: Issue = {
       id:'fixture', period:'year', until:'2022-12-31', title:pair, intro:pair,
       sections:[{event:'tt01-opens', sources:[original.id], heading:pair, body:pair}], pin:'',
@@ -494,7 +497,7 @@ test('a submitted correction needs editorial review and yields one bilingual upd
     expect(read(join(out,'api/v1/archive.json'))).not.toContain(proposed);
     f.decide('tt01');
     await materialize(f.root,candidates(f.root,f.state(),['tt01'],'Editor checked replacement'));
-    for (const lang of ['zh','en']) {
+    for (const lang of languages) {
       expect(existsSync(join(out,lang,'insights/fixture/index.html'))).toBe(false);
       expect(read(join(out,lang,'index.html'))).not.toContain('class="insight-launch"');
       expect(read(join(out,lang,'sitemap.xml'))).not.toContain('insights/fixture');
@@ -505,14 +508,14 @@ test('a submitted correction needs editorial review and yields one bilingual upd
     await page.click('#watch-changes');
     await expect(page.locator('#watch-items li')).toHaveCount(1);
     await expect(page.locator('#watch-items')).toContainText('Updated');
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator('#watch-summary')).toContainText('1 条变更');
     await expect(page.locator('#watch-items li')).toHaveCount(1);
     await page.locator('.watch-review').click();
     await expect(page.locator('#correct-original')).toHaveAttribute('href',proposed);
     await page.goto(host + '/zh/resources/');
     await page.click('#watch-read');
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator('#watch-summary')).toContainText('0 changes');
   } finally { f.cleanup(); }
 });

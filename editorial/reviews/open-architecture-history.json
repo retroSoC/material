@@ -1,16 +1,17 @@
 {
   "batch": "open-architecture-history",
-  "base": 94,
+  "base": 95,
   "versions": {
     "facts": "995d092b96eed5abe5281b81a12bed30ecf5583a44ba5dfe5d1366c78cc8a87b",
     "zh": "95310931151f30b9fe581a9b1510c1ba2b49e241a246981e1b30a39aef25200b",
     "en": "e8cb058e82ada13bc37c25ea6147ad6e46eb547776e497696c192ae81bcae7af",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "44ef8f23154fcbd5b72984839194f812f39f0065cadcfd320a910c6914ca5c63"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T05:29:42.639Z",
+  "reviewedAt": "2026-12-28T09:29:27.931Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -179,5 +181,5 @@
       "identityEvidence": "https://x.com/WGOV"
     }
   ],
-  "reason": "受托复核 83–85 · 83-01、83-02、83-04 · 校样 41462cc802af。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "经维护者授权复核三语首发，open-architecture-history 校样 5b7143f5ae79，界面 4c8bf6aa3196。核对 57 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 26 项原始来源核验及相应身份依据。"
 }

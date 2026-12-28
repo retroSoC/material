@@ -1,6 +1,7 @@
 import { locationRows } from '../../site/src/lib/places';
 import { subjectRows } from '../../site/src/lib/subject-file';
-import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
+import { profilesFor } from '../../site/src/lib/profiles';
+import { legacyLanguages } from '../../site/src/lib/record-keys';
 import { relations } from '../../site/src/lib/relations';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { groups } from '../editorial/batch';
 import { stamps } from '../editorial/distribution';
 import type { Entry } from '../editorial/history';
 import { keyOf } from './contract';
-import { eventIndexes } from './files';
+import { configurationRows, eventIndexes } from './files';
 import { openDataset } from './reader';
 import type { Replay } from './replay';
 
@@ -19,6 +20,7 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   const { revision, contentHash, counts, changes } = reports.at(-1)!;
   const api = join(out, 'api/v1');
   const reader = openDataset(api, revision);
+  assert.deepEqual(reader.languages, edition.legacy ? legacyLanguages : languages);
   const paths = new Set(pages);
   const versions = stamps(edition, log);
   assert.equal(reader.manifest.total, current.size);
@@ -34,7 +36,7 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   assert(reader.manifest.files['editions/'+revision+'/kits.json'], 'Missing configuration index');
   if(revision>=95) assert.deepEqual(reader.locations(),locationRows(edition.data));
   assert.deepEqual(reader.subjects(),subjectRows(edition.data,revision,profilesFor(edition.data,profiles).byEntity));
-  assert.deepEqual(reader.configurationIndex(),kitIndex(edition.data,profiles));
+  assert.deepEqual(reader.configurationIndex(),configurationRows(edition,profiles));
   if (revision > 1)
     assert.deepEqual(reader.changes(), { schemaVersion: 1, revision, from: revision - 1, ...changes });
   for (const group of groups) {
@@ -46,7 +48,7 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
       assert.deepEqual(item.wiki, group === 'entities' ? edition.wiki[row.id] : undefined, key);
       assert.equal(item.contentHash, current.get(key)!.contentHash, key);
       assert.deepEqual(item.references, current.get(key)!.references, key);
-      for (const lang of languages) assert(paths.has(item.pages[lang]), item.pages[lang]);
+      for (const lang of reader.languages) assert(paths.has(item.pages[lang]), item.pages[lang]);
     }
   }
   for (const [file, ids] of eventIndexes(edition.data)) {

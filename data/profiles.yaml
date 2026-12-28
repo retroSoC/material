@@ -13,50 +13,54 @@ kits:
   - id: sky130
     process: SKY130
     variants: sky130A / sky130B
-    steward: {zh: "Google 与 SkyWater 联合发布，当前维护分工未核实。", en: "Google and SkyWater collaborated on the release. Current maintenance roles are unconfirmed."}
+    steward: {zh: "Google 与 SkyWater 联合发布，当前维护分工未核实。", "zh-tw":"Google 與 SkyWater 聯合釋出，目前維護分工未核實。", en: "Google and SkyWater collaborated on the release. Current maintenance roles are unconfirmed."}
     scope:
       zh: "公开套件仍标记为实验性预览。A 为默认变体，B 增加阻变存储层。未注明变体的批次只按工艺族列出。"
+      zh-tw: "公開套件仍標示為實驗性預覽版。A 是預設版本，B 增加了電阻式記憶體層。僅列出製程系列的批次，無法判斷實際採用哪個版本。"
       en: "The public kit is an experimental preview. A is the default and B adds a ReRAM layer. A family label alone does not identify a run’s variant."
     sources: [sky-preview, openlane-pdk-guide]
     tools:
-      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档列出 A 和 B 两种配置。", en: "OpenLane 2 documents configurations for both A and B."}}
+      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档列出 A 和 B 两种配置。", "zh-tw":"OpenLane 2 文件列出 A 和 B 兩種配置。", en: "OpenLane 2 documents configurations for both A and B."}}
     design: dtu-soc
     evidence: dtu-course-slides
   - id: gf180mcu
     process: GF180MCU D
     variants: gf180mcuA / B / C / D
-    steward: {zh: "Google 与 GlobalFoundries 联合发布，当前维护分工未核实。", en: "Google and GlobalFoundries collaborated on the release. Current maintenance roles are unconfirmed."}
+    steward: {zh: "Google 与 GlobalFoundries 联合发布，当前维护分工未核实。", "zh-tw":"Google 與 GlobalFoundries 聯合釋出，目前維護分工未核實。", en: "Google and GlobalFoundries collaborated on the release. Current maintenance roles are unconfirmed."}
     scope:
       zh: "公开版用于试验和初步验证。C 与 D 均为五层金属，D 的顶层更厚。批次列表仅包含明确标注 D 版的记录。"
+      zh-tw: "公開版本供試驗和初步驗證使用。C 與 D 版都有五層金屬，D 版最上層較厚。批次清單僅包含明確標示為 D 版的記錄。"
       en: "The public kit targets experiments and initial verification. C and D have five metal layers, with thicker top metal on D. The run list covers only records marked D."
     sources: [gf180-code, openlane-pdk-guide]
     tools:
-      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档说明 C 和 D 的区别，明确不支持 A 和 B。", en: "OpenLane 2 describes C and D and explicitly excludes A and B."}}
+      - {id: openlane, source: openlane-pdk-guide, detail: {zh: "OpenLane 2 文档说明 C 和 D 的区别，明确不支持 A 和 B。", "zh-tw":"OpenLane 2 文件說明 C 和 D 的區別，明確不支援 A 和 B。", en: "OpenLane 2 describes C and D and explicitly excludes A and B."}}
     design: tinyqv-gf02
     evidence: tinyqv-layout
   - id: sg13g2
     process: IHP SG13G2
     variants: ihp-sg13g2
-    steward: {zh: "IHP 维护公开仓库。", en: "IHP maintains the public repository."}
+    steward: {zh: "IHP 维护公开仓库。", "zh-tw":"IHP 維護公開儲存庫。", en: "IHP maintains the public repository."}
     scope:
       zh: "SG13G2 处于早期访问阶段。SG13CMOS5L 是独立的预览套件，其批次单独统计。"
+      zh-tw: "SG13G2 處於搶先體驗階段。SG13CMOS5L 是獨立的預覽套件，其批次另行統計。"
       en: "SG13G2 is in early access. SG13CMOS5L is a separate preview kit and its runs are excluded."
     sources: [ihp-repo, ihp-tech-folders]
     tools:
-      - {id: ngspice, source: ihp-tech-folders, detail: {zh: "SG13G2 配置目录含 ngspice 仿真文件。", en: "The SG13G2 tree includes ngspice simulation files."}}
-      - {id: xschem, source: ihp-tech-folders, detail: {zh: "SG13G2 提供 Xschem 配置和器件符号。", en: "SG13G2 includes Xschem settings and device symbols."}}
+      - {id: ngspice, source: ihp-tech-folders, detail: {zh: "SG13G2 配置目录含 ngspice 仿真文件。", "zh-tw":"SG13G2 配置目錄含 ngspice 模擬檔案。", en: "The SG13G2 tree includes ngspice simulation files."}}
+      - {id: xschem, source: ihp-tech-folders, detail: {zh: "SG13G2 提供 Xschem 配置和器件符号。", "zh-tw":"SG13G2 提供 Xschem 配置和元件符號。", en: "SG13G2 includes Xschem settings and device symbols."}}
     design: greyhound-tapeout
     evidence: greyhound-fsic
   - id: ics55
     process: ICsprout 55 nm
     variants: ICS55
-    steward: {zh: "浙江创芯与浙江大学集成电路学院研发，ECOS 负责维护和发布。", en: "Developed by ICsprout and Zhejiang University’s School of Integrated Circuits. ECOS maintains and publishes the kit."}
+    steward: {zh: "浙江创芯与浙江大学集成电路学院研发，ECOS 负责维护和发布。", "zh-tw":"浙江創芯與浙江大學積體電路學院研發，ECOS 負責維護和釋出。", en: "Developed by ICsprout and Zhejiang University’s School of Integrated Circuits. ECOS maintains and publishes the kit."}
     scope:
       zh: "文档列出设计规则、模型和标准单元。可靠性认证尚未完成，禁止商业量产。首次发布月份不能作为文档发布日期。"
+      zh-tw: "文件列出設計規則、模型和標準元件。可靠性認證尚未完成，禁止商業量產。首次釋出月份不能作為文件發布日期。"
       en: "The documentation covers rules, models and standard cells. Qualification is incomplete and commercial mass production is prohibited. The kit launch month does not date the documentation."
     sources: [ics55-docs]
     tools:
-      - {id: yosys, source: ecc-ics-toolchain, detail: {zh: "ECC 提供同时安装 Yosys 和 ICS55 的选项，具体设计使用的工具版本仍需另查。", en: "ECC offers a joint Yosys and ICS55 installation. Check each design for its actual tool versions."}}
+      - {id: yosys, source: ecc-ics-toolchain, detail: {zh: "ECC 提供同时安装 Yosys 和 ICS55 的选项，具体设计使用的工具版本仍需另查。", "zh-tw":"ECC 提供同時安裝 Yosys 和 ICS55 的選項，具體設計使用的工具版本仍需另查。", en: "ECC offers a joint Yosys and ICS55 installation. Check each design for its actual tool versions."}}
     design: ecos-first-results
     evidence: ecos-results
 

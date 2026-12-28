@@ -2,7 +2,8 @@ import { readSubjects,type SubjectRows } from './subject-file';
 import { readKits, type Kit } from './kits';
 import type { Delta } from './trace';
 import type { Snapshot } from './knowledge/library';
-import { groups } from './record-keys';
+import { archiveSchema, legacyArchiveSchema, type Language } from '../../../schemas/archive';
+import { datasetLanguages, groups, legacyLanguages } from './record-keys';
 import { base } from './i18n';
 
 type Info = {bytes:number;sha256:string};
@@ -11,7 +12,7 @@ const digest=async (body:ArrayBuffer) => Array.from(new Uint8Array(await crypto.
 
 // Resolve only fixed paths on this origin. No persistent or offline fallback.
 // Only data whose manifest still matches the live root can be reused.
-export type Verified = { data:Snapshot; kits?:Kit[]; subjects?:SubjectRows; delta?:Delta; manifest:Info };
+export type Verified = { data:Snapshot; kits?:Kit[]; subjects?:SubjectRows; delta?:Delta; manifest:Info; languages:readonly Language[] };
 export async function readEdition(revision:number,signal:AbortSignal,cached?:Verified): Promise<Verified> {
   if (!Number.isSafeInteger(revision) || revision<1) throw Error('Unpublished');
   const prefix='editions/'+revision+'/';
@@ -30,15 +31,17 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
     if(item.available?.length!==1 || item.available[0]!==revision ||
        !/^[a-f0-9]{64}$/.test(item.manifest?.sha256) || !Number.isSafeInteger(item.manifest?.bytes) ||
        item.manifest.bytes<1 || signal.aborted) throw Error('Retired');
-    return item.manifest as Info;
+    return { manifest: item.manifest as Info, languages: datasetLanguages(item) };
   }
   const first=await root();
+  const { languages, manifest: pin } = first;
   if (cached) {
-    if (cached.data.revision!==revision || cached.manifest.sha256!==first.sha256 ||
-        cached.manifest.bytes!==first.bytes) throw Error('Replaced');
+    if (cached.data.revision!==revision || cached.manifest.sha256!==pin.sha256 ||
+        cached.manifest.bytes!==pin.bytes || cached.languages?.join()!==languages.join()) throw Error('Replaced');
     return cached;
   }
-  const manifest=await get(prefix+'manifest.json',first);
+  const manifest=await get(prefix+'manifest.json',pin);
+  if (datasetLanguages(manifest) !== languages) throw Error('Mixed edition language formats');
   const file=(path:string)=>get(path,manifest.files[path]);
   const kitsPath=prefix+'kits.json';
   const advertised=Object.hasOwn(manifest.files,kitsPath);
@@ -48,10 +51,19 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
     file(prefix+'archive.json'), revision>1?file('changes/'+(revision-1)+'-'+revision+'.json'):undefined,
     advertised?file(kitsPath):undefined,withSubjects?file(subjectPath):undefined,
   ]);
+  // Validate all localized fields, including nested roles and evidence notes.
+  // A fresh three-language edition cannot be read as an older bilingual one.
+  const schema = languages === legacyLanguages ? legacyArchiveSchema : archiveSchema;
+  for (const group of groups) schema.shape[group].parse(data[group]);
+  const text = schema.shape.entities.element.shape.intro;
+  if (Object.keys(data.wiki).length !== data.entities.length) throw Error('Incomplete wiki');
+  for (const { id } of data.entities) text.parse(data.wiki[id]);
   const kits=advertised ? readKits(data,revision,raw) : [];
   if (data.updatedAt!==manifest.updatedAt || groups.some(g=>data[g].length!==manifest.counts[g]) ||
       data.sources.some(s=>s.verification!=='checked' || !s.url.startsWith('https://')) ||
       (revision>1 && delta?.from!==revision-1)) throw Error('Invalid edition');
-  if((await root()).sha256!==first.sha256 || signal.aborted) throw Error('Edition changed');
-  return {data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:first};
+  const final = await root();
+  if(final.manifest.sha256!==pin.sha256 || final.manifest.bytes!==pin.bytes ||
+     final.languages!==languages || signal.aborted) throw Error('Edition changed');
+  return {data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:pin,languages};
 }

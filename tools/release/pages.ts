@@ -43,6 +43,21 @@ export function verifySource(
   return String(run.run_attempt);
 }
 
+// The online job is deliberately limited to a fixed set of same-origin files.
+export function productionSamples(inventory: Record<string, string>, legacy: boolean) {
+  const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+  const checks = [
+    'manifest.json',
+    'api/v1/archive.json',
+    'pagefind/pagefind-entry.json',
+    ...languages.flatMap(lang => [lang + '/index.html', lang + '/feed.json']),
+  ];
+  return checks.map(key => {
+    assert(/^[0-9a-f]{64}$/.test(inventory[key]), key);
+    return [key.replace(/index\.html$/, ''), inventory[key]];
+  });
+}
+
 function run() {
   const env = process.env;
   const [command, dir] = process.argv.slice(2);
@@ -80,22 +95,13 @@ function run() {
     appendFileSync(env.GITHUB_OUTPUT!, 'attempt=' + attempt + '\n');
   } else {
     assert.equal(command, 'verify');
-    const { revision, artifact, files } = verifyBundle(dir, sha, id, env.SOURCE_ATTEMPT!);
+    const { revision, artifact, files, legacy } = verifyBundle(
+      dir, sha, id, env.SOURCE_ATTEMPT!, env.GITHUB_EVENT_NAME === 'workflow_dispatch',
+    );
     console.log('VERIFIED_PACKAGE', JSON.stringify({ sha, run: id, revision, artifact, files }));
     const inventory = fileMap(resolve(dir, 'public'));
-    const checks = [
-      'manifest.json',
-      'api/v1/archive.json',
-      'pagefind/pagefind-entry.json',
-      'zh/index.html',
-      'en/index.html',
-      'zh/feed.json',
-      'en/feed.json',
-    ];
-    const samples = checks.map((key) => {
-      assert(inventory[key], key);
-      return [key.replace(/index\.html$/, ''), inventory[key]];
-    });
+    const samples = productionSamples(inventory, legacy);
+    appendFileSync(env.GITHUB_OUTPUT!, 'legacy=' + legacy + '\n');
     appendFileSync(env.GITHUB_OUTPUT!, 'samples=' + JSON.stringify(samples) + '\n');
     appendFileSync(
       env.GITHUB_STEP_SUMMARY!,

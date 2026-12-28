@@ -2,8 +2,9 @@ import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { history, replay } from '../editorial/history';
-import { digest } from '../editorial/batch';
-import type { Archive, Language } from '../../schemas/archive';
+import { digest, legacySnapshot } from '../editorial/batch';
+import { languages, type Archive, type Language } from '../../schemas/archive';
+import { bilingualContent, legacyLanguages } from '../../site/src/lib/record-keys';
 import { bounds, classify, type Period } from '../../site/src/lib/report-period';
 export { periods, bounds, classify, type Period } from '../../site/src/lib/report-period';
 type Entry = ReturnType<typeof history>[number];
@@ -40,11 +41,12 @@ export function selectEntries(log: Entry[], revision: number, period: Period, un
     .sort((a, b) => articleDay(b.source)!.localeCompare(articleDay(a.source)!));
   const dates = [...data.events.map((e) => e.on), ...data.news.map((n) => articleDay(n.source))];
   const changes: Array<{ id: string; revision: number; type: 'backfill' | 'correction' }> = [];
-  const seen = new Map<string, string>();
+  const seen = new Map<string, { hash: string; legacy: boolean }>();
   const current = index(data);
   for (const step of prefix) {
     if (step.action.kind !== 'publish') continue;
     for (const { snapshot } of step.action.batches) {
+      const legacy = legacySnapshot(snapshot);
       for (const row of [...snapshot.data.news, ...snapshot.data.events]) {
         // The report date belongs to its source in this historical snapshot.
         const date =
@@ -52,14 +54,17 @@ export function selectEntries(log: Entry[], revision: number, period: Period, un
         const hash = digest([row, date ?? null]);
         const active = current.get(row.id);
         const previous = seen.get(row.id);
-        seen.set(row.id, hash);
+        seen.set(row.id, { hash, legacy });
         if (
-          previous === hash ||
+          previous?.hash === hash ||
+          // The first approved Taiwan translation is not a factual correction.
+          (previous?.legacy && !legacy && previous.hash === digest(bilingualContent([row, date ?? null]))) ||
           classify(step.createdAt.slice(0, 10), range) !== 'in' ||
-          !active ||
-          digest([active, ('on' in active ? active.on : articleDay(active.source)) ?? null]) !== hash
+          !active
         )
           continue;
+        const currentEntry = [active, ('on' in active ? active.on : articleDay(active.source)) ?? null];
+        if (digest(legacy && !selected.legacy ? bilingualContent(currentEntry) : currentEntry) !== hash) continue;
         if (previous || classify(date, range) === 'past')
           changes.push({ id: row.id, revision: step.sequence, type: previous ? 'correction' : 'backfill' });
       }
@@ -74,6 +79,7 @@ export function selectEntries(log: Entry[], revision: number, period: Period, un
     uncertain: dates.filter((d) => classify(d, range) === 'uncertain').length,
   };
   return {
+    legacy: selected.legacy,
     revision,
     history: target.id,
     asOf: target.createdAt,
@@ -89,18 +95,19 @@ export function selectEntries(log: Entry[], revision: number, period: Period, un
 }
 type Selection = ReturnType<typeof selectEntries>;
 export function renderDigest(s: Selection, lang: Language) {
-  const zh = lang === 'zh';
+  if (lang === 'zh-tw' && s.legacy) throw Error('No reviewed Taiwan translation for this historical edition');
+  const choose = <T>(zh: T, tw: T, en: T) => lang === 'zh' ? zh : lang === 'zh-tw' ? tw : en;
   const titles = {
-    week: ['开源芯片周报', 'Open Silicon Weekly'],
-    month: ['开源芯片月报', 'Open Silicon Monthly'],
-    year: ['开源芯片年度回顾', 'Open Silicon Year in Review'],
-    blit: ['Blit 选题草稿', 'Blit editorial brief'],
+    week: choose('开源芯片周报', '開源晶片週報', 'Open Silicon Weekly'),
+    month: choose('开源芯片月报', '開源晶片月報', 'Open Silicon Monthly'),
+    year: choose('开源芯片年度回顾', '開源晶片年度回顧', 'Open Silicon Year in Review'),
+    blit: choose('Blit 选题草稿', 'Blit 選題草稿', 'Blit editorial brief'),
   };
   const c = s.counts;
   const lines = [
-    '# ' + titles[s.period][zh ? 0 : 1],
+    '# ' + titles[s.period],
     '',
-    (zh ? '本地草稿，未发布' : 'Local draft, unpublished') +
+    choose('本地草稿，未发布', '本機草稿，尚未發布', 'Local draft, unpublished') +
       ' · ' +
       s.range.since +
       ' — ' +
@@ -108,36 +115,26 @@ export function renderDigest(s: Selection, lang: Language) {
       ' · v' +
       s.revision,
     '',
-    (zh ? '内容快照时间 ' : 'Snapshot as of ') + s.asOf,
+    choose('内容快照时间 ', '內容快照時間 ', 'Snapshot as of ') + s.asOf,
     '',
     s.history,
     '',
-    zh
-      ? '报道按原始发布日期，事件按起始日，补录与更正按版本日期。三类数量分列。'
-      : 'Reports use publication dates, events use start dates, and edits use edition dates. Counts are separate.',
+    choose('报道按原始发布日期，事件按起始日，补录与更正按版本日期。三类数量分列。',
+      '報導依原始發布日期、事件依起始日、補登與更正依版本日期分別統計。',
+      'Reports use publication dates, events use start dates, and edits use edition dates. Counts are separate.'),
     '',
-    zh
-      ? '精度不足或未标日的记录不纳入本期流量。'
-      : 'Dates with insufficient precision are excluded from period totals.',
+    choose('精度不足或未标日的记录不纳入本期流量。',
+      '日期精確度不足或未註明日期的紀錄不計入本期統計。',
+      'Dates with insufficient precision are excluded from period totals.'),
     '',
-    (zh
-      ? [
-          '事件 ' + c.events,
-          '报道 ' + c.news,
-          '补录 ' + c.backfills,
-          '更正 ' + c.corrections,
-          '全库未标日 ' + c.undated,
-          '日期精度不足 ' + c.uncertain,
-        ]
-      : [
-          'Events ' + c.events,
-          'Reports ' + c.news,
-          'Backfills ' + c.backfills,
-          'Corrections ' + c.corrections,
-          'Archive undated ' + c.undated,
-          'Insufficient precision ' + c.uncertain,
-        ]
-    ).join(' · '),
+    [
+      choose('事件 ', '事件 ', 'Events ') + c.events,
+      choose('报道 ', '報導 ', 'Reports ') + c.news,
+      choose('补录 ', '補登 ', 'Backfills ') + c.backfills,
+      choose('更正 ', '更正 ', 'Corrections ') + c.corrections,
+      choose('全库未标日 ', '全庫未註明日期 ', 'Archive undated ') + c.undated,
+      choose('日期精度不足 ', '日期精確度不足 ', 'Insufficient precision ') + c.uncertain,
+    ].join(' · '),
     '',
   ];
   const related = (ids: string[]) =>
@@ -157,7 +154,7 @@ export function renderDigest(s: Selection, lang: Language) {
     return [
       '### [' + row.title[lang] + '](' + link + ')',
       '',
-      id + ' · ' + (date ?? (zh ? '日期待核' : 'Undated')),
+      id + ' · ' + (date ?? choose('日期待核', '日期待查證', 'Undated')),
       '',
       row.summary[lang],
       '',
@@ -172,58 +169,48 @@ export function renderDigest(s: Selection, lang: Language) {
     for (const event of picks) {
       lines.push(...describe(event.id));
       lines.push(
-        (zh ? '选题依据' : 'Selection') +
+        choose('选题依据', '選題依據', 'Selection') +
           ' · ' +
           (event.milestone
-            ? zh
-              ? '已标记的里程碑'
-              : 'Reviewed milestone'
-            : zh
-              ? '近期事件'
-              : 'Recent event') +
+            ? choose('已标记的里程碑', '已標記的里程碑', 'Reviewed milestone')
+            : choose('近期事件', '近期事件', 'Recent event')) +
           ' · ' +
           event.entity +
           ' · ' +
           event.sources.length +
-          (zh ? ' 个来源' : ' sources'),
+          choose(' 个来源', ' 筆來源', ' sources'),
         '',
       );
       lines.push(
         event.kind === 'plan' || event.kind === 'opening'
-          ? zh
-            ? '后续是否有提交、制造或回片的独立证据？'
-            : 'Has a later submission, fabrication or delivery been documented?'
-          : zh
-            ? '哪些版本、测量条件或后续材料能检验这项进展？'
-            : 'Which revisions, measurement conditions or follow-up sources could verify this progress?',
+          ? choose('后续是否有提交、制造或回片的独立证据？', '後續是否有提交、製造或回片的獨立證據？',
+              'Has a later submission, fabrication or delivery been documented?')
+          : choose('哪些版本、测量条件或后续材料能检验这项进展？', '哪些版本、量測條件或後續資料可驗證這項進展？',
+              'Which revisions, measurement conditions or follow-up sources could verify this progress?'),
         '',
       );
     }
-    if (!picks.length) lines.push(zh ? '本期无合适事件。' : 'No eligible events in this period.');
+    if (!picks.length) lines.push(choose('本期无合适事件。', '本期沒有合適的事件。', 'No eligible events in this period.'));
   } else {
-    lines.push(zh ? '## 本期概览' : '## Overview', '');
+    lines.push(choose('## 本期概览', '## 本期概覽', '## Overview'), '');
     const milestones = s.events.filter((e) => e.milestone);
     const projects = new Set(s.events.flatMap((e) => [e.entity, ...(e.related ?? [])]));
     lines.push(
-      zh
-        ? '本期收录的事件涉及 ' +
-            projects.size +
-            ' 个实体，其中 ' +
-            milestones.length +
-            ' 项事件标记为里程碑。'
-        : 'The selected events involve ' +
-            projects.size +
-            ' entities and include ' +
-            milestones.length +
-            ' milestones.',
+      choose(
+        '本期收录的事件涉及 ' + projects.size + ' 个实体，其中 ' + milestones.length + ' 项事件标记为里程碑。',
+        '本期收錄的事件涵蓋 ' + projects.size + ' 個主體，其中 ' + milestones.length + ' 起事件列為里程碑。',
+        'The selected events involve ' + projects.size + ' entities and include ' + milestones.length + ' milestones.',
+      ),
       '',
     );
     const tags = ['architecture', 'processor', 'eda', 'pdk', 'fabrication', 'education', 'community'];
-    const names = zh
-      ? ['架构', '处理器', 'EDA', 'PDK', '流片与制造', '教育', '社区']
-      : ['Architecture', 'Processors', 'EDA', 'PDK', 'Fabrication', 'Education', 'Community'];
+    const names = choose(
+      ['架构', '处理器', 'EDA', 'PDK', '流片与制造', '教育', '社区'],
+      ['架構', '處理器', 'EDA', 'PDK', '投片與製造', '教育', '社群'],
+      ['Architecture', 'Processors', 'EDA', 'PDK', 'Fabrication', 'Education', 'Community'],
+    );
     lines.push(
-      zh ? '同一事件可能涉及多个主题。' : 'An event may appear in several topics.',
+      choose('同一事件可能涉及多个主题。', '同一事件可能涉及多個主題。', 'An event may appear in several topics.'),
       '',
       ...tags.map(
         (key, i) => '- ' + names[i] + ' · ' + s.events.filter((e) => e.topics?.some((t) => t === key)).length,
@@ -232,7 +219,7 @@ export function renderDigest(s: Selection, lang: Language) {
     );
     if (milestones.length)
       lines.push(
-        zh ? '## 里程碑选读' : '## Selected milestones',
+        choose('## 里程碑选读', '## 里程碑選讀', '## Selected milestones'),
         '',
         ...milestones
           .slice(0, 5)
@@ -250,15 +237,15 @@ export function renderDigest(s: Selection, lang: Language) {
           ),
         '',
       );
-    lines.push(zh ? '## 报道' : '## Reports', '');
+    lines.push(choose('## 报道', '## 報導', '## Reports'), '');
     for (const n of s.news) lines.push(...describe(n.id));
-    lines.push(zh ? '## 事件' : '## Events', '');
+    lines.push(choose('## 事件', '## 事件', '## Events'), '');
     for (const e of s.events) lines.push(...describe(e.id));
-    lines.push(zh ? '## 历史补录与更正' : '## Backfills and corrections', '');
+    lines.push(choose('## 历史补录与更正', '## 歷史紀錄補登與更正', '## Backfills and corrections'), '');
     if (s.changes.length)
       lines.push(
         '<details><summary>' +
-          (zh ? '展开变更明细' : 'Show change log') +
+          choose('展开变更明细', '展開變更明細', 'Show change log') +
           ' · ' +
           s.changes.length +
           '</summary>',
@@ -266,7 +253,7 @@ export function renderDigest(s: Selection, lang: Language) {
       );
     for (const change of s.changes) {
       const row = s.current.get(change.id)!;
-      const kind = zh ? (change.type === 'backfill' ? '补录' : '更正') : change.type;
+      const kind = change.type === 'backfill' ? choose('补录', '補登', 'backfill') : choose('更正', '更正', 'correction');
       lines.push(
         '- v' +
           change.revision +
@@ -288,9 +275,10 @@ export function renderDigest(s: Selection, lang: Language) {
 export function generateDigest(dir: string, period: Period, revision: number, until?: string, dry = false) {
   const selection = selectEntries(history('.'), revision, period, until);
   const { range, counts, history: head } = selection;
-  const files = ['zh', 'en'].map((lang) => ({
+  const available = selection.legacy ? legacyLanguages : languages;
+  const files = available.map((lang) => ({
     name: period + '-' + range.until + '-v' + revision + '-' + lang + '.md',
-    content: renderDigest(selection, lang as Language),
+    content: renderDigest(selection, lang),
   }));
   if (!dry) {
     const out = join(dir, 'digests');

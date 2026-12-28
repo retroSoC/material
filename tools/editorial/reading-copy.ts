@@ -1,4 +1,5 @@
-import { groups, localizedFields, revisions, type Snapshot } from './batch';
+import { languages, type Language } from '../../schemas/archive';
+import { groups, legacySnapshot, localizedFields, revisions, type PublishedSnapshot } from './batch';
 import { type reviewForm } from './history';
 
 function plain(value: string) {
@@ -17,16 +18,19 @@ function numbers(s: string) {
 }
 
 // Human-readable aid. The matching YAML, not this view, is the input to decide.
-export function readingCopy(snapshot: Snapshot, form: ReturnType<typeof reviewForm>, previous?: Snapshot) {
+export function readingCopy(snapshot: PublishedSnapshot, form: Pick<ReturnType<typeof reviewForm>, 'base' | 'versions'>, previous?: PublishedSnapshot) {
+  const legacy = legacySnapshot(snapshot);
+  const columns = legacy ? ['zh', 'en'] as const : languages;
   const prior = previous ? revisions(previous) : null;
   const keys = Object.keys(form.versions) as (keyof typeof form.versions)[];
   const changed = prior ? keys.filter((k) => form.versions[k] !== prior[k]).join('、') : '首次提交';
   const rows = [
-    '# ' + snapshot.name + ' · 中英文对照校样',
+    '# ' + snapshot.name + (legacy ? ' · 历史双语校样' : ' · 简中、台湾繁中与英文对照校样'),
     '',
     '当前批次基于版本 ' + form.base + '，本次变化为 ' + (changed || '无') + '。校样只供核对。',
     '',
-    '请查阅来源，复核数字、单位、日期精度、术语、否定和不确定表述。逐条检查两种语言的正文、界面、图注和替代文本。数字提示只比较写法，不能判断含义。',
+    '请查阅来源，复核数字、单位、日期精度、术语、否定和不确定表述。逐条检查各语言的正文、界面、图注和替代文本。数字提示只比较写法，不能判断含义。',
+    ...(legacy ? [] : ['台湾繁中请对照简中原文与英文参考，核对在地惯用语、专名、投稿与投片阶段。']),
     '',
     '由编辑填写[审核单](' +
       snapshot.name +
@@ -53,9 +57,9 @@ export function readingCopy(snapshot: Snapshot, form: ReturnType<typeof reviewFo
     for (const row of snapshot.data[group]) {
       rows.push('', '## ' + row.id, '');
       const facts: Record<string, unknown> = { ...row };
-      const copy: [string, Record<'zh' | 'en', string>][] = [];
+      const copy: [string, Partial<Record<Language, string>>][] = [];
       for (const field of localizedFields[group]) {
-        copy.push([field, facts[field] as Record<'zh' | 'en', string>]);
+        copy.push([field, facts[field] as Record<Language, string>]);
         delete facts[field];
       }
       if ('placeReview' in row && row.placeReview) {
@@ -77,10 +81,17 @@ export function readingCopy(snapshot: Snapshot, form: ReturnType<typeof reviewFo
       }
       if (snapshot.wiki[row.id]) copy.push(['body', snapshot.wiki[row.id]]);
       rows.push('```json', JSON.stringify(facts, null, 2), '```', '');
-      if (copy.length) rows.push('| 字段 | 中文 | English |', '| --- | --- | --- |');
+      if (copy.length) rows.push(
+        legacy ? '| 字段 | 中文 | English |' : '| 字段 | 简体中文 | 繁體中文（臺灣） | English |',
+        legacy ? '| --- | --- | --- |' : '| --- | --- | --- | --- |',
+      );
       for (const [field, pair] of copy) {
-        const flag = numbers(pair.zh) !== numbers(pair.en) ? ' · 复核数字' : '';
-        rows.push('| ' + field + flag + ' | ' + plain(pair.zh) + ' | ' + plain(pair.en) + ' |');
+        const values = columns.map(lang => {
+          if (!pair[lang]) throw Error('Missing ' + lang + ' for ' + row.id + '/' + field);
+          return pair[lang];
+        });
+        const flag = new Set(values.map(numbers)).size > 1 ? ' · 复核数字' : '';
+        rows.push('| ' + field + flag + ' | ' + values.map(plain).join(' | ') + ' |');
       }
     }
   return rows.join('\n') + '\n';

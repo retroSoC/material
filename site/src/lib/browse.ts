@@ -1,3 +1,4 @@
+import { foldChinese } from './chinese-query';
 import { roleMatch, roleParams } from './functions';
 import { scopes } from './subjects';
 import { matchesEvent, type Facet } from './event-filter';
@@ -16,7 +17,7 @@ export interface FilterRow {
 }
 
 export const fold = (value: string) =>
-  value
+  foldChinese(value)
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[‐‑–—-]/g, '')

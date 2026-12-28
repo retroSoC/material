@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import {test,expect} from '@playwright/test';
 
 test('follow a named role and keep demonstration and design credits separate',async({page})=>{
@@ -6,7 +7,7 @@ test('follow a named role and keep demonstration and design credits separate',as
   await expect(entry).toContainText('演示');
   await entry.locator('div a').click();
   await expect(page.locator('.contributions li')).toHaveCount(2);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(entry).toContainText('receiver');
   const mixer=page.locator('[data-contributor=kolos-koblasz]');
   await expect(mixer).toContainText('Gilbert');
@@ -30,6 +31,6 @@ test('early history, version-specific tool edges and submission cutoffs',async({
   await page.goto('en/tapeouts/ttsky25a/');
   const stage=page.locator('[data-stage=submitted]');
   await expect(stage).toContainText('CI2509');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(stage).toContainText('查阅日');
 });

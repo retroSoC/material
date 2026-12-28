@@ -1,3 +1,4 @@
+import { switchLanguage, languageLink } from './navigation';
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {loadArchive} from '../../tools/archive';
@@ -12,8 +13,8 @@ test('function filters survive a project visit and switch languages independentl
   const results=page.locator('.land-card:visible');
   await expect(results).toHaveCount(projects.filter(p=>roles.get(p.id)?.includes('ip')&&roles.get(p.id)?.includes('soc')).length);
   await page.locator('#project-tinyqv').click();
-  await expect(page.locator('.language')).toHaveAttribute('href',/role=ip%2Csoc/);
-  await page.locator('.language').click();
+  await expect(languageLink(page)).toHaveAttribute('href',/role=ip%2Csoc/);
+  await switchLanguage(page);
   await expect(page.locator('.crumb')).toHaveAttribute('href',/role=ip%2Csoc/);
   await page.locator('.crumb').click();
   await expect(page.locator('[name=role]:checked')).toHaveCount(2);
@@ -27,7 +28,7 @@ test('one precise intersection, bilingual preview, deliberate save and safe impo
   await page.locator('[data-follow-uses]').click();
   await expect(page.locator('#watch-preview')).toContainText('4 个案例');
   await expect(page.locator('#watch-samples a')).toHaveCount(2);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('#watch-mode')).toHaveValue('uses');
   await expect(page.locator('#watch-rules button')).toHaveCount(0);
   await page.locator('#watch-uses [value=risc-v]').press('Space');
@@ -68,7 +69,7 @@ test('malformed function combinations stay empty across languages',async({page})
   for(const [section,rows] of [['wiki','[data-entry]'],['landscape','.land-card']]){
     await page.goto('zh/'+section+'/?role=&role=eda');
     await expect(page.locator(rows+':visible')).toHaveCount(0);
-    await page.locator('.language').click();
+    await switchLanguage(page);
     await expect(page.locator(rows+':visible')).toHaveCount(0);
   }
 });

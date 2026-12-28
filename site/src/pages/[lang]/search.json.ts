@@ -36,10 +36,10 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
   const features = insights.map((issue) => ({
     url: href(lang,'insights/'+issue.id),
     name: issue.title[lang],
-    kind: lang === 'zh' ? '专题与精选' : 'Insights',
+    kind: lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights',
     info: issue.until,
     aliases: [fold(issue.id), fold(issue.title.zh), fold(issue.title.en)],
-    terms: fold([issue.id, 'Insights 专题与精选', issue.title.zh, issue.title.en, issue.intro[lang],
+    terms: fold([issue.id, (lang === 'zh-tw' ? 'Insights 專題與精選' : 'Insights 专题与精选'), issue.title.zh, issue.title.en, issue.intro[lang],
       ...issue.sections.flatMap((section) => [section.event, section.heading[lang], section.body[lang]])].join(' ')),
   }));
   return Response.json([...items,...records,...features]);

@@ -1,14 +1,24 @@
+import { languages } from '../schemas/archive';
+import { languageTags } from '../site/src/lib/i18n';
 import { describe, expect, it } from 'vitest';
 import { summarizePreview, verifyPreview } from '../tools/workflow/replay';
 
 const robots = '<meta name="robots" content="noindex,nofollow">';
 function preview(base = '/') {
-  return new Map([
-    ['index.html', Buffer.from(robots + '<a href="' + base + 'zh/"><a href="' + base + 'en/">')],
-    ['en/index.html', Buffer.from('<html lang="en">' + robots + '<a href="' + base + 'zh/">')],
-    ['zh/index.html', Buffer.from('<html lang="zh">' + robots + '<a href="' + base + 'en/">')],
+  const links = (current?: string) => languages.filter(lang => lang !== current).map(lang =>
+    '<a href="' + base + lang + '/" hreflang="' + languageTags[lang] + '">').join('');
+  const files = new Map([
+    ['index.html', Buffer.from(robots + links())],
+    ['404.html', Buffer.from(robots + links())],
     ['_astro/style.css', Buffer.from('example')],
   ]);
+  for (const lang of languages) {
+    files.set(lang + '/index.html', Buffer.from('<html lang="' + languageTags[lang] + '">' + robots + links(lang)));
+    files.set(lang + '/search.json', Buffer.from(JSON.stringify([{
+      name: 'test', kind: 'wiki', url: base + lang + '/', terms: 'test', aliases: [], info: 'test',
+    }])));
+  }
+  return files;
 }
 
 const original = {
@@ -19,11 +29,11 @@ const original = {
 };
 
 describe('preview replay', () => {
-  it('counts language pairs and hashes sorted relative paths and exact bytes without listing contents', () => {
+  it('counts language triplets and hashes sorted relative paths and exact bytes without listing contents', () => {
     const files = preview();
     const summary = summarizePreview(new Map([...files].reverse()), '/');
     expect(summary).toEqual(original.dist);
-    expect(summary).toMatchObject({ files: 4, zh: 1, en: 1 });
+    expect(summary).toMatchObject({ files: 9, zh: 1, 'zh-tw': 1, en: 1 });
     expect(JSON.stringify(summary)).not.toMatch(/style\.css|example|index\.html/);
     files.set('_astro/style.css', Buffer.from('example\n'));
     const changed = summarizePreview(files, '/');
@@ -39,7 +49,7 @@ describe('preview replay', () => {
   it('requires a preview root, matching routes, expected languages and the actual base', () => {
     expect(summarizePreview(preview('/material/'), '/material/').zh).toBe(1);
     expect(() => summarizePreview(preview('/material/'), '/')).toThrow();
-    for (const name of ['index.html', 'zh/index.html', 'en/index.html']) {
+    for (const name of ['index.html', '404.html', ...languages.flatMap(lang => [lang + '/index.html', lang + '/search.json'])]) {
       const files = preview();
       files.delete(name);
       expect(() => summarizePreview(files, '/')).toThrow();
@@ -48,6 +58,19 @@ describe('preview replay', () => {
     files.set('zh/events/index.html', files.get('zh/index.html')!);
     expect(() => summarizePreview(files, '/')).toThrow();
     expect(() => summarizePreview(preview().set('en/index.html', files.get('zh/index.html')!), '/')).toThrow();
+  });
+
+  it('requires both distinct alternate language targets and rejects a mixed-script label', () => {
+    const files = preview('/material/');
+    const html = files.get('en/index.html')!.toString();
+    for (const bad of [
+      html.replace('zh-Hant-TW', 'zh-Hans'),
+      html.replace('/material/zh-tw/', '/material/zh/'),
+      html.replace(/<a [^>]+zh-Hant-TW[^>]*>/, ''),
+    ]) {
+      files.set('en/index.html', Buffer.from(bad));
+      expect(() => summarizePreview(files, '/material/')).toThrow();
+    }
   });
 
   it('refuses missing preview safeguards, empty files and unexpected intake without echoing paths', () => {
@@ -86,6 +109,9 @@ it('accepts a localized recovery page and only search entries that target emitte
   const files=preview('/material/');
   files.set('404.html',files.get('index.html')!);
   const index=(url:string)=>Buffer.from(JSON.stringify([{name:'entry',kind:'wiki',url,terms:'entry',aliases:[],info:'details'}]));
+  files.set('zh-tw/search.json',index('/material/zh/'));
+  expect(()=>summarizePreview(files,'/material/')).toThrow();
+  files.set('zh-tw/search.json',index('/material/zh-tw/'));
   files.set('zh/search.json',index('/material/zh/'));
   expect(summarizePreview(files,'/material/')).toMatchObject({zh:1,en:1});
   files.set('zh/search.json',index('/material/en/'));

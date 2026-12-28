@@ -5,7 +5,6 @@ import { baseline } from '../../../tools/archive';
 import Icon from './Icon';
 interface Props { items: Source[]; lang: Language }
 const {items, lang} = Astro.props;
-const zh = lang === 'zh';
 ---
 <ul class="sources">
   {items.map(item => (
@@ -14,18 +13,18 @@ const zh = lang === 'zh';
         <span class="grade">{item.grade}</span>
         <span class="grade-desc">{grades[item.grade][lang]}</span>
         {item.verification === 'pending'
-          ? <span class="pending">{zh ? '原帖待复核' : 'Original post pending review'}</span>
-          : <span class="checked"><Icon name="check" size={14}/>{zh ? '已查阅' : 'Source checked'}</span>}
+          ? <span class="pending">{lang === 'zh-tw' ? '原貼文待複核' : lang === 'zh' ? '原帖待复核' : 'Original post pending review'}</span>
+          : <span class="checked"><Icon name="check" size={14}/>{lang === 'zh-tw' ? '已查閱' : lang === 'zh' ? '已查阅' : 'Source checked'}</span>}
       </div>
       <a class="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
         {item.name[lang]} <Icon name="external" size={14}/>
       </a>
-      <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.author} ↗</a> : item.author}{'　/　'+(item.published??(zh?'发布日期未注明':'Undated'))}</div>
+      <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{item.author} ↗</a> : item.author}{'　/　'+(item.published??(lang === 'zh-tw' ? '未註明發布日期' : lang === 'zh' ? '发布日期未注明' : 'Undated'))}</div>
       <details class="origin-note">
-        <summary>{item.lines ? (zh?'素材行号':'Archive lines') : (zh?'查阅日期':'Consultation date')}</summary>
+        <summary>{item.lines ? (lang === 'zh-tw' ? '素材行號' : lang === 'zh' ? '素材行号' : 'Archive lines') : (lang === 'zh-tw' ? '查閱日期' : lang === 'zh' ? '查阅日期' : 'Consultation date')}</summary>
         <div class="origin" tabindex={item.lines && item.lines.length>10?0:undefined}>
-        {item.lines && (zh ? '素材库' : 'Archive')}
-        {!item.lines && (zh ? '查阅于 ' : 'Consulted ') + formatDate(item.consulted,lang)}
+        {item.lines && (lang === 'zh-tw' ? '素材庫' : lang === 'zh' ? '素材库' : 'Archive')}
+        {!item.lines && (lang === 'zh-tw' ? '查閱於 ' : lang === 'zh' ? '查阅于 ' : 'Consulted ') + formatDate(item.consulted,lang)}
         {item.lines?.map(line => <a target="_blank" rel="noopener noreferrer"
           href={'https://github.com/retroSoC/material/blob/' + baseline + '/info.md#L' + line.replace('-', '-L')}>L{line}</a>)}
         </div>
@@ -36,14 +35,16 @@ const zh = lang === 'zh';
 
 <script>
   import {fold} from '../lib/browse';
+  import {languageFromTag} from '../lib/i18n';
+  import {updateLanguageLinks} from '../lib/language-preference';
   const filters=document.querySelector<HTMLFormElement>('.source-filters');
   if(filters) {
     const q=filters.querySelector('input')!;
     const [grade,state]=filters.querySelectorAll('select');
     const fields=[q,grade,state];
     const rows=[...document.querySelectorAll<HTMLElement>('.index-page .sources li')].map(row=>({row,key:fold(row.textContent+' '+row.id)}));
-    const zh=document.documentElement.lang==='zh';
-    const peer=document.querySelector<HTMLAnchorElement>('.language')!;
+    const lang=languageFromTag(document.documentElement.lang);
+    const zh=lang!=='en';
     const feedback=filters.querySelector('[aria-live]')!;
     const restore=()=>{
       const url=new URL(location.href);
@@ -71,13 +72,10 @@ const zh = lang === 'zh';
           (state.value!=='' && state.value!==row.dataset.state);
         if(!row.hidden)count++;
       }
-      if(invalid) feedback.textContent=zh?'筛选条件无效或重复。请修改标记的条件或清空筛选。':'Invalid or repeated filters. Edit the marked fields or reset.';
-      else if(!count) feedback.textContent=zh?'未找到匹配来源':'No matching sources';
-      else feedback.textContent=zh ? count+' 条来源' : count===1 ? '1 source' : count+' sources';
-      const other=new URL(peer.href);
-      other.search=url.search;
-      other.hash=url.hash;
-      peer.href=other.href;
+      if(invalid) feedback.textContent=lang === 'zh-tw' ? '篩選條件無效或重複。請修改標記的條件或清除篩選。' : lang === 'zh' ? '筛选条件无效或重复。请修改标记的条件或清空筛选。' : 'Invalid or repeated filters. Edit the marked fields or reset.';
+      else if(!count) feedback.textContent=lang === 'zh-tw' ? '找不到符合條件的來源' : lang === 'zh' ? '未找到匹配来源' : 'No matching sources';
+      else feedback.textContent=zh ? count+(lang === 'zh-tw' ? ' 筆來源' : ' 条来源') : count===1 ? '1 source' : count+' sources';
+      updateLanguageLinks(url.search,url.hash);
     };
     const save=(changed?:HTMLInputElement|HTMLSelectElement)=>{
       const url=new URL(location.href);
@@ -94,6 +92,7 @@ const zh = lang === 'zh';
     filters.onreset=e=>{ e.preventDefault(); save(); };
     window.addEventListener('pageshow',restore);
     window.addEventListener('popstate',restore);
+    window.addEventListener('hashchange',restore);
     restore();
   }
 </script>

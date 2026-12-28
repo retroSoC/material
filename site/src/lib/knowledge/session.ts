@@ -1,3 +1,4 @@
+import { foldChinese } from '../chinese-query';
 import type { Language } from '../../../../schemas/archive';
 import { readEdition, type Verified } from '../read-edition';
 import { knowledge } from './library';
@@ -6,7 +7,7 @@ import { makeIndex, title } from './search';
 import { suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
-export function buildEngine({data,delta,kits,subjects}:Verified) {
+export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
   const db=knowledge(data,delta,undefined,kits,subjects);
   const index=makeIndex(db);
   function recordPath(id:string,lang:Language) {
@@ -17,24 +18,25 @@ export function buildEngine({data,delta,kits,subjects}:Verified) {
     return href(lang,(group==='entities'?'wiki':group)+'/'+id);
   }
   function ask(question:string,lang:Language) {
+    if (lang === 'zh-tw' && !languages?.includes(lang)) throw Error('Translation unavailable in this edition');
     const q=question.trim();
     if (!q || q.length>240) throw Error('Invalid question length');
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
     const event=result.claims[0] && db.events.get(result.claims[0].id);
-    if(event && /^(?:locations? for|location evidence for|地点证据|地点|venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s/i.test(q)){
+    if(event && /^(?:locations? for|location evidence for|地点证据|地点|venue|institution|fabrication site|planned venue|会场|机构|制造地|计划会场)\s/i.test(foldChinese(q))){
       const params=new URLSearchParams({geo:db.geo(event).geo});
-      links.push({kind:'selection',path:href(lang,'atlas')+'?'+params+'#atlas-'+event.id,label:lang==='zh'?'在地图核对':'Check in Atlas'});
+      links.push({kind:'selection',path:href(lang,'atlas')+'?'+params+'#atlas-'+event.id,label:lang === 'zh-tw' ? '在地圖核對' : lang === 'zh' ? '在地图核对' : 'Check in Atlas'});
     } else if (result.subject) {
       const p=new URLSearchParams(result.subject).toString();
-      links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang==='zh'?'查看全部事件':'View events'},
-        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang==='zh'?'此对象和关系':'This entry and role'});
+      links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang === 'zh-tw' ? '檢視全部事件' : lang === 'zh' ? '查看全部事件' : 'View events'},
+        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang === 'zh-tw' ? '此物件和關係' : lang === 'zh' ? '此对象和关系' : 'This entry and role'});
     } else if ('selection' in result && result.selection) {
       const {key,ids}=result.selection;
       const tech=key==='uses';
       links.push({kind:'selection',
         path:href(lang,tech?'landscape':'tapeouts')+'?'+key+'='+ids.join(',')+(tech?'#technical-links':''),
-        label:tech?(lang==='zh'?'查看技术交集':'View matching cases')+' · '+result.total:(lang==='zh'?'对比所选批次':'Compare these runs')});
+        label:tech?(lang === 'zh-tw' ? '檢視技術交集' : lang === 'zh' ? '查看技术交集' : 'View matching cases')+' · '+result.total:(lang === 'zh-tw' ? '比較所選批次' : lang === 'zh' ? '对比所选批次' : 'Compare these runs')});
     } else if (result.status!=='insufficient' && !result.comparison && !result.configuration) {
       links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
     }
@@ -47,7 +49,7 @@ export function buildEngine({data,delta,kits,subjects}:Verified) {
       const date='on' in record && record.sources.every(id=>refs.has(id))
         ? record.on+(record.end?' – '+record.end:'')
         : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
-      const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang==='zh'?' · 投稿指标':' · Submissions'):
+      const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang === 'zh-tw' ? ' · 投稿指標' : lang === 'zh' ? ' · 投稿指标' : ' · Submissions'):
         title(entry,lang);
       const path=entry.group==='geography' && event
         ? href(lang,'events/'+event.id)+'#'+c.evidence[0].id : recordPath(c.id,lang);

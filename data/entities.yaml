@@ -1,6 +1,6 @@
 - id: tiny-tapeout
   kind: project
-  name: { zh: Tiny Tapeout 01, en: Tiny Tapeout 01 }
+  name: { zh: Tiny Tapeout 01, "zh-tw":"Tiny Tapeout 01", en: Tiny Tapeout 01 }
   aliases: [TT01, Tiny Tapeout]
   disclosure:
     version: TT01 / MPW7
@@ -8,6 +8,7 @@
     silicon: { stage: submitted, source: tt01-report }
   intro:
     zh: 首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。
+    zh-tw: "首批參與者在瀏覽器中建構數位電路。Tiny Tapeout 將各自的設計整合至同一顆晶片，再透過 Google MPW7 送交製造。"
     en: The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle.
   sources: [tt01-report, shuttle-list]
 
@@ -15,6 +16,7 @@
   kind: project
   name:
     zh: 香山 · 雁栖湖
+    zh-tw: "香山 · 雁棲湖"
     en: XiangShan Yanqihu
   aliases:
     - 香山
@@ -37,6 +39,7 @@
     source: xiangshan-docs
   intro:
     zh: 雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。
+    zh-tw: "雁棲湖是第一代香山處理器。團隊記錄了設計送出與收到晶片的時間，呈現這顆開源 RISC-V 處理器的開發歷程。"
     en: Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon.
   sources:
     - xiangshan-docs
@@ -46,6 +49,7 @@
   kind: project
   name:
     zh: retroSoC
+    zh-tw: "retroSoC"
     en: retroSoC
   aliases:
     - retroSoC
@@ -67,6 +71,7 @@
       licenseSource: retrosoc-license-p8
   intro:
     zh: 开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。
+    zh-tw: "開發者原定向 Tiny Tapeout 10 提交精簡版 retroSoC。該批次後來取消，當時的設計構想仍可見於開發者的原始貼文。"
     en: A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled.
   sources:
     - tt10-post
@@ -76,19 +81,21 @@
 
 - id: opencores
   kind: organization
-  name: { zh: OpenCores, en: OpenCores }
+  name: { zh: OpenCores, "zh-tw":"OpenCores", en: OpenCores }
   aliases: [OpenCores community, 开源 IP 社区]
   intro:
     zh: OpenCores 为硬件设计者提供了一个分享和复用 IP 核的社区。它的起点可以追溯到 1999 年。
+    zh-tw: "OpenCores 為硬體設計者提供了一個分享和重複使用 IP 核心的社群。它的起點可以追溯到 1999 年。"
     en: OpenCores grew out of an effort in 1999 to help hardware designers share and reuse IP cores.
   sources: [fossi-retrospective]
 
 - id: leon
   kind: project
-  name: { zh: LEON 处理器, en: LEON }
+  name: { zh: LEON 处理器, "zh-tw":"LEON 處理器", en: LEON }
   aliases: [SPARC V8, VHDL, Jiri Gaisler, ESA]
   intro:
     zh: LEON 是面向空间应用的 32 位 SPARC V8 处理器。公开的 VHDL 模型使其他设计者可以阅读和复用它的逻辑。
+    zh-tw: "LEON 是針對空間應用的 32 位元 SPARC V8 處理器。公開的 VHDL 模型使其他設計者可以閱讀和重複使用它的邏輯。"
     en: LEON is a 32-bit SPARC V8 processor designed for space applications. Its public VHDL model let other engineers study and reuse the logic.
   disclosure:
     version: LEON / 1999
@@ -97,10 +104,11 @@
 
 - id: risc-v
   kind: technology
-  name: { zh: RISC-V 指令集, en: RISC-V }
+  name: { zh: RISC-V 指令集, "zh-tw":"RISC-V 指令集", en: RISC-V }
   aliases: [RISC V, RISCV, ISA, 指令集架构, Berkeley]
   intro:
     zh: RISC-V 是开放的指令集架构。实现同一套指令的处理器可以采用不同的微架构和许可方式。
+    zh-tw: "RISC-V 是開放的指令集架構。實作同一套指令的處理器可以採用不同的微架構和授權方式。"
     en: RISC-V is an open instruction set architecture. Processors that implement it can differ in microarchitecture and licensing.
   disclosure:
     version: RISC-V / ISA
@@ -109,10 +117,11 @@
 
 - id: open-mpw
   kind: project
-  name: { zh: Google Open MPW, en: Google Open MPW }
+  name: { zh: Google Open MPW, "zh-tw":"Google Open MPW", en: Google Open MPW }
   aliases: [MPW, 多项目晶圆, Google, Efabless, SkyWater]
   intro:
     zh: 这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。
+    zh-tw: "這項計畫讓多個獨立設計共用同一批晶圓。Google 贊助的首輪共乘批次共有 40 個名額，全數額滿。"
     en: The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled.
   disclosure:
     version: MPW / 2021
@@ -122,10 +131,11 @@
 
 - id: sky130
   kind: technology
-  name: { zh: SKY130 开放 PDK, en: SKY130 open PDK }
+  name: { zh: SKY130 开放 PDK, "zh-tw":"SKY130 開放 PDK", en: SKY130 open PDK }
   aliases: [SkyWater, 130 nm, Process Design Kit, 工艺设计套件]
   intro:
     zh: SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。
+    zh-tw: "SKY130 是 SkyWater 130 nm 製程的設計套件。公開製程資料讓設計者能夠針對真實製造條件準備佈局。"
     en: SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication.
   disclosure:
     version: SKY130 / 2020
@@ -134,28 +144,31 @@
 
 - id: fossi
   kind: organization
-  name: { zh: FOSSi 基金会, en: FOSSi Foundation }
+  name: { zh: FOSSi 基金会, "zh-tw":"FOSSi 基金會", en: FOSSi Foundation }
   aliases: [Free and Open Source Silicon, FOSSi Dial-Up, FOSSi Foundation]
   intro:
     zh: FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。
+    zh-tw: "FOSSi 基金會透過技術演講和報導記錄開源晶片社群的發展。2020 年 6 月的 Dial-Up 介紹了開放製程和共享投片的進展。"
     en: The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication.
   sources: [sky130-talk]
 
 - id: tim-ansell
   kind: person
-  name: { zh: Tim Ansell, en: Tim Ansell }
+  name: { zh: Tim Ansell, "zh-tw":"Tim Ansell", en: Tim Ansell }
   aliases: [mithro, Google]
   intro:
     zh: Tim Ansell 在 2020 年的 FOSSi Dial-Up 演讲中代表 Google 介绍了 SkyWater 开放工艺设计套件。
+    zh-tw: "Tim Ansell 在 2020 年的 FOSSi Dial-Up 演講中代表 Google 介紹了 SkyWater 開放製程設計套件。"
     en: In a 2020 FOSSi Dial-Up talk, Tim Ansell of Google introduced the open SkyWater process design kit.
   sources: [sky130-talk]
 
 - id: ysyx
   kind: project
-  name: { zh: 一生一芯, en: One Student One Chip }
+  name: { zh: 一生一芯, "zh-tw":"一生一芯", en: One Student One Chip }
   aliases: [一生一芯, YSYX, OSOC, UCAS, 国科大]
   intro:
     zh: 一生一芯把处理器设计、验证和流片带进计算机系统教学。学生既写程序，也动手设计运行这些程序的芯片。
+    zh-tw: "一生一芯把處理器設計、驗證和投片帶進電腦系統教學。學生既寫程式，也動手設計執行這些程式的晶片。"
     en: One Student One Chip brings processor design, verification and fabrication into computer systems education. Students build both software and the hardware that runs it.
   disclosure:
     version: YSYX / 2020
@@ -165,10 +178,11 @@
 
 - id: ecos
   kind: organization
-  name: { zh: ECOS 开源芯片社区, en: ECOS Open Silicon }
+  name: { zh: ECOS 开源芯片社区, "zh-tw":"ECOS 開源晶片社群", en: ECOS Open Silicon }
   aliases: [ECOS, ECOS Open Silicon]
   intro:
     zh: ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。
+    zh-tw: "ECOS 組織了基於 ICsprout 55 nm 製程的社群投片。其首輪結果記錄了處理器、儲存與介面電路的實測情況。"
     en: ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests.
   sources: [ecos-results]
 
@@ -176,6 +190,7 @@
   kind: project
   name:
     zh: Tiny Tapeout
+    zh-tw: "Tiny Tapeout"
     en: Tiny Tapeout
   aliases:
     - TT
@@ -184,6 +199,7 @@
     - IHP
   intro:
     zh: Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。
+    zh-tw: "Tiny Tapeout 將社群設計整合到共享晶片上。不同批次可能採用不同的製程，投稿日期和製造狀態也分別記錄。"
     en: Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status.
   disclosure:
     version: IHP SG13G2 / 2024
@@ -208,10 +224,11 @@
 
 - id: magic
   kind: project
-  name: { zh: Magic 版图编辑器, en: Magic layout editor }
+  name: { zh: Magic 版图编辑器, "zh-tw":"Magic 佈局編輯器", en: Magic layout editor }
   aliases: [Magic, Magic VLSI]
   intro:
     zh: Magic 把设计规则检查放到版图编辑过程中。设计者移动一块几何图形，就能在编辑器里看到新的规则冲突。
+    zh-tw: "Magic 把設計規則檢查放到佈局編輯過程中。設計者移動一塊幾何圖形，就能在編輯器裡看到新的規則衝突。"
     en: Magic checks design rules while a designer edits a chip layout. Moving a shape can reveal new violations directly in the editor.
   disclosure:
     version: Magic / ISPD 2024
@@ -220,10 +237,11 @@
 
 - id: openlane
   kind: project
-  name: { zh: OpenLane, en: OpenLane }
+  name: { zh: OpenLane, "zh-tw":"OpenLane", en: OpenLane }
   aliases: [openLANE]
   intro:
     zh: OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。
+    zh-tw: "OpenLane 將數位設計從暫存器傳輸層級描述轉換為晶片佈局。Efabless 在早期開放投片計畫中提供了支援 SKY130 的版本。"
     en: OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs.
   disclosure:
     version: OpenLane / 2020
@@ -232,10 +250,11 @@
 
 - id: ieda
   kind: project
-  name: { zh: iEDA 物理设计工具, en: iEDA physical design tools }
+  name: { zh: iEDA 物理设计工具, "zh-tw":"iEDA 實體設計工具", en: iEDA physical design tools }
   aliases: [iEDA]
   intro:
     zh: iEDA 提供从芯片布局到布线的开源工具和程序库，供研究者实现和评估物理设计方法。
+    zh-tw: "iEDA 提供從晶片佈局到繞線的開源工具和程式庫，供研究者實作和評估實體設計方法。"
     en: iEDA provides open tools and libraries for placement and routing so researchers can implement and evaluate physical design methods.
   disclosure:
     version: iEDA / arXiv v1
@@ -245,10 +264,11 @@
 
 - id: ics55
   kind: technology
-  name: { zh: 浙江创芯 55 nm 工艺设计套件, en: ICsprout 55 nm process design kit }
+  name: { zh: 浙江创芯 55 nm 工艺设计套件, "zh-tw":"浙江創芯 55 nm 製程設計套件", en: ICsprout 55 nm process design kit }
   aliases: [ICS55, ICsprout, 浙江创芯]
   intro:
     zh: 浙江创芯和浙江大学集成电路学院共同研发 ICS55，ECOS 团队负责维护与发布。该套件提供设计规则、器件模型和标准单元库。
+    zh-tw: "浙江創芯和浙江大學積體電路學院共同研發 ICS55，ECOS 團隊負責維護與釋出。該套件提供設計規則、元件模型和標準元件庫。"
     en: ICsprout and Zhejiang University’s School of Integrated Circuits developed ICS55. ECOS maintains and releases the kit, which provides design rules, device models and standard cells.
   disclosure:
     version: ICS55 / 2025-10
@@ -257,10 +277,11 @@
 
 - id: verilator
   kind: project
-  name: { zh: "Verilator", en: "Verilator" }
+  name: { zh: "Verilator", "zh-tw":"Verilator", en: "Verilator" }
   aliases: ["Verilator2", "Verilog 仿真器"]
   intro:
     zh: Verilator 将 Verilog 或 SystemVerilog 设计转换为 C++ 或 SystemC 模型。设计者编译模型后，就能在软件中运行仿真。
+    zh-tw: "Verilator 將 Verilog 或 SystemVerilog 設計轉換為 C++ 或 SystemC 模型。設計者編譯模型後，就能在軟體中執行模擬。"
     en: Verilator translates Verilog or SystemVerilog designs into C++ or SystemC models. Designers compile the models to run simulations in software.
   disclosure:
     version: Verilator
@@ -269,10 +290,11 @@
 
 - id: yosys
   kind: project
-  name: { zh: "Yosys 逻辑综合框架", en: "Yosys synthesis framework" }
+  name: { zh: "Yosys 逻辑综合框架", "zh-tw":"Yosys 邏輯合成框架", en: "Yosys synthesis framework" }
   aliases: ["Yosys", "Yosys Open Synthesis Suite"]
   intro:
     zh: Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。
+    zh-tw: "Yosys 是一套開源的暫存器傳輸層級合成框架。它讓設計者把硬體描述轉換成邏輯網表，也讓研究者試驗不同的合成演算法。"
     en: Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms.
   disclosure:
     version: Yosys
@@ -281,10 +303,11 @@
 
 - id: qflow
   kind: project
-  name: { zh: "qflow 数字设计流程", en: "qflow digital design flow" }
+  name: { zh: "qflow 数字设计流程", "zh-tw":"qflow 數位設計流程", en: "qflow digital design flow" }
   aliases: ["qflow", "Qflow"]
   intro:
     zh: qflow 把数字芯片设计中的综合、布局和布线工具串联起来。设计者可以为不同的目标工艺选择相应的技术文件。
+    zh-tw: "qflow 把數位晶片設計中的合成、佈局和繞線工具串聯起來。設計者可以為不同的目標製程選擇相應的技術檔案。"
     en: qflow connects synthesis, placement and routing tools for digital chip design. Designers can select a set of technology files for each target process.
   disclosure:
     version: qflow 1.4
@@ -295,12 +318,14 @@
   kind: project
   name:
     zh: cocotb 验证框架
+    zh-tw: "cocotb 驗證框架"
     en: cocotb verification framework
   aliases:
     - cocotb
     - Python RTL 验证
   intro:
     zh: cocotb 让工程师用 Python 编写测试平台，驱动仿真器中的 VHDL 或 Verilog 设计，并检查输出信号。
+    zh-tw: "cocotb 讓工程師用 Python 編寫測試平台，驅動模擬器中的 VHDL 或 Verilog 設計，並檢查輸出訊號。"
     en: cocotb lets engineers write testbenches in Python to drive a VHDL or Verilog design in a simulator and check its outputs.
   disclosure:
     version: cocotb
@@ -326,6 +351,7 @@
   kind: project
   name:
     zh: OpenRAM 存储器编译器
+    zh-tw: "OpenRAM 記憶體編譯器"
     en: OpenRAM memory compiler
   aliases:
     - OpenRAM
@@ -333,6 +359,7 @@
     - SRAM compiler
   intro:
     zh: OpenRAM 为芯片设计生成静态随机存取存储器（SRAM）。同一份配置可以生成版图、网表、时序和功耗模型。
+    zh-tw: "OpenRAM 為晶片設計生成靜態隨機存取記憶體（SRAM）。同一份配置可以生成佈局、網表、時序和功耗模型。"
     en: OpenRAM generates static random access memory (SRAM) for chip designs. A single configuration can produce layouts, netlists, timing models and power models.
   disclosure:
     version: OpenRAM
@@ -350,10 +377,11 @@
 
 - id: openroad
   kind: project
-  name: { zh: "OpenROAD", en: "OpenROAD" }
+  name: { zh: "OpenROAD", "zh-tw":"OpenROAD", en: "OpenROAD" }
   aliases: ["OpenROAD Project", "OpenROAD 项目"]
   intro:
     zh: OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。
+    zh-tw: "OpenROAD 開發開源數位晶片設計工具，目標是把暫存器傳輸層級描述自動轉換為 GDSII 佈局。加州大學聖地牙哥分校主導組織了專案團隊。"
     en: OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team.
   disclosure:
     version: OpenROAD
@@ -362,10 +390,11 @@
 
 - id: opensta
   kind: project
-  name: { zh: "OpenSTA 静态时序分析器", en: "OpenSTA static timing analyzer" }
+  name: { zh: "OpenSTA 静态时序分析器", "zh-tw":"OpenSTA 靜態時序分析器", en: "OpenSTA static timing analyzer" }
   aliases: ["OpenSTA", "Parallax Static Timing Analyzer"]
   intro:
     zh: OpenSTA 在门级网表上检查信号传输时间。它读取单元库、时序约束和延迟数据，报告哪些路径未满足设计要求。
+    zh-tw: "OpenSTA 在閘級網表上檢查訊號傳遞時間。它讀取元件庫、時序限制和延遲資料，報告哪些路徑未滿足設計要求。"
     en: OpenSTA checks signal timing on gate-level netlists. It reads cell libraries, timing constraints and delay data to report paths that miss design requirements.
   disclosure:
     version: OpenSTA
@@ -374,166 +403,183 @@
 
 - id: ngspice
   kind: "project"
-  name: {"zh":"ngspice 电路仿真器","en":"ngspice circuit simulator"}
+  name: {"zh":"ngspice 电路仿真器","zh-tw":"ngspice 電路模擬器", "en":"ngspice circuit simulator"}
   aliases: ["ngspice", "NGSPICE"]
   intro:
     zh: "ngspice 用网表描述电路，可以在同一次仿真中处理模拟器件和数字信号。"
+    zh-tw: "ngspice 用網表描述電路，可以在同一次模擬中處理類比元件和數位訊號。"
     en: "ngspice reads circuit netlists and can simulate analog components and digital signals together."
   disclosure: {"version":"ngspice circuit simulator","layers":[{"layer":"tools","access":"open","source":"ngspice-site"}]}
   sources: ["ngspice-site", "ngspice-pre", "ngspice-log", "ngspice-47-notes"]
 
 - id: ghdl
   kind: "project"
-  name: {"zh":"GHDL 仿真器","en":"GHDL simulator"}
+  name: {"zh":"GHDL 仿真器","zh-tw":"GHDL 模擬器", "en":"GHDL simulator"}
   aliases: ["GHDL", "VHDL simulator"]
   intro:
     zh: "GHDL 可以分析、编译和仿真 VHDL 设计。项目还提供实验性的综合功能。"
+    zh-tw: "GHDL 可以分析、編譯和模擬 VHDL 設計。專案還提供實驗性的合成功能。"
     en: "GHDL analyzes, compiles and simulates VHDL designs. The project also offers experimental synthesis support."
   disclosure: {"version":"GHDL simulator","layers":[{"layer":"tools","access":"open","source":"ghdl-repo"}]}
   sources: ["ghdl-repo", "ghdl-index", "antmicro-can"]
 
 - id: dreamplace
   kind: "project"
-  name: {"zh":"DREAMPlace 布局器","en":"DREAMPlace placer"}
+  name: {"zh":"DREAMPlace 布局器","zh-tw":"DREAMPlace 佈局器", "en":"DREAMPlace placer"}
   aliases: ["DREAMPlace", "GPU placement"]
   intro:
     zh: "DREAMPlace 把芯片布局的优化问题转化为类似训练神经网络的计算，用 PyTorch 和 GPU 加速求解。"
+    zh-tw: "DREAMPlace 把晶片佈局的最佳化問題轉化為類似訓練神經網路的計算，用 PyTorch 和 GPU 加速求解。"
     en: "DREAMPlace casts placement optimization as a computation similar to training a neural network. It uses PyTorch and GPUs to accelerate the solve."
   disclosure: {"version":"DREAMPlace placer","layers":[{"layer":"tools","access":"open","source":"dreamplace-repo"}]}
   sources: ["dreamplace-pdf", "dreamplace-page", "dreamplace-repo"]
 
 - id: chipyard
   kind: "project"
-  name: {"zh":"Chipyard 系统芯片框架","en":"Chipyard SoC framework"}
+  name: {"zh":"Chipyard 系统芯片框架","zh-tw":"Chipyard 系統晶片框架", "en":"Chipyard SoC framework"}
   aliases: ["Chipyard", "Rocket Chip"]
   intro:
     zh: "Chipyard 把可配置的硬件生成器、仿真环境和物理实现工具组织到同一套系统芯片开发流程中。"
+    zh-tw: "Chipyard 把可配置的硬體生成器、模擬環境和實體實現工具組織到同一套系統晶片開發流程中。"
     en: "Chipyard brings configurable hardware generators, simulation environments and physical implementation tools into one SoC development flow."
   disclosure: {"version":"Chipyard SoC framework","layers":[{"layer":"tools","access":"open","source":"chipyard-repo"}]}
   sources: ["chipyard-paper", "chipyard-repo"]
 
 - id: auc-oshw
   kind: "organization"
-  name: {"zh":"开罗美国大学开源硬件实验室","en":"AUC Open Source Hardware Lab"}
+  name: {"zh":"开罗美国大学开源硬件实验室","zh-tw":"開羅美國大學開源硬體實驗室", "en":"AUC Open Source Hardware Lab"}
   aliases: ["AUC", "American University in Cairo"]
   intro:
     zh: "实验室的项目涵盖存储器生成、可测试性设计和云端数字电路设计。"
+    zh-tw: "實驗室的專案涵蓋記憶體生成、可測試性設計和雲端數位電路設計。"
     en: "The lab’s projects span memory generation, design for test and cloud-based digital design."
   sources: ["auc-lab"]
 
 - id: surelog
   kind: "project"
-  name: {"zh":"Surelog 前端","en":"Surelog frontend"}
+  name: {"zh":"Surelog 前端","zh-tw":"Surelog 前端", "en":"Surelog frontend"}
   aliases: ["Surelog", "UHDM"]
   intro:
     zh: "Surelog 解析 SystemVerilog 设计，向其他工具提供可读取的中间表示。"
+    zh-tw: "Surelog 解析 SystemVerilog 設計，向其他工具提供可讀取的中間表示。"
     en: "Surelog processes SystemVerilog designs and provides an intermediate representation for other tools."
   disclosure: {"version":"Surelog frontend","layers":[{"layer":"tools","access":"open","source":"sv-ecosystem"}]}
   sources: ["sv-ecosystem", "antmicro-tiny"]
 
 - id: iic-osic-tools
   kind: "project"
-  name: {"zh":"IIC-OSIC-TOOLS 设计环境","en":"IIC-OSIC-TOOLS design environment"}
+  name: {"zh":"IIC-OSIC-TOOLS 设计环境","zh-tw":"IIC-OSIC-TOOLS 設計環境", "en":"IIC-OSIC-TOOLS design environment"}
   aliases: ["IIC-OSIC-TOOLS", "JKU"]
   intro:
     zh: "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。"
+    zh-tw: "林茨約翰內斯·開普勒大學積體電路研究所把類比和數位晶片設計工具打包到 Docker 映像檔中。"
     en: "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image."
   disclosure: {"version":"IIC-OSIC-TOOLS design environment","layers":[{"layer":"tools","access":"open","source":"iic-tools-repo"}]}
   sources: ["iic-tools-tag", "iic-tools-repo"]
 
 - id: openroad-initiative
   kind: "organization"
-  name: {"zh":"OpenROAD Initiative","en":"OpenROAD Initiative"}
+  name: {"zh":"OpenROAD Initiative","zh-tw":"OpenROAD Initiative", "en":"OpenROAD Initiative"}
   aliases: ["OpenROAD 非营利组织"]
   intro:
     zh: "OpenROAD Initiative 为 OpenROAD 及相关开源工具的持续发展提供治理和技术方向。"
+    zh-tw: "OpenROAD Initiative 為 OpenROAD 及相關開源工具的持續發展提供治理和技術方向。"
     en: "The OpenROAD Initiative supports the long-term development of OpenROAD and related open tools through governance and technical direction."
   sources: ["openroad-governance", "openroad-history"]
 
 - id: librelane
   kind: "project"
-  name: {"zh":"LibreLane","en":"LibreLane"}
+  name: {"zh":"LibreLane","zh-tw":"LibreLane", "en":"LibreLane"}
   aliases: ["OpenLane 2", "OpenLane2"]
   intro:
     zh: "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。"
+    zh-tw: "LibreLane 是從 OpenLane 2 延續而來的開源 ASIC 實作框架，支援設計者組合、修改和共享設計流程。"
     en: "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows."
   disclosure: {"version":"LibreLane","layers":[{"layer":"tools","access":"open","source":"librelane-repo"}]}
   sources: ["librelane-history", "librelane-repo", "librelane-followup", "openlane-april"]
 
 - id: basilisk
   kind: "project"
-  name: {"zh":"Basilisk 系统芯片","en":"Basilisk SoC"}
+  name: {"zh":"Basilisk 系统芯片","zh-tw":"Basilisk 系統晶片", "en":"Basilisk SoC"}
   aliases: ["Basilisk", "Iguana"]
   intro:
     zh: "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。"
+    zh-tw: "Basilisk 是 PULP 團隊針對 IHP 130 nm 製程開發的 64 位元 RISC-V 系統晶片，設計目標包括執行 Linux。"
     en: "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux."
   disclosure: {"version":"Basilisk / 2024","layers":[{"layer":"rtl","access":"open","source":"basilisk-repo"},{"layer":"tools","access":"open","source":"basilisk-preprint"},{"layer":"pdk","access":"open","source":"basilisk-repo"}],"silicon":{"stage":"submitted","source":"basilisk-preprint"}}
   sources: ["basilisk-preprint", "basilisk-post", "basilisk-repo"]
 
 - id: greyhound
   kind: "project"
-  name: {"zh":"Greyhound 系统芯片","en":"Greyhound SoC"}
+  name: {"zh":"Greyhound 系统芯片","zh-tw":"Greyhound 系統晶片", "en":"Greyhound SoC"}
   aliases: ["Greyhound", "CV32E40X"]
   intro:
     zh: "Greyhound 将 RISC-V 处理器与可重配置逻辑集成在同一块芯片上，采用 IHP SG13G2 工艺。"
+    zh-tw: "Greyhound 將 RISC-V 處理器與可重配置邏輯整合在同一塊晶片上，採用 IHP SG13G2 製程。"
     en: "Greyhound combines a RISC-V processor and reconfigurable logic on one chip using the IHP SG13G2 process."
   disclosure: {"version":"Greyhound / 2025","layers":[{"layer":"pdk","access":"open","source":"greyhound-fsic"},{"layer":"tools","access":"open","source":"greyhound-fsic"}],"silicon":{"stage":"returned","source":"greyhound-post"}}
   sources: ["greyhound-fsic", "greyhound-post"]
 
 - id: fabulous
   kind: "project"
-  name: {"zh":"FABulous 嵌入式 FPGA 框架","en":"FABulous embedded FPGA framework"}
+  name: {"zh":"FABulous 嵌入式 FPGA 框架","zh-tw":"FABulous 嵌入式 FPGA 框架", "en":"FABulous embedded FPGA framework"}
   aliases: ["FABulous", "eFPGA"]
   intro:
     zh: "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。"
+    zh-tw: "FABulous 根據架構描述生成可嵌入晶片的 FPGA 陣列，併為使用者設計提供配套工具。"
     en: "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it."
   disclosure: {"version":"FABulous embedded FPGA framework","layers":[{"layer":"tools","access":"open","source":"fabulous-project"}]}
   sources: ["fabulous-docs", "fabulous-project", "greyhound-fsic"]
 
 - id: spade
   kind: "project"
-  name: {"zh":"Spade 硬件描述语言","en":"Spade hardware description language"}
+  name: {"zh":"Spade 硬件描述语言","zh-tw":"Spade 硬體描述語言", "en":"Spade hardware description language"}
   aliases: ["Spade", "Spade HDL"]
   intro:
     zh: "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。"
+    zh-tw: "Spade 把管線延遲寫進語言的型別系統，讓設計者在硬體描述中直接表達流水級。"
     en: "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions."
   sources: ["spade-language", "spade-counter"]
 
 - id: design-signoff
   kind: "technology"
-  name: {"zh":"芯片设计签核","en":"Chip design sign-off"}
+  name: {"zh":"芯片设计签核","zh-tw":"晶片設計簽核", "en":"Chip design sign-off"}
   aliases: ["signoff", "sign-off", "量产签核"]
   intro:
     zh: "设计签核用于判断芯片设计是否满足投产前的验证要求。VLSI Korea 的分析讨论了工厂认可的检查流程和硅片实测之间的关系。"
+    zh-tw: "設計簽核用於判斷晶片設計是否符合投產前的驗證要求。VLSI Korea 的分析討論了晶圓廠認可的檢查流程與晶片實測之間的關係。"
     en: "Design sign-off assesses whether a chip meets verification requirements before production. VLSI Korea examines the connection between foundry-qualified checks and measurements on silicon."
   sources: ["vlsi-signoff"]
 
 - id: gf180mcu
   kind: "technology"
-  name: {"zh":"GF180MCU 开放工艺套件","en":"GF180MCU open process kit"}
+  name: {"zh":"GF180MCU 开放工艺套件","zh-tw":"GF180MCU 開放製程套件", "en":"GF180MCU open process kit"}
   aliases: ["GF180MCU", "GF180", "GlobalFoundries"]
   intro:
     zh: "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。"
+    zh-tw: "GF180MCU 為格芯的 180 nm 微控制器製程提供開放設計資料。"
     en: "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process."
   disclosure: {"version":"GF180MCU / 2022","layers":[{"layer":"pdk","access":"open","source":"gf180-announcement"}]}
   sources: ["gf180-announcement", "gf180-code", "mpw-report-2023"]
 
 - id: sg13g2
   kind: "technology"
-  name: {"zh":"IHP SG13G2 开放工艺套件","en":"IHP SG13G2 open process kit"}
+  name: {"zh":"IHP SG13G2 开放工艺套件","zh-tw":"IHP SG13G2 開放製程套件", "en":"IHP SG13G2 open process kit"}
   aliases: ["IHP SG13G2", "SG13G2", "IHP-Open-PDK"]
   intro:
     zh: "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。"
+    zh-tw: "IHP 的 SG13G2 設計套件針對 130 nm BiCMOS 製程，支援類比、混合訊號和射頻電路設計。"
     en: "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs."
   disclosure: {"version":"SG13G2 / Early access","layers":[{"layer":"pdk","access":"open","source":"ihp-repo"}]}
   sources: ["ihp-repo", "ihp-discussion"]
 
 - id: glayout
   kind: "project"
-  name: {"zh":"GLayout 模拟版图框架","en":"GLayout analog layout framework"}
+  name: {"zh":"GLayout 模拟版图框架","zh-tw":"GLayout 類比佈局框架", "en":"GLayout analog layout framework"}
   aliases: ["GLayout", "OpenFASOC"]
   intro:
     zh: "GLayout 用文本描述模拟版图，使研究者能够从自然语言指令生成电路布局。"
+    zh-tw: "GLayout 用文字描述類比佈局，使研究者能夠從自然語言指令生成電路佈局。"
     en: "GLayout represents analog layouts as text so researchers can generate layouts from natural language instructions."
   sources: ["glayout-paper", "glayout-proceedings", "glayout-repo", "glayout-snapshot"]
   disclosure:
@@ -543,29 +589,32 @@
 
 - id: tt-sdr
   kind: "project"
-  name: {"zh":"Tiny Tapeout 软件定义无线电","en":"Tiny Tapeout software-defined radio"}
+  name: {"zh":"Tiny Tapeout 软件定义无线电","zh-tw":"Tiny Tapeout 軟體定義無線電", "en":"Tiny Tapeout software-defined radio"}
   aliases: ["SDR", "GNU Radio", "TT06 ADC", "TT07 mixer"]
   intro:
     zh: "Sylvain Munaut 把两个批次的模拟芯片设计组合成一台软件定义无线电接收机。"
+    zh-tw: "Sylvain Munaut 把兩個批次的類比晶片設計組合成一臺軟體定義無線電接收機。"
     en: "Sylvain Munaut combined analog designs from two Tiny Tapeout runs to build a software-defined radio receiver."
   sources: ["sdr-demonstration", "sdr-hackaday", "tt06-sar-adc", "tt07-gilbert"]
 
 - id: ciel
   kind: "project"
-  name: {"zh":"Ciel 工艺套件版本管理器","en":"Ciel PDK version manager"}
+  name: {"zh":"Ciel 工艺套件版本管理器","zh-tw":"Ciel 製程套件版本管理器", "en":"Ciel PDK version manager"}
   aliases: ["Ciel", "open_pdks"]
   intro:
     zh: "Ciel 帮助设计团队构建和切换开源工艺设计套件的版本。"
+    zh-tw: "Ciel 幫助設計團隊建置和切換開源製程設計套件的版本。"
     en: "Ciel helps design teams build and switch between versions of open process design kits."
   disclosure: {"version":"Ciel PDK version manager","layers":[{"layer":"tools","access":"open","source":"ciel-code"}]}
   sources: ["ciel-code", "ciel-package", "ciel-jku"]
 
 - id: chipalooza
   kind: "project"
-  name: {"zh":"Chipalooza 模拟设计挑战赛","en":"Chipalooza analog design challenge"}
+  name: {"zh":"Chipalooza 模拟设计挑战赛","zh-tw":"Chipalooza 類比設計挑戰賽", "en":"Chipalooza analog design challenge"}
   aliases: ["Chipalooza", "Chipalooza Challenge"]
   intro:
     zh: "Chipalooza 征集开源模拟电路模块，把多项设计集成到共享测试芯片上。"
+    zh-tw: "Chipalooza 徵集開源類比電路模組，把多項設計整合到共享測試晶片上。"
     en: "Chipalooza invites open analog circuit designs and integrates multiple projects on shared test chips."
   sources: ["chipalooza-site", "chipalooza-schedule"]
 
@@ -573,12 +622,14 @@
   kind: project
   name:
     zh: JKU 开源芯片画廊
+    zh-tw: "JKU 開源晶片畫廊"
     en: JKU open chip gallery
   aliases:
     - Open Source Chip Gallery
     - IIC JKU
   intro:
     zh: 约翰内斯·开普勒大学集成电路研究所的画廊按工艺、班车、流片月份和尺寸整理芯片设计。
+    zh-tw: "約翰內斯·開普勒大學積體電路研究所的畫廊按製程、共乘批次、投片月份和尺寸整理晶片設計。"
     en: The Institute for Integrated Circuits at Johannes Kepler University catalogs chip designs by process, shuttle, tapeout month and dimensions.
   sources:
     - jku-gallery
@@ -599,74 +650,82 @@
 
 - id: sg13-pll
   kind: "project"
-  name: {"zh":"2.4 GHz 分数分频锁相环","en":"2.4 GHz fractional-N PLL"}
+  name: {"zh":"2.4 GHz 分数分频锁相环","zh-tw":"2.4 GHz 分數分頻鎖相環", "en":"2.4 GHz fractional-N PLL"}
   aliases: ["LC-VCO", "UNIC-CASS", "ΔΣ PLL"]
   intro:
     zh: "这项锁相环设计采用 IHP SG13G2 工艺，把带有定制螺旋电感的压控振荡器集成进电路。"
+    zh-tw: "這項鎖相環設計採用 IHP SG13G2 製程，把帶有客製化螺旋電感的壓控振盪器整合進電路。"
     en: "This phase-locked loop design uses IHP SG13G2 and incorporates a voltage-controlled oscillator with a custom spiral inductor."
   disclosure: {"version":"UNIC-CASS / 2026","layers":[{"layer":"tools","access":"open","source":"pll-paper"}],"silicon":{"stage":"submitted","source":"pll-submission"}}
   sources: ["pll-paper", "pll-submission"]
 
 - id: mini-mosbius
   kind: "project"
-  name: {"zh":"Mini MOSBius 模拟电路实验平台","en":"Mini MOSBius analog circuit playground"}
+  name: {"zh":"Mini MOSBius 模拟电路实验平台","zh-tw":"Mini MOSBius 類比電路實驗平台", "en":"Mini MOSBius analog circuit playground"}
   aliases: ["Mini MOSBius", "MOSBius"]
   intro:
     zh: "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。"
+    zh-tw: "Mini MOSBius 讓學習者在 Tiny Tapeout 晶片上連線電晶體，搭建並測試簡單電路。"
     en: "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
   sources: ["mini-mosbius-guide"]
 
 - id: ihp-free-mpw
   kind: "project"
-  name: {"zh":"IHP 免费多项目晶圆计划","en":"IHP Free MPW"}
+  name: {"zh":"IHP 免费多项目晶圆计划","zh-tw":"IHP 免費多專案晶圓計畫", "en":"IHP Free MPW"}
   aliases: ["Free MPW", "IHP-Open-DesignLib", "FMD-QNC"]
   intro:
     zh: "IHP 通过开放设计库接收非商业芯片设计，支持高校教学和研究。"
+    zh-tw: "IHP 透過開放設計庫接收非商業晶片設計，支援大專院校教學和研究。"
     en: "IHP accepts non-commercial chip designs through an open design library for applications including university teaching and research."
   sources: ["ihp-mpw-intake"]
 
 - id: efabless
   kind: "organization"
-  name: {"zh":"Efabless","en":"Efabless"}
+  name: {"zh":"Efabless","zh-tw":"Efabless", "en":"Efabless"}
   aliases: ["Efabless Corporation", "eFabless"]
   intro:
     zh: "Efabless 曾参与运营 Google 赞助的开放流片班车。平台关停时，不同批次的设计处于制造和封装的不同阶段。"
+    zh-tw: "Efabless 曾參與營運由 Google 贊助的開放共乘投片服務。平台停止營運時，各批次的設計分別處於不同的製造與封裝階段。"
     en: "Efabless helped run Google-sponsored open wafer shuttles. Designs were at different stages of fabrication and packaging when the platform closed."
   sources: ["antmicro-shuttle", "efabless-tt-notice", "closure-press", "shuttle-list", "chipfoundry-release"]
 
 - id: chipfoundry
   kind: "organization"
-  name: {"zh":"ChipFoundry","en":"ChipFoundry"}
+  name: {"zh":"ChipFoundry","zh-tw":"ChipFoundry", "en":"ChipFoundry"}
   aliases: ["Umbralogic Technologies"]
   intro:
     zh: "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。"
+    zh-tw: "Umbralogic Technologies 以 ChipFoundry 的名稱經營客製化晶片服務。"
     en: "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry."
   sources: ["chipfoundry-release"]
 
 - id: wafer-space
   kind: "project"
-  name: {"zh":"wafer.space","en":"wafer.space"}
+  name: {"zh":"wafer.space","zh-tw":"wafer.space", "en":"wafer.space"}
   aliases: ["Wafer Space", "wafer.space Run 1"]
   intro:
     zh: "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。"
+    zh-tw: "wafer.space 將晶圓面積分成可購買的設計名額，首輪選用 GF180MCU 製程。"
     en: "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
   sources: ["wafer-run-one"]
 
 - id: opensusi
   kind: "project"
-  name: {"zh":"OpenSUSI-MPW 共享流片","en":"OpenSUSI-MPW shared wafer service"}
+  name: {"zh":"OpenSUSI-MPW 共享流片","zh-tw":"OpenSUSI-MPW 共享投片", "en":"OpenSUSI-MPW shared wafer service"}
   aliases: ["OpenSUSI", "OpenSUSI-MPW"]
   intro:
     zh: "OpenSUSI 将不同参与者的芯片版图集中交给东海理化制造，首轮采用 1 µm CMOS 工艺。"
+    zh-tw: "OpenSUSI 將不同參與者的晶片佈局集中交給東海理化製造，首輪採用 1 µm CMOS 製程。"
     en: "OpenSUSI collects layouts from several participants for fabrication by Tokai Rika. The first run used a 1 µm CMOS process."
   sources: ["opensusi-call", "opensusi-service"]
 
 - id: tr-one
   kind: "technology"
-  name: {"zh":"TR-1um 开放工艺套件","en":"TR-1um open process kit"}
+  name: {"zh":"TR-1um 开放工艺套件","zh-tw":"TR-1um 開放製程套件", "en":"TR-1um open process kit"}
   aliases: ["TR-1um", "TR-1µm", "东海理化", "Tokai Rika"]
   intro:
     zh: "OpenSUSI 与东海理化推动公开 1 µm CMOS 工艺设计资料。"
+    zh-tw: "OpenSUSI 與東海理化推動公開 1 µm CMOS 製程設計資料。"
     en: "OpenSUSI and Tokai Rika worked together to open design information for a 1 µm CMOS process."
   disclosure: {"version":"TR-1um","layers":[{"layer":"pdk","access":"open","source":"opensusi-call"}]}
   sources: ["opensusi-call", "opensusi-service"]
@@ -675,12 +734,14 @@
   kind: project
   name:
     zh: TinyQV RISC-V 系统芯片
+    zh-tw: "TinyQV RISC-V 系統晶片"
     en: TinyQV RISC-V SoC
   aliases:
     - TinyQV
     - tt_um_MichaelBell_tinyQV
   intro:
     zh: Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。
+    zh-tw: "Michael Bell 的 TinyQV 在多個 Tiny Tapeout 批次中出現，佈局大小和資源分配隨批次變化。"
     en: Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run.
   sources:
     - tinyqv-layout
@@ -694,147 +755,163 @@
 
 - id: sscs-pico
   kind: "project"
-  name: {"zh":"IEEE SSCS PICO 计划","en":"IEEE SSCS PICO"}
+  name: {"zh":"IEEE SSCS PICO 计划","zh-tw":"IEEE SSCS PICO 計畫", "en":"IEEE SSCS PICO"}
   aliases: ["Chipathon", "Platform for Integrated Circuit Design Outreach"]
   intro:
     zh: "PICO 通过线上工作坊、制造资助和团队竞赛，让参与者接触集成电路设计。"
+    zh-tw: "PICO 透過線上工作坊、製造資助和團隊競賽，讓參與者接觸積體電路設計。"
     en: "PICO combines online workshops, fabrication sponsorship and team challenges to introduce participants to integrated circuit design."
   sources: ["pico-timeline", "pico-slides", "pico-2022-column", "pico-2023-column"]
 
 - id: fsic
   kind: "project"
-  name: {"zh":"自由硅会议","en":"Free Silicon Conference"}
+  name: {"zh":"自由硅会议","zh-tw":"自由矽會議", "en":"Free Silicon Conference"}
   aliases: ["FSiC", "Free Silicon"]
   intro:
     zh: "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。"
+    zh-tw: "FSiC 彙集自由與開源積體電路設計工具的研究者、開發者和使用者。"
     en: "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
   sources: ["fsic-2022-program"]
 
 - id: stanford-vlsi
   kind: "project"
-  name: {"zh":"斯坦福 VLSI 项目课","en":"Stanford VLSI design projects"}
+  name: {"zh":"斯坦福 VLSI 项目课","zh-tw":"史丹佛 VLSI 專案課", "en":"Stanford VLSI design projects"}
   aliases: ["EE272B", "EE372", "Design Projects in VLSI Systems II"]
   intro:
     zh: "课程以两人小组为单位，引导学生从设计提案走到物理验证和流片准备。"
+    zh-tw: "課程以兩人小組為單位，引導學生從設計提案走到實體驗證和投片準備。"
     en: "Students work in pairs, taking a proposal through physical verification and tapeout preparation."
   sources: ["ee272b-spring", "ee372-spring"]
 
 - id: cmu-18224
   kind: "project"
-  name: {"zh":"卡内基梅隆大学开源芯片设计课","en":"Carnegie Mellon open chip design course"}
+  name: {"zh":"卡内基梅隆大学开源芯片设计课","zh-tw":"卡內基梅隆大學開源晶片設計課", "en":"Carnegie Mellon open chip design course"}
   aliases: ["CMU 18-224", "18-224"]
   intro:
     zh: "18-224 课程让不同学习阶段的学生用开源工具设计和验证数字电路。"
+    zh-tw: "18-224 課程讓不同學習階段的學生用開源工具設計和驗證數位電路。"
     en: "Course 18-224 brings students at different stages of study together to design and verify digital circuits with open tools."
   sources: ["cmu-ece-story", "cmu-labs"]
 
 - id: croc
   kind: "project"
-  name: {"zh":"Croc 教学系统芯片","en":"Croc teaching SoC"}
+  name: {"zh":"Croc 教学系统芯片","zh-tw":"Croc 教學系統晶片", "en":"Croc teaching SoC"}
   aliases: ["Croc", "MLEM", "VLSI2"]
   intro:
     zh: "Croc 是 PULP 团队开发的可扩展微控制器平台，用于教授 RISC-V 芯片设计与实现。"
+    zh-tw: "Croc 是 PULP 團隊開發的可擴充微控制器平台，用於教授 RISC-V 晶片設計與實作。"
     en: "Croc is an extensible microcontroller platform from the PULP team for teaching RISC-V chip design and implementation."
   disclosure: {"version":"MLEM","layers":[{"layer":"rtl","access":"open","source":"vlsi2-notice"}],"silicon":{"stage":"validated","source":"croc-source"}}
   sources: ["croc-paper", "croc-source", "croc-team-post", "vlsi2-notice"]
 
 - id: dtu-teaching
   kind: "project"
-  name: {"zh":"丹麦技术大学教学芯片","en":"DTU teaching SoC"}
+  name: {"zh":"丹麦技术大学教学芯片","zh-tw":"丹麥技術大學教學晶片", "en":"DTU teaching SoC"}
   aliases: ["dtu-soc-2026", "DTU Compute"]
   intro:
     zh: "丹麦技术大学把芯片设计引入本科教学，学生使用个人电脑完成数字设计和物理实现。"
+    zh-tw: "丹麥技術大學把晶片設計引入大學部教學，學生使用個人電腦完成數位設計和實體實現。"
     en: "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
   disclosure: {"version":"dtu-soc-2026","layers":[{"layer":"tools","access":"open","source":"dtu-course-slides"}],"silicon":{"stage":"submitted","source":"dtu-course-slides"}}
   sources: ["dtu-course-slides", "dtu-project", "dtu-workshop-report"]
 
 - id: cornell-c2s2
   kind: "project"
-  name: {"zh":"康奈尔学生芯片团队","en":"Cornell Custom Silicon Systems"}
+  name: {"zh":"康奈尔学生芯片团队","zh-tw":"康乃爾學生晶片團隊", "en":"Cornell Custom Silicon Systems"}
   aliases: ["C2S2"]
   intro:
     zh: "C2S2 是康奈尔大学本科生团队，使用开源工具设计和测试定制芯片。"
+    zh-tw: "C2S2 是康乃爾大學的大學部學生團隊，使用開源工具設計和測試客製化晶片。"
     en: "C2S2 is a Cornell undergraduate team that designs and tests custom chips with open tools."
   sources: ["cornell-report"]
 
 - id: utfsm-rv
   kind: "project"
-  name: {"zh":"智利 UTFSM 的 RISC-V 教学项目","en":"RISC-V education at UTFSM in Chile"}
+  name: {"zh":"智利 UTFSM 的 RISC-V 教学项目","zh-tw":"智利 UTFSM 的 RISC-V 教學專案", "en":"RISC-V education at UTFSM in Chile"}
   aliases: ["UTFSM", "Universidad Técnica Federico Santa María"]
   intro:
     zh: "智利费德里科圣玛丽亚理工大学的团队把单周期处理器扩展到 RV32I，并使用开放工艺资料完成设计。"
+    zh-tw: "智利費德里科聖瑪麗亞理工大學的團隊把單週期處理器擴充到 RV32I，並使用開放製程資料完成設計。"
     en: "A team at Universidad Técnica Federico Santa María in Chile extended a single-cycle processor to RV32I and used open process data for implementation."
   sources: ["utfsm-report", "chile-repost"]
 
 - id: ladib
   kind: "project"
-  name: {"zh":"拉丁美洲数字集成电路设计训练营","en":"Latin American Digital IC Design Bootcamp"}
+  name: {"zh":"拉丁美洲数字集成电路设计训练营","zh-tw":"拉丁美洲數位積體電路設計訓練營", "en":"Latin American Digital IC Design Bootcamp"}
   aliases: ["LADIB", "LATAM Digital IC Design Bootcamp"]
   intro:
     zh: "LADIB 通过短期密集课程教授数字集成电路的设计和实现。"
+    zh-tw: "LADIB 透過短期密集課程教授數位積體電路的設計和實作。"
     en: "LADIB is an intensive program on digital integrated circuit design and implementation."
   sources: ["galileo-ladib"]
 
 - id: design-your-chip
   kind: "project"
-  name: {"zh":"慕尼黑芯片设计实践课","en":"Design Your Chip in Munich"}
+  name: {"zh":"慕尼黑芯片设计实践课","zh-tw":"慕尼黑晶片設計實作課", "en":"Design Your Chip in Munich"}
   aliases: ["Design Your Chip", "AEMY", "Hochschule München"]
   intro:
     zh: "慕尼黑应用科技大学的 AEMY 团队开设集中课程，学生在两周内完成电路设计、测试与物理实现。"
+    zh-tw: "慕尼黑應用科技大學的 AEMY 團隊開設集中課程，學生在兩週內完成電路設計、測試與實體實現。"
     en: "The AEMY group at Hochschule München ran a two-week intensive course covering design, testing and physical implementation."
   sources: ["aemy-report"]
 
 - id: browser-vga-lab
   kind: "project"
-  name: {"zh":"浏览器端 VGA 芯片设计实验","en":"Browser-based VGA chip design lab"}
+  name: {"zh":"浏览器端 VGA 芯片设计实验","zh-tw":"瀏覽器端 VGA 晶片設計實驗", "en":"Browser-based VGA chip design lab"}
   aliases: ["Prompt coding", "VGA lab", "RPTU"]
   intro:
     zh: "RPTU 与 Tiny Tapeout 的研究者把对话助手接入浏览器，帮助初学者把想法转成可验证的硬件描述。"
+    zh-tw: "RPTU 與 Tiny Tapeout 的研究者把對話助手接入瀏覽器，幫助初學者把想法轉成可驗證的硬體描述。"
     en: "Researchers at RPTU and Tiny Tapeout added a conversational assistant to a browser workflow to help beginners turn ideas into hardware descriptions."
   sources: ["rptu-paper", "rptu-vga-paper"]
 
 - id: lacss-workshop
   kind: "project"
-  name: {"zh":"LACSS 巴拿马芯片设计工作坊","en":"LACSS chip design workshop in Panama"}
+  name: {"zh":"LACSS 巴拿马芯片设计工作坊","zh-tw":"LACSS 巴拿馬晶片設計工作坊", "en":"LACSS chip design workshop in Panama"}
   aliases: ["IEEE LACSS 2026", "Panama City"]
   intro:
     zh: "Pat Deegan 在巴拿马城主持为期两天的 Tiny Tapeout 工作坊，参与者来自八个拉丁美洲国家。"
+    zh-tw: "Pat Deegan 在巴拿馬城主持為期兩天的 Tiny Tapeout 工作坊，參與者來自八個拉丁美洲國家。"
     en: "Pat Deegan led a two-day Tiny Tapeout workshop in Panama City for participants from eight Latin American countries."
   sources: ["lacss-report", "lacss-day-one", "lacss-followup"]
 
 - id: edu4chip
   kind: "project"
-  name: {"zh":"Edu4Chip 高校合作计划","en":"Edu4Chip"}
+  name: {"zh":"Edu4Chip 高校合作计划","zh-tw":"Edu4Chip 大專院校合作計畫", "en":"Edu4Chip"}
   aliases: ["Edu4Chip", "European chip design education"]
   intro:
     zh: "五所欧洲高校通过 Edu4Chip 协调培养目标，并在各自的硕士课程中开展芯片设计实践。"
+    zh-tw: "五所歐洲大專院校透過 Edu4Chip 協調培養目標，並在各自的碩士課程中進行晶片設計實作。"
     en: "Five European universities use Edu4Chip to align learning outcomes and bring chip design into local master’s programs."
   sources: ["edu4chip-preprint", "edu4chip-share"]
 
 - id: uoft-asic
   kind: "project"
-  name: {"zh":"多伦多大学 ASIC 团队","en":"UofT ASIC"}
+  name: {"zh":"多伦多大学 ASIC 团队","zh-tw":"多倫多大學 ASIC 團隊", "en":"UofT ASIC"}
   aliases: ["UofT ASIC", "SimProc", "tinyCGRA", "PCS Lite"]
   intro:
     zh: "多伦多大学本科生团队用开源流程设计、验证和提交集成电路。"
+    zh-tw: "多倫多大學的大學部學生組隊使用開源流程設計、驗證並提交積體電路。"
     en: "An undergraduate team at the University of Toronto uses an open flow to design, verify and submit integrated circuits."
   sources: ["uoft-chips", "uoft-pair", "uoft-simproc"]
 
 - id: iitd-neuro
   kind: "project"
-  name: {"zh":"德里神经形态芯片项目","en":"IIT Delhi neuromorphic silicon"}
+  name: {"zh":"德里神经形态芯片项目","zh-tw":"德里神經形態晶片專案", "en":"IIT Delhi neuromorphic silicon"}
   aliases: ["INTRINSIC Lab", "IIT Delhi"]
   intro:
     zh: "实验室展示了在 SKY130 上制造的神经形态电路模块和集成设计。"
+    zh-tw: "實驗室展示了在 SKY130 上製造的神經形態電路模組和整合設計。"
     en: "The lab exhibits neuromorphic blocks and an integrated design fabricated on SKY130."
   sources: ["iitd-chips"]
 
 - id: eecs151-tapeout
   kind: "project"
-  name: {"zh":"伯克利 EECS151 流片课","en":"Berkeley EECS151 Tapeout"}
+  name: {"zh":"伯克利 EECS151 流片课","zh-tw":"柏克萊 EECS151 投片課", "en":"Berkeley EECS151 Tapeout"}
   aliases: ["EECS151", "DeCal"]
   intro:
     zh: "学生组织的课程让参与者把电路模块集成进系统芯片，并练习物理设计。"
+    zh-tw: "學生組織的課程讓參與者把電路模組整合進系統晶片，並練習實體設計。"
     en: "This student-led course lets participants integrate blocks into a system on chip and practice physical design."
   sources: ["berkeley-tapeout"]
 
@@ -842,12 +919,14 @@
   kind: project
   name:
     zh: Chip-Chat 对话式硬件设计
+    zh-tw: "Chip-Chat 對話式硬體設計"
     en: Chip-Chat hardware design
   aliases:
     - Chip-Chat
     - QTcore-C1
   intro:
     zh: 纽约大学团队研究工程师如何通过多轮对话，与语言模型一起开发处理器。
+    zh-tw: "紐約大學團隊研究工程師如何透過多輪對話，與語言模型一起開發處理器。"
     en: An NYU team studied how an engineer could develop a processor through an iterative dialogue with a language model.
   disclosure:
     version: QTcore-C1 · 1608f36d
@@ -869,12 +948,14 @@
   kind: project
   name:
     zh: RTLLM 评测基准
+    zh-tw: "RTLLM 評測基準"
     en: RTLLM benchmark
   aliases:
     - RTLLM
     - RTL generation
   intro:
     zh: RTLLM 是一套从自然语言指令生成寄存器传输级设计的开放评测基准。
+    zh-tw: "RTLLM 是一套從自然語言指令生成暫存器傳輸層級設計的開放評測基準。"
     en: RTLLM is an open benchmark for generating register-transfer level designs from natural language instructions.
   sources:
     - rtllm-study
@@ -893,12 +974,14 @@
   kind: project
   name:
     zh: ChatEDA 设计自动化智能体
+    zh-tw: "ChatEDA 設計自動化代理程式"
     en: ChatEDA design automation agent
   aliases:
     - ChatEDA
     - AutoMage
   intro:
     zh: ChatEDA 把任务分解、脚本生成和设计工具执行组织在同一流程中。
+    zh-tw: "ChatEDA 把任務分解、腳本生成和設計工具執行組織在同一流程中。"
     en: ChatEDA combines task decomposition, script generation and execution by design tools in one flow.
   sources:
     - chateda-study
@@ -912,10 +995,11 @@
 
 - id: verilogeval
   kind: "project"
-  name: {"zh":"VerilogEval 功能评测","en":"VerilogEval functional evaluation"}
+  name: {"zh":"VerilogEval 功能评测","zh-tw":"VerilogEval 功能評測", "en":"VerilogEval functional evaluation"}
   aliases: ["VerilogEval", "HDLBits"]
   intro:
     zh: "VerilogEval 通过比较仿真输出，判断模型生成的 Verilog 是否实现了指定功能。"
+    zh-tw: "VerilogEval 透過比較模擬輸出，判斷模型生成的 Verilog 是否實作了指定功能。"
     en: "VerilogEval checks whether generated Verilog implements a requested function by comparing simulation outputs."
   sources: ["verilogeval-study", "verilogeval-snapshot"]
   disclosure:
@@ -925,10 +1009,11 @@
 
 - id: chipnemo-models
   kind: "project"
-  name: {"zh":"ChipNeMo 芯片设计模型","en":"ChipNeMo chip design models"}
+  name: {"zh":"ChipNeMo 芯片设计模型","zh-tw":"ChipNeMo 晶片設計模型", "en":"ChipNeMo chip design models"}
   aliases: ["ChipNeMo", "ChipNeMo-70B"]
   intro:
     zh: "ChipNeMo 研究如何让语言模型适应工业芯片设计中的术语和任务。"
+    zh-tw: "ChipNeMo 研究如何讓語言模型適應工業晶片設計中的術語和任務。"
     en: "ChipNeMo investigates how language models can adapt to terminology and tasks in industrial chip design."
   sources: ["chipnemo-study"]
 
@@ -936,11 +1021,13 @@
   kind: project
   name:
     zh: AutoChip 反馈式硬件生成
+    zh-tw: "AutoChip 回饋式硬體生成"
     en: AutoChip feedback-driven HDL generation
   aliases:
     - AutoChip
   intro:
     zh: AutoChip 将编译器和仿真工具返回的错误信息用于下一轮 Verilog 生成。
+    zh-tw: "AutoChip 將編譯器和模擬工具傳回的錯誤資訊用於下一輪 Verilog 生成。"
     en: AutoChip feeds compiler and simulation diagnostics into the next round of Verilog generation.
   sources:
     - autochip-study
@@ -957,12 +1044,14 @@
   kind: project
   name:
     zh: AnalogCoder 模拟电路生成
+    zh-tw: "AnalogCoder 類比電路生成"
     en: AnalogCoder for analog circuits
   aliases:
     - AnalogCoder
     - AnalogCoder-Pro
   intro:
     zh: AnalogCoder 用语言模型生成模拟电路，再把仿真结果作为修改依据。
+    zh-tw: "AnalogCoder 用語言模型生成類比電路，再把模擬結果作為修改依據。"
     en: AnalogCoder generates analog circuits with a language model and uses simulation results to guide revisions.
   sources:
     - analogcoder-study
@@ -979,6 +1068,7 @@
   kind: project
   name:
     zh: OpenLLM-RTL 数据与评测
+    zh-tw: "OpenLLM-RTL 資料與評測"
     en: OpenLLM-RTL datasets and benchmarks
   aliases:
     - OpenLLM-RTL
@@ -986,6 +1076,7 @@
     - RTLCoder-Data
   intro:
     zh: OpenLLM-RTL 汇集 RTL 生成、验证断言生成和训练数据研究。
+    zh-tw: "OpenLLM-RTL 彙集 RTL 生成、驗證斷言生成和訓練資料研究。"
     en: OpenLLM-RTL brings together work on RTL generation, verification assertions and training data.
   sources:
     - openllm-rtl-study
@@ -998,29 +1089,32 @@
 
 - id: relay-layout
   kind: "project"
-  name: {"zh":"ReLay 模拟版图生成器","en":"ReLay analog layout generators"}
+  name: {"zh":"ReLay 模拟版图生成器","zh-tw":"ReLay 類比佈局生成器", "en":"ReLay analog layout generators"}
   aliases: ["ReLay", "layout-code"]
   intro:
     zh: "ReLay 研究如何从已有模拟版图恢复生成器代码，以便改变尺寸或移植工艺。"
+    zh-tw: "ReLay 研究如何從已有類比佈局恢復生成器程式碼，以便調整尺寸或移植製程。"
     en: "ReLay recovers generator programs from analog layouts to support resizing and porting between processes."
   sources: ["relay-layout-study"]
 
 - id: aion
   kind: "project"
-  name: {"zh":"AION 定制标准单元流程","en":"AION custom standard cell flow"}
+  name: {"zh":"AION 定制标准单元流程","zh-tw":"AION 客製化標準元件流程", "en":"AION custom standard cell flow"}
   aliases: ["AION", "AI-Optimized Netlist-to-Layout"]
   intro:
     zh: "AION 为目标电路生成定制单元，用开源设计工具判断单元能否进入库中。"
+    zh-tw: "AION 為目標電路生成客製化單元，用開源設計工具判斷單元能否進入庫中。"
     en: "AION generates cells for a specific circuit and uses open design tools to decide which cells can enter the library."
   disclosure: {"version":"AION / TTIHP26b","layers":[{"layer":"tools","access":"open","source":"aion-study"}],"silicon":{"stage":"submitted","source":"aion-study"}}
   sources: ["aion-study", "aion-tile"]
 
 - id: agent-placement
   kind: "project"
-  name: {"zh":"智能体布局布线实验","en":"Agent-written placement and routing experiment"}
+  name: {"zh":"智能体布局布线实验","zh-tw":"代理程式佈局繞線實驗", "en":"Agent-written placement and routing experiment"}
   aliases: ["Agent PPA", "PPA"]
   intro:
     zh: "研究团队让模型为不同的处理器设计编写专用布局布线工具，再与两条现有流程进行比较。"
+    zh-tw: "研究團隊讓模型為不同的處理器設計編寫專用佈局繞線工具，再與兩條現有流程進行比較。"
     en: "Researchers had a model write placement and routing tools for individual processor designs and compared them with two existing flows."
   sources: ["ppa-study", "ppa-full", "ppa-discussion", "ppa-author-note"]
 
@@ -1028,12 +1122,14 @@
   kind: project
   name:
     zh: 对话式设计的 NPU 阵列
+    zh-tw: "對話式設計的 NPU 陣列"
     en: Conversationally designed NPU array
   aliases:
     - NPU array
     - ASAP7
   intro:
     zh: 研究者用 Yosys 和 OpenROAD 将矩阵乘法阵列从 RTL 推进到版图，并检查设计收敛情况。
+    zh-tw: "研究者用 Yosys 和 OpenROAD 將矩陣乘法陣列從 RTL 推進到佈局，並檢查設計收斂情況。"
     en: The study used Yosys and OpenROAD to take a matrix multiplication array from RTL to layout and examined design closure.
   sources:
     - npu-conversation
@@ -1054,10 +1150,11 @@
 
 - id: opentitan
   kind: "project"
-  name: {"zh":"OpenTitan","en":"OpenTitan"}
+  name: {"zh":"OpenTitan","zh-tw":"OpenTitan", "en":"OpenTitan"}
   aliases: ["Earl Grey", "硅信任根", "Silicon root of trust"]
   intro:
     zh: "OpenTitan 将硅信任根设计用于独立芯片和更大系统中的安全执行环境。"
+    zh-tw: "OpenTitan 將矽信任根設計用於獨立晶片和更大系統中的安全執行環境。"
     en: "OpenTitan provides a silicon root of trust both as a discrete chip and within a larger system."
   sources: ["ot-history", "ot-intro", "ot-discrete", "ot-integrated", "ot-commercial", "opentitan-snapshot"]
   disclosure:
@@ -1068,39 +1165,43 @@
 
 - id: hazard3
   kind: "project"
-  name: {"zh":"Hazard3","en":"Hazard3"}
+  name: {"zh":"Hazard3","zh-tw":"Hazard3", "en":"Hazard3"}
   aliases: ["Hazard 3", "RP2350", "Pico 2"]
   intro:
     zh: "Luke Wren 设计的三级流水线 RISC-V 内核，用于树莓派 RP2350。"
+    zh-tw: "Luke Wren 設計的三級管線 RISC-V 核心，用於樹莓派 RP2350。"
     en: "Luke Wren’s three-stage RISC-V core powers part of Raspberry Pi’s RP2350."
   disclosure: {"version":"Hazard3","layers":[{"layer":"rtl","access":"open","source":"hazard3-source"}]}
   sources: ["hazard3-source", "hazard3-metadata", "hazard3-pico"]
 
 - id: core-v-devkit
   kind: "project"
-  name: {"zh":"CORE-V MCU 开发套件","en":"CORE-V MCU DevKit"}
+  name: {"zh":"CORE-V MCU 开发套件","zh-tw":"CORE-V MCU 開發套件", "en":"CORE-V MCU DevKit"}
   aliases: ["CORE-V MCU", "CV32E40P"]
   intro:
     zh: "OpenHW 社区将 RISC-V 微控制器、开发板和基于 Eclipse 的软件工具整合为一套开发环境。"
+    zh-tw: "OpenHW 社群將 RISC-V 微控制器、開發板和基於 Eclipse 的軟體工具整合為一套開發環境。"
     en: "The OpenHW community paired a RISC-V microcontroller and development board with Eclipse-based software tools."
   disclosure: {"version":"CORE-V MCU","layers":[{"layer":"rtl","access":"partial","source":"core-v-manual"}],"silicon":{"stage":"fabricated","source":"core-v-manual"}}
   sources: ["core-v-manual", "core-v-orders"]
 
 - id: hunity
   kind: "project"
-  name: {"zh":"HUNITY 卫星","en":"HUNITY satellite"}
+  name: {"zh":"HUNITY 卫星","zh-tw":"HUNITY 衛星", "en":"HUNITY satellite"}
   aliases: ["HUNITY", "Hungarian University and Unity", "PocketQube"]
   intro:
     zh: "布达佩斯技术与经济大学建造的三单元 PocketQube 卫星，载荷包括 Tiny Tapeout 芯片实验平台。"
+    zh-tw: "布達佩斯技術與經濟大學建造的三單元 PocketQube 衛星，載荷包括 Tiny Tapeout 晶片實驗平台。"
     en: "A three-unit PocketQube satellite built at Budapest University of Technology and Economics, with a Tiny Tapeout experiment platform among its payloads."
   sources: ["hunity-interview"]
 
 - id: tropic01
   kind: "project"
-  name: {"zh":"TROPIC01","en":"TROPIC01"}
+  name: {"zh":"TROPIC01","zh-tw":"TROPIC01", "en":"TROPIC01"}
   aliases: ["Tropic Square", "SPECT"]
   intro:
     zh: "Tropic Square 的安全芯片集成 RISC-V 内核和 SPECT 协处理器。厂商公开了部分设计供审查。"
+    zh-tw: "Tropic Square 的安全晶片整合 RISC-V 核心和 SPECT 協處理器。廠商公開了部分設計供審查。"
     en: "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review."
   disclosure: {"version":"TROPIC01","layers":[{"layer":"rtl","access":"partial","source":"tropic-hw"}],"silicon":{"stage":"fabricated","source":"tropic-shipping"}}
   sources: ["tropic-guide", "tropic-hw", "tropic-shipping"]
@@ -1109,6 +1210,7 @@
   kind: project
   name:
     zh: AS2650 系列
+    zh-tw: "AS2650 系列"
     en: AS2650 family
   aliases:
     - AS2650
@@ -1117,6 +1219,7 @@
     - Avalon Semiconductors
   intro:
     zh: Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。
+    zh-tw: "Tholin 以 Signetics 2650 為原型，用開源 EDA 工具重新設計並擴充這款微處理器。"
     en: Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor.
   sources:
     - as2650-feature
@@ -1137,208 +1240,231 @@
 
 - id: yuchi-miao
   kind: "person"
-  name: {"zh":"Yuchi Miao","en":"Yuchi Miao"}
+  name: {"zh":"Yuchi Miao","zh-tw":"Yuchi Miao", "en":"Yuchi Miao"}
   aliases: ["maksyuki", "@maksyuki"]
   intro:
     zh: "Yuchi Miao 参与了开放芯片设计云平台的技术交流。"
+    zh-tw: "Yuchi Miao 參與了開放晶片設計雲平台的技術交流。"
     en: "Yuchi Miao contributed to a presentation on cloud tools for open chip design."
   sources: ["miao-profile", "fsic-germany-program"]
 
 - id: cnx-software
   kind: "organization"
-  name: {"zh":"CNX Software","en":"CNX Software"}
+  name: {"zh":"CNX Software","zh-tw":"CNX Software", "en":"CNX Software"}
   aliases: ["CNXSoft", "@cnxsoft"]
   intro:
     zh: "CNX Software 报道嵌入式系统、开发板与开源硬件。"
+    zh-tw: "CNX Software 報導嵌入式系統、開發板與開源硬體。"
     en: "CNX Software covers embedded systems, development boards and open hardware."
   sources: ["cnx-about", "ec-cnx"]
 
 - id: ishi-kai
   kind: "organization"
-  name: {"zh":"ISHI 会","en":"ISHI-KAI"}
+  name: {"zh":"ISHI 会","zh-tw":"ISHI 會", "en":"ISHI-KAI"}
   aliases: ["ISHI会", "ISHI-kai"]
   intro:
     zh: "日本的开放芯片社区，面向专业设计人员和希望动手做芯片的爱好者。"
+    zh-tw: "日本的開放晶片社群，針對專業設計人員和希望動手做晶片的愛好者。"
     en: "A Japanese open silicon community for professional designers and people learning to make their own chips."
   sources: ["ishi-intro", "ishi-events"]
 
 - id: junichi-okamura
   kind: "person"
-  name: {"zh":"岡村淳一","en":"Jun-ichi Okamura"}
+  name: {"zh":"岡村淳一","zh-tw":"岡村淳一", "en":"Jun-ichi Okamura"}
   aliases: ["Junichi Okamura", "Jun Okamura"]
   intro:
     zh: "日本产业技术综合研究所的资料将岡村淳一列为 OpenSUSI 的代表理事。"
+    zh-tw: "日本產業技術綜合研究所的資料將岡村淳一列為 OpenSUSI 的代表理事。"
     en: "Japan’s National Institute of Advanced Industrial Science and Technology identifies Jun-ichi Okamura as representative director of OpenSUSI."
   sources: ["okamura-aist"]
 
 - id: ternary-flow
   kind: "project"
-  name: {"zh":"三值逻辑设计流程","en":"Ternary logic design flow"}
+  name: {"zh":"三值逻辑设计流程","zh-tw":"三值邏輯設計流程", "en":"Ternary logic design flow"}
   aliases: ["OpenSUSI TR-1um", "@Penguininin_"]
   intro:
     zh: "设计者介绍了一条利用 OpenSUSI TR-1um 工艺套件实现三值逻辑的流程。"
+    zh-tw: "設計者介紹了一條利用 OpenSUSI TR-1um 製程套件實作三值邏輯的流程。"
     en: "A designer described a ternary logic flow using the OpenSUSI TR-1um process kit."
   sources: ["tr-ternary"]
 
 - id: blueqat-control
   kind: "project"
-  name: {"zh":"blueqat 低温控制芯片","en":"blueqat cryogenic controller"}
+  name: {"zh":"blueqat 低温控制芯片","zh-tw":"blueqat 低溫控制晶片", "en":"blueqat cryogenic controller"}
   aliases: ["cryo-CMOS", "@blueqat_os"]
   intro:
     zh: "blueqat 介绍了一款用于量子比特控制的 130 nm 低温 CMOS 设计。"
+    zh-tw: "blueqat 介紹了一款用於量子位元控制的 130 nm 低溫 CMOS 設計。"
     en: "blueqat described a 130 nm cryogenic CMOS design for qubit control."
   sources: ["blueqat-design"]
 
 - id: johan-euphrosine
   kind: "person"
-  name: {"zh":"Johan Euphrosine","en":"Johan Euphrosine"}
+  name: {"zh":"Johan Euphrosine","zh-tw":"Johan Euphrosine", "en":"Johan Euphrosine"}
   aliases: ["proppy", "@proppy"]
   intro:
     zh: "Johan Euphrosine 通过演讲演示如何把软件例程改写成硬件设计。"
+    zh-tw: "Johan Euphrosine 透過演講示範如何把軟體例程改寫成硬體設計。"
     en: "Johan Euphrosine demonstrated how to turn a software routine into a hardware design."
   sources: ["proppy-xls", "proppy-profile"]
 
 - id: uart-sky-layout
   kind: "project"
-  name: {"zh":"SKY130 串口收发器版图","en":"SKY130 UART layout"}
+  name: {"zh":"SKY130 串口收发器版图","zh-tw":"SKY130 串列埠收發器佈局", "en":"SKY130 UART layout"}
   aliases: ["UART", "@ssamarth27"]
   intro:
     zh: "一位设计者记录了使用 OpenLane 2 实现串口收发器版图的过程。"
+    zh-tw: "一位設計者記錄了使用 OpenLane 2 實作串列埠收發器佈局的過程。"
     en: "A designer documented an OpenLane 2 layout for a UART transceiver."
   sources: ["uart-sky-post"]
 
 - id: vsd-training
   kind: "organization"
-  name: {"zh":"VLSI System Design","en":"VLSI System Design"}
+  name: {"zh":"VLSI System Design","zh-tw":"VLSI System Design", "en":"VLSI System Design"}
   aliases: ["VSD"]
   intro:
     zh: "VLSI System Design 提供芯片设计课程、工作坊和实习项目。"
+    zh-tw: "VLSI System Design 提供晶片設計課程、工作坊和實習專案。"
     en: "VLSI System Design offers chip design courses, workshops and internships."
   sources: ["vsd-program"]
 
 - id: echiphub-scl
   kind: "project"
-  name: {"zh":"eChipHub 与 SCL","en":"eChipHub and SCL"}
+  name: {"zh":"eChipHub 与 SCL","zh-tw":"eChipHub 與 SCL", "en":"eChipHub and SCL"}
   aliases: ["eChipHub", "NIELIT", "Semi-Conductor Laboratory"]
   intro:
     zh: "印度 SCL 通过 NIELIT 的 eChipHub 平台提供两套开放工艺设计套件。"
+    zh-tw: "印度 SCL 透過 NIELIT 的 eChipHub 平台提供兩套開放製程設計套件。"
     en: "India’s SCL distributes two open process design kits through NIELIT’s eChipHub platform."
   sources: ["echiphub-report"]
 
 - id: tapeloop
   kind: "project"
-  name: {"zh":"TapeLoop","en":"TapeLoop"}
+  name: {"zh":"TapeLoop","zh-tw":"TapeLoop", "en":"TapeLoop"}
   aliases: ["@nikhilrdev"]
   intro:
     zh: "TapeLoop 的开发者将它描述为面向 Tiny Tapeout 的终端设计助手。"
+    zh-tw: "TapeLoop 的開發者將它描述為針對 Tiny Tapeout 的終端機設計助手。"
     en: "TapeLoop’s developer describes it as a terminal-based design assistant for Tiny Tapeout."
   sources: ["tapeloop-post"]
 
 - id: tan-eeg-design
   kind: "project"
-  name: {"zh":"Jackie Tan 的脑电放大器设计","en":"Jackie Tan’s EEG amplifier design"}
+  name: {"zh":"Jackie Tan 的脑电放大器设计","zh-tw":"Jackie Tan 的腦電放大器設計", "en":"Jackie Tan’s EEG amplifier design"}
   aliases: ["EEG", "@jackietanyen"]
   intro:
     zh: "Jackie Tan 介绍了从改造开放脑电采集板到设计放大器芯片的过程。"
+    zh-tw: "Jackie Tan 介紹了從改造開放腦電採集板到設計放大器晶片的過程。"
     en: "Jackie Tan described moving from an open EEG board redesign to an amplifier chip design."
   sources: ["tan-eeg"]
 
 - id: nju-placement-team
   kind: "organization"
-  name: {"zh":"南京大学布局布线研究团队","en":"Nanjing University placement and routing researchers"}
+  name: {"zh":"南京大学布局布线研究团队","zh-tw":"南京大學佈局繞線研究團隊", "en":"Nanjing University placement and routing researchers"}
   aliases: ["NJU", "Ke Xue", "Chao Qian"]
   intro:
     zh: "南京大学研究人员参与了由智能体编写专用布局布线工具的对照研究。"
+    zh-tw: "南京大學研究人員參與了由代理程式編寫專用佈局繞線工具的對照研究。"
     en: "Nanjing University researchers contributed to a comparison of placement and routing tools written by AI agents."
   sources: ["ppa-full"]
 
 - id: shakti-iris
   kind: "project"
-  name: {"zh":"SHAKTI IRIS-LV","en":"SHAKTI IRIS-LV"}
+  name: {"zh":"SHAKTI IRIS-LV","zh-tw":"SHAKTI IRIS-LV", "en":"SHAKTI IRIS-LV"}
   aliases: ["IRIS-LV", "IIT Madras", "SHAKTI C-Class"]
   intro:
     zh: "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。"
+    zh-tw: "印度理工學院馬德拉斯分校設計的 SHAKTI C-Class 處理器用於 IRIS-LV 晶片。"
     en: "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
   sources: ["shakti-chips"]
 
 - id: uri-shaked
   kind: "person"
-  name: {"zh":"Uri Shaked","en":"Uri Shaked"}
+  name: {"zh":"Uri Shaked","zh-tw":"Uri Shaked", "en":"Uri Shaked"}
   aliases: ["@UriShaked"]
   intro:
     zh: "Uri Shaked 在 Tiny Tapeout 5 上设计了带计数器的环形振荡器。"
+    zh-tw: "Uri Shaked 在 Tiny Tapeout 5 上設計了帶計數器的環形振盪器。"
     en: "Uri Shaked designed a ring oscillator with a counter for Tiny Tapeout 5."
   sources: ["uri-counter", "urish-test"]
 
 - id: merl-uit
   kind: "organization"
-  name: {"zh":"UIT 大学微电子研究实验室","en":"Micro Electronics Research Lab at UIT University"}
+  name: {"zh":"UIT 大学微电子研究实验室","zh-tw":"UIT 大學微電子研究實驗室", "en":"Micro Electronics Research Lab at UIT University"}
   aliases: ["MERL", "Ghazi SoC", "Ibtida", "@MERLUIT"]
   intro:
     zh: "巴基斯坦 UIT 大学的 MERL 团队参与设计了 Ibtida 和 Ghazi 两款 RISC-V 系统芯片。"
+    zh-tw: "巴基斯坦 UIT 大學的 MERL 團隊參與設計了 Ibtida 和 Ghazi 兩款 RISC-V 系統晶片。"
     en: "The MERL team at UIT University in Pakistan helped design the Ibtida and Ghazi RISC-V systems on chip."
   sources: ["uit-merl", "merl-ghazi"]
 
 - id: vlsi-korea
   kind: "organization"
-  name: {"zh":"VLSI Korea","en":"VLSI Korea"}
+  name: {"zh":"VLSI Korea","zh-tw":"VLSI Korea", "en":"VLSI Korea"}
   aliases: ["VLSI Korea Research"]
   intro:
     zh: "VLSI Korea 的技术分析讨论了开源设计工具在流片和签核阶段分别能做什么。"
+    zh-tw: "VLSI Korea 的技術分析討論了開源設計工具在投片和簽核階段分別能做什麼。"
     en: "VLSI Korea examined how open design tools are used for tapeout and sign-off."
   sources: ["vlsi-signoff"]
 
 - id: abdillah-aziz
   kind: "person"
-  name: {"zh":"Abdillah Aziz","en":"Abdillah Aziz"}
+  name: {"zh":"Abdillah Aziz","zh-tw":"Abdillah Aziz", "en":"Abdillah Aziz"}
   aliases: ["GenYZ", "ITB"]
   intro:
     zh: "Abdillah Aziz 记录了印度尼西亚团队参加 2025 年 IEEE SSCS PICO Chipathon 的过程。"
+    zh-tw: "Abdillah Aziz 記錄了印尼團隊參加 2025 年 IEEE SSCS PICO Chipathon 的過程。"
     en: "Abdillah Aziz documented Indonesian teams’ participation in the 2025 IEEE SSCS PICO Chipathon."
   sources: ["itb-team", "genyz-recap"]
 
 - id: icsprout-layout
   kind: "project"
-  name: {"zh":"面向 ICSprout 的存储器与锁相环版图","en":"Memory and PLL layout targeting ICSprout"}
+  name: {"zh":"面向 ICSprout 的存储器与锁相环版图","zh-tw":"針對 ICSprout 的記憶體與鎖相環佈局", "en":"Memory and PLL layout targeting ICSprout"}
   aliases: ["@regymm0", "OpenRAM"]
   intro:
     zh: "设计者展示了一份面向 ICSprout 55 nm 工艺的 GDS 版图。"
+    zh-tw: "設計者展示了一份針對 ICSprout 55 nm 製程的 GDS 佈局。"
     en: "A designer showed a GDS layout targeting the ICSprout 55 nm process."
   sources: ["regymm-layout"]
 
 - id: manimohan-thiriloganathan
   kind: "person"
-  name: {"zh":"Manimohan Thiriloganathan","en":"Manimohan Thiriloganathan"}
+  name: {"zh":"Manimohan Thiriloganathan","zh-tw":"Manimohan Thiriloganathan", "en":"Manimohan Thiriloganathan"}
   aliases: ["UNIC-CASS PLL"]
   intro:
     zh: "Manimohan Thiriloganathan 是一篇 2.4 GHz 分数分频锁相环设计论文的第一作者。"
+    zh-tw: "Manimohan Thiriloganathan 是一篇 2.4 GHz 分數分頻鎖相環設計論文的第一作者。"
     en: "Manimohan Thiriloganathan is the first author of a paper on a 2.4 GHz fractional-N phase-locked loop."
   sources: ["pll-paper"]
 
 - id: rvce-icas
   kind: "organization"
-  name: {"zh":"RV 工程学院集成电路与系统卓越中心","en":"RV College of Engineering’s Center of Excellence in Integrated Circuits and Systems"}
+  name: {"zh":"RV 工程学院集成电路与系统卓越中心","zh-tw":"RV 工程學院積體電路與系統卓越中心", "en":"RV College of Engineering’s Center of Excellence in Integrated Circuits and Systems"}
   aliases: ["RVCE", "COE-ICAS"]
   intro:
     zh: "班加罗尔 RV 工程学院的 COE-ICAS 团队通过 Tiny Tapeout 开展芯片设计实践。"
+    zh-tw: "班加羅爾 RV 工程學院的 COE-ICAS 團隊透過 Tiny Tapeout 進行晶片設計實作。"
     en: "The COE-ICAS team at RV College of Engineering in Bengaluru uses Tiny Tapeout for hands-on chip design."
   sources: ["rvce-recap", "rvce-mbist", "shuttle-list"]
 
 - id: amaar-sky-flow
   kind: "technology"
-  name: {"zh":"一条基于 OpenLane 2 的 SKY130 设计流程","en":"A SKY130 design flow using OpenLane 2"}
+  name: {"zh":"一条基于 OpenLane 2 的 SKY130 设计流程","zh-tw":"一條基於 OpenLane 2 的 SKY130 設計流程", "en":"A SKY130 design flow using OpenLane 2"}
   aliases: ["@Amaar_Ali12"]
   intro:
     zh: "一名开发者介绍了从 SystemVerilog 源码到 GDSII 版图所用的开源工具。"
+    zh-tw: "一名開發者介紹了從 SystemVerilog 原始碼到 GDSII 佈局所用的開源工具。"
     en: "A developer described the open tools used to take SystemVerilog source to a GDSII layout."
   sources: ["amaar-tools"]
 
 - id: matthew-venn
   kind: "person"
-  name: {"zh":"Matthew Venn","en":"Matthew Venn"}
+  name: {"zh":"Matthew Venn","zh-tw":"Matthew Venn", "en":"Matthew Venn"}
   aliases: ["Matt Venn", "@matthewvenn", "Zero to ASIC"]
   intro:
     zh: "Matthew Venn 是电子工程师和科技传播者，通过课程带领学习者参与芯片设计。"
+    zh-tw: "Matthew Venn 是電子工程師和科技傳播者，透過課程帶領學習者參與晶片設計。"
     en: "Matthew Venn is an electronics engineer and science communicator who teaches chip design through practical courses."
   sources: ["tt-people", "matt-venn-site"]
 
@@ -1346,6 +1472,7 @@
   kind: project
   name:
     zh: KianV 系列
+    zh-tw: "KianV 系列"
     en: KianV family
   aliases:
     - Hirosh Dabui
@@ -1354,6 +1481,7 @@
     - "@splinedrive"
   intro:
     zh: KianV 是一系列 RISC-V 处理器设计，其中包括用于 Tiny Tapeout 和 wafer.space 的系统芯片。
+    zh-tw: "KianV 是一系列 RISC-V 處理器設計，其中包括用於 Tiny Tapeout 和 wafer.space 的系統晶片。"
     en: The KianV family includes RISC-V systems on chip designed for Tiny Tapeout and wafer.space.
   sources:
     - kianv-tt06
@@ -1376,10 +1504,11 @@
 
 - id: pulp-platform
   kind: "project"
-  name: {"zh":"PULP 平台","en":"PULP Platform"}
+  name: {"zh":"PULP 平台","zh-tw":"PULP 平台", "en":"PULP Platform"}
   aliases: ["Parallel Ultra Low Power", "PULP"]
   intro:
     zh: "瑞士苏黎世联邦理工学院与意大利博洛尼亚大学合作研究低功耗计算架构。"
+    zh-tw: "瑞士蘇黎世聯邦理工學院與義大利博洛尼亞大學合作研究低功耗運算架構。"
     en: "ETH Zürich and the University of Bologna collaborate on low-power computing architectures."
   sources: ["pulp-background", "pulp-platform-snapshot"]
   disclosure:
@@ -1389,82 +1518,91 @@
 
 - id: wladek-grabinski
   kind: "person"
-  name: {"zh":"Wladek Grabinski","en":"Wladek Grabinski"}
+  name: {"zh":"Wladek Grabinski","zh-tw":"Wladek Grabinski", "en":"Wladek Grabinski"}
   aliases: ["@wladek60"]
   intro:
     zh: "Wladek Grabinski 参与研究如何用开源仿真工具建立射频器件模型。"
+    zh-tw: "Wladek Grabinski 參與研究如何用開源模擬工具建立射頻元件模型。"
     en: "Wladek Grabinski has studied how open simulation tools can support RF device modeling."
   sources: ["grabinski-models", "grabinski-share"]
 
 - id: yosyshq
   kind: "organization"
-  name: {"zh":"YosysHQ","en":"YosysHQ"}
+  name: {"zh":"YosysHQ","zh-tw":"YosysHQ", "en":"YosysHQ"}
   aliases: ["YosysHQ GmbH", "@YosysHQ", "OSS CAD Suite"]
   intro:
     zh: "YosysHQ 维护开放的数字设计工具，覆盖逻辑综合和形式验证。"
+    zh-tw: "YosysHQ 維護開放的數位設計工具，覆蓋邏輯合成和形式驗證。"
     en: "YosysHQ maintains open digital design tools for logic synthesis and formal verification."
   sources: ["yosys-org", "yosys-meetup"]
 
 - id: silice
   kind: "technology"
-  name: {"zh":"Silice 硬件描述语言","en":"Silice hardware description language"}
+  name: {"zh":"Silice 硬件描述语言","zh-tw":"Silice 硬體描述語言", "en":"Silice hardware description language"}
   aliases: ["Silice", "Sylvain Lefebvre", "@sylefeb"]
   intro:
     zh: "Silice 用于描述具有并行执行和流水线结构的硬件算法。"
+    zh-tw: "Silice 用於描述具有並行執行和管線結構的硬體演算法。"
     en: "Silice describes hardware algorithms that use parallel execution and pipelines."
   sources: ["silice-repo", "silice-tt09", "silice-announcement"]
 
 - id: konrad-beckmann
   kind: "person"
-  name: {"zh":"Konrad Beckmann","en":"Konrad Beckmann"}
+  name: {"zh":"Konrad Beckmann","zh-tw":"Konrad Beckmann", "en":"Konrad Beckmann"}
   aliases: ["@kbeckmann", "Flame demo"]
   intro:
     zh: "Konrad Beckmann 与 Linus Mårtensson 共同设计了 Flame 演示。"
+    zh-tw: "Konrad Beckmann 與 Linus Mårtensson 共同設計了 Flame 示範。"
     en: "Konrad Beckmann designed the Flame demo with Linus Mårtensson."
   sources: ["flame-demo"]
 
 - id: olof-kindgren
   kind: "person"
-  name: {"zh":"Olof Kindgren","en":"Olof Kindgren"}
+  name: {"zh":"Olof Kindgren","zh-tw":"Olof Kindgren", "en":"Olof Kindgren"}
   aliases: ["@OlofKindgren", "FuseSoC", "SERV"]
   intro:
     zh: "Olof Kindgren 参与开发 FuseSoC 工具和按位串行执行的 SERV 处理器。"
+    zh-tw: "Olof Kindgren 參與開發 FuseSoC 工具和逐位元序列執行的 SERV 處理器。"
     en: "Olof Kindgren works on FuseSoC and the SERV bit-serial processor."
   sources: ["olof-profile", "serv-core", "olof-fusesoc"]
 
 - id: greek-inventors-mux
   kind: "project"
-  name: {"zh":"Greek Inventors 的二选一多路选择器","en":"A two-input multiplexer from Greek Inventors"}
+  name: {"zh":"Greek Inventors 的二选一多路选择器","zh-tw":"Greek Inventors 的二選一多工器", "en":"A two-input multiplexer from Greek Inventors"}
   aliases: ["@GreekInventors", "MUX"]
   intro:
     zh: "Greek Inventors 记录了第一次尝试芯片设计时完成的二选一多路选择器。"
+    zh-tw: "Greek Inventors 記錄了第一次嘗試晶片設計時完成的二選一多工器。"
     en: "Greek Inventors documented a two-input multiplexer as a first exercise in chip design."
   sources: ["greek-mux-post"]
 
 - id: martin-schoeberl
   kind: "person"
-  name: {"zh":"Martin Schoeberl","en":"Martin Schoeberl"}
+  name: {"zh":"Martin Schoeberl","zh-tw":"Martin Schoeberl", "en":"Martin Schoeberl"}
   aliases: ["@MartinSchoeberl", "DTU Compute"]
   intro:
     zh: "Martin Schoeberl 在丹麦技术大学参与组织 Tiny Tapeout 芯片设计工作坊。"
+    zh-tw: "Martin Schoeberl 在丹麥技術大學參與組織 Tiny Tapeout 晶片設計工作坊。"
     en: "Martin Schoeberl helped organize a Tiny Tapeout workshop at the Technical University of Denmark."
   sources: ["dtu-workshop-report", "schoeberl-chisel"]
 
 - id: carsten-wulff
   kind: "person"
-  name: {"zh":"Carsten Wulff","en":"Carsten Wulff"}
+  name: {"zh":"Carsten Wulff","zh-tw":"Carsten Wulff", "en":"Carsten Wulff"}
   aliases: ["NTNU"]
   intro:
     zh: "Carsten Wulff 从事模拟集成电路研究，为 Tiny Tapeout 6 设计了模数转换器。"
+    zh-tw: "Carsten Wulff 從事類比積體電路研究，為 Tiny Tapeout 6 設計了類比數位轉換器。"
     en: "Carsten Wulff works on analog integrated circuits and designed an analog-to-digital converter for Tiny Tapeout 6."
   sources: ["wulff-ntnu", "tt06-sar-adc", "sdr-hackaday"]
 
 - id: xschem
   kind: "project"
-  name: {"zh":"Xschem 原理图编辑器","en":"Xschem schematic editor"}
+  name: {"zh":"Xschem 原理图编辑器","zh-tw":"Xschem 電路圖編輯器", "en":"Xschem schematic editor"}
   aliases: ["Xschem", "Stefan Schippers"]
   intro:
     zh: "Stefan Schippers 的 Xschem 面向集成电路和模拟电路的原理图设计。"
+    zh-tw: "Stefan Schippers 的 Xschem 針對積體電路和類比電路的電路圖設計。"
     en: "Stefan Schippers’ Xschem is a schematic editor for integrated and analog circuits."
   sources: ["xschem-repo", "xschem-snapshot"]
   disclosure:
@@ -1474,10 +1612,11 @@
 
 - id: tinywhisper
   kind: "project"
-  name: {"zh":"TinyWhisper 短波发射机","en":"TinyWhisper shortwave transmitter"}
+  name: {"zh":"TinyWhisper 短波发射机","zh-tw":"TinyWhisper 短波發射機", "en":"TinyWhisper shortwave transmitter"}
   aliases: ["WSPR", "Simon Dorrer", "Harald Pretl"]
   intro:
     zh: "TinyWhisper 是一款用于业余无线电的开源发射机，支持弱信号传播报告协议。"
+    zh-tw: "TinyWhisper 是一款用於業餘無線電的開源發射機，支援弱訊號傳播報告協定。"
     en: "TinyWhisper is an open transmitter for amateur radio that supports the Weak Signal Propagation Reporter protocol."
   sources: ["tinywhisper-repo", "tinywhisper-snapshot"]
   disclosure:
@@ -1487,55 +1626,61 @@
 
 - id: leo-moser
   kind: "person"
-  name: {"zh":"Leo Moser","en":"Leo Moser"}
+  name: {"zh":"Leo Moser","zh-tw":"Leo Moser", "en":"Leo Moser"}
   aliases: ["Greyhound", "LibreLane maintainer"]
   intro:
     zh: "Leo Moser 维护 LibreLane，也在自由硅会议上介绍了 Greyhound 芯片。"
+    zh-tw: "Leo Moser 維護 LibreLane，也在自由矽會議上介紹了 Greyhound 晶片。"
     en: "Leo Moser maintains LibreLane and presented the Greyhound chip at the Free Silicon Conference."
   sources: ["librelane-maintainers", "greyhound-fsic"]
 
 - id: sharc-sheffield
   kind: "organization"
-  name: {"zh":"谢菲尔德 SHaRC 团队","en":"SHaRC at Sheffield"}
+  name: {"zh":"谢菲尔德 SHaRC 团队","zh-tw":"謝菲爾德 SHaRC 團隊", "en":"SHaRC at Sheffield"}
   aliases: ["SHaRC", "Sheffield Hardware and Reconfigurable Computing", "Aeolus"]
   intro:
     zh: "谢菲尔德大学的学生硬件团队通过 FPGA 原型和开放流片项目学习芯片设计。"
+    zh-tw: "謝菲爾德大學的學生硬體團隊透過 FPGA 原型和開放投片專案學習晶片設計。"
     en: "Students on the University of Sheffield’s hardware team learn chip design through FPGA prototyping and open fabrication projects."
   sources: ["sharc-team", "sharc-aeolus"]
 
 - id: michael-bell
   kind: "person"
-  name: {"zh":"Michael Bell","en":"Michael Bell"}
+  name: {"zh":"Michael Bell","zh-tw":"Michael Bell", "en":"Michael Bell"}
   aliases: ["Mike Bell", "TinyQV"]
   intro:
     zh: "Michael Bell 为 Tiny Tapeout 设计了 TinyQV RISC-V 系统芯片。"
+    zh-tw: "Michael Bell 為 Tiny Tapeout 設計了 TinyQV RISC-V 系統晶片。"
     en: "Michael Bell designed the TinyQV RISC-V system on chip for Tiny Tapeout."
   sources: ["tinyqv-layout"]
 
 - id: dirk-koch
   kind: "person"
-  name: {"zh":"Dirk Koch","en":"Dirk Koch"}
+  name: {"zh":"Dirk Koch","zh-tw":"Dirk Koch", "en":"Dirk Koch"}
   aliases: ["FABulous"]
   intro:
     zh: "Dirk Koch 是介绍 FABulous 嵌入式 FPGA 框架的论文第一作者。"
+    zh-tw: "Dirk Koch 是介紹 FABulous 嵌入式 FPGA 框架的論文第一作者。"
     en: "Dirk Koch is the first author of the paper introducing the FABulous embedded FPGA framework."
   sources: ["fabulous-project"]
 
 - id: sylvain-munaut
   kind: "person"
-  name: {"zh":"Sylvain Munaut","en":"Sylvain Munaut"}
+  name: {"zh":"Sylvain Munaut","zh-tw":"Sylvain Munaut", "en":"Sylvain Munaut"}
   aliases: ["Tiny Tapeout SDR"]
   intro:
     zh: "Sylvain Munaut 将两批共享芯片上的电路组合成软件定义无线电接收机。"
+    zh-tw: "Sylvain Munaut 將兩批共享晶片上的電路組合成軟體定義無線電接收機。"
     en: "Sylvain Munaut combined circuits from two shared chip runs into a software-defined radio receiver."
   sources: ["sdr-hackaday"]
 
 - id: coriolis
   kind: "project"
-  name: {"zh":"Coriolis 物理设计工具","en":"Coriolis physical design tools"}
+  name: {"zh":"Coriolis 物理设计工具","zh-tw":"Coriolis 實體設計工具", "en":"Coriolis physical design tools"}
   aliases: ["LIP6", "Coriolis"]
   intro:
     zh: "LIP6 的 Coriolis 为集成电路设计提供数据库、布局和布线工具。"
+    zh-tw: "LIP6 的 Coriolis 為積體電路設計提供資料庫、佈局和繞線工具。"
     en: "Coriolis from LIP6 provides a database and placement and routing tools for integrated circuit design."
   sources: ["coriolis-lip6", "coriolis-snapshot"]
   disclosure:
@@ -1545,154 +1690,171 @@
 
 - id: lowrisc
   kind: "organization"
-  name: {"zh":"lowRISC","en":"lowRISC"}
+  name: {"zh":"lowRISC","zh-tw":"lowRISC", "en":"lowRISC"}
   aliases: ["lowRISC CIC", "OpenTitan coalition"]
   intro:
     zh: "lowRISC 是与 Google 等合作伙伴共同推动 OpenTitan 项目的非营利组织。"
+    zh-tw: "lowRISC 是與 Google 等合作夥伴共同推動 OpenTitan 專案的非營利組織。"
     en: "lowRISC is a nonprofit working with Google and other partners on OpenTitan."
   sources: ["ot-intro", "ot-commercial"]
 
 - id: frans-skarman
   kind: "person"
-  name: {"zh":"Frans Skarman","en":"Frans Skarman"}
+  name: {"zh":"Frans Skarman","zh-tw":"Frans Skarman", "en":"Frans Skarman"}
   aliases: ["TheZoq2", "Spade HDL"]
   intro:
     zh: "Frans Skarman 与 Oscar Gustafsson 撰写了介绍 Spade 硬件描述语言的论文。"
+    zh-tw: "Frans Skarman 與 Oscar Gustafsson 撰寫了介紹 Spade 硬體描述語言的論文。"
     en: "Frans Skarman coauthored a paper on the Spade hardware description language with Oscar Gustafsson."
   sources: ["spade-fpl", "skarman-profile"]
 
 - id: bsc-chip-workshop
   kind: "project"
-  name: {"zh":"巴塞罗那芯片设计工作坊","en":"Barcelona chip design workshop"}
+  name: {"zh":"巴塞罗那芯片设计工作坊","zh-tw":"巴塞羅那晶片設計工作坊", "en":"Barcelona chip design workshop"}
   aliases: ["BSC", "UPC", "Barcelona Supercomputing Center"]
   intro:
     zh: "巴塞罗那超级计算中心与市政府把芯片设计工作坊带到加泰罗尼亚理工大学。"
+    zh-tw: "巴塞羅那超級計算中心與市政府把晶片設計工作坊帶到加泰羅尼亞理工大學。"
     en: "The Barcelona Supercomputing Center and the city council brought a chip design workshop to the Polytechnic University of Catalonia."
   sources: ["bsc-report"]
 
 - id: tampere-implementation
   kind: "project"
-  name: {"zh":"坦佩雷大学芯片实现课程","en":"Chip implementation at Tampere University"}
+  name: {"zh":"坦佩雷大学芯片实现课程","zh-tw":"坦佩雷大學晶片實作課程", "en":"Chip implementation at Tampere University"}
   aliases: ["SocHub", "Edu4Chip", "Tampere University"]
   intro:
     zh: "坦佩雷大学在欧洲 Edu4Chip 项目中开设芯片实现课程。"
+    zh-tw: "坦佩雷大學在歐洲 Edu4Chip 專案中開設晶片實作課程。"
     en: "Tampere University offers a chip implementation course through the European Edu4Chip project."
   sources: ["tampere-course"]
 
 - id: mosbius-readout-proposal
   kind: "project"
-  name: {"zh":"面向存内计算的 MOSbius 读出电路提案","en":"A MOSbius readout proposal for compute-in-memory"}
+  name: {"zh":"面向存内计算的 MOSbius 读出电路提案","zh-tw":"針對記憶體內運算的 MOSbius 讀出電路提案", "en":"A MOSbius readout proposal for compute-in-memory"}
   aliases: ["ROIC-CIM", "Emmanuel Innocent"]
   intro:
     zh: "Emmanuel Innocent 介绍了团队在 MOSbius 赛道提出的存内计算读出电路。"
+    zh-tw: "Emmanuel Innocent 介紹了團隊在 MOSbius 賽道提出的記憶體內運算讀出電路。"
     en: "Emmanuel Innocent described a team proposal for a compute-in-memory readout circuit in the MOSbius track."
   sources: ["mosbius-readout"]
 
 - id: antmicro
   kind: "organization"
-  name: {"zh":"Antmicro","en":"Antmicro"}
+  name: {"zh":"Antmicro","zh-tw":"Antmicro", "en":"Antmicro"}
   aliases: ["Topwrap"]
   intro:
     zh: "Antmicro 为 FPGA 和专用芯片设计开发开放工具，也参与 OpenTitan 原型验证。"
+    zh-tw: "Antmicro 為 FPGA 和專用晶片設計開發開放工具，也參與 OpenTitan 原型驗證。"
     en: "Antmicro develops open tools for FPGA and ASIC design and works on OpenTitan prototyping."
   sources: ["topwrap-libraries", "antmicro-tiny"]
 
 - id: tristan-gingold
   kind: "person"
-  name: {"zh":"Tristan Gingold","en":"Tristan Gingold"}
+  name: {"zh":"Tristan Gingold","zh-tw":"Tristan Gingold", "en":"Tristan Gingold"}
   aliases: ["GHDL"]
   intro:
     zh: "Tristan Gingold 是 VHDL 工具 GHDL 的作者。"
+    zh-tw: "Tristan Gingold 是 VHDL 工具 GHDL 的作者。"
     en: "Tristan Gingold is the author of GHDL, a VHDL tool."
   sources: ["ghdl-index", "ghdl-credit"]
 
 - id: mohamed-gaber
   kind: "person"
-  name: {"zh":"Mohamed Gaber","en":"Mohamed Gaber"}
+  name: {"zh":"Mohamed Gaber","zh-tw":"Mohamed Gaber", "en":"Mohamed Gaber"}
   aliases: ["Donn", "LibreLane", "OpenLane"]
   intro:
     zh: "Mohamed Gaber 参与维护 OpenLane，也是后来演变为 LibreLane 的重写版本的主要作者。"
+    zh-tw: "Mohamed Gaber 參與維護 OpenLane，也是後來演變為 LibreLane 的重寫版本的主要作者。"
     en: "Mohamed Gaber has maintained OpenLane and was the principal author of the rewrite that became LibreLane."
   sources: ["fossi-maintainers", "auc-lab", "ciel-authors"]
 
 - id: luke-wren
   kind: "person"
-  name: {"zh":"Luke Wren","en":"Luke Wren"}
+  name: {"zh":"Luke Wren","zh-tw":"Luke Wren", "en":"Luke Wren"}
   aliases: ["Wren6991", "Hazard3"]
   intro:
     zh: "Luke Wren 设计了用于 RP2350 的 Hazard3 RISC-V 内核。"
+    zh-tw: "Luke Wren 設計了用於 RP2350 的 Hazard3 RISC-V 核心。"
     en: "Luke Wren designed the Hazard3 RISC-V core used in the RP2350."
   sources: ["hazard3-pico", "hazard3-source"]
 
 - id: kit-chipdesign
   kind: "project"
-  name: {"zh":"KIT 芯片设计工作坊","en":"KIT chip design workshop"}
+  name: {"zh":"KIT 芯片设计工作坊","zh-tw":"KIT 晶片設計工作坊", "en":"KIT chip design workshop"}
   aliases: ["KIT Chipdesign House", "Karlsruhe Institute of Technology"]
   intro:
     zh: "卡尔斯鲁厄理工学院的 KIT Chipdesign House 为初学者安排 Tiny Tapeout 工作坊。"
+    zh-tw: "卡爾斯魯厄理工學院的 KIT Chipdesign House 為初學者安排 Tiny Tapeout 工作坊。"
     en: "KIT Chipdesign House at Karlsruhe Institute of Technology scheduled a Tiny Tapeout workshop for beginners."
   sources: ["kit-intro"]
 
 - id: epfl-esl
   kind: "organization"
-  name: {"zh":"洛桑联邦理工学院嵌入式系统实验室","en":"Embedded Systems Laboratory at EPFL"}
+  name: {"zh":"洛桑联邦理工学院嵌入式系统实验室","zh-tw":"洛桑聯邦理工學院嵌入式系統實驗室", "en":"Embedded Systems Laboratory at EPFL"}
   aliases: ["EPFL ESL", "AION"]
   intro:
     zh: "AION 项目的四位论文作者均署名洛桑联邦理工学院嵌入式系统实验室。"
+    zh-tw: "AION 專案的四位論文作者均署名洛桑聯邦理工學院嵌入式系統實驗室。"
     en: "All four authors of the AION paper list the Embedded Systems Laboratory at EPFL as their affiliation."
   sources: ["aion-paper"]
 
 - id: ieee-sscs
   kind: "organization"
-  name: {"zh":"IEEE 固态电路学会","en":"IEEE Solid-State Circuits Society"}
+  name: {"zh":"IEEE 固态电路学会","zh-tw":"IEEE 固態電路學會", "en":"IEEE Solid-State Circuits Society"}
   aliases: ["SSCS", "@SSCSociety"]
   intro:
     zh: "IEEE 固态电路学会通过 PICO 项目提供开放芯片设计实践机会。"
+    zh-tw: "IEEE 固態電路學會透過 PICO 專案提供開放晶片設計實作機會。"
     en: "The IEEE Solid-State Circuits Society supports open chip design through its PICO program."
   sources: ["pico-timeline"]
 
 - id: pat-deegan
   kind: "person"
-  name: {"zh":"Pat Deegan","en":"Pat Deegan"}
+  name: {"zh":"Pat Deegan","zh-tw":"Pat Deegan", "en":"Pat Deegan"}
   aliases: ["SpASICs", "@PsychogenicTech"]
   intro:
     zh: "Pat Deegan 牵头开展 SpASICs 项目，将 Tiny Tapeout 芯片接入 HUNITY 卫星载荷。"
+    zh-tw: "Pat Deegan 主導進行 SpASICs 專案，將 Tiny Tapeout 晶片接入 HUNITY 衛星載荷。"
     en: "Pat Deegan led SpASICs, a project integrating a Tiny Tapeout chip into the HUNITY satellite payload."
   sources: ["tt-orbit", "spasics-results"]
 
 - id: tiny-tpot
   kind: "project"
-  name: {"zh":"tiny tpot 投稿赞助","en":"tiny tpot submission sponsorships"}
+  name: {"zh":"tiny tpot 投稿赞助","zh-tw":"tiny tpot 投稿贊助", "en":"tiny tpot submission sponsorships"}
   aliases: ["American Embedded", "@i2cjak"]
   intro:
     zh: "一份社区公告介绍了为难以承担 Tiny Tapeout 投稿费用的设计者提供支持的计划。"
+    zh-tw: "一份社群公告介紹了為難以承擔 Tiny Tapeout 投稿費用的設計者提供支援的計畫。"
     en: "A community announcement described support for designers who could not afford a Tiny Tapeout submission."
   sources: ["tiny-tpot-note"]
 
 - id: ac3e
   kind: "organization"
-  name: {"zh":"智利 AC3E 研究中心","en":"AC3E research center in Chile"}
+  name: {"zh":"智利 AC3E 研究中心","zh-tw":"智利 AC3E 研究中心", "en":"AC3E research center in Chile"}
   aliases: ["AC3E", "Universidad Técnica Federico Santa María"]
   intro:
     zh: "AC3E 记录了中心研究人员与学生共同参加 IEEE SSCS Code-a-Chip 的经历。"
+    zh-tw: "AC3E 記錄了中心研究人員與學生共同參加 IEEE SSCS Code-a-Chip 的經歷。"
     en: "AC3E documented its researchers and students taking part in IEEE SSCS Code-a-Chip."
   sources: ["ac3e-award"]
 
 - id: zero-asic
   kind: "organization"
-  name: {"zh":"Zero ASIC","en":"Zero ASIC"}
+  name: {"zh":"Zero ASIC","zh-tw":"Zero ASIC", "en":"Zero ASIC"}
   aliases: ["ZeroASIC"]
   intro:
     zh: "Zero ASIC 的项目历程记录了 SiliconCompiler 工具和配套服务的演进。"
+    zh-tw: "Zero ASIC 的專案歷程記錄了 SiliconCompiler 工具和配套服務的演進。"
     en: "Zero ASIC’s project history traces the evolution of SiliconCompiler and related services."
   sources: ["zero-team", "zero-history", "zero-sc-note"]
 
 - id: openfasoc
   kind: "project"
-  name: {"zh":"OpenFASoC","en":"OpenFASoC"}
+  name: {"zh":"OpenFASoC","zh-tw":"OpenFASoC", "en":"OpenFASoC"}
   aliases: ["Mehdi Saligane", "University of Michigan"]
   intro:
     zh: "OpenFASoC 提供基于可综合单元的模拟电路生成器。"
+    zh-tw: "OpenFASoC 提供基於可合成單元的類比電路生成器。"
     en: "OpenFASoC provides generators for analog circuits built from synthesizable cells."
   sources: ["openfasoc-upstream", "openfasoc-snapshot"]
   disclosure:
@@ -1702,10 +1864,11 @@
 
 - id: siliconcompiler
   kind: "project"
-  name: {"zh":"SiliconCompiler","en":"SiliconCompiler"}
+  name: {"zh":"SiliconCompiler","zh-tw":"SiliconCompiler", "en":"SiliconCompiler"}
   aliases: ["Silicon Compiler"]
   intro:
     zh: "SiliconCompiler 通过 Python 接口组织芯片设计工具和任务。"
+    zh-tw: "SiliconCompiler 透過 Python 介面組織晶片設計工具和任務。"
     en: "SiliconCompiler uses a Python interface to organize chip design tools and tasks."
   sources: ["sc-site", "sc-code", "zero-history", "siliconcompiler-snapshot"]
   disclosure:
@@ -1715,164 +1878,182 @@
 
 - id: andreas-olofsson
   kind: "person"
-  name: {"zh":"Andreas Olofsson","en":"Andreas Olofsson"}
+  name: {"zh":"Andreas Olofsson","zh-tw":"Andreas Olofsson", "en":"Andreas Olofsson"}
   aliases: ["@zeroasic"]
   intro:
     zh: "Andreas Olofsson 是 Zero ASIC 团队成员，曾介绍 SiliconCompiler 的使用方法。"
+    zh-tw: "Andreas Olofsson 是 Zero ASIC 團隊成員，曾介紹 SiliconCompiler 的使用方法。"
     en: "Andreas Olofsson is a member of the Zero ASIC team who has described using SiliconCompiler."
   sources: ["zero-sc-note", "zero-team", "ec-olofsson"]
 
 - id: fidel-makatia
   kind: "person"
-  name: {"zh":"Fidel Makatia Omusilibwa","en":"Fidel Makatia Omusilibwa"}
+  name: {"zh":"Fidel Makatia Omusilibwa","zh-tw":"Fidel Makatia Omusilibwa", "en":"Fidel Makatia Omusilibwa"}
   aliases: ["Fidel Makatia", "Fidel Omusilibwa"]
   intro:
     zh: "Fidel Makatia 介绍了自己参与组织数字集成电路设计训练营的经历。"
+    zh-tw: "Fidel Makatia 介紹了自己參與組織數位積體電路設計訓練營的經歷。"
     en: "Fidel Makatia described his role in organizing a digital IC design bootcamp."
   sources: ["fidel-ieee", "fidel-bootcamp"]
 
 - id: uriel-jaramillo
   kind: "person"
-  name: {"zh":"Uriel Jaramillo Toral","en":"Uriel Jaramillo Toral"}
+  name: {"zh":"Uriel Jaramillo Toral","zh-tw":"Uriel Jaramillo Toral", "en":"Uriel Jaramillo Toral"}
   aliases: ["CINVESTAV Guadalajara", "Silicluster"]
   intro:
     zh: "Uriel Jaramillo Toral 撰文介绍了如何用开源工具设计 Silicluster。"
+    zh-tw: "Uriel Jaramillo Toral 撰文介紹了如何用開源工具設計 Silicluster。"
     en: "Uriel Jaramillo Toral wrote about designing Silicluster with open tools."
   sources: ["uriel-profile", "silicluster-design"]
 
 - id: matthew-guthaus
   kind: "person"
-  name: {"zh":"Matthew R. Guthaus","en":"Matthew R. Guthaus"}
+  name: {"zh":"Matthew R. Guthaus","zh-tw":"Matthew R. Guthaus", "en":"Matthew R. Guthaus"}
   aliases: ["Matt Guthaus", "UC Santa Cruz"]
   intro:
     zh: "Matthew Guthaus 是开源存储器编译器 OpenRAM 论文的第一作者。"
+    zh-tw: "Matthew Guthaus 是開源記憶體編譯器 OpenRAM 論文的第一作者。"
     en: "Matthew Guthaus is the first author of the paper on the OpenRAM memory compiler."
   sources: ["openram-project", "openram-paper"]
 
 - id: james-stine
   kind: "person"
-  name: {"zh":"James E. Stine Jr.","en":"James E. Stine Jr."}
+  name: {"zh":"James E. Stine Jr.","zh-tw":"James E. Stine Jr.", "en":"James E. Stine Jr."}
   aliases: ["@JamesStineJr", "James Stine"]
   intro:
     zh: "James Stine 与 Matthew Guthaus 等人共同撰写了 OpenRAM 论文。"
+    zh-tw: "James Stine 與 Matthew Guthaus 等人共同撰寫了 OpenRAM 論文。"
     en: "James Stine coauthored the OpenRAM paper with Matthew Guthaus and other researchers."
   sources: ["openram-paper", "stine-memory"]
 
 - id: open-circuit-design
   kind: "organization"
-  name: {"zh":"Open Circuit Design","en":"Open Circuit Design"}
+  name: {"zh":"Open Circuit Design","zh-tw":"Open Circuit Design", "en":"Open Circuit Design"}
   aliases: ["OCD", "Open Circuit Design LLC"]
   intro:
     zh: "Open Circuit Design 汇集用于模拟与数字芯片设计的开源工具。"
+    zh-tw: "Open Circuit Design 彙集用於類比與數位晶片設計的開源工具。"
     en: "Open Circuit Design brings together open tools for analog and digital chip design."
   sources: ["ocd-tools", "chipalooza-site"]
 
 - id: tim-edwards
   kind: "person"
-  name: {"zh":"Tim Edwards","en":"Tim Edwards"}
+  name: {"zh":"Tim Edwards","zh-tw":"Tim Edwards", "en":"Tim Edwards"}
   aliases: ["R. Timothy Edwards", "RTimothyEdwards"]
   intro:
     zh: "Tim Edwards 维护 Open Circuit Design 的多种开源电子设计工具。"
+    zh-tw: "Tim Edwards 維護 Open Circuit Design 的多種開源電子設計工具。"
     en: "Tim Edwards maintains open electronic design tools at Open Circuit Design."
   sources: ["edwards-bio", "ocd-tools"]
 
 - id: parallax-software
   kind: "organization"
-  name: {"zh":"Parallax Software","en":"Parallax Software"}
+  name: {"zh":"Parallax Software","zh-tw":"Parallax Software", "en":"Parallax Software"}
   aliases: ["James Cherry", "OpenSTA"]
   intro:
     zh: "Parallax Software 的 OpenSTA 项目提供数字电路静态时序分析工具。"
+    zh-tw: "Parallax Software 的 OpenSTA 專案提供數位電路靜態時序分析工具。"
     en: "OpenSTA from Parallax Software provides static timing analysis for digital circuits."
   sources: ["opensta-guide"]
 
 - id: peter-kinget
   kind: "person"
-  name: {"zh":"Peter Kinget","en":"Peter Kinget"}
+  name: {"zh":"Peter Kinget","zh-tw":"Peter Kinget", "en":"Peter Kinget"}
   aliases: ["Columbia University", "MOSbius"]
   intro:
     zh: "哥伦比亚大学教授 Peter Kinget 介绍了如何使用可编程芯片教授模拟系统设计。"
+    zh-tw: "哥倫比亞大學教授 Peter Kinget 介紹如何運用可程式化晶片教授類比系統設計。"
     en: "Columbia University professor Peter Kinget described teaching analog system design with a programmable chip."
   sources: ["kinget-columbia"]
 
 - id: ufjf-pixel-study
   kind: "project"
-  name: {"zh":"UFJF 三晶体管像素研究","en":"Three-transistor pixel research at UFJF"}
+  name: {"zh":"UFJF 三晶体管像素研究","zh-tw":"UFJF 三電晶體像素研究", "en":"Three-transistor pixel research at UFJF"}
   aliases: ["Estêvão Coelho Teixeira", "3T-APS", "Estevao Teixeira"]
   intro:
     zh: "Estêvão Coelho Teixeira 等人使用开放的 SKY130 工艺资料研究有源像素的读出电路。"
+    zh-tw: "Estêvão Coelho Teixeira 等人使用開放的 SKY130 製程資料研究主動式像素的讀出電路。"
     en: "Estêvão Coelho Teixeira and colleagues used open SKY130 process data to study active pixel readout circuits."
   sources: ["ufjf-pixel"]
 
 - id: umsa-bootcamp
   kind: "project"
-  name: {"zh":"玻利维亚芯片设计训练营","en":"Chip design bootcamp in Bolivia"}
+  name: {"zh":"玻利维亚芯片设计训练营","zh-tw":"玻利維亞晶片設計訓練營", "en":"Chip design bootcamp in Bolivia"}
   aliases: ["UMSA", "K-Lab Bolivia", "IEEE CASS UMSA"]
   intro:
     zh: "IEEE CASS 和 IEEE NANO 的 UMSA 学生分会与 K-Lab Bolivia 合作组织了 Tiny Tapeout 训练营。"
+    zh-tw: "IEEE CASS 和 IEEE NANO 的 UMSA 學生分會與 K-Lab Bolivia 合作組織了 Tiny Tapeout 訓練營。"
     en: "The IEEE CASS and IEEE NANO student chapters at UMSA worked with K-Lab Bolivia on a Tiny Tapeout bootcamp."
   sources: ["bolivia-bootcamp"]
 
 - id: cubesat-team
   kind: "organization"
-  name: {"zh":"南美 CubeSat 电源设计团队","en":"South American CubeSat power design team"}
+  name: {"zh":"南美 CubeSat 电源设计团队","zh-tw":"南美 CubeSat 電源設計團隊", "en":"South American CubeSat power design team"}
   aliases: ["UCU", "UNS", "AC3E"]
   intro:
     zh: "来自智利、乌拉圭和阿根廷的团队在 2022 年 Chipathon 中研究了立方星供电电路。"
+    zh-tw: "來自智利、烏拉圭和阿根廷的團隊在 2022 年 Chipathon 中研究了立方衛星供電電路。"
     en: "A team from Chile, Uruguay and Argentina worked on power conversion for CubeSats in the 2022 Chipathon."
   sources: ["cubesat-slides"]
 
 - id: verilogeval-researchers
   kind: "organization"
-  name: {"zh":"VerilogEval 后续研究团队","en":"VerilogEval follow-up researchers"}
+  name: {"zh":"VerilogEval 后续研究团队","zh-tw":"VerilogEval 後續研究團隊", "en":"VerilogEval follow-up researchers"}
   aliases: ["NVIDIA", "Cornell University", "Christopher Batten"]
   intro:
     zh: "2024 年的后续论文重新评估了语言模型生成硬件代码的能力。"
+    zh-tw: "2024 年的後續論文重新評估了語言模型生成硬體程式碼的能力。"
     en: "A 2024 follow-up study reassessed the ability of language models to generate hardware code."
   sources: ["verilogeval-team", "verilogeval-update"]
 
 - id: down-underflow-conference
   kind: "project"
-  name: {"zh":"Down Underflow 会议","en":"Down Underflow conference"}
+  name: {"zh":"Down Underflow 会议","zh-tw":"Down Underflow 會議", "en":"Down Underflow conference"}
   aliases: ["Down Underflow", "FOSSi Sydney"]
   intro:
     zh: "Down Underflow 是 FOSSi 基金会在南半球组织的开源芯片会议。"
+    zh-tw: "Down Underflow 是 FOSSi 基金會在南半球組織的開源晶片會議。"
     en: "Down Underflow is an open silicon conference organized by the FOSSi Foundation in the Southern Hemisphere."
   sources: ["underflow-schedule", "australia-tt"]
 
 - id: hammond-pearce
   kind: "person"
-  name: {"zh":"Hammond Pearce","en":"Hammond Pearce"}
+  name: {"zh":"Hammond Pearce","zh-tw":"Hammond Pearce", "en":"Hammond Pearce"}
   aliases: ["UNSW Sydney", "Chip-Chat"]
   intro:
     zh: "Hammond Pearce 是 Chip-Chat 论文的共同作者，研究对话模型在硬件设计中的应用。"
+    zh-tw: "Hammond Pearce 是 Chip-Chat 論文的共同作者，研究對話模型在硬體設計中的應用。"
     en: "Hammond Pearce coauthored Chip-Chat, a study of conversational models in hardware design."
   sources: ["pearce-unsw", "chipchat-preprint"]
 
 - id: mohamed-shalan
   kind: "person"
-  name: {"zh":"Mohamed Shalan","en":"Mohamed Shalan"}
+  name: {"zh":"Mohamed Shalan","zh-tw":"Mohamed Shalan", "en":"Mohamed Shalan"}
   aliases: ["OpenLane 2.0", "AUC"]
   intro:
     zh: "Mohamed Shalan 是 OpenLane 2.0 核心开发者之一。"
+    zh-tw: "Mohamed Shalan 是 OpenLane 2.0 核心開發者之一。"
     en: "Mohamed Shalan is one of the core developers credited for OpenLane 2.0."
   sources: ["librelane-authors", "auc-lab"]
 
 - id: opendb
   kind: "project"
-  name: {"zh":"OpenDB 物理设计数据库","en":"OpenDB physical design database"}
+  name: {"zh":"OpenDB 物理设计数据库","zh-tw":"OpenDB 實體設計資料庫", "en":"OpenDB physical design database"}
   aliases: ["OpenDB", "OpenROAD database"]
   intro:
     zh: "OpenDB 为芯片物理设计工具提供共享的数据结构。"
+    zh-tw: "OpenDB 為晶片實體設計工具提供共享的資料結構。"
     en: "OpenDB provides shared data structures for physical design tools."
   disclosure: {"version":"OpenDB physical design database","layers":[{"layer":"tools","access":"open","source":"opendb-terms"}]}
   sources: ["opendb-terms", "opendb-repo", "opendb-bsd-post"]
 
 - id: ecos-studio
   kind: "project"
-  name: {"zh":"ECOS Studio","en":"ECOS Studio"}
+  name: {"zh":"ECOS Studio","zh-tw":"ECOS Studio", "en":"ECOS Studio"}
   aliases: ["ICsprout 55nm"]
   intro:
     zh: "ECOS Studio 将芯片设计工具、IP 和工艺资料整合在同一个开发环境中。"
+    zh-tw: "ECOS Studio 將晶片設計工具、IP 和製程資料整合在同一個開發環境中。"
     en: "ECOS Studio brings chip design tools, IP and process data into one development environment."
   sources: ["ecos-studio-intro-post", "ecos-meetup"]
 
@@ -1880,12 +2061,14 @@
   kind: project
   name:
     zh: TMRX
+    zh-tw: "TMRX"
     en: TMRX
   aliases:
     - Triple Modular Redundancy
     - 三模冗余
   intro:
     zh: TMRX 是一款在网表中选择性插入三模冗余的 Yosys 插件。
+    zh-tw: "TMRX 是一款在網表中選擇性插入三模冗餘的 Yosys 外掛。"
     en: TMRX is a Yosys plugin that selectively inserts triple modular redundancy into a netlist.
   sources:
     - tmrx-paper
@@ -1907,56 +2090,62 @@
 
 - id: asap7
   kind: "project"
-  name: {"zh":"ASAP7 预测性工艺套件","en":"ASAP7 predictive process kit"}
+  name: {"zh":"ASAP7 预测性工艺套件","zh-tw":"ASAP7 預測性製程套件", "en":"ASAP7 predictive process kit"}
   aliases: ["ASAP7", "ASU", "7 nm FinFET"]
   intro:
     zh: "ASAP7 为研究 7 nm FinFET 电路和物理设计流程提供预测性的工艺模型。"
+    zh-tw: "ASAP7 為研究 7 nm FinFET 電路和實體設計流程提供預測性的製程模型。"
     en: "ASAP7 provides predictive process models for research on 7 nm FinFET circuits and physical design flows."
   disclosure: {"version":"ASAP7","layers":[{"layer":"pdk","access":"open","source":"asap7-code"}]}
   sources: ["asap7-code", "asap7-bsd-post"]
 
 - id: analog-layout-text
   kind: "technology"
-  name: {"zh":"模拟版图自动生成","en":"Automated analog layout"}
+  name: {"zh":"模拟版图自动生成","zh-tw":"類比佈局自動生成", "en":"Automated analog layout"}
   aliases: ["From Code to Chip", "Open-Source Automated Analog Layout Design"]
   intro:
     zh: "模拟版图自动化工具可以从 SPICE 网表生成电路版图。"
+    zh-tw: "類比佈局自動化工具可以從 SPICE 網表生成電路佈局。"
     en: "Analog layout automation tools can turn a SPICE netlist into a circuit layout."
   sources: ["springer-layout"]
 
 - id: ecos-factory-ip
   kind: "project"
-  name: {"zh":"ECOS Factory 宏单元库","en":"ECOS Factory macro library"}
+  name: {"zh":"ECOS Factory 宏单元库","zh-tw":"ECOS Factory 巨集單元庫", "en":"ECOS Factory macro library"}
   aliases: ["ECOS Factory", "ICsprout", "SRAM Compiler"]
   intro:
     zh: "ECOS Factory 为 ICsprout 55 nm 设计提供存储器和锁相环等宏单元资料。"
+    zh-tw: "ECOS Factory 為 ICsprout 55 nm 設計提供記憶體和鎖相環等巨集單元資料。"
     en: "ECOS Factory supplies memory, PLL and other macro resources for ICsprout 55 nm designs."
   sources: ["ecos-results", "factory-sram-pll-post", "factory-ip-tools-post"]
 
 - id: chip-design-disclosure
   kind: "technology"
-  name: {"zh":"芯片设计资料的公开范围","en":"Chip design disclosure"}
+  name: {"zh":"芯片设计资料的公开范围","zh-tw":"晶片設計資料的公開範圍", "en":"Chip design disclosure"}
   aliases: ["GDS", "Verilog", "Vitalik Buterin"]
   intro:
     zh: "芯片设计可以公开硬件描述、物理版图等不同层次的资料。"
+    zh-tw: "晶片設計可以公開硬體描述、實體佈局等不同層次的資料。"
     en: "Chip projects can publish design information at different levels, including hardware descriptions and physical layouts."
   sources: ["chip-openness-essay"]
 
 - id: jaramillo-test-design
   kind: "project"
-  name: {"zh":"Uriel Jaramillo 的测试芯片项目","en":"Uriel Jaramillo’s test chip project"}
+  name: {"zh":"Uriel Jaramillo 的测试芯片项目","zh-tw":"Uriel Jaramillo 的測試晶片專案", "en":"Uriel Jaramillo’s test chip project"}
   aliases: ["crypto_aes128", "Project 1291"]
   intro:
     zh: "OpenLane 多项目晶圆名录将编号 1291 的测试设计归于 Uriel Jaramillo Toral。"
+    zh-tw: "OpenLane 多專案晶圓名錄將編號 1291 的測試設計歸於 Uriel Jaramillo Toral。"
     en: "The OpenLane MPW register credits Uriel Jaramillo Toral with test design 1291."
   sources: ["mpw-ci-list"]
 
 - id: klayoutclaw
   kind: "project"
-  name: {"zh":"KlayoutClaw","en":"KlayoutClaw"}
+  name: {"zh":"KlayoutClaw","zh-tw":"KlayoutClaw", "en":"KlayoutClaw"}
   aliases: ["KLayout MCP"]
   intro:
     zh: "KlayoutClaw 通过 MCP 接口把设计助手连接到 KLayout 的图形环境。"
+    zh-tw: "KlayoutClaw 透過 MCP 介面把設計助手連線到 KLayout 的圖形環境。"
     en: "KlayoutClaw connects design assistants to the KLayout graphical environment through MCP."
   sources: ["klayoutclaw-code", "klayoutclaw-snapshot"]
   disclosure:
@@ -1966,10 +2155,11 @@
 
 - id: tsumiki
   kind: "project"
-  name: {"zh":"TSUMIKI","en":"TSUMIKI"}
+  name: {"zh":"TSUMIKI","zh-tw":"TSUMIKI", "en":"TSUMIKI"}
   aliases: ["Kentaro Yoshioka"]
   intro:
     zh: "TSUMIKI 用语言模型描述模拟版图意图，再由确定性的编译器和布线工具生成 GDS。"
+    zh-tw: "TSUMIKI 用語言模型描述類比佈局意圖，再由確定性的編譯器和繞線工具生成 GDS。"
     en: "TSUMIKI uses a language model to describe analog layout intent and a deterministic compiler and router to produce GDS."
   sources: ["tsumiki-study"]
 
@@ -1977,11 +2167,13 @@
   kind: project
   name:
     zh: Analog Design Bench
+    zh-tw: "Analog Design Bench"
     en: Analog Design Bench
   aliases:
     - Chip First Exam
   intro:
     zh: Analog Design Bench 用 50 道模拟与混合信号电路设计题评估自动化设计能力。
+    zh-tw: "Analog Design Bench 用 50 道類比與混合訊號電路設計題評估自動化設計能力。"
     en: Analog Design Bench evaluates automated design on 50 analog and mixed-signal circuit problems.
   sources:
     - analog-bench-docs
@@ -2005,11 +2197,13 @@
   kind: project
   name:
     zh: Agent-Based IC Flow
+    zh-tw: "Agent-Based IC Flow"
     en: Agent-Based IC Flow
   aliases:
     - ic-eda-flow
   intro:
     zh: 这组面向 Codex 的指南覆盖模拟电路设计、数字验证和物理实现。
+    zh-tw: "這組針對 Codex 的指南覆蓋類比電路設計、數位驗證和實體實現。"
     en: These guides for Codex cover analog design, digital verification and physical implementation.
   sources:
     - codex-ic-flow
@@ -2024,73 +2218,82 @@
 
 - id: montebianco
   kind: "project"
-  name: {"zh":"MonteBianco","en":"MonteBianco"}
+  name: {"zh":"MonteBianco","zh-tw":"MonteBianco", "en":"MonteBianco"}
   aliases: ["XiangShan Kunminghu", "Chisel", "SystemVerilog"]
   intro:
     zh: "MonteBianco 研究如何借助语言模型把香山处理器的 Chisel 源码转换为更易读的 SystemVerilog。"
+    zh-tw: "MonteBianco 研究如何藉助語言模型把香山處理器的 Chisel 原始碼轉換為更易讀的 SystemVerilog。"
     en: "MonteBianco explores language model translation of XiangShan processor code from Chisel to more readable SystemVerilog."
   sources: ["montebianco-paper", "montebianco-share-post"]
 
 - id: beyonddrc
   kind: "project"
-  name: {"zh":"BeyondDRC","en":"BeyondDRC"}
+  name: {"zh":"BeyondDRC","zh-tw":"BeyondDRC", "en":"BeyondDRC"}
   aliases: ["SKY130A"]
   intro:
     zh: "BeyondDRC 比较通过基础验证的自动生成版图与工程师绘制的参考版图。"
+    zh-tw: "BeyondDRC 比較通過基礎驗證的自動生成佈局與工程師繪製的參考佈局。"
     en: "BeyondDRC compares automatically generated layouts that pass basic verification with reference layouts by engineers."
   sources: ["beyonddrc-paper", "beyonddrc-study-post"]
 
 - id: rv328
   kind: "project"
-  name: {"zh":"RV328","en":"RV328"}
+  name: {"zh":"RV328","zh-tw":"RV328", "en":"RV328"}
   aliases: ["Jonathan Bobrow"]
   intro:
     zh: "Jonathan Bobrow 介绍了一款面向 ATmega328PB 的 32 引脚布局设计的 RISC-V 微控制器。"
+    zh-tw: "Jonathan Bobrow 介紹了一款依照 ATmega328PB 的 32 個接腳配置設計的 RISC-V 微控制器。"
     en: "Jonathan Bobrow described a RISC-V microcontroller designed around the 32-pin arrangement of the ATmega328PB."
   sources: ["rv328-preview-post"]
 
 - id: int8-engine
   kind: "project"
-  name: {"zh":"INT8 推理引擎的两种实现","en":"Two implementations of an INT8 inference engine"}
+  name: {"zh":"INT8 推理引擎的两种实现","zh-tw":"INT8 推理引擎的兩種實作", "en":"Two implementations of an INT8 inference engine"}
   aliases: ["IHP SG13G2", "FPGA"]
   intro:
     zh: "项目介绍将同一推理引擎的 FPGA 板上运行结果与 ASIC 版图进度分开。"
+    zh-tw: "專案介紹將同一推理引擎的 FPGA 板上執行結果與 ASIC 佈局進度分開。"
     en: "The project reports separate FPGA board results and ASIC layout progress for one inference engine."
   sources: ["int8-lanes-post", "int8-second-note"]
 
 - id: layout-to-physics
   kind: "technology"
-  name: {"zh":"从版图到物理建模","en":"Layout-to-physics modeling"}
+  name: {"zh":"从版图到物理建模","zh-tw":"從佈局到物理建模", "en":"Layout-to-physics modeling"}
   aliases: ["L2P", "Minxing Chu"]
   intro:
     zh: "L2P 从已有模拟电路版图中提取物理信息，用于训练版图自动化模型。"
+    zh-tw: "L2P 從已有類比電路佈局中提取物理資訊，用於訓練佈局自動化模型。"
     en: "L2P extracts physical information from existing analog layouts to train layout automation models."
   sources: ["l2p-paper"]
 
 - id: vco-analog-agent
   kind: "project"
-  name: {"zh":"AI 辅助设计的压控振荡器模数转换器","en":"AI-assisted VCO analog-to-digital converter"}
+  name: {"zh":"AI 辅助设计的压控振荡器模数转换器","zh-tw":"AI 輔助設計的壓控振盪器類比數位轉換器", "en":"AI-assisted VCO analog-to-digital converter"}
   aliases: ["VCO ADC", "Zhishuai Zhang"]
   intro:
     zh: "Zhishuai Zhang 介绍了一款使用开放工具和多个模型设计的 130 nm 模数转换器。"
+    zh-tw: "Zhishuai Zhang 介紹了一款使用開放工具和多個模型設計的 130 nm 類比數位轉換器。"
     en: "Zhishuai Zhang describes a 130 nm analog-to-digital converter designed with open tools and multiple models."
   sources: ["vco-adc-paper", "agent-adc-report-post"]
 
 - id: kolos-koblasz
   kind: "person"
-  name: {"zh":"Kolos Koblasz","en":"Kolos Koblasz"}
+  name: {"zh":"Kolos Koblasz","zh-tw":"Kolos Koblasz", "en":"Kolos Koblasz"}
   aliases: ["Gilbert Mixer", "TT07 233"]
   intro:
     zh: "Kolos Koblasz 为 Tiny Tapeout 7 设计了一款用于上变频与下变频的吉尔伯特混频器。"
+    zh-tw: "Kolos Koblasz 為 Tiny Tapeout 7 設計了一款用於上變頻與下變頻的吉爾伯特混頻器。"
     en: "Kolos Koblasz designed a Gilbert mixer for upconversion and downconversion on Tiny Tapeout 7."
   sources: ["tt07-gilbert", "sdr-hackaday", "gilbert-design"]
 
 - id: openrisc
   name:
     zh: OpenRISC
+    zh-tw: "OpenRISC"
     en: OpenRISC
   intro:
     zh: OpenRISC 包括开放指令集架构和多种处理器实现。
+    zh-tw: "OpenRISC 包括開放指令集架構和多種處理器實作。"
     en: OpenRISC covers an open instruction set architecture and several processor implementations.
   aliases:
     - OR1K
@@ -2112,9 +2315,11 @@
 - id: opensparc
   name:
     zh: OpenSPARC
+    zh-tw: "OpenSPARC"
     en: OpenSPARC
   intro:
     zh: Sun 以 OpenSPARC 名义公开了 UltraSPARC 处理器的设计资料。
+    zh-tw: "Sun 以 OpenSPARC 名義公開了 UltraSPARC 處理器的設計資料。"
     en: Sun released design material from its UltraSPARC processors through OpenSPARC.
   aliases:
     - OpenSPARC T1

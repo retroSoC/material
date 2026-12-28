@@ -1,16 +1,17 @@
 {
   "batch": "asian-contributors",
-  "base": 54,
+  "base": 73,
   "versions": {
     "facts": "c0dd625707cf62590987585c87ea22456fa4830d1eed2530a6ce5db7de8b4de4",
     "zh": "37ab29e21c87dc80749d5d0a9272b0914a903f74f8a4ab1748a998c02bbc5336",
     "en": "42171bb6fda8688b0c5749cd46d6436948e7efb4d4f9f4a50900b2d7e1015b76",
-    "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "5995ba173776b8c13b0d3b0269b97118513c5e2b5468e5673d34b168848621e9"
+    "glossary": "80207421ac35a4d88940e571a9a69c5970ec1c2d19f90fdf7b90f9eeedaeeaa4",
+    "ui": "4c8bf6aa31964d9995b6910a19352032f08083e61b1b47ce2435bdcc656a2358",
+    "zh-tw": "128e5eadd065d0e3f77a25f3862d6f937156bde47b7066c811ed194e194827b9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-26T13:06:07.409Z",
+  "reviewedAt": "2026-12-28T09:29:27.115Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -19,7 +20,8 @@
     "numbersAndUnits": true,
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
-    "captionsAndAltText": true
+    "captionsAndAltText": true,
+    "zh-tw": true
   },
   "evidence": [
     {
@@ -173,5 +175,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 49–52 · 83026eaf7b。核对RTL 评测样例与接口代码、中英文术语、界面与出处。未改动来源按记录指纹复用既有原文与身份核验，未重新查阅旧社交帖。"
+  "reason": "经维护者授权复核三语首发，asian-contributors 校样 189ed662d82b，界面 4c8bf6aa3196。核对 43 条记录的三语对照、日期和单位、归因与不确定性、台湾术语、界面及图注。事实、简中及英文未改，沿用 v97 生效的 25 项原始来源核验及相应身份依据。"
 }

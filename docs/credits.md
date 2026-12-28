@@ -28,8 +28,16 @@ The supplied Open Silicon A design kit includes two AI illustrations. Local WebP
 
 ## Fonts
 
-Manrope by the Manrope Project Authors and IBM Plex Mono by IBM are served locally from the pinned Fontsource packages. Both use the SIL Open Font License 1.1. The [Manrope notice](../site/public/licenses/manrope.txt) and [IBM Plex Mono notice](../site/public/licenses/ibm-plex-mono.txt) accompany the built site. Chinese glyphs use fonts on the reader’s system.
+Manrope by the Manrope Project Authors and IBM Plex Mono by IBM are served locally from the pinned Fontsource packages. Both use the SIL Open Font License 1.1. The [Manrope notice](../site/public/licenses/manrope.txt) and [IBM Plex Mono notice](../site/public/licenses/ibm-plex-mono.txt) accompany the built site.
+
+Chinese text and punctuation use locally hosted web subsets of [LXGW WenKai v1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530) by LXGW and the Klee Project Authors. The [copyright and SIL OFL 1.1 notice](../site/public/licenses/lxgw-wenkai.txt) includes the additional permission for web-only subsets. The WOFF2 files in `site/src/assets/fonts/` are for web delivery only. Manrope covers Latin text and digits, and IBM Plex Mono covers code.
+
+简繁中文共用霞鹜文楷原版。Regular（400）和 Medium（500）原始文件的 SHA-256 分别为 `2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b` 和 `f4b8a34d1f838fe411540cb7c97b1c384ac9738a876c4104500bc42508b2312a`。本站使用 FontTools 4.60.1 和 Brotli 1.1.0 按页面用字分片，CSS 按需加载。未覆盖的字和加载失败时的文字使用系统字体。
 
 ## 中文说明
 
 网站使用原创双语摘要和示意图。各项目图标和芯片图仅用于区分案例，不代表官方标志或实际芯片版图。外部文档、帖子、商标和媒体按各自条款使用，原始来源可从网页和 [sources.yaml](../data/sources.yaml) 回查。字体授权文本随静态预览提供。
+
+## 简繁检索与翻译辅助 · Chinese search and editorial support
+
+The offline drafting process and the character pairs in `site/src/lib/chinese-query.ts` used [OpenCC](https://github.com/BYVoid/OpenCC) via [opencc-python-reimplemented 0.1.7](https://github.com/yichen0831/opencc-python) by Yichen Huang. The adapted search mapping is limited to archive characters and edited for ambiguous spellings. See the [Apache 2.0 notice](../site/public/licenses/opencc.txt). The browser uses independent Taiwan Chinese copy.

@@ -1,3 +1,6 @@
+import { languages } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
+import { switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -18,7 +21,7 @@ test('bilingual preview and keyboard-accessible project switcher', async ({page}
   await page.locator('.primary').click();
   await expect(page.locator('.story .prose')).toContainText('版图');
   await expect(page.locator('[data-submissions]')).toHaveText('152');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page).toHaveURL(/\/en\/wiki\/tiny-tapeout\/$/);
   await expect(page.locator('.prose')).toContainText('tiles');
   await expect(page.locator('.facts').getByText('Google MPW7', { exact: true })).toBeVisible();
@@ -63,8 +66,8 @@ test('all linked preview pages are reachable, fit the viewport and have language
   const { parseIssues } = await import('../../site/src/lib/insights');
   const { readFileSync } = await import('node:fs');
   const issues = parseIssues(readFileSync('data/insights.yaml','utf8'));
-  const expected = 2 * (11 + issues.length + entities.length + events.length + news.length + tapeouts.length);
-  // Budget for every route on each device as the bilingual collection grows.
+  const expected = languages.length * (11 + issues.length + entities.length + events.length + news.length + tapeouts.length);
+  // Budget for every route on each device as the collection grows.
   test.setTimeout(Math.max(120_000, expected * 250));
   const visited = new Set<string>();
   const queue = new Set([new URL('zh/', baseURL).href]);
@@ -82,22 +85,25 @@ test('all linked preview pages are reachable, fit the viewport and have language
       return {
         headings: document.querySelectorAll('h1').length,
         lang: document.documentElement.lang,
-        peers: Array.from(document.querySelectorAll<HTMLAnchorElement>('.language'), (link) => link.href),
+        peers: Array.from(document.querySelectorAll<HTMLAnchorElement>('a.language'), (link) => [link.hreflang, link.href]),
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         links: Array.from(document.links, (link) => link.href),
       };
     });
-    const chinese = url.includes('/zh/');
+    const route = url.slice(baseURL!.length);
+    const lang = languages.find(code => route.startsWith(code + '/'))!;
+    expect(lang, url).toBeDefined();
     expect(view.headings, url).toBe(1);
-    expect(view.lang, url).toBe(chinese ? 'zh' : 'en');
-    expect(view.peers, url).toEqual([chinese ? url.replace('/zh/', '/en/') : url.replace('/en/', '/zh/')]);
+    expect(view.lang, url).toBe(languageTags[lang]);
+    expect(view.peers, url).toEqual(languages.filter(peer => peer !== lang)
+      .map(peer => [languageTags[peer], new URL(peer + route.slice(lang.length), baseURL).href]));
     expect(view.overflow, url).toBeLessThanOrEqual(1);
     for (const link of view.links) {
       if (link.startsWith(baseURL!)) { const canonical=new URL(link);canonical.search='';canonical.hash='';queue.add(canonical.href); }
     }
   }
   expect(visited.size).toBe(expected);
-  for (const lang of ['zh','en']) {
+  for (const lang of languages) {
     expect(visited.has(new URL(lang + '/insights/',baseURL).href)).toBe(true);
     for (const [section, rows] of [['insights',issues],['wiki', entities], ['events', events], ['news', news], ['tapeouts', tapeouts]] as const) {
       for (const row of rows) expect(visited.has(new URL(lang+'/'+section+'/'+row.id+'/',baseURL).href), row.id).toBe(true);

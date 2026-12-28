@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { archiveSchema, languages, type Archive } from '../schemas/archive';
+import { archiveSchema, legacyArchiveSchema, languages, type Archive } from '../schemas/archive';
 
 export const baseline = 'b68c07ee6dde988c7bd29c81e10c86cc0c44afa0';
 
@@ -10,8 +10,8 @@ function at(collection: string, index: number, field: string) {
   return `data/${collection}.yaml[${index}].${field}`;
 }
 
-export function validateArchive(input: unknown): Archive {
-  const result = archiveSchema.safeParse(input);
+export function validateArchive(input: unknown, legacy = false): Archive {
+  const result = (legacy ? legacyArchiveSchema : archiveSchema).safeParse(input);
   if (!result.success) {
     throw new Error(result.error.issues.map(({path, message}) => {
       const [collection, index, ...rest] = path;
@@ -21,7 +21,7 @@ export function validateArchive(input: unknown): Archive {
     }).join('\n'));
   }
 
-  const data = result.data;
+  const data = result.data as Archive;
   const errors: string[] = [];
   const ids = new Map<string, string>();
   for (const [group, rows] of Object.entries(data)) {
@@ -152,8 +152,8 @@ export function validateArchive(input: unknown): Archive {
     for (const item of row.progress ?? []) {
       const path = at('tapeouts', i, 'progress');
       if (item.sample && (!['returned','tested','shipped'].includes(item.stage) ||
-          ![item.note.zh,item.note.en].every(note=>note.includes(item.sample!))))
-        errors.push(path+': identify the same sample in both languages');
+          !(legacy ? [item.note.zh,item.note.en] : languages.map(lang => item.note[lang])).every(note=>note.includes(item.sample!))))
+        errors.push(path+': identify the same sample in all languages');
       if (!row.sources.includes(item.source)) errors.push(path + ': missing stage evidence');
       if (stages.has('cancelled')) errors.push(path + ': no stage may follow cancellation');
       if (stages.has(item.stage)) errors.push(path + ': duplicate stage');

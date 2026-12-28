@@ -1,4 +1,4 @@
-import { navigate } from './navigation';
+import { navigate, switchLanguage, languageLink } from './navigation';
 import { expect, test } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -27,8 +27,8 @@ test('filter the directory, visit a child and host, and return to the same bilin
   await expect(page.locator('[data-submissions]')).toHaveText('152');
   await expect(page.locator('.event-row time')).toHaveCount(2);
   await expect(page.locator('.report-list')).toContainText('2022 年 9 月 4 日');
-  await expect(page.locator('.language')).toHaveAttribute('href',query);
-  await page.locator('.language').click();
+  await expect(languageLink(page)).toHaveAttribute('href',query);
+  await switchLanguage(page);
   await expect(page.locator('.facts .run-link')).toHaveAttribute('href',query);
   await page.locator('.facts .run-link').click();
   await expect(page.locator('h1')).toHaveText('Google MPW7');
@@ -82,12 +82,12 @@ test('native reset clears the URL and host navigation restores the selected chil
   await page.locator('[name=year]').selectOption('2022');
   await page.locator('#run-tt01').click();
   await page.locator('.facts .run-link').click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page).toHaveURL(/en\/tapeouts\/\?year=2022#run-tt01$/);
   await expect(page.locator('#run-tt01')).toBeFocused();
   await page.locator('.run-select button[type=reset]').click();
   await expect(page).toHaveURL(/en\/tapeouts\/$/);
   await expect(page.locator('.run-line:visible')).toHaveCount(data.tapeouts.length);
-  await expect(page.locator('.language')).toHaveAttribute('href', /zh\/tapeouts\/$/);
+  await expect(languageLink(page)).toHaveAttribute('href', /zh\/tapeouts\/$/);
 });

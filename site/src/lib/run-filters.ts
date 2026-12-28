@@ -35,7 +35,7 @@ export function setupRuns(lang: Language) {
     status.value=tab.dataset.runStatus!;
     refresh(true);
   };
-  const zh = lang === 'zh';
+  const zh = lang !== 'en';
   function refresh(update = false) {
     const today = new Date().toISOString().slice(0,10);
     for (const badge of document.querySelectorAll<HTMLElement>('.run-state[data-status="open"]')) {
@@ -80,7 +80,7 @@ export function setupRuns(lang: Language) {
     empty.hidden = count !== 0;
     document.querySelector<HTMLElement>('.run-list')!.hidden = !count;
     document.querySelector<HTMLElement>('[data-run-count]')!.textContent =
-      zh ? '共 '+count+' 条记录' : count+(count===1?' record':' records');
+      zh ? '共 '+count+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录') : count+(count===1?' record':' records');
     if (update) {
       const url = new URL(location.href);
       url.search = params.toString();

@@ -41,6 +41,6 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   const subjects=reader.subjects();
   const delta = revision > 1 ? reader.changes() : undefined;
   check();
-  return { ...knowledge(data,delta,links,kits,subjects), check };
+  return { ...knowledge(data,delta,links,kits,subjects), languages:reader.languages, check };
 }
 export type Library = ReturnType<typeof library>;

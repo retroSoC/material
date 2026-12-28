@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import {test,expect} from '@playwright/test';
 
 test('repository terms and project roles lead to their own evidence',async({page})=>{
@@ -23,7 +24,7 @@ test('a child submission, a manufacturing notice and an individual return have d
   await expect(page.locator('[data-stage=fabricated]')).toContainText('Swissbit');
   await page.goto('en/tapeouts/ttsky25b/');
   await expect(page.locator('[data-stage=returned]')).toContainText('one project sample');
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-stage=returned]')).toContainText('SimProc');
   await page.goto('zh/news/ttsky25b-handoff-news/');
   await expect(page.locator('.event-row time')).toHaveAttribute('datetime','2025-11-10');

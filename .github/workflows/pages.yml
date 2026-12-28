@@ -37,6 +37,7 @@ jobs:
       actions: read
     outputs:
       samples: ${{ steps.integrity.outputs.samples }}
+      legacy: ${{ steps.integrity.outputs.legacy }}
     env:
       SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.check_run }}
       TRIGGER_ATTEMPT: ${{ github.event.workflow_run.run_attempt || '' }}
@@ -99,9 +100,10 @@ jobs:
     timeout-minutes: 8
     permissions: {}
     steps:
-      - name: Compare live bilingual pages, feeds, index and data with the verified files
+      - name: Compare live language pages, feeds, index and data with the verified files
         env:
           SAMPLES: ${{ needs.prepare.outputs.samples }}
+          LEGACY: ${{ needs.prepare.outputs.legacy }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -109,9 +111,19 @@ jobs:
           import { appendFileSync } from 'node:fs';
           import { setTimeout as delay } from 'node:timers/promises';
           const site = 'https://retrosoc.github.io/material/';
-          const samples = new Map(JSON.parse(process.env.SAMPLES));
-          const required = ['zh/','en/','manifest.json','api/v1/archive.json','pagefind/pagefind-entry.json','zh/feed.json','en/feed.json'];
-          assert(required.every(key => samples.has(key)));
+          const entries = JSON.parse(process.env.SAMPLES);
+          const samples = new Map(entries);
+          assert(['true', 'false'].includes(process.env.LEGACY));
+          const legacy = process.env.LEGACY === 'true';
+          if (legacy) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch');
+          const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+          const required = [
+            'manifest.json', 'api/v1/archive.json', 'pagefind/pagefind-entry.json',
+            ...languages.flatMap(lang => [lang + '/', lang + '/feed.json']),
+          ];
+          assert.equal(entries.length, required.length);
+          assert.equal(samples.size, required.length);
+          assert(required.every(key => /^[a-f0-9]{64}$/.test(samples.get(key))));
           for (let attempt = 1; attempt <= 15; attempt++) {
             try {
               await Promise.all(required.map(async key => {

@@ -1,24 +1,28 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { lastBilingualRevision } from '../../site/src/lib/record-keys';
 import { validateArchive } from '../archive';
 import {
   checkSnapshot,
   digest,
   groups,
   hash,
+  legacySnapshot,
+  legacySnapshotSchema,
   read,
   revisions,
   slug,
   snapshotSchema,
   social,
+  type PublishedSnapshot,
   type Snapshot,
 } from './batch';
 
 const required = z.string().trim().min(1);
 const reason = required.max(300);
 const version = z.int().nonnegative();
-const reviewSchema = z.strictObject({
+const legacyReviewSchema = z.strictObject({
   batch: slug,
   base: version,
   versions: z.strictObject({ facts: hash, zh: hash, en: hash, glossary: hash, ui: hash }),
@@ -45,6 +49,11 @@ const reviewSchema = z.strictObject({
   ),
   reason,
 });
+const reviewSchema = legacyReviewSchema.extend({
+  versions: legacyReviewSchema.shape.versions.extend({ 'zh-tw': hash }),
+  checks: legacyReviewSchema.shape.checks.extend({ 'zh-tw': z.boolean() }),
+});
+const storedReview = z.union([legacyReviewSchema, reviewSchema]);
 export type Review = z.infer<typeof reviewSchema>;
 
 export function reviewForm(snapshot: Snapshot, base: number) {
@@ -59,6 +68,7 @@ export function reviewForm(snapshot: Snapshot, base: number) {
     checks: {
       facts: false,
       zh: false,
+      'zh-tw': false,
       en: false,
       terminology: false,
       numbersAndUnits: false,
@@ -76,12 +86,19 @@ export function reviewForm(snapshot: Snapshot, base: number) {
 }
 
 export function checkDecision(snapshot: Snapshot, base: number, input: unknown): Review {
-  const receipt = reviewSchema.parse(input);
+  const receipt = storedReview.parse(input);
+  if (!('zh-tw' in receipt.checks) || !('zh-tw' in receipt.versions))
+    throw new Error(snapshot.name + ': stale review (zh-tw)');
+  return verifyReceipt(snapshot, base, reviewSchema.parse(receipt));
+}
+
+function verifyReceipt<T extends z.infer<typeof storedReview>>(snapshot: PublishedSnapshot, base: number, receipt: T): T {
   if (receipt.batch !== snapshot.name || receipt.base !== base)
     throw new Error(snapshot.name + ': stale review base');
   const expected = revisions(snapshot);
+  const recorded: typeof expected = receipt.versions;
   const changes = (Object.keys(expected) as (keyof typeof expected)[]).filter(
-    (k) => expected[k] !== receipt.versions[k],
+    (k) => expected[k] !== recorded[k],
   );
   if (changes.length) throw new Error(snapshot.name + ': stale review (' + changes.join(', ') + ')');
   if (receipt.decision === 'changes-requested') return receipt;
@@ -105,7 +122,12 @@ export function checkDecision(snapshot: Snapshot, base: number, input: unknown):
   return receipt;
 }
 
-const approved = z.strictObject({ snapshot: snapshotSchema, review: reviewSchema });
+// Legacy records are valid evidence only inside the original hash chain. Never
+// infer the additional translation, or attribute its review to an old editor.
+const approved = z.union([
+  z.strictObject({ snapshot: legacySnapshotSchema, review: legacyReviewSchema }),
+  z.strictObject({ snapshot: snapshotSchema, review: reviewSchema }),
+]);
 type Approved = z.infer<typeof approved>;
 const action = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('publish'), batches: z.array(approved).min(1), reason }),
@@ -132,6 +154,8 @@ export function issue(
     createdAt,
     action: action.parse(change),
   };
+  if (body.action.kind === 'publish' && body.action.batches.some(b => legacySnapshot(b.snapshot)))
+    throw new Error('A new publication requires independent zh-tw translations and review');
   return entry.parse({ ...body, id: digest(body) });
 }
 
@@ -139,7 +163,10 @@ export function combine(active: Map<string, Approved>) {
   const items = Object.fromEntries(groups.map((group) => [group, [] as unknown[]]));
   const seen = new Map<string, string>();
   const wiki: Snapshot['wiki'] = {};
+  const legacy = [...active.values()].some(({ snapshot }) => legacySnapshot(snapshot));
   for (const { snapshot } of active.values()) {
+    if (legacy !== legacySnapshot(snapshot))
+      throw new Error('Migrate every active batch to three languages together');
     for (const group of groups)
       for (const row of snapshot.data[group]) {
         const key = digest([group, row, snapshot.wiki[row.id] ?? null]);
@@ -151,14 +178,14 @@ export function combine(active: Map<string, Approved>) {
       }
     Object.assign(wiki, snapshot.wiki);
   }
-  return { data: validateArchive(items), wiki };
+  return { data: validateArchive(items, legacy), wiki, legacy };
 }
 
 // A pending batch may depend on a source withdrawn by another batch.
 // Bind its decision to the last withdrawal too, even if it was never live.
 export function reviewBase(
   state: { bases: Map<string, number>; withdrawals: Map<string, number> },
-  snapshot: Snapshot,
+  snapshot: PublishedSnapshot,
 ) {
   let base = state.bases.get(snapshot.name) ?? 0;
   for (const group of groups)
@@ -179,6 +206,7 @@ export function replay(
   // An interface review belongs to the release, independently of the lifetime
   // of the content that accompanied it. A withdrawal never changes this value.
   let approvedUI: string | undefined;
+  let trilingual = false;
   for (const input of entries) {
     const current = entry.parse(input);
     const { id, ...body } = current;
@@ -191,15 +219,20 @@ export function replay(
     }
     const change = current.action;
     if (change.kind === 'publish') {
+      const legacy = legacySnapshot(change.batches[0].snapshot);
+      if (legacy && (trilingual || current.sequence > lastBilingualRevision))
+        throw new Error('Cannot publish a new bilingual snapshot after the legacy history');
+      if (!legacy) trilingual = true;
       const names = new Set<string>();
       approvedUI = change.batches[0].snapshot.ui;
       for (const { snapshot, review } of change.batches) {
+        if (legacySnapshot(snapshot) !== legacy) throw new Error('Mixed snapshot languages');
         const name = snapshot.name;
         if (snapshot.ui !== approvedUI) throw new Error('Inconsistent interface revisions in release');
         if (names.has(name)) throw new Error('Duplicate release batch ' + name);
         names.add(name);
         checkSnapshot(snapshot);
-        const decision = checkDecision(snapshot, reviewBase({ bases, withdrawals }, snapshot), review);
+        const decision = verifyReceipt(snapshot, reviewBase({ bases, withdrawals }, snapshot), review);
         if (decision.decision !== 'approve') throw new Error('Changes requested for ' + name);
         if (Date.parse(decision.reviewedAt) > Date.parse(current.createdAt))
           throw new Error('Review is dated after publication');
@@ -246,5 +279,5 @@ export const historyFile = (sequence: number) => String(sequence).padStart(6, '0
 
 export function latestReview(root: string, name: string) {
   const path = join(root, 'editorial/reviews', slug.parse(name) + '.json');
-  return existsSync(path) ? reviewSchema.parse(JSON.parse(read(path))) : undefined;
+  return existsSync(path) ? storedReview.parse(JSON.parse(read(path))) : undefined;
 }

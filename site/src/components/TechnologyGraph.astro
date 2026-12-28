@@ -4,16 +4,16 @@ import Trace from './Trace';
 import { evidence, project } from '../lib/catalog';
 import { href } from '../lib/i18n';
 const { lang } = Astro.props as { lang:Language };
-const zh = lang === 'zh';
+const zh = lang !== 'en';
 const labels = {
   'uses-tool': zh ? '使用工具' : 'Uses tool',
-  'uses-pdk': zh ? '使用工艺套件' : 'Uses PDK',
-  'implements-isa': zh ? '实现指令集' : 'Implements ISA',
+  'uses-pdk': lang === 'zh-tw' ? '使用製程套件' : lang === 'zh' ? '使用工艺套件' : 'Uses PDK',
+  'implements-isa': lang === 'zh-tw' ? '實現指令集' : lang === 'zh' ? '实现指令集' : 'Implements ISA',
 };
 const {cases, byTarget, runs} = evidence;
 const groups = [
   {relation:'uses-tool',label:zh?'全部工具':'All tools'},
-  {relation:'uses-pdk',label:zh?'全部工艺':'All PDKs'},
+  {relation:'uses-pdk',label:lang === 'zh-tw' ? '全部製程' : lang === 'zh' ? '全部工艺' : 'All PDKs'},
   {relation:'implements-isa',label:zh?'全部指令集':'All ISAs'},
 ].map(group=>({...group,targets:[...byTarget].filter(([id,items])=>
   [...items].some(item=>item.edges.some(edge=>edge.target===id && edge.relation===group.relation))
@@ -30,15 +30,15 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
         </button>)}
       </div>
     </details>)}
-    <button type="button" data-clear-uses hidden>{zh?'清空':'Clear'}</button>
-    <span class="case-count">{cases.length} {zh?'个案例':'cases'}　/　{byTarget.size} {zh?'个目标':'targets'}</span>
+    <button type="button" data-clear-uses hidden>{lang === 'zh-tw' ? '清除' : lang === 'zh' ? '清空' : 'Clear'}</button>
+    <span class="case-count">{cases.length} {lang === 'zh-tw' ? '個案例' : lang === 'zh' ? '个案例' : 'cases'}　/　{byTarget.size} {lang === 'zh-tw' ? '個目標' : lang === 'zh' ? '个目标' : 'targets'}</span>
   </div>
   <p role="status" data-match></p>
-  <a data-follow-uses href={href(lang,'resources')} hidden>{zh?'预览关注这个技术交集':'Preview a subscription to this intersection'} →</a>
+  <a data-follow-uses href={href(lang,'resources')} hidden>{lang === 'zh-tw' ? '預覽追蹤這個技術交集' : lang === 'zh' ? '预览关注这个技术交集' : 'Preview a subscription to this intersection'} →</a>
   <div class="networks">
     <header>
-      <h2>{zh?'技术关系图':'Technology map'}</h2>
-      <label class="chooser"><span class="sr-only">{zh?'选择案例':'Case study'}</span>
+      <h2>{lang === 'zh-tw' ? '技術關係圖' : lang === 'zh' ? '技术关系图' : 'Technology map'}</h2>
+      <label class="chooser"><span class="sr-only">{lang === 'zh-tw' ? '選擇案例' : lang === 'zh' ? '选择案例' : 'Case study'}</span>
         <select id="tech-case" class="interactive">{cases.map(({version},i)=>
           <option value={keys[i]}>{version}</option>)}</select>
       </label>
@@ -47,7 +47,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     <div class="tech-plot">
     <div class="origin-node">
       <div>{e.on}{e.end && ' – '+e.end}</div>
-      <a data-context href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}<span>{zh?'查看项目':'View project'}　→</span></a>
+      <a data-context href={href(lang,'wiki/'+e.entity)}>{project(e.entity).name[lang]}<span>{lang === 'zh-tw' ? '檢視專案' : lang === 'zh' ? '查看项目' : 'View project'}　→</span></a>
     </div>
     <ul>{edges.map((link)=>
       <li data-edge={link.target}>
@@ -60,14 +60,14 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     </ul>
     </div>
     <div class="case-proof">
-      <h3>{zh?'案例依据':'Case evidence'}</h3>
+      <h3>{lang === 'zh-tw' ? '案例依據' : lang === 'zh' ? '案例依据' : 'Case evidence'}</h3>
       <span>{e.on}{e.end && ' – '+e.end} · {version}</span>
       <a data-context class="context" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>
       <p>{e.summary[lang]}</p>
       {e.shuttle && runs.has(e.shuttle) && <a data-context class="context" href={href(lang,'tapeouts/'+e.shuttle)}>{runs.get(e.shuttle)!.run.name} ↗</a>}
       <div class="case-sources">
         {Array.from(new Map(edges.flatMap(link=>link.citations.map(c=>[c.id,c] as const))).values()).map(c=>
-          <a href={c.url} target="_blank" rel="noopener noreferrer"><small>{zh?'原始来源':'Source'} / {c.grade}</small>{c.name[lang]} ↗</a>)}
+          <a href={c.url} target="_blank" rel="noopener noreferrer"><small>{lang === 'zh-tw' ? '原始來源' : lang === 'zh' ? '原始来源' : 'Source'} / {c.grade}</small>{c.name[lang]} ↗</a>)}
       </div>
     </div>
     <Trace ids={[e.id]} {lang}/>
@@ -75,12 +75,15 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
   </div>
 </section>
 <script>
+  import { languageFromTag } from '../lib/i18n';
+
   import { landscapeParams } from '../lib/landscape-nav';
   import { reverseIndex } from '../lib/evidence';
   import { changeSelection, selection } from '../lib/selections';
   const map = document.querySelector<HTMLElement>('#technical-links');
   if (map) {
-    const zh = document.documentElement.lang==='zh';
+    const lang = languageFromTag(document.documentElement.lang);
+  const zh = lang !== 'en';
     const select = map.querySelector<HTMLSelectElement>('#tech-case')!;
     const clear = map.querySelector<HTMLButtonElement>('[data-clear-uses]')!;
     const buttons = [...map.querySelectorAll<HTMLButtonElement>('[data-uses]')];
@@ -133,9 +136,9 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
         group.querySelector('summary span')!.textContent=selected.length?' · '+selected.length:'';
       }
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
-        (zh?'部分目标无效或本版已无相关证据，请重新选择。':'Invalid target or evidence unavailable in this edition. Choose again.') :
-        results.length ? (zh?'匹配 '+results.length+' 个案例':results.length+(results.length===1?' matching case':' matching cases')) :
-        (zh?'本版没有同一案例、同一版本的组合证据。':'No single case and version documents this combination in this edition.');
+        (lang === 'zh-tw' ? '部分目標無效或本版已無相關證據，請重新選擇。' : lang === 'zh' ? '部分目标无效或本版已无相关证据，请重新选择。' : 'Invalid target or evidence unavailable in this edition. Choose again.') :
+        results.length ? (zh?'匹配 '+results.length+(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):results.length+(results.length===1?' matching case':' matching cases')) :
+        (lang === 'zh-tw' ? '本版沒有同一案例、同一版本的組合證據。' : lang === 'zh' ? '本版没有同一案例、同一版本的组合证据。' : 'No single case and version documents this combination in this edition.');
       if (filtered && !unavailable) map!.querySelector('[data-match]')!.append(' · '+buttons.filter(b=>ids.includes(b.dataset.uses!)).map(b=>b.dataset.name).join(' + '));
       for (const item of cases) {
         item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;

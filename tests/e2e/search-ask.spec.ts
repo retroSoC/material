@@ -1,3 +1,4 @@
+import { switchLanguage } from './navigation';
 import { expect, test } from '@playwright/test';
 
 test('select the event year without changing publication dates or legacy links',async({page})=>{
@@ -10,7 +11,7 @@ test('select the event year without changing publication dates or legacy links',
   await expect(record.locator('.event-dates')).toContainText('2022-12-02');
   await page.reload();
   await record.click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(record).toBeFocused();
   await expect(page.locator('[name=yearBasis][value=event]')).toBeChecked();

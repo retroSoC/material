@@ -1,3 +1,6 @@
+import { languages } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
+import { switchLanguage, languageLink } from './navigation';
 import { test, expect, type Page } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
@@ -30,8 +33,9 @@ test('keep a shareable news selection through an event, a project, and a languag
   await page.locator('.projects a').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('一生一芯');
-  await expect(page.locator('.language')).toHaveAttribute('href',/at=ysyx-news&from=news$/);
-  await page.locator('.language').focus();
+  await expect(languageLink(page)).toHaveAttribute('href',/at=ysyx-news&from=news$/);
+  await page.locator('.language-toggle').press('Enter');
+  await languageLink(page, 'en').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('h1')).toHaveText('One Student One Chip');
   await expect(page.locator('.crumb')).toHaveText('Back to News');
@@ -60,7 +64,7 @@ test('global keyboard search resolves bilingual aliases, restores focus and hand
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/en\/wiki\/ysyx\/$/);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await page.locator('.launch-search').click();
   await search.fill('YQH');
   await page.keyboard.press('Enter');
@@ -78,7 +82,7 @@ test('timeline grouping, ascending dates, milestone selection and filter reset',
   await page.locator('[name=project]').selectOption('tiny-tapeout');
   await page.locator('.filter-bottom [data-finish]').click();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
   await expect(page.locator('[data-entry="tt01-opens"]')).toBeVisible();
   await page.locator('[name=q]').fill('xyz987');
@@ -108,7 +112,7 @@ test('wiki type links to an organization, evidence and related entries', async (
 test('the chosen homepage project survives language switches', async ({ page }) => {
   await page.goto('zh/');
   await page.locator('.switcher > button').last().click();
-  await page.locator('.language').click();
+  await switchLanguage(page);
   await expect(page.locator('h1')).toHaveText('XiangShan Yanqihu');
   await page.locator('.secondary').click();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(3);
@@ -127,11 +131,11 @@ test('the chosen homepage project survives language switches', async ({ page }) 
   await expect(page.locator('[data-share]')).toContainText('Copied');
 });
 
-test('not found links recover in both languages', async ({ page }) => {
-  for (const lang of ['en', 'zh']) {
+test('not found links recover in each language', async ({ page }) => {
+  for (const lang of languages) {
     const response = await page.goto(lang + '/unknown-entry/');
     expect(response?.status()).toBe(404);
-    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
     await expect(page.locator('h1')).toBeVisible();
     await page.locator('a[href$="/' + lang + '/"]').click();
     await expect(page.locator('h1')).toHaveText('Tiny Tapeout 01');

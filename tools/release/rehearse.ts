@@ -7,7 +7,8 @@ import { fixture } from '../../tests/editorial-fixture';
 import { history, replay } from '../editorial/history';
 import { materialize } from '../editorial/output';
 import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
-import { archiveSchema } from '../../schemas/archive';
+import { archiveSchema, languages } from '../../schemas/archive';
+import { languageTags } from '../../site/src/lib/i18n';
 import { read, digest, groups } from '../editorial/batch';
 import { fileMap, fingerprint } from './bundle';
 
@@ -51,7 +52,7 @@ function expectedOutput(snapshots: typeof signed) {
   ];
   return {
     records: groups.flatMap(ids).sort(),
-    pages: ['zh', 'en'].flatMap((lang) => paths.map((path) => '/material/' + lang + '/' + path)).sort(),
+    pages: languages.flatMap((lang) => paths.map((path) => '/material/' + lang + '/' + path)).sort(),
     reports: ids('news'),
   };
 }
@@ -89,10 +90,12 @@ try {
           expected.records,
         );
         assert.equal(manifest.records.includes('ihp-news'), revision === active);
-        for (const lang of ['zh', 'en']) {
+        assert.equal(manifest.format, 'trilingual');
+        assert.deepEqual(manifest.languages, languages);
+        for (const lang of languages) {
           const home = url + lang + '/';
           assert((await page.goto(home))?.ok());
-          assert.equal(await page.locator('html').getAttribute('lang'), lang);
+          assert.equal(await page.locator('html').getAttribute('lang'), languageTags[lang]);
           await page.locator('.launch-search').click();
           await page.locator('#lookup-query').fill('TT01');
           await page.locator('#lookup [data-engine=pagefind]').waitFor({ timeout: 8000 });

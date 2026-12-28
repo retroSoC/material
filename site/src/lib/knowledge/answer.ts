@@ -29,7 +29,11 @@ function supports(q: string, event: Milestone, revision: number) {
   }
   if (event.id === 'rv-bcn-partnership' && !/合作|partnership/.test(topic)) return false;
   if (event.openingType==='registration') {
-    return /报名|注册|registration|register/.test(topic) && !/开幕|举办|举行|take place|was held|event start|submissions/i.test(topic);
+    // The signed date covers the opening of registration only.
+    if (event.id!=='efcl-bari-call') return false;
+    return /^(?:pulp的?)?efcl巴里暑校(?:的)?(?:(?:何时|什么时候|哪天)(?:开放|开始)(?:报名|注册)|(?:报名|注册)(?:何时|什么时候|哪天)(?:开放|开始))$/.test(topic.replaceAll(' ','')) ||
+      /^when did (?:registration for (?:the )?(?:pulp )?efcl (?:bari summer school|summer school in bari)|(?:the )?(?:pulp )?efcl (?:bari summer school|summer school in bari) registration) (?:open|begin|start)$/.test(topic);
+
   }
   // Editions through v91 predate the explicit opening subtype.
   const legacyStart = revision<=91 && !event.openingType && event.kind==='opening' &&

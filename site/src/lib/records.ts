@@ -16,13 +16,14 @@ export function eventPlaces(event: Milestone) {
   return documentedPlaces(event,places);
 }
 
-function facetsFor(event: Milestone): Facet[] {
-  return eventRegions(event,places).map(region=>eventFacet(event,region));
+function facet(event: Milestone): Facet {
+  const regions=eventRegions(event,places);
+  return eventFacet(event,regions.length===1?regions[0]:regions);
 }
 
 export function metadata(item: Milestone | Report | Project, occurrence?: Milestone): FilterRow {
   const related = occurrence ? [occurrence] : 'events' in item ? relatedEvents(item) : 'on' in item ? [item] : forEntity(item.id);
-  const facets = related.flatMap(facetsFor);
+  const facets = related.map(facet);
   const labels =
     'name' in item
       ? [...Object.values(item.name), ...Object.values(item.intro), ...item.aliases]

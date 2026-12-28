@@ -55,3 +55,9 @@ v91 的 71 个事件对应 68 个地点对象。逐项核对原签核版的事�
 ## English summary
 
 The v92 pilot reviews twelve events. Nine have documented regions, one was online, one refers to a planned school, and one lacks evidence of the posting location. There are 80 distinct located events and 82 event–region pairs across 23 regions. Institutional affiliations do not establish manufacturing sites. The region index excludes scheduled venues. All 424 unreviewed events retain their IDs and their follow-up group in the audit above. The signed local build does not activate collection or deploy the site.
+
+## v93　独立复审补正
+
+v92 的事件分组曾把多国事件的第二个国家分配给报道中的下一条事件。现将同一个事件的地区集合保留在同一个筛选项中，按事件和报道两种视图核对瑞士、意大利及未定位结果。报名事件的开放日不能回答截止、取消或实际开幕日期。新增中英文反例。v93 沿用 v92 的事实和原有签核记录，只更新已复核的界面与查询逻辑。
+
+Each report occurrence retains its own region set. A registration opening cannot answer questions about cancellation, deadlines or attendance. The v93 correction leaves the underlying records unchanged.

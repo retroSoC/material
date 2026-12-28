@@ -82,3 +82,27 @@ it('binds the bilingual place explanation to its own language and the linked sou
     expect(revisions(snap).facts).not.toBe(changed.facts);
   }finally{f.cleanup()}
 },30000);
+
+it('answers only the opening of registration, not a cancellation, a deadline or the school itself',async()=>{
+  const {knowledge}=await import('../site/src/lib/knowledge/library');
+  const {answer}=await import('../site/src/lib/knowledge/answer');
+  const {makeIndex}=await import('../site/src/lib/knowledge/search');
+  const signed=replay(history('.').slice(0,92));
+  const db=knowledge({...signed.data,revision:92,updatedAt:'2026-12-28T00:00:00Z',versions:{},wiki:signed.wiki},
+    {from:91,revision:92,added:[],modified:[],removed:[],invalidated:[]});
+  const index=makeIndex(db);
+  for(const [question,lang] of [
+    ['PULP 的 EFCL 巴里暑校何时开放报名？','zh'],
+    ['When did PULP EFCL Bari summer school registration open?','en'],
+  ] as const) expect(answer(db,index,question,lang)).toMatchObject({
+    status:'answered', claims:[{id:'efcl-bari-call',text:expect.stringContaining('2026-11-04')}],
+  });
+  for(const [question,lang] of [
+    ['PULP 的 EFCL 巴里暑校何时结束报名？','zh'],
+    ['PULP 的 EFCL 巴里暑校何时取消报名？','zh'],
+    ['When did PULP EFCL Bari summer school registration end?','en'],
+    ['When was registration for the PULP EFCL summer school in Bari cancelled?','en'],
+    ['When did PULP EFCL Bari summer school registration open and close?','en'],
+    ['When was the PULP EFCL summer school in Bari held?','en'],
+  ] as const) expect(answer(db,index,question,lang)).toMatchObject({status:'insufficient',claims:[]});
+},30000);

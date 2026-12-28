@@ -1,4 +1,5 @@
 ---
+import {hasRegion} from '../lib/event-filter';
 import type { Language } from '../../../schemas/archive';
 import { roles, roleKeys } from '../lib/profiles';
 import { archive,featured,events,insights,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
@@ -24,7 +25,7 @@ const objects=Object.entries(entityKinds).map(([kind,names])=>({
     .sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang)),
 }));
 const topics=Object.entries(topicNames).filter(([key])=>facets.some(f=>f.topics.includes(key)));
-const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>f.region===code));
+const places=[...new Map(archive.geography.map(p=>[p.region??p.id,p.name[lang]])).entries()].filter(([code])=>facets.some(f=>hasRegion(f,code)));
 const grouped=timeline?years.map(y=>({year:y,rows:items.filter(row=>row.date?.startsWith(y))})):[{year:'',rows:items}];
 const title = timeline ? (zh?'开源芯片时间线':'Open silicon timeline') : wiki ? (zh?'开源芯片百科':'Open silicon wiki') : (zh?'开源芯片新闻':'Open silicon news');
 const start=Number(years.at(-1));
@@ -150,7 +151,7 @@ const descriptions={
         <label class="region-choice"><span class="sr-only">{zh?'地区':'Region'}</span>
           <select name="region"><option value="">{zh?'全部地区':'All regions'}</option>
             {places.map(([key,value])=><option value={key}>{value}</option>)}
-            {facets.some(f=>f.region==='unknown')&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
+            {facets.some(f=>hasRegion(f,'unknown'))&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
           </select>
         </label>
         <label class="only"><input type="checkbox" name="milestone" value="1"/>{zh?'仅里程碑':'Milestones only'}</label>

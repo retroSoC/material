@@ -83,9 +83,9 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
     const associated = 'on' in row ? [row] : 'events' in row ? row.events.map((id) => events.get(id)!) : [];
     const isNews = 'events' in row;
     const published = isNews ? sources.get(row.source)?.published?.slice(0,4) ?? 'undated' : undefined;
-    return associated.some(e => regions(e).some(code=>matchesEvent(eventFacet(e,code,published),
+    return associated.some(e => matchesEvent(eventFacet(e,regions(e),published),
       isNews ? f.yearBasis ?? 'event' : 'event', f) &&
-      (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status))));
+      (!f.status || (e.shuttle && runs.get(e.shuttle)?.status === f.status)));
   }
   function configurations(lang:Language,filter:{kit?:string;tool?:string}={}) {
     return kits.flatMap(k=>{

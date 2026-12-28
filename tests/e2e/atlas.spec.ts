@@ -130,3 +130,22 @@ test('year and topic scope coverage independently of region and role', async({pa
   await page.goto('en/events/pico-workshop/');
   await expect(page.locator('[data-place-note]')).toContainText('online');
 });
+
+test('both news views filter by the same event even when the first event spans countries',async({page})=>{
+  for (const lang of ['zh','en']) for(const region of ['it','ch','unknown']){
+    const refs=data.news.flatMap(n=>n.events.flatMap(id=>{
+      const codes=regions(data.events.find(e=>e.id===id)!);
+      return (region==='unknown'?!codes.size:codes.has(region)) ? [id+'/'+n.id] : [];
+    }));
+    await page.goto(lang+'/news/?region='+region);
+    const stories=[...new Set(refs.map(key=>key.split('/')[1]))].sort();
+    const listed=page.locator('[data-entry]:visible');
+    await expect(listed).toHaveCount(stories.length);
+    expect((await listed.evaluateAll(ns=>ns.map(n=>n.getAttribute('data-entry')))).sort()).toEqual(stories);
+    await page.goto(lang+'/news/?region='+region+'&view=events');
+    const links=page.locator('.coverage [data-coverage] li a');
+    await expect(links).toHaveCount(refs.length);
+    expect((await links.evaluateAll(ns=>ns.map(n=>n.closest('[data-coverage]')!.getAttribute('data-coverage')+
+      '/'+n.getAttribute('href')!.split('/').at(-2)))).sort()).toEqual(refs.sort());
+  }
+});

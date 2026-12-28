@@ -18,7 +18,7 @@ test('venue and institution evidence survives a language switch without conflati
 
 test('a layout claim can be traced from statistics to the exact files', async ({page})=>{
   await page.goto('en/statistics/');
-  await page.locator('[data-stat-layer=gds] a').click();
+  await page.locator('[data-stat-layer=gds] th a[href$="?layer=gds"]').click();
   await page.locator('#project-tinywhisper').click();
   await expect(page.locator('.disclosure')).toContainText('TinyWhisper IHP130');
   await page.locator('.disclosure a[href="#tinywhisper-snapshot"]').click();

@@ -10,7 +10,7 @@ import {archiveSchema} from '../schemas/archive';
 
 test('the v82 reference set and the new material stay independently auditable',()=>{
   const base=replay(history('.').slice(0,82)).data;
-  const data=loadArchive();
+  const data=replay(history('.').slice(0,99)).data;
   expect(base.news).toHaveLength(196);
   expect(new Set(base.news.flatMap(n=>n.events)).size).toBe(212);
   expect(base.news.flatMap(n=>n.events)).toHaveLength(218);

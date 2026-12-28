@@ -14,6 +14,7 @@ const date = z.union([
 ]);
 
 export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
+export const purposes = ['design','tool','platform','course','conference','model','batch','predictive-pdk'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 
@@ -55,6 +56,14 @@ function archiveWith<T extends typeof legacyText | typeof localized>(localized: 
     id, name: localized, intro: localized, aliases: z.array(text),
     kind: z.enum(['project', 'organization', 'person', 'technology']),
     disclosure: disclosure.optional(),
+    projectReview: z.strictObject({
+      purpose:z.enum(purposes), source:id, scope:localized, locator:localized,
+      // Process profiles require the kit registry, never just a tag.
+      functions:z.array(z.strictObject({
+        role:z.enum(['eda','ip','soc','shuttle','analog','hdl','ai']), source:id,
+      })),
+      notApplicable:z.array(z.enum(layers)).optional(),
+    }).optional(),
     silicon: z.strictObject({
       processNm: z.number().positive(),
       frequencyGHz: z.number().positive(),

@@ -1,0 +1,26 @@
+---
+import type {Language} from '../../../schemas/archive';
+import {layerNames} from '../lib/i18n';
+import {accessOptions,purposeNames} from '../lib/project-facts';
+const {lang}=Astro.props as {lang:Language};
+const tr=(zh:string,tw:string,en:string)=>lang==='en'?en:lang==='zh-tw'?tw:zh;
+---
+<label><span class="sr-only">{tr('项目用途','專案用途','Project purpose')}</span>
+  <select name="purpose">
+    <option value="">{tr('全部用途','全部用途','All purposes')}</option>
+    {Object.entries(purposeNames).map(([key,name])=><option value={key}>{name[lang]}</option>)}
+  </select>
+</label>
+<label><span class="sr-only">{tr('技术层','技術層','Technical layer')}</span>
+  <select name="layer">
+    <option value="">{tr('全部技术层','全部技術層','All layers')}</option>
+    {Object.entries(layerNames).map(([key,name])=><option value={key}>{name[lang]}</option>)}
+    <option value="unknown">{tr('无分层记录','無分層紀錄','No layer data')}</option>
+  </select>
+</label>
+<label><span class="sr-only">{tr('开放状态','開放狀態','Access status')}</span>
+  <select name="access">
+    <option value="">{tr('全部开放状态','全部開放狀態','Any access status')}</option>
+    {Object.entries(accessOptions).map(([key,name])=><option value={key}>{name[lang]}</option>)}
+  </select>
+</label>

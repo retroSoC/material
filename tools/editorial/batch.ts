@@ -227,6 +227,12 @@ export function revisions(snapshot: PublishedSnapshot) {
         append(row.id, field, pair);
         delete facts[field];
       }
+      if ('projectReview' in row && row.projectReview) {
+        const {scope,locator,...evidence}=row.projectReview;
+        append(row.id,'projectReview.scope',scope);
+        append(row.id,'projectReview.locator',locator);
+        facts.projectReview=evidence;
+      }
       if (group === 'events' && 'placeReview' in row && row.placeReview) {
         const {note,...entry}=row.placeReview;
         append(row.id, 'placeReview.note', note);

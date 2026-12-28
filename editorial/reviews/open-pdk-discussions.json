@@ -1,17 +1,17 @@
 {
   "batch": "open-pdk-discussions",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "2158151cd76c83a3347c7f929fa0da8640e4181eaa740ef703ff4872dd2c7c7b",
-    "zh": "542fca445c66e8cb4112cb07adb10f73c2ee09fb776d58b4edf770400f544644",
-    "en": "b891bbb5f1ff6079c2b13944e3c0b4d58c6e7219de72a637196812c87ad52f12",
+    "facts": "e8bff5fbe82c66b111eecffa333b21364ec474f9c723a480c4113f3a7f682435",
+    "zh": "acdae904373b7641f9a8ed0a9370b669e1340d388dadbc8c077f91380b6d169b",
+    "en": "f53587cec5dfe022009b0957489da996b3a251bb9951e40560c1145c14caf1a1",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "b3914d53da78f4b4dc95668efa24635604ad5a417cde892aebdcd0f7b6b81c2f"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "4fe8dda5a169fdbb413ae9d68a05a548f609ba79f5c945a64728dbb8906112aa"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.176Z",
+  "reviewedAt": "2026-12-28T13:02:15.808Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p10a-asap7-asu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83a-foundation",
       "original": true,
@@ -283,5 +289,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，open-pdk-discussions 校样 baf62615cae9，界面 29605738a038。本批次涉及 10 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 43 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 8a5eef84ebba。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

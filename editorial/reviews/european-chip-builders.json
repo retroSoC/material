@@ -1,17 +1,17 @@
 {
   "batch": "european-chip-builders",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "42f3b57f60f1dda360af21eeca5403604032af054c2f146f7f50381e869fc2e7",
-    "zh": "cb9a1c2919509090d0a54337331a7b24ec45d033b4823e1196d28018c9399195",
-    "en": "222054dc7dcd6e748450ec28546878063c7e633a2dff65047b31032b6272e93d",
+    "facts": "29d1a6e632cfc97f04a92d8bf0d83235156ac63d5378a87c5869a479c873c2a9",
+    "zh": "270eda8a1fd36ffaa1f6b73d23a2f0be8833f4d8fe0a90c40f18b8f63bdd4c03",
+    "en": "4800be7a997963c83cf7d195b2d6bb5f33cbe03c55c3c12779cd84891dde27ad",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "257ed403366e6f2fa08a0651699f46b4f28f5f66a8fa3f906919d7e500b1f853"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "d6d126d87bbd2bdf0a52166615b31ae18b2fe0092eaa21879fd629bd16422f21"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.825Z",
+  "reviewedAt": "2026-12-28T13:02:15.602Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "fsic-paris-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ljubljana",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "pulp-platform-snapshot",
       "original": true,
@@ -199,5 +217,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，european-chip-builders 校样 7b6af111b597，界面 29605738a038。本批次涉及 4 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 29 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 3d42b8843d76。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

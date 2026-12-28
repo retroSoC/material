@@ -36,7 +36,10 @@ const completeness=[
   [lang === 'zh-tw' ? '有地點紀錄的事件' : lang === 'zh' ? '有地点记录的事件' : 'Events with location',coverage.location,archive.events.length,'events',locatedEvents(archive)],
   [lang === 'zh-tw' ? '有發布日期的報導' : lang === 'zh' ? '有发布日期的报道' : 'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
   [lang === 'zh-tw' ? '有版本說明的專案' : lang === 'zh' ? '有版本说明的项目' : 'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
-  [lang === 'zh-tw' ? '有晶片驗證紀錄的專案' : lang === 'zh' ? '有硅验证阶段的项目' : 'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
+  [lang==='en'?'Projects with layer evidence':lang==='zh-tw'?'有分層依據的專案':'有分层依据的项目',coverage.withLayers,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.length)],
+  [lang==='en'?'At least one open layer':lang==='zh-tw'?'至少一層開放':'至少一层开放',coverage.withOpen,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.some(l=>l.access==='open'))],
+  [lang==='en'?'Silicon tested':lang==='zh-tw'?'晶片已實測':'芯片已实测',coverage.validated,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon?.stage==='validated')],
+  [lang === 'zh-tw' ? '有晶片進度紀錄的專案' : lang === 'zh' ? '有硅片进展记录的项目' : 'Projects with silicon stage',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
 ] as const;
 const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
@@ -132,11 +135,13 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       <section class="stat-block">
         <h2>{lang === 'zh-tw' ? '專案開放範圍' : lang === 'zh' ? '项目开放范围' : 'Project openness'}</h2>
         <p>{lang === 'zh-tw' ? '按專案和技術層分別統計，僅將明確開放的層計入開放數。部分開放、受限或未知不計入。' : lang === 'zh' ? '按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。' : 'Only layers marked open count as open. Partial, restricted and unknown access are excluded from that count.'}</p>
-        <table>
-          <thead><tr><th>{lang === 'zh-tw' ? '技術層' : lang === 'zh' ? '技术层' : 'Layer'}</th><th>{lang === 'zh-tw' ? '已開放' : lang === 'zh' ? '已开放' : 'Open'}</th><th>{lang === 'zh-tw' ? '有紀錄' : lang === 'zh' ? '有记录' : 'Documented'}</th><th>{zh?'未知':'Unknown'}</th></tr></thead>
-          <tbody>{byLayer.map(({key,documented,open})=><tr data-stat-layer={key}><th scope="row">
+        <table class="layer-stats">
+          <thead><tr><th>{lang === 'zh-tw' ? '技術層' : lang === 'zh' ? '技术层' : 'Layer'}</th><th>{lang === 'zh-tw' ? '已開放' : lang === 'zh' ? '已开放' : 'Open'}</th><th>{lang === 'zh-tw' ? '有紀錄' : lang === 'zh' ? '有记录' : 'Known'}</th><th>{zh?'未知':'Unknown'}</th><th>{lang==='en'?'N/A':lang==='zh-tw'?'不適用':'不适用'}</th></tr></thead>
+          <tbody>{byLayer.map(({key,documented,open,unknown,na})=><tr data-stat-layer={key}><th scope="row">
             {documented?<a href={href(lang,'landscape')+'?layer='+key}>{layerNames[key][lang]}</a>:layerNames[key][lang]}</th>
-            <td>{open}</td><td>{documented}</td><td>{projects.length-documented}</td></tr>)}</tbody>
+            <td><a href={href(lang,'landscape')+'?layer='+key+'&access=open#directory'}>{open}</a></td><td>{documented}</td>
+            <td><a href={href(lang,'landscape')+'?layer='+key+'&access=unknown#directory'}>{unknown}</a></td>
+            <td><a href={href(lang,'landscape')+'?layer='+key+'&access=na#directory'}>{na}</a></td></tr>)}</tbody>
         </table>
       </section>
 

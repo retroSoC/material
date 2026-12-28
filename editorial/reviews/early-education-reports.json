@@ -1,17 +1,17 @@
 {
   "batch": "early-education-reports",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "73cb0e09d5b96ec56702c2799ef88af5ca7d11da8af0f99e74f34a34d86a4613",
-    "zh": "9776bb22279ebdebe356d588739d0aa77b4a18535f5b574cbe95a9613e882192",
-    "en": "c5b1b68604348664b13c6ca1b25b6a8d988680805799be89a132775bba5094b0",
+    "facts": "805da12a45b09afca27b9391881d7de041e8a134f95f11ffa6ddb4364a877036",
+    "zh": "a178c989298456213f06c28bf0eb813686ca73ff058d5c08e5e83b6e8142e007",
+    "en": "2fffd5c96fb5eb905ed9a47b09af3ca9cc316c0f55a07057fd2c3463b0e736d0",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "634dcf9f239598153a865eb33ea73909b521577bb34c5ac00aa91d6f10bfd84c"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "22cc362436fd0a584331490ec7313d704a884aacf4b51ec17466a7724f22ddca"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.473Z",
+  "reviewedAt": "2026-12-28T13:02:15.958Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ljubljana",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83a-sscs22",
       "original": true,
@@ -265,5 +277,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，early-education-reports 校样 f637eafb5b3c，界面 29605738a038。本批次涉及 6 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 40 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 0584cfc91259。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

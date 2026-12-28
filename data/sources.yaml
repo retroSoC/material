@@ -8663,3 +8663,144 @@
   grade: "S"
   verification: "checked"
   consulted: "2026-12-28"
+
+- id: p10a-ot-architecture
+  name:
+    zh: OpenTitan 的 IP 模块与系统架构
+    zh-tw: OpenTitan 的 IP 模組與系統架構
+    en: OpenTitan IP blocks and system architecture
+  url: https://opentitan.org/book/doc/productarchitecture.html
+  author: OpenTitan
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-ot-uart-dv
+  name:
+    zh: OpenTitan UART 验证环境与被测模块
+    zh-tw: OpenTitan UART 驗證環境與待測模組
+    en: OpenTitan UART testbench and device under test
+  url: https://opentitan.org/book/hw/ip/uart/dv/index.html
+  author: OpenTitan
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-croc-mlem-soc
+  name:
+    zh: MLEM 冻结版本的 Croc 系统顶层
+    zh-tw: MLEM 凍結版本的 Croc 系統頂層
+    en: Croc SoC module in the frozen MLEM implementation
+  url: https://github.com/pulp-platform/croc/blob/f54fdab3f463181f6b91646e36b29321c39432b1/rtl/croc_soc.sv
+  author: PULP Platform
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-asap7-asu
+  name:
+    zh: 亚利桑那州立大学对 ASAP7 预测模型的使用说明
+    zh-tw: 亞利桑那州立大學對 ASAP7 預測模型的使用說明
+    en: Arizona State University on the scope of the ASAP7 predictive kit
+  url: https://asap.asu.edu/
+  author: Arizona State University
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-wafer-kit
+  name:
+    zh: wafer.space 的共享晶圆流程和 GF180MCU 工艺套件
+    zh-tw: wafer.space 的晶圓共乘流程與 GF180MCU 製程套件
+    en: wafer.space shared wafer process and GF180MCU kit
+  url: https://wafer.space/technology/
+  author: wafer.space
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-wafer-g801
+  name:
+    zh: wafer.space 首轮 G801 的公开与私有设计范围
+    zh-tw: wafer.space 首輪 G801 的公開與非公開設計範圍
+    en: Public and private designs on wafer.space Run 1 G801
+  url: https://github.com/wafer-space/ws-run1/blob/5660c84980915ea51f8eff9f7ecfe05168aa2467/README.md
+  author: wafer.space
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-spade-compiler
+  name:
+    zh: Spade 0.15.0 编译器入口
+    zh-tw: Spade 0.15.0 編譯器進入點
+    en: Spade 0.15.0 compiler entry point
+  url: https://github.com/spade-lang/spade/blob/5c588466bef5551acbf5b189c0acc95e71b20c73/spade-compiler/src/lib.rs
+  author: Spade contributors
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10a-spade-license
+  name:
+    zh: Spade 0.15.0 编译器和标准库各自的许可范围
+    zh-tw: Spade 0.15.0 編譯器與標準函式庫各自的授權範圍
+    en: Separate terms for the Spade 0.15.0 compiler and standard library
+  url: https://github.com/spade-lang/spade/blob/5c588466bef5551acbf5b189c0acc95e71b20c73/README.md
+  author: Spade contributors
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-mini-entry
+  name:
+    zh: TTSKY25a 第 490 项 Mini MOSBius
+    zh-tw: TTSKY25a 第 490 項 Mini MOSBius
+    en: Mini MOSBius, entry 490 in TTSKY25a
+  author: Andrew Kang · Tiny Tapeout
+  url: https://tinytapeout.com/chips/ttsky25a/tt_um_mosbius
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-mini-commit
+  name:
+    zh: TTSKY25a 收录的 Mini MOSBius 设计版本
+    zh-tw: TTSKY25a 收錄的 Mini MOSBius 設計版本
+    en: Mini MOSBius revision recorded by TTSKY25a
+  author: Tiny Tapeout
+  url: https://github.com/TinyTapeout/tinytapeout-sky-25a/blob/287b3332e8f6ea0579e89a6d6daf3217d4a2f1fe/projects/tt_um_mosbius/commit_id.json
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-mini-gds
+  name:
+    zh: Mini MOSBius 顶层版图 · cfccc0edef
+    zh-tw: Mini MOSBius 頂層佈局 · cfccc0edef
+    en: Mini MOSBius top-level GDS · cfccc0edef
+  author: Andrew Kang
+  url: https://github.com/andrewkkang/ttsky25a-minimosbius/blob/cfccc0edef23d26abc23f99665dc7c0686fa4ccd/gds/tt_um_mosbius.gds
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-mini-license
+  name:
+    zh: Mini MOSBius 仓库许可 · cfccc0edef
+    zh-tw: Mini MOSBius 儲存庫授權條款 · cfccc0edef
+    en: Mini MOSBius repository license · cfccc0edef
+  author: Andrew Kang
+  url: https://github.com/andrewkkang/ttsky25a-minimosbius/blob/cfccc0edef23d26abc23f99665dc7c0686fa4ccd/LICENSE
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-agent-readme
+  name:
+    zh: Agent-Based IC Flow 指南目录 · 5a9a7ba902
+    zh-tw: Agent-Based IC Flow 指南目錄 · 5a9a7ba902
+    en: Agent-Based IC Flow guide index · 5a9a7ba902
+  author: TwilightXQY
+  url: https://github.com/TwilightXQY/agent-based-ic-flow/blob/5a9a7ba90271d654400b2a551d3be2e31472d598/README.md
+  grade: S
+  verification: checked
+  consulted: 2026-12-28
+- id: p10b-chipnemo-v1
+  name:
+    zh: ChipNeMo 首版预印本的训练数据与评测任务
+    zh-tw: ChipNeMo 首版預印本的訓練資料與評測任務
+    en: Training data and evaluation tasks in the first ChipNeMo preprint
+  author: Mingjie Liu et al.
+  url: https://arxiv.org/pdf/2311.00176v1
+  grade: S
+  verification: checked
+  consulted: 2026-12-28

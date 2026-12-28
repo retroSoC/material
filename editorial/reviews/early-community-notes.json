@@ -1,17 +1,17 @@
 {
   "batch": "early-community-notes",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "d149507ad8a8eedcb297a01e70eb77f483c01d897eb3fb9feeedd823cca66fdc",
-    "zh": "feb16add1b95085a733e7b2a48b20caedee85019a8b11f294c596fe2c3f3b3e0",
-    "en": "738d8cba8c7f7173d3883faa97d55553cae46bb1cdbe43d3e5b8fdb62fa5dadc",
+    "facts": "ae15d356ed16bf4bd1ea5b1d0bbd515adbe22b4385ba8e6d103e2df3bf396500",
+    "zh": "929e6533e5a197653132c279cd8662d2ecf91af35f04429477bb09a1f3ecbbf2",
+    "en": "1105ff9173e0a86dc42eed7e606d35d94aa8fdd21a4b9749aa0674142c6b261f",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "1b539706d82af724bf4e2a74595338a24e402c57429de637670aafb21c85c3b9"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "eeb7afd89aed5fb75703e6fa381e81a17db98ec708b429ed545282d8cc59bd1f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.613Z",
+  "reviewedAt": "2026-12-28T13:02:16.053Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "fsic-paris-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ljubljana",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83a-foundation",
       "original": true,
@@ -283,5 +301,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，early-community-notes 校样 f9781eab3f8d，界面 29605738a038。本批次涉及 13 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 43 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 141687e1d86c。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

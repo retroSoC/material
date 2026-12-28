@@ -1,17 +1,17 @@
 {
   "batch": "ai-assisted-circuits",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "e7bc07e6fe671bfc88076d5a9b1623ae17c447cd984ac353b26b6a677eb29bd7",
-    "zh": "f2e11bf41109b4ef82759fd30c6f0db4b85a9c23a4ceb85c2e2a16fce0d3c083",
-    "en": "be61fcc64f277d65abea7caeaaf7762196f21a4366e5947e4a3a582019ff220a",
+    "facts": "2b4d865178794a21f45af15d70c1d44654948a7f3fa0a14b6304383e3bb984cd",
+    "zh": "d763bd6aeb4b3f90daf9f2fc67dbc2ab3e3e2d0cf374278c85235ea73dea7803",
+    "en": "4a665a2de1898ad6dc5e5975558037a9df42599ce0a3fe9174834d83eb8aa436",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "006c1635d4a4ef015e653f39ef61f135f1b3590411f1389b8e27f8dc3ff43146"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "7725a53bf8291ffc8afac60322ba4c6af6fa97dcf9b9aca280fdf3f59eeb5c4b"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.540Z",
+  "reviewedAt": "2026-12-28T13:02:16.005Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p10b-agent-readme",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-ook",
       "original": true,
@@ -271,5 +277,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，ai-assisted-circuits 校样 2b94ad9bf884，界面 29605738a038。本批次涉及 11 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 41 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 a5241ad606ca。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

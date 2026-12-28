@@ -49,6 +49,18 @@ export function validateArchive(input: unknown, legacy = false): Archive {
     if (!source.lines && !source.consulted) errors.push(at('sources',i,'consulted')+': record the consultation date for new evidence');
   });
   data.entities.forEach((entity, i) => {
+    const review=entity.projectReview;
+    if(review){
+      const path=at('entities',i,'projectReview');
+      if(legacy || entity.kind!=='project')errors.push(path+': expected current project');
+      const refs=[review.source,...review.functions.map(f=>f.source)];
+      if(refs.some(s=>!entity.sources.includes(s))) errors.push(path+': missing project evidence');
+      if(new Set(review.functions.map(f=>f.role)).size!==review.functions.length)
+        errors.push(path+': duplicate function');
+      const excluded=review.notApplicable??[];
+      if(new Set(excluded).size!==excluded.length || entity.disclosure?.layers.some(l=>excluded.includes(l.layer)))
+        errors.push(path+': contradictory layer applicability');
+    }
     const access = entity.disclosure;
     if (access) {
       const repo=access.repository;

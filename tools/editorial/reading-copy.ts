@@ -62,6 +62,11 @@ export function readingCopy(snapshot: PublishedSnapshot, form: Pick<ReturnType<t
         copy.push([field, facts[field] as Record<Language, string>]);
         delete facts[field];
       }
+      if ('projectReview' in row && row.projectReview) {
+        const {scope,locator,...evidence}=row.projectReview;
+        copy.push(['projectReview.scope',scope],['projectReview.locator',locator]);
+        facts.projectReview=evidence;
+      }
       if ('placeReview' in row && row.placeReview) {
         const {note,...rest}=row.placeReview;
         copy.push(['placeReview.note',note]);

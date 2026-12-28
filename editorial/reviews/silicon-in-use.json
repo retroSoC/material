@@ -1,17 +1,17 @@
 {
   "batch": "silicon-in-use",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "744c1780a272d7cf74761d40cea4f8f3989a115d51abe509d828f9ec9e887cf1",
-    "zh": "1a28f452cbcd16977f4eead1b29bff618d61a06aef74ad5bd3cbea1c0eed7e94",
-    "en": "e7806fc8c1599b5203a2ccab6087e40b2659849ec85d455cd2464651695335d1",
+    "facts": "9a81f4af707cd8ce803d5bda11f07ec87126f1eafb82e3bf907458f484a7d44a",
+    "zh": "92a8d87f967e4d6aee239fbc197793be73a3c9d4eab582317c3ece5b78c6148a",
+    "en": "dcb2337e752ae9d68c4a89659a13779dd7af7a543903ec4b7fafb1b3ade39fbc",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "3dd9acc40aca9e540ff88c0306aeec4238e29c60848afb4efb783686e75a5889"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "8728914fa6ef9f4187a0a970e4a02e4e2adb2c9fde5375d603c32cf51441d5e8"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.653Z",
+  "reviewedAt": "2026-12-28T13:02:15.507Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "fsic-paris-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "wafer-run-one",
       "original": true,
@@ -157,5 +163,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，silicon-in-use 校样 5a77b72796b9，界面 29605738a038。本批次涉及 7 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 22 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 7efef9205e8a。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

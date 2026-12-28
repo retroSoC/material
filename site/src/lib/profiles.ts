@@ -43,6 +43,22 @@ export function profilesFor(data:Archive, raw:string|null, strict=false) {
     }
     byEntity.set(id,[...(byEntity.get(id) ?? []),role]);
   }
+  // A reviewed entity owns its whole function list. Never fall back to
+  // legacy assignments when a supporting source is absent or withdrawn.
+  for(const entity of data.entities){
+    const review=entity.projectReview;
+    if(!review)continue;
+    const roles:Role[]=[];
+    for(const claim of review.functions){
+      if(sources.has(claim.source) && entity.sources.includes(claim.source))roles.push(claim.role);
+      else if(strict)throw Error('Missing project function evidence '+entity.id);
+    }
+    const prior=byEntity.get(entity.id)??[];
+    if(strict && prior.some(role=>!roles.includes(role)))throw Error('Conflicting legacy function '+entity.id);
+    byEntity.delete(entity.id);
+    // Keep legacy citations available to the historical profile validator.
+    if(roles.length)byEntity.set(entity.id,roles);
+  }
   const kits = (config?.kits ?? []).flatMap(kit=>{
     const runs=data.tapeouts.filter(run=>run.process===kit.process && run.status!=='host');
     const valid=byEntity.get(kit.id)?.includes('pdk') && kit.sources.every(id=>sources.has(id));

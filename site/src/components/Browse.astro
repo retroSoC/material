@@ -1,4 +1,6 @@
 ---
+import ProjectFilters from './ProjectFilters.astro';
+import {purposeNames} from '../lib/project-facts';
 import {geoGroups,geoLabels,placeRoles} from '../lib/places';
 import {hasRegion} from '../lib/event-filter';
 import type { Language } from '../../../schemas/archive';
@@ -165,6 +167,7 @@ const descriptions={
             {placeRoles.map(k=><option value={k}>{regionRoles[k][lang]}</option>)}
           </select>
         </label>
+        {wiki&&<ProjectFilters {lang}/>}
         <label class="only"><input type="checkbox" name="milestone" value="1"/>{lang === 'zh-tw' ? '僅里程碑' : lang === 'zh' ? '仅里程碑' : 'Milestones only'}</label>
       </div>
     </div>
@@ -248,6 +251,7 @@ const descriptions={
                 <strong>{title}</strong>
                 <p>{description}</p>
                 <div class="record-meta">
+                  {wiki && 'projectReview' in item && item.projectReview && <span class="role-tag">{purposeNames[item.projectReview.purpose][lang]}</span>}
                   {wiki && profiles.byEntity.get(id)?.map(role=><span class="role-tag">{roles[role][lang]}</span>)}
                   {wiki ? <><Icon name="clock" size={14}/>{linked.length} {zh?(lang === 'zh-tw' ? '個事件' : '个事件'):linked.length===1?'event':'events'}</>:
                     <><span class="grade">{ref.grade}</span>

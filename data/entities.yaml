@@ -1,4 +1,16 @@
 - id: tiny-tapeout
+  projectReview:
+    purpose: batch
+    source: tt01-report
+    scope:
+      zh: TT01 是 Tiny Tapeout 的首个共享设计批次，152 份投稿合并后经 Google MPW7 提交。
+      zh-tw: TT01 是 Tiny Tapeout 的首個共乘批次，152 份投稿整合後透過 Google MPW7 提交。
+      en: TT01 is Tiny Tapeout’s first shared run. It combined 152 submissions for Google MPW7.
+    locator:
+      zh: 首批报道正文开头列出 MPW7 和开放的 SkyWater 130 nm 工艺套件，投稿统计段列出 152 个项目。批次表的 TT01 行另列截止日。
+      zh-tw: 首批報導首段列出 MPW7 和開放的 SkyWater 130 nm 製程套件，投稿統計段列出 152 個專案。批次表的 TT01 列另列截止日。
+      en: The first-run report opens with MPW7 and the open SkyWater 130 nm kit. The submission paragraph counts 152 projects. The TT01 row in the run register lists the deadline separately.
+    functions: []
   kind: project
   name: { zh: Tiny Tapeout 01, "zh-tw":"Tiny Tapeout 01", en: Tiny Tapeout 01 }
   aliases: [TT01, Tiny Tapeout]
@@ -532,6 +544,37 @@
   sources: ["fabulous-docs", "fabulous-project", "greyhound-fsic"]
 
 - id: spade
+  projectReview:
+    purpose: tool
+    source: spade-language
+    scope:
+      zh: Spade 用硬件描述语言表达流水线，工具层只记录 0.15.0 编译器，标准库另有许可。
+      zh-tw: Spade 以硬體描述語言表達管線，工具層只記錄 0.15.0 編譯器，標準函式庫另有授權。
+      en: Spade is a hardware description language for expressing pipelines. The tools entry covers the 0.15.0 compiler. The standard library has separate terms.
+    locator:
+      zh: 版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 入口。README 第 40–44 行将编译器的 EUPL-1.2 与标准库的 MIT 和 Apache 条款分开。
+      zh-tw: 版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 進入點。README 第 40–44 行區分編譯器的 EUPL-1.2 與標準函式庫的 MIT 和 Apache 條款。
+      en: At v0.15.0, compile starts on line 93 of spade-compiler/src/lib.rs. README lines 40–44 distinguish EUPL-1.2 for the compiler from the MIT and Apache terms for the standard library.
+    functions:
+      - role: hdl
+        source: spade-language
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
+  disclosure:
+    version: Spade compiler v0.15.0 · 5c588466be
+    repository:
+      name: spade-lang/spade
+      revision: 5c588466bef5551acbf5b189c0acc95e71b20c73
+      source: p10a-spade-compiler
+      license: EUPL-1.2
+      licenseSource: p10a-spade-license
+    layers:
+      - layer: tools
+        access: open
+        source: p10a-spade-compiler
   kind: "project"
   name: {"zh":"Spade 硬件描述语言","zh-tw":"Spade 硬體描述語言", "en":"Spade hardware description language"}
   aliases: ["Spade", "Spade HDL"]
@@ -539,7 +582,7 @@
     zh: "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。"
     zh-tw: "Spade 把管線延遲納入型別系統，讓設計者可在硬體描述中直接表達各管線階段。"
     en: "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions."
-  sources: ["spade-language", "spade-counter"]
+  sources: ["spade-language","spade-counter","p10a-spade-compiler","p10a-spade-license"]
 
 - id: design-signoff
   kind: "technology"
@@ -588,6 +631,20 @@
       - { layer: tools, access: open, source: glayout-snapshot }
 
 - id: tt-sdr
+  projectReview:
+    purpose: design
+    source: sdr-hackaday
+    scope:
+      zh: 接收机组合了 TT07 混频器和 TT06 模数转换器，演示材料未给出整机的统一许可。
+      zh-tw: 接收機結合 TT07 混頻器與 TT06 類比數位轉換器，示範資料未列出整機的統一授權條款。
+      en: The demo combines a TT07 mixer and a TT06 ADC in a receiver whose overall license is unconfirmed.
+    locator:
+      zh: 2025 年 2 月 9 日的演示视频说明列出两批芯片、Glasgow 接口和 GNU Radio。核对 TT06 第 231 项和 TT07 第 233 项。
+      zh-tw: 2025 年 2 月 9 日的示範影片說明列出兩批晶片、Glasgow 介面與 GNU Radio。對照 TT06 第 231 項與 TT07 第 233 項。
+      en: The February 9, 2025 video description lists both chips, the Glasgow interface and GNU Radio. See TT06 entry 231 and TT07 entry 233.
+    functions:
+      - role: analog
+        source: sdr-demonstration
   kind: "project"
   name: {"zh":"Tiny Tapeout 软件定义无线电","zh-tw":"Tiny Tapeout 軟體定義無線電", "en":"Tiny Tapeout software-defined radio"}
   aliases: ["SDR", "GNU Radio", "TT06 ADC", "TT07 mixer"]
@@ -660,6 +717,35 @@
   sources: ["pll-paper", "pll-submission"]
 
 - id: mini-mosbius
+  projectReview:
+    purpose: design
+    source: mini-mosbius-guide
+    scope:
+      zh: 版图证据限于 Andrew Kang 的 TTSKY25a 第 490 项。实测仅覆盖指南中的反相器与 SR 锁存器。
+      zh-tw: 佈局證據僅涵蓋 Andrew Kang 的 TTSKY25a 第 490 項。實測範圍僅限指南中的反相器和 SR 栓鎖器。
+      en: Layout evidence covers Andrew Kang’s TTSKY25a entry 490. Measurements cover only the inverter and SR latch in the guide.
+    locator:
+      zh: 第 490 项的 commit_id.json 指向 cfccc0edef。查该版 gds/tt_um_mosbius.gds 与根目录 LICENSE。实验指南的反相器和锁存器两节给出波形。
+      zh-tw: 第 490 項的 commit_id.json 指向 cfccc0edef。見該版 gds/tt_um_mosbius.gds 與根目錄 LICENSE。實驗指南的反相器及栓鎖器兩節提供波形。
+      en: Entry 490’s commit_id.json points to cfccc0edef. See gds/tt_um_mosbius.gds and the root LICENSE at that revision. The inverter and latch sections of the guide show measured waveforms.
+    functions:
+      - role: analog
+        source: mini-mosbius-guide
+  disclosure:
+    version: "TTSKY25a #490 · cfccc0edef"
+    repository:
+      name: andrewkkang/ttsky25a-minimosbius
+      revision: cfccc0edef23d26abc23f99665dc7c0686fa4ccd
+      source: p10b-mini-gds
+      license: Apache-2.0
+      licenseSource: p10b-mini-license
+    layers:
+      - layer: gds
+        access: open
+        source: p10b-mini-gds
+    silicon:
+      stage: validated
+      source: mini-mosbius-guide
   kind: "project"
   name: {"zh":"Mini MOSBius 模拟电路实验平台","zh-tw":"Mini MOSBius 類比電路實驗平台", "en":"Mini MOSBius analog circuit playground"}
   aliases: ["Mini MOSBius", "MOSBius"]
@@ -667,7 +753,7 @@
     zh: "Mini MOSBius 让学习者在 Tiny Tapeout 芯片上连接晶体管，搭建并测试简单电路。"
     zh-tw: "Mini MOSBius 讓學習者在 Tiny Tapeout 晶片上連線電晶體，搭建並測試簡單電路。"
     en: "Mini MOSBius lets learners connect transistors on Tiny Tapeout silicon to build and test simple circuits."
-  sources: ["mini-mosbius-guide"]
+  sources: ["mini-mosbius-guide","p10b-mini-entry","p10b-mini-commit","p10b-mini-gds","p10b-mini-license"]
 
 - id: ihp-free-mpw
   kind: "project"
@@ -700,6 +786,29 @@
   sources: ["chipfoundry-release"]
 
 - id: wafer-space
+  projectReview:
+    purpose: platform
+    source: wafer-run-one
+    scope:
+      zh: wafer.space 为多项设计提供共享晶圆服务，首轮采用开放的 GF180MCU 套件，私有设计的版图已遮蔽。
+      zh-tw: wafer.space 為多個設計提供晶圓共乘服務，首輪採用開放的 GF180MCU 套件，非公開設計的佈局已遮蔽。
+      en: wafer.space pools designs on shared wafers. Run 1 used the open GF180MCU kit and masked private designs in the public layout.
+    locator:
+      zh: 首轮公告列出 GF180MCU，技术页的 Design 步骤指向开放套件。G801 的 README 在 Public Projects 前说明遮蔽范围。回片报道只确认运营方收到了晶圆。
+      zh-tw: 首輪公告列出 GF180MCU，技術頁的 Design 步驟連到開放套件。G801 的 README 在 Public Projects 前說明遮蔽範圍。報導僅確認營運方收到晶圓。
+      en: The Run 1 announcement identifies GF180MCU. The Design step on the technology page identifies the open kit. The G801 README explains redactions above Public Projects. The return report establishes receipt by the operator only.
+    functions:
+      - role: shuttle
+        source: wafer-run-one
+  disclosure:
+    version: wafer.space Run 1 · G801 / GF180MCU
+    layers:
+      - layer: pdk
+        access: open
+        source: p10a-wafer-kit
+    silicon:
+      stage: returned
+      source: wafer-first-return
   kind: "project"
   name: {"zh":"wafer.space","zh-tw":"wafer.space", "en":"wafer.space"}
   aliases: ["Wafer Space", "wafer.space Run 1"]
@@ -707,7 +816,7 @@
     zh: "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。"
     zh-tw: "wafer.space 將晶圓面積分成可購買的設計名額，首輪選用 GF180MCU 製程。"
     en: "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process."
-  sources: ["wafer-run-one"]
+  sources: ["wafer-run-one","gf180-announcement","p10a-wafer-kit","p10a-wafer-g801","wafer-first-return"]
 
 - id: opensusi
   kind: "project"
@@ -764,6 +873,25 @@
   sources: ["pico-timeline", "pico-slides", "pico-2022-column", "pico-2023-column"]
 
 - id: fsic
+  projectReview:
+    purpose: conference
+    source: fsic-2022-program
+    scope:
+      zh: FSiC 讨论开源集成电路设计工具，会议议程无法确定各报告所涉项目的许可。
+      zh-tw: FSiC 討論開源積體電路設計工具，會議議程無法確定各場報告所涉專案的授權條款。
+      en: FSiC discusses open-source IC design tools without specifying a shared license for the projects presented.
+    locator:
+      zh: 2022 和 2023 年巴黎会议议程开篇说明会议范围。2025 年 IHP 与 2026 年卢布尔雅那大学的会后报道记录了后续场次。
+      zh-tw: 2022 與 2023 年巴黎會議議程開篇說明會議範圍。2025 年 IHP 與 2026 年盧布爾雅那大學的會後報導記錄了後續場次。
+      en: The opening paragraphs of the 2022 and 2023 Paris programs describe the scope. IHP and the University of Ljubljana report on the 2025 and 2026 editions respectively.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"自由硅会议","zh-tw":"自由矽會議", "en":"Free Silicon Conference"}
   aliases: ["FSiC", "Free Silicon"]
@@ -771,7 +899,7 @@
     zh: "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。"
     zh-tw: "FSiC 彙集自由與開源積體電路設計工具的研究者、開發者和使用者。"
     en: "FSiC brings together researchers, developers and users of free and open integrated circuit design tools."
-  sources: ["fsic-2022-program"]
+  sources: ["fsic-2022-program","fsic-paris-2023","fsic-ihp","fsic-ljubljana"]
 
 - id: stanford-vlsi
   kind: "project"
@@ -794,6 +922,20 @@
   sources: ["cmu-ece-story", "cmu-labs"]
 
 - id: croc
+  projectReview:
+    purpose: design
+    source: croc-source
+    scope:
+      zh: Croc 是可扩展的 RISC-V 教学片上系统，实测结论限于 MLEM 的核心功能。
+      zh-tw: Croc 是可擴充的 RISC-V 教學系統單晶片，實測結論限於 MLEM 的核心功能。
+      en: Croc is an extensible RISC-V teaching SoC. The silicon check covers MLEM’s core functionality only.
+    locator:
+      zh: 项目 README 的 Architecture 及其前两段说明 MLEM 的投片和验证。mlem-tapeout 提交 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行连接处理器域和用户域。
+      zh-tw: 專案 README 的 Architecture 及其前兩段說明 MLEM 的投片與驗證。mlem-tapeout 提交版本 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行連接處理器域與使用者域。
+      en: See Architecture and the two preceding paragraphs in the project README for MLEM fabrication and validation. In mlem-tapeout at f54fdab3f4, rtl/croc_soc.sv lines 75 and 109 instantiate the processor and user domains.
+    functions:
+      - role: soc
+        source: croc-source
   kind: "project"
   name: {"zh":"Croc 教学系统芯片","zh-tw":"Croc 教學系統單晶片", "en":"Croc teaching SoC"}
   aliases: ["Croc", "MLEM", "VLSI2"]
@@ -802,7 +944,7 @@
     zh-tw: "Croc 是 PULP 團隊開發的可擴充微控制器平台，用於教授 RISC-V 晶片設計與實作。"
     en: "Croc is an extensible microcontroller platform from the PULP team for teaching RISC-V chip design and implementation."
   disclosure: {"version":"MLEM","layers":[{"layer":"rtl","access":"open","source":"vlsi2-notice"}],"silicon":{"stage":"validated","source":"croc-source"}}
-  sources: ["croc-paper", "croc-source", "croc-team-post", "vlsi2-notice"]
+  sources: ["croc-paper","croc-source","croc-team-post","vlsi2-notice","ev82-mlem","p10a-croc-mlem-soc"]
 
 - id: dtu-teaching
   kind: "project"
@@ -846,6 +988,25 @@
   sources: ["galileo-ladib"]
 
 - id: design-your-chip
+  projectReview:
+    purpose: course
+    source: aemy-report
+    scope:
+      zh: 2026 年课程带领学生从 RTL 设计走到 GDS 版图，校方未列出适用于全部课设的许可。
+      zh-tw: 2026 年課程帶領學生從 RTL 設計走到 GDS 佈局，校方未列出適用於全部課程專題的授權條款。
+      en: The 2026 course took students from RTL to GDS without specifying a common license for their designs.
+    locator:
+      zh: AEMY 2026 年 4 月 20 日的课程报告在开篇和结论中区分了完成版图的 14 组与提交流片的 5 项设计。
+      zh-tw: AEMY 2026 年 4 月 20 日的課程報告在開篇與結論中區分完成佈局的 14 組及提交投片的 5 項設計。
+      en: The opening and results sections of AEMY’s April 20, 2026 report distinguish 14 teams reaching GDS from five designs submitted for fabrication.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
+      - verification
+      - tools
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"慕尼黑芯片设计实践课","zh-tw":"慕尼黑晶片設計實作課", "en":"Design Your Chip in Munich"}
   aliases: ["Design Your Chip", "AEMY", "Hochschule München"]
@@ -1008,6 +1169,25 @@
       - { layer: tools, access: open, source: verilogeval-snapshot }
 
 - id: chipnemo-models
+  projectReview:
+    purpose: model
+    source: p10b-chipnemo-v1
+    scope:
+      zh: ChipNeMo 评估语言模型在芯片设计中的三类应用，论文未提供可核实的模型权重许可。
+      zh-tw: ChipNeMo 評估語言模型在晶片設計中的三類應用，論文未提供可核實的模型權重授權條款。
+      en: The ChipNeMo paper evaluates language models on three chip design tasks without specifying a license for model weights.
+    locator:
+      zh: arXiv 2311.00176v1 摘要列出工程问答、EDA 脚本生成和缺陷分析。第 II.A 节区分专有芯片设计资料与公开数据。
+      zh-tw: arXiv 2311.00176v1 摘要列出工程問答、EDA 指令碼生成與缺陷分析。第 II.A 節區分專有晶片設計資料與公開資料。
+      en: The abstract of arXiv 2311.00176v1 lists engineering assistance, EDA script generation and bug analysis. Section II.A distinguishes proprietary chip design data from public datasets.
+    functions:
+      - role: ai
+        source: chipnemo-study
+    notApplicable:
+      - isa
+      - rtl
+      - pdk
+      - gds
   kind: "project"
   name: {"zh":"ChipNeMo 芯片设计模型","zh-tw":"ChipNeMo 晶片設計模型", "en":"ChipNeMo chip design models"}
   aliases: ["ChipNeMo", "ChipNeMo-70B"]
@@ -1015,7 +1195,7 @@
     zh: "ChipNeMo 研究如何让语言模型适应工业芯片设计中的术语和任务。"
     zh-tw: "ChipNeMo 研究如何讓語言模型適應工業晶片設計中的術語和任務。"
     en: "ChipNeMo investigates how language models can adapt to terminology and tasks in industrial chip design."
-  sources: ["chipnemo-study"]
+  sources: ["chipnemo-study","p10b-chipnemo-v1"]
 
 - id: autochip-flow
   kind: project
@@ -1149,6 +1329,22 @@
         source: npu-array-files-p8
 
 - id: opentitan
+  projectReview:
+    purpose: design
+    source: p10a-ot-architecture
+    scope:
+      zh: OpenTitan 提供可集成的安全 IP 和信任根系统，开放层记录仅覆盖 UART 模块。
+      zh-tw: OpenTitan 提供可整合的安全 IP 與信任根系統，開放層紀錄僅涵蓋 UART 模組。
+      en: OpenTitan provides reusable security IP and root-of-trust systems. The disclosure covers the UART block only.
+    locator:
+      zh: 架构文档的 IP blocks、Earl Grey 与 Darjeeling 三节区分模块和系统。提交 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 与 dv/tb/tb.sv 分别对应实现和验证。
+      zh-tw: 架構文件的 IP blocks、Earl Grey 與 Darjeeling 三節區分模組和系統。提交版本 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 與 dv/tb/tb.sv 分別對應實作和驗證。
+      en: See IP blocks, Earl Grey and Darjeeling in Product Architecture. At 33741b2936, hw/ip/uart contains the implementation in rtl/uart.sv and its testbench in dv/tb/tb.sv.
+    functions:
+      - role: ip
+        source: p10a-ot-architecture
+      - role: soc
+        source: p10a-ot-architecture
   kind: "project"
   name: {"zh":"OpenTitan","zh-tw":"OpenTitan", "en":"OpenTitan"}
   aliases: ["Earl Grey", "硅信任根", "Silicon root of trust"]
@@ -1156,7 +1352,7 @@
     zh: "OpenTitan 将硅信任根设计用于独立芯片和更大系统中的安全执行环境。"
     zh-tw: "OpenTitan 將矽信任根設計用於獨立晶片和更大系統中的安全執行環境。"
     en: "OpenTitan provides a silicon root of trust both as a discrete chip and within a larger system."
-  sources: ["ot-history", "ot-intro", "ot-discrete", "ot-integrated", "ot-commercial", "opentitan-snapshot"]
+  sources: ["ot-history","ot-intro","ot-discrete","ot-integrated","ot-commercial","opentitan-snapshot","p10a-ot-architecture","p10a-ot-uart-dv"]
   disclosure:
     version: "OpenTitan UART · 33741b2936"
     layers:
@@ -2089,6 +2285,21 @@
         source: tmrx-files-p8
 
 - id: asap7
+  projectReview:
+    purpose: predictive-pdk
+    source: p10a-asap7-asu
+    scope:
+      zh: ASAP7 为 7 nm FinFET 教学与研究提供预测性工艺模型，设计结果不能直接用于制造。
+      zh-tw: ASAP7 為 7 nm FinFET 教學與研究提供預測性製程模型，設計結果無法直接用於製造。
+      en: ASAP7 provides predictive 7 nm FinFET models for teaching and research. It is not a fabrication-ready kit.
+    locator:
+      zh: 校方首页说明学术用途，Current Version 列出 1.7。仓库 README 的 ASAP7 PDK 和 License 两节说明套件范围及 BSD 三条款许可，Calibre 规则文件另行提供。
+      zh-tw: 校方首頁說明學術用途，Current Version 列出 1.7。儲存庫 README 的 ASAP7 PDK 與 License 兩節說明套件範圍及 BSD 三條款授權，Calibre 規則檔另行提供。
+      en: ASU states the research restriction above Current Version 1.7. See ASAP7 PDK and License in the repository README for the kit scope, BSD-3-Clause terms and separate Calibre decks.
+    functions: []
+    notApplicable:
+      - isa
+      - rtl
   kind: "project"
   name: {"zh":"ASAP7 预测性工艺套件","zh-tw":"ASAP7 預測性製程套件", "en":"ASAP7 predictive process kit"}
   aliases: ["ASAP7", "ASU", "7 nm FinFET"]
@@ -2097,7 +2308,7 @@
     zh-tw: "ASAP7 為研究 7 nm FinFET 電路和實體設計流程提供預測性的製程模型。"
     en: "ASAP7 provides predictive process models for research on 7 nm FinFET circuits and physical design flows."
   disclosure: {"version":"ASAP7","layers":[{"layer":"pdk","access":"open","source":"asap7-code"}]}
-  sources: ["asap7-code", "asap7-bsd-post"]
+  sources: ["asap7-code","asap7-bsd-post","p10a-asap7-asu"]
 
 - id: analog-layout-text
   kind: "technology"
@@ -2194,6 +2405,24 @@
         source: analog-design-bench-files-p8
 
 - id: agent-ic-flow
+  projectReview:
+    purpose: tool
+    source: p10b-agent-readme
+    scope:
+      zh: 这套 Codex 指南涵盖模拟设计、硬件验证和物理实现，所查版本的脚本许可尚未核实。
+      zh-tw: 這套 Codex 指南涵蓋類比設計、硬體驗證與實體設計，所查版本的指令碼授權尚未核實。
+      en: These Codex guides cover analog design, hardware verification and physical design, with script licensing unconfirmed for this revision.
+    locator:
+      zh: 5a9a7ba902 版 README 第 3–6、12–25 行列出 Codex、模拟电路与 OpenROAD。LDO 的 ngspice_common.py 文件头说明脚本用途。
+      zh-tw: 5a9a7ba902 版 README 第 3–6、12–25 行列出 Codex、類比電路與 OpenROAD。LDO 的 ngspice_common.py 檔頭說明指令碼用途。
+      en: At 5a9a7ba902, README lines 3–6 and 12–25 describe Codex, analog workflows and OpenROAD. The header of the LDO ngspice_common.py file describes the helper.
+    functions:
+      - role: ai
+        source: p10b-agent-readme
+      - role: eda
+        source: p10b-agent-readme
+      - role: analog
+        source: p10b-agent-readme
   kind: project
   name:
     zh: Agent-Based IC Flow
@@ -2208,6 +2437,7 @@
   sources:
     - codex-ic-flow
     - agent-ic-flow-files-p8
+    - p10b-agent-readme
   disclosure:
     version: TwilightXQY/agent-based-ic-flow · 5a9a7ba902
     repository:

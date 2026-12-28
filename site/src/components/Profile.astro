@@ -6,7 +6,7 @@ import { href } from '../lib/i18n';
 const {entity,lang}=Astro.props as {entity:Project;lang:Language};
 const {id}=entity;
 const zh=lang !== 'en';
-const basis=profiles.functionSources.get(id);
+const basis=entity.projectReview?undefined:profiles.functionSources.get(id);
 const tags=profiles.byEntity.get(id) ?? [];
 const kit=profiles.kits.find(k=>k.id===id);
 const using=profiles.kits.filter(k=>k.tools.some(t=>t.id===id) || k.design?.entity===id);

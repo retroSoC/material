@@ -1,17 +1,17 @@
 {
   "batch": "campus-silicon",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "72949521eb204c79533d2f5e71e1875cba701a717c32f93199917790d9b2610d",
-    "zh": "1487a9a6ea14113c05072da154b8a0d2de6ad162f7c226e3150a702262afa80b",
-    "en": "5752b7dcd9923d927f15baa734b0358d1eda7c460e934110f910c959f540d711",
+    "facts": "0c18477b74462c1e3a872da941f7c9dc3315a3f5317ba4e8f17f18ff156d00c2",
+    "zh": "9deb306ce8f749e7deb552809724de85267bdb3184dd9409b074bc92eb02e7a9",
+    "en": "fbbebb614e23b37773803af3e4180911a5c66d91e244cdcfb59ee2fbc71eaf76",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "1147d44699d2aa693128487827013f09e02146fe01ebe52f7d0f5d781a67b8b6"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "f30987771eb0d09be805eb1464f0f8bd286b9fcc0918ee9d7d4e9f31c9076494"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.462Z",
+  "reviewedAt": "2026-12-28T13:02:15.209Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "ev82-mlem",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10a-croc-mlem-soc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-eth",
       "original": true,
@@ -211,5 +223,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，campus-silicon 校样 098224cf937a，界面 29605738a038。本批次涉及 7 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 31 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 d7dc1aa12665。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

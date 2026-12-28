@@ -1,3 +1,4 @@
+import {projectFilters,retainProjectFilters} from './project-facts';
 import { updateLanguageLinks } from './language-preference';
 import { bindFunctions,roleParams } from './functions';
 import { retainSelection } from './selections';
@@ -7,10 +8,11 @@ import { inLandscape, type LandscapeMeta } from './landscape';
 
 export function landscapeParams(input: URLSearchParams) {
   const query = new URLSearchParams();
-  for (const key of ['topic','layer','pdk','stage','linked','q','layout']) {
+  for (const key of ['topic','pdk','stage','linked','q','layout']) {
     const value = input.get(key)?.trim();
     if (value && (key === 'q' || /^[a-z0-9-]+$/.test(value))) query.set(key,value.slice(0,120));
   }
+  retainProjectFilters(input,query);
   if (input.has('pdk') && (!query.has('pdk') || input.getAll('pdk').length !== 1)) query.set('pdk','invalid');
   if (input.has('role')) query.set('role',roleParams(input));
   retainSelection(query, 'uses', input);
@@ -65,7 +67,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     const fields = new URLSearchParams();
     new FormData(form).forEach((v,k) => {
       // The empty select means all kits. An explicit invalid URL stays restrictive.
-      if (k !== 'pdk' || v) fields.append(k,String(v));
+      if (!['pdk',...projectFilters].includes(k) || v) fields.append(k,String(v));
     });
     if (invalid) fields.set('role','invalid');
     const params = landscapeParams(fields);
@@ -112,6 +114,9 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
       kits.add(new Option(lang!=='en'?(lang === 'zh-tw' ? '不可用的製程套件' : '不可用的工艺套件'):'Unavailable PDK',pdk));
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
+      if(field instanceof HTMLSelectElement && value && projectFilters.some(k=>field.name===k) &&
+        ![...field.options].some(o=>o.value===value))
+        field.add(new Option(lang==='en'?'Unavailable':lang==='zh-tw'?'不可用':'不可用',value));
       if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.name==='role'?value.split(',').includes(field.value):field.value === value;
       else {
         field.value = value;

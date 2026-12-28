@@ -11,6 +11,8 @@
 .stat-block { padding:14px 0; min-width:0; }
 .stat-block h2 { font-size:22px; padding-bottom:15px; border-bottom:1px solid var(--ink); }
 .stat-block p { font-size:14px; margin:6px 0 16px; color:var(--muted); }
+.layer-stats th { overflow-wrap:anywhere; }
+.layer-stats th:first-child { width:27%; }
 .stat-block table { border-collapse:collapse; width:100%; font-size:14px; text-align:right; }
 .stat-block tr { border-bottom:1px solid var(--line); }
 .stat-block thead { color:var(--muted); font-size:13px; }

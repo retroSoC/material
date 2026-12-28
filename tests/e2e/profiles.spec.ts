@@ -1,4 +1,7 @@
 import { switchLanguage } from './navigation';
+import {loadArchive} from '../../tools/archive';
+import {profilesFor} from '../../site/src/lib/profiles';
+import {profileCopy} from '../../tools/editorial/batch';
 import { expect,test } from '@playwright/test';
 
 test('combine Wiki roles, follow a design and return to the same bilingual selection',async({page})=>{
@@ -8,15 +11,20 @@ test('combine Wiki roles, follow a design and return to the same bilingual selec
   await page.locator('.filter-bottom [data-finish]').press('Enter');
   await expect(page.locator('[data-filter-name=role]')).toHaveCount(2);
   const visible=page.locator('[data-entry]:visible');
-  await expect(visible).toHaveCount(1);
-  await expect(visible).toHaveAttribute('data-entry','tinyqv');
+  const data=loadArchive();
+  const selected=[...profilesFor(data,profileCopy('.')).byEntity]
+    .filter(([,roles])=>roles.includes('ip') && roles.includes('soc')).map(([id])=>id).sort();
+  expect(selected).toContain('tinyqv');
+  expect(selected).toContain('opentitan');
+  await expect(visible).toHaveCount(selected.length);
+  expect((await visible.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-entry')))).sort()).toEqual(selected);
   await page.reload();
   await page.locator('#entry-tinyqv').click();
   await expect(page.locator('[data-kit=gf180mcu]')).toHaveCount(1);
   await switchLanguage(page);
   await page.locator('.crumb').click();
   await expect(page.locator('input[name=role]:checked')).toHaveCount(2);
-  await expect(visible).toHaveCount(1);
+  await expect(visible).toHaveCount(selected.length);
   await page.locator('.filter-panel .reset').click();
   await expect(page.locator('input[name=role]:checked')).toHaveCount(0);
   await expect(page.locator('#entry-sky130')).toBeVisible();

@@ -30,6 +30,11 @@ function material(root: string, id: string, to: Language) {
   const fields = new Map<string, { value: z.infer<typeof localized>; path: (string | number)[] }>();
   for (const field of localizedFields[group])
     fields.set(field, { value: localized.parse(row[field]), path: [field] });
+  if(group==='entities' && row.projectReview){
+    const review=z.object({scope:localized,locator:localized}).parse(row.projectReview);
+    for(const field of ['scope','locator'] as const)
+      fields.set('projectReview.'+field,{value:review[field],path:['projectReview',field]});
+  }
   if (group === 'events') {
     roles.parse(row.contributions).forEach(({ actor, role }, i) => {
       fields.set('role.' + actor, { value: role, path: ['contributions', i, 'role'] });

@@ -1,17 +1,17 @@
 {
   "batch": "design-agent-studies",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "7ec2861c38ffc441d9484d5e3b25b7a915cb786095d369b66533bfecf4d820d0",
-    "zh": "012a2b73870d6b630ed1d8905b373d9f30eeeab06e03bcedd5a45be1278be894",
-    "en": "9b7ca7a46d105c836699ce051a945b9dc5b4c51e547a1251c2e4c3b1cd8e9de4",
+    "facts": "0bf424eb847958b25a3ec049dce6ea373d50a98700deeaa5303e2517036ebf65",
+    "zh": "9d2ec206b4654f16a85c308616931777bf2031132f4ebcdb997fa979c1db0909",
+    "en": "3318dc9d7e8e03797387981c456b706f04fd6efa265473465e040c1a8a7325cd",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "d7556a272f38f364046c8be83c3c5045c99952d75ae286a40630e236888302d1"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "e93301646f1c3531fc8c34954be198fc8a8108efd386464af56c45c9249a9e2f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.602Z",
+  "reviewedAt": "2026-12-28T13:02:15.411Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p10a-asap7-asu",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev82-acoder",
       "original": true,
@@ -241,5 +247,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，design-agent-studies 校样 1acfbcb9a5dd，界面 29605738a038。本批次涉及 25 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 36 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 42be4072d055。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

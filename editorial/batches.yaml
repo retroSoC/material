@@ -225,6 +225,8 @@
 
 - name: flows-silicon
   records:
+    - p10a-spade-compiler
+    - p10a-spade-license
     - geo-librelane-announcement-gb
     - r83a-foundation
     - r83a-fossi
@@ -359,6 +361,10 @@
 
 - name: measured-silicon
   records:
+    - p10b-mini-entry
+    - p10b-mini-commit
+    - p10b-mini-gds
+    - p10b-mini-license
     - geo-basilisk-linux-ch
     - geo-basilisk-linux-it
     - geo-basilisk-bringup-ch
@@ -439,6 +445,10 @@
 
 - name: shuttle-transitions
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-software-shuttle-us
     - geo-ihp-first-tapein-de
     - ev80-ihp
@@ -497,6 +507,8 @@
 
 - name: shuttle-expansion
   records:
+    - p10a-wafer-kit
+    - p10a-wafer-g801
     - geo-wafer-space-founding-sg
     - geo-tt-cc2509-confirmed-us
     - ev81-cf
@@ -570,6 +582,9 @@
 
 - name: open-ic-education
   records:
+    - fsic-paris-2023
+    - fsic-ihp
+    - fsic-ljubljana
     - geo-chipathon-2021-us
     - r83a-sscs21
     - geo-chipathon-2022-us
@@ -619,6 +634,8 @@
 
 - name: campus-silicon
   records:
+    - ev82-mlem
+    - p10a-croc-mlem-soc
     - geo-chile-riscv-cl
     - geo-mlem-tapeout-ch
     - ev81-eth
@@ -733,6 +750,8 @@
 
 - name: university-labs
   records:
+    - ev82-mlem
+    - p10a-croc-mlem-soc
     - geo-sscs-2026-deadline-us
     - r83-date26
     - geo-eecs151-class-us
@@ -828,6 +847,7 @@
 
 - name: llm-hardware-studies
   records:
+    - p10b-chipnemo-v1
     - geo-chip-chat-paper-us
     - ev82-chipchat
     - geo-chip-chat-paper-au
@@ -887,6 +907,7 @@
 
 - name: design-agent-studies
   records:
+    - p10a-asap7-asu
     - geo-analogcoder-publication-hk
     - ev82-acoder
     - geo-analogcoder-publication-us
@@ -968,6 +989,8 @@
 
 - name: open-silicon-systems
   records:
+    - p10a-ot-architecture
+    - p10a-ot-uart-dv
     - geo-hazard3-pico-report-gb
     - r83a-pi
     - r83a-pim
@@ -1018,6 +1041,7 @@
 
 - name: silicon-in-use
   records:
+    - fsic-paris-2023
     - geo-as2650-profile-sg
     - wafer-run-one
     - wafer-origins
@@ -1368,6 +1392,10 @@
 
 - name: asian-design-teams
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-run-three-adc-report-sg
     - wafer-third-offer
     - wafer-origins
@@ -1422,6 +1450,9 @@
 
 - name: european-chip-builders
   records:
+    - fsic-paris-2023
+    - fsic-ihp
+    - fsic-ljubljana
     - pulp-platform-snapshot
     - tt-people
     - matt-venn-site
@@ -1664,6 +1695,10 @@
 
 - name: australia-africa-contributors
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-chipathon-oscillator-listing-us
     - ev81-ef
     - tool-opinion
@@ -1863,6 +1898,8 @@
 
 - name: design-workflow-updates
   records:
+    - p10a-spade-compiler
+    - p10a-spade-license
     - geo-sc-single-command-us
     - r83b-dac
     - r83b-za
@@ -2088,6 +2125,7 @@
 
 - name: open-pdk-discussions
   records:
+    - p10a-asap7-asu
     - geo-ecl-pdk-roundup-gb
     - r83a-foundation
     - r83a-fossi
@@ -2258,6 +2296,10 @@
 
 - name: analog-and-foundry-updates
   records:
+    - p10b-mini-entry
+    - p10b-mini-commit
+    - p10b-mini-gds
+    - p10b-mini-license
     - geo-winter-designs-at
     - jku-gallery
     - geo-winter-designs-de
@@ -2516,6 +2558,10 @@
 
 - name: shuttle-plans-and-tests
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-ishi-run2-arrival-sg
     - r83a-ws
     - r83-ishi
@@ -2601,6 +2647,8 @@
 
 - name: early-education-reports
   records:
+    - fsic-ihp
+    - fsic-ljubljana
     - geo-chipathon-call-2022-us
     - r83a-sscs22
     - geo-rafique-internship-pk
@@ -2742,6 +2790,7 @@
 
 - name: ai-assisted-circuits
   records:
+    - p10b-agent-readme
     - geo-venn-rf-us
     - r83b-ook
     - ttsky26d-directory
@@ -2905,6 +2954,9 @@
 
 - name: early-community-notes
   records:
+    - fsic-paris-2023
+    - fsic-ihp
+    - fsic-ljubljana
     - geo-ecl-november-2021-gb
     - r83a-foundation
     - r83a-fossi
@@ -2984,6 +3036,10 @@
 
 - name: community-and-orbit
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-ot-chromebook-notice-gb
     - ev81-lowrisc
     - geo-berlin-lightning-de
@@ -3143,6 +3199,10 @@
 
 - name: reconciled-reports
   records:
+    - gf180-announcement
+    - p10a-wafer-kit
+    - p10a-wafer-g801
+    - wafer-first-return
     - geo-run-three-adc-report-sg
     - wafer-third-offer
     - wafer-origins
@@ -3460,6 +3520,8 @@
 
 - name: origins-and-authorship
   records:
+    - p10a-spade-compiler
+    - p10a-spade-license
     - geo-openrisc-origins-si
     - ev80-lj
     - geo-spade-fpl-paper-se

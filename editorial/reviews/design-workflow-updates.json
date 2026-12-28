@@ -1,17 +1,17 @@
 {
   "batch": "design-workflow-updates",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "e45b61a7b9e88852f7867d9bdf46730d42a4e86a42f094435197132a9f675fa2",
-    "zh": "320e58496ed77ea97a7ff9f6eb7ebffb802e6a9806e378ff16f6afcda787dbd1",
-    "en": "d2d544e3ef08b2bc97089113300e96026834074805ed0219f8fec44e1150ef67",
+    "facts": "4b5b399f066398f84f61f5595e3bdbc72b3643519c154edcda0b372be6491581",
+    "zh": "7153c3e39e690a7dd6d27d9b4c0bf17b08dfb9aed558952bf928a8732faa9570",
+    "en": "7bc0113e81805b99eb56634f99cd2b697fef23b9897d41a0a5a2a804b704268d",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "a76cc4bbb8035d013044bae303a636d75901f3fe2a59d7a750b82e2d29728186"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "875cb5a8b6e7dc8c1c0ac85212796de0507deccc45d7289de245680f0da261c5"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:18.085Z",
+  "reviewedAt": "2026-12-28T13:02:15.758Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p10a-spade-compiler",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10a-spade-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "r83b-dac",
       "original": true,
@@ -385,5 +397,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，design-workflow-updates 校样 4d171b537c87，界面 29605738a038。本批次涉及 16 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 60 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 32b6e6881055。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

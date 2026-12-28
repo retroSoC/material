@@ -1,3 +1,4 @@
+import {projectFacts} from './project-facts';
 import {documentedPlaces, geography, eventRegions, placeIndex} from './places';
 import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
@@ -47,7 +48,8 @@ export function metadata(item: Milestone | Report | Project, occurrence?: Milest
   if (!facets.length)
     // A directory-only entity has no event, not even an unlocated one.
     facets.push({ year: 'undated', region: '', topics: [], projects: [], milestone: false });
-  return { roles: 'name' in item ? profiles.byEntity.get(item.id) : undefined, text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
+  return { evidence:'kind' in item && item.kind==='project'?projectFacts(item):undefined,
+    roles: 'name' in item ? profiles.byEntity.get(item.id) : undefined, text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
 }
 
 export function listing(section: Section, lang: Language) {

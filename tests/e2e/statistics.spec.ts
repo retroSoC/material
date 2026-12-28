@@ -7,7 +7,7 @@ test('the statistics tables reconcile to the archive and lead to their records',
   const archive = loadArchive();
   await page.goto('zh/');
   await navigate(page, 'statistics');
-  for (const lang of ['zh','en'] as const) {
+  for (const lang of ['zh','zh-tw','en'] as const) {
     await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
     await expect(page.locator('[data-stat=events]')).toHaveText(String(archive.events.length));
     const years = await page.locator('[data-stat-year]').evaluateAll(rows =>
@@ -37,6 +37,6 @@ test('the statistics tables reconcile to the archive and lead to their records',
     await page.locator('[data-stat-grade=S] .stat-item').first().click();
     await expect(page.locator('li:target .source-link')).toBeVisible();
     await page.goto(lang+'/statistics/');
-    await switchLanguage(page);
+    await switchLanguage(page,lang==='zh'?'zh-tw':lang==='zh-tw'?'en':'zh');
   }
 });

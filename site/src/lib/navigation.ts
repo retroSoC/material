@@ -212,7 +212,7 @@ if (view && form) {
     const values = new URLSearchParams();
     new FormData(form!).forEach((value, key) => {
       // Unselected controls are absent. Empty values in shared URLs still fail closed.
-      if(value==='' && ['geo','region','placeRole'].includes(key)) return;
+      if(value==='' && ['geo','region','placeRole','layer','access','purpose'].includes(key)) return;
       values.append(key,String(value));
     });
     if (badRole) values.set('role','invalid');
@@ -356,7 +356,7 @@ if (view && form) {
     const alternate = coverage ? 'events' : 'tracks';
     for (const el of form!.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select')) {
       const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
-      if(el instanceof HTMLSelectElement && ['placeRole','geo','region','year','topic'].includes(el.name) &&
+      if(el instanceof HTMLSelectElement && ['placeRole','geo','region','year','topic','layer','access','purpose'].includes(el.name) &&
          value && ![...el.options].some(o=>o.value===value)) {
         el.add(new Option((lang === 'zh-tw' ? '無符合的條件' : lang === 'zh' ? '无匹配条件' : 'Unavailable')+' · '+value,value));
       }

@@ -1,3 +1,4 @@
+import {matchesProject,retainProjectFilters,type ProjectFacts} from './project-facts';
 import { foldChinese } from './chinese-query';
 import { roleMatch, roleParams } from './functions';
 import { scopes } from './subjects';
@@ -6,7 +7,7 @@ export type { Facet } from './event-filter';
 
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'geo', 'placeRole', 'milestone', 'type', 'q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
+export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'geo', 'placeRole', 'milestone', 'type', 'layer','access','purpose','q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface FilterRow {
@@ -14,6 +15,7 @@ export interface FilterRow {
   kind: string;
   facets: Facet[];
   roles?: string[];
+  evidence?: ProjectFacts;
 }
 
 export const fold = (value: string) =>
@@ -27,6 +29,7 @@ export function matches(row: FilterRow, params: URLSearchParams) {
   const choice = (key: Filter) => params.get(key) || '';
   if (choice('type') && row.kind !== choice('type')) return false;
   if (!roleMatch(row.roles??[],choice('role'))) return false;
+  if(!matchesProject(row.evidence,params))return false;
   const text = fold(row.text);
   if (
     !fold(choice('q'))
@@ -66,6 +69,7 @@ export function listParams(raw: URLSearchParams) {
     }
     if (value && (name === 'q' || /^[a-z0-9-]+$/.test(value))) clean.set(name, value.slice(0, 120));
   }
+  retainProjectFilters(raw,clean);
   if (['project','entity','scope'].some(k=>raw.getAll(k).length>1 ||
       (raw.has(k) && raw.get(k)!=='' && raw.get(k)!==clean.get(k))) ||
       (raw.has('entity') && !raw.get('entity')) ||

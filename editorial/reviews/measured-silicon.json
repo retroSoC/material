@@ -1,17 +1,17 @@
 {
   "batch": "measured-silicon",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "b5b84b9691354dd0c32d5627838796b5b9c33cfd25c1d5856257b5699ac75348",
-    "zh": "4c9606b9de3529e092334c923dd0470b14b8ab7db2561d165b65bb007277c667",
-    "en": "c58c15a8ba4a69d2c664733b9101839c3285aaa51b9808de1f1675b35471291e",
+    "facts": "bd4c1f1a33a6a21ac55337eb21785700f706d88cbe3fe50a4ad798b4ba5c020a",
+    "zh": "54c1e545fe499c2f63e3240a83095cc9fd6dacbc5d3ab64b7ab6f8b30f8c997a",
+    "en": "329bab245cf383bf33a34ef862be6e1cf9854fe500499eaab78d27fd4ea9cb37",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "eeeb4449ae32ddacd215b25afdee1cc14b80bb283850ea609dde45e80c08b487"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "a4820a7275c2805d5fcf6f3b4c80c14cdb2045188f20a5e0ccf239fbf9832c09"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.347Z",
+  "reviewedAt": "2026-12-28T13:02:15.008Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p10b-mini-entry",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10b-mini-commit",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10b-mini-gds",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10b-mini-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "basilisk-affiliations",
       "original": true,
@@ -217,5 +241,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，measured-silicon 校样 e1d08d2efe37，界面 29605738a038。本批次涉及 25 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 32 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 780795209433。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

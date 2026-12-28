@@ -21,6 +21,11 @@ export function readSubjects(data:Archive,revision:number,input:unknown) {
     })),
   }).parse(input);
   const roles=new Map(file.subjects.map(s=>[s.id,s.roles]));
+  for(const entity of data.entities) {
+    if(!entity.projectReview)continue;
+    const expected=entity.projectReview.functions.map(f=>f.role);
+    if(JSON.stringify(expected)!==JSON.stringify(roles.get(entity.id)))throw Error('Inconsistent reviewed functions');
+  }
   if (data.entities.some(e=>!['project','technology'].includes(e.kind) && roles.get(e.id)?.length) ||
       JSON.stringify(file.subjects)!==JSON.stringify(subjectRows(data,revision,roles)))
     throw Error('Inconsistent subject index');

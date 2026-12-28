@@ -1,3 +1,4 @@
+import {projectFacts,matchesProject} from './project-facts';
 import type { Archive } from '../../../schemas/archive';
 import { roleMatch } from './functions';
 import { fold } from './browse';
@@ -22,6 +23,7 @@ export function landscape(data: Archive, functions:ReadonlyMap<string,readonly s
     const relations = [...peers].map(([id, shared]) => ({ peer: byId.get(id)!, shared }));
     const layers = project.disclosure?.layers ?? [];
     const meta = {
+      evidence:projectFacts(project),
       roles: functions.get(project.id)??[],
       topics: topics.length ? topics : ['unclassified'],
       layers: layers.map(l => l.layer),
@@ -41,10 +43,9 @@ export type LandscapeMeta = ReturnType<typeof landscape>[number]['meta'];
 
 export function inLandscape(meta: LandscapeMeta, params: URLSearchParams) {
   const topic = params.get('topic');
-  const layer = params.get('layer');
+  if(!matchesProject(meta.evidence,params))return false;
   const stage = params.get('stage');
   return roleMatch(meta.roles??[],params.get('role')??'') && (!topic || meta.topics.includes(topic)) &&
-    (!layer || (layer === 'unknown' ? !meta.layers.length : meta.layers.some(key => key === layer))) &&
     (!params.get('pdk') || meta.pdks.includes(params.get('pdk')!)) &&
     (!stage || stage === meta.stage) &&
     (params.get('linked') !== '1' || meta.related) &&

@@ -1,4 +1,6 @@
 ---
+import ProjectFilters from './ProjectFilters.astro';
+import {purposeNames,accessOptions} from '../lib/project-facts';
 import type { Language } from '../../../schemas/archive';
 import { roles,roleKeys } from '../lib/functions';
 import { archive, evidence, profiles, source } from '../lib/catalog';
@@ -61,13 +63,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
           <label class="land-query"><Icon name="search" size={17}/>
             <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={lang === 'zh-tw' ? '搜尋名稱、別名或簡介' : lang === 'zh' ? '搜索名称、别名或简介' : 'Search names, aliases or summaries'} placeholder={lang === 'zh-tw' ? '搜尋專案或別名' : lang === 'zh' ? '搜索项目或别名' : 'Find a project or alias'}/>
           </label>
-          <label><span class="sr-only">{lang === 'zh-tw' ? '開放範圍紀錄' : lang === 'zh' ? '开放范围记录' : 'Layer with evidence'}</span>
-            <select name="layer">
-              <option value="">{lang === 'zh-tw' ? '全部技術層' : lang === 'zh' ? '全部技术层' : 'All layers'}</option>
-              {Object.entries(layerNames).filter(([key])=>items.some(i=>i.meta.layers.some(l=>l===key))).map(([key,label])=><option value={key}>{label[lang]}</option>)}
-              <option value="unknown">{lang === 'zh-tw' ? '無分層紀錄' : lang === 'zh' ? '无分层记录' : 'No layer data'}</option>
-            </select>
-          </label>
+          <ProjectFilters {lang}/>
           <label><span class="sr-only">{lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage'}</span>
             <select name="stage"><option value="">{lang === 'zh-tw' ? '全部驗證階段' : lang === 'zh' ? '全部验证阶段' : 'All stages'}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
@@ -95,6 +91,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
       </div>
     </form>
     <section class="land-results" aria-label={lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}>
+      <p class="land-note">{lang==='zh'?'用途仅覆盖已复核项目。技术层与开放状态按同一层匹配，结论限于所引版本。':lang==='zh-tw'?'用途僅列已複核專案。技術層與開放狀態須在同一層相符，結論限於所引版本。':'Purpose covers reviewed projects only. Access must match the selected layer and applies only to the cited version.'} </p>
       <p class="land-note">{lang === 'zh-tw' ? '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。' : lang === 'zh' ? '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。' : 'A project can span topics. Shared events show co-occurrence. Check the cited evidence before inferring a technical dependency.'}</p>
       <div class="land-grid">
         {items.map(({project:p,events,topics,meta,relations})=>{
@@ -111,6 +108,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
               </a>
               <p>{p.intro[lang]}</p>
               <div class="function-labels">
+                {p.projectReview && <a class="purpose" data-land-link href={url+'#assessment'}>{purposeNames[p.projectReview.purpose][lang]} ↗</a>}
                 {profiles.byEntity.get(p.id)?.map(k=><span>{roles[k][lang]}</span>) ??
                   <span class="untagged">{lang === 'zh-tw' ? '功能尚未分類' : lang === 'zh' ? '功能尚未分类' : 'Function not yet classified'}</span>}
               </div>
@@ -127,10 +125,12 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
             <details>
               <summary>{lang === 'zh-tw' ? '證據與關聯' : lang === 'zh' ? '证据与关联' : 'Evidence & links'}{relations.length>0 && <span>{zh?relations.length+(lang === 'zh-tw' ? ' 個相關專案' : ' 个相关项目'):relations.length+' related'}</span>}</summary>
               <div class="land-proof">
+                {p.projectReview&&<p>{p.projectReview.scope[lang]}</p>}
                 <h3>{lang === 'zh-tw' ? '開放範圍' : lang === 'zh' ? '开放范围' : 'Layer access'}{evidence && ' · '+evidence.version}</h3>
                 {evidence?.layers.length ? evidence.layers.map(l=>
                   <a href={url+'#'+l.source} data-land-link>{layerNames[l.layer][lang]} · {accessNames[l.access][lang]} ↗</a>
-                ):<p>{unknown}</p>}
+                ):!p.projectReview?.notApplicable?.length&&<p>{unknown}</p>}
+                {p.projectReview?.notApplicable?.map(key=><a data-land-link href={url+'#assessment'}>{layerNames[key][lang]} · {accessOptions.na[lang]} ↗</a>)}
                 {runs.length>0 && <>
                   <h3>{zh?'事件涉及批次':'Runs in linked events'}</h3>
                   {runs.map(r=><a href={href(lang,'tapeouts/'+r.id)}>{r.name} ↗</a>)}

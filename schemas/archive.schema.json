@@ -216,6 +216,83 @@
             ],
             "additionalProperties": false
           },
+          "projectReview": {
+            "type": "object",
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "design",
+                  "tool",
+                  "platform",
+                  "course",
+                  "conference",
+                  "model",
+                  "batch",
+                  "predictive-pdk"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "scope": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "locator": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "functions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "eda",
+                        "ip",
+                        "soc",
+                        "shuttle",
+                        "analog",
+                        "hdl",
+                        "ai"
+                      ]
+                    },
+                    "source": {
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "role",
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "notApplicable": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "isa",
+                    "rtl",
+                    "verification",
+                    "tools",
+                    "pdk",
+                    "gds"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "purpose",
+              "source",
+              "scope",
+              "locator",
+              "functions"
+            ],
+            "additionalProperties": false
+          },
           "silicon": {
             "type": "object",
             "properties": {

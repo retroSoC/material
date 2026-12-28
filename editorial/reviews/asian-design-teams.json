@@ -1,17 +1,17 @@
 {
   "batch": "asian-design-teams",
-  "base": 98,
+  "base": 99,
   "versions": {
-    "facts": "c889d12071072c21349db3b495f71f4675aadbf96728bfce396233063bba90c5",
-    "zh": "6d4d91744b9f24843f8c94c875e66027f842d3162b70969ff566e80c99d1ab34",
-    "en": "fa867c86e9f1b4d25a6278d0cca48805c6f211b458661e384cc2f5550aed6425",
+    "facts": "60b6d0a7548c6d723be31113e087c79c32384d69f35560b7b2babc2bb1fe0a85",
+    "zh": "841529753f4abe8f65d6004f8f21df3eae78d2e7bb4576ce72fa5170538d4f7e",
+    "en": "5f99a615396a4ae8f62d31b5dd5f5df25d37dbd141076d6155359755b7916eec",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "c00ea9fde011c6b87c4a237cd55ca8b07bc6559b34c39ba60c93d0e00b359336"
+    "ui": "7035d3749a8e87c4b020ea440d569c00b420478884dfc5f36e839aece760ee84",
+    "zh-tw": "78a1c219b48f151f0bfe7b393b17578d368e71dee26d8f746f7e1194620b2cc3"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.796Z",
+  "reviewedAt": "2026-12-28T13:02:15.556Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "gf180-announcement",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10a-wafer-kit",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p10a-wafer-g801",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "wafer-first-return",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "wafer-third-offer",
       "original": true,
@@ -217,5 +241,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，asian-design-teams 校样 1241b5874147，界面 29605738a038。本批次涉及 15 处繁中修订。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 32 项来源核验及相应身份依据。"
+  "reason": "受托复核任务 86–88 · 校样 e184f172a6ee。核对项目用途、功能与分层出处、版本范围、阶段及三语表述与界面。未变资料沿用原版本的证据与身份核验。"
 }

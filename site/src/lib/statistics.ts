@@ -26,11 +26,15 @@ export function statistics(data: Archive) {
     projects, runs, measured,
     byLayer: layers.map(key => {
       const claims = projects.flatMap(p => p.disclosure?.layers.filter(l => l.layer === key) ?? []);
-      return {key, documented:claims.length, open:claims.filter(l => l.access === 'open').length};
+      const na=projects.filter(p=>p.projectReview?.notApplicable?.includes(key)).length;
+      return {key, na, unknown:projects.length-claims.length-na, documented:claims.length, open:claims.filter(l => l.access === 'open').length};
     }),
     coverage: {
       location: locatedEvents(data).length,
       disclosure: projects.filter(p=>p.disclosure).length,
+      withLayers:projects.filter(p=>p.disclosure?.layers.length).length,
+      withOpen:projects.filter(p=>p.disclosure?.layers.some(l=>l.access==='open')).length,
+      validated:projects.filter(p=>p.disclosure?.silicon?.stage==='validated').length,
       silicon: projects.filter(p=>p.disclosure?.silicon).length,
       dated: data.news.filter(n=>published.get(n.source)).length,
     },

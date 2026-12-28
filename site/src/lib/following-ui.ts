@@ -13,21 +13,27 @@ export function startFollowing() {
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
   const project = get<HTMLSelectElement>('project');
   const topic = get<HTMLSelectElement>('topic');
+  const region=get<HTMLSelectElement>('region');
+  const placeRole=get<HTMLSelectElement>('place-role');
   const preview = get('preview');
   const mode=get<HTMLSelectElement>('mode');
   const entity=get<HTMLSelectElement>('entity');
   const scope=get<HTMLSelectElement>('scope');
   const targets=[...get('uses').querySelectorAll<HTMLInputElement>('input')];
   const values=(s:HTMLSelectElement)=>[...s.options].map(o=>o.value).filter(Boolean);
-  const available=(rule:Rule)=>'uses' in rule ?
+  const available=(rule:Rule)=>'region' in rule ?
+      values(region).includes(rule.region)&&items.some(item=>matches(item,[rule])) :
+    'uses' in rule ?
       rule.uses.every(id=>targets.some(t=>t.value===id)) && caseCount(items,rule.uses)>0 :
     'entity' in rule ? values(entity).includes(rule.entity) :
       (!rule.project||values(project).includes(rule.project)) && (!rule.topic||values(topic).includes(rule.topic));
-  const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value));
+  const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value),values(region));
   let invalid=offer===null;
   if (offer && 'uses' in offer) {
     mode.value='uses';
     targets.forEach(t=>t.checked=offer.uses.includes(t.value));
+  } else if(offer && 'region' in offer) {
+    mode.value='region';region.value=offer.region;placeRole.value=offer.placeRole;
   } else if (offer && 'entity' in offer) {
     mode.value='entity';
     entity.value=offer.entity;
@@ -95,6 +101,7 @@ export function startFollowing() {
     return [...select.options].find((o) => o.value === value)?.text ?? value;
   }
   function selected():Rule|null {
+    if(mode.value==='region')return region.value?{region:region.value,placeRole:placeRole.value}:null;
     if (mode.value==='uses') {
       const uses=targets.filter(t=>t.checked).map(t=>t.value);
       return uses.length ? {uses} : null;
@@ -106,6 +113,7 @@ export function startFollowing() {
     return project.value||topic.value ? {project:project.value,topic:topic.value} : null;
   }
   function describe(rule:Rule) {
+    if ('region' in rule) return label(region,rule.region)+' · '+label(placeRole,rule.placeRole);
     if ('entity' in rule) return label(entity,rule.entity)+' · '+label(scope,rule.scope);
     if ('uses' in rule) return rule.uses.map(id=>targets.find(t=>t.value===id)?.parentElement?.textContent?.trim()||id).join(' + ');
     return [rule.project&&label(project,rule.project),rule.topic&&label(topic,rule.topic)].filter(Boolean).join(' · ');
@@ -113,6 +121,7 @@ export function startFollowing() {
   function showPreview() {
     const rule=selected();
     for(const el of [project,topic]) el.parentElement!.hidden=mode.value!=='legacy';
+    for(const el of [region,placeRole]) el.parentElement!.hidden=mode.value!=='region';
     for(const el of [entity,scope]) el.parentElement!.hidden=mode.value!=='entity';
     get('uses').hidden=mode.value!=='uses';
     const samples=get('samples');
@@ -142,14 +151,17 @@ export function startFollowing() {
     }
     root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || !!rule && !available(rule);
   }
-  for (const input of [mode,entity,scope,...targets,project,topic]) input.addEventListener('change',()=>{
+  for (const input of [mode,entity,scope,...targets,project,topic,region,placeRole]) input.addEventListener('change',()=>{
     invalid=false;
     showPreview();
     const url=new URL(location.href);
     url.search='';
     const rule=selected();
     if (rule && 'uses' in rule) url.searchParams.set('uses',rule.uses.join(','));
-    else if (rule && 'entity' in rule) {
+    else if(rule && 'region' in rule) {
+      url.searchParams.set('region',rule.region);
+      if(rule.placeRole)url.searchParams.set('placeRole',rule.placeRole);
+    } else if (rule && 'entity' in rule) {
       url.searchParams.set('entity',rule.entity);
       url.searchParams.set('scope',rule.scope);
     } else if (rule) {
@@ -247,12 +259,17 @@ export function startFollowing() {
     if (invalid || !ready) return;
     const rule=selected();
     if (!rule || !available(rule)) {
-      summary.textContent = zh?'请选择项目或技术分类。':'Choose a project or topic.';
+      summary.textContent = zh?'请选择关注条件。':'Choose a follow condition.';
       return;
     }
     if (rules.some((r) => ruleKey(r) === ruleKey(rule))) {
       summary.textContent = zh?'已关注这个组合。':'Already following this selection.';
       return;
+    }
+    if('region' in rule && !rule.placeRole) {
+      const feeds=document.querySelector<HTMLSelectElement>('#channel')!;
+      const path=href(lang,'feeds/region/'+rule.region);
+      if([...feeds.options].some(o=>o.value===path)){feeds.value=path;feeds.dispatchEvent(new Event('change'))}
     }
     if ('project' in rule && (!rule.project || !rule.topic)) {
       const feeds = document.querySelector<HTMLSelectElement>('#channel')!;
@@ -274,7 +291,7 @@ export function startFollowing() {
   };
   get('export').onclick = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:rules.every(r=>'project' in r)?1:2,rules})], {type:'application/json'}));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({version:rules.some(r=>'region' in r)?3:rules.every(r=>'project' in r)?1:2,rules})], {type:'application/json'}));
     a.download = 'material-following.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -285,9 +302,9 @@ export function startFollowing() {
       const selected = file.files?.[0];
       if (!selected || selected.size > 32000) throw new Error();
       const data = JSON.parse(await selected.text());
-      if (![1,2].includes(data.version) || !Array.isArray(data.rules)) throw new Error();
+      if (![1,2,3].includes(data.version) || !Array.isArray(data.rules)) throw new Error();
       const imported=parseRules(data.rules);
-      if(imported.some(r=>!available(r) || (data.version===1 && !('project' in r)))) throw Error('Invalid selection');
+      if(imported.some(r=>!available(r) || (data.version<3 && 'region' in r) || (data.version===1 && !('project' in r)))) throw Error('Invalid selection');
       change([...rules,...imported]);
     } catch { failure(); } finally { file.value = ''; }
   };

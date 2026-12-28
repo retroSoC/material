@@ -1,16 +1,16 @@
 {
   "batch": "shuttle-plans-and-tests",
-  "base": 89,
+  "base": 94,
   "versions": {
-    "facts": "d211aeddf5819c826fc15ee6b4f99fe94d31ad1cd5a8f4ff38137cf4a7c31ba8",
-    "zh": "b52d80c1dd15ba40e2ef086cc5bc9c3e7ce0c6d39cf6d5b466a17f4c1090b42c",
-    "en": "45e7ed1b929a1cdd42af234a6f671d48a447061b054d327f05b9443f6199d0f0",
+    "facts": "c18d770f604706b6a6fb2c01c144230d39f2b7a14b0a0088288afcb5bf160a54",
+    "zh": "6e5fa62ef5b2f64134e646c14a3ab925d849782582231b11decb549f31667275",
+    "en": "eb5aeae4fa073eced6fa9fb2ed8f78c66e57f79e638071f61bd1142abda65a8e",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:20.143Z",
+  "reviewedAt": "2026-12-28T05:29:42.161Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,24 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83a-ws",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83-ishi",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83a-kian",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "wafer-origins",
       "original": true,
@@ -257,5 +275,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-02、81-03、81-04、81-05、81-06、81-09、82-01、82-04、82-05、82-09 · 校样 f87495f618bd。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-02 · 校样 59e83dac50bf。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

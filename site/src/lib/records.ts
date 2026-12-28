@@ -1,4 +1,4 @@
-import {documentedPlaces, eventRegions, placeIndex} from './places';
+import {documentedPlaces, geography, eventRegions, placeIndex} from './places';
 import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
 import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
@@ -18,7 +18,7 @@ export function eventPlaces(event: Milestone) {
 
 function facet(event: Milestone): Facet {
   const regions=eventRegions(event,places);
-  return eventFacet(event,regions.length===1?regions[0]:regions);
+  return eventFacet(event,regions.length===1?regions[0]:regions,undefined,geography(event,places));
 }
 
 export function metadata(item: Milestone | Report | Project, occurrence?: Milestone): FilterRow {
@@ -45,7 +45,8 @@ export function metadata(item: Milestone | Report | Project, occurrence?: Milest
     if (event.shuttle) labels.push(event.shuttle);
   }
   if (!facets.length)
-    facets.push({ year: 'undated', region: 'unknown', topics: [], projects: [], milestone: false });
+    // A directory-only entity has no event, not even an unlocated one.
+    facets.push({ year: 'undated', region: '', topics: [], projects: [], milestone: false });
   return { roles: 'name' in item ? profiles.byEntity.get(item.id) : undefined, text: labels.join(' '), kind: 'name' in item ? item.kind : '', facets };
 }
 

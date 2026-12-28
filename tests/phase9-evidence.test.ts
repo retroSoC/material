@@ -1,12 +1,11 @@
 import { expect, it } from 'vitest';
 import { history, replay } from '../tools/editorial/history';
-import { loadArchive } from '../tools/archive';
 import { eventIndexes } from '../tools/dataset/files';
 import { placeIndex, eventRegions } from '../site/src/lib/places';
 
 it('accounts for all 424 v93 geography gaps without assigning a venue to a plan',()=>{
   const before=replay(history('.').slice(0,93)).data;
-  const after=loadArchive();
+  const after=replay(history('.').slice(0,94)).data;
   const byId=new Map(after.events.map(e=>[e.id,e]));
   const incoming=before.events.filter(e=>!e.location&&!e.placeReview);
   expect(incoming).toHaveLength(424);

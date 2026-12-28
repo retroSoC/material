@@ -94,7 +94,10 @@ export function makeIndex(db: Library) {
       on: 'on' in row ? row.on : undefined, end: 'end' in row ? row.end : undefined,
       region: regions.length===1 ? regions[0] : undefined,
       location: locations.length===1 ? locations[0] : undefined,
-      ...('on' in row && row.placeReview ? {locations,placeNote:row.placeReview.note[lang]} : {}),
+      ...('on' in row ? {geo:db.geo(row).geo,locations,placeNote:row.placeReview?.note[lang],
+        planned:(row.placeLinks??[]).filter(l=>l.status==='planned').map(l=>({
+          ...l,evidence:db.evidence(l.place,lang)
+        }))} : {}),
       evidence: db.evidence(row.id, lang) };
   }
   return { rank, describe };

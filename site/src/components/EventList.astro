@@ -1,7 +1,9 @@
 ---
 import type { Milestone, Language } from '../../../schemas/archive';
 import EventDate from './EventDate.astro';
-import { href, eventLabel } from '../lib/i18n';
+import { eventPlaces } from '../lib/records';
+import { geoLabels } from '../lib/places';
+import { href, eventLabel, regionRoles } from '../lib/i18n';
 import { source } from '../lib/catalog';
 import Icon from './Icon';
 interface Props { items: Milestone[]; lang: Language; expanded?: boolean; }
@@ -15,6 +17,10 @@ const { items, lang, expanded } = Astro.props;
         <EventDate on={item.on} end={item.end} {lang} compact/>
         <span class="tag">{eventLabel(item,lang)}</span>
         <span class="event-title"><span>{item.title[lang]}</span>
+          {(eventPlaces(item).length>0||item.placeReview)&&<small class="geo-line">
+            {eventPlaces(item).length>0 ? eventPlaces(item).map(p=>p.name[lang]+' · '+regionRoles[p.role][lang]).join(' / ') :
+              geoLabels[item.placeReview?.status==='planned'?'planned':item.placeReview?.status==='online'?'online':'insufficient'][lang]}
+          </small>}
           {expanded && <span class="event-summary">{item.summary[lang]}</span>}
           {item.sources.some(id => source(id).verification === 'pending') && <small class="pending">{lang === 'zh' ? '待复核' : 'Pending'}</small>}
         </span>
@@ -23,3 +29,6 @@ const { items, lang, expanded } = Astro.props;
     </li>
   )}
 </ol>
+<style>
+  .geo-line {display:block; color:var(--mid); font-size:0.81rem; margin-top:4px; font-weight:450; overflow-wrap:anywhere}
+</style>

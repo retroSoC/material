@@ -1,16 +1,16 @@
 {
   "batch": "yosys-072",
-  "base": 64,
+  "base": 94,
   "versions": {
-    "facts": "7a91d97714905acf89ca0382025c5ed1b62899c9a2b76b51134730c6e5f6dd96",
-    "zh": "ee66812fc83f79d2d71ecd88cb042c7f0d97f03987f029ee3879b85051e8abd0",
-    "en": "9765c849cd1bc3a5c6381dd44cdf73728b3fd500d3c1a87c48de3cfe71fc2ca5",
+    "facts": "2d3550cb80c00f21a19e2773e4cc4e524b693eca1339d03cb60df503acdf9572",
+    "zh": "fb4bf8ecc856be63546314302f03d30d893ceabcf366587b47b0f3a35735de62",
+    "en": "1ef7763fecbb9bef232e06d7505b69d3a42ea44a0851c028b9f251b97195e8de",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:20.804Z",
+  "reviewedAt": "2026-12-28T05:29:42.583Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "yosys-guide",
       "original": true,
@@ -47,5 +53,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 82-10 · 校样 1950289a7c28。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-03 · 校样 0c637ed0f23a。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

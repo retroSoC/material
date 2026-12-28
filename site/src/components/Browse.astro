@@ -1,4 +1,5 @@
 ---
+import {geoGroups,geoLabels,placeRoles} from '../lib/places';
 import {hasRegion} from '../lib/event-filter';
 import type { Language } from '../../../schemas/archive';
 import { roles, roleKeys } from '../lib/profiles';
@@ -152,6 +153,16 @@ const descriptions={
           <select name="region"><option value="">{zh?'全部地区':'All regions'}</option>
             {places.map(([key,value])=><option value={key}>{value}</option>)}
             {facets.some(f=>hasRegion(f,'unknown'))&&<option value="unknown">{zh?'地区未标注':'Unspecified'}</option>}
+          </select>
+        </label>
+        <label><span class="sr-only">{zh?'地点证据':'Location evidence'}</span>
+          <select name="geo"><option value="">{zh?'全部地点状态':'Any location status'}</option>
+            {geoGroups.map(k=><option value={k}>{geoLabels[k][lang]}</option>)}
+          </select>
+        </label>
+        <label><span class="sr-only">{zh?'地点类型':'Location role'}</span>
+          <select name="placeRole"><option value="">{zh?'全部地点类型':'Any location role'}</option>
+            {placeRoles.map(k=><option value={k}>{regionRoles[k][lang]}</option>)}
           </select>
         </label>
         <label class="only"><input type="checkbox" name="milestone" value="1"/>{zh?'仅里程碑':'Milestones only'}</label>

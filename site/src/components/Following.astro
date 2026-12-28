@@ -2,13 +2,16 @@
 import { createHash } from 'node:crypto';
 import type { Language } from '../../../schemas/archive';
 import { archive, evidence, featured } from '../lib/catalog';
-import { href,topicNames } from '../lib/i18n';
+import { regionRoles,href,topicNames } from '../lib/i18n';
 import { publicRevision } from '../lib/edition';
 import { feedItems } from '../lib/follows';
 import chip from '../assets/chip-768.webp?url';
 const { lang } = Astro.props as { lang: Language };
 const zh = lang === 'zh';
 const items = feedItems(archive, lang, (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex'));
+const regions=[...new Map(archive.geography.flatMap(p=>p.region?[[p.region,p.name[lang]] as const]:[]))]
+  .filter(([code])=>items.some(i=>i.conditions.some(c=>c.geography?.pairs.some(k=>k.startsWith(code+'/')))))
+  .sort((a,b)=>a[1].localeCompare(b[1],lang));
 const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b) => a.name[lang].localeCompare(b.name[lang],lang));
 ---
 <section id="following" data-pagefind-ignore data-revision={publicRevision} data-items={JSON.stringify(items)}>
@@ -28,6 +31,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   <label class="watch-type"><span class="sr-only">{zh?'关注方式':'Follow by'}</span>
     <select id="watch-mode">
       <option value="legacy">{zh?'项目与主题':'Project & topic'}</option>
+      {regions.length>0 && <option value="region">{zh?'地区与地点类型':'Region and location role'}</option>}
       <option value="entity">{zh?'对象与事件关系':'Entry and event role'}</option>
       {evidence.byTarget.size>0 && <option value="uses">{zh?'技术交集':'Technical intersection'}</option>}
     </select>
@@ -53,6 +57,16 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
         <option value="all">{zh?'全部关联':'All links'}</option>
         <option value="primary">{zh?'作为主体':'Main subject'}</option>
         <option value="related">{zh?'关联参与':'Related participant'}</option>
+      </select>
+    </label>
+    <label hidden><span class="sr-only">{zh?'地区':'Region'}</span>
+      <select id="watch-region"><option value="">{zh?'选择地区':'Choose a region'}</option>
+        {regions.map(([id,name])=><option value={id}>{name}</option>)}
+      </select>
+    </label>
+    <label hidden><span class="sr-only">{zh?'地点类型':'Location role'}</span>
+      <select id="watch-place-role"><option value="">{zh?'全部地点类型':'Any documented role'}</option>
+        {Object.entries(regionRoles).map(([k,r])=><option value={k}>{r[lang]}</option>)}
       </select>
     </label>
     <fieldset hidden id="watch-uses">

@@ -1,16 +1,16 @@
 {
   "batch": "university-labs",
-  "base": 92,
+  "base": 94,
   "versions": {
-    "facts": "52112dbb28361cb5aabd415d379db83fbacaeed3cfddd3ba1ad72e25d0b53b15",
-    "zh": "f18a51bac30376449c4140ea323fb59b62b8f8501a01a67b54e0b09e4739043a",
-    "en": "f4ccbaf8b33d18987e48a9b7275f137862454ac9b74b06c8521b55a3831a59c2",
+    "facts": "d3b12e92b904b23844a34d867d09e7cb2cabea02d47fcf9720df0c0394a4b75b",
+    "zh": "8137d8cbd6959094b5fa718eaadce7d7ce7cd830ce62d8932a8353ddaae3fb0f",
+    "en": "c8ccdfe81a5cef9410028cac8a2baa434d2edf5f25443a3ea14f88a96685888e",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:18.605Z",
+  "reviewedAt": "2026-12-28T05:29:41.164Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,12 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83-date26",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-berkeley",
       "original": true,
@@ -251,5 +257,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-02、81-06、82-02 · 校样 caa90a9e43a7。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-03 · 校样 2a21d1380f8e。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

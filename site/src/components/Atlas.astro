@@ -4,6 +4,7 @@ import { archive, source, project } from '../lib/catalog';
 import { href, regionRoles, topicNames, grades } from '../lib/i18n';
 import { locate, groupEvents, intensity } from '../lib/atlas';
 import shapes from '../lib/atlas-geometry';
+import {geoGroups,geoLabels,geography,placeIndex} from '../lib/places';
 import Icon from './Icon';
 import EventDate from './EventDate.astro';
 import '../styles/atlas.css';
@@ -12,6 +13,10 @@ const {lang} = Astro.props as {lang: Language};
 const zh = lang === 'zh';
 const items = locate(archive);
 const rows = [...Map.groupBy(items,i=>i.event.id).values()];
+const byEvent=new Map(rows.map(group=>[group[0].event.id,group]));
+const places=placeIndex(archive);
+const directory=[...archive.events].sort((a,b)=>b.on.localeCompare(a.on)||a.id.localeCompare(b.id))
+  .map(event=>({event,row:byEvent.get(event.id)??[],geo:geography(event,places).geo}));
 const total = archive.events.length;
 const known = new Set(rows.map(row=>row[0].event.id));
 const missing = archive.events.filter(e=>!known.has(e.id)).map(e=>[e.on.slice(0,4),e.topics??[]]);
@@ -54,6 +59,12 @@ const key = zh?'国家和地区':'Countries & regions';
       <Icon name="source" size={15}/><span aria-live="polite">{zh?'复制链接':'Copy link'}</span>
     </button></div>
   </header>
+  <div role="group" class="geo-tabs interactive" aria-label={zh?'按地点证据浏览':'Browse by location evidence'}>
+    {geoGroups.map(key=><button type="button" data-geo={key} aria-pressed={key==='located'?'true':'false'} aria-controls="atlas-results">
+      <span>{geoLabels[key][lang]}</span>
+      <b>{key==='all'?total:directory.filter(r=>r.geo===key).length}</b>
+    </button>)}
+  </div>
   <div class="atlas-strip">
   <form class="atlas-filters interactive" aria-label={zh?'筛选地图':'Filter map'}>
     <label><span class="sr-only">{zh?'地点类型':'Location type'}</span><select name="role">
@@ -79,6 +90,7 @@ const key = zh?'国家和地区':'Countries & regions';
       {zh?'个事件有已核实地区':'events with a confirmed region'} · <span data-percent>{percentage}</span>
     </div>
   </div>
+  <p class="geo-explain" hidden data-explain></p>
   <div class="atlas-grid">
     <section class="atlas-map" aria-label={zh?'按国家统计的事件分布':'Events by country'}>
       <div class="atlas-toolbar">
@@ -149,22 +161,32 @@ const key = zh?'国家和地区':'Countries & regions';
     </section>
   </div>
   <section class="atlas-records" id="atlas-results" tabindex="-1">
+    <div class="geo-links interactive">
+      <a data-geo-link="timeline">{zh?'在时间线查看':'Open timeline'} ↗</a>
+      <a data-geo-link="news">{zh?'相关报道':'Related news'} ↗</a>
+      <a data-geo-link="wiki">{zh?'相关百科':'Related entries'} ↗</a>
+      <a data-geo-follow hidden>{zh?'预览地区关注':'Preview region follow'} ↗</a>
+    </div>
     <div class="atlas-subhead">
       <h2 aria-live="polite" data-results>{zh?'关联事件':'Matching events'} · {rows.length}</h2>
       <a href={href(lang,'statistics')}>{zh?'查看统计':'Statistics'} ↗</a>
     </div>
-    <p class="atlas-empty" hidden={!!items.length}>{zh?'数据不足，当前范围没有已核实地点的事件。':'Insufficient data for this selection.'}
+    <p class="atlas-empty" hidden={!!items.length}>{zh?'数据不足，当前条件下没有匹配事件。':'Insufficient data for this selection.'}
       <button type="button" class="interactive">{zh?'清除筛选':'Clear filters'}</button></p>
     <ul>
-      {rows.map(row=>{
-        const {event}=row[0];
-        return <li data-atlas-row={JSON.stringify(row.map(i=>i.point))}>
-        <div class="atlas-where">{row.map(({place},idx)=><div data-match={idx}><strong>{place.name[lang]}</strong><span>{regionRoles[place.role][lang]}</span></div>)}</div>
+      {directory.map(({event,row,geo})=>{
+        const evidence=row.length?[...new Set(row.flatMap(i=>i.place.sources))]:
+          [...new Set([event.placeReview?.source??event.sources[0],...(event.placeLinks??[]).flatMap(l=>places.get(l.place)?.sources??[])])];
+        return <li data-atlas-row={row.length?JSON.stringify(row.map(i=>i.point)):undefined}
+          data-unplaced={row.length?undefined:JSON.stringify({id:event.id,year:event.on.slice(0,4),topics:event.topics??[],geo})} hidden={!row.length}>
+        <div class="atlas-where">{!row.length&&<strong>{geoLabels[geo][lang]}</strong>}{row.map(({place},idx)=><div data-match={idx}><strong>{place.name[lang]}</strong><span>{regionRoles[place.role][lang]}</span></div>)}</div>
         <div class="atlas-story">
           <div><EventDate on={event.on} end={event.end} {lang} compact/> · {project(event.entity).name[lang]}</div>
           <a id={'atlas-'+event.id} class="atlas-event" href={href(lang,'events/'+event.id)}>{event.title[lang]}</a>
+          {event.placeReview&&<p class="geo-note">{event.placeReview.note[lang]}</p>}
+          <a class="geo-correct" href={href(lang,'events/'+event.id)+'#correction'}>{zh?'补充或纠正地点':'Suggest a location correction'} ↗</a>
         </div>
-        <div class="atlas-evidence">{[...new Set(row.flatMap(i=>i.place.sources))].map(id=><a
+        <div class="atlas-evidence">{evidence.map(id=><a
           data-evidence-for={row.flatMap(({place},idx)=>place.sources.includes(id)?[idx]:[]).join(',')} href={source(id).url} target="_blank" rel="noopener noreferrer" title={source(id).name[lang]}>
           <span class="grade" aria-label={grades[source(id).grade][lang]}>{source(id).grade}</span>{source(id).author} ↗</a>)}</div>
       </li>})}
@@ -172,6 +194,7 @@ const key = zh?'国家和地区':'Countries & regions';
   </section>
   <details class="atlas-method">
     <summary>{zh?'数据来源与解读':'Sources and interpretation'}</summary>
+    <p>{zh?'用事件网址末尾的 ID 提问，例如“地点 spasics-launch”、“机构 basilisk-release”或“计划会场 openroad-vlsid”。':'Ask with the ID at the end of an event URL, such as “Locations for spasics-launch”, “Institution basilisk-release” or “Planned venue openroad-vlsid”.'}</p>
     <p>{zh?'按起始年和主题统计有地区依据的事件。地点类型筛选标记，国家筛选下方列表。跨国合作在每个相关国家各计一次，全球和欧洲汇总各按事件去重。预告中的计划会场不计入已举办活动。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。':
       'Coverage follows the start year and topic. Location type filters markers, while country filters the event list. An event counts once per country and once in each applicable total (world or Europe). Planned venues are excluded. An institution address does not establish a manufacturing site. Gaps reflect limited coverage and say nothing about local industry size or activity.'}</p>
     <p>{zh?'原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。':'The original continent notes contain qualitative observations. These do not affect the counts or colours.'}

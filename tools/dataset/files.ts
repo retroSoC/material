@@ -1,3 +1,4 @@
+import { locationRows } from '../../site/src/lib/places';
 import {eventRegions,placeIndex} from '../../site/src/lib/places';
 import { subjectRows } from '../../site/src/lib/subject-file';
 import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
@@ -62,6 +63,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const snapshot = prefix + 'archive.json';
   write(join(api, snapshot), archive);
   files[snapshot] = fingerprint(archive);
+  if(revision>=95) files[prefix+'locations.json']=save(prefix+'locations.json',{events:locationRows(data)});
   const links = prefix + 'relations.json';
   files[links] = save(links, relations(data,revision));
   const configs = prefix+'kits.json';

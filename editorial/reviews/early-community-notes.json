@@ -1,16 +1,16 @@
 {
   "batch": "early-community-notes",
-  "base": 89,
+  "base": 94,
   "versions": {
-    "facts": "5f66e23603f223287d4cb5ecf004df4133f5c699dba9fcaceede822d37630283",
-    "zh": "6a64908f12e48106383532e9da1a1810370e56f92134a54f583165bb98ba69dc",
-    "en": "ec93713e5552ed0a5795255e6742a89e9f8e97cfefb1d9719dc3d1a6812856f1",
+    "facts": "d149507ad8a8eedcb297a01e70eb77f483c01d897eb3fb9feeedd823cca66fdc",
+    "zh": "feb16add1b95085a733e7b2a48b20caedee85019a8b11f294c596fe2c3f3b3e0",
+    "en": "738d8cba8c7f7173d3883faa97d55553cae46bb1cdbe43d3e5b8fdb62fa5dadc",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:20.514Z",
+  "reviewedAt": "2026-12-28T05:29:42.491Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83a-foundation",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83a-fossi",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "fossi-venues",
       "original": true,
@@ -269,5 +281,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 81-02、81-05、81-06、81-09、82-02、82-06、82-07、82-08、82-10 · 校样 0a95a28dcbe0。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-01 · 校样 0333801cf545。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

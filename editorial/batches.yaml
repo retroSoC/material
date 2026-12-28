@@ -1,6 +1,7 @@
 # Select every reference explicitly. An ID may be shared by complete batches.
 - name: tt01
   records:
+    - geo-tt01-opens-us
     - geo-tt01-closes-us
     - ev81-ef
     - tt01-report
@@ -109,6 +110,8 @@
 
 - name: eda-history
   records:
+    - geo-verilator-start-us
+    - r83b-dec94
     - geo-verilator-open-us
     - ev80-dec
     - geo-yosys-thesis-at
@@ -222,6 +225,9 @@
 
 - name: flows-silicon
   records:
+    - geo-librelane-announcement-gb
+    - r83a-foundation
+    - r83a-fossi
     - geo-openlane2-preview-us
     - ev81-ef
     - geo-openlane2-announcement-us
@@ -353,6 +359,8 @@
 
 - name: measured-silicon
   records:
+    - geo-basilisk-linux-ch
+    - geo-basilisk-linux-it
     - geo-basilisk-bringup-ch
     - basilisk-affiliations
     - geo-basilisk-bringup-it
@@ -431,6 +439,7 @@
 
 - name: shuttle-transitions
   records:
+    - geo-software-shuttle-us
     - geo-ihp-first-tapein-de
     - ev80-ihp
     - geo-ihp-tapein-schedule-de
@@ -561,6 +570,12 @@
 
 - name: open-ic-education
   records:
+    - geo-chipathon-2021-us
+    - r83a-sscs21
+    - geo-chipathon-2022-us
+    - r83a-sscs22
+    - geo-chipathon-2023-us
+    - r83a-sscs23
     - geo-pico-sponsorship-us
     - ev81-ef
     - geo-stanford-ee372-us
@@ -718,6 +733,8 @@
 
 - name: university-labs
   records:
+    - geo-sscs-2026-deadline-us
+    - r83-date26
     - geo-eecs151-class-us
     - ev81-berkeley
     - geo-swisschips-tt-ch
@@ -951,6 +968,9 @@
 
 - name: open-silicon-systems
   records:
+    - geo-hazard3-pico-report-gb
+    - r83a-pi
+    - r83a-pim
     - geo-opentitan-announcement-gb
     - ev80-low
     - geo-opentitan-tapeout-gb
@@ -998,6 +1018,9 @@
 
 - name: silicon-in-use
   records:
+    - geo-as2650-profile-sg
+    - wafer-run-one
+    - wafer-origins
     - geo-tropic-main-repo-cz
     - ev81-tropic
     - geo-hunity-payload-hu
@@ -1049,6 +1072,9 @@
 
 - name: tiny-shuttle-records
   records:
+    - geo-tt02-opens-us
+    - geo-tt02-extended-us
+    - geo-tt06-opens-us
     - geo-tt02-closes-us
     - ev81-ef
     - geo-tt04-closes-us
@@ -1342,6 +1368,9 @@
 
 - name: asian-design-teams
   records:
+    - geo-run-three-adc-report-sg
+    - wafer-third-offer
+    - wafer-origins
     - education-flow-comment
     - verilator
     - verilator-guide
@@ -1635,6 +1664,8 @@
 
 - name: australia-africa-contributors
   records:
+    - geo-chipathon-oscillator-listing-us
+    - ev81-ef
     - tool-opinion
     - iic-osic-tools
     - iic-tools-tag
@@ -1663,6 +1694,12 @@
 
 - name: early-openroad-voices
   records:
+    - geo-openroad-first-post-us
+    - geo-openroad-chips-alliance-us
+    - r83b-vlsid
+    - geo-openlane-design-coverage-us
+    - r83a-rr
+    - ev81-ef
     - geo-fastroute-community-award-br
     - ev81-ufrgs
     - geo-opendb-bsd-us
@@ -1736,6 +1773,9 @@
 
 - name: design-flow-reports
   records:
+    - geo-sc-stars-us
+    - r83b-dac
+    - geo-sc-090-us
     - geo-openroad-dpo-ca
     - waterloo-meeting
     - geo-openroad-ucsc-plan-us
@@ -1823,6 +1863,10 @@
 
 - name: design-workflow-updates
   records:
+    - geo-sc-single-command-us
+    - r83b-dac
+    - r83b-za
+    - geo-sc-dependencies-us
     - geo-european-roadmap-plan-se
     - orconf-2024-agenda
     - fossi-venues
@@ -1926,6 +1970,10 @@
 
 - name: tool-releases-2026
   records:
+    - geo-librelane-3-gb
+    - r83a-foundation
+    - r83a-fossi
+    - r83b-zhw
     - geo-iic-april-update-at
     - ev82-iic
     - geo-ecos-studio-intro-cn
@@ -2040,6 +2088,10 @@
 
 - name: open-pdk-discussions
   records:
+    - geo-ecl-pdk-roundup-gb
+    - r83a-foundation
+    - r83a-fossi
+    - r83-ecl
     - geo-asap7-bsd-us
     - ev80-asu
     - geo-fasoc-dual-process-us
@@ -2119,6 +2171,9 @@
 
 - name: analog-layout-and-testing
   records:
+    - geo-gf180-bringup-interview-us
+    - ev81-ef
+    - geo-mosbius-interview-us
     - geo-cace-event-notice-us
     - geo-pat-latchup-review-us
     - geo-ihp-latchup-resources-us
@@ -2298,6 +2353,10 @@
 
 - name: early-shuttle-reports
   records:
+    - geo-mpw3-preparation-us
+    - r83a-mpw3
+    - r83a-mpw-note
+    - geo-mpw-3-us
     - geo-ghazi-announcement-pk
     - geo-free-shuttle-community-us
     - geo-mpw-2021-july-us
@@ -2367,6 +2426,10 @@
 
 - name: chip-delivery-reports
   records:
+    - geo-tt02-sent-us
+    - geo-tt02-boot-report-us
+    - geo-tt09-documentation-us
+    - tt09-index
     - geo-efabless-a1-us
     - ev81-ef
     - geo-gfmpw-one-call-us
@@ -2453,6 +2516,11 @@
 
 - name: shuttle-plans-and-tests
   records:
+    - geo-ishi-run2-arrival-sg
+    - r83a-ws
+    - r83-ishi
+    - geo-kianv-ws02-arrival-sg
+    - r83a-kian
     - geo-wafer-gf-progress-sg
     - wafer-origins
     - geo-chipignite-q2-update-us
@@ -2533,6 +2601,8 @@
 
 - name: early-education-reports
   records:
+    - geo-chipathon-call-2022-us
+    - r83a-sscs22
     - geo-rafique-internship-pk
     - uit-merl
     - geo-ac3e-code-chip-cl
@@ -2607,6 +2677,9 @@
 
 - name: workshops-and-awards
   records:
+    - geo-ishi-award-reports-jp
+    - r83-trit
+    - r83-ishi-award
     - geo-makatia-bootcamp-us
     - ev82-tamu
     - geo-ecos-eth-schools-ch
@@ -2669,6 +2742,11 @@
 
 - name: ai-assisted-circuits
   records:
+    - geo-venn-rf-us
+    - r83b-ook
+    - ttsky26d-directory
+    - ev81-ci-register
+    - ev81-cf
     - geo-wevolver-ai-challenge-us
     - ev81-ef
     - geo-tbsi-contest-cn
@@ -2741,6 +2819,10 @@
 
 - name: model-layout-studies
   records:
+    - geo-smolcpu-report-sg
+    - ttgf26g-directory
+    - wafer-third-offer
+    - wafer-origins
     - geo-l2p-share-us
     - ev82-l2p
     - geo-montebianco-share-ch
@@ -2823,6 +2905,9 @@
 
 - name: early-community-notes
   records:
+    - geo-ecl-november-2021-gb
+    - r83a-foundation
+    - r83a-fossi
     - geo-fsic-2022-invite-fr
     - geo-fossi-dates-2023-us
     - fossi-venues
@@ -3058,6 +3143,13 @@
 
 - name: reconciled-reports
   records:
+    - geo-run-three-adc-report-sg
+    - wafer-third-offer
+    - wafer-origins
+    - geo-chipathon-2025-us
+    - r83a-sscs25
+    - geo-indonesia-eligibility-id
+    - r83a-itb
     - geo-ufjf-pixel-semic-br-institution
     - ev81-ufjf
     - geo-ufjf-pixel-semic-br-venue
@@ -3151,6 +3243,8 @@
 
 - name: yosys-072
   records:
+    - geo-yosys-072-release-at
+    - r83b-yosys
     - yosys-guide
     - yosys-bibliography
     - yosys-example
@@ -3161,6 +3255,13 @@
 
 - name: open-architecture-history
   records:
+    - geo-or1k-mor1kx-talk-de
+    - r83b-ehsm
+    - r83b-ehsm-video
+    - geo-ysyx-third-cohort-cn
+    - geo-ieda-chip-001-tapeout-cn
+    - ieda-author-list
+    - geo-ieda-chip-002-tapeout-cn
     - geo-opensparc-t1-rtl-us
     - ev80-sun
     - geo-pulp-start-ch
@@ -3395,6 +3496,7 @@
 
 - name: project-and-shuttle-reports
   records:
+    - geo-xiangshan-forks-1000-cn
     - geo-ttsky25b-closes-us
     - ev81-cf
     - ttsky25b-handoff-news

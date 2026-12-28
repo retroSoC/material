@@ -15,6 +15,7 @@ const datasets=[
   {name:'events',title:zh?'历史事件':'Events',count:archive.events.length,formats:['json','csv','jsonl']},
   {name:'news',title:zh?'新闻报道':'Reports',count:archive.news.length,formats:['json']},
   {name:'sources',title:zh?'原始来源':'Sources',count:archive.sources.length,formats:['json']},
+  ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:zh?'事件地点与证据':'Event locations and evidence',count:archive.events.length,formats:['json']}] : []),
   {name:'archive',title:zh?'完整双语数据':'Bilingual archive',count:null,formats:['json']},
 ];
 ---
@@ -30,8 +31,8 @@ const datasets=[
       <h2><label for="channel">{zh?'选择订阅范围':'Choose a feed'}</label></h2>
       <select id="channel">
         <option value={feeds[0].prefix} data-count={feeds[0].reports.length}>{feeds[0].label}</option>
-        {['project','topic'].map(group=>
-          <optgroup label={group==='project'?(zh?'按项目':'Projects'):(zh?'按技术分类':'Topics')}>
+        {['project','topic','region'].map(group=>
+          <optgroup label={group==='project'?(zh?'按项目':'Projects'):group==='topic'?(zh?'按技术分类':'Topics'):(zh?'按地区':'Regions')}>
             {feeds.filter(s=>s.type===group).map(s=><option value={s.prefix} data-count={s.reports.length}>{s.label}</option>)}
           </optgroup>)}
       </select>

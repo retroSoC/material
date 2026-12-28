@@ -1,3 +1,4 @@
+import { locationRows } from '../../site/src/lib/places';
 import {readSubjects} from '../../site/src/lib/subject-file';
 import { readKits } from '../../site/src/lib/kits';
 import { relations } from '../../site/src/lib/relations';
@@ -140,5 +141,13 @@ export function openDataset(api: string, expected: number) {
     return Object.hasOwn(manifest.files,path)
       ? readSubjects(snapshot(),revision,checked(path,manifest.files[path])) : undefined;
   }
-  return { manifest, get, events, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
+  function locations() {
+    const path=prefix+'locations.json';
+    const expected=locationRows(snapshot());
+    if(revision<95 && !Object.hasOwn(manifest.files,path))return expected;
+    const value=checked(path,manifest.files[path]);
+    if(digest(value)!==digest({schemaVersion,revision,events:expected})) throw Error('Invalid location index');
+    return expected;
+  }
+  return { manifest, get, events, locations, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

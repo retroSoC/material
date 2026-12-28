@@ -1,16 +1,16 @@
 {
   "batch": "design-workflow-updates",
-  "base": 89,
+  "base": 94,
   "versions": {
-    "facts": "c36135b71d3741a74e3644b9d068c3a3c5c7818d906b2acd0ebad943e5b21b40",
-    "zh": "9554497e17ed7783f505d9ca3d742313e826b5bd391a969ec31f39e2397cb14b",
-    "en": "783e53e480d41c6b57d0cffe2e0a809d84b66d8de9b064894266751715833901",
+    "facts": "e45b61a7b9e88852f7867d9bdf46730d42a4e86a42f094435197132a9f675fa2",
+    "zh": "320e58496ed77ea97a7ff9f6eb7ebffb802e6a9806e378ff16f6afcda787dbd1",
+    "en": "d2d544e3ef08b2bc97089113300e96026834074805ed0219f8fec44e1150ef67",
     "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
-    "ui": "f79b4eb6adf8aa2a4d53a2386184b678923dc12d4b22d751edf471ed9e501f0a"
+    "ui": "e758f01528f0dc2fe92011050745f5013f337eca0179c5646c555a0087f60610"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T03:14:19.606Z",
+  "reviewedAt": "2026-12-28T05:29:41.731Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -22,6 +22,18 @@
     "captionsAndAltText": true
   },
   "evidence": [
+    {
+      "id": "r83b-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "r83b-za",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "orconf-2024-agenda",
       "original": true,
@@ -371,5 +383,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核 80–82 · 80-03、81-02、82-02、82-03、82-04、82-05、82-07、82-08 · 校样 f80f6348d22c。核对地点角色、事件时间、计划与实际、双语限定、来源和界面。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
+  "reason": "受托复核 83–85 · 83-02、83-03 · 校样 228603f0651f。核对地点角色、时间精度、计划与实际、双语说明、来源、问答和全站地区筛选。未变出处沿用指纹与身份签核，部分新增依据采用原站检索内容。无充分依据的地区保持未知。"
 }

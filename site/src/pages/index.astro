@@ -12,22 +12,24 @@ import { published, publicOrigin } from '../lib/edition';
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     {published ? <>
-      <link rel="canonical" href={publicOrigin+href('zh')} />
+      <link rel="canonical" href={publicOrigin+base+'/'} />
       {(['zh','en'] as const).map(locale=><link rel="alternate" hreflang={locale} href={publicOrigin+href(locale)}/>)}
     </> : <meta name="robots" content="noindex,nofollow"/>}
-    <meta http-equiv="refresh" content={'0; url=' + href('zh')}/>
     <link rel="icon" href={base+'/mark.svg'}/>
     <title>Open Silicon</title>
   </head>
   <body>
-    <main class="wrap">
+    <main class="wrap language-entry">
       <header><img src={base+'/mark.svg'} width="34" height="34" alt=""/>Open Silicon</header>
       <small>■ OPEN SILICON　 /　 LANGUAGE</small>
-      <h1><span lang="zh">正在前往中文首页</span><span lang="en">Opening the Chinese homepage</span></h1>
-      <p lang="zh">如果浏览器没有自动跳转，请选择语言继续。</p>
-      <p lang="en">Choose a language if you are not redirected.</p>
-      <div><a href={href('zh')} hreflang="zh">中文</a><a href={href('en')} hreflang="en">English</a></div>
+      <h1>选择语言 <span lang="en">Choose a language</span></h1>
+      <div><a href={href('zh')} hreflang="zh">中文</a><a href={href('en')} hreflang="en" lang="en">English</a></div>
     </main>
-    <script is:inline>if (navigator.language.startsWith('en')) document.documentElement.lang='en';</script>
+    <script>
+      import { href } from '../lib/i18n';
+      import { entryLanguage } from '../lib/language-preference';
+
+      location.replace(href(entryLanguage()) + location.search + location.hash);
+    </script>
   </body>
 </html>

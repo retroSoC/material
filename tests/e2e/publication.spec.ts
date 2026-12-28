@@ -7,6 +7,7 @@ import { fixture } from '../editorial-fixture';
 import { candidates } from '../../tools/editorial/review';
 import { materialize } from '../../tools/editorial/output';
 import { siteAddress } from '../../tools/editorial/distribution';
+import { verifyLanguageEntry } from '../../tools/release/language-entry';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 const host = 'https://edition.test' + base;
@@ -344,6 +345,10 @@ test('published search, subscription scopes and language links agree on the proj
     for (const name of names) f.decide(name);
     const { out } = await materialize(f.root, candidates(f.root, f.state(), names, 'Bilingual search fixture'));
     await serve(page, out);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'languages', { value: ['ja', 'zh-TW', 'en'] });
+    });
+    await verifyLanguageEntry(page, host + '/', 'zh');
     const { site } = siteAddress();
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
     const documents = files

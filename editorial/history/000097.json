@@ -1,0 +1,347 @@
+{
+  "sequence": 97,
+  "previous": "90c2e58685d0d26a6747461466c6dd3e19626489e327f374e4b27f915fd6f409",
+  "createdAt": "2026-12-28T06:32:23.538Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tt01",
+          "data": {
+            "sources": [
+              {
+                "id": "ev81-ef",
+                "name": {
+                  "zh": "chipIgnite 联合公告中的 Efabless 机构所在地",
+                  "en": "Efabless headquarters in the joint chipIgnite announcement"
+                },
+                "author": "Efabless and SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/wp-content/uploads/2021/05/Efabless-chipIgnite-Program_joint-PR_FINAL_5.20.21.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "tt01-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首批投稿报告",
+                  "en": "Tiny Tapeout’s first submission report"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt01-launch/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-09-04",
+                "lines": [
+                  "39",
+                  "113",
+                  "556-558"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "40",
+                  "57",
+                  "60",
+                  "91",
+                  "143",
+                  "147",
+                  "148",
+                  "149",
+                  "150",
+                  "151",
+                  "152",
+                  "153",
+                  "154",
+                  "155",
+                  "156",
+                  "157",
+                  "158",
+                  "159",
+                  "160",
+                  "161",
+                  "162",
+                  "163",
+                  "164",
+                  "165",
+                  "166",
+                  "167",
+                  "168",
+                  "169",
+                  "170",
+                  "171",
+                  "172",
+                  "173",
+                  "174",
+                  "175",
+                  "176",
+                  "177",
+                  "178",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-tapeout",
+                "name": {
+                  "zh": "Tiny Tapeout 01",
+                  "en": "Tiny Tapeout 01"
+                },
+                "intro": {
+                  "zh": "首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。",
+                  "en": "The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle."
+                },
+                "aliases": [
+                  "TT01",
+                  "Tiny Tapeout"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT01 / MPW7",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "tt01-report"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "tt01-report"
+                  }
+                },
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt01-opens",
+                "title": {
+                  "zh": "Tiny Tapeout 首次开放项目提交",
+                  "en": "Tiny Tapeout opens its first call for designs"
+                },
+                "summary": {
+                  "zh": "参与者可以通过云端工具完成数字设计，无需先在本地安装整套芯片设计软件。",
+                  "en": "Participants could design digital circuits in the cloud without first installing a local chip design toolchain."
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2022-08-17",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ],
+                "location": "geo-tt01-opens-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "首轮设计后来通过美国 Efabless 的 MPW7 班车提交。8 月 17 日为征集开始日。",
+                    "en": "Designs from the August 17 call later went through the MPW7 shuttle operated by US-based Efabless."
+                  },
+                  "source": "tt01-report"
+                }
+              },
+              {
+                "id": "tt01-closes",
+                "title": {
+                  "zh": "Tiny Tapeout 01 截止投稿",
+                  "en": "Tiny Tapeout 01 closes for submissions"
+                },
+                "summary": {
+                  "zh": "首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。",
+                  "en": "The submission window closed. The team assembled the designs for the Google MPW7 shuttle through Efabless."
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2022-09-01",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ],
+                "location": "geo-tt01-closes-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "TT01 经美国 Efabless 参加 MPW7。152 份投稿不按机构所在地拆分。",
+                    "en": "TT01 joined MPW7 via US-based Efabless. The 152 submissions have no breakdown by institutional location."
+                  },
+                  "source": "tt01-report"
+                }
+              }
+            ],
+            "news": [
+              {
+                "id": "tt01-on-mpw7",
+                "title": {
+                  "zh": "Tiny Tapeout 首批设计提交至 MPW7",
+                  "en": "Tiny Tapeout sends its first designs to MPW7"
+                },
+                "summary": {
+                  "zh": "团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。",
+                  "en": "The team shared the results of its first call. Designers used tools including Wokwi, Verilog and Chisel to build circuits that occupied separate tiles on a shared chip."
+                },
+                "source": "tt01-report",
+                "events": [
+                  "tt01-opens",
+                  "tt01-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "mpw7",
+                "name": "Google MPW7",
+                "status": "host",
+                "sources": [
+                  "tt01-report"
+                ]
+              },
+              {
+                "id": "tt01",
+                "name": "TT01",
+                "parent": "mpw7",
+                "status": "submitted",
+                "process": "SKY130",
+                "progress": [
+                  {
+                    "stage": "submitted",
+                    "asOf": "2022-09-04",
+                    "source": "tt01-report",
+                    "note": {
+                      "zh": "团队报告已向 MPW7 提交设计。152 是投稿项目数。",
+                      "en": "The team reported submission to MPW7. The count of 152 refers to contributed projects."
+                    }
+                  }
+                ],
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt01-projects",
+                "shuttle": "tt01",
+                "measure": "submitted-projects",
+                "value": 152,
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "geography": [
+              {
+                "id": "geo-tt01-opens-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt01-report",
+                  "ev81-ef"
+                ]
+              },
+              {
+                "id": "geo-tt01-closes-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt01-report",
+                  "ev81-ef"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "tiny-tapeout": {
+              "zh": "Tiny Tapeout 把一颗芯片划分为许多小块，每块容纳一项设计。第一次征集时，参与者既可以在浏览器中画出逻辑电路，也可以编写硬件描述语言。\n\n团队将各自独立的设计拼到同一块版图中，通过 Efabless 参加 Google 的多项目晶圆计划。一块共享芯片容纳了来自不同设计者的电路。",
+              "en": "Tiny Tapeout divides a chip into small tiles, each holding a design. In the first run, participants could draw logic circuits in a browser or write a hardware description language.\n\nThe team combined the designs into one layout and joined Google’s multi-project wafer program through Efabless. Circuits by many designers shared a single chip."
+            }
+          },
+          "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+          "ui": "149486b58f325d6f97c27865c63ee5013446df8ccfdbabf7efdca44cce710647"
+        },
+        "review": {
+          "batch": "tt01",
+          "base": 96,
+          "versions": {
+            "facts": "2a70632fed44db332e467e932873123a179a4cb34f3c7f6edb92017e6c2058f3",
+            "zh": "fb5c3cd920c0ce29a6fbe01b5e333123a057488ad2cc462e1a326b6dbe5762ce",
+            "en": "e57a62e56779369dbe03c2ec6d71e14dc1cbc2b85d12b965baac672da5d9bfec",
+            "glossary": "69944d2e95dbd1e9a25c0e6c859570de7d887399782ff868e41d14da2e2e2c37",
+            "ui": "149486b58f325d6f97c27865c63ee5013446df8ccfdbabf7efdca44cce710647"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-28T06:32:10.020Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true
+          },
+          "evidence": [
+            {
+              "id": "ev81-ef",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt01-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "经维护者授权复核中英文入口，TT01 校样 149486b5。对照官方投稿报告、批次表与联合公告，核对日期、MPW7、SKY130、152 项投稿及 Efabless 机构所在地。桌面与手机模拟复查语言匹配、手动选择后回访、直链、无脚本入口、图注和替代文本。事实、双语正文和术语未变。"
+        }
+      }
+    ],
+    "reason": "站点入口按浏览器语言顺序匹配中英文，并记住读者手动切换的语言。原有双语档案内容保持不变。"
+  },
+  "id": "0cdaacd5964d616810ce810550eb0b8882744bb0fb529d788500f863abcc0027"
+}

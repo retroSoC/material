@@ -35,6 +35,29 @@ describe('workflow inputs', () => {
     for (const step of steps) if (step.uses) expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
   });
 
+  it('runs all local and hosted gates, with only the two independent browser suites overlapping', () => {
+    const { jobs } = parse(read('.github/workflows/check.yml'));
+    expect(Object.keys(jobs)).toEqual(['preview']);
+    const steps = jobs.preview.steps;
+    const full = steps.find((s: { name: string }) => s.name === 'Run full preview checks');
+    expect(full.run).toBe('pnpm check');
+    expect(full.if).toBeUndefined();
+    expect(full['continue-on-error']).toBeUndefined();
+    expect(jobs.preview['continue-on-error']).toBeUndefined();
+
+    const chain = pkg.scripts.check.split(' && ');
+    expect(chain.slice(0, -1)).toEqual(['pnpm typecheck', 'pnpm test:unit', 'pnpm build']);
+    expect(pkg.scripts.build).toContain('pnpm validate && astro build');
+    const match = /^pnpm run --no-bail --workspace-concurrency=2 "\/(.+)\/"$/.exec(chain.at(-1));
+    expect(match).not.toBeNull();
+    // A script rename or a literal name shadowing the selector must fail before publication.
+    const selector = new RegExp(match![1]);
+    expect(pkg.scripts[selector.toString()]).toBeUndefined();
+    expect(Object.keys(pkg.scripts).filter(name => selector.test(name)).sort()).toEqual(['release:verify', 'test:e2e']);
+    expect(pkg.scripts['test:e2e']).toBe('playwright test');
+    expect(pkg.scripts['release:verify']).toBe('tsx tools/release/verify.ts');
+  });
+
   it('resolves workflow commands and local links in contributor entry points', () => {
     const skills = ['material-verify-changes', 'material-deliver-pr'];
     const paths = ['AGENTS.md', 'README.md', 'CONTRIBUTING.md'];

@@ -45,6 +45,7 @@ jobs:
         id: environment
         run: |
           browser=$(google-chrome --version)
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
           {
             echo "### Preview environment"
             echo "- Tested commit · $GITHUB_SHA"
@@ -54,6 +55,14 @@ jobs:
       - name: Run full preview checks
         id: checks
         run: pnpm check
+      - name: Record check duration
+        if: always() && steps.environment.outputs.start != ''
+        env:
+          START: ${{ steps.environment.outputs.start }}
+          RESULT: ${{ steps.checks.outcome }}
+        run: |
+          elapsed=$(( $(date +%s) - START ))
+          echo "- Full checks · ${elapsed}s · $RESULT (Playwright and public verification run concurrently)" >> "$GITHUB_STEP_SUMMARY"
       - name: Stage the browser-tested public files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'retroSoC/material'
         run: node tools/release/pages.ts stage "$RUNNER_TEMP/material-site"

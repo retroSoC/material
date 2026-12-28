@@ -81,3 +81,12 @@ test('a directory entry with no event must not invent an unlocated one',async({p
   await page.locator('.language').click();
   await expect(page.locator('[data-entry]:visible')).toHaveCount(linked.size);
 });
+
+test('a planned poster keeps its own source beside the affiliation and stays out of venue counts',async({page})=>{
+  await page.goto('en/atlas/?region=br&role=institution');
+  const row=page.locator('li:has(#atlas-ufjf-pixel-semic)');
+  await expect(row).toBeVisible();
+  await expect(row.locator('a.note-source')).toHaveAttribute('href',data.sources.find(s=>s.id==='ev81-semic')!.url);
+  await page.locator('[name=role]').selectOption('venue');
+  await expect(row).toBeHidden();
+});

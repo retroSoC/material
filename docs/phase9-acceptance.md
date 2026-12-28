@@ -43,3 +43,9 @@
 Read the current revision from `api/v1/editions.json`. Verify its manifest and the file hash before using `api/v1/editions/{revision}/locations.json`. Each event has a unique ID. The `pairs` array contains confirmed region and role combinations only. The `links` array also carries scheduled venues, dates and source IDs. Resolve citations in the same archive. The legacy single-place field remains absent for multi-place events.
 
 Use `list_events` with `region=hu` and `placeRole=institution` in local MCP. For `search`, use `group=news` or `group=entities` with the same filters. In either the web or MCP question interface, try “Locations for spasics-launch”, “Planned venue openroad-vlsid” or “Fabrication site yanqihu-tapeout”. A partner's address cannot establish a fab site. To suggest a correction, open the event’s correction form. Nothing is submitted automatically.
+
+## 第 96 版 · 列表出处补正
+
+第 95 版的地理判断和数据索引在第 96 版保持不变。地图列表在涉及多种证据的说明旁增加补充链接。例如 UFJF 的海报展示是计划，活动日程与校方机构证据分开列出。TT01 的开放投稿记录可以回溯到公告、班车登记表和受理方地址。撤回后只保留仍有签核依据的事件。未定位的记录在“全部事件”可查，不生成国家标记。
+
+Edition 96 retains the reviewed facts from edition 95. A location note may cite additional evidence, such as the schedule for a planned poster. The date remains separate from the documented institutional affiliation.

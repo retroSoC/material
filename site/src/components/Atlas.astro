@@ -177,13 +177,20 @@ const key = zh?'国家和地区':'Countries & regions';
       {directory.map(({event,row,geo})=>{
         const evidence=row.length?[...new Set(row.flatMap(i=>i.place.sources))]:
           [...new Set([event.placeReview?.source??event.sources[0],...(event.placeLinks??[]).flatMap(l=>places.get(l.place)?.sources??[])])];
+        const additional = row.length && event.placeReview ? [...new Set([
+          event.placeReview.source,...(event.placeLinks??[]).filter(l=>l.status==='planned')
+            .flatMap(l=>places.get(l.place)?.sources??[]),
+        ])].filter(k=>!evidence.includes(k)) : [];
         return <li data-atlas-row={row.length?JSON.stringify(row.map(i=>i.point)):undefined}
           data-unplaced={row.length?undefined:JSON.stringify({id:event.id,year:event.on.slice(0,4),topics:event.topics??[],geo})} hidden={!row.length}>
         <div class="atlas-where">{!row.length&&<strong>{geoLabels[geo][lang]}</strong>}{row.map(({place},idx)=><div data-match={idx}><strong>{place.name[lang]}</strong><span>{regionRoles[place.role][lang]}</span></div>)}</div>
         <div class="atlas-story">
           <div><EventDate on={event.on} end={event.end} {lang} compact/> · {project(event.entity).name[lang]}</div>
           <a id={'atlas-'+event.id} class="atlas-event" href={href(lang,'events/'+event.id)}>{event.title[lang]}</a>
-          {event.placeReview&&<p class="geo-note">{event.placeReview.note[lang]}</p>}
+          {event.placeReview&&<p class="geo-note">{event.placeReview.note[lang]}
+            {additional.map(id=><a class="note-source" href={source(id).url} target="_blank" rel="noopener noreferrer"
+              title={source(id).name[lang]}> {source(id).name[lang]} ↗</a>)}
+          </p>}
           <a class="geo-correct" href={href(lang,'events/'+event.id)+'#correction'}>{zh?'补充或纠正地点':'Suggest a location correction'} ↗</a>
         </div>
         <div class="atlas-evidence">{evidence.map(id=><a

@@ -13,6 +13,7 @@ import { verifyDataset } from '../dataset/verify';
 import { readingCopy } from '../editorial/reading-copy';
 import { materialize } from '../editorial/output';
 import { assertLaunch, inventory } from './audit';
+import { verifyLanguageEntry } from './language-entry';
 
 const root = process.cwd();
 const audit = join(root, '.cache/release');
@@ -71,6 +72,7 @@ try {
       const anchors = new Map<string, string[]>();
       const page = await browser.newPage({
         viewport: { width, height: width === 390 ? 844 : 880 },
+        locale: width === 390 ? 'zh-TW' : 'en-GB',
         reducedMotion: 'reduce',
       });
       page.on('pageerror', (error) => errors.add(error.message));
@@ -80,6 +82,7 @@ try {
       page.on('requestfailed', (request) => {
         if (!request.failure()?.errorText.includes('ERR_ABORTED')) errors.add(request.url());
       });
+      await verifyLanguageEntry(page, local + base + '/', width === 390 ? 'zh' : 'en');
       for (const url of paths) {
         const lang = url.slice(base.length + 1, base.length + 3);
         const route = url.slice(base.length + 3);

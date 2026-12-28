@@ -7,6 +7,7 @@ import { setupLandscape, landscapeLinks, landscapeParams } from './landscape-nav
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
 import { href, nav } from './i18n';
+import { rememberLanguage } from './language-preference';
 import type { Language } from '../../../schemas/archive';
 
 const lang = document.documentElement.lang as Language;
@@ -15,6 +16,11 @@ const view = document.querySelector<HTMLElement>('.browse');
 const form = view?.querySelector<HTMLFormElement>('.filter-panel');
 const language = document.querySelector<HTMLAnchorElement>('.language')!;
 const peer = language.href;
+// Keep the existing link (including its filters and fragment) in charge of navigation.
+language.addEventListener('click', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  rememberLanguage(language.hreflang);
+});
 const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 

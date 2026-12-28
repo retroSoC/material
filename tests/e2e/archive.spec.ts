@@ -2,7 +2,11 @@ import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
 
 test('bilingual preview and keyboard-accessible project switcher', async ({page}) => {
-  await page.goto('./');
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: ['zh-CN', 'en'] });
+  });
+  await page.goto('./', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(/\/zh\/$/);
   await expect(page.locator('h1')).toHaveText('Tiny Tapeout 01');
   const button = page.getByRole('button', { name:'下一个项目' });
   await button.focus();

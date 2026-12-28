@@ -50,7 +50,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开[中文首页](http://127.0.0.1:4321/zh/)或[英文首页](http://127.0.0.1:4321/en/)。首页可切换三个项目，在新闻、时间线、项目和原始来源之间跳转。根目录默认进入中文。开发服务仅监听本机。
+打开[中文首页](http://127.0.0.1:4321/zh/)或[英文首页](http://127.0.0.1:4321/en/)。首页可切换三个项目，在新闻、时间线、项目和原始来源之间跳转。开发服务仅监听本机。
+
+[站点入口](http://127.0.0.1:4321/)优先使用在本浏览器中通过页头手动选择的语言。没有可用记录时，按浏览器偏好顺序选择首个中文或英文，均未匹配时进入英文站。直接打开中英文链接不会改变偏好。禁用脚本时可在入口手动选择。
 
 ## 检查与构建
 
@@ -75,6 +77,8 @@ This repository holds a bilingual open silicon archive. The original [material l
 Use Node.js 26.14.0 and pnpm 12.25.1. Run `pnpm install --frozen-lockfile`, then `pnpm dev` and open the [English preview](http://127.0.0.1:4321/en/). For a complete check, install Chromium with `pnpm exec playwright install chromium` and run `pnpm check`. Browser tests use an independent local preview on port 4382.
 
 The [editorial workflow](docs/editorial.md#english-quick-reference) separates translations, human approvals and versioned local releases. Use `pnpm editorial status` to inspect the queue.
+
+The [site entry](http://127.0.0.1:4321/) remembers your last language switch in this browser. Otherwise it uses the first supported language in your browser preferences, falling back to English. Direct links keep their language without changing your preference. With scripts disabled, choose either language at the entry page.
 
 Read the [contribution guide](CONTRIBUTING.md), [data model](docs/data-model.md), [repository license](LICENSE) and [source notes](docs/credits.md). Only a verified main push can trigger automatic publication. See [deployment and recovery](docs/pages.md).
 

@@ -14,7 +14,8 @@ main a { display:flex; align-items:center; gap:18px; font-size:14px; font-weight
 main a::after { content:'→'; }
 main a:first-child { background:var(--ink); color:white; }
 main a:hover { background:var(--action); color:white; }
-html[lang="en"] main [lang="zh"],html[lang="zh"] main [lang="en"] { display:none; }
+.language-entry h1 span { display:block; margin-top:6px; font-size:.7em; }
+html[lang="en"] main:not(.language-entry) [lang="zh"],html[lang="zh"] main:not(.language-entry) [lang="en"] { display:none; }
 @media(max-width:680px) {
   main.wrap { padding:30px 24px; }
   main::before { width:50%; right:-19%; top:-18%; }

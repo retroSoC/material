@@ -18,6 +18,9 @@ const examples=[
     zh:'OpenLane 支持哪些 PDK？', 'zh-tw':'OpenLane 支援哪些 PDK？',en:'Which PDKs does OpenLane support?'},
   {available:archive.tapeouts.some(t=>t.id==='tt10' && t.status==='cancelled'),title:lang === 'zh-tw' ? '批次狀態' : lang === 'zh' ? '批次状态' : 'Shuttle status',
     zh:'TT10 何时重开？', 'zh-tw':'TT10 何時重新開放？',en:'When will TT10 reopen?'},
+  {available:publicRevision>=102 && archive.entities.some(e=>e.disclosure?.layers.some(l=>l.layer==='rtl' && l.access==='partial')),
+    title:lang==='en'?'Project evidence':lang==='zh-tw'?'專案證據':'项目证据',
+    zh:'哪些项目只有部分 RTL 开放？','zh-tw':'哪些專案只有部分 RTL 開放？',en:'Which projects have partially open RTL?'},
 ].filter(e=>e.available);
 ---
 <section id="ask-view" hidden data-query-revision={publicRevision} aria-label={lang === 'zh-tw' ? '向檔案提問' : lang === 'zh' ? '向档案提问' : 'Ask the archive'}>

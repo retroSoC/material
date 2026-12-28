@@ -60,6 +60,16 @@ export function readOffer(params:URLSearchParams, projects:string[], topics:stri
 export function followRequest(params:URLSearchParams,projects:string[],topics:string[],
   entities:string[],targets:string[],regions:string[]=[]):Rule|null|undefined {
   try {
+    if(params.has('compareProjects')){
+      if(params.size!==1) return null;
+      const ids=params.get('compareProjects')!.split(',');
+      if(!ids.every(id=>projects.includes(id)))return null;
+      return parseRules([{compareProjects:ids}])[0];
+    }
+    if(['purpose','role','layer','access'].some(k=>params.has(k))){
+      if(new Set(params.keys()).size!==params.size)return null;
+      return parseRules([Object.fromEntries(params)])[0];
+    }
     if(params.has('placeRole')||params.has('region')) {
       const region=params.get('region')!;
       const placeRole=params.get('placeRole')??'';

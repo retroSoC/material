@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/server';
 import { yearBases } from '../../site/src/lib/event-filter';
-import { languages } from '../../schemas/archive';
+import { languages,layers,purposes } from '../../schemas/archive';
 import { slug } from '../editorial/batch';
 import { groupSchema } from '../dataset/contract';
 import { answer } from './answer';
@@ -87,6 +87,17 @@ export function createTools(db: Library) {
   tool('trace_evidence', 'Trace current records, dated versions and citations. Only adjacent changes are available.',
     z.strictObject({ ...common, ids:z.array(slug.max(150)).min(1).max(3) }),
     ({ids,lang})=>db.trail(ids,lang));
+  tool('find_projects','Filter reviewed projects on a single layer and status. A missing claim is unknown, not closed. Use edition 102 or later.',
+    z.strictObject({...common,...paging, purpose:z.enum(purposes).optional(),roles:filters.roles,
+      layer:z.enum([...layers,'unknown']).optional(),
+      access:z.enum(['open','partial','restricted','closed','na','unknown']).optional()}),
+    ({purpose,roles,layer,access,offset,limit})=>{
+      const rows=db.projectEvidence({purpose,role:roles?.join(','),layer,access});
+      return {total:rows.length,items:rows.slice(offset,offset+limit)};
+    });
+  tool('compare_projects','Compare two or three distinct project IDs. Check the cited version and scope for each project.',
+    z.strictObject({...common,ids:z.array(slug.max(150)).min(2).max(3)}),
+    ({ids})=>({items:db.projectEvidence({ids})}));
   tool('find_kits', 'List approved PDK variants, configuration notes and sources. Configuration does not imply design use.',
     z.strictObject({ ...common, kit:slug.optional(), tool:slug.optional() }), ({kit,tool,lang})=>{
       const items=db.configurations(lang,{kit,tool});

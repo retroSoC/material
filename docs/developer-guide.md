@@ -142,3 +142,32 @@ The optional progress field `sample` narrows a stage to a named sample. Keep the
 [新版查询与验收示例](phase9-acceptance.md)涵盖 `geo`、`region`、`placeRole`、`locations.json` 及按地区订阅。静态索引包含全部事件和带来源的地点关联。
 
 [Geography examples](phase9-acceptance.md#english-query-examples) cover event evidence, region and role filters, the new versioned location index and the regional feeds. Read the current edition before resolving a link.
+
+## 项目比较、证据和关注 · Project evidence · v102
+
+在百科或全景选择 2–3 个项目，可切换三种语言、复制链接、进入证据页再返回。使用 `?compareProjects=opentitan,tropic01,tinyqv#project-compare` 复现。技术层只说明列出的模块和版本。代码提交、硅片进展和主体事件关联的批次分别核对。项目名相近时用稳定 ID。无效或重复的选择需由读者修正。
+
+在「專案全景」或百科選擇兩至三個專案，查看各技術層和原始資料。「資料未說明」表示證據不足，「不適用」須有明確的範圍依據。點選「追蹤這些專案」可預覽清單，確認新增後才會儲存在目前的瀏覽器。
+
+Select two or three projects in Wiki or Landscape, then check the scope and sources for each layer. A repository revision can differ from the version behind a silicon milestone. Use the project IDs for an unambiguous comparison. A shared link previews the selection without saving it.
+
+| 入口 | 示例 |
+| --- | --- |
+| 项目比较 | `landscape/?compareProjects=opentitan,tropic01#project-compare` |
+| 三语问答 | 哪些项目只有部分 RTL 开放？ ／ 哪些專案只有部分 RTL 開放？ ／ Which projects have partially open RTL? |
+| 条件交集 | `projects layer=gds access=open role=analog` |
+| 关注预览 | `resources/?layer=rtl&access=partial#following` |
+
+项目条件按同一条目、同一技术层匹配。组合语法支持 `purpose`、`role` 以及成对的 `layer` 与 `access`。新关注针对项目档案和出处变化，与原来的新闻和事件规则分别计算。含项目规则的导出文件采用 v4，继续接受旧格式。比较组中有成员退出时整组暂停。不同规则命中同一项目只列一次。
+
+Project rules track profile and evidence changes. Combine purpose, roles and a layer/status pair within one project. A missing member pauses a saved comparison. Files with project rules use v4. Older imports keep their original news and event scope.
+
+```powershell
+pnpm dataset projects
+'{"lang":"en","layer":"rtl","access":"partial"}' | pnpm --silent knowledge find_projects -
+'{"lang":"zh-tw","ids":["opentitan","tropic01"]}' | pnpm --silent knowledge compare_projects -
+pnpm knowledge ask zh 'OpenTitan 是否全芯片开源？'
+pnpm knowledge ask en 'Compare projects opentitan and tropic01'
+```
+
+使用本地经验证的版本运行命令。详见[数据读取与完整性](dataset.md)和[只读 MCP](knowledge.md)。

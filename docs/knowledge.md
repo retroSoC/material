@@ -56,6 +56,8 @@ Configure a stdio client with the absolute path to this checkout as its working 
 | trace_evidence | ids，1–3 个记录 ID | 当前证据清单、事件时间与版本，合并重复来源。Current evidence and adjacent changes |
 | find_kits | kit 和 tool 均为可选 ID | 同一工艺的变体、范围和工具配置依据。Documented configurations and sources |
 | find_cases | targets，1–12 个目标 ID | 同一案例、同一版本的交集及每条关系的出处。Version-scoped technical links |
+| find_projects | 可选 purpose、roles、layer、access、offset、limit | v102 起按项目取交集，同一层匹配状态。Filter reviewed projects in one layer |
+| compare_projects | ids，2–3 个互异项目 ID | v102 起按输入顺序返回版本、范围、各层及来源。Compare project evidence |
 | compare_tapeouts | ids，2–3 个批次 ID | 按 ID 去重，列出工艺、投稿、窗口与阶段限定。Measured runs only, unknowns remain null |
 | ask | question | 状态、带证据的事实、说明和候选 ID。支持项目释义、日期、时间线、投稿项目数和版本差异 |
 

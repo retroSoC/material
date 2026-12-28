@@ -1,0 +1,138 @@
+---
+import type { Language } from '../../../schemas/archive';
+import { layers } from '../../../schemas/archive';
+import { archive, project, source } from '../lib/catalog';
+import { href, layerNames, stageNames } from '../lib/i18n';
+import { accessOptions, purposeNames } from '../lib/project-facts';
+import { projectRows } from '../lib/project-index';
+import { projectLimit } from '../lib/project-comparison';
+import Icon from './Icon';
+import '../styles/project-compare.css';
+
+interface Props { lang: Language; section: 'wiki' | 'landscape' }
+const { lang, section } = Astro.props;
+const tr = (zh:string, tw:string, en:string) => lang==='en'?en:lang==='zh-tw'?tw:zh;
+const rows = projectRows(archive).sort((a,b)=>a.name[lang].localeCompare(b.name[lang],lang));
+const runs = new Map(archive.tapeouts.map(run=>[run.id,run.name]));
+const events = new Map(archive.events.map(event=>[event.id,event]));
+const fields = [
+  ['name',tr('项目与版本','專案與版本','Project & version')],
+  ['scope',tr('证据范围','證據範圍','Evidence scope')],
+  ...layers.map(layer=>[layer,layerNames[layer][lang]]),
+  ['silicon',tr('硅验证进展','晶片驗證進展','Silicon stage')],
+  ['runs',tr('关联批次','關聯批次','Linked runs')],
+];
+const unknown = accessOptions.unknown[lang];
+const missingVersion = tr('版本未说明','版本未說明','Version not documented');
+---
+<section id="project-compare" aria-labelledby="project-compare-title" tabindex="-1"
+  class="interactive" data-pagefind-ignore data-origin={section} data-picked="0">
+  <div class="pc-bar">
+    <h2 id="project-compare-title"><Icon name="layers" size={19}/>
+      {tr('项目对比','專案比較','Compare projects')}
+      <small aria-live="polite" data-compare-count>0 / {projectLimit}</small>
+    </h2>
+    <select data-add-project aria-label={tr('添加对比项目','加入比較專案','Add a project to compare')}
+      aria-describedby="project-compare-status" autocomplete="off" disabled>
+      <option value="" disabled selected>{tr('选择 2–3 个项目','選擇 2–3 個專案','Choose 2–3 projects')}</option>
+      {rows.map(row=><option value={row.id}>{row.name[lang]}</option>)}
+    </select>
+    <div class="pc-actions">
+      <button type="button" data-clear-projects hidden>{tr('清空对比','清除比較','Clear comparison')}</button>
+      <button type="button" data-share data-share-projects hidden>
+        <Icon name="source" size={15}/><span aria-live="polite">{tr('复制对比链接','複製比較連結','Copy comparison link')}</span>
+      </button>
+      <a data-follow-projects href={href(lang,'resources')+'#following'} hidden>
+        {tr('关注这些项目','追蹤這些專案','Follow these projects')} →
+      </a>
+    </div>
+  </div>
+  <div id="project-compare-status" role="status">
+    <p data-one-project hidden>{tr('再选一个项目即可对比。','再選一個專案即可比較。','Choose one more project to compare.')}</p>
+    <div class="pc-alert" hidden>
+      <p data-warning="unavailable" hidden>{tr('列表中有无效或本版未收录的项目。','清單含有無效或本版未收錄的專案。','The list includes invalid or unavailable projects.')}</p>
+      <p data-warning="duplicate" hidden>{tr('列表中有重复项目。','清單中有重複的專案。','The list contains duplicate projects.')}</p>
+      <p data-warning="excess" hidden>{tr('最多可选 3 个项目。下方列出前 3 个有效项目。','最多可選 3 個專案。下方列出前 3 個有效專案。','Choose up to three projects. The first three valid projects are listed below.')}</p>
+      <p data-warning="repeated" hidden>{tr('链接包含多份对比列表。','連結含有多份比較清單。','The link contains multiple comparison lists.')}</p>
+      <p>{tr('请确认下方选择或清空列表后再对比、分享或关注。','請確認下方選擇或清除清單後再比較、分享或追蹤。','Confirm the selection below or clear the list before comparing, sharing or following.')}</p>
+    </div>
+  </div>
+  <div class="pc-picks" hidden>
+    <div data-selected-projects></div>
+    <button type="button" data-confirm-projects hidden>{tr('采用所列项目','採用所列專案','Use listed projects')}</button>
+  </div>
+  <div data-project-results hidden>
+    <p class="pc-limits">{tr(
+      '开放状态仅适用于所引版本。资料未说明时，无法判断是否开放。批次链接来自项目作为主体的事件，投稿不代表已制造。',
+      '開放狀態僅適用於所引版本。資料未說明時，無法判斷是否開放。批次連結來自以該專案為主體的事件，投稿不代表已製造。',
+      'Access applies to the cited version. Missing evidence leaves access unknown. Runs come from events about the project itself. Submission alone does not establish fabrication.'
+    )}</p>
+    <dl class="pc-grid">
+      {fields.map(([key,label])=><div class="pc-row" data-project-field={key}><dt>{label}</dt></div>)}
+    </dl>
+  </div>
+  {rows.map(row=>{
+    const name=row.name[lang];
+    const page=href(lang,'wiki/'+row.id);
+    const repo=project(row.id).disclosure?.repository;
+    const links=[...new Set(row.runs.map(r=>r.id))];
+    return <template data-compare-template={row.id}>
+      <button type="button" data-remove-project={row.id} aria-label={tr('移除 ','移除 ','Remove ')+name}>
+        {name}<Icon name="close" size={14}/>
+      </button>
+      <div data-piece="name">
+        <a data-compare-context href={page}>{name} ↗</a>
+        {row.purpose && <span>{purposeNames[row.purpose][lang]}</span>}
+        <span class="pc-version">
+          {repo && row.silicon && tr('硅进度范围 · ','晶片製作進度範圍 · ','Silicon scope · ')}
+          {row.version || missingVersion}
+        </span>
+        {repo && (row.silicon || !row.version?.includes(repo.revision.slice(0,8))) &&
+          <a class="pc-revision" href={source(repo.source).url} target="_blank" rel="noopener noreferrer">
+            {tr('代码版本','程式碼版本','Code revision')} · {repo.revision.slice(0,10)} ↗
+          </a>}
+      </div>
+      <div data-piece="scope">
+        <p>{row.scope?.[lang] ?? unknown}</p>
+        {row.locator && <details>
+          <summary>{tr('原文位置','原文位置','Source location')}</summary>
+          <p>{row.locator[lang]}</p>
+          {row.source && <a data-compare-context href={page+'#'+row.source}>{source(row.source).name[lang]} ↗</a>}
+        </details>}
+      </div>
+      {row.layers.map(item=>{
+        const evidence=item.source && source(item.source);
+        return <div data-piece={item.layer} data-access={item.access}>
+          <strong>{accessOptions[item.access as keyof typeof accessOptions][lang]}</strong>
+          {evidence && <a data-project-source={evidence.id} href={evidence.url} target="_blank" rel="noopener noreferrer">
+            {evidence.grade} · {evidence.name[lang]} ↗
+          </a>}
+        </div>
+      })}
+      <div data-piece="silicon">
+        {row.silicon ? <>
+          <strong>{stageNames[row.silicon.stage][lang]}</strong>
+          <a data-project-source={row.silicon.source} href={source(row.silicon.source).url} target="_blank" rel="noopener noreferrer">
+            {source(row.silicon.source).grade} · {source(row.silicon.source).name[lang]} ↗
+          </a>
+        </> : unknown}
+      </div>
+      <div data-piece="runs">
+        {!links.length && <span>{tr('主体事件未关联批次','以此專案為主體的事件未關聯批次','No runs linked by events with this project as the main subject')}</span>}
+        {links.map(id=><div class="pc-run">
+          <a data-compare-context href={href(lang,'tapeouts/'+id)}>{runs.get(id)} ↗</a>
+          {row.runs.filter(r=>r.id===id).map(({event})=>{
+            const item=events.get(event)!;
+            return <a data-compare-context href={href(lang,'events/'+event)}>{item.on} · {item.title[lang]} ↗</a>
+          })}
+        </div>)}
+      </div>
+    </template>
+  })}
+</section>
+
+<script>
+  import { setupProjectCompare } from '../lib/project-compare-ui';
+  const panel = document.getElementById('project-compare');
+  if (panel) setupProjectCompare(panel);
+</script>

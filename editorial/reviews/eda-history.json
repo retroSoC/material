@@ -1,17 +1,17 @@
 {
   "batch": "eda-history",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "409e7cfab1e9daef7ec2a786b508208a343d5d7779ad15fa2455be57dde15cf4",
-    "zh": "36794da5fc743c2e2bab6f683a5c7ebbea71426f345950ef4118e179e2f2a4d1",
-    "en": "8710e61c988917c71fb83d26edb201e2d3474a7a0f5cac69fe965f9503f76428",
+    "facts": "321b249dbddb4507c0590e8fe4eac71ecf0be31f7583faaef168902040d746dc",
+    "zh": "1c2d81fd3792a07442882e98a45ad697c3ea05d2474c3b7067cccc2dbff5440f",
+    "en": "f8671af1081e46170dc58a8618636882fc26990198ede9f383b3b3eb5e2b7919",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "218bc3592bc8fce1d6e813b7f2d34436f4aa03d389821e7c89e76ffd0e2575bf"
+    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
+    "zh-tw": "787a15ea3eab500e1529cedbad505fb4133ec987a78faf98b639bd2c0afd9783"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:28.027Z",
+  "reviewedAt": "2026-12-28T15:12:01.567Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p93-opensta-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90b-verilator",
       "original": true,
@@ -199,5 +205,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 50cc7bb411da。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 92–95 · 校样 3ceaeafaf6b5。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
 }

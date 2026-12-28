@@ -96,3 +96,12 @@ Edition 67 adds optional technology links on events and process citations and st
 - `pnpm check` 覆盖签核回放、证据更正、旧版或损坏包、撤回后重建、各语言链接及全部有效记录。已下载副本无法远程撤回。重新联网须先刷新版本入口。
 - 参照[署名说明](credits.md)区分代码、原创说明与第三方资料。此试点未改变 LICENSE 或授予新的再分发权。批量转载原创说明或复用第三方内容前，需分别确认授权。
 - The pilot adds no license grant. Check the existing credits and obtain appropriate permission for redistribution. Keep intake, drafts, review records and historical reports out of the public package.
+
+## 第 102 版起的项目索引 · Project index from v102
+
+从 `editions.json` 取得当前版本号并核对清单，以下文件均位于 `editions/{revision}/`。只读取清单列出的文件。旧版继续使用当时的公开契约，未提供项目索引的版本不能返回项目比较结果。
+
+- `projects.json` 的 `projects` 按 ID 排序。每行提供名称、用途、功能及来源、版本、仓库快照、范围说明、原文位置、六层状态与各自的来源 ID、硅片阶段和主体事件指向的批次。用 `sourceIds` 回查原文。筛选时在同一个层元素上同时检查 `layer` 与 `access`。只有 `open` 明确表示已开放。`na` 有范围依据，`unknown` 没有对应层的主张。
+- `questions.json` 是浏览器使用的无损 JSON 表示。对象首项索引对应 `shapes` 中的列名，数组以 null 开头。`batches` 将记录 ID 指向 `stamps` 中的版本与时间。浏览器先核对此文件，重建后再次按原始 `archive.json` 的字节数和 SHA-256 校验。普通关键字搜索不读取问答包。切换版本、数据损坏或撤回时不使用旧缓存。
+
+For v102 and later, resolve `projects.json` through the pinned edition manifest. Match the access status and layer on the same cell. Each affirmative cell links to a source ID. An undocumented layer has no claim. Read `repository` and the silicon record independently. The browser verifies both the compact question payload and the reconstructed archive. External clients may keep using the full archive. See the [walkthrough](developer-guide.md) for queries.

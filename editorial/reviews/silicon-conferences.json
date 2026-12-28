@@ -1,17 +1,17 @@
 {
   "batch": "silicon-conferences",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "ec8e3dba96b90fdc8ebc736a9600122ed78851fe4bf7060d067629b3e38e2f1a",
-    "zh": "d8e7e05b9d3855bd3515b564cbb4e4e7213888ae1dadfeb49ec82c3fd0417f5e",
-    "en": "2c1d1867c15a48099d4a19080400c9764cc2e9215bc2e396ebf8c0889ab17388",
+    "facts": "2c8ce99896557068964b449d9c9d995d7fd5706fb73a930f809882642be7bbee",
+    "zh": "b998398202fcf0b6439df02a7764dd78572e6e85e89af27061552c49a80e1885",
+    "en": "5a900e3a91668bd40360a49f9d5d0b36ed6a82fda7b0327ebc64c4c97910a2a9",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "993825c0b9e45bef6ecb795df282d3b53812d7534425c2f52be8663edb400147"
+    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
+    "zh-tw": "7f3393a1157bfc2dad95090bfd18e6733b4b87d03355d6b3a80d3317f49808b9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:32.106Z",
+  "reviewedAt": "2026-12-28T15:12:02.168Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,42 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "zero-sc-note",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.zeroasic.com/about"
+    },
+    {
+      "id": "zero-team",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ec-olofsson",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://www.linkedin.com/in/andreasolofsson/"
+    },
+    {
+      "id": "p93-switchboard-latchup",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p93-umi-latchup",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "zero-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90b-openroad",
       "original": true,
@@ -211,5 +247,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 94cef80e7a17。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 92–95 · 校样 bd0b66295b57。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
 }

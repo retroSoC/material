@@ -419,17 +419,38 @@
   location: institution-openroad-darpa
 
 - id: opensta-v2
-  placeReview: {"status":"insufficient","note":{"zh":"OpenSTA 变更日志未给出发布地点。","zh-tw":"OpenSTA 變更紀錄未說明釋出地點。", "en":"The OpenSTA changelog does not locate the release."},"source":"opensta-changes"}
-  on: '2018-09-28'
-  kind: release
-  entity: opensta
-  topics: [eda]
-  title: { zh: "OpenSTA 发布 2.0.0 版", "zh-tw":"OpenSTA 釋出 2.0.0 版", en: "OpenSTA releases version 2.0.0" }
+  title:
+    zh: OpenSTA 2.0.0 发布记录
+    zh-tw: OpenSTA 2.0.0 釋出紀錄
+    en: OpenSTA 2.0.0 release notes
   summary:
-    zh: 版本说明列出了命令行选项的调整，并要求开发者使用 CMake 构建程序。
-    zh-tw: "版本說明列出了命令列選項的調整，並要求開發者使用 CMake 建置程式。"
-    en: The release notes list changes to command-line options and direct developers to build the tool with CMake.
-  sources: [opensta-changes]
+    zh: 现行变更日志将 2.0.0 的发布日期列为 2018 年 9 月 28 日，并在该条目下说明命令行选项和 CMake 要求。当天提交的源码仍有 Autoconf 配置，版本标为 2.0。
+    zh-tw: 現行變更紀錄將 2.0.0 的釋出日期列為 2018 年 9 月 28 日，並在該項目下說明命令列選項與 CMake 要求。當天提交的原始碼仍有 Autoconf 設定，版本標為 2.0。
+    en: The current changelog dates the 2.0.0 release to September 28, 2018, and lists command-line changes and a CMake requirement. The source committed that day still includes an Autoconf configuration marked 2.0.
+  kind: release
+  topics:
+    - eda
+  on: 2018-09-28
+  entity: opensta
+  sources:
+    - opensta-changes
+    - p93-opensta-config
+  placeReview:
+    status: insufficient
+    note:
+      zh: OpenSTA 变更日志未给出发布地点。
+      en: The OpenSTA changelog does not locate the release.
+      zh-tw: OpenSTA 變更紀錄未說明釋出地點。
+    source: opensta-changes
+  related:
+    - parallax-software
+  contributions:
+    - actor: parallax-software
+      source: p93-opensta-config
+      role:
+        zh: Parallax Software 在 9 月 28 日提交的 OpenSTA 2.0 构建配置文件中列为版权方。
+        zh-tw: Parallax Software 在 9 月 28 日提交的 OpenSTA 2.0 建置設定檔中列為著作權人。
+        en: The OpenSTA 2.0 build configuration committed on September 28 names Parallax Software in its copyright notice.
 
 - id: ngspice-rework-4
   placeReview: {"status":"insufficient","note":{"zh":"早期软件包目录没有注明此次发布地点。","zh-tw":"早期軟體套件目錄沒有註明此次釋出地點。", "en":"The early package archive gives no release location."},"source":"ngspice-log"}
@@ -808,35 +829,76 @@
   sources: ["iic-december"]
 
 - id: gf180-open
-  placeReview: {"status":"located","note":{"zh":"合作方格芯当时的总部在美国纽约州，不能据此定位晶圆厂。","zh-tw":"合作方格芯當時的總部在美國紐約州，不能據此定位晶圓廠。", "en":"Partner GlobalFoundries had its headquarters in New York. This does not locate a fab."},"source":"gf180-announcement"}
-  location: "geo-gf180-open-us"
-  on: "2022-08-03"
-  kind: "release"
-  entity: "gf180mcu"
-  topics: ["pdk", "fabrication"]
-  related: ["open-mpw"]
-  title: {"zh":"Google 与格芯开放 GF180MCU 设计套件","zh-tw":"Google 與格芯開放 GF180MCU 設計套件", "en":"Google and GlobalFoundries release the GF180MCU kit"}
+  title:
+    zh: Google 与格芯开放 GF180MCU 设计套件
+    en: Google and GlobalFoundries release the GF180MCU kit
+    zh-tw: Google 與格芯開放 GF180MCU 設計套件
   summary:
-    zh: "双方宣布以 Apache 2.0 许可公开 180 nm 工艺设计套件，并与 Efabless 合作提供免费制造机会。"
-    zh-tw: "雙方宣布以 Apache 2.0 授權公開 180 nm 製程設計套件，並與 Efabless 合作提供免費製造機會。"
-    en: "The partners announced an Apache 2.0 release of the 180 nm kit and a program with Efabless offering fabrication at no cost."
-  sources: ["gf180-announcement"]
+    zh: 双方宣布以 Apache 2.0 许可公开 180 nm 工艺设计套件，并与 Efabless 合作提供免费制造机会。
+    en: The partners announced an Apache 2.0 release of the 180 nm kit and a program with Efabless offering fabrication at no cost.
+    zh-tw: 雙方宣布以 Apache 2.0 授權公開 180 nm 製程設計套件，並與 Efabless 合作提供免費製造機會。
+  kind: release
+  topics:
+    - pdk
+    - fabrication
   milestone: true
+  related:
+    - open-mpw
+    - johan-euphrosine
+  on: 2022-08-03
+  entity: gf180mcu
+  sources:
+    - gf180-announcement
+  location: geo-gf180-open-us
+  placeReview:
+    status: located
+    note:
+      zh: 合作方格芯当时的总部在美国纽约州，不能据此定位晶圆厂。
+      en: Partner GlobalFoundries had its headquarters in New York. This does not locate a fab.
+      zh-tw: 合作方格芯當時的總部在美國紐約州，不能據此定位晶圓廠。
+    source: gf180-announcement
+  contributions:
+    - actor: johan-euphrosine
+      source: gf180-announcement
+      role:
+        zh: Johan Euphrosine 与 Ethan Mahintorabi 共同撰写了 Google 公布 GF180MCU 工艺设计套件的文章。
+        zh-tw: Johan Euphrosine 與 Ethan Mahintorabi 共同撰寫 Google 公布 GF180MCU 製程設計套件的文章。
+        en: Johan Euphrosine and Ethan Mahintorabi co-wrote Google’s announcement of the GF180MCU process design kit.
 
 - id: mpw-2022-report
-  placeReview: {"status":"located","note":{"zh":"该计划的合作方包括美国 SkyWater，汇总数没有按厂址拆分。","zh-tw":"該計畫的合作方包括美國 SkyWater，彙總數沒有按廠址拆分。", "en":"The program involved US-based SkyWater. The figures are not broken down by fab."},"source":"gf180-announcement"}
-  location: "geo-mpw-2022-report-us"
-  on: "2022-08-03"
-  kind: "results"
-  entity: "open-mpw"
-  topics: ["fabrication"]
-  related: ["sky130"]
-  title: {"zh":"Google 回顾六轮 SkyWater 班车","zh-tw":"Google 回顧六輪 SkyWater 共乘批次", "en":"Google reviews six SkyWater shuttles"}
+  title:
+    zh: Google 回顾六轮 SkyWater 班车
+    en: Google reviews six SkyWater shuttles
+    zh-tw: Google 回顧六輪 SkyWater 共乘批次
   summary:
-    zh: "前两年，社区提交了超过 350 个不同的设计，约 240 个获得免费制造。数字按 Google 当时的统计口径列出。"
-    zh-tw: "前兩年，社群提交了超過 350 個不同的設計，約 240 個獲得免費製造的機會。數字按 Google 當時的統計口徑列出。"
-    en: "In the first two years the community submitted more than 350 distinct designs. Google reported that about 240 were manufactured free of charge."
-  sources: ["gf180-announcement"]
+    zh: 前两年，社区提交了超过 350 个不同的设计，约 240 个获得免费制造。数字按 Google 当时的统计口径列出。
+    en: In the first two years the community submitted more than 350 distinct designs. Google reported that about 240 were manufactured free of charge.
+    zh-tw: 前兩年，社群提交了超過 350 個不同的設計，約 240 個獲得免費製造的機會。數字按 Google 當時的統計口徑列出。
+  kind: results
+  topics:
+    - fabrication
+  related:
+    - sky130
+    - johan-euphrosine
+  on: 2022-08-03
+  entity: open-mpw
+  sources:
+    - gf180-announcement
+  location: geo-mpw-2022-report-us
+  placeReview:
+    status: located
+    note:
+      zh: 该计划的合作方包括美国 SkyWater，汇总数没有按厂址拆分。
+      en: The program involved US-based SkyWater. The figures are not broken down by fab.
+      zh-tw: 該計畫的合作方包括美國 SkyWater，彙總數沒有按廠址拆分。
+    source: gf180-announcement
+  contributions:
+    - actor: johan-euphrosine
+      source: gf180-announcement
+      role:
+        zh: Johan Euphrosine 是这篇回顾的共同作者。文中汇总了前两年六轮 SkyWater 班车的投稿和制造数量。
+        zh-tw: Johan Euphrosine 是這篇回顧的共同作者。文中彙整前兩年六個 SkyWater 共乘批次的投稿與製造數量。
+        en: Johan Euphrosine co-wrote the account of submissions and manufacturing across six SkyWater shuttles in the first two years.
 
 - id: ihp-open
   placeReview: {"status":"located","note":{"zh":"工艺套件维护机构 IHP 位于德国法兰克福（奥得河畔）。","zh-tw":"製程套件維護機構 IHP 位於德國法蘭克福（奧得河畔）。", "en":"PDK maintainer IHP is based in Frankfurt (Oder), Germany."},"source":"ihp-repo"}
@@ -1315,18 +1377,54 @@
   sources: ["wafer-run-one"]
 
 - id: shutdown-response
-  placeReview: {"status":"insufficient","note":{"zh":"多位社区成员讨论关停消息，没有共同会址。","zh-tw":"多位社群成員討論停止營運訊息，沒有共同會址。", "en":"The separate community responses to the closure establish no shared venue."},"source":"ec-cnx"}
-  on: "2025-03-02"
-  kind: "results"
-  entity: "efabless"
-  topics: ["community"]
-  title: {"zh":"社区讨论关停对小型芯片项目的影响","zh-tw":"社群討論停止營運對小型晶片專案的影響", "en":"Community discusses the impact on small chip projects"}
+  title:
+    zh: 社区讨论关停对小型芯片项目的影响
+    en: Community discusses the impact on small chip projects
+    zh-tw: 社群討論停止營運對小型晶片專案的影響
   summary:
-    zh: "部分发帖者转述了关停消息，另一些人担心参与 Tiny Tapeout 的机会减少。对融资和商业模式的推测只代表发帖者的意见。"
-    zh-tw: "部分發文者轉述了停止營運訊息，另一些人擔心參與 Tiny Tapeout 的機會減少。對融資和商業模式的推測只代表發文者的意見。"
-    en: "Some contributors relayed the news while others worried about future access to Tiny Tapeout. Speculation about financing and business models reflected personal views."
-  sources: ["ec-cnx", "ec-kanta", "ec-olofsson", "ec-union", "ec-arutema", "ec-comment", "ec-dj", "ec-blip", "ec-dsp"]
-  end: "2025-03-15"
+    zh: 部分发帖者转述了关停消息，另一些人担心参与 Tiny Tapeout 的机会减少。对融资和商业模式的推测只代表发帖者的意见。
+    en: Some contributors relayed the news while others worried about future access to Tiny Tapeout. Speculation about financing and business models reflected personal views.
+    zh-tw: 部分發文者轉述了停止營運訊息，另一些人擔心參與 Tiny Tapeout 的機會減少。對融資和商業模式的推測只代表發文者的意見。
+  kind: results
+  topics:
+    - community
+  on: 2025-03-02
+  end: 2025-03-15
+  entity: efabless
+  sources:
+    - ec-cnx
+    - ec-kanta
+    - ec-olofsson
+    - ec-union
+    - ec-arutema
+    - ec-comment
+    - ec-dj
+    - ec-blip
+    - ec-dsp
+    - p93-cnx-closure-comment
+  placeReview:
+    status: insufficient
+    note:
+      zh: 多位社区成员讨论关停消息，没有共同会址。
+      en: The separate community responses to the closure establish no shared venue.
+      zh-tw: 多位社群成員討論停止營運訊息，沒有共同會址。
+    source: ec-cnx
+  related:
+    - cnx-software
+    - andreas-olofsson
+  contributions:
+    - actor: cnx-software
+      source: p93-cnx-closure-comment
+      role:
+        zh: CNX Software 在 CLEAR 报道的留言区刊载了 Jean-Luc Aufranc 关于 Efabless 停业的补充说明。
+        zh-tw: CNX Software 在 CLEAR 報導的留言區刊登 Jean-Luc Aufranc 對 Efabless 停止營運的補充說明。
+        en: CNX Software published Jean-Luc Aufranc’s update on the Efabless shutdown in the comments on its CLEAR article.
+    - actor: andreas-olofsson
+      source: ec-olofsson
+      role:
+        zh: Andreas Olofsson 在讨论 Efabless 停业消息时，向支持 chipIgnite 和 Tiny Tapeout 的技术贡献者致谢。
+        zh-tw: Andreas Olofsson 在討論 Efabless 停止營運的消息時，向支持 chipIgnite 與 Tiny Tapeout 的技術貢獻者致謝。
+        en: In his response to news of the Efabless shutdown, Andreas Olofsson thanked contributors to the technology behind chipIgnite and Tiny Tapeout.
 
 - id: wafer-space-founding
   placeReview: {"status":"located","note":{"zh":"创办方资料和合作公告均指向新加坡的 wafer.space 机构。","zh-tw":"創辦方資料和合作公告均指向新加坡的 wafer.space 機構。", "en":"The founding account and partner announcement place wafer.space in Singapore."},"source":"wafer-origins"}
@@ -1511,19 +1609,40 @@
   sources: ["wafer-third-offer"]
 
 - id: opensusi-first-close
-  placeReview: {"status":"located","note":{"zh":"首轮征集由总部位于日本东京的 OpenSUSI 组织。制造委托另记。","zh-tw":"首輪徵集由總部位於日本東京的 OpenSUSI 組織。製造委託另記。", "en":"Tokyo-based OpenSUSI organized the first Japanese call. The manufacturing contract is separate."},"source":"opensusi-call"}
-  location: "geo-opensusi-first-close-jp"
-  on: "2026-09-18"
-  kind: "deadline"
-  entity: "opensusi"
-  topics: ["fabrication", "education"]
-  related: ["tr-one"]
-  title: {"zh":"OpenSUSI 首轮收到 49 个名额的申请","zh-tw":"OpenSUSI 首輪收到 49 個名額的申請", "en":"OpenSUSI closes its first call with 49 slots requested"}
+  title:
+    zh: OpenSUSI 首轮收到 49 个名额的申请
+    en: OpenSUSI closes its first call with 49 slots requested
+    zh-tw: OpenSUSI 首輪收到 49 個名額的申請
   summary:
-    zh: "申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。"
-    zh-tw: "申請者包括企業、大專院校、高中及個人。主辦單位後續確認已把彙總的設計資料交給東海理化。"
-    en: "Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika."
-  sources: ["opensusi-call"]
+    zh: 申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。
+    en: Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika.
+    zh-tw: 申請者包括企業、大專院校、高中及個人。主辦單位後續確認已把彙總的設計資料交給東海理化。
+  kind: deadline
+  topics:
+    - fabrication
+    - education
+  related:
+    - tr-one
+    - junichi-okamura
+  on: 2026-09-18
+  entity: opensusi
+  sources:
+    - opensusi-call
+  location: geo-opensusi-first-close-jp
+  placeReview:
+    status: located
+    note:
+      zh: 首轮征集由总部位于日本东京的 OpenSUSI 组织。制造委托另记。
+      en: Tokyo-based OpenSUSI organized the first Japanese call. The manufacturing contract is separate.
+      zh-tw: 首輪徵集由總部位於日本東京的 OpenSUSI 組織。製造委託另記。
+    source: opensusi-call
+  contributions:
+    - actor: junichi-okamura
+      source: opensusi-call
+      role:
+        zh: 在首轮征集结果公告中，OpenSUSI 代表理事岡村淳一说明了让更多设计者获得投片机会的目标。
+        zh-tw: 在首輪徵件結果公告中，OpenSUSI 代表理事岡村淳一說明了讓更多設計者取得投片機會的目標。
+        en: In the first-round results announcement, OpenSUSI representative director Jun-ichi Okamura explained the goal of expanding access to tapeouts.
 
 - id: pico-workshop
   placeReview: {"source":"pico-timeline","status":"online","note":{"zh":"IEEE 说明工作坊在线举行，未指定实体会场。","zh-tw":"IEEE 說明工作坊線上舉行，未指定實體會場。", "en":"IEEE describes an online workshop and gives no physical venue."}}
@@ -1629,24 +1748,33 @@
         en: The Chilean, Uruguayan and Argentine team participated in this edition with a three-level flying-capacitor converter for CubeSats.
 
 - id: fsic-2022
-  on: 2022-07-07
+  title:
+    zh: 巴黎索邦大学举办自由硅会议
+    en: Sorbonne University hosts the Free Silicon Conference in Paris
+    zh-tw: 巴黎索邦大學舉辦自由矽會議
+  summary:
+    zh: 为期三天的会议讨论了模拟和数字集成电路的自由设计工具。
+    en: The three-day conference covered free design tools for analog and digital integrated circuits.
+    zh-tw: 為期三天的會議討論了類比和數位積體電路的自由設計工具。
   kind: launch
-  entity: fsic
   topics:
     - community
     - eda
-  title:
-    zh: 巴黎索邦大学举办自由硅会议
-    zh-tw: "巴黎索邦大學舉辦自由矽會議"
-    en: Sorbonne University hosts the Free Silicon Conference in Paris
-  summary:
-    zh: 为期三天的会议讨论了模拟和数字集成电路的自由设计工具。
-    zh-tw: "為期三天的會議討論了類比和數位積體電路的自由設計工具。"
-    en: The three-day conference covered free design tools for analog and digital integrated circuits.
+  on: 2022-07-07
+  end: 2022-07-09
+  entity: fsic
   sources:
     - fsic-2022-program
-  end: 2022-07-09
   location: place-fsic-2022
+  related:
+    - johan-euphrosine
+  contributions:
+    - actor: johan-euphrosine
+      source: fsic-2022-program
+      role:
+        zh: 7 月 7 日的议程列出 Johan Euphrosine 的报告，主题是用 XLS 和开放工艺套件把软件转换为硬件。
+        zh-tw: 7 月 7 日的議程列出 Johan Euphrosine 的演講，主題是使用 XLS 和開放製程套件將軟體轉換為硬體。
+        en: The July 7 program lists Johan Euphrosine as the speaker on porting software to hardware with XLS and open process kits.
 
 - id: chipathon-2023
   placeReview: {"status":"located","source":"pico-timeline","note":{"zh":"主办学会的执行办公室在美国。第三届竞赛的线上交流于六月开始。","zh-tw":"主辦學會的執行辦公室在美國。第三屆競賽的線上交流於六月開始。", "en":"The organizing society had its executive office in the US. Online meetings for the third contest began in June."}}
@@ -3310,17 +3438,40 @@
   milestone: true
 
 - id: vsdopen-kahng
-  placeReview: {"status":"online","note":{"zh":"VSDOpen 2019 的主办方明确说明采用线上形式。","zh-tw":"VSDOpen 2019 的主辦單位明確說明採用線上形式。", "en":"The organizers identify VSDOpen 2019 as an online conference."},"source":"vsdopen-kahng-post"}
-  on: "2019-10-19"
-  kind: "release"
-  entity: "openroad"
-  topics: ["community", "education"]
-  title: {"zh":"VSDOpen 2019 面向听众征集问题","zh-tw":"VSDOpen 2019 針對聽眾徵集問題", "en":"VSDOpen 2019 invites questions from attendees"}
+  title:
+    zh: VSDOpen 2019 面向听众征集问题
+    en: VSDOpen 2019 invites questions from attendees
+    zh-tw: VSDOpen 2019 針對聽眾徵集問題
   summary:
-    zh: "OpenROAD 邀请在线听众向 Andrew Kahng 教授提问，并分享了参会入口。"
-    zh-tw: "OpenROAD 邀請線上聽眾向 Andrew Kahng 教授提問，並分享了會議連結。"
-    en: "OpenROAD invited online attendees to send questions to Professor Andrew Kahng and shared the meeting link."
-  sources: ["vsdopen-kahng-post","ev80-vsd"]
+    zh: OpenROAD 邀请在线听众向 Andrew Kahng 教授提问，并分享了参会入口。
+    en: OpenROAD invited online attendees to send questions to Professor Andrew Kahng and shared the meeting link.
+    zh-tw: OpenROAD 邀請線上聽眾向 Andrew Kahng 教授提問，並分享了會議連結。
+  kind: release
+  topics:
+    - community
+    - education
+  on: 2019-10-19
+  entity: openroad
+  sources:
+    - vsdopen-kahng-post
+    - ev80-vsd
+    - p93-vsd-2019-program
+  placeReview:
+    status: online
+    note:
+      zh: VSDOpen 2019 的主办方明确说明采用线上形式。
+      en: The organizers identify VSDOpen 2019 as an online conference.
+      zh-tw: VSDOpen 2019 的主辦單位明確說明採用線上形式。
+    source: vsdopen-kahng-post
+  related:
+    - vsd-training
+  contributions:
+    - actor: vsd-training
+      source: p93-vsd-2019-program
+      role:
+        zh: VLSI System Design 发布了 VSDOpen 2019 议程，将 Andrew Kahng 的开源 EDA 报告列为首场主题演讲。
+        zh-tw: VLSI System Design 公布 VSDOpen 2019 議程，將 Andrew Kahng 的開源 EDA 報告列為首場專題演講。
+        en: VLSI System Design published the VSDOpen 2019 program listing Andrew Kahng’s talk on open-source EDA as the first keynote.
 
 - id: openroad-korea
   placeReview: {"status":"located","note":{"zh":"浦项科技大学的 Seokhyeong Kang 协助联络，地点仅指任职机构。","zh-tw":"浦項科技大學的 Seokhyeong Kang 協助聯絡，地點僅指任職機構。", "en":"Seokhyeong Kang helped with outreach. South Korea identifies the affiliated institution, POSTECH."},"source":"openroad-korea-post"}
@@ -3546,18 +3697,39 @@
   sources: ["sc-stars-post"]
 
 - id: sc-090
-  placeReview: {"status":"located","source":"sc-090-post","note":{"zh":"2022 年的 SiliconCompiler 团队资料将开发机构列为美国马萨诸塞州剑桥的 Zero ASIC。","zh-tw":"2022 年的 SiliconCompiler 團隊資料將開發機構列為美國麻薩諸塞州劍橋的 Zero ASIC。", "en":"The SiliconCompiler team's 2022 materials identify Zero ASIC in Cambridge, Massachusetts, USA, as the developer."}}
-  location: "geo-sc-090-us"
-  on: "2022-05-21"
-  kind: "release"
-  entity: "siliconcompiler"
-  topics: ["eda"]
-  title: {"zh":"SiliconCompiler 发布 0.9.0 更新公告","zh-tw":"SiliconCompiler 釋出 0.9.0 更新公告", "en":"SiliconCompiler announces version 0.9.0"}
+  title:
+    zh: SiliconCompiler 发布 0.9.0 更新公告
+    en: SiliconCompiler announces version 0.9.0
+    zh-tw: SiliconCompiler 釋出 0.9.0 更新公告
   summary:
-    zh: "项目组公布版本号和通过 pip 更新软件包的方法。日期采用公告的东八区日期。"
-    zh-tw: "專案團隊公布版本號和透過 pip 更新軟體套件的方法。日期採用公告的東八區日期。"
-    en: "The project announced the version and explained how to update the package using pip. The date follows the post in UTC+8."
-  sources: ["sc-090-post"]
+    zh: 项目组公布版本号和通过 pip 更新软件包的方法。日期采用公告的东八区日期。
+    en: The project announced the version and explained how to update the package using pip. The date follows the post in UTC+8.
+    zh-tw: 專案團隊公布版本號和透過 pip 更新軟體套件的方法。日期採用公告的東八區日期。
+  kind: release
+  topics:
+    - eda
+  on: 2022-05-21
+  entity: siliconcompiler
+  sources:
+    - sc-090-post
+    - p93-sc-090-contributors
+  location: geo-sc-090-us
+  placeReview:
+    status: located
+    note:
+      zh: 2022 年的 SiliconCompiler 团队资料将开发机构列为美国马萨诸塞州剑桥的 Zero ASIC。
+      en: The SiliconCompiler team's 2022 materials identify Zero ASIC in Cambridge, Massachusetts, USA, as the developer.
+      zh-tw: 2022 年的 SiliconCompiler 團隊資料將開發機構列為美國麻薩諸塞州劍橋的 Zero ASIC。
+    source: sc-090-post
+  related:
+    - andreas-olofsson
+  contributions:
+    - actor: andreas-olofsson
+      source: p93-sc-090-contributors
+      role:
+        zh: SiliconCompiler 0.9.0 的版本元数据将 Andreas Olofsson 列为项目贡献者之一。
+        zh-tw: SiliconCompiler 0.9.0 的版本中繼資料將 Andreas Olofsson 列為專案貢獻者之一。
+        en: SiliconCompiler 0.9.0 lists Andreas Olofsson among the project contributors in its package metadata.
 
 - id: sc-finfet-report
   placeReview: {"status":"insufficient","note":{"zh":"FinFET 消息未披露第三方团队和具体代工厂。","zh-tw":"FinFET 訊息未公開第三方團隊和具體代工廠。", "en":"The FinFET report names neither the third-party team nor the specific fab."},"source":"sc-finfet-report-post"}
@@ -5565,18 +5737,35 @@
   sources: ["ac3e-code-chip-post", "ac3e-award"]
 
 - id: fsic-2023
-  on: "2023-07-10"
-  kind: "launch"
-  entity: "fsic"
-  topics: ["education", "community"]
-  title: {"zh":"巴黎索邦大学举行 2023 年自由硅会议","zh-tw":"巴黎索邦大學舉行 2023 年自由矽會議", "en":"Sorbonne University hosts the 2023 Free Silicon Conference"}
+  title:
+    zh: 巴黎索邦大学举行 2023 年自由硅会议
+    en: Sorbonne University hosts the 2023 Free Silicon Conference
+    zh-tw: 巴黎索邦大學舉行 2023 年自由矽會議
   summary:
-    zh: "7 月 10 日至 12 日的会议讨论开放的数字和模拟芯片工具。Thomas Benz 在首日介绍了 Iguana 的综合流程。"
-    zh-tw: "7 月 10 日至 12 日的會議討論開放的數位和類比晶片工具。Thomas Benz 在首日介紹了 Iguana 的合成流程。"
-    en: "The July 10 to 12 meeting covered open digital and analog design tools. Thomas Benz presented the Iguana synthesis flow on the first day."
-  location: "place-fsic-2023"
-  sources: ["fsic-2023-post", "fsic-paris-2023", "fsic-paris-notice"]
-  end: "2023-07-12"
+    zh: 7 月 10 日至 12 日的会议讨论开放的数字和模拟芯片工具。Thomas Benz 在首日介绍了 Iguana 的综合流程。
+    en: The July 10 to 12 meeting covered open digital and analog design tools. Thomas Benz presented the Iguana synthesis flow on the first day.
+    zh-tw: 7 月 10 日至 12 日的會議討論開放的數位和類比晶片工具。Thomas Benz 在首日介紹了 Iguana 的合成流程。
+  kind: launch
+  topics:
+    - education
+    - community
+  on: 2023-07-10
+  end: 2023-07-12
+  entity: fsic
+  sources:
+    - fsic-2023-post
+    - fsic-paris-2023
+    - fsic-paris-notice
+  location: place-fsic-2023
+  related:
+    - johan-euphrosine
+  contributions:
+    - actor: johan-euphrosine
+      source: fsic-paris-2023
+      role:
+        zh: 7 月 12 日的教学专题将 Johan Euphrosine 列为讲者，报告介绍 Jupyter 笔记本在开源芯片领域的应用。
+        zh-tw: 7 月 12 日的教學專題將 Johan Euphrosine 列為講者，演講介紹 Jupyter 筆記本在開源晶片領域的應用。
+        en: The July 12 education program lists Johan Euphrosine as the speaker on using Jupyter notebooks in the open silicon community.
 
 - id: chipignite-university
   placeReview: {"status":"located","note":{"zh":"计划提供方是美国 Efabless，参与高校的所在地另核。","zh-tw":"計畫提供方是美國 Efabless，參與大專院校的所在地另核。", "en":"US-based Efabless offered the program. The campuses involved are unspecified."},"source":"chipignite-university-post"}
@@ -7318,27 +7507,35 @@
     - risc-v
 
 - id: orconf-2025
-  openingType: "event"
-  entity: fossi
-  on: 2025-09-12
-  end: 2025-09-14
+  title:
+    zh: ORConf 2025 在瓦伦西亚举行
+    en: Valencia hosts ORConf 2025
+    zh-tw: ORConf 2025 在瓦倫西亞舉行
+  summary:
+    zh: 第十一届会议安排了用 Verilator 改进设计验证的报告。
+    en: The eleventh meeting included a session on advancing design verification with Verilator.
+    zh-tw: 第十一屆會議安排了用 Verilator 改進設計驗證的報告。
   kind: opening
   topics:
     - community
-  title:
-    zh: ORConf 2025 在瓦伦西亚举行
-    zh-tw: "ORConf 2025 在瓦倫西亞舉行"
-    en: Valencia hosts ORConf 2025
-  summary:
-    zh: 第十一届会议安排了用 Verilator 改进设计验证的报告。
-    zh-tw: "第十一屆會議安排了用 Verilator 改進設計驗證的報告。"
-    en: The eleventh meeting included a session on advancing design verification with Verilator.
+  related:
+    - verilator
+    - andreas-olofsson
+  on: 2025-09-12
+  end: 2025-09-14
+  entity: fossi
   sources:
     - fossi-venues
     - orconf-2025-agenda
   location: place-orconf-2025
-  related:
-    - verilator
+  openingType: event
+  contributions:
+    - actor: andreas-olofsson
+      source: orconf-2025-agenda
+      role:
+        zh: ORConf 议程列出 Andreas Olofsson 的两场活动，一场访谈回顾开源 EDA 的早期工作，另一场报告讨论开源芯片设计的商业实践。
+        zh-tw: ORConf 議程列出 Andreas Olofsson 的兩場活動，一場訪談回顧開源 EDA 的早期工作，另一場演講討論開源晶片設計的商業實務。
+        en: ORConf scheduled Andreas Olofsson for an interview about early open-source EDA and a talk on the business of open chip design.
 
 - id: latch-up-2019
   openingType: "event"
@@ -7381,28 +7578,45 @@
   location: place-latch-up-2023
 
 - id: latch-up-2024
-  openingType: "event"
-  entity: fossi
-  on: 2024-04-19
-  end: 2024-04-21
+  title:
+    zh: Latch-Up 2024 在剑桥（麻省理工学院）举行
+    en: MIT in Cambridge, Massachusetts hosts Latch-Up 2024
+    zh-tw: Latch-Up 2024 在劍橋（麻省理工學院）舉行
+  summary:
+    zh: 麻省理工学院的议程涵盖 Verilator 的 RTL 验证与 RISC-V 容错。
+    en: The MIT program included RTL verification using Verilator and fault tolerance for RISC-V.
+    zh-tw: 麻省理工學院的議程涵蓋 Verilator 的 RTL 驗證與 RISC-V 容錯。
   kind: opening
   topics:
     - community
-  title:
-    zh: Latch-Up 2024 在剑桥（麻省理工学院）举行
-    zh-tw: "Latch-Up 2024 在劍橋（麻省理工學院）舉行"
-    en: MIT in Cambridge, Massachusetts hosts Latch-Up 2024
-  summary:
-    zh: 麻省理工学院的议程涵盖 Verilator 的 RTL 验证与 RISC-V 容错。
-    zh-tw: "麻省理工學院的議程涵蓋 Verilator 的 RTL 驗證與 RISC-V 容錯。"
-    en: The MIT program included RTL verification using Verilator and fault tolerance for RISC-V.
-  sources:
-    - fossi-venues
-    - latchup-program-2024
-  location: place-latch-up-2024
   related:
     - verilator
     - risc-v
+    - zero-asic
+    - andreas-olofsson
+  on: 2024-04-19
+  end: 2024-04-21
+  entity: fossi
+  sources:
+    - fossi-venues
+    - latchup-program-2024
+    - p93-switchboard-latchup
+    - p93-umi-latchup
+  location: place-latch-up-2024
+  openingType: event
+  contributions:
+    - actor: zero-asic
+      source: p93-switchboard-latchup
+      role:
+        zh: Zero ASIC 开发了 Steven Herbst 在会上展示的 Switchboard 硬件模型联合仿真平台。
+        zh-tw: Zero ASIC 開發了 Steven Herbst 在會中展示的 Switchboard 硬體模型協同模擬平台。
+        en: Zero ASIC developed Switchboard, the hardware co-simulation platform that Steven Herbst presented at the conference.
+    - actor: andreas-olofsson
+      source: p93-umi-latchup
+      role:
+        zh: Andreas Olofsson 在会上介绍了通用内存接口（UMI）协议。
+        zh-tw: Andreas Olofsson 在會中介紹通用記憶體介面（UMI）協定。
+        en: Andreas Olofsson presented the Universal Memory Interface (UMI) protocol at the conference.
 
 - id: latch-up-2025
   openingType: "event"

@@ -1,5 +1,7 @@
 ---
 import ProjectFilters from './ProjectFilters.astro';
+import ProjectCompare from './ProjectCompare.astro';
+import ProjectPick from './ProjectPick.astro';
 import {purposeNames} from '../lib/project-facts';
 import {geoGroups,geoLabels,placeRoles} from '../lib/places';
 import {hasRegion} from '../lib/event-filter';
@@ -212,6 +214,7 @@ const descriptions={
     </div>
   </div>
   </form>
+  {wiki && <ProjectCompare {lang} section="wiki"/>}
   {timeline && <Tracks {lang} {years} {topics}/>}
   <div class="browse-layout">
   {timeline && <HistoryTrails {lang}/>}
@@ -265,6 +268,7 @@ const descriptions={
               </div>}
               {!wiki && <Icon name="arrow" size={19}/>}
             </a>
+            {wiki && 'name' in item && item.kind === 'project' && <ProjectPick {lang} project={item}/>}
             {timeline && <details class="event-abstract">
               <summary aria-label={(zh?'摘要 · ':'Summary · ')+title}><Icon name="down" size={16}/></summary>
               <p>{description}</p>

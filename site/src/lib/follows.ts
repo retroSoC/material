@@ -1,21 +1,28 @@
 import type { Archive, Language, Milestone } from '../../../schemas/archive';
 
+import { layerNames } from './i18n';
+import { roleMatch, roles, unclassified } from './functions';
+import { accessOptions, matchesProject, projectFacts, purposeNames, type ProjectFacts } from './project-facts';
 import {geography,matchesGeo,placeIndex,placeRoles,type GeoInfo} from './places';
 import { involves, scopes, type Scope } from './subjects';
 import { bilingualContent, lastBilingualRevision } from './record-keys';
 
 export type LegacyRule = { project:string; topic:string };
-export type Rule = LegacyRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
+export type ProjectConditions = {layer?:string; access?:string; purpose?:string; role?:string};
+export type ProjectRule = {compareProjects:string[]} | ProjectConditions;
+export type Rule = LegacyRule | ProjectRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
 export type CaseLink={event:string;version:string;targets:string[]};
 export type Item = {
   id: string; path: string; title: string; date: string; hash: string; legacyHash?:string; bilingualHash?:string;
+  profile?: ProjectFacts & { roles:string[]; source:string };
   eventIds: string[]; conditions: { projects: string[]; topics: string[]; geography?:GeoInfo; cases?:CaseLink[] }[];
 };
 export type Seen = Record<string, string>;
-export type Updates = { added: string[]; corrected: string[]; withdrawn: string[] };
+export type Updates = { added: string[]; corrected: string[]; withdrawn: string[]; left?:string[] };
 export type Baseline = { revision: number; seen: Seen; updates: Updates };
 
-export function feedItems(data: Archive, lang: Language, hash: (value: unknown) => string): Item[] {
+export function feedItems(data: Archive, lang: Language, hash: (value: unknown) => string,
+  article?: (id:string)=>unknown): Item[] {
   const sources = new Map(data.sources.map((s) => [s.id, s]));
   const events = new Map(data.events.map((e) => [e.id, e]));
   const places=placeIndex(data);
@@ -50,24 +57,62 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
       legacyHash, bilingualHash, hash: hash(payload), eventIds: related.map((e) => e.id), conditions: related.map(condition),
     };
   }
+  // A project is a separate record. No event conditions means that legacy
+  // rules keep their scope. Only a digest of the article goes to the browser.
+  const profiles: Item[] = [];
+  for (const entity of data.entities) {
+    const review=entity.projectReview;
+    if(entity.kind!=='project' || !review) continue;
+    const cited=entity.sources.map(id=>sources.get(id));
+    if(cited.some(s=>s?.verification!=='checked') ||
+      ![review.source,...review.functions.map(f=>f.source),...(entity.disclosure?.layers??[]).map(l=>l.source)]
+        .every(s=>entity.sources.includes(s))) continue;
+    profiles.push({
+      id:entity.id, path:'wiki', title:entity.name[lang], date:'', eventIds:[], conditions:[],
+      hash:hash([entity,cited,article?.(entity.id)]),
+      profile:{ ...projectFacts(entity), roles:review.functions.map(f=>f.role), source:review.source },
+    });
+  }
   // A report and its related events are one notification, even across several rules.
   return [
     ...data.news.map((n) => make(n, n.events.map((id) => events.get(id)!))),
     ...data.events.filter((e) => !covered.has(e.id)).map((e) => make(e, [e])),
+    ...profiles,
   ].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
+const fields = ['layer','access','purpose','role'] as const;
+export function isProjectRule(rule:Rule):rule is ProjectRule {
+  return 'compareProjects' in rule || fields.some(key=>Object.hasOwn(rule,key));
+}
+
 export function matches(item: Item, rules: Rule[]) {
-  return rules.some(r=>item.conditions.some(c=>{
-    if ('region' in r) return !!c.geography && matchesGeo(c.geography,r);
-    if ('entity' in r) return involves(c.projects[0],c.projects,r.entity,r.scope);
-    if ('uses' in r) return r.uses.length>0 && c.cases?.some(v=>r.uses.every(t=>v.targets.includes(t)));
-    return (!r.project || c.projects.includes(r.project)) && (!r.topic || c.topics.includes(r.topic));
-  }));
+  return rules.some(r=>{
+    if(isProjectRule(r)) {
+      if(!item.profile) return false;
+      if('compareProjects' in r) return r.compareProjects.includes(item.id);
+      return roleMatch(item.profile.roles,r.role??'') && matchesProject(item.profile,new URLSearchParams(r));
+    }
+    return item.conditions.some(c=>{
+      if ('region' in r) return !!c.geography && matchesGeo(c.geography,r);
+      if ('entity' in r) return involves(c.projects[0],c.projects,r.entity,r.scope);
+      if ('uses' in r) return r.uses.length>0 && c.cases?.some(v=>r.uses.every(t=>v.targets.includes(t)));
+      return (!r.project || c.projects.includes(r.project)) && (!r.topic || c.topics.includes(r.topic));
+    });
+  });
+}
+
+// Losing one project pauses its whole comparison. Other saved rules remain independent.
+export function matchingItems(items: Item[], rules: Rule[]) {
+  const available=new Set(items.filter(item=>item.profile).map(item=>item.id));
+  const active=rules.filter(r=>!('compareProjects' in r) || r.compareProjects.every(id=>available.has(id)));
+  return items.filter(item=>matches(item,active));
 }
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-export const ruleKey = (r:Rule) => 'region' in r ? 'region:'+r.region+'/'+r.placeRole :
+export const ruleKey = (r:Rule) => 'compareProjects' in r ? 'compare:'+r.compareProjects.slice().sort().join(',') :
+  isProjectRule(r) ? 'profile:'+fields.map(k=>k==='role'?r.role?.split(',').sort().join(','):r[k]).join('/') :
+  'region' in r ? 'region:'+r.region+'/'+r.placeRole :
   'entity' in r ? 'entity:'+r.entity+'/'+r.scope :
   'uses' in r ? 'uses:'+r.uses.slice().sort().join(',') : r.project+'/'+r.topic;
 
@@ -84,6 +129,38 @@ export function parseRules(input: unknown): Rule[] {
   const rules = new Map<string, Rule>();
   for (const row of input) {
     if (!row || typeof row!=='object' || Array.isArray(row)) throw Error('Invalid rule');
+    if(Object.hasOwn(row,'compareProjects')){
+      const ids=row.compareProjects;
+      if(Object.keys(row).length!==1 || !Array.isArray(ids) || ids.length<2 || ids.length>3 ||
+        !ids.every(validId) || new Set(ids).size!==ids.length) throw Error('Invalid comparison');
+      const rule={compareProjects:[...ids].sort()};
+      rules.set(ruleKey(rule),rule);
+      continue;
+    }
+    if(fields.some(k=>Object.hasOwn(row,k))){
+      const next:ProjectConditions={};
+      if(Object.keys(row).some(k=>!fields.some(field=>field===k)) ||
+        Object.hasOwn(row,'layer')!==Object.hasOwn(row,'access')) throw Error('Incomplete project filter');
+      if(Object.hasOwn(row,'layer')){
+        if(!validId(row.layer)||!Object.hasOwn(layerNames,row.layer)||
+           !validId(row.access)||!Object.hasOwn(accessOptions,row.access)) throw Error('Invalid layer status');
+        next.layer=row.layer;
+        next.access=row.access;
+      }
+      if(Object.hasOwn(row,'purpose')){
+        if(!validId(row.purpose)||!Object.hasOwn(purposeNames,row.purpose)) throw Error('Invalid purpose');
+        next.purpose=row.purpose;
+      }
+      if(Object.hasOwn(row,'role')){
+        const keys:string[]=typeof row.role==='string'?row.role.split(','):[];
+        if(!keys.length || new Set(keys).size!==keys.length ||
+          (row.role!==unclassified && keys.some(k=>!Object.hasOwn(roles,k)||k==='pdk')))
+          throw Error('Invalid project roles');
+        next.role=keys.sort().join(',');
+      }
+      rules.set(ruleKey(next),next);
+      continue;
+    }
     if(Object.hasOwn(row,'region')){
       if(Object.keys(row).length!==2 || typeof row.region!=='string' || !/^[a-z]{2}$/.test(row.region)
         || !Object.hasOwn(row,'placeRole') || (row.placeRole!==''&&!placeRoles.includes(row.placeRole)))
@@ -112,11 +189,39 @@ export function parseRules(input: unknown): Rule[] {
   return [...rules.values()];
 }
 
+export function subscriptionVersion(rules:Rule[]) {
+  return rules.some(isProjectRule)?4:rules.some(r=>'region' in r)?3:rules.every(r=>'project' in r)?1:2;
+}
+
+export function importedRules(data:unknown) {
+  if(!data||typeof data!=='object'||!('rules' in data)||!('version' in data)||
+     typeof data.version!=='number'||![1,2,3,4].includes(data.version)) throw Error('Invalid subscription file');
+  const rules=parseRules(data.rules);
+  if(subscriptionVersion(rules)>data.version) throw Error('Unsupported selection');
+  return rules;
+}
+
 export const emptyUpdates = (): Updates => ({ added: [], corrected: [], withdrawn: [] });
+
+// A deliberate edit starts tracking new matches from this edition. It does
+// not acknowledge pending changes from the prior selection.
+export function changeRules(previous: Baseline | undefined, revision: number, items: Item[], rules: Rule[]): Baseline {
+  const next = advance(undefined, revision, items, rules);
+  if (!previous) return next;
+  const current = previous.updates;
+  const included = (id: string) => Object.hasOwn(next.seen, id);
+  for (const key of ['added', 'corrected'] as const)
+    next.updates[key] = current[key].filter(included);
+  next.updates.withdrawn = current.withdrawn;
+  const left = current.left?.filter(id => !included(id));
+  if (left?.length) next.updates.left = left;
+  return next;
+}
+
 export function advance(previous: Baseline | undefined, revision: number, items: Item[], rules: Rule[]): Baseline {
   if (previous && revision < previous.revision) throw new Error('Older edition');
   if (previous && revision === previous.revision) return previous;
-  const seen: Seen = Object.fromEntries(items.filter((item) => matches(item, rules)).map((i) => [i.id, i.hash]));
+  const seen: Seen = Object.fromEntries(matchingItems(items,rules).map((i) => [i.id, i.hash]));
   const updates = emptyUpdates();
   if (previous) {
     // A reader can skip both the location and the translation migration.
@@ -135,8 +240,15 @@ export function advance(previous: Baseline | undefined, revision: number, items:
     }
     for (const id of previous.updates.corrected)
       if (Object.hasOwn(seen, id) && !updates.corrected.includes(id)) updates.corrected.push(id);
-    for (const id of new Set([...Object.keys(previous.seen), ...previous.updates.withdrawn]))
+    // A live project can cease to match after an evidence correction. Distinguish
+    // that from withdrawal without retaining the withdrawn title or evidence.
+    const profiles=new Map(items.filter(item=>item.profile).map(item=>[item.id,item]));
+    for (const id of new Set([...Object.keys(previous.seen), ...(previous.updates.left??[]), ...previous.updates.withdrawn])) {
       if (!active.has(id)) updates.withdrawn.push(id);
+      else if(profiles.has(id) && !Object.hasOwn(seen,id) &&
+        (previous.updates.left?.includes(id) || previous.seen[id] && profiles.get(id)!.hash!==previous.seen[id]))
+        (updates.left??=[]).push(id);
+    }
   }
   return { revision, seen, updates };
 }

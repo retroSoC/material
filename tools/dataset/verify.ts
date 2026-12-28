@@ -1,3 +1,4 @@
+import {projectRows} from '../../site/src/lib/project-index';
 import { locationRows } from '../../site/src/lib/places';
 import { subjectRows } from '../../site/src/lib/subject-file';
 import { profilesFor } from '../../site/src/lib/profiles';
@@ -34,6 +35,10 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   assert(reader.manifest.files['editions/'+revision+'/relations.json'], 'Missing relationship index');
   assert.deepEqual(reader.relationshipIndex(), relations(edition.data, revision));
   assert(reader.manifest.files['editions/'+revision+'/kits.json'], 'Missing configuration index');
+  if(revision>=102){
+    assert.deepEqual(reader.projectIndex(),projectRows(edition.data));
+    assert.deepEqual(reader.questions(),reader.snapshot());
+  }
   if(revision>=95) assert.deepEqual(reader.locations(),locationRows(edition.data));
   assert.deepEqual(reader.subjects(),subjectRows(edition.data,revision,profilesFor(edition.data,profiles).byEntity));
   assert.deepEqual(reader.configurationIndex(),configurationRows(edition,profiles));

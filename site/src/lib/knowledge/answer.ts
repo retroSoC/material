@@ -1,3 +1,4 @@
+import {projectQuestion} from './project-question';
 import { foldChinese } from '../chinese-query';
 import type { Language, Milestone } from '../../../../schemas/archive';
 import type { Library } from './library';
@@ -66,7 +67,9 @@ function supports(q: string, event: Milestone, revision: number) {
   return predicates.find(([test]) => test.test(topic))?.[1] ?? false;
 }
 
-type KnowledgeResult = {
+export type KnowledgeResult = {
+  projectQuery?:string;
+  projectIds?:string[];
   status:'answered'|'qualified'|'insufficient'|'corrected';
   claims:{id:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
   note:string;
@@ -95,6 +98,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  const project=projectQuestion(db,question,lang);
+  if(project)return project;
   // Geography answers are tied to one event, never to a project-wide guess.
   const questionText=foldChinese(question).normalize('NFKC').trim().toLowerCase().replace(/[?.。]+$/u,'').trim();
   const placeQuery=questionText.match(/^(?:locations? for|location evidence for|地点证据|地点)\s+([a-z][a-z0-9-]*)$/);

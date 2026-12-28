@@ -3,6 +3,7 @@ import { setupCoverage } from './coverage';
 import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
 import { selection } from './selections';
+import { comparisonAnchor, comparisonKey, retainProjectComparison } from './project-comparison';
 import { setupLandscape, landscapeLinks, landscapeParams } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
@@ -28,7 +29,9 @@ function linkContext() {
   if (atlasLinks(lang)) return;
   if (landscapeLinks(lang)) return;
   const { searchParams, hash } = new URL(location.href);
-  if (document.querySelector('.run-index, .run-detail')) {
+  const wikiComparison = searchParams.get('from') === 'wiki' &&
+    searchParams.get('at') === comparisonAnchor && searchParams.has(comparisonKey);
+  if (document.querySelector('.run-index, .run-detail') && !wikiComparison) {
     const params = runParams(searchParams);
     const detail = document.querySelector('.run-detail');
     const original = searchParams.get('at');
@@ -62,6 +65,12 @@ function linkContext() {
     return;
   }
   if (document.querySelector('#following') && searchParams.size) {
+    // The follow preview validates the whole query, including repeated and
+    // unsupported fields. Translating the page must not loosen its criteria.
+    if ([comparisonKey, 'purpose', 'layer', 'access', 'role'].some(key => searchParams.has(key))) {
+      updateLanguageLinks(location.search, 'following');
+      return;
+    }
     const next = new URLSearchParams();
     // A malformed or repeated condition must stay invalid across translation.
     for (const [key,value] of searchParams)
@@ -71,6 +80,8 @@ function linkContext() {
     return;
   }
   const query = listParams(searchParams);
+  if (view?.dataset.section === 'wiki' || searchParams.get('from') === 'wiki')
+    retainProjectComparison(query, searchParams);
   if (view?.querySelector('.invalid-subject:not([hidden])')) {
     query.delete('project');
     query.delete('scope');
@@ -90,7 +101,7 @@ function linkContext() {
     const target = new URL(href(lang, from), location.href);
     target.search = query.toString();
     if (anchor && /^[a-z0-9-]+$/.test(anchor)) {
-      target.hash = 'entry-' + anchor;
+      target.hash = wikiComparison ? comparisonAnchor : 'entry-' + anchor;
       query.set('at', anchor);
     }
     query.set('from', from);
@@ -323,9 +334,11 @@ if (view && form) {
       : '';
     if (update) {
       const url = new URL(location.href);
+      if (view!.dataset.section === 'wiki') retainProjectComparison(params, url.searchParams);
       url.search = params.toString();
       url.hash = '';
       history.replaceState(null, '', url);
+      if (view!.dataset.section === 'wiki') window.dispatchEvent(new Event('archivechange'));
     }
     linkContext();
   }
@@ -428,15 +441,18 @@ function shareAddress() {
 
 document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) => {
   let timer: number;
+  const label = button.querySelector('span')!;
+  const original = label.textContent;
   button.addEventListener('click', async () => {
-    const label = button.querySelector('span')!;
-    const address = shareAddress();
+    const url = new URL(shareAddress());
+    if (button.hasAttribute('data-share-projects')) url.hash = comparisonAnchor;
+    const address = url.href;
     try {
       await navigator.clipboard.writeText(address);
       label.textContent = lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        label.textContent = lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link';
+        label.textContent = original;
       }, 2000);
     } catch {
       window.prompt(lang === 'zh-tw' ? '複製以下連結' : lang === 'zh' ? '复制以下链接' : 'Copy this link', address);

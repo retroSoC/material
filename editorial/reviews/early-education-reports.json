@@ -1,17 +1,17 @@
 {
   "batch": "early-education-reports",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "2761fec97bfa5bd3be97509f8b28aec88cce92e1c1470cc7ee3ad1ba099acf3f",
-    "zh": "d7bcb1117ea7fd6c9eba876ab9066e16c1b8f6a087cd4b0c5b1cb660ae62c326",
-    "en": "f9e3270bce42754981928a4a7ca278df0b0a91088b9979e445a28ef4e9e999d2",
+    "facts": "ad0ec73241add15a6bcec08cfcf63dcd82eca68ff470ad942eb3ae7a391d7d0f",
+    "zh": "e145da9c458f81c1b1d4a079f9c04b7242da520adb933630429a23936bc7de0c",
+    "en": "f3dc80c11136a0a06755df4e20ef80255c9d18055001c1f22a13e9a6f03c3f0c",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "bc5f0e7ad9926e012c5f3feab0aeee111b8e0f26c2600685ce8576fe639f4046"
+    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
+    "zh-tw": "0eeaeec974c15b84fd0d4832a1092c2d9f2fece2cb02c20b4e94a10b1cb78816"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:31.100Z",
+  "reviewedAt": "2026-12-28T15:12:02.098Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,18 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "proppy-xls",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "proppy-profile",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90a-basilisk-rtl",
       "original": true,
@@ -289,5 +301,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 3adfc5e17d37。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 92–95 · 校样 1eafff0b2d74。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
 }

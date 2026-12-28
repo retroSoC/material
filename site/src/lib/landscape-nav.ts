@@ -2,6 +2,7 @@ import {projectFilters,retainProjectFilters} from './project-facts';
 import { updateLanguageLinks } from './language-preference';
 import { bindFunctions,roleParams } from './functions';
 import { retainSelection } from './selections';
+import { comparisonAnchor, retainProjectComparison } from './project-comparison';
 import type { Language } from '../../../schemas/archive';
 import { href, nav } from './i18n';
 import { inLandscape, type LandscapeMeta } from './landscape';
@@ -16,6 +17,7 @@ export function landscapeParams(input: URLSearchParams) {
   if (input.has('pdk') && (!query.has('pdk') || input.getAll('pdk').length !== 1)) query.set('pdk','invalid');
   if (input.has('role')) query.set('role',roleParams(input));
   retainSelection(query, 'uses', input);
+  retainProjectComparison(query, input);
   return query;
 }
 
@@ -31,7 +33,7 @@ export function landscapeLinks(lang: Language) {
     const target = new URL(href(lang, 'landscape'), location.href);
     target.search = selected.toString();
     if (anchor && /^[a-z0-9-]+$/.test(anchor)) {
-      target.hash = 'project-' + anchor;
+      target.hash = anchor === comparisonAnchor ? comparisonAnchor : 'project-' + anchor;
       selected.set('at',anchor);
     }
     selected.set('from','landscape');
@@ -72,6 +74,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     if (invalid) fields.set('role','invalid');
     const params = landscapeParams(fields);
     retainSelection(params,'uses');
+    retainProjectComparison(params, new URLSearchParams(location.search));
     grid.dataset.layout = params.get('layout') ?? 'cards';
     let total = 0;
     for (const {node,meta} of rows) {

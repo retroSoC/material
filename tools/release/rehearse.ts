@@ -10,6 +10,8 @@ import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
 import { archiveSchema, languages } from '../../schemas/archive';
 import { languageTags } from '../../site/src/lib/i18n';
 import { read, digest, groups } from '../editorial/batch';
+import { openDataset } from '../dataset/reader';
+import { projectRows } from '../../site/src/lib/project-index';
 import { fileMap, fingerprint } from './bundle';
 
 // Exercise a switch and recovery without touching real approvals or a deployed site.
@@ -59,19 +61,30 @@ function expectedOutput(snapshots: typeof signed) {
 const expectedA = expectedOutput(signed);
 const expectedB = expectedOutput(retained);
 console.log('Affected batches:', affected.map(({ name }) => name).join(', '));
-const rehearsal = fixture();
+// Include the signed profile catalog alongside insights and release history.
+const rehearsal = fixture({ withHistory: true });
 const records: { name: string; revision: number; files: number; artifact: string; pages: number }[] = [];
 try {
-  cpSync('data/insights.yaml', rehearsal.path('data/insights.yaml'));
-  cpSync('editorial/history', rehearsal.path('editorial/history'), { recursive: true });
   const { out } = await materialize(rehearsal.root);
   const saved = rehearsal.path('candidate-a');
   cpSync(out, saved, { recursive: true });
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
   try {
     async function exercise(name: string, revision: number) {
+      // A preview server can retain a Windows directory handle after stop().
+      // Serve a byte-identical copy so the actual staging swap is still tested.
+      const served = rehearsal.path('browser-' + records.length);
+      cpSync(out, served, { recursive: true });
+      const artifact = fingerprint(fileMap(out));
+      assert.equal(fingerprint(fileMap(served)), artifact);
+      if (revision >= 102) {
+        const reader = openDataset(join(served, 'api/v1'), revision);
+        const archive = reader.snapshot();
+        assert.deepEqual(reader.questions(), archive);
+        assert.deepEqual(reader.projectIndex(), projectRows(archive));
+      }
       const server = await preview({
-        outDir: out,
+        outDir: served,
         server: { host: '127.0.0.1', port: 4398 },
         logLevel: 'error',
       });
@@ -117,6 +130,7 @@ try {
         }
         await page.close();
         const files = fileMap(out);
+        assert.equal(fingerprint(files), artifact);
         records.push({
           name,
           revision,

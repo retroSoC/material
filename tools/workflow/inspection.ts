@@ -214,7 +214,7 @@ export async function collect(env: NodeJS.ProcessEnv, api = readGitHub) {
 function plain(value: unknown) {
   if (typeof value !== 'string') throw new Error('Invalid text');
   const text = value.replaceAll('@playwright/test', 'Playwright');
-  if (!text.trim() || text.length > 420 ||
+  if (!/[a-z]/i.test(text) || /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text) || text.length > 420 ||
       /[\p{Cc}\p{Cf}<>@]|:\/\/|www\.|\b(?:sk-|gh[pousr]_|github_pat_)/iu.test(text)) {
     throw new Error('Invalid text');
   }
@@ -230,7 +230,7 @@ export function recommendations(raw: string) {
   for (const item of report.findings) {
     if (Object.keys(item).sort().join() !== 'area,next,observation,priority' ||
         !categories.includes(item.area) || !priorities.includes(item.priority)) throw new Error('Invalid finding');
-    lines.push(`**${item.priority} · ${item.area}**　${plain(item.observation)}`, plain(item.next));
+    lines.push(`**${item.priority} · ${item.area}** ${plain(item.observation)}`, plain(item.next));
   }
   return lines.join('\n\n');
 }
@@ -241,27 +241,27 @@ function report() {
   const { scope, ci, review, trigger, skills, toolchain, dependencies } = snapshot;
   const lines = [
     `## Material · ${scope} · ${env.GITHUB_SHA!.slice(0, 12)}`, '',
-    `主分支预览 **${ci.currentMain}**。最近 ${ci.sampled} 次检查中，${ci.passed} 次通过，` +
-      `PR 失败 ${ci.failedPRs} 次，推送失败 ${ci.failedPushes} 次，取消 ${ci.cancellations} 次。`,
-    `开放 PR 样本 ${review.sampledOpen} 个，其中 ${review.olderThan24h} 个超过 24 小时。`,
-    `检查 ${skills.sampled} 项 Skills，失效命令引用 ${skills.missingCommands} 个。未固定提交的 Action 引用 ${toolchain.unpinnedActions} 个。`,
+    `Main preview **${ci.currentMain}**. Of the last ${ci.sampled} checks, ${ci.passed} passed. ` +
+      `PR failures: ${ci.failedPRs}. Push failures: ${ci.failedPushes}. Cancellations: ${ci.cancellations}.`,
+    `Open PRs sampled: ${review.sampledOpen}. Older than 24 hours: ${review.olderThan24h}.`,
+    `Skills checked: ${skills.sampled}. Missing commands: ${skills.missingCommands}. Unpinned Actions: ${toolchain.unpinnedActions}.`,
   ];
-  if (trigger) lines.push(`[触发检查](https://github.com/${repo}/actions/runs/${trigger.run}/attempts/1) · ${trigger.stage}` +
-    (trigger.pr ? ` · PR #${trigger.pr} · ${trigger.changes.files} 个文件` : ''));
+  if (trigger) lines.push(`[Triggering check](https://github.com/${repo}/actions/runs/${trigger.run}/attempts/1) · ${trigger.stage}` +
+    (trigger.pr ? ` · PR #${trigger.pr} · ${trigger.changes.files} files` : ''));
   if (dependencies) {
-    lines.push('', '| 依赖 | 当前 | 上游 latest |', '|---|---|---|');
-    for (const item of dependencies) lines.push(`| ${item.name} | ${item.current ?? '未知'} | ${item.latest ?? '未知'} |`);
+    lines.push('', '| Dependency | Current | Latest upstream |', '|---|---|---|');
+    for (const item of dependencies) lines.push(`| ${item.name} | ${item.current ?? 'Unknown'} | ${item.latest ?? 'Unknown'} |`);
   }
-  lines.push('', '### AI 巡检建议', '');
+  lines.push('', '### AI recommendations', '');
   try {
     if (env.INSPECT_RESULT !== 'success') throw new Error('Model unavailable');
     lines.push(recommendations(env.REPORT!));
     console.log('Validated structured AI report. See the job summary.');
   } catch {
-    lines.push('未取得有效的 AI 报告。上方仅为已采集的工程指标。');
+    lines.push('No valid AI report was available. Only the collected metrics appear above.');
     process.exitCode = 1;
   }
-  lines.push('', '建议仅供参考。巡检不修改仓库，不代替必需检查或独立审查。');
+  lines.push('', 'Advisory only. Inspection is read-only. Required checks and independent reviews still apply.');
   return lines.join('\n');
 }
 

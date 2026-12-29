@@ -21,7 +21,7 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
 ---
 {(tags.length>0 || using.length>0) && <section class="profile" data-pagefind-ignore>
   <div class="tags">{tags.map(tag=><a href={href(lang,'wiki')+'?role='+tag}>{roles[tag][lang]}</a>)}</div>
-  {basis&&<a class="proof" data-function-source href={source(basis).url} rel="noopener noreferrer" target="_blank">{lang === 'zh-tw' ? '功能依據' : lang === 'zh' ? '功能依据' : 'Function evidence'} · {cite(basis)}</a>}
+  {basis&&<a class="proof" data-function-source href={source(basis).url} rel="noopener noreferrer" target="_blank">{lang === 'zh-tw' ? '功能依據' : lang === 'zh' ? '功能依据' : 'Sources for this classification'} · {cite(basis)}</a>}
   {kit && <div id="kit">
     <h2>{lang === 'zh-tw' ? '製程與適用範圍' : lang === 'zh' ? '工艺与适用范围' : 'Process and scope'}</h2>
     <dl>
@@ -47,7 +47,7 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
       <h3>{lang === 'zh-tw' ? '符合條件的投片批次' : lang === 'zh' ? '匹配的流片批次' : 'Matching runs'} · {kit.runs.length}</h3>
       <div class="tags">{kit.runs.map(r=><a data-kit-run={r.id} href={href(lang,'tapeouts/'+r.id)}>{r.name}</a>)}</div>
     </>}
-    <p>{lang === 'zh-tw' ? '工具支援、設計案例與投片批次分別查證。工具設定無法證明特定設計曾使用該工具。' : lang === 'zh' ? '工具支持、具体设计与批次分别取证。工具配置不证明某个设计采用该工具。' : 'Tool support, design use and shuttle records have separate evidence. A configuration alone cannot establish use in a design.'}</p>
+    <p>{lang === 'zh-tw' ? '工具支援、設計案例與投片批次分別查證。工具設定無法證明特定設計曾使用該工具。' : lang === 'zh' ? '工具支持、具体设计与批次分别取证。工具配置不证明某个设计采用该工具。' : 'We document tool support, use in a specific design and shuttle runs separately. A configuration file alone does not prove that a design used the tool.'}</p>
   </div>}
   {using.map(k=>{
     const tool=k.tools.find(t=>t.id===id);
@@ -66,13 +66,13 @@ const cite=(ref:string)=>source(ref).grade+' · '+source(ref).name[lang]+' ↗';
     <a href={href(lang,'tapeouts')}>{lang === 'zh-tw' ? '瀏覽和比較全部批次' : lang === 'zh' ? '浏览和比较全部批次' : 'Browse and compare all runs'} ↗</a>
   </div>}
   {own && (isTool || isDesign) && <div class="case">
-    <h3>{isDesign?(lang === 'zh-tw' ? '設計與晶片製作進度' : lang === 'zh' ? '设计与硅进展' : 'Design and silicon evidence'):(lang === 'zh-tw' ? '工具相關事件' : lang === 'zh' ? '工具相关事件' : 'Tool activity')}</h3>
+    <h3>{isDesign?(lang === 'zh-tw' ? '設計與晶片製作進度' : lang === 'zh' ? '设计与硅进展' : 'Design and chip status'):(lang === 'zh-tw' ? '工具相關事件' : lang === 'zh' ? '工具相关事件' : 'Tool activity')}</h3>
     <a href={href(lang,'events/'+own.id)}>{own.on} · {own.title[lang]} ↗</a>
   </div>}
   {direct.map(c=><div class="case">
     <h3>{c.version}</h3>
     <div class="tags">{c.edges.map(e=><a href={href(lang,'landscape')+'?uses='+e.target+'#technical-links'}>{project(e.target).name[lang]} ↗</a>)}</div>
-    <a href={href(lang,'events/'+c.event.id)}>{lang === 'zh-tw' ? '核對本版技術關係' : lang === 'zh' ? '核对本版技术关系' : 'Check this version’s technical links'} ↗</a>
+    <a href={href(lang,'events/'+c.event.id)}>{lang === 'zh-tw' ? '核對本版技術關係' : lang === 'zh' ? '核对本版技术关系' : 'Check technical links for this version'} ↗</a>
   </div>)}
 </section>}
 <style>

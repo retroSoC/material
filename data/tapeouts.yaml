@@ -19,7 +19,7 @@
       note:
         zh: 团队报告已向 MPW7 提交设计。152 是投稿项目数。
         zh-tw: "團隊表示已向 MPW7 提交設計。152 指的是投稿專案數。"
-        en: The team reported submission to MPW7. The count of 152 refers to contributed projects.
+        en: The team reported submitting the design to MPW7. The figure of 152 counts project submissions.
 
 - id: tt10
   name: TT10
@@ -34,14 +34,14 @@
       note:
         zh: retroSoC 作者表示有投稿意向，没有确认提交。
         zh-tw: "retroSoC 作者表示有意投稿，尚未確認已提交設計。"
-        en: The retroSoC author expressed interest in submitting a design, without confirming submission.
+        en: The retroSoC developer expressed interest in submitting a design but did not confirm a submission.
     - stage: cancelled
       asOf: 2026-12-26
       source: shuttle-list
       note:
         zh: 核对时批次表已标明取消，取消日未知。
         zh-tw: "查閱時批次表已標示取消，實際取消日期不詳。"
-        en: The register showed cancellation at review time. Its effective date is unknown.
+        en: The shuttle list already showed this run as cancelled at the time of review. The cancellation date is unknown.
 
 - id: ttihp27a
   name: TTIHP27a
@@ -64,7 +64,7 @@
       note:
         zh: 征集窗口和预计日期只说明日程。
         zh-tw: "徵稿期間與預計日期僅代表原訂時程。"
-        en: The call window and estimates describe a schedule only.
+        en: The submission window and estimated dates describe the planned schedule only.
 
 - id: ihp-2703
   name: IHP-2703
@@ -94,28 +94,28 @@
       note:
         zh: 设计者记载提交制造的版图包含 164 项设计，批次表记录了 165 份投稿。
         zh-tw: "設計者記載送交製造的佈局包含 164 項設計，批次表則記錄了 165 份投稿。"
-        en: The organizer reports 164 designs on the layout sent for manufacture. The register counts 165 submissions.
+        en: The designer reported 164 designs in the layout sent for fabrication. The shuttle list records 165 submissions.
     - stage: returned
       asOf: 2023-10-21
       source: tt02-bench
       note:
         zh: 上电报告确认芯片已从工厂返回，未给出精确到货日。
         zh-tw: "通電報告確認團隊已收到晶片，但未說明實際到貨日。"
-        en: The bring-up report confirms the chips were back from the factory. It does not give a precise arrival date.
+        en: The bring-up report confirms that the team received the chips from the fab but gives no exact delivery date.
     - stage: tested
       asOf: 2023-10-21
       source: tt02-bench
       note:
         zh: 团队测试了扫描链。此结论不覆盖每项用户设计。
         zh-tw: "團隊已測試掃描鏈。此結果無法證明每一項使用者設計都通過測試。"
-        en: The team tested the scan chain. This does not establish that every user design worked.
+        en: The team tested the scan chain. That test alone cannot show whether every submitted design worked.
     - stage: shipped
       asOf: 2024-01-25
       source: shuttle-list
       note:
         zh: 项目总表标记为已发货。
         zh-tw: "專案總表標記為已出貨。"
-        en: The shuttle register marks this run as shipped.
+        en: The shuttle list shows that this run shipped.
 
 - id: ci-2309
   name: "CI-2309"
@@ -138,7 +138,7 @@
       note:
         zh: 总表将 TT04 标为已发货。未确认所有参与者均已签收。
         zh-tw: "總表將 TT04 標為已出貨。未確認所有參與者均已簽收。"
-        en: The register marks TT04 as shipped. Delivery to every participant remains unconfirmed.
+        en: The shuttle list marks TT04 as shipped. It does not confirm that every participant received a chip.
 
 - id: ci-2311
   name: "CI-2311"
@@ -161,7 +161,7 @@
       note:
         zh: 总表将 TT05 标为已发货。未确认所有参与者均已签收。
         zh-tw: "總表將 TT05 標為已出貨。未確認所有參與者均已簽收。"
-        en: The register marks TT05 as shipped. Delivery to every participant remains unconfirmed.
+        en: The shuttle list marks TT05 as shipped. It does not confirm that every participant received a chip.
 
 - id: ci-2404
   name: "CI-2404"
@@ -184,7 +184,7 @@
       note:
         zh: 总表将 TT06 标为已发货。未确认所有参与者均已签收。
         zh-tw: "總表將 TT06 標為已出貨。未確認所有參與者均已簽收。"
-        en: The register marks TT06 as shipped. Delivery to every participant remains unconfirmed.
+        en: The shuttle list marks TT06 as shipped. It does not confirm that every participant received a chip.
 
 - id: ci-2406
   name: "CI-2406"
@@ -207,7 +207,7 @@
       note:
         zh: 总表将 TT07 标为已发货。未确认所有参与者均已签收。
         zh-tw: "總表將 TT07 標為已出貨。未確認所有參與者均已簽收。"
-        en: The register marks TT07 as shipped. Delivery to every participant remains unconfirmed.
+        en: The shuttle list marks TT07 as shipped. It does not confirm that every participant received a chip.
 
 - id: ci-2411
   name: "CI-2411"
@@ -231,7 +231,7 @@
       note:
         zh: 主办方报告收到 369 项设计。该数值统计投稿，未确认制成或发货。
         zh-tw: "主辦單位報告收到 369 項設計。這是投稿數，尚未確認是否已製成或出貨。"
-        en: The organizer reported 369 designs submitted. This count does not establish fabrication or shipping.
+        en: The organizer reported receiving 369 designs. That count represents submissions. Fabrication and shipping remain unconfirmed.
 
 - id: ihp-2504
   name: "IHP-2504"
@@ -254,7 +254,7 @@
       note:
         zh: TTIHP0p2 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTIHP0p2 的批次頁確認已向 IHP 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTIHP0p2 page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTIHP0p2 page confirms submission to IHP. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ttihp25a
   name: TTIHP25a
@@ -273,14 +273,14 @@
       note:
         zh: TTIHP25a 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTIHP25a 的批次頁確認已向 IHP 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTIHP25a page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTIHP25a page confirms submission to IHP. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
     - stage: fabricated
       asOf: 2026-02-26
       source: ttihp25a-packaged
       note:
         zh: Tiny Tapeout 报告该芯片已由 IHP 制造、Swissbit 封装。日期为公告日，未确认每位参与者签收。
         zh-tw: "Tiny Tapeout 表示，晶片由 IHP 製造、Swissbit 封裝。日期為公告日，尚無法確認每位參與者是否都已簽收。"
-        en: Tiny Tapeout reported that IHP had manufactured the chip and Swissbit had packaged it. The announcement does not establish delivery to every participant.
+        en: Tiny Tapeout announced that IHP had fabricated the chip and Swissbit had packaged it. The date shown is the announcement date. The announcement does not confirm that every participant received a chip.
 
 - id: ihp-2509
   name: "IHP-2509"
@@ -303,7 +303,7 @@
       note:
         zh: TTIHP25b 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTIHP25b 的批次頁確認已向 IHP 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTIHP25b page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTIHP25b page confirms submission to IHP. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ci-2509
   name: "CI-2509"
@@ -326,7 +326,7 @@
       note:
         zh: TTSKY25a 的批次页确认已向 ChipFoundry CI2509 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTSKY25a 的批次頁確認已向 ChipFoundry CI2509 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTSKY25a page confirms submission to ChipFoundry CI2509. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTSKY25a page confirms submission to ChipFoundry CI2509. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ci-2511
   name: "CI-2511"
@@ -351,7 +351,7 @@
       note:
         zh: Tiny Tapeout 公告确认版图已送往 ChipFoundry。该日期为公告日，未指明交接的具体时间。
         zh-tw: "Tiny Tapeout 的公告確認佈局已送交 ChipFoundry。日期為公告日，實際交接時間不詳。"
-        en: Tiny Tapeout announced that the layout was on its way to ChipFoundry. The publication date bounds the handoff without dating it precisely.
+        en: Tiny Tapeout announced that it had sent the layout to ChipFoundry. The date shown is the announcement date. The exact handoff date is unknown.
     - stage: returned
       asOf: 2026-12-04
       source: uoft-simproc
@@ -359,7 +359,7 @@
       note:
         zh: 多伦多大学 ASIC 团队报告已收到装有 SimProc 芯片的演示板。此处只确认该项目样品，日期为报道日，实际到达日未知。
         zh-tw: "多倫多大學 ASIC 團隊表示已收到裝有 SimProc 晶片的展示板。此處僅確認該專案收到樣品，日期為報導日，實際到貨日不詳。"
-        en: The UofT ASIC team reported receiving a demo board with its SimProc chip. This confirms one project sample by the report date. The exact arrival date is unknown.
+        en: The UofT ASIC team reported receiving a demo board with its SimProc chip. This confirms delivery of one project sample by the report date. The exact arrival date is unknown.
 
 - id: ws-2512
   name: "WS-2512"
@@ -382,7 +382,7 @@
       note:
         zh: TTGF0p2 的批次页确认已向 wafer.space 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTGF0p2 的批次頁確認已向 wafer.space 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTGF0p2 page confirms submission to wafer.space. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTGF0p2 page confirms submission to wafer.space. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ihp-2603
   name: "IHP-2603"
@@ -405,7 +405,7 @@
       note:
         zh: TTIHP26a 的批次页确认已向 IHP 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTIHP26a 的批次頁確認已向 IHP 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTIHP26a page confirms submission to IHP. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTIHP26a page confirms submission to IHP. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ci-2605
   name: "CI-2605"
@@ -428,7 +428,7 @@
       note:
         zh: TTSKY26a 的批次页确认已向 ChipFoundry CI2605 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTSKY26a 的批次頁確認已向 ChipFoundry CI2605 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTSKY26a page confirms submission to ChipFoundry CI2605. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTSKY26a page confirms submission to ChipFoundry CI2605. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ttsky26b
   progress:
@@ -438,7 +438,7 @@
       note:
         zh: TTSKY26b 的正式提交包 tapeout-ci2605 含 caravel_26057a3e.oas，对应提交 4596666d90。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTSKY26b 的正式送件版本 tapeout-ci2605 包含 caravel_26057a3e.oas，對應提交版本 4596666d90。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTSKY26b released caravel_26057a3e.oas under tapeout-ci2605 at 4596666d90. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTSKY26b submission package includes caravel_26057a3e.oas in release tapeout-ci2605 at commit 4596666d90. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTSKY26b
   parent: ci-2605
   status: submitted
@@ -475,7 +475,7 @@
       note:
         zh: Tiny Tapeout 发布 T26A 版图并交给 wafer.space。日期来自该子批次的送制记录，母批次晶圆进度另计。
         zh-tw: "Tiny Tapeout 釋出 T26A 佈局並交給 wafer.space。日期來自該子批次的送交製造的記錄，母批次晶圓進度另計。"
-        en: Tiny Tapeout released the T26A layout and handed it to wafer.space. The date refers to this die. Wafer-level milestones belong to the host run.
+        en: Tiny Tapeout released the T26A layout and handed it to wafer.space. The date shown is for this layout handoff. The host run tracks progress on the wafer separately.
 
 - id: ttgf26b
   name: TTGF26b
@@ -496,7 +496,7 @@
       note:
         zh: Tiny Tapeout 发布 T26B 版图并交给 wafer.space。日期来自该子批次的送制记录，母批次晶圆进度另计。
         zh-tw: "Tiny Tapeout 釋出 T26B 佈局並交給 wafer.space。日期來自該子批次的送交製造的記錄，母批次晶圓進度另計。"
-        en: Tiny Tapeout released the T26B layout and handed it to wafer.space. The date refers to this die. Wafer-level milestones belong to the host run.
+        en: Tiny Tapeout released the T26B layout and handed it to wafer.space. The date shown is for this layout handoff. The host run tracks progress on the wafer separately.
 
 - id: ttgf0p3
   name: TTGF0p3
@@ -514,7 +514,7 @@
       note:
         zh: TTGF0p3 的批次页确认已向 wafer.space 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。
         zh-tw: "TTGF0p3 的批次頁確認已向 wafer.space 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。"
-        en: The TTGF0p3 page confirms submission to wafer.space. The date marks the source check. The page does not establish the exact handoff date or confirm silicon return.
+        en: The TTGF0p3 page confirms submission to wafer.space. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.
 
 - id: ci-2609
   name: "CI-2609"
@@ -529,7 +529,7 @@
       note:
         zh: TTSKY26c 的正式提交包 tapeout-ci2609 含 caravel_2609b730.oas，对应提交 f897359b71。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTSKY26c 的正式送件版本 tapeout-ci2609 包含 caravel_2609b730.oas，對應提交版本 f897359b71。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTSKY26c released caravel_2609b730.oas under tapeout-ci2609 at f897359b71. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTSKY26c submission package includes caravel_2609b730.oas in release tapeout-ci2609 at commit f897359b71. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTSKY26c
   parent: ci-2609
   status: submitted
@@ -555,7 +555,7 @@
       note:
         zh: Tiny Tapeout 在公告中确认向 IHP-2609 提交了 123 项设计。日期为公告日，预计交付时间不计作回片。
         zh-tw: Tiny Tapeout 在公告中確認已向 IHP-2609 提交 123 項設計。日期為公告日，預計交付時間不列為晶片交付紀錄。
-        en: Tiny Tapeout reported submitting 123 designs to IHP-2609. The date is the announcement date. Delivery estimates do not establish receipt.
+        en: Tiny Tapeout announced that it had submitted 123 designs to IHP-2609. The date shown is the announcement date. A delivery estimate does not confirm that the chips arrived.
   name: TTIHP26b
   parent: ihp-2609
   status: submitted
@@ -582,7 +582,7 @@
       note:
         zh: TTSKY26d 的正式提交包 tapeout-ci2612 含 caravel_26129506.oas，对应提交 7fc57f7a7f。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTSKY26d 的正式送件版本 tapeout-ci2612 包含 caravel_26129506.oas，對應提交版本 7fc57f7a7f。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTSKY26d released caravel_26129506.oas under tapeout-ci2612 at 7fc57f7a7f. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTSKY26d submission package includes caravel_26129506.oas in release tapeout-ci2612 at commit 7fc57f7a7f. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTSKY26d
   parent: ci-2612
   status: submitted
@@ -603,7 +603,7 @@
       note:
         zh: TTSKY26e 的正式提交包 tapeout-ci2612 含 caravel_26127c29.oas，对应提交 51d1d025dd。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTSKY26e 的正式送件版本 tapeout-ci2612 包含 caravel_26127c29.oas，對應提交版本 51d1d025dd。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTSKY26e released caravel_26127c29.oas under tapeout-ci2612 at 51d1d025dd. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTSKY26e submission package includes caravel_26127c29.oas in release tapeout-ci2612 at commit 51d1d025dd. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTSKY26e
   parent: ci-2612
   status: submitted
@@ -629,7 +629,7 @@
       note:
         zh: TTGF26c 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 47f594a4a8。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTGF26c 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 47f594a4a8。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTGF26c released foundry_submission.zip under tapeout-ws2612 at 47f594a4a8. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTGF26c submission package includes foundry_submission.zip in release tapeout-ws2612 at commit 47f594a4a8. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTGF26c
   parent: ws-run-3
   status: submitted
@@ -650,7 +650,7 @@
       note:
         zh: TTGF26d 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 2d47593c4d。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTGF26d 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 2d47593c4d。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTGF26d released foundry_submission.zip under tapeout-ws2612 at 2d47593c4d. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTGF26d submission package includes foundry_submission.zip in release tapeout-ws2612 at commit 2d47593c4d. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTGF26d
   parent: ws-run-3
   status: submitted
@@ -671,7 +671,7 @@
       note:
         zh: TTGF26e 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 7fc2b2c506。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTGF26e 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 7fc2b2c506。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTGF26e released foundry_submission.zip under tapeout-ws2612 at 7fc2b2c506. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTGF26e submission package includes foundry_submission.zip in release tapeout-ws2612 at commit 7fc2b2c506. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTGF26e
   parent: ws-run-3
   status: submitted
@@ -692,7 +692,7 @@
       note:
         zh: TTGF26f 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 bb828d471c。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTGF26f 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 bb828d471c。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTGF26f released foundry_submission.zip under tapeout-ws2612 at bb828d471c. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTGF26f submission package includes foundry_submission.zip in release tapeout-ws2612 at commit bb828d471c. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTGF26f
   parent: ws-run-3
   status: submitted
@@ -713,7 +713,7 @@
       note:
         zh: TTBOAT26 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 9b018340ac。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTBOAT26 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 9b018340ac。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTBOAT26 released foundry_submission.zip under tapeout-ws2612 at 9b018340ac. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTBOAT26 submission package includes foundry_submission.zip in release tapeout-ws2612 at commit 9b018340ac. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTBOAT26
   parent: ws-run-3
   status: submitted
@@ -734,7 +734,7 @@
       note:
         zh: TTGF26g 的正式提交包 tapeout-ws2612 含 foundry_submission.zip，对应提交 6e130ec22e。日期为发行日（UTC），工厂签收和制造进度待核。
         zh-tw: TTGF26g 的正式送件版本 tapeout-ws2612 包含 foundry_submission.zip，對應提交版本 6e130ec22e。日期為發布日（UTC），晶圓廠收件與製造進度待核。
-        en: TTGF26g released foundry_submission.zip under tapeout-ws2612 at 6e130ec22e. The date records publication in UTC. Foundry receipt and fabrication remain unconfirmed.
+        en: The TTGF26g submission package includes foundry_submission.zip in release tapeout-ws2612 at commit 6e130ec22e. The date shown is the release date in UTC. The sources do not confirm that the foundry received the files or fabricated the chip.
   name: TTGF26g
   parent: ws-run-3
   status: submitted
@@ -769,14 +769,14 @@
       note:
         zh: 100 项新投稿与 149 项复用设计分别统计，截止日有分歧。
         zh-tw: "100 項新投稿與 149 項沿用的設計分開統計。各來源記載的截止日不一致。"
-        en: The report distinguishes 100 new submissions from 149 reused designs. Sources differ on the closing day.
+        en: The report lists 100 new submissions and 149 reused designs separately. Sources disagree on the submission deadline.
     - stage: shipped
       asOf: 2024-03-28
       source: shuttle-list
       note:
         zh: 总表记录已发货，不能据此逐项推定测试通过。
         zh-tw: "總表已註明出貨，不能據此推定每項設計都已通過測試。"
-        en: Shipment is recorded. Individual verification results remain unknown.
+        en: The shuttle list confirms shipment but gives no test results for individual designs.
 
 - id: ci-2409
   name: "CI-2409"
@@ -799,7 +799,7 @@
       note:
         zh: 总表将 TT08 标为已发货。未确认所有参与者均已签收。
         zh-tw: "總表將 TT08 標為已出貨。未確認所有參與者均已簽收。"
-        en: The register marks TT08 as shipped. Delivery to every participant remains unconfirmed.
+        en: The shuttle list marks TT08 as shipped. It does not confirm that every participant received a chip.
 
 - id: ecos-55-first
   name: ECOS · ICsprout 55 nm (1)
@@ -816,18 +816,18 @@
       note:
         zh: ECOS 回顾首轮 GDSII 交付，日期精确到月。
         zh-tw: "ECOS 回顧首輪 GDSII 交付情形，日期只記到月份。"
-        en: ECOS dates the first layout submission to January.
+        en: ECOS reported submitting the first GDSII layout in January. The report gives no specific day.
     - stage: fabricated
       asOf: 2026-07
       source: ecos-results
       note:
         zh: 团队报告 7 月中旬已有封装后的芯片。具体制造日未公布。
         zh-tw: "團隊表示，7 月中旬已有封裝完成的晶片，實際製造日尚未公布。"
-        en: The team reported packaged chips by mid-July. The fabrication date is not specified.
+        en: The team reported having packaged chips by mid-July. It did not specify when the chips were fabricated.
     - stage: tested
       asOf: 2026-09-22
       source: ecos-results
       note:
         zh: 板级测试中，C2 和 C3 的 UART1 与 I2C 出现异常。
         zh-tw: "板級測試中，C2 和 C3 的 UART1 與 I2C 出現異常。"
-        en: Board tests identified UART1 and I2C anomalies on C2 and C3.
+        en: Board-level tests revealed anomalies on the UART1 and I2C interfaces of C2 and C3.

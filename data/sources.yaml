@@ -16,7 +16,7 @@
   lines: ["40", "57", "60", "91", "143", "147", "148", "149", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179"]
 
 - id: xiangshan-docs
-  name: { zh: 香山官方文档 · 第一代流片记录, "zh-tw":"香山官方文件 · 第一代投片記錄", en: XiangShan documentation · First-generation silicon }
+  name: { zh: 香山官方文档 · 第一代流片记录, "zh-tw":"香山官方文件 · 第一代投片記錄", en: XiangShan documentation · First-generation processor tapeout }
   author: XiangShan
   url: https://docs.xiangshan.cc/zh-cn/latest/tapeout/
   grade: S
@@ -133,7 +133,7 @@
   lines: ['33', '377-379']
 
 - id: ieda-preprint
-  name: { zh: iEDA 开源物理实现工具及程序库, "zh-tw":"iEDA 開源實體實作工具及程式庫", en: iEDA physical implementation toolkit and library }
+  name: { zh: iEDA 开源物理实现工具及程序库, "zh-tw":"iEDA 開源實體實作工具及程式庫", en: iEDA open-source tools and libraries for physical implementation }
   author: Xingquan Li et al.
   url: https://arxiv.org/abs/2308.01857
   published: '2023-08-03'
@@ -1558,7 +1558,7 @@
   lines: ["1919-1921"]
 
 - id: uoft-simproc
-  name: {"zh":"SimProc 芯片回片","zh-tw":"SimProc 晶片送回", "en":"SimProc silicon returns"}
+  name: {"zh":"SimProc 芯片回片","zh-tw":"SimProc 晶片送回", "en":"SimProc team receives its chips"}
   author: "UofT ASIC"
   url: "https://uoftasic.com/blog/simproc-silicon-back/"
   published: "2026-12-04"
@@ -3421,7 +3421,7 @@
   lines: ["282-284"]
 
 - id: openroad-ucsd-post
-  name: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","zh-tw":"OpenROAD 介紹加州大學聖地牙哥分校收到的捐贈", "en":"OpenROAD reports a gift to UC San Diego"}
+  name: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","zh-tw":"OpenROAD 介紹加州大學聖地牙哥分校收到的捐贈", "en":"OpenROAD reports a donation to UC San Diego"}
   author: "@OpenROAD_EDA"
   url: "https://x.com/OpenROAD_EDA/status/1196423316199944192"
   published: "2019-11-18"
@@ -4092,7 +4092,7 @@
   lines: ["338-340"]
 
 - id: strive-session-plan-post
-  name: {"zh":"Dial-Up 预告 striVe 系列芯片报告","zh-tw":"Dial-Up 預告 striVe 系列晶片報告", "en":"Dial-Up previews a talk on the striVe family"}
+  name: {"zh":"Dial-Up 预告 striVe 系列芯片报告","zh-tw":"Dial-Up 預告 striVe 系列晶片報告", "en":"Dial-Up previews a talk on the striVe chip family"}
   author: "@FossiFoundation"
   url: "https://x.com/FossiFoundation/status/1296903613361655809"
   published: "2020-08-22"
@@ -4244,7 +4244,7 @@
   lines: ["1189-1191"]
 
 - id: springer-layout
-  name: {"zh":"自动化模拟版图专著电子版","zh-tw":"自動化類比佈局專著電子版", "en":"Electronic edition of From Code to Chip"}
+  name: {"zh":"自动化模拟版图专著电子版","zh-tw":"自動化類比佈局專著電子版", "en":"From Code to Chip · E-book on automated analog layout"}
   author: "Springer"
   url: "https://link.springer.com/book/10.1007/978-3-031-68562-0"
   published: "2025-01-10"
@@ -4395,7 +4395,7 @@
   lines: ["931-933"]
 
 - id: sawtooth-dac-view-post
-  name: {"zh":"Matt Venn 标出锯齿波发生器与数模转换器的位置","zh-tw":"Matt Venn 標出鋸齒波發生器與數位類比轉換器的位置", "en":"Matt Venn locates a sawtooth generator and DAC"}
+  name: {"zh":"Matt Venn 标出锯齿波发生器与数模转换器的位置","zh-tw":"Matt Venn 標出鋸齒波發生器與數位類比轉換器的位置", "en":"Matt Venn points out a sawtooth generator and a DAC"}
   author: "@matthewvenn"
   url: "https://x.com/matthewvenn/status/1862474055032406124"
   published: "2024-11-29"
@@ -4701,7 +4701,7 @@
   lines: ["446-448"]
 
 - id: mpw-2021-july-post
-  name: {"zh":"OpenROAD 报告 SKY130 计划流片接近 100 次","zh-tw":"OpenROAD 報告 SKY130 計畫投片接近 100 次", "en":"OpenROAD reports nearly 100 SKY130 tapeouts"}
+  name: {"zh":"OpenROAD 报告 SKY130 计划流片接近 100 次","zh-tw":"OpenROAD 報告 SKY130 計畫投片接近 100 次", "en":"OpenROAD reports nearly 100 tapeouts in the SKY130 program"}
   author: "@OpenROAD_EDA"
   url: "https://x.com/OpenROAD_EDA/status/1418631276634857474"
   published: "2021-07-24"
@@ -6162,7 +6162,7 @@
   lines: ["1433-1435"]
 
 - id: shenzhen-meetup-post
-  name: {"zh":"ECOS 回顾深圳开放芯片聚会","zh-tw":"ECOS 回顧深圳開放晶片聚會", "en":"ECOS looks back on the Shenzhen meetup"}
+  name: {"zh":"ECOS 回顾深圳开放芯片聚会","zh-tw":"ECOS 回顧深圳開放晶片聚會", "en":"ECOS looks back on the Shenzhen open silicon meetup"}
   author: "@openecos"
   url: "https://x.com/openecos/status/2130562526501028017"
   published: "2026-12-09"
@@ -6789,7 +6789,7 @@
   name:
     zh: TT02 回片后的上电和扫描链测试
     zh-tw: "TT02 收到晶片後的通電與掃描鏈測試"
-    en: TT02 bring-up and scan-chain checks
+    en: TT02 power-up and scan-chain tests after chip delivery
   author: Tiny Tapeout
   url: https://tinytapeout.com/news/tt02-silicon-bringup/
   grade: S
@@ -8608,7 +8608,7 @@
   consulted: "2026-12-28"
 
 - id: r83b-yosys
-  name: {"zh":"YosysHQ 维护的开源项目及维也纳登记资料","zh-tw":"YosysHQ 維護的開源專案及維也納登記資料", "en":"YosysHQ maintained projects and Vienna registration"}
+  name: {"zh":"YosysHQ 维护的开源项目及维也纳登记资料","zh-tw":"YosysHQ 維護的開源專案及維也納登記資料", "en":"Open-source projects maintained by YosysHQ and its registration in Vienna"}
   url: "https://www.yosyshq.com/open-source"
   author: "YosysHQ"
   grade: "S"

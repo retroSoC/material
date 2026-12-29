@@ -26,7 +26,7 @@ export const kinds = {
   opening: { zh: '开放投稿', 'zh-tw':'開放投稿', en: 'Opened' },
   deadline: { zh: '截止投稿', 'zh-tw':'投稿截止', en: 'Closed' },
   tapeout: { zh: '流片', 'zh-tw':'投片', en: 'Tapeout' },
-  return: { zh: '回片', 'zh-tw':'收到晶片', en: 'Silicon' },
+  return: { zh: '回片', 'zh-tw':'收到晶片', en: 'Chips received' },
   launch: { zh: '启动', 'zh-tw':'啟動', en: 'Launch' },
   release: { zh: '发布', 'zh-tw':'釋出', en: 'Release' },
   results: { zh: '成果', 'zh-tw':'成果', en: 'Results' },
@@ -80,7 +80,7 @@ export const topicNames = {
   architecture: { zh: '指令集与架构', 'zh-tw':'指令集與架構', en: 'Architecture' },
   processor: { zh: '处理器与 SoC', 'zh-tw':'處理器與 SoC', en: 'Processors & SoCs' },
   eda: { zh: '设计工具', 'zh-tw':'設計工具', en: 'Design tools' },
-  pdk: { zh: '工艺与 PDK', 'zh-tw':'製程與 PDK', en: 'Process & PDK' },
+  pdk: { zh: '工艺与 PDK', 'zh-tw':'製程與 PDK', en: 'Processes & PDKs' },
   fabrication: { zh: '流片与制造', 'zh-tw':'投片與製造', en: 'Fabrication' },
   education: { zh: '教育', 'zh-tw':'教育', en: 'Education' },
   community: { zh: '社区', 'zh-tw':'社群', en: 'Community' },
@@ -96,7 +96,7 @@ export const layerNames = {
   rtl: { zh: '设计源码 RTL', 'zh-tw':'設計原始碼 RTL', en: 'RTL source' },
   verification: { zh: '验证环境', 'zh-tw':'驗證環境', en: 'Verification' },
   tools: { zh: '设计工具链', 'zh-tw':'設計工具鏈', en: 'Toolchain' },
-  pdk: { zh: '工艺套件 PDK', 'zh-tw':'製程套件 PDK', en: 'Process kit' },
+  pdk: { zh: '工艺套件 PDK', 'zh-tw':'製程套件 PDK', en: 'Process design kit' },
   gds: { zh: '版图 GDS', 'zh-tw':'佈局 GDS', en: 'GDS layout' },
 };
 export const accessNames = {

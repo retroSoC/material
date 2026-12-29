@@ -73,5 +73,5 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
 <dl class="edition-strip" data-pagefind-ignore>
   {latest && <div><dt>{lang === 'zh-tw' ? '最近報導日' : lang === 'zh' ? '最近报道日' : 'Latest report'}</dt><dd><time datetime={latest}>{latest}</time></dd></div>}
   <div><dt>{lang === 'zh-tw' ? '簽核資料版本' : lang === 'zh' ? '签核数据版本' : 'Approved edition'}</dt><dd>{publicRevision?'v'+publicRevision:(lang === 'zh-tw' ? '本地預覽' : lang === 'zh' ? '本地预览' : 'Local preview')}</dd></div>
-  {insights.length>0 && <div><dt>{lang === 'zh-tw' ? '精選專題截止日' : lang === 'zh' ? '精选专题截止日' : 'Featured insight through'}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
+  {insights.length>0 && <div><dt>{lang === 'zh-tw' ? '精選專題截止日' : lang === 'zh' ? '精选专题截止日' : 'Featured coverage through'}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
 </dl>

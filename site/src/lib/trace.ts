@@ -58,7 +58,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
           const code=repository.name+' @ '+repository.revision;
           row.versions.push(code);
           row.notes.push((lang === 'zh-tw' ? '儲存庫快照 · ' : lang === 'zh' ? '仓库快照 · ' : 'Repository snapshot · ')+code+' · '+repository.source);
-          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的晶片製作進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Separate silicon scope · ')+version+' · '+silicon.source);
+          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的晶片製作進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Chip status tracked separately · ')+version+' · '+silicon.source);
         }
       }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);

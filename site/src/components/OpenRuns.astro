@@ -13,7 +13,7 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
     const call=run.call!;
     const ref=source(call.source);
     return <article class="run-call" data-open={call.opens} data-deadline={call.deadline}>
-      <div class="call-status"><span class="led"></span><span data-window>{zh?'官方日程':'Listed window'}</span>{!expanded && <span>{archive.tapeouts.find(t=>t.id===run.parent)?.name ?? run.process}</span>}</div>
+      <div class="call-status"><span class="led"></span><span data-window>{zh?'官方日程':'Official schedule'}</span>{!expanded && <span>{archive.tapeouts.find(t=>t.id===run.parent)?.name ?? run.process}</span>}</div>
       <h3><a href={href(lang,'tapeouts/'+run.id)}>{run.name} <Icon name="external" size={17}/></a></h3>
       {expanded && <div class="call-process">{[archive.tapeouts.find(t=>t.id===run.parent)?.name,run.process].filter(Boolean).join('　/　')}</div>}
       <p>{expanded ? <span>{lang === 'zh-tw' ? '徵稿期間' : lang === 'zh' ? '征集窗口' : 'Submission window'}</span> : <Icon name="calendar" size={16}/>}{expanded && <><time datetime={call.opens}>{call.opens}</time> <b aria-hidden="true">→</b></>}{!expanded && (zh?'投稿截止':'Deadline')} <time datetime={call.deadline} aria-label={formatDate(call.deadline,lang)}>{call.deadline}</time></p>
@@ -36,7 +36,7 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
       for(const row of panel.querySelectorAll<HTMLElement>('.run-call')){
         const state=windowState(row.dataset.open!,row.dataset.deadline!,today);
         row.hidden=state==='closed';
-        row.querySelector('[data-window]')!.textContent=state==='open'?(lang === 'zh-tw' ? '投稿期內' : lang === 'zh' ? '投稿期内' : 'Open for submissions'):state==='upcoming'?(lang === 'zh-tw' ? '即將開放' : lang === 'zh' ? '即将开放' : 'Upcoming'):(lang === 'zh-tw' ? '截止日 · 請核對時間' : lang === 'zh' ? '截止日 · 请核对时间' : 'Deadline day · Check time');
+        row.querySelector('[data-window]')!.textContent=state==='open'?(lang === 'zh-tw' ? '投稿期內' : lang === 'zh' ? '投稿期内' : 'Open for submissions'):state==='upcoming'?(lang === 'zh-tw' ? '即將開放' : lang === 'zh' ? '即将开放' : 'Upcoming'):(lang === 'zh-tw' ? '截止日 · 請核對時間' : lang === 'zh' ? '截止日 · 请核对时间' : 'Deadline today · Check time');
       }
       panel.querySelector<HTMLElement>('.quiet')!.hidden=!!panel.querySelector('.run-call:not([hidden])');
     }

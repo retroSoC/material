@@ -94,7 +94,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const result = (status: 'answered' | 'insufficient' | 'qualified' | 'corrected',
     claims: Claim[], note = '', candidates = claims.map((c) => c.id)) =>
     ({ status, claims, note, candidates: candidates.slice(0, 3) });
-  const unsure = (claims: Claim[] = []) => result('insufficient', claims, lang === 'zh-tw' ? '現有證據不足以回答這個問題。請提供專案、批次或事件 ID 和具體要查的事實。' : lang === 'zh' ? '现有证据不足以回答这个问题。请提供项目、批次或事件 ID 和具体要查的事实。' : 'Insufficient evidence. Specify a project, run or event ID and the fact to check.');
+  const unsure = (claims: Claim[] = []) => result('insufficient', claims, lang === 'zh-tw' ? '現有證據不足以回答這個問題。請提供專案、批次或事件 ID 和具體要查的事實。' : lang === 'zh' ? '现有证据不足以回答这个问题。请提供项目、批次或事件 ID 和具体要查的事实。' : 'The available sources don’t answer that question. Try a project name, run or event ID and specify what you want to check.');
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
@@ -188,7 +188,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     if (!rows.length) return unsure();
     const claims=rows.map(k=>({id:k.id,revision,evidence:k.evidence,
       text:[k.process,k.variants,k.scope,...k.tools.map(t=>t.detail)].join(' · ')}));
-    return {...result('qualified',claims,lang === 'zh-tw' ? '以下為本版收錄的製程與工具設定。可一併安裝或設定工具，不代表特定設計實際使用過該工具。' : lang === 'zh' ? '以下为本版收录的工艺与工具配置。联装或配置说明不能证明具体设计使用了该工具。' : 'These are documented configurations. An installation option or setting does not establish use in a particular design.'),
+    return {...result('qualified',claims,lang === 'zh-tw' ? '以下為本版收錄的製程與工具設定。可一併安裝或設定工具，不代表特定設計實際使用過該工具。' : lang === 'zh' ? '以下为本版收录的工艺与工具配置。联装或配置说明不能证明具体设计使用了该工具。' : 'These configurations are documented. An installation option or setting alone does not show that a design used the tool.'),
       configuration:true};
   }
   // Project aliases can also name distinct chips made by one team.
@@ -293,7 +293,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     const known = db.data.events.filter((e) => db.locations(e).length>0).length;
     return { ...unsure(), coverage: { revision, known, total: db.data.events.length,
       path: 'api/v1/editions/' + revision + '/archive.json',
-      scope: lang === 'zh-tw' ? '僅統計有地區證據的事件，機構所在地不能代替活動地點。' : lang === 'zh' ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' : 'Only events with documented regions. Institution locations do not establish venues.' } };
+      scope: lang === 'zh-tw' ? '僅統計有地區證據的事件，機構所在地不能代替活動地點。' : lang === 'zh' ? '仅统计有地区证据的事件，机构所在地不能代替活动地点。' : 'Only events with documented locations are included. An institution’s address may differ from the venue.' } };
   }
   if (run && /多少|how many|项目数|project count/.test(q)) {
     // Only a single run's submission total is measured. Reject requests about
@@ -341,7 +341,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     const fact = claim(shuttle.id, (zh ? '截至 ' : 'By ') + step.asOf + ' · ' + step.note[lang]);
     fact.evidence = fact.evidence.filter((s) => s.id === step.source);
     if (/具体|精确|确切|exact|what day/.test(q)) return unsure([fact]);
-    return result('qualified', [fact], lang === 'zh-tw' ? '依現有證據，最遲在這個時間點已達到該階段。' : lang === 'zh' ? '这是证据时间上界。' : 'This is an evidence cutoff.');
+    return result('qualified', [fact], lang === 'zh-tw' ? '依現有證據，最遲在這個時間點已達到該階段。' : lang === 'zh' ? '这是证据时间上界。' : 'The project reached this stage by the date shown, possibly earlier.');
   }
   if (run && db.runs.get(run)?.status === 'cancelled') {
     if (!/取消|cancel|状态|status|提交|投稿|流片|回片|submit|tape.?out/.test(q)) return unsure();
@@ -439,7 +439,7 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
       .sort((a, b) => a.on.localeCompare(b.on) || a.id.localeCompare(b.id));
     if (items.length < 2) return unsure();
     return result('answered', items.slice(0, 10).map(eventClaim),
-      lang === 'zh-tw' ? '按起始日期排列，同一時間精度內不推斷先後。顯示前 10 項。' : lang === 'zh' ? '按起始日期排列，同一时间精度内不推断先后。显示前 10 项。' : 'By start date. No order is inferred within the same precision. First 10 entries.');
+      lang === 'zh-tw' ? '按起始日期排列，同一時間精度內不推斷先後。顯示前 10 項。' : lang === 'zh' ? '按起始日期排列，同一时间精度内不推断先后。显示前 10 项。' : 'The first 10 events are sorted by start date. Where the dates are too imprecise, the order is unknown.');
   }
   if (ranked[1]?.score === best.score) return unsure();
   const exact = normalize(e.id) === q;

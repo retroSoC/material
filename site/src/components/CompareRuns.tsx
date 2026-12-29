@@ -77,8 +77,8 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
     </div>
     <div role="status">
       {duplicate && <p>{lang === 'zh-tw' ? '重複批次只計一次。' : lang === 'zh' ? '重复批次只计一次。' : 'Duplicate runs count once.'}</p>}
-      {unavailable && <p>{lang === 'zh-tw' ? '已跳過無效或本版不再收錄的批次。' : lang === 'zh' ? '已跳过无效或本版不再收录的批次。' : 'Invalid or unavailable runs in this edition were skipped.'}</p>}
-      {excess && <p>{lang === 'zh-tw' ? '僅顯示前 3 個有效批次。' : lang === 'zh' ? '仅显示前 3 个有效批次。' : 'Only the first three available runs are shown.'}</p>}
+      {unavailable && <p>{lang === 'zh-tw' ? '已跳過無效或本版不再收錄的批次。' : lang === 'zh' ? '已跳过无效或本版不再收录的批次。' : 'We skipped runs that are invalid or unavailable in this edition.'}</p>}
+      {excess && <p>{lang === 'zh-tw' ? '僅顯示前 3 個有效批次。' : lang === 'zh' ? '仅显示前 3 个有效批次。' : 'Only the first three eligible runs appear here.'}</p>}
       {ids.length===1 && <p>{lang === 'zh-tw' ? '再選一個批次即可比較。' : lang === 'zh' ? '再选一个批次即可对比。' : 'Select another run to compare.'}</p>}
       {ids.length>=2 && <p className="compare-total">{lang === 'zh-tw' ? '投稿合計' : lang === 'zh' ? '投稿合计' : 'Total submissions'} <strong>{submissions ?? unknown}</strong></p>}
     </div>
@@ -116,8 +116,8 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       </dl>
       </div>
       <div className="compare-explanation">
-        <b>{lang === 'zh-tw' ? '統計方式' : lang === 'zh' ? '统计口径' : 'Counting rules'}</b> {zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Measured runs only ('+measured+'). Hosts add no submissions.'}
-        <p>{lang === 'zh-tw' ? '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證，投稿不代表已製造。' : lang === 'zh' ? '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。' : 'Stage dates are evidence cutoffs. Unlisted stages are unconfirmed. Submission alone does not establish fabrication.'}</p>
+        <b>{lang === 'zh-tw' ? '統計方式' : lang === 'zh' ? '统计口径' : 'Counting rules'}</b> {zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Runs with submission counts: '+measured+'. Host shuttles are excluded to avoid double counting.'}
+        <p>{lang === 'zh-tw' ? '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證，投稿不代表已製造。' : lang === 'zh' ? '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。' : 'The sources confirm that each milestone was reached by the date shown. Other stages remain unconfirmed. Submission alone does not confirm fabrication.'}</p>
       </div>
       <div className="compare-notes">
       <dl data-size={ids.length}>
@@ -125,13 +125,13 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
           metric ? metric.sources.map(cite) : run.status==='submitted'?unknown:na)}
         {field('process-notes',lang === 'zh-tw' ? '製程依據' : lang === 'zh' ? '工艺依据' : 'Process sources',({run})=>
           run.processSource ? cite(run.processSource) : run.process ? (lang === 'zh-tw' ? '未單列製程出處' : lang === 'zh' ? '未单列工艺出处' : 'No separate process citation') : run.status==='host'?na:unknown)}
-        {field('window',lang === 'zh-tw' ? '徵稿期間' : lang === 'zh' ? '征集窗口' : 'Call window',({run,window})=>run.call ? <>
+        {field('window',lang === 'zh-tw' ? '徵稿期間' : lang === 'zh' ? '征集窗口' : 'Submission window',({run,window})=>run.call ? <>
           {run.call.opens} – {run.call.deadline}
           <small>{lang === 'zh-tw' ? '核對日期 ' : lang === 'zh' ? '核对日期 ' : 'Checked '}{run.call.asOf}</small>{cite(run.call.source)}
         </> : window.length ? window.map(e=><a key={e.id} href={href(lang,'events/'+e.id)}>
           {e.kind==='opening'?(lang === 'zh-tw' ? '開放 ' : lang === 'zh' ? '开放 ' : 'Opens '):(zh?'截止 ':'Deadline ')}{e.on} ↗
         </a>) : run.status==='host' ? na : unknown)}
-        {field('stages',lang === 'zh-tw' ? '階段與限定' : lang === 'zh' ? '阶段与限定' : 'Stages & limits',({run})=>run.progress?.map(step=>
+        {field('stages',lang === 'zh-tw' ? '階段與限定' : lang === 'zh' ? '阶段与限定' : 'Milestones and caveats',({run})=>run.progress?.map(step=>
           <div className="step" key={step.stage+step.asOf+step.source}>
             <strong>{stages[step.stage]}</strong> · {zh?'截至 ':'By '}{step.asOf}
             <p>{step.note[lang]}</p>{cite(step.source)}

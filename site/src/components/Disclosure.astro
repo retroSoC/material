@@ -26,7 +26,7 @@ const definitions=layers.map(key=>{
   const claim=evidence?.layers.find(c=>c.layer===key);
   return {name:layerNames[key][lang],value:claim?accessNames[claim.access][lang]:review?.notApplicable?.includes(key)?accessOptions.na[lang]:undefined,ref:claim?.source??(review?.notApplicable?.includes(key)?review.source:undefined)};
 });
-definitions.push({name:lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
+definitions.push({name:lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Chip status',value:evidence?.silicon && stageNames[evidence.silicon.stage][lang],ref:evidence?.silicon?.source});
 definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 ---
 <section class="disclosure">
@@ -65,11 +65,11 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
       </dd>
     </div>)}
   </dl>
-  {repo&&evidence?.silicon&&<p>{lang === 'zh-tw' ? '儲存庫快照與晶片製作進度分別核對。單憑程式碼或佈局無法證明晶片已完成實測。' : lang === 'zh' ? '仓库快照与硅进度分别核对。仅凭代码或版图无法证明芯片已完成实测。' : 'The code snapshot is separate from the silicon record. Code or layout files alone do not establish that a chip has been tested.'}</p>}
-  {repo&&<p>{lang === 'zh-tw' ? '開放層以所引檔案為限。儲存庫的聲明不代表整顆晶片的授權範圍，也無法單獨證明維護者身分。' : lang === 'zh' ? '开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。' : 'The layer assessment covers the cited files. Repository terms alone do not establish chip-wide rights or maintainer roles.'}</p>}
+  {repo&&evidence?.silicon&&<p>{lang === 'zh-tw' ? '儲存庫快照與晶片製作進度分別核對。單憑程式碼或佈局無法證明晶片已完成實測。' : lang === 'zh' ? '仓库快照与硅进度分别核对。仅凭代码或版图无法证明芯片已完成实测。' : 'The repository snapshot and the chip record are separate. Code or layout files alone cannot show whether anyone has tested the chip.'}</p>}
+  {repo&&<p>{lang === 'zh-tw' ? '開放層以所引檔案為限。儲存庫的聲明不代表整顆晶片的授權範圍，也無法單獨證明維護者身分。' : lang === 'zh' ? '开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。' : 'The assessment applies only to the files cited. A repository license alone cannot tell you who maintains the project or which rights apply to the entire chip.'}</p>}
   {datedEvidence.map(s=>
     <p class="layer-proof">{lang === 'zh-tw' ? '依據日期' : lang === 'zh' ? '依据日期' : 'Evidence date'} · <a href={s.url}>{s.published} · {s.name[lang]} ↗</a></p>)}
-  <p>{lang === 'zh-tw' ? '僅列出所引資料能證明的範圍。未說明的專案仍需核實。' : lang === 'zh' ? '仅列出所引资料能证明的范围。未说明的项目仍需核实。' : 'Each assessment applies to the cited version. Missing evidence leaves a field unclassified.'}</p>
+  <p>{lang === 'zh-tw' ? '僅列出所引資料能證明的範圍。未說明的專案仍需核實。' : lang === 'zh' ? '仅列出所引资料能证明的范围。未说明的项目仍需核实。' : 'Each assessment covers the version cited. Fields without supporting evidence remain unclassified.'}</p>
 </section>
 
 <style>

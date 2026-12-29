@@ -1,3 +1,3 @@
-The chip includes a digital HyperRAM controller, USB 1.1 and VGA. The paper describes converting SystemVerilog to Verilog, synthesizing with Yosys and using OpenROAD for placement and routing.
+The chip includes an all-digital HyperRAM controller and USB 1.1 and VGA interfaces. The paper describes how the team converted SystemVerilog to Verilog, ran synthesis with Yosys and used OpenROAD for placement and routing.
 
-Iguana was the working name. The repository still uses iguana_chip for the top-level design. This entry covers the 2024 design and tapeout report. Subsequent bring-up results require separate evidence.
+The project’s early codename was Iguana. The repository still uses iguana_chip as the top-level design name. The 2024 report covers design and tapeout. Later power-on tests require separate evidence.

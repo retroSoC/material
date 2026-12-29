@@ -42,8 +42,8 @@ const periods=timeline && years.length ? Array.from({length:end-start+1},(_,i)=>
 }):[];
 const peak=Math.max(1,...periods.map(row=>row.total));
 const descriptions={
-  timeline:lang === 'zh-tw' ? '按事件發生時間瀏覽，保留原始資料的日期精度。' : lang === 'zh' ? '按事件发生时间浏览，保留原始资料的日期精度。' : 'Browse by event date, with only the precision supported by the sources.',
-  news:lang === 'zh-tw' ? '按原文發布日期排列，未標明日期的報導列在最後。' : lang === 'zh' ? '按原文发布日期排列，未标明日期的报道列在最后。' : 'Sorted by date, with undated reports last.',
+  timeline:lang === 'zh-tw' ? '按事件發生時間瀏覽，保留原始資料的日期精度。' : lang === 'zh' ? '按事件发生时间浏览，保留原始资料的日期精度。' : 'Browse events by date. Some sources give only a month or year.',
+  news:lang === 'zh-tw' ? '按原文發布日期排列，未標明日期的報導列在最後。' : lang === 'zh' ? '按原文发布日期排列，未标明日期的报道列在最后。' : 'Reports appear in order of publication, with undated reports last.',
   wiki:lang === 'zh-tw' ? '查閱專案、人物、組織和技術，追溯事件與資料。' : lang === 'zh' ? '查阅项目、人物、组织和技术，追溯事件与资料。' : 'Follow the connections between projects, people, organizations and technologies.',
 };
 ---
@@ -82,7 +82,7 @@ const descriptions={
       <h1>{timeline?<><span class="regular-title">{title}</span><span class="tracks-title">{lang === 'zh-tw' ? '多軌時間軸' : lang === 'zh' ? '多轨时间线' : 'Timeline by topic'}</span></>:title}</h1>
       <p data-list-summary>{descriptions[section]}</p>
       {timeline&&<p class="track-description">{lang === 'zh-tw' ? '選擇交叉格檢視事件，同一事件可出現在多個主題中。' : lang === 'zh' ? '选择交叉格查看事件，同一事件可出现在多个主题中。' : 'Select a cell to review events. An event can appear in more than one topic.'}</p>}
-      {news&&<p data-group-summary hidden>{lang === 'zh-tw' ? '按事件日期排列，組內最新報導在前。跨事件報導只計一次。' : lang === 'zh' ? '按事件日期排列，组内最新报道在前。跨事件报道只计一次。' : 'Sorted by event date, newest reports first in each group. Each report counts once.'}</p>}
+      {news&&<p data-group-summary hidden>{lang === 'zh-tw' ? '按事件日期排列，組內最新報導在前。跨事件報導只計一次。' : lang === 'zh' ? '按事件日期排列，组内最新报道在前。跨事件报道只计一次。' : 'Reports are grouped by event date, with the latest report first in each group. Each report counts once.'}</p>}
     </div>
     <div class="view-control interactive">
     {timeline && <fieldset class="view-switch track-mode">
@@ -125,7 +125,7 @@ const descriptions={
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
     {news && <fieldset class="date-basis">
-      <legend class="sr-only">{lang === 'zh-tw' ? '年份依據' : lang === 'zh' ? '年份依据' : 'Year basis'}</legend>
+      <legend class="sr-only">{lang === 'zh-tw' ? '年份依據' : lang === 'zh' ? '年份依据' : 'Filter years by'}</legend>
       <label><input type="radio" name="yearBasis" value="published" checked/><span>{lang === 'zh-tw' ? '按報導年' : lang === 'zh' ? '按报道年' : 'Publication year'}</span></label>
       <label><input type="radio" name="yearBasis" value="event"/><span>{zh?'按事件年':'Event year'}</span></label>
       </fieldset>
@@ -184,13 +184,13 @@ const descriptions={
       <a class="follow-scope" href={href(lang,'resources')}>{lang === 'zh-tw' ? '只追蹤該條目和關係' : lang === 'zh' ? '只关注该对象和关系' : 'Follow just this entry and role'} →</a>
       <a class="subject-wiki" href={href(lang,'wiki')}>{lang === 'zh-tw' ? '檢視百科' : lang === 'zh' ? '查看百科' : 'Open entry'} ↗</a>
     </div>}
-    {!wiki&&<p role="alert" class="invalid-subject" hidden>{lang === 'zh-tw' ? '條目已撤回或篩選條件互相衝突。請重新選擇條目或清除篩選條件。' : lang === 'zh' ? '对象已撤回或条件冲突。请重新选择对象或清空筛选。' : 'Entry unavailable or conflicting filters. Choose an entry again or reset.'}</p>}
+    {!wiki&&<p role="alert" class="invalid-subject" hidden>{lang === 'zh-tw' ? '條目已撤回或篩選條件互相衝突。請重新選擇條目或清除篩選條件。' : lang === 'zh' ? '对象已撤回或条件冲突。请重新选择对象或清空筛选。' : 'This entry is unavailable or conflicts with another filter. Choose a different entry or reset the filters.'}</p>}
     </div>
     <dialog id="filter-dialog" class="reader-dialog" aria-labelledby="filter-title">
       <header><h2 id="filter-title">{zh?(lang === 'zh-tw' ? '篩選' : '筛选')+nav[section][lang]:'Filter '+nav[section][lang].toLowerCase()}</h2>
         <button type="button" data-finish aria-label={lang === 'zh-tw' ? '關閉' : lang === 'zh' ? '关闭' : 'Close'}><Icon name="close" size={22}/></button></header>
     {wiki && <fieldset class="role-options" data-pagefind-ignore>
-      <legend>{lang === 'zh-tw' ? '按功能篩選 · 同時符合所選項' : lang === 'zh' ? '按功能筛选 · 同时符合所选项' : 'Functions · match all selected'}</legend>
+      <legend>{lang === 'zh-tw' ? '按功能篩選 · 同時符合所選項' : lang === 'zh' ? '按功能筛选 · 同时符合所选项' : 'Functions · match all'}</legend>
       <label><input type="checkbox" name="role" value="unclassified"/><span>{lang === 'zh-tw' ? '尚未分類' : lang === 'zh' ? '尚未分类' : 'Unclassified'}</span></label>
       {roleKeys.map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
@@ -204,7 +204,7 @@ const descriptions={
     <div class="results-status">
       <span aria-live="polite" data-count></span>
       <button type="reset" class="reset" hidden><Icon name="close" size={13}/>{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清空筛选' : 'Reset filters'}</button>
-      {!wiki && <label class="order"><span class="sr-only">{zh?'排序':'Order'}</span>
+      {!wiki && <label class="order"><span class="sr-only">{zh?'排序':'Sort by'}</span>
         <select name="order"><option value="">{zh?'最新在前':'Newest first'}</option><option value="oldest">{zh?'最早在前':'Oldest first'}</option></select>
       </label>}
     </div>
@@ -295,7 +295,7 @@ const descriptions={
     <div class="group-count" hidden>
       <span class="folio">{lang === 'zh-tw' ? '多篇報導' : lang === 'zh' ? '多篇报道' : 'Multiple reports'}</span>
       <b></b>{lang === 'zh-tw' ? '個事件' : lang === 'zh' ? '个事件' : ' events'}
-      <p>{lang === 'zh-tw' ? '每個事件至少有兩篇報導。跨事件的報導只計一次。' : lang === 'zh' ? '每个事件均有两篇或以上报道。跨事件的报道只计一次。' : 'Each has two or more reports. The report total counts each story once.'}</p>
+      <p>{lang === 'zh-tw' ? '每個事件至少有兩篇報導。跨事件的報導只計一次。' : lang === 'zh' ? '每个事件均有两篇或以上报道。跨事件的报道只计一次。' : 'Each event has at least two reports. A report that covers several events counts only once in the total.'}</p>
     </div>
     {insights.length>0 && <a class="issue-pick" href={href(lang,'insights/'+insights[0].id)}>
       <Wafer {lang} compact/><span class="folio">{lang === 'zh-tw' ? '專題精選' : lang === 'zh' ? '专题精选' : 'Insight'}</span>{insights[0].title[lang]}

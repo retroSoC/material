@@ -40,8 +40,8 @@ const fields = [
     <div>
       <div class="folio">Open Silicon / {lang === 'zh-tw' ? '製造與投片' : lang === 'zh' ? '制造与流片' : 'Fabrication'}</div>
       <h1><span>{lang === 'zh-tw' ? '投片批次' : lang === 'zh' ? '流片批次' : 'Shuttle runs'}</span><span>{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'}</span></h1>
-      <p class="compare-intro">{lang === 'zh-tw' ? '投稿數僅反映收件情形。送交製造、收到晶片與實測各有獨立的佐證。' : lang === 'zh' ? '投稿只反映征集结果。送制、回片和测试各有独立证据。' : 'Submission totals describe entries. Check manufacturing, delivery and testing separately.'}</p>
-      <p>{lang === 'zh-tw' ? '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。' : lang === 'zh' ? '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。' : 'Trace submission windows, processes and host shuttles back to the original evidence.'}</p>
+      <p class="compare-intro">{lang === 'zh-tw' ? '投稿數僅反映收件情形。送交製造、收到晶片與實測各有獨立的佐證。' : lang === 'zh' ? '投稿只反映征集结果。送制、回片和测试各有独立证据。' : 'Submission totals count entries. Fabrication, delivery and testing each require separate evidence.'}</p>
+      <p>{lang === 'zh-tw' ? '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。' : lang === 'zh' ? '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。' : 'Check the sources for submission dates, fabrication processes and host shuttles.'}</p>
     </div>
     <a href="#compare" class="interactive outline">{lang === 'zh-tw' ? '批次比較' : lang === 'zh' ? '批次对比' : 'Compare runs'} <Icon name="arrow"/></a>
   </header>
@@ -70,7 +70,7 @@ const fields = [
   </form>
   <div class="run-result">
     <span aria-live="polite" data-run-count>{zh?'共 '+rows.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):rows.length+' records'}</span>
-    <span>{zh?'按最近批次日期排序':'Latest run dates first'}</span>
+    <span>{zh?'按最近批次日期排序':'Most recent runs first'}</span>
   </div>
   <div class="run-list">
     <div class="run-grid run-cols" aria-hidden="true">
@@ -105,5 +105,5 @@ const fields = [
         <div><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
   <p class="count-note">{zh?(lang === 'zh-tw' ? '投稿總數按有紀錄的 ' : '投稿总数按有记录的 ')+totals.measured+(lang === 'zh-tw' ? ' 個批次彙總。母批次不重複計數，已提交不代表已製成。' : ' 个批次汇总。母批次不重复计数，已提交不代表已制成。'):
-    'Submissions across '+totals.measured+' measured runs. Hosts add no extra submissions. Submission does not confirm fabrication.'}</p>
+    'Runs with recorded submission counts: '+totals.measured+'. Host shuttles are excluded to avoid double counting. Submission does not confirm fabrication.'}</p>
 </div>

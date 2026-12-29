@@ -23,7 +23,7 @@ const datasets=[
   <header class="page-heading" id="feeds"><div>
     <span class="folio">Open Silicon / {published?'v'+publicRevision:lang === 'zh-tw' ? '預覽' : lang === 'zh' ? '预览' : 'Preview'}</span>
     <h1>{lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'}</h1>
-    <p>{lang === 'zh-tw' ? '選擇追蹤的內容，或下載保留原始出處的三語資料。' : lang === 'zh' ? '选择关注的内容，或下载保留原始出处的三语数据。' : 'Follow a topic or download trilingual records with their sources.'}</p>
+    <p>{lang === 'zh-tw' ? '選擇追蹤的內容，或下載保留原始出處的三語資料。' : lang === 'zh' ? '选择关注的内容，或下载保留原始出处的三语数据。' : 'Follow a topic or download records in all three languages, including their sources.'}</p>
   </div><a class="outline" href="#following">{lang === 'zh-tw' ? '我的追蹤' : lang === 'zh' ? '我的关注' : 'Following'} <Icon name="arrow"/></a></header>
   <div class="resources-grid">
     <section>
@@ -52,7 +52,7 @@ const datasets=[
     </a>
     <section class="dataset-panel">
       <h2>{lang === 'zh-tw' ? '三語資料集' : lang === 'zh' ? '三语数据集' : 'Trilingual datasets'}</h2>
-      <p>{published ? (lang === 'zh-tw' ? '三語版本共用 ID，保留更新時間和出處。' : lang === 'zh' ? '三语版本共用 ID，保留更新时间和出处。' : 'All three languages share IDs, update times and provenance.') :
+      <p>{published ? (lang === 'zh-tw' ? '三語版本共用 ID，保留更新時間和出處。' : lang === 'zh' ? '三语版本共用 ID，保留更新时间和出处。' : 'Records share the same IDs, timestamps and sources across all three languages.') :
         (lang === 'zh-tw' ? '目前為編輯預覽，訂閱和下載將在簽核發布後開放。' : lang === 'zh' ? '当前为编辑预览，订阅和下载将在签核发布后开放。' : 'Editorial preview. Feeds and downloads become available after approval and publication.')}</p>
       <ul>
         {datasets.map(set=><li>

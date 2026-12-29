@@ -34,7 +34,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
     <span class="case-count">{cases.length} {lang === 'zh-tw' ? '個案例' : lang === 'zh' ? '个案例' : 'cases'}　/　{byTarget.size} {lang === 'zh-tw' ? '個目標' : lang === 'zh' ? '个目标' : 'targets'}</span>
   </div>
   <p role="status" data-match></p>
-  <a data-follow-uses href={href(lang,'resources')} hidden>{lang === 'zh-tw' ? '預覽追蹤這個技術交集' : lang === 'zh' ? '预览关注这个技术交集' : 'Preview a subscription to this intersection'} →</a>
+  <a data-follow-uses href={href(lang,'resources')} hidden>{lang === 'zh-tw' ? '預覽追蹤這個技術交集' : lang === 'zh' ? '预览关注这个技术交集' : 'Preview updates for this combination'} →</a>
   <div class="networks">
     <header>
       <h2>{lang === 'zh-tw' ? '技術關係圖' : lang === 'zh' ? '技术关系图' : 'Technology map'}</h2>
@@ -138,7 +138,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
         (lang === 'zh-tw' ? '部分目標無效或本版已無相關證據，請重新選擇。' : lang === 'zh' ? '部分目标无效或本版已无相关证据，请重新选择。' : 'Invalid target or evidence unavailable in this edition. Choose again.') :
         results.length ? (zh?'匹配 '+results.length+(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):results.length+(results.length===1?' matching case':' matching cases')) :
-        (lang === 'zh-tw' ? '本版沒有證據顯示這些技術同時用於同一案例的同一版本。' : lang === 'zh' ? '本版没有同一案例、同一版本的组合证据。' : 'No single case and version documents this combination in this edition.');
+        (lang === 'zh-tw' ? '本版沒有證據顯示這些技術同時用於同一案例的同一版本。' : lang === 'zh' ? '本版没有同一案例、同一版本的组合证据。' : 'No single case documents this combination in the same version of a design.');
       if (filtered && !unavailable) map!.querySelector('[data-match]')!.append(' · '+buttons.filter(b=>ids.includes(b.dataset.uses!)).map(b=>b.dataset.name).join(' + '));
       for (const item of cases) {
         item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;

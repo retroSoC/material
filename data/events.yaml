@@ -6,25 +6,25 @@
   entity: xiangshan
   topics: [architecture, processor]
   milestone: true
-  title: { zh: 第一代香山处理器雁栖湖交付流片, "zh-tw":"第一代香山處理器雁棲湖投片", en: XiangShan tapes out Yanqihu }
+  title: { zh: 第一代香山处理器雁栖湖交付流片, "zh-tw":"第一代香山處理器雁棲湖投片", en: "XiangShan team tapes out its first processor, Yanqihu" }
   summary:
     zh: 香山团队与微核芯、鹏城实验室合作，将第一代处理器设计交付制造。
     zh-tw: "香山團隊與微核芯、鵬城實驗室合作，將第一代處理器設計交付製造。"
-    en: The XiangShan team worked with VCORE and Peng Cheng Laboratory to send the first-generation design for fabrication.
+    en: The XiangShan team worked with VCORE and Peng Cheng Laboratory to submit the first-generation processor design for fabrication.
   sources: [xiangshan-docs]
 
 - id: yanqihu-return
-  placeReview: {"status":"insufficient","note":{"zh":"记录确认回片月份，未说明谁在何处签收。","zh-tw":"記錄確認收到晶片的月份，未說明誰在何處簽收。", "en":"The account dates the return but does not locate the recipient."},"source":"xiangshan-docs"}
+  placeReview: {"status":"insufficient","note":{"zh":"记录确认回片月份，未说明谁在何处签收。","zh-tw":"記錄確認收到晶片的月份，未說明誰在何處簽收。", "en":"The report gives the month the chips arrived but does not say who received them or where."},"source":"xiangshan-docs"}
   on: '2022-01'
   kind: return
   entity: xiangshan
   topics: [architecture, processor]
   milestone: true
-  title: { zh: 香山雁栖湖首批芯片回片, "zh-tw":"香山雁棲湖首批晶片送回", en: First Yanqihu chips return }
+  title: { zh: 香山雁栖湖首批芯片回片, "zh-tw":"香山雁棲湖首批晶片送回", en: XiangShan team receives the first Yanqihu chips }
   summary:
     zh: 团队收到首代处理器芯片。项目文档还记录了芯片运行 Debian 的验证结果。
     zh-tw: "團隊收到首代處理器晶片。專案文件還記錄了晶片執行 Debian 的驗證結果。"
-    en: The team received its first-generation chips. The project documentation also reports a successful Debian boot.
+    en: The team received the first-generation chips. The project documentation also reports that the processor booted Debian successfully.
   sources: [xiangshan-docs]
 
 - id: tt01-opens
@@ -40,11 +40,11 @@
   summary:
     zh: 参与者可以通过云端工具完成数字设计，无需先在本地安装整套芯片设计软件。
     zh-tw: "參與者可以透過雲端工具完成數位設計，無需先在本機安裝整套晶片設計軟體。"
-    en: Participants could design digital circuits in the cloud without first installing a local chip design toolchain.
+    en: Participants could design digital circuits in the cloud without installing a full chip design toolchain on their computers.
   sources: [tt01-report, shuttle-list]
 
 - id: tt01-closes
-  placeReview: {"status":"located","note":{"zh":"TT01 经美国 Efabless 参加 MPW7。152 份投稿不按机构所在地拆分。","zh-tw":"TT01 經美國 Efabless 參加 MPW7。152 份投稿不按機構所在地拆分。", "en":"TT01 joined MPW7 via US-based Efabless. The 152 submissions have no breakdown by institutional location."},"source":"tt01-report"}
+  placeReview: {"status":"located","note":{"zh":"TT01 经美国 Efabless 参加 MPW7。152 份投稿不按机构所在地拆分。","zh-tw":"TT01 經美國 Efabless 參加 MPW7。152 份投稿不按機構所在地拆分。", "en":"TT01 joined MPW7 through US-based Efabless. The sources do not break down the 152 submissions by the locations of the participating institutions."},"source":"tt01-report"}
   location: "geo-tt01-closes-us"
   on: '2022-09-01'
   kind: deadline
@@ -55,17 +55,17 @@
   summary:
     zh: 首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。
     zh-tw: "首批投稿截止後，團隊整合收到的設計，交由 Efabless 參與 Google MPW7 共乘批次。"
-    en: The submission window closed. The team assembled the designs for the Google MPW7 shuttle through Efabless.
+    en: "After submissions closed, the team combined the designs and sent them to Efabless for the Google MPW7 shuttle."
   sources: [tt01-report, shuttle-list]
 
 - id: retrosoc-plan
   title:
     zh: retroSoC 计划向 TT10 提交精简版设计
-    en: A compact retroSoC design proposed for TT10
+    en: Developer proposes a compact retroSoC design for TT10
     zh-tw: retroSoC 計畫向 TT10 提交精簡版設計
   summary:
     zh: Yuchi Miao 在收到 TT07 开发板后提到了这个计划。原帖说明了设计意向，未确认已提交设计或完成流片。
-    en: Yuchi Miao described the plan after receiving a TT07 board. The post establishes intent, without confirming a submission or tapeout.
+    en: "Yuchi Miao described the plan after receiving a TT07 board. The post confirms an intention to submit a design, but neither submission nor tapeout is confirmed."
     zh-tw: Yuchi Miao 在收到 TT07 開發板後提到了這個計畫。原始貼文說明了設計意向，未確認已提交設計或完成投片。
   kind: plan
   topics:
@@ -81,7 +81,7 @@
     status: insufficient
     note:
       zh: 向 TT10 投稿只是个人计划，收到 TT07 开发板不能定位该计划。
-      en: The TT10 proposal was personal. Receiving a TT07 board does not locate that proposal.
+      en: The TT10 proposal came from an individual. Receiving a TT07 board does not tell us where the author made the proposal.
       zh-tw: 向 TT10 投稿只是個人計畫，收到 TT07 開發板不能定位該計畫。
     source: tt10-post
   designLinks:
@@ -93,17 +93,17 @@
       name:
         zh: retroSoC 精简版投稿意向
         zh-tw: retroSoC 精簡版投稿意向
-        en: Proposed reduced retroSoC design
+        en: Proposal for a smaller retroSoC design
       note:
         zh: 作者于 2025 年 2 月 13 日提到投稿意向。TT10 后来取消，具体取消日期不详，未确认该设计已提交。
         zh-tw: 作者於 2025 年 2 月 13 日提到投稿意向。TT10 後來取消，確切取消日期不詳，尚未確認該設計已提交。
-        en: The author described a possible submission on February 13, 2025. TT10 was later cancelled. The cancellation date and any actual submission remain unconfirmed.
+        en: "On February 13, 2025, the developer proposed submitting a design to TT10. The run was later cancelled. The exact cancellation date is unknown, and the sources do not confirm that the developer submitted the design."
       sources:
         - tt10-post
         - shuttle-list
 
 - id: opencores-start
-  placeReview: {"status":"insufficient","note":{"zh":"创办人的后续学校署名不能确定社区的创办地点。","zh-tw":"創辦人的後續學校署名不能確定社群的創辦地點。", "en":"A later student affiliation does not locate the founding of OpenCores."},"source":"fossi-retrospective"}
+  placeReview: {"status":"insufficient","note":{"zh":"创办人的后续学校署名不能确定社区的创办地点。","zh-tw":"創辦人的後續學校署名不能確定社群的創辦地點。", "en":"A later university affiliation does not tell us where OpenCores was founded."},"source":"fossi-retrospective"}
   on: '1999'
   kind: launch
   entity: opencores
@@ -113,7 +113,7 @@
   summary:
     zh: Damjan Lampret 开始探索如何让设计者共享硬件模块，减少重复开发。现有回顾只将这段历史定位到年份。
     zh-tw: "Damjan Lampret 開始探索如何讓設計者共享硬體模組，減少重複開發。現有回顧只將這段歷史定位到年份。"
-    en: Damjan Lampret began exploring ways for hardware designers to share modules and avoid duplicating work. The retrospective dates these beginnings to the year.
+    en: Damjan Lampret began exploring ways for hardware designers to share modules and avoid duplicating work. The retrospective gives only the year.
   sources: [fossi-retrospective]
 
 - id: leon-model
@@ -151,7 +151,7 @@
   topics: [education, processor]
   milestone: true
   location: ucas-cn
-  title: { zh: 一生一芯教学计划启动, "zh-tw":"一生一芯教學計畫啟動", en: One Student One Chip begins }
+  title: { zh: 一生一芯教学计划启动, "zh-tw":"一生一芯教學計畫啟動", en: One Student One Chip teaching program begins }
   summary:
     zh: 中国科学院大学与中科院计算所联合启动教学流片实践，把课堂教学和芯片设计项目联系起来。
     zh-tw: "中國科學院大學與中科院計算所聯合啟動教學投片實作，將課堂教學與晶片設計專案結合。"
@@ -218,7 +218,7 @@
 - id: ecos-first-results
   title:
     zh: ECOS 公布首轮 55 nm 芯片测试结果
-    en: ECOS shares results from its first 55 nm run
+    en: ECOS publishes chip test results from its first 55 nm run
     zh-tw: ECOS 公布首輪 55 nm 晶片測試結果
   summary:
     zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
@@ -264,7 +264,7 @@
       note:
         zh: ECOS 2026 年 9 月 22 日的首轮报告将 C1 对应到 SoC3。C1 通过了报告列出的板级测试，测试日期未单列。
         zh-tw: ECOS 2026 年 9 月 22 日的首輪報告將 C1 對應至 SoC3。C1 通過報告列出的板級測試，未另列測試日期。
-        en: The September 22, 2026 report identifies C1 as SoC3 and confirms that it passed the listed board tests. The test date is unspecified.
+        en: "The ECOS report of September 22, 2026 identifies C1 as SoC3. The chip passed the board-level tests listed in the report. The report gives no test date."
       sources:
         - ecos-results
     - id: ysyx-8-c2
@@ -280,7 +280,7 @@
       note:
         zh: 2026 年 9 月 22 日发布的首轮报告将 C2 对应到 SoC1。板级测试发现 UART1 和 I²C 异常，其余所列项目通过。
         zh-tw: 2026 年 9 月 22 日發布的首輪報告將 C2 對應至 SoC1。板級測試發現 UART1 與 I²C 異常，其餘列出的項目均通過。
-        en: The report dated September 22, 2026, identifies C2 as SoC1. Board tests found UART1 and I²C anomalies. The other listed checks passed.
+        en: "The September 22, 2026 report identifies C2 as SoC1. Board-level tests revealed anomalies on UART1 and I²C. The chip passed the other tests listed."
       sources:
         - ecos-results
     - id: ysyx-8-c3
@@ -296,7 +296,7 @@
       note:
         zh: 2026 年 9 月 22 日的报告记录了 YSYX-8-C3（SoC2）的 UART1 和 I²C 异常。同一报告另列社区设计 ECOS C3（SoC4）。
         zh-tw: 2026 年 9 月 22 日的報告記載 YSYX-8-C3（SoC2）的 UART1 與 I²C 異常。同一報告另列社群設計 ECOS C3（SoC4）。
-        en: The report dated September 22, 2026, records UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately.
+        en: "The September 22, 2026 report notes UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately."
       sources:
         - ecos-results
 
@@ -415,7 +415,7 @@
   sources: [verilator-origins]
 
 - id: verilator-package
-  placeReview: {"status":"insufficient","note":{"zh":"SystemC 打包版本的记录未注明发布地。","zh-tw":"SystemC 打包版本的記錄未註明釋出地。", "en":"The SystemC packaging history does not locate the release."},"source":"verilator-origins"}
+  placeReview: {"status":"insufficient","note":{"zh":"SystemC 打包版本的记录未注明发布地。","zh-tw":"SystemC 打包版本的記錄未註明釋出地。", "en":"The SystemC package history does not say where the software was released."},"source":"verilator-origins"}
   on: '2001'
   kind: release
   entity: verilator
@@ -456,7 +456,7 @@
   sources: [qflow-versions]
 
 - id: cocotb-commit
-  placeReview: {"status":"insufficient","note":{"zh":"首次公开提交的日期不能确定开发者所在地。","zh-tw":"首次公開提交的日期不能確定開發者所在地。", "en":"The first public commit does not locate the developer."},"source":"cocotb-ten"}
+  placeReview: {"status":"insufficient","note":{"zh":"首次公开提交的日期不能确定开发者所在地。","zh-tw":"首次公開提交的日期不能確定開發者所在地。", "en":"The first public commit does not say where the developer was based."},"source":"cocotb-ten"}
   on: '2013-06-12'
   kind: launch
   entity: cocotb
@@ -524,7 +524,7 @@
     status: insufficient
     note:
       zh: OpenSTA 变更日志未给出发布地点。
-      en: The OpenSTA changelog does not locate the release.
+      en: The OpenSTA changelog does not say where the release took place.
       zh-tw: OpenSTA 變更紀錄未說明釋出地點。
     source: opensta-changes
   related:
@@ -551,7 +551,7 @@
   sources: ["ngspice-log", "ngspice-pre"]
 
 - id: ghdl-start
-  placeReview: {"status":"insufficient","note":{"zh":"目录和版权署名都没有说明 GHDL 的开发地点。","zh-tw":"目錄和版權署名都沒有說明 GHDL 的開發地點。", "en":"Neither the catalog nor the credit locates GHDL development."},"source":"ghdl-index"}
+  placeReview: {"status":"insufficient","note":{"zh":"目录和版权署名都没有说明 GHDL 的开发地点。","zh-tw":"目錄和版權署名都沒有說明 GHDL 的開發地點。", "en":"Neither the catalog nor the copyright notice specifies where GHDL was developed."},"source":"ghdl-index"}
   on: "2002"
   kind: launch
   entity: ghdl
@@ -635,7 +635,7 @@
   entity: "surelog"
   topics: ["eda", "community"]
   related: ["yosys"]
-  title: {"zh":"Google 介绍开源 SystemVerilog 工具的移交进展","zh-tw":"Google 介紹開源 SystemVerilog 工具的移交進展", "en":"Google outlines the transfer of SystemVerilog tools"}
+  title: {"zh":"Google 介绍开源 SystemVerilog 工具的移交进展","zh-tw":"Google 介紹開源 SystemVerilog 工具的移交進展", "en":"Google outlines the transfer of open-source SystemVerilog tools"}
   summary:
     zh: "Google 的开源博客介绍了 Surelog 和 UHDM 移交 CHIPS Alliance 的进展，以及这些工具与 Yosys 等项目的集成。"
     zh-tw: "Google 的開源部落格介紹了 Surelog 和 UHDM 移交 CHIPS Alliance 的進展，以及這些工具與 Yosys 等專案的整合。"
@@ -868,7 +868,7 @@
   summary:
     zh: "Leo Moser 在 12 月 10 日的帖子中确认已经收到芯片。实际送达日未单独给出，回片日期保留到月。"
     zh-tw: "Leo Moser 在 12 月 10 日的貼文中確認已收到晶片。由於未說明實際送達日，收到晶片的時間只記到月份。"
-    en: "Leo Moser confirmed receipt in a December 10 post. The exact delivery date was unspecified, so the event retains month precision."
+    en: "In a December 10 post, Leo Moser confirmed that the chip had arrived. He did not give a delivery date, so the archive records only the month."
   sources: ["greyhound-post"]
 
 - id: signoff-analysis
@@ -939,7 +939,7 @@
     status: located
     note:
       zh: 合作方格芯当时的总部在美国纽约州，不能据此定位晶圆厂。
-      en: Partner GlobalFoundries had its headquarters in New York. This does not locate a fab.
+      en: "At the time, project partner GlobalFoundries was headquartered in New York. The location of the fab is unknown."
       zh-tw: 合作方格芯當時的總部在美國紐約州，不能據此定位晶圓廠。
     source: gf180-announcement
   contributions:
@@ -1137,7 +1137,7 @@
       note:
         zh: 2025 年 2 月 9 日发布的接收演示中，Wulff 的转换器对 TT07 混频器的输出采样。测试记录限于这套组合。
         zh-tw: 2025 年 2 月 9 日發布的接收示範中，Wulff 的轉換器對 TT07 混頻器的輸出取樣。測試紀錄僅涵蓋這組搭配。
-        en: In the receiver demo published on February 9, 2025, Wulff’s converter sampled the TT07 mixer output. The test covers this combination only.
+        en: "In a receiver demonstration published on February 9, 2025, Wulff’s converter sampled the output of the TT07 mixer. The test results apply only to this combination."
       sources:
         - sdr-demonstration
         - tt06-sar-adc
@@ -1157,7 +1157,7 @@
       note:
         zh: 2025 年 2 月 9 日发布的接收演示中，Koblász 的混频器把信号送入 TT06 转换器。两件器件来自不同批次。
         zh-tw: 2025 年 2 月 9 日發布的接收示範中，Koblász 的混頻器將訊號送入 TT06 轉換器。兩個元件來自不同批次。
-        en: In the receiver demo published on February 9, 2025, Koblász’s mixer fed the TT06 converter. The components came from separate runs.
+        en: "In the receiver demonstration published on February 9, 2025, Koblász’s mixer fed the TT06 converter. The two components came from different shuttle runs."
       sources:
         - sdr-demonstration
         - tt07-gilbert
@@ -1204,11 +1204,11 @@
   summary:
     zh: "作者报告，芯片在额定核心电压 1.2 V 下运行于 62 MHz，在 1.64 V 下最高达到 102 MHz。两组数据对应不同条件。"
     zh-tw: "作者報告，晶片在額定核心電壓 1.2 V 下執行於 62 MHz，在 1.64 V 下最高達到 102 MHz。兩組資料對應不同條件。"
-    en: "The authors report 62 MHz at the nominal 1.2 V core voltage and up to 102 MHz at 1.64 V. The two results come from different operating conditions."
+    en: "The authors measured a clock frequency of 62 MHz at the nominal core voltage of 1.2 V and up to 102 MHz at 1.64 V. The two measurements reflect different operating conditions."
   sources: ["basilisk-measurements"]
 
 - id: ciel-repository
-  placeReview: {"status":"insufficient","note":{"zh":"Ciel 的仓库创建时间和软件包记录无法确定开发地点。","zh-tw":"Ciel 的儲存庫建立時間和軟體套件記錄無法確定開發地點。", "en":"Ciel’s repository and package dates do not locate development."},"source":"ciel-code"}
+  placeReview: {"status":"insufficient","note":{"zh":"Ciel 的仓库创建时间和软件包记录无法确定开发地点。","zh-tw":"Ciel 的儲存庫建立時間和軟體套件記錄無法確定開發地點。", "en":"The dates on Ciel’s repository and packages do not tell us where development took place."},"source":"ciel-code"}
   on: "2025-04-06"
   kind: "launch"
   entity: "ciel"
@@ -1338,7 +1338,7 @@
       note:
         zh: 2026 年 6 月 1 日的教程只展示反相器和 SR 锁存器的实测波形。教程链接到第 490 项，未指明受测样片的批次或代码版本。
         zh-tw: 2026 年 6 月 1 日的教學文章僅展示反相器與 SR 栓鎖器的實測波形。文章連到第 490 項，未指明受測樣品的批次或程式碼版本。
-        en: The 1 June 2026 tutorial shows measured waveforms for an inverter and an SR latch. It links to entry 490 without identifying the run or code revision of the sample tested.
+        en: "The June 1, 2026 tutorial shows measured waveforms for an inverter and an SR latch only. It links to entry 490 but does not identify the shuttle run or source revision used for the tested chip."
       sources:
         - mini-mosbius-guide
         - p10b-mini-entry
@@ -1360,7 +1360,7 @@
   summary:
     zh: 团队报告已向 UNIC-CASS Program 2025 提交设计。事件按披露日期记录，制造和回片状态尚未确认。
     zh-tw: "團隊報告已向 UNIC-CASS Program 2025 提交設計。事件以公布日期登錄，尚無法確認製造進度或是否已收到晶片。"
-    en: The team reported submitting the design to UNIC-CASS Program 2025. This date marks the report. Fabrication and silicon return remain unconfirmed.
+    en: The team reported submitting the design to UNIC-CASS Program 2025. The date shown is the report date. The report does not confirm fabrication or chip delivery.
   sources:
     - pll-submission
     - pll-paper
@@ -1425,7 +1425,7 @@
         en: Open Circuit Design ran the second analog circuit challenge.
 
 - id: chipalooza-3
-  placeReview: {"status":"located","note":{"zh":"第三轮通过新加坡的 wafer.space 提交。承办方的地址不能定位晶圆厂。","zh-tw":"第三輪透過新加坡的 wafer.space 提交。承辦方的地址不能定位晶圓廠。", "en":"Round three used Singapore-based wafer.space. The operator’s address does not locate the fab."},"source":"chipalooza-site"}
+  placeReview: {"status":"located","note":{"zh":"第三轮通过新加坡的 wafer.space 提交。承办方的地址不能定位晶圆厂。","zh-tw":"第三輪透過新加坡的 wafer.space 提交。承辦方的地址不能定位晶圓廠。", "en":"The third run used Singapore-based wafer.space. The operator’s address does not identify the fabrication site."},"source":"chipalooza-site"}
   location: "geo-chipalooza-3-sg"
   on: 2026-12-15
   kind: tapeout
@@ -1441,7 +1441,7 @@
   summary:
     zh: 第三轮在 GF180MCU 测试芯片上集成 16 个项目。赛程将 2027 年 5 月 31 日列为预计回片日。
     zh-tw: "第三輪在 GF180MCU 測試晶片上整合 16 個專案。賽程將 2027 年 5 月 31 日列為預計收到晶片的日期。"
-    en: The GF180MCU test chip carried 16 projects. The schedule lists May 31, 2027 as the expected date for silicon return.
+    en: "In the third round, the GF180MCU test chip combined 16 projects. The schedule listed May 31, 2027 as the expected date for the teams to receive their chips."
   sources:
     - chipalooza-schedule
     - chipalooza-site
@@ -1513,7 +1513,7 @@
   sources: ["ihp-mpw-intake"]
 
 - id: ihp-intake-2025-04-07
-  placeReview: {"status":"located","note":{"zh":"德国 IHP 管理四月这轮收件，140 mm² 是计划额度。","zh-tw":"德國 IHP 管理四月這輪收件，140 mm² 是計畫額度。", "en":"Germany’s IHP managed the April intake with 140 mm² allocated."},"source":"ihp-mpw-intake"}
+  placeReview: {"status":"located","note":{"zh":"德国 IHP 管理四月这轮收件，140 mm² 是计划额度。","zh-tw":"德國 IHP 管理四月這輪收件，140 mm² 是計畫額度。", "en":"IHP in Germany managed the April submission round. The planned allocation was 140 mm²."},"source":"ihp-mpw-intake"}
   location: "geo-ihp-intake-2025-04-07-de"
   on: "2025-04-07"
   kind: "deadline"
@@ -1569,7 +1569,7 @@
   sources: ["ihp-mpw-intake"]
 
 - id: efabless-closure
-  placeReview: {"status":"located","note":{"zh":"Efabless 的公开资料将公司总部列在美国，不能据此定位受影响的晶圆厂。","zh-tw":"Efabless 的公開資料將公司總部列在美國，不能據此定位受影響的晶圓廠。", "en":"Efabless identified its headquarters in the US. This does not locate any affected fab."},"source":"efabless-tt-notice"}
+  placeReview: {"status":"located","note":{"zh":"Efabless 的公开资料将公司总部列在美国，不能据此定位受影响的晶圆厂。","zh-tw":"Efabless 的公開資料將公司總部列在美國，不能據此定位受影響的晶圓廠。", "en":"Efabless listed its headquarters in the US. The locations of the affected fabs remain unknown."},"source":"efabless-tt-notice"}
   location: "geo-efabless-closure-us"
   on: "2025-03"
   kind: "results"
@@ -1714,7 +1714,7 @@
   entity: "tiny-platform"
   topics: ["fabrication"]
   related: ["wafer-space"]
-  title: {"zh":"Tiny Tapeout 介绍 wafer.space 合作计划","zh-tw":"Tiny Tapeout 介紹 wafer.space 合作計畫", "en":"Tiny Tapeout outlines its wafer.space partnership"}
+  title: {"zh":"Tiny Tapeout 介绍 wafer.space 合作计划","zh-tw":"Tiny Tapeout 介紹 wafer.space 合作計畫", "en":"Tiny Tapeout outlines plans to work with wafer.space"}
   summary:
     zh: "团队介绍了低数量制造的合作选项，以及移植 GF180MCU 的进展。"
     zh-tw: "團隊介紹了小量生產的合作選項，以及移植 GF180MCU 的進展。"
@@ -1722,7 +1722,7 @@
   sources: ["tt-wafer-partners"]
 
 - id: tr1-pdk
-  placeReview: {"status":"located","note":{"zh":"OpenSUSI 将与东海理化的工艺开放合作置于日本国内项目中。资料公开本身不能确认制造厂址。","zh-tw":"OpenSUSI 將與東海理化的製程開放合作置於日本國內專案中。資料公開本身不能確認製造廠址。", "en":"OpenSUSI places the process collaboration with Tokai Rika in its Japanese initiative. Disclosure alone leaves the fab site open."},"source":"opensusi-call"}
+  placeReview: {"status":"located","note":{"zh":"OpenSUSI 将与东海理化的工艺开放合作置于日本国内项目中。资料公开本身不能确认制造厂址。","zh-tw":"OpenSUSI 將與東海理化的製程開放合作置於日本國內專案中。資料公開本身不能確認製造廠址。", "en":"OpenSUSI described its work with Tokai Rika on opening up process data as part of a Japanese initiative. The announcement does not identify the fab."},"source":"opensusi-call"}
   location: "geo-tr1-pdk-jp"
   on: "2025-10"
   kind: "release"
@@ -1774,7 +1774,7 @@
     status: located
     note:
       zh: TinyQV 载于新加坡 wafer.space 的班车，项目档案不确定生产厂址。
-      en: TinyQV used a run operated by Singapore-based wafer.space. The archive does not locate production.
+      en: TinyQV was part of a shuttle run operated by Singapore-based wafer.space. The project records do not identify the fabrication site.
       zh-tw: TinyQV 載於新加坡 wafer.space 的共乘批次，專案檔案不確定生產廠址。
     source: tinyqv-layout
   designLinks:
@@ -1792,7 +1792,7 @@
       note:
         zh: wafer.space 将占用 3 × 4 个单元的第 039 项列在 2025 年 11 月。该月指批次时间，代码版本另据收录清单核对。
         zh-tw: wafer.space 將占用 3 × 4 個單元的第 039 項列在 2025 年 11 月。該月指批次時間，程式碼版本另依收錄清單核對。
-        en: The layout archive lists the 3 × 4 tile entry 039 under November 2025. This is the run month. The shuttle manifest separately identifies the code revision.
+        en: "The layout archive lists entry 039, which occupies 3 × 4 tiles, under November 2025. That is the month of the run. The shuttle manifest lists the code revision separately."
       sources:
         - tinyqv-layout
         - ttgf0p2-directory
@@ -1875,7 +1875,7 @@
   entity: "wafer-space"
   topics: ["fabrication"]
   related: ["gf180mcu"]
-  title: {"zh":"wafer.space 报告首轮晶圆返回","zh-tw":"wafer.space 報告首輪晶圓送回", "en":"wafer.space reports the return of its first wafers"}
+  title: {"zh":"wafer.space 报告首轮晶圆返回","zh-tw":"wafer.space 報告首輪晶圓送回", "en":"wafer.space receives its first wafers"}
   summary:
     zh: "晶圆在格芯经过 12 周制造后返回。团队介绍了切割和分拣过程，并确认裸片和板上芯片组件已开始发货。"
     zh-tw: "晶圓由格芯製造，歷時 12 週後送回團隊。團隊介紹了晶圓切割與裸晶分選流程，並確認裸晶與板上晶片封裝元件均已開始出貨。"
@@ -2424,7 +2424,7 @@
       note:
         zh: 2026 年 6 月的论文确认传感器已提交。实验室将 SKY130 系列标为已制造，未标明制成样片所用的传感器代码版本。
         zh-tw: 2026 年 6 月的論文確認已提交感測器。實驗室將 SKY130 系列列為已製造，未標明樣品採用的感測器程式碼版本。
-        en: The June 2026 paper reports submission of the sensor. The lab lists the SKY130 family as fabricated without identifying the sensor revision in silicon.
+        en: The June 2026 paper confirms that the team submitted the sensor design. The lab lists the SKY130 family as fabricated but does not specify which revision of the sensor was used.
       sources:
         - iitd-chips
         - p11a-iitd-preprint
@@ -2444,7 +2444,7 @@
       note:
         zh: 2026 年 6 月的论文确认已提交交叉阵列控制器。实验室的 SKY130 制造记录未区分控制器版本，论文仅报告仿真与实现结果。
         zh-tw: 2026 年 6 月的論文確認已提交交叉陣列控制器。實驗室的 SKY130 製造紀錄未區分控制器版本，論文僅報告模擬與實作結果。
-        en: The June 2026 paper reports submission of the controller and gives simulation and implementation results. The lab’s SKY130 fabrication record does not specify a controller revision.
+        en: The June 2026 paper confirms submission of the controller design and reports only simulation and implementation results. The lab’s SKY130 fabrication record does not specify the controller revision.
       sources:
         - iitd-chips
         - p11a-iitd-preprint
@@ -2464,7 +2464,7 @@
       note:
         zh: 2026 年 6 月的论文将 STDP 控制器列为四个送制模块之一。实验室另列 SKY130 系列已制造，未确认芯片采用此版控制器。
         zh-tw: 2026 年 6 月的論文將 STDP 控制器列為四個送製模組之一。實驗室另列 SKY130 系列已製造，未確認晶片採用此版控制器。
-        en: The June 2026 paper identifies the STDP controller among four submitted blocks. The lab reports fabrication of the SKY130 family without confirming this controller revision in silicon.
+        en: The June 2026 paper lists the STDP controller as one of four blocks submitted for fabrication. The lab reports that the SKY130 family was fabricated but does not confirm that the chip used this controller revision.
       sources:
         - iitd-chips
         - p11a-iitd-preprint
@@ -2484,7 +2484,7 @@
       note:
         zh: 2026 年 6 月的论文确认随机神经元已送制。实验室的制造记录适用于 SKY130 系列，未对应到此项代码提交，也未给出该版本的硅片实测。
         zh-tw: 2026 年 6 月的論文確認隨機神經元已送製。實驗室的製造紀錄適用於 SKY130 系列，未對應到這次程式碼提交，也未提供該版本的晶片實測結果。
-        en: The June 2026 paper confirms submission of the stochastic neuron. The lab’s SKY130 fabrication record neither identifies this commit nor gives silicon measurements for it.
+        en: The June 2026 paper confirms that the team submitted the stochastic neuron design for fabrication. The lab’s SKY130 fabrication record does not identify this commit or provide measurements from a chip built from it.
       sources:
         - iitd-chips
         - p11a-iitd-preprint
@@ -2498,7 +2498,7 @@
   kind: "plan"
   entity: "eecs151-tapeout"
   topics: ["education", "eda"]
-  title: {"zh":"伯克利春季流片课公布集成计划","zh-tw":"柏克萊春季投片課公布整合計畫", "en":"Berkeley spring course outlines its integration plan"}
+  title: {"zh":"伯克利春季流片课公布集成计划","zh-tw":"柏克萊春季投片課公布整合計畫", "en":"Berkeley’s spring tapeout course outlines its integration plan"}
   summary:
     zh: "课程计划把学生的处理器核或自定义模块整合成班级芯片。"
     zh-tw: "課程計畫將學生的處理器核心或自訂模組整合成班級晶片。"
@@ -2527,7 +2527,7 @@
     - kit-chipdesign
 
 - id: swisschips-tt
-  placeReview: {"status":"located","note":{"zh":"SwissChips 的牵头单位在瑞士。居民资格不确定实际制造地。","zh-tw":"SwissChips 的主導機構位於瑞士。無法從申請人的居住資格判斷實際製造地。", "en":"SwissChips is led by institutions in Switzerland. Residency eligibility does not locate fabrication."},"source":"swiss-tt"}
+  placeReview: {"status":"located","note":{"zh":"SwissChips 的牵头单位在瑞士。居民资格不确定实际制造地。","zh-tw":"SwissChips 的主導機構位於瑞士。無法從申請人的居住資格判斷實際製造地。", "en":"Swiss institutions lead SwissChips. Residency requirements do not indicate where the chips are fabricated."},"source":"swiss-tt"}
   location: "geo-swisschips-tt-ch"
   on: "2026-02-27"
   kind: "opening"
@@ -2605,7 +2605,7 @@
       note:
         zh: 多伦多团队在 2026 年 5 月将单格 2 × 2 阵列送制。报道中的模型比对在送制前完成，未确认样片返还。
         zh-tw: 多倫多團隊於 2026 年 5 月將占一個單元的 2 × 2 陣列送製。報導中的模型比對在送製前完成，未確認收到樣品。
-        en: In May 2026 the Toronto team submitted the single-tile 2 × 2 array for fabrication. Model checks preceded submission. The report does not confirm receipt of samples.
+        en: "In May 2026, the Toronto team submitted the single-tile 2 × 2 array for fabrication. The team compared models before submission. The report does not say whether samples arrived."
       sources:
         - uoft-pair
         - ttsky26b-directory
@@ -2624,7 +2624,7 @@
       note:
         zh: 多伦多团队于 2026 年 5 月送制 PCS Lite。报道提到为回片准备的测试计划和脚本，未给出硅片实测结果。
         zh-tw: 多倫多團隊於 2026 年 5 月送製 PCS Lite。報導提到為收到樣品後準備的測試計畫與指令碼，未提供晶片實測結果。
-        en: The Toronto team submitted PCS Lite for fabrication in May 2026. Its report describes a test plan and a script for future bring-up, with no silicon measurement results.
+        en: The Toronto team submitted PCS Lite for fabrication in May 2026. The report describes a test plan and a script for bringing up the chip. It gives no measurements from fabricated chips.
       sources:
         - uoft-pair
         - ttsky26b-directory
@@ -2733,7 +2733,7 @@
     zh-tw: 多倫多團隊收到 SimProc 展示板
   summary:
     zh: 团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。
-    en: The team reported the return and start of bring-up on December 4 without specifying the exact delivery day.
+    en: "On December 4, the team reported that the chips had arrived and bring-up had begun. It did not specify the delivery date."
     zh-tw: 團隊於 12 月 4 日報告晶片已送回並開始除錯，未單獨標註實際送達日。
   kind: return
   topics:
@@ -2770,7 +2770,7 @@
       note:
         zh: 多伦多团队在 2026 年 12 月 4 日报告已收到 SimProc 演示板并开始调试，未说明实际到货日或整批交付情况。
         zh-tw: 多倫多團隊於 2026 年 12 月 4 日報告已收到 SimProc 展示板並開始除錯，未說明實際到貨日或整批交付情形。
-        en: On 4 December 2026 the Toronto team reported receiving its SimProc demo board and starting bring-up. The report gives no arrival date or evidence of delivery across the run.
+        en: "On December 4, 2026, the Toronto team reported that its SimProc demo board had arrived and bring-up had begun. The report gives no delivery date and does not confirm delivery to other participants in the run."
       sources:
         - uoft-simproc
         - ttsky25b-directory
@@ -2877,7 +2877,7 @@
   sources: ["chateda-study"]
 
 - id: verilogeval-paper
-  placeReview: {"status":"located","note":{"zh":"署名机构英伟达在美国设有主要办公室，未定位各作者。","zh-tw":"署名機構輝達在美國設有主要辦公室，未定位各作者。", "en":"NVIDIA lists its principal office in the US. Individual authors are not located."},"source":"verilogeval-study"}
+  placeReview: {"status":"located","note":{"zh":"署名机构英伟达在美国设有主要办公室，未定位各作者。","zh-tw":"署名機構輝達在美國設有主要辦公室，未定位各作者。", "en":"NVIDIA lists its principal office in the US. The authors’ locations are unspecified."},"source":"verilogeval-study"}
   location: "geo-verilogeval-paper-us"
   on: "2023-09"
   kind: "release"
@@ -3053,7 +3053,7 @@
       note:
         zh: 论文记载 16 位和 32 位 posit 运算单元于 2026 年 9 月提交。该记录未确认回片或实测。
         zh-tw: 論文記載 16 位元與 32 位元 posit 運算單元於 2026 年 9 月提交。此紀錄未確認收到晶片或完成實測。
-        en: The paper dates submission of the 16-bit and 32-bit posit unit to September 2026. It does not establish chip delivery or silicon tests.
+        en: The paper reports that the team submitted the 16-bit and 32-bit posit arithmetic unit in September 2026. It does not confirm chip delivery or testing.
       sources:
         - aion-study
         - aion-paper
@@ -3207,7 +3207,7 @@
   milestone: true
 
 - id: hazard3-repo
-  placeReview: {"status":"insufficient","note":{"zh":"Hazard3 仓库创建记录不能定位作者或后续采用该内核的芯片。","zh-tw":"Hazard3 儲存庫建立記錄不能定位作者或後續採用該核心的晶片。", "en":"The Hazard3 repository date locates neither its author nor later chips using the core."},"source":"hazard3-metadata"}
+  placeReview: {"status":"insufficient","note":{"zh":"Hazard3 仓库创建记录不能定位作者或后续采用该内核的芯片。","zh-tw":"Hazard3 儲存庫建立記錄不能定位作者或後續採用該核心的晶片。", "en":"The Hazard3 repository’s creation date tells us neither where the author was based nor where later chips using the core were made."},"source":"hazard3-metadata"}
   on: "2021-05-22"
   kind: "launch"
   entity: "hazard3"
@@ -3240,7 +3240,7 @@
   kind: "release"
   entity: "opentitan"
   topics: ["architecture", "fabrication"]
-  title: {"zh":"Earl Grey 独立芯片的 RTL 冻结","zh-tw":"Earl Grey 獨立晶片的 RTL 凍結", "en":"Earl Grey reaches RTL freeze"}
+  title: {"zh":"Earl Grey 独立芯片的 RTL 冻结","zh-tw":"Earl Grey 獨立晶片的 RTL 凍結", "en":"Earl Grey standalone chip reaches RTL freeze"}
   summary:
     zh: "lowRISC 宣布冻结首款独立硅信任根的寄存器传输级设计，当时预计年内取得工程样片。"
     zh-tw: "lowRISC 宣布凍結首款獨立矽信任根的暫存器傳輸層級設計，當時預計年內取得工程樣品。"
@@ -3262,7 +3262,7 @@
   sources: ["core-v-orders", "core-v-manual"]
 
 - id: ot-environment
-  placeReview: {"status":"located","note":{"zh":"英国是联合发布方 lowRISC 的机构所在地，芯片制造地点未知。","zh-tw":"英國是共同發布單位 lowRISC 的機構所在地，晶片製造地點未知。", "en":"The UK is the location of co-announcer lowRISC. No fab location is established."},"source":"ot-integrated"}
+  placeReview: {"status":"located","note":{"zh":"英国是联合发布方 lowRISC 的机构所在地，芯片制造地点未知。","zh-tw":"英國是共同發布單位 lowRISC 的機構所在地，晶片製造地點未知。", "en":"lowRISC, which helped announce the chip, is based in the UK. The fabrication site is unknown."},"source":"ot-integrated"}
   location: "geo-ot-environment-gb"
   on: "2023-11-13"
   kind: "release"
@@ -3282,7 +3282,7 @@
   kind: "results"
   entity: "opentitan"
   topics: ["fabrication"]
-  title: {"zh":"OpenTitan 联盟宣布芯片达到商业可用阶段","zh-tw":"OpenTitan 聯盟宣布晶片達到商業可用階段", "en":"OpenTitan coalition announces commercial availability"}
+  title: {"zh":"OpenTitan 联盟宣布芯片达到商业可用阶段","zh-tw":"OpenTitan 聯盟宣布晶片達到商業可用階段", "en":"OpenTitan coalition announces commercial availability of the chip"}
   summary:
     zh: "联盟表示已拿到经过验证的芯片，并称 OpenTitan 是首个达到这一阶段的开源硅项目。"
     zh-tw: "聯盟表示已拿到經過驗證的晶片，並稱 OpenTitan 是首個達到這一階段的開源矽專案。"
@@ -3363,7 +3363,7 @@
   milestone: true
 
 - id: tropic-rtl-repo
-  placeReview: {"status":"located","note":{"zh":"RTL 仓库属于捷克 Tropic Square，代码托管地点未作研发地。","zh-tw":"RTL 儲存庫屬於捷克 Tropic Square，原始碼託管地點未作研發地。", "en":"The RTL repository belongs to Czech company Tropic Square. Hosting does not locate development."},"source":"tropic-hw"}
+  placeReview: {"status":"located","note":{"zh":"RTL 仓库属于捷克 Tropic Square，代码托管地点未作研发地。","zh-tw":"RTL 儲存庫屬於捷克 Tropic Square，原始碼託管地點未作研發地。", "en":"The RTL repository belongs to Tropic Square, a Czech company. That alone does not show where development took place."},"source":"tropic-hw"}
   location: "geo-tropic-rtl-repo-cz"
   on: "2025-10-17"
   kind: "launch"
@@ -3513,7 +3513,7 @@
   shuttle: "tt04"
 
 - id: tt05-closes
-  placeReview: {"status":"located","note":{"zh":"TT05 通过美国 Efabless 的 2311C 班车提交，工艺名称不能确定厂址。","zh-tw":"TT05 透過美國 Efabless 的 2311C 共乘批次提交，製程名稱不能確定廠址。", "en":"TT05 used the 2311C shuttle from US-based Efabless. The process name cannot locate the fab."},"source":"tt05-index"}
+  placeReview: {"status":"located","note":{"zh":"TT05 通过美国 Efabless 的 2311C 班车提交，工艺名称不能确定厂址。","zh-tw":"TT05 透過美國 Efabless 的 2311C 共乘批次提交，製程名稱不能確定廠址。", "en":"TT05 used the 2311C shuttle from US-based Efabless. The process name alone does not identify the fab."},"source":"tt05-index"}
   location: "geo-tt05-closes-us"
   on: "2023-11-04"
   kind: "deadline"
@@ -3559,7 +3559,7 @@
   shuttle: "tt06"
 
 - id: tt07-closes
-  placeReview: {"status":"located","note":{"zh":"TT07 经美国 Efabless 的 2406C 班车提交。后来收到芯片的地点未列。","zh-tw":"TT07 經美國 Efabless 的 2406C 共乘批次提交。後來收到晶片的地點未列。", "en":"TT07 used the 2406C shuttle from US-based Efabless. The later receipt location is unspecified."},"source":"tt07-index"}
+  placeReview: {"status":"located","note":{"zh":"TT07 经美国 Efabless 的 2406C 班车提交。后来收到芯片的地点未列。","zh-tw":"TT07 經美國 Efabless 的 2406C 共乘批次提交。後來收到晶片的地點未列。", "en":"TT07 used the 2406C shuttle operated by US-based Efabless. The sources do not say where the team received the chips."},"source":"tt07-index"}
   location: "geo-tt07-closes-us"
   on: "2024-06-01"
   kind: "deadline"
@@ -3637,7 +3637,7 @@
       role:
         zh: 批次目录的 107 号 Flame 演示由 Konrad Beckmann 和 Linus Mårtensson 共同署名。截止日不能确定个人提交日。
         zh-tw: "批次目錄的 107 號 Flame 示範由 Konrad Beckmann 和 Linus Mårtensson 共同署名。截止日不能確定個人提交日。"
-        en: The run directory credits Konrad Beckmann and Linus Mårtensson for project 107, the Flame demo. The deadline does not date their individual submission.
+        en: "The run directory credits Konrad Beckmann and Linus Mårtensson for project 107, the Flame demo. The deadline does not tell us when they submitted it."
 
 - id: ttihp25a-closes
   placeReview: {"status":"located","note":{"zh":"目录将 TTIHP25a 列入德国 IHP 的 IHP-2504 班车，仅标受理机构。","zh-tw":"目錄將 TTIHP25a 列入德國 IHP 的 IHP-2504 共乘批次，僅標受理機構。", "en":"The register links TTIHP25a to IHP-2504. Germany identifies the shuttle provider only."},"source":"shuttle-list"}
@@ -3980,7 +3980,7 @@
   summary:
     zh: "项目方将首个开源社区贡献奖授予 Vitor Bandeira、Eder Monteiro 和 Isadora Oliveira，表彰三人在巴西南里奥格兰德联邦大学读本科时的工作。"
     zh-tw: "專案團隊將首個開源社群貢獻獎授予 Vitor Bandeira、Eder Monteiro 和 Isadora Oliveira，表彰三人在巴西南里奧格蘭德聯邦大學就讀大學部時的工作。"
-    en: "The project gave its first community contribution award to Vitor Bandeira, Eder Monteiro and Isadora Oliveira for their undergraduate work at UFRGS in Brazil."
+    en: "The project gave its first award for contributions to the open-source community to Vitor Bandeira, Eder Monteiro and Isadora Oliveira for their undergraduate work at UFRGS in Brazil."
   sources: ["fastroute-community-award-post"]
 
 - id: opendb-bsd
@@ -4050,7 +4050,7 @@
   sources: ["openroad-korea-post"]
 
 - id: xschem-ngspice
-  placeReview: {"status":"insufficient","note":{"zh":"作者在文章中演示仿真接口，未说明演示地点。","zh-tw":"作者在文章中示範模擬介面，未說明示範地點。", "en":"The author does not locate the simulation demonstration."},"source":"xschem-spice"}
+  placeReview: {"status":"insufficient","note":{"zh":"作者在文章中演示仿真接口，未说明演示地点。","zh-tw":"作者在文章中示範模擬介面，未說明示範地點。", "en":"The author does not say where the simulation was demonstrated."},"source":"xschem-spice"}
   on: "2019-11-02"
   kind: "release"
   entity: "xschem"
@@ -4085,7 +4085,7 @@
   entity: "openroad"
   topics: ["eda"]
   related: ["tim-ansell"]
-  title: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","zh-tw":"OpenROAD 介紹加州大學聖地牙哥分校收到的捐贈", "en":"OpenROAD reports a gift to UC San Diego"}
+  title: {"zh":"OpenROAD 介绍加州大学圣迭戈分校收到的捐赠","zh-tw":"OpenROAD 介紹加州大學聖地牙哥分校收到的捐贈", "en":"OpenROAD reports a donation to UC San Diego"}
   summary:
     zh: "OpenROAD 感谢 Google 和 Tim Ansell，称校方收到的 175,000 美元将用于支持开放芯片设计工具研究。"
     zh-tw: "OpenROAD 感謝 Google 和 Tim Ansell，稱校方收到的 175,000 美元將用於支援開放晶片設計工具研究。"
@@ -4150,7 +4150,7 @@
   sources: ["fasoc-gf12-report-post"]
 
 - id: openlane-design-coverage
-  placeReview: {"status":"located","source":"openlane-design-coverage-post","note":{"zh":"参与 OpenLane 协作的 Efabless 位于美国。报道没有定位相关商业芯片的设计团队。","zh-tw":"參與 OpenLane 協作的 Efabless 位於美國。報導沒有定位相關商業晶片的設計團隊。", "en":"OpenLane collaborator Efabless was based in the US. The account does not locate the commercial chip design teams."}}
+  placeReview: {"status":"located","source":"openlane-design-coverage-post","note":{"zh":"参与 OpenLane 协作的 Efabless 位于美国。报道没有定位相关商业芯片的设计团队。","zh-tw":"參與 OpenLane 協作的 Efabless 位於美國。報導沒有定位相關商業晶片的設計團隊。", "en":"Efabless, a collaborator on OpenLane, was based in the US. The report does not say where the commercial chip design teams were based."}}
   location: "geo-openlane-design-coverage-us"
   on: "2021-07-30"
   kind: "release"
@@ -4245,7 +4245,7 @@
   sources: ["xschem-waves-article"]
 
 - id: sc-stars
-  placeReview: {"status":"located","source":"sc-stars-post","note":{"zh":"2022 年公布星标数的 SiliconCompiler 项目由美国 Zero ASIC 团队开发。统计没有提供关注者所在地。","zh-tw":"2022 年公布星號數的 SiliconCompiler 專案由美國 Zero ASIC 團隊開發。統計沒有提供追蹤者所在地。", "en":"US-based Zero ASIC developed the SiliconCompiler project that reported the star count in 2022. The count does not locate users."}}
+  placeReview: {"status":"located","source":"sc-stars-post","note":{"zh":"2022 年公布星标数的 SiliconCompiler 项目由美国 Zero ASIC 团队开发。统计没有提供关注者所在地。","zh-tw":"2022 年公布星號數的 SiliconCompiler 專案由美國 Zero ASIC 團隊開發。統計沒有提供追蹤者所在地。", "en":"The US team at Zero ASIC developed SiliconCompiler. The project’s 2022 star count gives no information about where those users were based."}}
   location: "geo-sc-stars-us"
   on: "2022-03-12"
   kind: "release"
@@ -4347,7 +4347,7 @@
   sources: ["schoeberl-chisel"]
 
 - id: iic-browser
-  placeReview: {"status":"insufficient","note":{"zh":"浏览器启动工具的记录没有指明参与者所在的实验室，容器来源无法定位使用者。","zh-tw":"瀏覽器啟動工具的記錄沒有指明參與者所在的實驗室，容器來源無法定位使用者。", "en":"The browser session identifies no participant lab. The container's origin cannot locate its user."},"source":"iic-browser-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"浏览器启动工具的记录没有指明参与者所在的实验室，容器来源无法定位使用者。","zh-tw":"瀏覽器啟動工具的記錄沒有指明參與者所在的實驗室，容器來源無法定位使用者。", "en":"The browser session record does not name a lab. Where the container came from tells us nothing about the user’s location."},"source":"iic-browser-post"}
   on: "2023-07-17"
   kind: "release"
   entity: "iic-osic-tools"
@@ -4470,7 +4470,7 @@
   sources: ["sc-single-command-post"]
 
 - id: edalize-tiny-backend
-  placeReview: {"status":"insufficient","note":{"zh":"抽中 Latch-Up 名额是开发背景，无法确定 Edalize 代码编写地点。","zh-tw":"抽中 Latch-Up 名額是開發背景，無法確定 Edalize 程式碼編寫地點。", "en":"The Latch-Up prize explains the project’s origin but does not locate development of the Edalize backend."},"source":"edalize-tiny-backend-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"抽中 Latch-Up 名额是开发背景，无法确定 Edalize 代码编写地点。","zh-tw":"抽中 Latch-Up 名額是開發背景，無法確定 Edalize 程式碼編寫地點。", "en":"Winning a place at Latch-Up helped inspire the project. The source does not say where the Edalize backend was developed."},"source":"edalize-tiny-backend-post"}
   on: "2024-05-08"
   kind: "plan"
   entity: "olof-kindgren"
@@ -4523,7 +4523,7 @@
   sources: ["silice-announcement", "silice-tt09"]
 
 - id: silice-actions
-  placeReview: {"status":"insufficient","note":{"zh":"GitHub Actions 自动综合记录未指明执行服务器或提交机构。","zh-tw":"GitHub Actions 自動合成記錄未指明執行伺服器或提交機構。", "en":"The GitHub Actions synthesis account does not locate a runner or submitting institution."},"source":"silice-actions-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"GitHub Actions 自动综合记录未指明执行服务器或提交机构。","zh-tw":"GitHub Actions 自動合成記錄未指明執行伺服器或提交機構。", "en":"The account of synthesis with GitHub Actions identifies neither the runner’s location nor the institution that submitted the job."},"source":"silice-actions-post"}
   on: "2024-09-11"
   kind: "release"
   entity: "silice"
@@ -4645,7 +4645,7 @@
   summary:
     zh: "团队称成员参加了 Dirk Koch 组织的暑校，接触了 LibreLane 开源 ASIC 流程。"
     zh-tw: "團隊稱成員參加了 Dirk Koch 組織的暑校，接觸了 LibreLane 開源 ASIC 流程。"
-    en: "The team reported that a member attended the school organized by Dirk Koch and learned about the LibreLane ASIC flow."
+    en: "The team reported that one member attended a summer school organized by Dirk Koch and learned about LibreLane, an open-source ASIC design flow."
   sources: ["heichips-librelane-post"]
 
 - id: kianv-gf-tools
@@ -4662,7 +4662,7 @@
   sources: ["kianv-gf-tools-post"]
 
 - id: spade-librelane
-  placeReview: {"status":"insufficient","note":{"zh":"Spade 到 LibreLane 的实现路径未标明设计地点，语言作者单位也无法定位使用者。","zh-tw":"Spade 到 LibreLane 的實作流程未標明設計地點，語言作者單位也無法定位使用者。", "en":"The Spade-to-LibreLane flow gives no work site. The language authors' affiliations cannot locate a user."},"source":"spade-librelane-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"Spade 到 LibreLane 的实现路径未标明设计地点，语言作者单位也无法定位使用者。","zh-tw":"Spade 到 LibreLane 的實作流程未標明設計地點，語言作者單位也無法定位使用者。", "en":"The description of the Spade-to-LibreLane flow gives no design location. The language authors’ affiliations do not tell us where users are based."},"source":"spade-librelane-post"}
   on: "2025-12-04"
   kind: "release"
   entity: "spade"
@@ -4869,7 +4869,7 @@
   sources: ["ishi-photonics-post"]
 
 - id: basilisk-size-comment
-  placeReview: {"status":"insufficient","note":{"zh":"约 270 万门是个人检索到的规模，未交代检索或研究单位。","zh-tw":"約 270 萬個邏輯閘的規模來自個人查詢，未註明研究機構或查詢地點。", "en":"The 2.7 million gate figure comes from a personal search with no named research site."},"source":"basilisk-size-comment-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"约 270 万门是个人检索到的规模，未交代检索或研究单位。","zh-tw":"約 270 萬個邏輯閘的規模來自個人查詢，未註明研究機構或查詢地點。", "en":"The estimate of 2.7 million gates comes from an individual’s search. No research institution or location is given."},"source":"basilisk-size-comment-post"}
   on: "2026-12-15"
   kind: "release"
   entity: "basilisk"
@@ -4878,7 +4878,7 @@
   summary:
     zh: "Jackson Murray 在个人检索中提到约 270 万门的 Basilisk。该帖描述个人查找范围，不能用于确定全球排名。"
     zh-tw: "Jackson Murray 在個人調查中提到約有 270 萬個邏輯閘的 Basilisk。該貼文的調查範圍有限，無法據此判定全球排名。"
-    en: "Jackson Murray cited Basilisk at about 2.7 million gates in a personal survey. The search was limited in scope and does not establish a global ranking."
+    en: "Jackson Murray reported finding about 2.7 million gates in Basilisk. His search was limited in scope, so it cannot establish a global ranking."
   sources: ["basilisk-size-comment-post"]
 
 - id: tmrx-demo
@@ -4987,7 +4987,7 @@
   kind: "plan"
   entity: "fossi"
   topics: ["pdk", "community"]
-  title: {"zh":"Dial-Up 预告 striVe 系列芯片报告","zh-tw":"Dial-Up 預告 striVe 系列晶片報告", "en":"Dial-Up previews a talk on the striVe family"}
+  title: {"zh":"Dial-Up 预告 striVe 系列芯片报告","zh-tw":"Dial-Up 預告 striVe 系列晶片報告", "en":"Dial-Up previews a talk on the striVe chip family"}
   summary:
     zh: "基金会预告由 Mohamed Kassem 介绍基于 SkyWater 开放工艺套件的 striVe RISC-V 系统芯片。"
     zh-tw: "基金會預告由 Mohamed Kassem 介紹基於 SkyWater 開放製程套件的 striVe RISC-V 系統單晶片。"
@@ -5077,7 +5077,7 @@
   milestone: true
 
 - id: fasoc-dual-process
-  placeReview: {"status":"located","note":{"zh":"OpenROAD 将双工艺设计归于美国密歇根大学。工艺名称无法定位制造厂房。","zh-tw":"OpenROAD 將雙製程設計歸於美國密西根大學。製程名稱無法定位製造廠房。", "en":"OpenROAD credits the University of Michigan in the US for the two designs. Process names do not locate fabrication."},"source":"fasoc-dual-process-post"}
+  placeReview: {"status":"located","note":{"zh":"OpenROAD 将双工艺设计归于美国密歇根大学。工艺名称无法定位制造厂房。","zh-tw":"OpenROAD 將雙製程設計歸於美國密西根大學。製程名稱無法定位製造廠房。", "en":"OpenROAD credits the University of Michigan in the US with both designs. The process names do not identify the fabrication sites."},"source":"fasoc-dual-process-post"}
   location: "geo-fasoc-dual-process-us"
   on: "2021-12-24"
   kind: "release"
@@ -5184,7 +5184,7 @@
   summary:
     zh: "访谈由 Matt Venn 和 Luca Horn 讨论芯片上电后的初步调试。"
     zh-tw: "訪談由 Matt Venn 和 Luca Horn 討論晶片通電後的初步除錯。"
-    en: "Matt Venn and Luca Horn discussed initial testing and debugging after power-up."
+    en: "Matt Venn and Luca Horn discussed how they tested and debugged the chip after first powering it up."
   sources: ["gf180-bringup-interview-post"]
 
 - id: chipalooza-analog-workshop
@@ -5332,12 +5332,12 @@
   sources: ["ihp-metal-layers-post"]
 
 - id: sawtooth-dac-view
-  placeReview: {"status":"insufficient","note":{"zh":"左上与右下指图内电路位置，未给出芯片设计或制造地点。","zh-tw":"左上與右下指圖內電路位置，未說明晶片設計或製造地點。", "en":"Upper left and lower right locate blocks in the image. The design and fabrication sites are unspecified."},"source":"sawtooth-dac-view-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"左上与右下指图内电路位置，未给出芯片设计或制造地点。","zh-tw":"左上與右下指圖內電路位置，未說明晶片設計或製造地點。", "en":"“Upper left” and “lower right” refer to circuit blocks in the image. The sources give no locations for design or fabrication."},"source":"sawtooth-dac-view-post"}
   on: "2024-11-29"
   kind: "release"
   entity: "matthew-venn"
   topics: ["fabrication", "education"]
-  title: {"zh":"Matt Venn 标出锯齿波发生器与数模转换器的位置","zh-tw":"Matt Venn 標出鋸齒波發生器與數位類比轉換器的位置", "en":"Matt Venn locates a sawtooth generator and DAC"}
+  title: {"zh":"Matt Venn 标出锯齿波发生器与数模转换器的位置","zh-tw":"Matt Venn 標出鋸齒波發生器與數位類比轉換器的位置", "en":"Matt Venn points out a sawtooth generator and a DAC"}
   summary:
     zh: "Venn 介绍自己早期的混合信号设计，说明图中左上方是锯齿波发生器，右下方是数模转换器。"
     zh-tw: "Venn 介紹自己早期的混合訊號設計，說明圖中左上方是鋸齒波發生器，右下方是數位類比轉換器。"
@@ -5448,7 +5448,7 @@
   sources: ["esim-marathon-ihp-post"]
 
 - id: sg13-learner
-  placeReview: {"status":"insufficient","note":{"zh":"学习 SG13G2 的意向无法确定学习者所在地。","zh-tw":"學習 SG13G2 的意向無法確定學習者所在地。", "en":"An intention to learn SG13G2 does not locate the learner."},"source":"sg13-learner-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"学习 SG13G2 的意向无法确定学习者所在地。","zh-tw":"學習 SG13G2 的意向無法確定學習者所在地。", "en":"The post describes plans to learn SG13G2 but gives no location for the author."},"source":"sg13-learner-post"}
   on: "2025-03-03"
   kind: "plan"
   entity: "sg13g2"
@@ -5526,7 +5526,7 @@
   summary:
     zh: "团队介绍了使用晶体管和示波器学习模拟电路的方式。其教程说明 Andrew Kang 根据 Peter Kinget 的平台制作了小型版本。"
     zh-tw: "團隊介紹了使用電晶體和示波器學習類比電路的方式。其教學文件說明 Andrew Kang 根據 Peter Kinget 的平台製作了小型版本。"
-    en: "The team described learning with transistors and an oscilloscope. Its guide credits Andrew Kang with creating a smaller version of Peter Kinget’s platform."
+    en: "The team described how to learn analog circuit design using transistors and an oscilloscope. Its guide credits Andrew Kang with creating a smaller version of Peter Kinget’s platform."
   sources: ["analog-mosbius-demo-post", "mini-mosbius-guide"]
 
 - id: chipalooza-proposals
@@ -5597,7 +5597,7 @@
       note:
         zh: 2026 年 9 月 22 日的首轮报告将 T1 对应到 SoC6。集成在 T1 上的锁相环实测输出符合预期，结论仅限该模块。
         zh-tw: 2026 年 9 月 22 日的首輪報告將 T1 對應至 SoC6。整合於 T1 的鎖相迴路實測輸出符合預期，結論僅限此模組。
-        en: The report dated September 22, 2026, identifies T1 as SoC6. The integrated PLL produced the expected outputs. This result covers only that block.
+        en: "The September 22, 2026 report identifies T1 as SoC6. Its on-chip PLL produced the expected outputs. The test result applies only to the PLL."
       sources:
         - ecos-results
     - id: ecos-55-t2-pll
@@ -5613,7 +5613,7 @@
       note:
         zh: 2026 年 9 月 22 日的首轮报告将 T2 对应到 Ana1。T2 是独立验证锁相环的对照芯片，仅测试了锁相环，结果符合预期。
         zh-tw: 2026 年 9 月 22 日的首輪報告將 T2 對應至 Ana1。T2 是獨立驗證鎖相迴路的對照晶片，僅測試鎖相迴路，結果符合預期。
-        en: The report dated September 22, 2026, identifies T2 as Ana1. The control chip was tested only for standalone PLL operation and gave the expected results.
+        en: "The September 22, 2026 report identifies T2 as Ana1. The team used this control chip to test the PLL in isolation. The PLL performed as expected."
       sources:
         - ecos-results
 
@@ -5671,7 +5671,7 @@
   sources: ["tan-eeg"]
 
 - id: venn-radio
-  placeReview: {"status":"insufficient","note":{"zh":"433.92 MHz 是收发器频率，GF180 是工艺线索，均不能确定实测或制造地点。","zh-tw":"433.92 MHz 是收發器頻率，GF180 是製程線索，均不能確定實測或製造地點。", "en":"The transceiver frequency and GF180 process do not establish a test or fabrication site."},"source":"venn-radio-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"433.92 MHz 是收发器频率，GF180 是工艺线索，均不能确定实测或制造地点。","zh-tw":"433.92 MHz 是收發器頻率，GF180 是製程線索，均不能確定實測或製造地點。", "en":"The 433.92 MHz figure refers to the transceiver frequency. Neither that frequency nor the GF180 process identifies the test or fabrication site."},"source":"venn-radio-post"}
   on: "2026-12-04"
   kind: "release"
   entity: "matthew-venn"
@@ -5763,7 +5763,7 @@
   sources: ["mpw-dialup-recap-post", "dialup-mpw-selection"]
 
 - id: free-shuttle-community
-  placeReview: {"status":"located","note":{"zh":"首轮公告明确列出美国 SkyWater 为班车制造合作方。此处记录机构，无法据此定位转发者或某一批次的产线。","zh-tw":"首輪公告明確列出美國 SkyWater 為共乘批次製造合作方。此處記錄機構，無法據此定位轉貼者或某一批次的產線。", "en":"The first shuttle announcement names US partner SkyWater. This locates the institution only, leaving the poster and individual production lines unlocated."},"source":"free-shuttle-community-post"}
+  placeReview: {"status":"located","note":{"zh":"首轮公告明确列出美国 SkyWater 为班车制造合作方。此处记录机构，无法据此定位转发者或某一批次的产线。","zh-tw":"首輪公告明確列出美國 SkyWater 為共乘批次製造合作方。此處記錄機構，無法據此定位轉貼者或某一批次的產線。", "en":"The first shuttle announcement names US-based SkyWater as a fabrication partner. It does not tell us where the person who shared the post was based or which production line handled a particular run."},"source":"free-shuttle-community-post"}
   location: "geo-free-shuttle-community-us"
   on: "2021-05-10"
   kind: "release"
@@ -5803,13 +5803,13 @@
   sources: ["designer-mpw-panel-post"]
 
 - id: mpw-2021-july
-  placeReview: {"status":"located","note":{"zh":"计划合作方 Efabless 位于美国，统计未列出投稿地点。","zh-tw":"計畫合作方 Efabless 位於美國，統計未列出投稿地點。", "en":"Program partner Efabless was based in the United States. The count does not locate submitters."},"source":"mpw-2021-july-post"}
+  placeReview: {"status":"located","note":{"zh":"计划合作方 Efabless 位于美国，统计未列出投稿地点。","zh-tw":"計畫合作方 Efabless 位於美國，統計未列出投稿地點。", "en":"Program partner Efabless was based in the United States. The submission count gives no information about where contributors were based."},"source":"mpw-2021-july-post"}
   location: "geo-mpw-2021-july-us"
   on: "2021-07-24"
   kind: "results"
   entity: "open-mpw"
   topics: ["community", "fabrication"]
-  title: {"zh":"OpenROAD 报告 SKY130 计划流片接近 100 次","zh-tw":"OpenROAD 報告 SKY130 計畫投片接近 100 次", "en":"OpenROAD reports nearly 100 SKY130 tapeouts"}
+  title: {"zh":"OpenROAD 报告 SKY130 计划流片接近 100 次","zh-tw":"OpenROAD 報告 SKY130 計畫投片接近 100 次", "en":"OpenROAD reports nearly 100 tapeouts in the SKY130 program"}
   summary:
     zh: "这一数字来自 OpenROAD 对 Efabless 与 Google 计划的阶段性统计，原帖使用约数。"
     zh-tw: "這一數字來自 OpenROAD 對 Efabless 與 Google 計畫的階段性統計，原始貼文使用約數。"
@@ -5841,7 +5841,7 @@
   summary:
     zh: "Matt Venn 介绍了多项目芯片工具的更新，并感谢 Paweł 和 Uri Shaked 的协助。"
     zh-tw: "Matt Venn 介紹了多專案晶片工具的更新，並感謝 Paweł 和 Uri Shaked 的協助。"
-    en: "Matt Venn announced an update to the multi-project tools and credited Paweł and Uri Shaked."
+    en: "Matt Venn announced an update to the tools for multi-project chips and thanked Paweł and Uri Shaked for their help."
   sources: ["mpw4-ram-support-post"]
 
 - id: mpw-3
@@ -5855,7 +5855,7 @@
   summary:
     zh: "项目方称其支持的流片累计超过 140 次。41 次是这一轮的增量，两项数字不能相加。"
     zh-tw: "專案團隊稱其支援的投片累計超過 140 次。41 次是這一輪的增量，兩項數字不能相加。"
-    en: "The project reported a cumulative total above 140 tapeouts. The 41 on this run are an increment included in that total."
+    en: "The project reported more than 140 tapeouts in total. That figure already includes the 41 from this run."
   sources: ["mpw-3-post"]
 
 - id: tiny-community-intros
@@ -5965,7 +5965,7 @@
   sources: ["efabless-a1-post"]
 
 - id: tt02-sent
-  placeReview: {"status":"located","source":"tt02-sent-post","note":{"zh":"美国机构 Efabless 发布了 TT02 寄送消息。公告所附的调试直播不能确定芯片从何地发出。","zh-tw":"美國機構 Efabless 釋出了 TT02 寄送訊息。公告所附的除錯直播不能確定晶片從何地發出。", "en":"US-based Efabless announced the TT02 shipments. The linked bring-up livestream does not establish the shipping origin."}}
+  placeReview: {"status":"located","source":"tt02-sent-post","note":{"zh":"美国机构 Efabless 发布了 TT02 寄送消息。公告所附的调试直播不能确定芯片从何地发出。","zh-tw":"美國機構 Efabless 釋出了 TT02 寄送訊息。公告所附的除錯直播不能確定晶片從何地發出。", "en":"US-based Efabless announced the TT02 shipments. The linked bring-up livestream does not say where the chips shipped from."}}
   location: "geo-tt02-sent-us"
   on: 2023-10-19
   kind: release
@@ -5986,7 +5986,7 @@
   shuttle: tt02
 
 - id: tt02-boot-report
-  placeReview: {"status":"located","source":"tt02-working","note":{"zh":"Venn 称芯片由美国机构 Efabless 寄出。实际寄件、收件和初测地点均未说明。","zh-tw":"Venn 稱晶片由美國機構 Efabless 寄出。實際寄件、收件和初測地點均未說明。", "en":"Venn identified US-based Efabless as the sender. The dispatch, delivery and initial test sites are unspecified."}}
+  placeReview: {"status":"located","source":"tt02-working","note":{"zh":"Venn 称芯片由美国机构 Efabless 寄出。实际寄件、收件和初测地点均未说明。","zh-tw":"Venn 稱晶片由美國機構 Efabless 寄出。實際寄件、收件和初測地點均未說明。", "en":"Venn said that US-based Efabless shipped the chips. He did not say where the chips were shipped from, delivered or first tested."}}
   location: "geo-tt02-boot-report-us"
   on: 2023-10-26
   kind: results
@@ -6048,7 +6048,7 @@
   sources: ["tt08-updates-post-post"]
 
 - id: near-capacity-comment
-  placeReview: {"status":"insufficient","note":{"zh":"剩余空间的评论没有说明制造地点，亦未给出测算机构。","zh-tw":"這則關於剩餘空間的評論並未提及製造地點或估算單位。", "en":"The capacity comment identifies neither a fabrication site nor a measuring institution."},"source":"near-capacity-comment-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"剩余空间的评论没有说明制造地点，亦未给出测算机构。","zh-tw":"這則關於剩餘空間的評論並未提及製造地點或估算單位。", "en":"The comment about remaining space identifies neither the fabrication site nor the institution that estimated the capacity."},"source":"near-capacity-comment-post"}
   on: "2024-11-20"
   kind: "release"
   entity: "tiny-platform"
@@ -6189,7 +6189,7 @@
   sources: ["cf-roundup"]
 
 - id: tiny-tpot-call
-  placeReview: {"status":"insufficient","note":{"zh":"八个赞助名额不代表八个地区或实体活动地点。","zh-tw":"八個贊助名額不代表八個地區或實體活動地點。", "en":"The eight sponsored slots establish neither eight regions nor a physical venue."},"source":"tiny-tpot-note"}
+  placeReview: {"status":"insufficient","note":{"zh":"八个赞助名额不代表八个地区或实体活动地点。","zh-tw":"八個贊助名額不代表八個地區或實體活動地點。", "en":"Eight sponsored slots do not imply eight regions or identify a venue."},"source":"tiny-tpot-note"}
   on: "2025-09-29"
   kind: "plan"
   entity: "tiny-tpot"
@@ -6198,7 +6198,7 @@
   summary:
     zh: "@i2cjak 分享了面向 11 月班车的赞助计划，模拟或数字设计均可参与。"
     zh-tw: "@i2cjak 分享了針對 11 月共乘批次的贊助計畫，類比或數位設計均可參與。"
-    en: "@i2cjak described support for the November shuttle, open to both analog and digital designs."
+    en: "@i2cjak shared a sponsorship plan for the November shuttle. Both analog and digital designs were eligible."
   sources: ["tiny-tpot-note"]
 
 - id: wafer-gf-progress
@@ -6273,7 +6273,7 @@
   sources: ["ecos-cadence-post"]
 
 - id: ecos-2610-review
-  placeReview: {"status":"located","note":{"zh":"本轮由中国的 ECOS 团队组织。评审状态不指明晶圆厂地点。","zh-tw":"本輪由中國的 ECOS 團隊組織。評審狀態不指明晶圓廠地點。", "en":"The ECOS team in China organized this round. Review status does not locate a fab."},"source":"ecos-2610-review-post"}
+  placeReview: {"status":"located","note":{"zh":"本轮由中国的 ECOS 团队组织。评审状态不指明晶圆厂地点。","zh-tw":"本輪由中國的 ECOS 團隊組織。評審狀態不指明晶圓廠地點。", "en":"The ECOS team in China organized this round. The review status does not identify the fab."},"source":"ecos-2610-review-post"}
   location: "geo-ecos-2610-review-cn"
   on: "2026-09-15"
   kind: "results"
@@ -6297,7 +6297,7 @@
   summary:
     zh: "Grabinski 转述的安排预计在 2027 年 2 月前后交付芯片。该时间是预估。"
     zh-tw: "Grabinski 轉述的安排預計在 2027 年 2 月前後交付晶片。該時間是預估。"
-    en: "Grabinski relayed a tentative schedule for delivery around February 2027. The date was an estimate."
+    en: "Grabinski said the team expected the chips around February 2027. That was an estimate."
   sources: ["opensusi-delivery-forecast-post"]
 
 - id: jane-protocol-plan
@@ -6314,7 +6314,7 @@
   sources: ["jane-protocol-plan-post", "jane-protocol-contest"]
 
 - id: stealthv-ws03
-  placeReview: {"status":"insufficient","note":{"zh":"StealthV Lite 的时序结果和名额来源都不能定位制造。","zh-tw":"StealthV Lite 的時序結果和名額來源都不能定位製造。", "en":"Timing results and slot sponsorship do not locate StealthV Lite fabrication."},"source":"stealthv-ws03-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"StealthV Lite 的时序结果和名额来源都不能定位制造。","zh-tw":"StealthV Lite 的時序結果和名額來源都不能定位製造。", "en":"Neither the timing results nor the source of funding for the shuttle slot identifies a fabrication site for StealthV Lite."},"source":"stealthv-ws03-post"}
   on: "2026-12-01"
   kind: "plan"
   entity: "kianv"
@@ -6340,7 +6340,7 @@
   sources: ["kianv-legacy-recall-post"]
 
 - id: bell-chip-demo
-  placeReview: {"status":"insufficient","note":{"zh":"TT08 声音组名次说明作品获奖，未说明这次展示的场地。","zh-tw":"TT08 聲音組名次說明作品獲獎，未說明這次展示的場地。", "en":"The TT08 sound category ranking identifies the prize but leaves the later demonstration venue open."},"source":"bell-chip-demo-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"TT08 声音组名次说明作品获奖，未说明这次展示的场地。","zh-tw":"TT08 聲音組名次說明作品獲獎，未說明這次展示的場地。", "en":"The TT08 sound category results confirm the award but do not say where the later demonstration took place."},"source":"bell-chip-demo-post"}
   on: "2026-12-03"
   kind: "release"
   entity: "michael-bell"
@@ -6377,11 +6377,11 @@
   summary:
     zh: "开发者称芯片首次运行即成功。与上一轮相比，该版本从 5 V 标准单元换为 3.3 V 标准单元。"
     zh-tw: "開發者稱晶片首次執行即成功。與上一輪相比，該版本從 5 V 標準元件換為 3.3 V 標準元件。"
-    en: "The developer reported success on the first try. This version moved from 5 V to 3.3 V standard cells compared with the previous run."
+    en: "The developer reported that the chip worked on the first try. This version used 3.3 V standard cells in place of the 5 V cells from the previous run."
   sources: ["kianv-legacy"]
 
 - id: kianv-linux-ws02
-  placeReview: {"status":"insufficient","note":{"zh":"WS02 上运行 Linux 的说明未披露硬件所在地点。","zh-tw":"WS02 上執行 Linux 的說明未公開硬體所在地點。", "en":"The WS02 Linux report does not locate the hardware."},"source":"kianv-linux-ws02-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"WS02 上运行 Linux 的说明未披露硬件所在地点。","zh-tw":"WS02 上執行 Linux 的說明未公開硬體所在地點。", "en":"The report on Linux running on WS02 does not say where the hardware was located."},"source":"kianv-linux-ws02-post"}
   on: "2026-12-19"
   kind: "results"
   entity: "kianv"
@@ -6827,7 +6827,7 @@
   sources: ["ic-agent-community-post", "codex-ic-flow"]
 
 - id: tapeloop-intro
-  placeReview: {"status":"insufficient","note":{"zh":"终端助手的介绍没有给出开发地点。","zh-tw":"終端機助手的介紹未提供開發地點。", "en":"The introduction does not locate development of the terminal assistant."},"source":"tapeloop-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"终端助手的介绍没有给出开发地点。","zh-tw":"終端機助手的介紹未提供開發地點。", "en":"The introduction does not say where the team developed the terminal assistant."},"source":"tapeloop-post"}
   on: "2026-12-22"
   kind: "release"
   entity: "tapeloop"
@@ -6937,7 +6937,7 @@
       source: montebianco-checks
 
 - id: smolcpu-report
-  placeReview: {"status":"located","source":"smolcpu-report-post","note":{"zh":"smolcpu 列入 TTGF26g，由新加坡机构 wafer.space 的第三轮班车承载。目录未说明个人投稿地点。","zh-tw":"smolcpu 列入 TTGF26g，由新加坡機構 wafer.space 的第三輪共乘批次承載。目錄未說明個人投稿地點。", "en":"The smolcpu design appears in TTGF26g on the third run of Singapore-based wafer.space. The directory does not locate the submitter."}}
+  placeReview: {"status":"located","source":"smolcpu-report-post","note":{"zh":"smolcpu 列入 TTGF26g，由新加坡机构 wafer.space 的第三轮班车承载。目录未说明个人投稿地点。","zh-tw":"smolcpu 列入 TTGF26g，由新加坡機構 wafer.space 的第三輪共乘批次承載。目錄未說明個人投稿地點。", "en":"The directory lists smolcpu in TTGF26g, part of the third run operated by Singapore-based wafer.space. It does not give the contributor’s location."}}
   location: "geo-smolcpu-report-sg"
   on: "2026-12-09"
   kind: "results"
@@ -7047,7 +7047,7 @@
       note:
         zh: 2026 年 12 月的论文注明该设计已提交至 TTSKY26e，未给出具体提交日。79.5 dB 来自版图后仿真，论文未报告样片实测。
         zh-tw: 2026 年 12 月的論文註明此設計已提交至 TTSKY26e，未列確切提交日。79.5 dB 來自佈局後模擬，論文未報告樣品實測結果。
-        en: The December 2026 paper identifies TTSKY26e without dating the design submission. The reported 79.5 dB comes from post-layout simulation. The paper gives no silicon measurements.
+        en: The December 2026 paper confirms submission to TTSKY26e but gives no submission date. The reported 79.5 dB comes from post-layout simulation. The paper reports no measurements from fabricated chips.
       sources:
         - vco-adc-paper
         - p89c-vco-entry
@@ -7110,7 +7110,7 @@
   sources: ["fsic-2022-invite-post", "fsic-2022-program"]
 
 - id: tiny-early-submission
-  placeReview: {"status":"insufficient","note":{"zh":"首次投稿消息没有说明设计者的所在地。","zh-tw":"首次投稿訊息沒有說明設計者的所在地。", "en":"The first submission notice does not locate the designer."},"source":"tiny-early-submission-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"首次投稿消息没有说明设计者的所在地。","zh-tw":"首次投稿訊息沒有說明設計者的所在地。", "en":"The first submission notice does not say where the designer was based."},"source":"tiny-early-submission-post"}
   on: "2022-08-30"
   kind: "results"
   entity: "tiny-platform"
@@ -7254,7 +7254,7 @@
   sources: ["serv-flexible-post", "qamcom-serv", "serv-core"]
 
 - id: tiny-vga-share
-  placeReview: {"status":"insufficient","note":{"zh":"VGA Playground 是共享的工具入口，未说明开发团队或使用地点。","zh-tw":"VGA Playground 是共享的工具入口，未說明開發團隊或使用地點。", "en":"The VGA Playground link identifies neither the development institution nor a user location."},"source":"tiny-vga-share-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"VGA Playground 是共享的工具入口，未说明开发团队或使用地点。","zh-tw":"VGA Playground 是共享的工具入口，未說明開發團隊或使用地點。", "en":"The VGA Playground link identifies neither the development team nor where the tool was used."},"source":"tiny-vga-share-post"}
   on: "2024-09-23"
   kind: "release"
   entity: "tiny-platform"
@@ -7290,7 +7290,7 @@
   summary:
     zh: "lowRISC 转述 Google 的消息，称面向 Chromebook 的首批量产芯片已开始制造，数据中心集成仍是后续计划。"
     zh-tw: "lowRISC 轉述 Google 的訊息，稱針對 Chromebook 的首批次產晶片已開始製造，資料中心整合仍是後續計畫。"
-    en: "Citing Google, lowRISC said fabrication had started on production silicon for Chromebooks. Data center integration was still a future step."
+    en: "Citing Google, lowRISC said fabrication had begun on the first production chips for Chromebooks. Integration into data centers was still at the planning stage."
   sources: ["ot-chromebook-notice-post"]
 
 - id: berlin-lightning
@@ -7455,7 +7455,7 @@
   summary:
     zh: "作者说明收到的是 RP2040 温度传感器的数据。这个微控制器负责调度搭载 Tiny Tapeout 芯片的载荷实验。"
     zh-tw: "作者說明收到的是 RP2040 溫度感測器的資料。這個微控制器負責排程搭載 Tiny Tapeout 晶片的載荷實驗。"
-    en: "The author identified the data as temperature readings from the RP2040 that controls the payload experiments involving a Tiny Tapeout chip."
+    en: "The author said the readings came from the temperature sensor in the RP2040 microcontroller. It manages the payload experiments that use a Tiny Tapeout chip."
   sources: ["spasics-results", "tt-orbit"]
 
 - id: kianv-dual-boot
@@ -7623,7 +7623,7 @@
   sources: ["ecos-maker-fair-post", "ecos-maker-preview"]
 
 - id: greek-mux-demo
-  placeReview: {"status":"insufficient","note":{"zh":"Greek Inventors 是账号名，不能据此定位多路选择器测试。","zh-tw":"Greek Inventors 是帳號名，不能據此定位多工器測試。", "en":"The account name Greek Inventors does not locate the multiplexer test."},"source":"greek-mux-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"Greek Inventors 是账号名，不能据此定位多路选择器测试。","zh-tw":"Greek Inventors 是帳號名，不能據此定位多工器測試。", "en":"The name Greek Inventors does not tell us where the multiplexer was tested."},"source":"greek-mux-post"}
   on: "2026-12-15"
   kind: "results"
   entity: "greek-inventors-mux"
@@ -7698,7 +7698,7 @@
   entity: "abdillah-aziz"
   topics: ["education", "community"]
   related: ["ieee-sscs"]
-  title: {"zh":"Abdillah Aziz 回顾印度尼西亚队伍的流片资格","zh-tw":"Abdillah Aziz 回顧印尼隊伍的投片資格", "en":"Abdillah Aziz recounts eligibility for Indonesian teams"}
+  title: {"zh":"Abdillah Aziz 回顾印度尼西亚队伍的流片资格","zh-tw":"Abdillah Aziz 回顧印尼隊伍的投片資格", "en":"Abdillah Aziz recalls how Indonesian teams qualified for tapeout"}
   summary:
     zh: "据 Aziz 估计，约 300 名参加者中约有 50 人来自印度尼西亚。他称最终有 8 支队伍的 26 名印度尼西亚参加者取得流片资格。"
     zh-tw: "據 Aziz 估計，約 300 名參與者中約有 50 人來自印尼。他稱最終有 8 支隊伍的 26 名印尼參與者取得投片資格。"
@@ -7726,7 +7726,7 @@
   shuttle: ecos-55-first
 
 - id: ecos-first-gds
-  placeReview: {"status":"located","note":{"zh":"首批版图由中国的 ECOS 团队组织提交。交付文件不确定生产厂址。","zh-tw":"首批佈局由中國的 ECOS 團隊組織提交。交付檔案不確定生產廠址。", "en":"The ECOS team in China coordinated the first layout submission. The file handoff does not locate production."},"source":"ecos-results"}
+  placeReview: {"status":"located","note":{"zh":"首批版图由中国的 ECOS 团队组织提交。交付文件不确定生产厂址。","zh-tw":"首批佈局由中國的 ECOS 團隊組織提交。交付檔案不確定生產廠址。", "en":"The ECOS team in China coordinated the first layout submission. The file transfer does not identify the fabrication site."},"source":"ecos-results"}
   location: "geo-ecos-first-gds-cn"
   on: 2026-01
   kind: tapeout
@@ -7754,7 +7754,7 @@
   kind: "release"
   entity: "echiphub-scl"
   topics: ["fabrication", "pdk"]
-  title: {"zh":"ISHI 会介绍印度 eChipHub 与 SCL 的共享流片计划","zh-tw":"ISHI 會介紹印度 eChipHub 與 SCL 的共享投片計畫", "en":"ISHI-KAI highlights India’s eChipHub–SCL shuttle"}
+  title: {"zh":"ISHI 会介绍印度 eChipHub 与 SCL 的共享流片计划","zh-tw":"ISHI 會介紹印度 eChipHub 與 SCL 的共享投片計畫", "en":"ISHI-KAI highlights India’s eChipHub–SCL shared wafer program"}
   summary:
     zh: "官方问答列出 1.2 µm 和 0.8 µm 工艺，接受数字与模拟设计。这一天是社区介绍日期，计划的确切启动日仍待确认。"
     zh-tw: "官方問答列出 1.2 µm 和 0.8 µm 製程，接受數位與類比設計。這一天是社群介紹日期，計畫的確切啟動日仍待確認。"
@@ -7762,7 +7762,7 @@
   sources: ["scl-faq", "scl-sharing", "echiphub-report"]
 
 - id: r2g-license-note
-  placeReview: {"status":"insufficient","note":{"zh":"R2G 的 MIT 标记指软件许可证。时区与许可证均不能定位团队。","zh-tw":"R2G 的 MIT 標記指軟體授權條款。時區與授權條款均不能定位團隊。", "en":"MIT denotes the R2G software license. Neither the license nor the date conversion locates the team."},"source":"r2g-community-note"}
+  placeReview: {"status":"insufficient","note":{"zh":"R2G 的 MIT 标记指软件许可证。时区与许可证均不能定位团队。","zh-tw":"R2G 的 MIT 標記指軟體授權條款。時區與授權條款均不能定位團隊。", "en":"MIT refers to the R2G software license. Neither the license nor the time zone used to convert the date identifies the team’s location."},"source":"r2g-community-note"}
   on: "2026-12-21"
   kind: "release"
   entity: "openroad"
@@ -7819,7 +7819,7 @@
   sources: ["chipathon-projects-2022"]
 
 - id: open-silicon-request
-  placeReview: {"status":"insufficient","note":{"zh":"简短呼吁没有点名任何芯片项目、研究单位或活动。","zh-tw":"簡短呼籲沒有點名任何晶片專案、研究單位或活動。", "en":"The brief appeal names no project, institution or event."},"source":"open-silicon-request-post"}
+  placeReview: {"status":"insufficient","note":{"zh":"简短呼吁没有点名任何芯片项目、研究单位或活动。","zh-tw":"簡短呼籲沒有點名任何晶片專案、研究單位或活動。", "en":"The brief appeal names no chip project, research institution or event."},"source":"open-silicon-request-post"}
   on: "2026-12-19"
   kind: "release"
   entity: "chip-design-disclosure"
@@ -7865,7 +7865,7 @@
     en: The release adds a -formal option to prep for design elaboration before formal verification. The new pmux2bmux pass converts certain decoded multiplexer structures to binary multiplexers.
 
 - id: or1k-manual-public
-  placeReview: {"status":"insufficient","note":{"zh":"手册修订记录未注明首次公开地点。","zh-tw":"手冊修訂記錄未註明首次公開地點。", "en":"The revision table does not locate the manual’s first public release."},"source":"or1k-manual"}
+  placeReview: {"status":"insufficient","note":{"zh":"手册修订记录未注明首次公开地点。","zh-tw":"手冊修訂記錄未註明首次公開地點。", "en":"The revision history does not say where the manual was first released."},"source":"or1k-manual"}
   on: 2001-04-07
   kind: release
   entity: openrisc
@@ -7909,7 +7909,7 @@
     - sparc-t1
 
 - id: or1k-linux-31
-  placeReview: {"status":"insufficient","note":{"zh":"内核变更记录不能确认 OpenRISC 补丁的开发地。","zh-tw":"核心變更記錄不能確認 OpenRISC 修補程式的開發地。", "en":"The kernel changes do not locate work on the OpenRISC patches."},"source":"kernel-31"}
+  placeReview: {"status":"insufficient","note":{"zh":"内核变更记录不能确认 OpenRISC 补丁的开发地。","zh-tw":"核心變更記錄不能確認 OpenRISC 修補程式的開發地。", "en":"The kernel changes do not show where the OpenRISC patches were developed."},"source":"kernel-31"}
   on: 2011-10-24
   kind: release
   entity: openrisc
@@ -8036,12 +8036,12 @@
   summary:
     zh: 项目组收到 760 人报名，并尝试由学生指导学生。报名人数不能用作流片数量。
     zh-tw: "專案團隊收到 760 人報名，並嘗試由學生指導學生。報名人數不能用作投片數量。"
-    en: The program recorded 760 applicants and introduced peer mentoring. Applications measure participation interest, not tapeouts.
+    en: "The program attracted 760 applicants and tried peer mentoring. The figure counts applicants, not tapeouts."
   sources:
     - ysyx-cohorts
 
 - id: ieda-chip-001-tapeout
-  placeReview: {"status":"located","source":"ieda-chip-001","note":{"zh":"处理器来自中国科学院大学与中科院计算所发起的一生一芯项目。110 nm 不能定位晶圆厂。","zh-tw":"處理器來自中國科學院大學與中科院計算所發起的一生一芯專案。110 nm 不能定位晶圓廠。", "en":"The processor came from YSYX, launched in China by UCAS and the Institute of Computing Technology, CAS. The 110 nm node does not locate the fab."}}
+  placeReview: {"status":"located","source":"ieda-chip-001","note":{"zh":"处理器来自中国科学院大学与中科院计算所发起的一生一芯项目。110 nm 不能定位晶圆厂。","zh-tw":"處理器來自中國科學院大學與中科院計算所發起的一生一芯專案。110 nm 不能定位晶圓廠。", "en":"The processor came from YSYX, a program launched in China by UCAS and the Institute of Computing Technology, CAS. The 110 nm node alone does not identify the fab."}}
   location: "geo-ieda-chip-001-tapeout-cn"
   on: 2022-02-02
   kind: tapeout
@@ -8886,7 +8886,7 @@
     - ngspice-log
 
 - id: verilator-cpp-rewrite
-  placeReview: {"status":"insufficient","note":{"zh":"项目回顾没有说明 C++ 重写工作的地点。","zh-tw":"專案回顧沒有說明 C++ 重寫工作的地點。", "en":"The project history does not locate the C++ rewrite."},"source":"verilator-origins"}
+  placeReview: {"status":"insufficient","note":{"zh":"项目回顾没有说明 C++ 重写工作的地点。","zh-tw":"專案回顧沒有說明 C++ 重寫工作的地點。", "en":"The project history does not say where the C++ rewrite took place."},"source":"verilator-origins"}
   title:
     zh: Wilson Snyder 用 C++ 重写 Verilator
     zh-tw: "Wilson Snyder 用 C++ 重寫 Verilator"
@@ -8904,7 +8904,7 @@
     - verilator-origins
 
 - id: ngspice-rework-15
-  placeReview: {"status":"insufficient","note":{"zh":"混合信号扩展的版本记录未注明开发地点。","zh-tw":"混合訊號擴充的版本記錄未註明開發地點。", "en":"The release notes do not locate work on the mixed-signal extensions."},"source":"ngspice-log"}
+  placeReview: {"status":"insufficient","note":{"zh":"混合信号扩展的版本记录未注明开发地点。","zh-tw":"混合訊號擴充的版本記錄未註明開發地點。", "en":"The release notes do not say where the mixed-signal extensions were developed."},"source":"ngspice-log"}
   title:
     zh: ngspice Rework 15 引入混合信号仿真扩展
     zh-tw: "ngspice Rework 15 引入混合訊號模擬擴充"
@@ -8940,7 +8940,7 @@
     - ngspice-log
 
 - id: verilator-systemverilog-dpi
-  placeReview: {"status":"insufficient","note":{"zh":"项目史未给出 DPI 支持的开发地点。","zh-tw":"專案史未說明 DPI 支援的開發地點。", "en":"The project history does not locate work on DPI support."},"source":"verilator-origins"}
+  placeReview: {"status":"insufficient","note":{"zh":"项目史未给出 DPI 支持的开发地点。","zh-tw":"專案史未說明 DPI 支援的開發地點。", "en":"The project history does not specify where DPI support was developed."},"source":"verilator-origins"}
   title:
     zh: Verilator 扩展 SystemVerilog 与 DPI 支持
     zh-tw: "Verilator 擴充 SystemVerilog 與 DPI 支援"
@@ -9013,7 +9013,7 @@
         en: Uriel Jaramillo Toral wrote the design retrospective.
 
 - id: xiangshan-forks-1000
-  placeReview: {"status":"located","source":"xiangshan-forks-report","note":{"zh":"中国科学院计算技术研究所牵头发起香山项目，北京开源芯片研究院参与产业合作。派生数无法定位仓库用户。","zh-tw":"中國科學院計算技術研究所主導發起香山專案，北京開源晶片研究院參與產業合作。派生數無法定位儲存庫使用者。", "en":"The Institute of Computing Technology of the Chinese Academy of Sciences initiated XiangShan. The Beijing Institute of Open Source Chip works with industry. The fork count does not locate users."}}
+  placeReview: {"status":"located","source":"xiangshan-forks-report","note":{"zh":"中国科学院计算技术研究所牵头发起香山项目，北京开源芯片研究院参与产业合作。派生数无法定位仓库用户。","zh-tw":"中國科學院計算技術研究所主導發起香山專案，北京開源晶片研究院參與產業合作。派生數無法定位儲存庫使用者。", "en":"The Institute of Computing Technology of the Chinese Academy of Sciences led the launch of XiangShan. The Beijing Institute of Open Source Chip works with industry partners. The fork count does not reveal where repository users are based."}}
   location: "geo-xiangshan-forks-1000-cn"
   title:
     zh: 香山主仓库达到 1,000 次 Fork

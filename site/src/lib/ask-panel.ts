@@ -50,7 +50,7 @@ function render(result:Answer, lang:Language) {
     fragment.append(action);
     if (option.kind==='selection' && result.selection?.key==='uses') {
       const target=base+'/'+lang+'/resources/?uses='+result.selection.ids.join(',')+'#following';
-      const follow=link(target,lang === 'zh-tw' ? '預覽追蹤此技術交集' : lang === 'zh' ? '预览关注此技术交集' : 'Preview this intersection');
+      const follow=link(target,lang === 'zh-tw' ? '預覽追蹤此技術交集' : lang === 'zh' ? '预览关注此技术交集' : 'Preview this combination');
       follow.className='answer-option';
       follow.dataset.action='intersection';
       fragment.append(follow);
@@ -135,7 +135,7 @@ export function setupAsk(panel:HTMLDialogElement) {
     const q=input.value.trim();
     if(!q){input.focus();return}
     if(!revision){
-      feedback.textContent=lang === 'zh-tw' ? '草稿預覽未簽核。請在已簽核的網站使用問答。' : lang === 'zh' ? '草稿预览未签核。请在已签核的站点使用问答。' : 'Answers are available in a signed edition. This is a draft preview.';
+      feedback.textContent=lang === 'zh-tw' ? '草稿預覽未簽核。請在已簽核的網站使用問答。' : lang === 'zh' ? '草稿预览未签核。请在已签核的站点使用问答。' : 'Ask a question on the published site. Answers are unavailable in this draft preview.';
       return;
     }
     const token=generation;

@@ -53,13 +53,13 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
 <div class="atlas">
   <header class="page-heading">
     <div><span class="folio">{lang === 'zh-tw' ? '探索 / 地圖' : lang === 'zh' ? '探索 / 地图' : 'Explore / Atlas'}</span><h1>{lang === 'zh-tw' ? '事件地圖' : lang === 'zh' ? '事件地图' : 'Global atlas'}</h1>
-      <p>{lang === 'zh-tw' ? '依機構所在地、活動會場、製造地或作者所在地查詢事件。' : lang === 'zh' ? '按记录的机构、会场、制造地或作者所在地查找事件。' : 'Explore documented venues, institutions, fabrication sites and author locations.'}</p>
+      <p>{lang === 'zh-tw' ? '依機構所在地、活動會場、製造地或作者所在地查詢事件。' : lang === 'zh' ? '按记录的机构、会场、制造地或作者所在地查找事件。' : 'Explore events by venue, institutional affiliation, fabrication site or author location.'}</p>
     </div>
     <div class="browse-actions"><button data-share class="outline interactive" type="button">
       <Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span>
     </button></div>
   </header>
-  <div role="group" class="geo-tabs interactive" aria-label={lang === 'zh-tw' ? '按地點證據瀏覽' : lang === 'zh' ? '按地点证据浏览' : 'Browse by location evidence'}>
+  <div role="group" class="geo-tabs interactive" aria-label={lang === 'zh-tw' ? '按地點證據瀏覽' : lang === 'zh' ? '按地点证据浏览' : 'Browse events by location'}>
     {geoGroups.map(key=><button type="button" data-geo={key} aria-pressed={key==='located'?'true':'false'} aria-controls="atlas-results">
       <span>{geoLabels[key][lang]}</span>
       <b>{key==='all'?total:directory.filter(r=>r.geo===key).length}</b>
@@ -143,7 +143,7 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
         <span>{lang === 'zh-tw' ? '事件數' : lang === 'zh' ? '事件数' : 'Events'}</span>
         {[(lang === 'zh-tw' ? '資料不足' : lang === 'zh' ? '数据不足' : 'Insufficient data'),'1','2–3','4+'].map((label,i)=><span><i data-level={i}/>{label}</span>)}
       </div>
-      <p class="atlas-foot">{lang === 'zh-tw' ? '標記代表國家，顏色只表示本站收錄的事件數。放大歐洲地圖只會改變顯示範圍。' : lang === 'zh' ? '标记指向国家，颜色只表示本站收录量。欧洲放大只改变视野。' : 'Markers indicate countries. Colour shows archive counts. Europe detail only changes the view.'}
+      <p class="atlas-foot">{lang === 'zh-tw' ? '標記代表國家，顏色只表示本站收錄的事件數。放大歐洲地圖只會改變顯示範圍。' : lang === 'zh' ? '标记指向国家，颜色只表示本站收录量。欧洲放大只改变视野。' : 'Markers show countries. Color indicates how many events the archive covers. Zooming in on Europe changes only the map view.'}
         <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
       </p>
     </section>
@@ -165,13 +165,13 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
       <a data-geo-link="timeline">{lang === 'zh-tw' ? '在時間軸檢視' : lang === 'zh' ? '在时间线查看' : 'Open timeline'} ↗</a>
       <a data-geo-link="news">{lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Related news'} ↗</a>
       <a data-geo-link="wiki">{lang === 'zh-tw' ? '相關百科' : lang === 'zh' ? '相关百科' : 'Related entries'} ↗</a>
-      <a data-geo-follow hidden>{lang === 'zh-tw' ? '預覽地區追蹤' : lang === 'zh' ? '预览地区关注' : 'Preview region follow'} ↗</a>
+      <a data-geo-follow hidden>{lang === 'zh-tw' ? '預覽地區追蹤' : lang === 'zh' ? '预览地区关注' : 'Preview updates for this region'} ↗</a>
     </div>
     <div class="atlas-subhead">
       <h2 aria-live="polite" data-results>{lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Matching events'} · {rows.length}</h2>
       <a href={href(lang,'statistics')}>{lang === 'zh-tw' ? '檢視統計' : lang === 'zh' ? '查看统计' : 'Statistics'} ↗</a>
     </div>
-    <p class="atlas-empty" hidden={!!items.length}>{lang === 'zh-tw' ? '資料不足，沒有符合目前條件的事件。' : lang === 'zh' ? '数据不足，当前条件下没有匹配事件。' : 'Insufficient data for this selection.'}
+    <p class="atlas-empty" hidden={!!items.length}>{lang === 'zh-tw' ? '資料不足，沒有符合目前條件的事件。' : lang === 'zh' ? '数据不足，当前条件下没有匹配事件。' : 'Insufficient data. No events match these filters.'}
       <button type="button" class="interactive">{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清除筛选' : 'Clear filters'}</button></p>
     <ul>
       {directory.map(({event,row,geo})=>{
@@ -201,9 +201,9 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
   </section>
   <details class="atlas-method">
     <summary>{lang === 'zh-tw' ? '資料來源與解讀' : lang === 'zh' ? '数据来源与解读' : 'Sources and interpretation'}</summary>
-    <p>{lang === 'zh-tw' ? '用事件網址末尾的 ID 提問，例如「地點 spasics-launch」、「機構 basilisk-release」或「計畫會場 openroad-vlsid」。' : lang === 'zh' ? '用事件网址末尾的 ID 提问，例如“地点 spasics-launch”、“机构 basilisk-release”或“计划会场 openroad-vlsid”。' : 'Ask with the ID at the end of an event URL, such as “Locations for spasics-launch”, “Institution basilisk-release” or “Planned venue openroad-vlsid”.'}</p>
-    <p>{lang === 'zh-tw' ? '按起始年和主題統計有地區依據的事件。選擇地點類型可篩選地圖標記，選擇國家可篩選下方清單。跨國合作在每個相關國家各計一次，全球與歐洲的統計各自排除重複事件。預告中的預定會場不計入已舉辦活動。機構所在地不代表製造地。沒有紀錄的地區只表示資料不足，不能據此判斷當地產業規模或活躍度。' : lang === 'zh' ? '按起始年和主题统计有地区依据的事件。地点类型筛选标记，国家筛选下方列表。跨国合作在每个相关国家各计一次，全球和欧洲汇总各按事件去重。预告中的计划会场不计入已举办活动。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。' : 'Coverage follows the start year and topic. Location type filters markers, while country filters the event list. An event counts once per country and once in each applicable total (world or Europe). Planned venues are excluded. An institution address does not establish a manufacturing site. Gaps reflect limited coverage and say nothing about local industry size or activity.'}</p>
-    <p>{lang === 'zh-tw' ? '原始素材另有按大洲編寫的定性觀察，未折算為事件數或地圖色階。' : lang === 'zh' ? '原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。' : 'The original continent notes contain qualitative observations. These do not affect the counts or colours.'}
+    <p>{lang === 'zh-tw' ? '用事件網址末尾的 ID 提問，例如「地點 spasics-launch」、「機構 basilisk-release」或「計畫會場 openroad-vlsid」。' : lang === 'zh' ? '用事件网址末尾的 ID 提问，例如“地点 spasics-launch”、“机构 basilisk-release”或“计划会场 openroad-vlsid”。' : 'Use the ID at the end of an event URL. Try “Locations for spasics-launch”, “Institution basilisk-release” or “Planned venue openroad-vlsid”.'}</p>
+    <p>{lang === 'zh-tw' ? '按起始年和主題統計有地區依據的事件。選擇地點類型可篩選地圖標記，選擇國家可篩選下方清單。跨國合作在每個相關國家各計一次，全球與歐洲的統計各自排除重複事件。預告中的預定會場不計入已舉辦活動。機構所在地不代表製造地。沒有紀錄的地區只表示資料不足，不能據此判斷當地產業規模或活躍度。' : lang === 'zh' ? '按起始年和主题统计有地区依据的事件。地点类型筛选标记，国家筛选下方列表。跨国合作在每个相关国家各计一次，全球和欧洲汇总各按事件去重。预告中的计划会场不计入已举办活动。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。' : 'Filter events by start year and topic. Location type filters the map markers. Selecting a country filters the list below. An event counts once per country and once in each applicable total (world or Europe). Announced venues are excluded until the event is confirmed. An institution’s address does not tell us where a chip was fabricated. Gaps in coverage tell us little about the size or activity of the local industry.'}</p>
+    <p>{lang === 'zh-tw' ? '原始素材另有按大洲編寫的定性觀察，未折算為事件數或地圖色階。' : lang === 'zh' ? '原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。' : 'The regional notes describe trends by continent. They do not affect the counts or map colors.'}
       <a href="https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md#L183-L199">{lang === 'zh-tw' ? '查閱原始說明' : lang === 'zh' ? '查阅原始说明' : 'Read the original notes'} ↗</a></p>
   </details>
 </div>

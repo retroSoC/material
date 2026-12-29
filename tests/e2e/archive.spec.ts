@@ -50,7 +50,7 @@ test('month precision and cancellation are preserved in both languages', async (
     // A reviewed location limitation must not be mistaken for a pending source.
     await expect(page.locator('.notice:not([data-place-note])')).toHaveCount(0);
     await expect(page.locator('[data-place-note]')).toContainText(
-      lang==='zh'?'收到 TT07 开发板不能定位该计划':'Receiving a TT07 board does not locate that proposal',
+      lang==='zh'?'收到 TT07 开发板不能定位该计划':'Receiving a TT07 board does not tell us where the author made the proposal',
     );
     await expect(page.locator('.aliases a[href*="/atlas/"]')).toHaveCount(0);
     await expect(page.locator('.sources .checked')).toHaveCount(2);

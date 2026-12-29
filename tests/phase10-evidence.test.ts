@@ -52,7 +52,10 @@ test('the remaining 57 gaps and 45 existing profiles have individual trilingual 
 });
 
 test('11 shuttle packages record evidence dates without inventing manufacturing milestones',{timeout:30000},()=>{
-  const previous=replay(history('.').slice(0,100)).data;
+  const log=history('.');
+  const previous=replay(log.slice(0,100)).data;
+  const beforeCopyEdit=replay(log.slice(0,102)).data;
+  const priorRuns=new Map(beforeCopyEdit.tapeouts.map(t=>[t.id,t]));
   const gaps=previous.tapeouts.filter(t=>t.status!=='host'&&!t.progress?.length);
   expect(gaps).toHaveLength(11);
   expect(new Set(gaps.map(t=>t.parent)).size).toBe(5);
@@ -63,7 +66,18 @@ test('11 shuttle packages record evidence dates without inventing manufacturing 
     expect(current.parent).toBe(old.parent);
     expect(current.status).toBe(old.status);
     if(old.status==='host')expect(current.progress).toBeUndefined();
-    for(const item of old.progress??[])expect(current.progress).toContainEqual(item);
+    // Check the original text against the historical edition. All subsequent
+    // stage facts, dates, sources, sample IDs and both Chinese notes must still match.
+    const prior=priorRuns.get(old.id)!;
+    for(const item of old.progress??[])expect(prior.progress).toContainEqual(item);
+    for(const item of prior.progress??[]){
+      const updated=current.progress!.find(p=>p.stage===item.stage && p.source===item.source)!;
+      expect(updated,old.id).toBeDefined();
+      const {en,...otherTranslations}=updated.note;
+      expect(en.trim(),old.id).not.toBe('');
+      expect(otherTranslations).toEqual({zh:item.note.zh,'zh-tw':item.note['zh-tw']});
+      expect({...updated,note:otherTranslations}).toEqual({...item,note:otherTranslations});
+    }
   }
   for(const gap of gaps){
     const run=byId.get(gap.id)!;

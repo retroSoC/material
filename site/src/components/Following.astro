@@ -28,11 +28,11 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     <small id="watch-sync" role="status"></small>
   </div>
   <p>{publicRevision
-    ? (lang === 'zh-tw' ? '偏好僅儲存在目前瀏覽器，三種語言共用。' : lang === 'zh' ? '偏好仅保存在当前浏览器，三种语言共用。' : 'Preferences stay in this browser and work in all three languages.')
-    : (lang === 'zh-tw' ? '預覽時重新整理頁面會清除選擇。' : lang === 'zh' ? '预览时刷新页面会清空选择。' : 'Preview selections reset on reload.')}</p>
+    ? (lang === 'zh-tw' ? '偏好僅儲存在目前瀏覽器，三種語言共用。' : lang === 'zh' ? '偏好仅保存在当前浏览器，三种语言共用。' : 'This browser saves your preferences for all three languages.')
+    : (lang === 'zh-tw' ? '預覽時重新整理頁面會清除選擇。' : lang === 'zh' ? '预览时刷新页面会清空选择。' : 'Reloading the page clears your preview selections.')}</p>
   <div class="watch-layout">
     <div class="watch-editor">
-    <h3>{lang === 'zh-tw' ? '新增追蹤' : lang === 'zh' ? '新建关注' : 'Add a follow'}</h3>
+    <h3>{lang === 'zh-tw' ? '新增追蹤' : lang === 'zh' ? '新建关注' : 'What to follow'}</h3>
   <form id="watch-form">
   <label class="watch-type"><span class="sr-only">{lang === 'zh-tw' ? '追蹤方式' : lang === 'zh' ? '关注方式' : 'Follow by'}</span>
     <select id="watch-mode">
@@ -41,7 +41,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       <option value="conditions">{tr('项目条件','專案條件','Project criteria')}</option>
       {regions.length>0 && <option value="region">{lang === 'zh-tw' ? '地區與地點類型' : lang === 'zh' ? '地区与地点类型' : 'Region and location role'}</option>}
       <option value="entity">{lang === 'zh-tw' ? '條目與事件關係' : lang === 'zh' ? '对象与事件关系' : 'Entry and event role'}</option>
-      {evidence.byTarget.size>0 && <option value="uses">{lang === 'zh-tw' ? '技術交集' : lang === 'zh' ? '技术交集' : 'Technical intersection'}</option>}
+      {evidence.byTarget.size>0 && <option value="uses">{lang === 'zh-tw' ? '技術交集' : lang === 'zh' ? '技术交集' : 'Technology combination'}</option>}
     </select>
   </label>
     <label><span class="sr-only">{lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Project'}</span>
@@ -114,7 +114,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       </fieldset>
     </fieldset>
     <fieldset hidden id="watch-uses">
-      <legend>{lang === 'zh-tw' ? '同一案例的同一版本中同時使用或實作' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same case and version'}</legend>
+      <legend>{lang === 'zh-tw' ? '同一案例的同一版本中同時使用或實作' : lang === 'zh' ? '同一案例和版本中同时使用或实现' : 'Used or implemented together in the same version of a design'}</legend>
       {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
         <label><input type="checkbox" value={e.id}/><span>{e.name[lang]}</span></label>)}
     </fieldset>

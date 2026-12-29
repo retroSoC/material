@@ -26,7 +26,7 @@ const {lang}=Astro.props as {lang:Language};
   <div class="empty-icon"><Icon name="search" size={40}/></div>
   <p role="status" aria-live="polite"></p>
   <div class="lookup-recovery" hidden>
-    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵字。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try a project name, alias or a shorter search.'}</div>
+    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵字。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try the full project name, an alias or a shorter search term.'}</div>
     <div class="suggestions" aria-label={lang === 'zh-tw' ? '搜尋建議' : lang === 'zh' ? '搜索建议' : 'Suggestions'}></div>
     <button class="outline" type="button" data-retry hidden>{lang === 'zh-tw' ? '重新載入索引' : lang === 'zh' ? '重新加载索引' : 'Retry search'}</button>
     <button class="outline" type="button" data-clear-search>{lang === 'zh-tw' ? '清除搜尋' : lang === 'zh' ? '清空搜索' : 'Clear search'}</button>
@@ -154,7 +154,7 @@ const {lang}=Astro.props as {lang:Language};
       list.replaceChildren();
       recovery.hidden=false;
       retry.hidden=false;
-      status.textContent=lang === 'zh-tw' ? '暫時無法搜尋，請稍後再試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please retry.';
+      status.textContent=lang === 'zh-tw' ? '暫時無法搜尋，請稍後再試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please try again.';
     } finally {loading=undefined}
   }
   function switchMode(asking:boolean) {

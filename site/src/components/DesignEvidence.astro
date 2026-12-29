@@ -28,7 +28,7 @@ const stages:Record<DesignLink['stage'],string>={
   </div>
   <p class="limit">{t('只列出有出处的关联。下方日期属于事件，进展仅适用于所列设计或样品。',
     '僅列有出處的關聯。下方日期屬於事件，進度僅適用於所列設計或樣品。',
-    'Dates refer to events. Each finding covers only the named design or sample.')}</p>
+    'Only documented links appear here. Dates refer to events. Each result applies only to the design or sample named.')}</p>
   {rows.map(row=><article class="instance" id={'design-'+row.id} data-design-link={row.id}>
     <header>
       <div class="identity">

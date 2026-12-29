@@ -31,11 +31,25 @@ describe('second geography pass and role-specific queries',()=>{
     const reviewed=replay(log.slice(0,101)).data;
     const byId=new Map(reviewed.events.map(e=>[e.id,e]));
     const locationsById=(input:typeof data)=>new Map(locationRows(input).map(row=>[row.id,row]));
-    expect(locationsById(data)).toEqual(locationsById(reviewed));
+    // Preserve the full historical comparison, including the original wording.
+    const beforeCopyEdit=replay(log.slice(0,102)).data;
+    expect(locationsById(beforeCopyEdit)).toEqual(locationsById(reviewed));
+    // Only English location notes were reworded. Compare all other review fields
+    // (including the source and both Chinese notes) as well as the geographic index.
+    type Review=(typeof data.events)[number]['placeReview'];
+    const locationFacts=(review:Review|null)=>{
+      if(!review)return review;
+      const {en,...translations}=review.note;
+      expect(en.trim()).not.toBe('');
+      return {...review,note:translations};
+    };
+    const locations=(input:typeof data)=>new Map(locationRows(input).map(({review,...row})=>
+      [row.id,{...row,review:locationFacts(review)}]));
+    expect(locations(data)).toEqual(locations(reviewed));
     for(const event of data.events){
       const prior=byId.get(event.id)!;
-      expect([event.entity,event.kind,event.on,event.end,event.location,event.placeLinks,event.placeReview])
-        .toEqual([prior.entity,prior.kind,prior.on,prior.end,prior.location,prior.placeLinks,prior.placeReview]);
+      expect([event.entity,event.kind,event.on,event.end,event.location,event.placeLinks,locationFacts(event.placeReview)])
+        .toEqual([prior.entity,prior.kind,prior.on,prior.end,prior.location,prior.placeLinks,locationFacts(prior.placeReview)]);
     }
     const get=(id:string)=>byId.get(id)!;
     expect(new Set(rows.map(row=>row.id))).toEqual(new Set(prev.events.map(e=>e.id)));

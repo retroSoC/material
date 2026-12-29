@@ -70,7 +70,7 @@ const stages = stageNames(lang);
       {kit && <p class="run-info"><a class="run-link" href={href(lang,'wiki/'+kit.id)+'#kit'}>
         {lang === 'zh-tw' ? '製程套件、工具與設計案例' : lang === 'zh' ? '工艺套件、工具与设计案例' : 'Process kit, tools and design cases'} · {run.process} ↗
       </a></p>}
-      {run.processSource && <a class="run-link" href={source(run.processSource).url}>
+      {run.processSource && <a data-process-source={run.processSource} class="run-link" href={source(run.processSource).url}>
         {lang === 'zh-tw' ? '核對製程依據' : lang === 'zh' ? '核对工艺依据' : 'Check process evidence'} · {source(run.processSource).name[lang]} ↗
       </a>}
       {call && <section class="run-window">

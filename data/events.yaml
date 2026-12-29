@@ -1031,17 +1031,50 @@
   end: "2024-09-11"
 
 - id: tt06-analog-result
-  placeReview: {"status":"insufficient","note":{"zh":"锯齿波记录可验证接口表现，无法定位测试台。","zh-tw":"鋸齒波記錄可驗證介面表現，無法定位測試平台。", "en":"The sawtooth trace documents interface behavior without locating the test bench."},"source":"tt06-analog-note"}
-  on: "2024-11-06"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["fabrication"]
-  title: {"zh":"TT06 混合信号设计产生锯齿波","zh-tw":"TT06 混合訊號設計產生鋸齒波", "en":"TT06 mixed-signal design produces a sawtooth wave"}
+  title:
+    zh: TT06 混合信号设计产生锯齿波
+    en: TT06 mixed-signal design produces a sawtooth wave
+    zh-tw: TT06 混合訊號設計產生鋸齒波
   summary:
-    zh: "Tiny Tapeout 公布 Matt Venn 设计的示波器波形，用这项测试确认 TT06 模拟接口可以工作。"
-    zh-tw: "Tiny Tapeout 公布 Matt Venn 設計的示波器波形，用這項測試確認 TT06 類比介面能正常運作。"
-    en: "Tiny Tapeout published an oscilloscope trace from Matt Venn’s design as evidence that the TT06 analog infrastructure worked."
-  sources: ["tt06-analog-note"]
+    zh: Tiny Tapeout 公布 Matt Venn 设计的示波器波形，用这项测试确认 TT06 模拟接口可以工作。
+    en: Tiny Tapeout published an oscilloscope trace from Matt Venn’s design as evidence that the TT06 analog infrastructure worked.
+    zh-tw: Tiny Tapeout 公布 Matt Venn 設計的示波器波形，用這項測試確認 TT06 類比介面能正常運作。
+  kind: results
+  topics:
+    - fabrication
+  on: 2024-11-06
+  entity: tiny-platform
+  sources:
+    - tt06-analog-note
+    - p99-dac
+    - p99-dac-pin
+  placeReview:
+    status: insufficient
+    note:
+      zh: 锯齿波记录可验证接口表现，无法定位测试台。
+      en: The sawtooth trace documents interface behavior without locating the test bench.
+      zh-tw: 鋸齒波記錄可驗證介面表現，無法定位測試平台。
+    source: tt06-analog-note
+  designLinks:
+    - id: tt06-229-r2r-dac
+      project: tiny-platform
+      run: tt06
+      entry: "229"
+      revision: 1cb52fca06457504f3f6d1042522a58c63666823
+      role: demonstration
+      stage: tested
+      name:
+        zh: Matt Venn 的八位 R-2R 数模转换器
+        zh-tw: Matt Venn 的八位元 R-2R 數位類比轉換器
+        en: Matt Venn’s eight-bit R-2R DAC
+      note:
+        zh: 2024 年 11 月 6 日的公告直接链接第 229 项，示波器记录了锯齿波输出。实测仅涵盖这项混合信号演示。
+        zh-tw: 2024 年 11 月 6 日的公告直接連到第 229 項，示波器記錄了鋸齒波輸出。實測僅涵蓋這項混合訊號示範。
+        en: The 6 November 2024 announcement links directly to entry 229. An oscilloscope captured a sawtooth output from this mixed-signal demonstration.
+      sources:
+        - tt06-analog-note
+        - p99-dac
+        - p99-dac-pin
 
 - id: tt-sdr-demo
   title:
@@ -1188,18 +1221,54 @@
   sources: ["ciel-code", "ciel-package"]
 
 - id: jku-sky
-  placeReview: {"status":"located","note":{"zh":"TTSKY25b 的 IQ 调制器出自奥地利林茨 JKU 团队。","zh-tw":"TTSKY25b 的 IQ 調變器出自奧地利林茨 JKU 團隊。", "en":"The TTSKY25b IQ modulator came from JKU in Linz, Austria."},"source":"jku-gallery"}
-  location: "geo-jku-sky-at"
-  on: "2025-11"
-  kind: "tapeout"
-  entity: "jku-gallery-project"
-  topics: ["pdk", "fabrication"]
-  title: {"zh":"JKU 的 IQ 调制器参加 TTSKY25b 流片","zh-tw":"JKU 的 IQ 調變器參加 TTSKY25b 投片", "en":"JKU’s IQ modulator tapes out on TTSKY25b"}
+  title:
+    zh: JKU 的 IQ 调制器参加 TTSKY25b 流片
+    en: JKU’s IQ modulator tapes out on TTSKY25b
+    zh-tw: JKU 的 IQ 調變器參加 TTSKY25b 投片
   summary:
-    zh: "画廊记录了这项采用 SkyWater SKY130A 工艺的 Tiny Tapeout 设计。"
-    zh-tw: "畫廊記錄了這項採用 SkyWater SKY130A 製程的 Tiny Tapeout 設計。"
-    en: "The gallery records this Tiny Tapeout design on the SkyWater SKY130A process."
-  sources: ["jku-gallery"]
+    zh: 画廊记录了这项采用 SkyWater SKY130A 工艺的 Tiny Tapeout 设计。
+    en: The gallery records this Tiny Tapeout design on the SkyWater SKY130A process.
+    zh-tw: 畫廊記錄了這項採用 SkyWater SKY130A 製程的 Tiny Tapeout 設計。
+  kind: tapeout
+  topics:
+    - pdk
+    - fabrication
+  on: 2025-11
+  entity: jku-gallery-project
+  sources:
+    - jku-gallery
+    - p99-gallery-table
+    - p99-whisper
+    - p99-whisper-pin
+  location: geo-jku-sky-at
+  placeReview:
+    status: located
+    note:
+      zh: TTSKY25b 的 IQ 调制器出自奥地利林茨 JKU 团队。
+      en: The TTSKY25b IQ modulator came from JKU in Linz, Austria.
+      zh-tw: TTSKY25b 的 IQ 調變器出自奧地利林茨 JKU 團隊。
+    source: jku-gallery
+  designLinks:
+    - id: ttsky25b-494-tiny-whisper-iq
+      project: jku-gallery-project
+      run: ttsky25b
+      entry: "494"
+      revision: 16d90b3e10a1507ee92539b9f85bdd27f3e1da6a
+      role: component
+      stage: submitted
+      name:
+        zh: Tiny Whisper 的 IQ 调制器
+        zh-tw: Tiny Whisper 的 IQ 調變器
+        en: Tiny Whisper IQ modulator
+      note:
+        zh: JKU 画廊将 2025 年 11 月送制的 IQ 前端链接到第 494 项。提交号属于该项发射器，画廊版图和后来的 IHP 改版须另查。
+        zh-tw: JKU 畫廊將 2025 年 11 月送製的 IQ 前端連到第 494 項。提交版本屬於該項發射器，畫廊佈局與後續 IHP 改版須另查。
+        en: The JKU gallery links the IQ front end submitted in November 2025 to entry 494. The revision identifies the transmitter entry. The gallery layout and later IHP redesign have separate records.
+      sources:
+        - jku-gallery
+        - p99-gallery-table
+        - p99-whisper
+        - p99-whisper-pin
 
 - id: jku-gf
   placeReview: {"status":"located","note":{"zh":"画廊将首轮多项目芯片列为奥地利林茨 JKU 的设计。","zh-tw":"畫廊將首輪多專案晶片列為奧地利林茨 JKU 的設計。", "en":"The gallery credits JKU in Linz, Austria, with the first-run multi-project chip."},"source":"jku-gallery"}
@@ -1744,19 +1813,59 @@
   sources: ["tt-recap-2025"]
 
 - id: tt-wafer-test
-  placeReview: {"status":"located","note":{"zh":"合作机构 wafer.space 位于新加坡，VGA 实测场所未披露。","zh-tw":"合作機構 wafer.space 位於新加坡，VGA 實測場所未公開。", "en":"Partner wafer.space is based in Singapore. The VGA test site is unspecified."},"source":"tt-wafer-vga"}
-  location: "geo-tt-wafer-test-sg"
-  on: "2026-04-30"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["fabrication"]
-  related: ["wafer-space"]
-  title: {"zh":"Tiny Tapeout 展示 GF180 功能测试结果","zh-tw":"Tiny Tapeout 展示 GF180 功能測試結果", "en":"Tiny Tapeout reports a working GF180 design"}
+  title:
+    zh: Tiny Tapeout 展示 GF180 功能测试结果
+    en: Tiny Tapeout reports a working GF180 design
+    zh-tw: Tiny Tapeout 展示 GF180 功能測試結果
   summary:
-    zh: "团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。"
-    zh-tw: "團隊展示了執行中的 VGA 螢幕保護程式設計，作為與 wafer.space 合作的驗證案例。"
-    en: "The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space."
-  sources: ["tt-wafer-vga"]
+    zh: 团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。
+    en: The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space.
+    zh-tw: 團隊展示了執行中的 VGA 螢幕保護程式設計，作為與 wafer.space 合作的驗證案例。
+  kind: results
+  topics:
+    - fabrication
+  related:
+    - wafer-space
+  on: 2026-04-30
+  entity: tiny-platform
+  sources:
+    - tt-wafer-vga
+    - p99-vga-cob
+    - p99-vga
+    - p99-vga-pin
+    - p10a-wafer-g801
+    - p99-vga-std
+  location: geo-tt-wafer-test-sg
+  placeReview:
+    status: located
+    note:
+      zh: 合作机构 wafer.space 位于新加坡，VGA 实测场所未披露。
+      en: Partner wafer.space is based in Singapore. The VGA test site is unspecified.
+      zh-tw: 合作機構 wafer.space 位於新加坡，VGA 實測場所未公開。
+    source: tt-wafer-vga
+  designLinks:
+    - id: ttgf0p2-033-vga
+      project: tiny-platform
+      run: ttgf0p2
+      entry: "033"
+      revision: ef9a2f006336c53c4f857ffde2e27db73368d254
+      role: demonstration
+      stage: tested
+      name:
+        zh: Uri Shaked 的 wafer.space 标志屏保
+        zh-tw: Uri Shaked 的 wafer.space 標誌螢幕保護程式
+        en: Uri Shaked’s wafer.space logo screensaver
+      note:
+        zh: Tiny Tapeout 于 2026 年 4 月 30 日展示 VGA 输出。wafer.space 6 月 3 日的封装记录补充了批次和源码。仅确认屏保运行，未区分两种裸片版本。
+        zh-tw: Tiny Tapeout 於 2026 年 4 月 30 日展示 VGA 輸出。wafer.space 6 月 3 日的封裝紀錄補充了批次與原始碼。僅確認螢幕保護程式運作，未區分兩種裸晶版本。
+        en: Tiny Tapeout showed VGA output on 30 April 2026. The 3 June packaging report identifies the run and links the code. The demo covers the screensaver only and does not distinguish the two die variants.
+      sources:
+        - tt-wafer-vga
+        - p99-vga-cob
+        - p99-vga
+        - p99-vga-pin
+        - p10a-wafer-g801
+        - p99-vga-std
 
 - id: wafer-space-return
   placeReview: {"status":"located","note":{"zh":"报告回片的 wafer.space 位于新加坡。格芯名称未说明实际生产厂址。","zh-tw":"公布晶片送回消息的 wafer.space 位於新加坡。僅憑格芯的名稱無法判斷實際生產廠址。", "en":"Singapore-based wafer.space reported the return. Naming GlobalFoundries does not identify the fab."},"source":"wafer-first-return"}
@@ -2668,18 +2777,62 @@
         - p89c-simproc-pin
 
 - id: chip-chat-paper
-  placeReview: {"status":"located","note":{"zh":"Chip-Chat 首版列出的作者单位为美国纽约大学与澳大利亚新南威尔士大学。","zh-tw":"Chip-Chat 首版列出的作者單位為美國紐約大學與澳洲新南威爾斯大學。", "en":"The first Chip-Chat preprint lists New York University in the US and the University of New South Wales in Australia."},"source":"chipchat-preprint"}
-  placeLinks: [{"place":"geo-chip-chat-paper-us","status":"documented","source":"ev82-chipchat"},{"place":"geo-chip-chat-paper-au","status":"documented","source":"ev82-chipchat"}]
-  on: "2023-05"
-  kind: "release"
-  entity: "chip-chat"
-  topics: ["eda"]
-  title: {"zh":"Chip-Chat 论文介绍对话式处理器设计","zh-tw":"Chip-Chat 論文介紹對話式處理器設計", "en":"Chip-Chat paper describes conversational processor design"}
+  title:
+    zh: Chip-Chat 论文介绍对话式处理器设计
+    en: Chip-Chat paper describes conversational processor design
+    zh-tw: Chip-Chat 論文介紹對話式處理器設計
   summary:
-    zh: "论文记录了工程师与语言模型共同设计八位处理器的案例。"
-    zh-tw: "論文記錄了工程師與語言模型共同設計八位元處理器的案例。"
-    en: "The paper documents an engineer working with a language model on an eight-bit processor."
-  sources: ["chipchat-preprint"]
+    zh: 论文记录了工程师与语言模型共同设计八位处理器的案例。
+    en: The paper documents an engineer working with a language model on an eight-bit processor.
+    zh-tw: 論文記錄了工程師與語言模型共同設計八位元處理器的案例。
+  kind: release
+  topics:
+    - eda
+  on: 2023-05
+  entity: chip-chat
+  sources:
+    - chipchat-preprint
+    - p90a-qt-model
+    - tt03-projects-list
+    - p100-a1-entry
+    - p100-a1-integration
+    - qtcore-nyu
+  placeLinks:
+    - place: geo-chip-chat-paper-us
+      source: ev82-chipchat
+      status: documented
+    - place: geo-chip-chat-paper-au
+      source: ev82-chipchat
+      status: documented
+  placeReview:
+    status: located
+    note:
+      zh: Chip-Chat 首版列出的作者单位为美国纽约大学与澳大利亚新南威尔士大学。
+      en: The first Chip-Chat preprint lists New York University in the US and the University of New South Wales in Australia.
+      zh-tw: Chip-Chat 首版列出的作者單位為美國紐約大學與澳洲新南威爾斯大學。
+    source: chipchat-preprint
+  designLinks:
+    - id: tt03-44-qtcore-a1
+      project: chip-chat
+      run: tt03
+      entry: "44"
+      role: design
+      stage: submitted
+      name:
+        zh: QTCore-A1 八位处理器
+        zh-tw: QTCore-A1 八位元處理器
+        en: QTCore-A1 eight-bit processor
+      note:
+        zh: 2023 年 5 月的论文报告设计已提交。TT03 第 44 项是 A1，后续 QTcore-C1 的制造记录另计。未核实 A1 的送制源码提交版本。
+        zh-tw: 2023 年 5 月的論文記載設計已提交。TT03 第 44 項是 A1，後續 QTcore-C1 的製造紀錄另計。尚未確認 A1 送製時的原始碼版本。
+        en: The May 2023 paper reports a submission. TT03 entry 44 is A1. The fabrication report concerns the later QTcore-C1. The A1 source revision used for fabrication remains unconfirmed.
+      sources:
+        - chipchat-preprint
+        - p90a-qt-model
+        - tt03-projects-list
+        - p100-a1-entry
+        - p100-a1-integration
+        - qtcore-nyu
 
 - id: chip-chat-prize
   placeReview: {"status":"located","note":{"zh":"校方确认获奖团队来自美国纽约大学坦登工程学院。","zh-tw":"校方確認獲獎團隊來自美國紐約大學坦登工程學院。", "en":"NYU confirms the winning team came from its Tandon School of Engineering in the US."},"source":"chipchat-prize-report"}
@@ -5090,18 +5243,54 @@
   sources: ["ihp-latchup-resources-post", "latchup-program-2024"]
 
 - id: tt05-secret-analog
-  placeReview: {"status":"located","note":{"zh":"奥地利林茨约翰内斯·开普勒大学 IIC 的 TT05 仓库收录了这项环形振荡器和数模转换器设计。","zh-tw":"奧地利林茨約翰內斯·開普勒大學 IIC 的 TT05 儲存庫收錄了這項環形振盪器和數位類比轉換器設計。", "en":"The IIC repository at Johannes Kepler University Linz, Austria, documents the TT05 ring oscillator and DAC design."},"source":"tt05-secret-analog-post"}
-  location: "geo-tt05-secret-analog-at"
-  on: "2024-06-15"
-  kind: "release"
-  entity: "tiny-platform"
-  topics: ["eda", "fabrication"]
-  title: {"zh":"Matt Venn 介绍 TT05 上的模拟设计","zh-tw":"Matt Venn 介紹 TT05 上的類比設計", "en":"Matt Venn introduces an analog design on TT05"}
+  title:
+    zh: Matt Venn 介绍 TT05 上的模拟设计
+    en: Matt Venn introduces an analog design on TT05
+    zh-tw: Matt Venn 介紹 TT05 上的類比設計
   summary:
-    zh: "据 Venn 介绍，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自动生成了包含环形振荡器和数模转换器的模拟版图。"
-    zh-tw: "據 Venn 介紹，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自動產生了包含環形振盪器和數位類比轉換器的類比佈局。"
-    en: "Venn credited Harald Pretl and Jakob Ratschenberger with using RALF to automate the layout of an analog design containing a ring oscillator and DAC."
-  sources: ["tt05-secret-analog-post"]
+    zh: 据 Venn 介绍，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自动生成了包含环形振荡器和数模转换器的模拟版图。
+    en: Venn credited Harald Pretl and Jakob Ratschenberger with using RALF to automate the layout of an analog design containing a ring oscillator and DAC.
+    zh-tw: 據 Venn 介紹，Harald Pretl 和 Jakob Ratschenberger 用 RALF 自動產生了包含環形振盪器和數位類比轉換器的類比佈局。
+  kind: release
+  topics:
+    - eda
+    - fabrication
+  on: 2024-06-15
+  entity: tiny-platform
+  sources:
+    - tt05-secret-analog-post
+    - tt05-index
+    - p99-ringo
+    - p99-ringo-pin
+  location: geo-tt05-secret-analog-at
+  placeReview:
+    status: located
+    note:
+      zh: 奥地利林茨约翰内斯·开普勒大学 IIC 的 TT05 仓库收录了这项环形振荡器和数模转换器设计。
+      en: The IIC repository at Johannes Kepler University Linz, Austria, documents the TT05 ring oscillator and DAC design.
+      zh-tw: 奧地利林茨約翰內斯·開普勒大學 IIC 的 TT05 儲存庫收錄了這項環形振盪器和數位類比轉換器設計。
+    source: tt05-secret-analog-post
+  designLinks:
+    - id: tt05-271-ringo-dac
+      project: tiny-platform
+      run: tt05
+      entry: "271"
+      revision: 1cc3a7141dd1b1f1077a3ccae67912267226489f
+      role: component
+      stage: listed
+      name:
+        zh: Pretl 与 Ratschenberger 的环形振荡器和数模转换器
+        zh-tw: Pretl 與 Ratschenberger 的環形振盪器及數位類比轉換器
+        en: Pretl and Ratschenberger’s ring oscillator and DAC
+      note:
+        zh: 2024 年 6 月 15 日介绍的两位设计者与两种电路均对应第 271 项。这里只确认收录，另一个模拟测试项目编号为 332。
+        zh-tw: 2024 年 6 月 15 日介紹的兩位設計者與兩種電路均對應第 271 項。此處僅確認收錄，另一個類比測試項目編號為 332。
+        en: Both designers and both circuits in the 15 June 2024 account match entry 271. This record covers listing only. Entry 332 is a separate analog test.
+      sources:
+        - tt05-secret-analog-post
+        - tt05-index
+        - p99-ringo
+        - p99-ringo-pin
 
 - id: tt05-analog-test
   placeReview: {"status":"insufficient","note":{"zh":"两条消息指向同一模拟测试，未标出实验地点。","zh-tw":"兩則貼文提到的是同一次類比電路測試，均未說明實驗地點。", "en":"The two reports concern one analog test and do not identify the lab."},"source":"tt05-analog-test-post"}
@@ -5170,17 +5359,51 @@
   sources: ["analog-layout-book-post", "springer-layout"]
 
 - id: nunes-test
-  placeReview: {"status":"insufficient","note":{"zh":"TT07 目录对应模数转换器设计，未指明实测场所。","zh-tw":"TT07 目錄對應類比數位轉換器設計，未指明實測場所。", "en":"The TT07 directory identifies the converter design but gives no measurement site."},"source":"nunes-test-post"}
-  on: "2025-03-12"
-  kind: "results"
-  entity: "tiny-platform"
-  topics: ["fabrication", "education"]
-  title: {"zh":"Matt Venn 测试 TT07 上的 12 位模数转换器","zh-tw":"Matt Venn 測試 TT07 上的 12 位元類比數位轉換器", "en":"Matt Venn tests a 12-bit ADC on TT07"}
+  title:
+    zh: Matt Venn 测试 TT07 上的 12 位模数转换器
+    en: Matt Venn tests a 12-bit ADC on TT07
+    zh-tw: Matt Venn 測試 TT07 上的 12 位元類比數位轉換器
   summary:
-    zh: "Venn 报告 Ricardo Nunes 的逐次逼近转换器能够运行。他解释了数字逻辑如何控制内部数模转换器。"
-    zh-tw: "Venn 報告 Ricardo Nunes 的逐次逼近轉換器能夠執行。他解釋了數位邏輯如何控制內部數位類比轉換器。"
-    en: "Venn reported a working successive-approximation converter by Ricardo Nunes and explained how digital logic controls its internal DAC."
-  sources: ["nunes-test-post", "tt07-nunes"]
+    zh: Venn 报告 Ricardo Nunes 的逐次逼近转换器能够运行。他解释了数字逻辑如何控制内部数模转换器。
+    en: Venn reported a working successive-approximation converter by Ricardo Nunes and explained how digital logic controls its internal DAC.
+    zh-tw: Venn 報告 Ricardo Nunes 的逐次逼近轉換器能夠執行。他解釋了數位邏輯如何控制內部數位類比轉換器。
+  kind: results
+  topics:
+    - fabrication
+    - education
+  on: 2025-03-12
+  entity: tiny-platform
+  sources:
+    - nunes-test-post
+    - tt07-nunes
+    - p99-sar-pin
+  placeReview:
+    status: insufficient
+    note:
+      zh: TT07 目录对应模数转换器设计，未指明实测场所。
+      en: The TT07 directory identifies the converter design but gives no measurement site.
+      zh-tw: TT07 目錄對應類比數位轉換器設計，未指明實測場所。
+    source: nunes-test-post
+  designLinks:
+    - id: tt07-490-sar-adc
+      project: tiny-platform
+      run: tt07
+      entry: "490"
+      revision: 8552c5feec6dc6641e0f6fefb52748b432064b98
+      role: demonstration
+      stage: tested
+      name:
+        zh: Ricardo Nunes 的 12 位逐次逼近模数转换器
+        zh-tw: Ricardo Nunes 的 12 位元逐次逼近類比數位轉換器
+        en: Ricardo Nunes’s 12-bit SAR ADC
+      note:
+        zh: 第 490 项的用户反馈记录了 Matt Venn 的单端测试。2025 年 3 月 12 日是分享日期，测试未覆盖全部性能指标。
+        zh-tw: 第 490 項的使用者回饋記錄了 Matt Venn 的單端測試。2025 年 3 月 12 日是分享日期，測試未涵蓋所有效能指標。
+        en: Matt Venn’s feedback on entry 490 reports a single-ended test. The post is dated 12 March 2025. This test does not establish full converter performance.
+      sources:
+        - nunes-test-post
+        - tt07-nunes
+        - p99-sar-pin
 
 - id: glayout-tech-comment
   placeReview: {"status":"located","note":{"zh":"所介绍的 GLayout 论文列出美国密歇根大学和印度海得拉巴国际信息技术学院。此处标注论文本身的机构。","zh-tw":"所介紹的 GLayout 論文列出美國密西根大學和印度海得拉巴國際資訊科技學院。此處標註論文本身的機構。", "en":"The featured GLayout paper credits the University of Michigan in the US and IIIT Hyderabad in India. These are research affiliations only."},"source":"grabinski-glayout"}
@@ -5865,17 +6088,51 @@
   sources: ["tt09-datasheet-note", "tt09-report"]
 
 - id: kianv-boot-demo
-  placeReview: {"status":"insufficient","note":{"zh":"TT06 上的 Linux 启动演示只记录硬件配置，测试地点不详。","zh-tw":"TT06 上的 Linux 啟動示範只記錄硬體配置，測試地點不詳。", "en":"The TT06 Linux demo documents the hardware setup but gives no test location."},"source":"kianv-boot-tt06"}
-  on: "2024-12-31"
-  kind: "results"
-  entity: "kianv"
-  topics: ["processor", "fabrication"]
-  title: {"zh":"Matt Venn 在 TT06 的 KianV 上启动 Linux","zh-tw":"Matt Venn 在 TT06 的 KianV 上啟動 Linux", "en":"Matt Venn boots Linux on the KianV design in TT06"}
+  title:
+    zh: Matt Venn 在 TT06 的 KianV 上启动 Linux
+    en: Matt Venn boots Linux on the KianV design in TT06
+    zh-tw: Matt Venn 在 TT06 的 KianV 上啟動 Linux
   summary:
-    zh: "Venn 报告通过社区开发的 PMOD 扩展板使用外部存储器，并按照 Uri Shaked 的说明完成启动。"
-    zh-tw: "Venn 報告透過社群開發的 PMOD 擴充板使用外部記憶體，並按照 Uri Shaked 的說明完成啟動。"
-    en: "Venn reported using external memory on a community PMOD board and following Uri Shaked’s instructions to boot the system."
-  sources: ["kianv-boot-tt06"]
+    zh: Venn 报告通过社区开发的 PMOD 扩展板使用外部存储器，并按照 Uri Shaked 的说明完成启动。
+    en: Venn reported using external memory on a community PMOD board and following Uri Shaked’s instructions to boot the system.
+    zh-tw: Venn 報告透過社群開發的 PMOD 擴充板使用外部記憶體，並按照 Uri Shaked 的說明完成啟動。
+  kind: results
+  topics:
+    - processor
+    - fabrication
+  on: 2024-12-31
+  entity: kianv
+  sources:
+    - kianv-boot-tt06
+    - kianv-tt06
+    - p99-kianv06-pin
+  placeReview:
+    status: insufficient
+    note:
+      zh: TT06 上的 Linux 启动演示只记录硬件配置，测试地点不详。
+      en: The TT06 Linux demo documents the hardware setup but gives no test location.
+      zh-tw: TT06 上的 Linux 啟動示範只記錄硬體配置，測試地點不詳。
+    source: kianv-boot-tt06
+  designLinks:
+    - id: tt06-910-kianv
+      project: kianv
+      run: tt06
+      entry: "910"
+      revision: 70facbbd14b78b76a96913c6e0e7190ca77ed816
+      role: design
+      stage: tested
+      name:
+        zh: KianV uLinux 系统芯片
+        zh-tw: KianV uLinux 系統單晶片
+        en: KianV uLinux SoC
+      note:
+        zh: Matt Venn 于 2024 年 12 月 31 日报告在 TT06 样片上借助外接存储器启动 uLinux。该演示只验证启动，提交号取自收录清单。
+        zh-tw: Matt Venn 於 2024 年 12 月 31 日報告在 TT06 樣品上透過外接記憶體啟動 uLinux。這次示範僅驗證開機，提交版本取自收錄清單。
+        en: On 31 December 2024 Matt Venn reported booting uLinux on a TT06 sample with external memory. The demo establishes boot only. The manifest identifies the design revision.
+      sources:
+        - kianv-boot-tt06
+        - kianv-tt06
+        - p99-kianv06-pin
 
 - id: chip-chat-five-invite
   placeReview: {"status":"online","note":{"zh":"第五期 Chip Chat 邀请观众在线提问，直播未指定实体会场。","zh-tw":"第五期 Chip Chat 邀請觀眾線上提問，直播未指定實體會場。", "en":"The fifth Chip Chat invited live questions online and named no physical venue."},"source":"chip-chat-five-invite-post"}
@@ -7202,17 +7459,74 @@
   sources: ["spasics-results", "tt-orbit"]
 
 - id: kianv-dual-boot
-  placeReview: {"status":"insufficient","note":{"zh":"双启动报告区分两版芯片，没有提供测试地点。","zh-tw":"雙啟動報告區分兩版晶片，沒有提供測試地點。", "en":"The dual-boot report distinguishes two chip versions without locating the tests."},"source":"kianv-boot"}
-  on: "2026-05-30"
-  kind: "results"
-  entity: "kianv"
-  topics: ["processor", "community"]
-  title: {"zh":"KianV 开发者报告支持双启动","zh-tw":"KianV 開發者報告支援雙啟動", "en":"KianV developer reports dual boot support"}
+  title:
+    zh: KianV 开发者报告支持双启动
+    en: KianV developer reports dual boot support
+    zh-tw: KianV 開發者報告支援雙啟動
   summary:
     zh: "@splinedrive 先介绍向 TT06 移植 Zephyr，随后报告 TT05 和 TT06 版本可以选择启动 Zephyr 或 MicroPython。"
-    zh-tw: "@splinedrive 先介紹向 TT06 移植 Zephyr，隨後報告 TT05 和 TT06 版本可以選擇啟動 Zephyr 或 MicroPython。"
     en: "@splinedrive first described porting Zephyr to TT06 and then reported a choice of Zephyr or MicroPython at boot on TT05 and TT06."
-  sources: ["kianv-boot", "zephyr-port"]
+    zh-tw: "@splinedrive 先介紹向 TT06 移植 Zephyr，隨後報告 TT05 和 TT06 版本可以選擇啟動 Zephyr 或 MicroPython。"
+  kind: results
+  topics:
+    - processor
+    - community
+  on: 2026-05-30
+  entity: kianv
+  sources:
+    - kianv-boot
+    - zephyr-port
+    - p99-kianv05
+    - p99-kianv05-pin
+    - kianv-tt06
+    - p99-kianv06-pin
+  placeReview:
+    status: insufficient
+    note:
+      zh: 双启动报告区分两版芯片，没有提供测试地点。
+      en: The dual-boot report distinguishes two chip versions without locating the tests.
+      zh-tw: 雙啟動報告區分兩版晶片，沒有提供測試地點。
+    source: kianv-boot
+  designLinks:
+    - id: tt05-654-kianv
+      project: kianv
+      run: tt05
+      entry: "654"
+      revision: 78f2bf1d2f72fff22c8710043218966784df4d27
+      role: design
+      stage: listed
+      name:
+        zh: KianV uLinux 系统芯片
+        zh-tw: KianV uLinux 系統單晶片
+        en: KianV uLinux SoC
+      note:
+        zh: 作者 2026 年 5 月的双启动说明提到 TT05。该批次收录 KianV 第 654 项，清单只确定硬件设计版本，未标明所用固件。
+        zh-tw: 作者 2026 年 5 月的雙重開機說明提到 TT05。該批次收錄 KianV 第 654 項，清單僅確認硬體設計版本，未標明使用的韌體。
+        en: The developer’s May 2026 dual-boot report mentions TT05. Its entry 654 identifies the KianV hardware revision without identifying the firmware used.
+      sources:
+        - kianv-boot
+        - p99-kianv05
+        - p99-kianv05-pin
+    - id: tt06-910-kianv
+      project: kianv
+      run: tt06
+      entry: "910"
+      revision: 70facbbd14b78b76a96913c6e0e7190ca77ed816
+      role: design
+      stage: listed
+      name:
+        zh: KianV uLinux 系统芯片
+        zh-tw: KianV uLinux 系統單晶片
+        en: KianV uLinux SoC
+      note:
+        zh: 2026 年 5 月的移植和双启动说明也提到 TT06。第 910 项确定硬件版本，不能据此确认两种固件都在该批样片上实测。
+        zh-tw: 2026 年 5 月的移植與雙重開機說明也提到 TT06。第 910 項確認硬體版本，無法據此確認兩種韌體都曾在該批樣品上實測。
+        en: The May 2026 port and dual-boot reports also identify TT06. The listing for entry 910 establishes the hardware revision without confirming tests of both firmware options on its silicon.
+      sources:
+        - kianv-boot
+        - zephyr-port
+        - kianv-tt06
+        - p99-kianv06-pin
 
 - id: kianv-thanks
   placeReview: {"status":"insufficient","note":{"zh":"致谢提及社区成员，未说明共同学习或授课的机构。","zh-tw":"致謝提及社群成員，未說明共同學習或授課的機構。", "en":"The acknowledgments name community members without identifying a teaching institution."},"source":"kianv-thanks-post"}

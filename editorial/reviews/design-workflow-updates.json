@@ -1,17 +1,17 @@
 {
   "batch": "design-workflow-updates",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "85079ba940566c0a8f07d6937aaf1ff18f69fb36ce5b8c19e03c7aa718f28846",
-    "zh": "431c6023b19a184707ec66567a1983627e19cd15c891ce00138fd0656a9db9fa",
-    "en": "67b20d767a8fab5e3e2d3d567a51be38a7da7512000b1e90a5f2a86af2fe7707",
+    "facts": "d57c06f088c9d68b31811f3e8f8310d510af185008b18274d940a9aab14440bb",
+    "zh": "03a4824245af8405f41fb95b631bff6e81a79a7ab04233e81e56afde667377a5",
+    "en": "cc863e87dc860d59fe65371f9c399a18d43e66c149df442b00906400f375328a",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "90fb4d24c0d94bbe2daed17781cca46b5a2a6953541f59e19ea68d169877e326"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "3885bd6d439387d7c979a58a720c8451e86f76057e7f640b9b985350831c390a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:30.416Z",
+  "reviewedAt": "2026-12-29T02:42:23.572Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-kianv05",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv05-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv06-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot-tt06",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
     {
       "id": "p90b-retrosoc",
       "original": true,
@@ -427,5 +451,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 dd20246b43aa。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 129c2a706730。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

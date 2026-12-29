@@ -99,7 +99,15 @@ test('replicate a comparison across browsers, preserve unknowns and stage eviden
     await expect(count.locator('[data-column=ecos-55-first]')).toContainText('Unknown');
     await expect(shared.locator('[data-field=stages] [data-column=tt02]')).toContainText('164');
     await expect(shared.locator('[data-field=stages] [data-column=ecos-55-first]')).toContainText('anomalies');
-    await expect(shared.locator('[data-field=process] a')).toHaveAttribute('href',/^https:/);
+    const process=shared.locator('[data-field=process]');
+    const citations={
+      tt01:'https://tinytapeout.com/news/tt01-launch/',
+      tt02:'https://tinytapeout.com/chips/tt02/',
+      'ecos-55-first':'https://openecos.com/en/news/20260922_1st_55nm_tapeout_results',
+    };
+    for(const [id,url] of Object.entries(citations)){
+      await expect(process.locator('[data-column='+id+'] a')).toHaveAttribute('href',url);
+    }
   } finally { await shared.close() }
   await page.goto('en/tapeouts/tt02/?compare=tt01,tt01,obsolete&viewkey=private');
   await page.locator('[data-add-run]').click();

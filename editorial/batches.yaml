@@ -60,7 +60,7 @@
   records: [riscv-birthday, risc-v, riscv-start, riscv-anniversary, berkeley-us]
 
 - name: skywater
-  records: [ev80-dial, sky130-talk, skywater-shuttle, open-mpw, sky130, fossi, tim-ansell, sky130-launch, mpw-first, sky130-news, mpw-news, skywater-us, mpw-call, openlane, open-mpw-start, openlane-news]
+  records: [tt01-report, ev80-dial, sky130-talk, skywater-shuttle, open-mpw, sky130, fossi, tim-ansell, sky130-launch, mpw-first, sky130-news, mpw-news, skywater-us, mpw-call, openlane, open-mpw-start, openlane-news]
 
 - name: education
   records:
@@ -86,6 +86,9 @@
 
 - name: shuttles
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - geo-tt-ihp-pilot-ch
     - basilisk-affiliations
     - geo-ttihp-call-de
@@ -104,6 +107,8 @@
 
 - name: physical-design
   records:
+    - ieda-chip-001
+    - ieda-chip-002
     - p90a-ieda-v1
     - ieda-preprint
     - ieda
@@ -255,6 +260,8 @@
 
 - name: flows-silicon
   records:
+    - p100-basilisk-eth
+    - basilisk-measurements
     - p90a-ll-package
     - p90a-ll-flow
     - p90a-basilisk-rtl
@@ -345,6 +352,10 @@
 
 - name: open-processes
   records:
+    - p99-dac
+    - p99-dac-pin
+    - tt01-report
+    - p99-ihp-pilot
     - tt06
     - ci-2404
     - tt06-index
@@ -415,6 +426,15 @@
 
 - name: measured-silicon
   records:
+    - p99-gallery-table
+    - p99-whisper
+    - p99-whisper-pin
+    - ttsky25b
+    - ci-2511
+    - ttsky25b-directory
+    - uoft-simproc
+    - ttsky25b-handoff
+    - p100-basilisk-eth
     - ttsky25a
     - ci-2509
     - shuttle-list
@@ -514,6 +534,7 @@
 
 - name: shuttle-transitions
   records:
+    - tt01-report
     - p93-cnx-closure-comment
     - cnx-software
     - cnx-about
@@ -582,6 +603,13 @@
 
 - name: shuttle-expansion
   records:
+    - p99-vga-cob
+    - p99-vga
+    - p99-vga-pin
+    - p99-vga-std
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ttgf0p2
     - ws-2512
     - ttgf0p2-directory
@@ -722,6 +750,10 @@
 
 - name: campus-silicon
   records:
+    - p100-dtu-report
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p90a-dtu-design
     - sky-preview
     - p89c-ladib-recap
@@ -798,6 +830,9 @@
 
 - name: design-workshops
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p89c-vga-rtl
     - p89c-vga-license
     - geo-guatemala-workshop-gt
@@ -845,6 +880,9 @@
 
 - name: university-labs
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ttsky26a
     - ci-2605
     - p11a-iitd-preprint
@@ -968,6 +1006,13 @@
 
 - name: llm-hardware-studies
   records:
+    - p100-a1-integration
+    - tt03-projects-list
+    - p100-a1-entry
+    - tt03
+    - ci-2304c
+    - shuttle-list
+    - tt03-recap
     - p90a-qt-model
     - p90a-qt-license
     - p90b-rtllm-accu
@@ -1133,6 +1178,8 @@
 
 - name: open-silicon-systems
   records:
+    - p100-ot-uart-rtl
+    - p100-ot-uart-tb
     - p10a-ot-architecture
     - p10a-ot-uart-dv
     - geo-hazard3-pico-report-gb
@@ -1185,6 +1232,7 @@
 
 - name: silicon-in-use
   records:
+    - p100-tropic-scope
     - fsic-paris-2023
     - geo-as2650-profile-sg
     - wafer-run-one
@@ -1240,6 +1288,9 @@
 
 - name: tiny-shuttle-records
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - geo-tt02-opens-us
     - geo-tt02-extended-us
     - geo-tt06-opens-us
@@ -1305,6 +1356,9 @@
 
 - name: tiny-multi-process
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ttsky26b-release-91
     - geo-ttihp0p2-closes-de
     - ev80-ihp
@@ -1398,6 +1452,9 @@
 
 - name: tiny-fall-shuttles
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ttsky26c-release-91
     - ttihp26b-release-91
     - ttihp26b-news-91
@@ -1502,6 +1559,8 @@
 
 - name: asian-contributors
   records:
+    - ieda-chip-001
+    - ieda-chip-002
     - p89c-trit-notebook
     - r83-trit
     - p89c-trit-flow
@@ -1561,6 +1620,7 @@
 
 - name: asian-design-teams
   records:
+    - iris-boot-report
     - p90b-verilator
     - riscv-isa-89
     - p90b-xiangshan-license
@@ -1630,6 +1690,13 @@
 
 - name: european-chip-builders
   records:
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - kianv-boot-tt06
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - fsic-paris-2023
     - fsic-ihp
     - fsic-ljubljana
@@ -1678,6 +1745,9 @@
 
 - name: european-design-labs
   records:
+    - p99-gallery-table
+    - p99-whisper
+    - p99-whisper-pin
     - p90b-xschem
     - p90b-xschem-license
     - p90a-coriolis-notices
@@ -1724,6 +1794,7 @@
 
 - name: european-tools-education
   records:
+    - p100-tropic-scope
     - p89c-tampere-course-fi
     - kit-tt
     - p89c-vga-rtl
@@ -1772,6 +1843,9 @@
 
 - name: american-silicon-projects
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p90b-openroad
     - openfasoc-snapshot
     - siliconcompiler-snapshot
@@ -2021,6 +2095,8 @@
 
 - name: design-flow-reports
   records:
+    - p100-basilisk-eth
+    - basilisk-measurements
     - p93-sc-090-contributors
     - andreas-olofsson
     - zero-sc-note
@@ -2124,6 +2200,10 @@
 
 - name: design-workflow-updates
   records:
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - kianv-boot-tt06
     - p90b-retrosoc
     - iic-december
     - p90a-iic-shell
@@ -2238,6 +2318,8 @@
 
 - name: tool-releases-2026
   records:
+    - p100-basilisk-eth
+    - basilisk-measurements
     - p90b-tmrx
     - p90a-ll-package
     - p90a-ll-flow
@@ -2461,6 +2543,18 @@
 
 - name: analog-layout-and-testing
   records:
+    - tt05-index
+    - p99-ringo
+    - p99-ringo-pin
+    - tt05
+    - ci-2311
+    - p99-sar-pin
+    - tt07
+    - ci-2406
+    - tt07-index
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - chipalooza-first-89
     - sky-preview
     - p90a-glayout-meta
@@ -2553,6 +2647,9 @@
 
 - name: analog-and-foundry-updates
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ecos-55-first
     - ecos-first-recap
     - p89c-ecos-pll
@@ -2659,6 +2756,10 @@
 
 - name: early-shuttle-reports
   records:
+    - tt01-report
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p90b-openram
     - p90b-openroad
     - geo-mpw3-preparation-us
@@ -2734,6 +2835,15 @@
 
 - name: chip-delivery-reports
   records:
+    - p99-kianv06-pin
+    - tt06
+    - ci-2404
+    - tt06-index
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
+    - p99-kianv05
+    - p99-kianv05-pin
     - mpw-register-2023
     - geo-tt02-sent-us
     - geo-tt02-boot-report-us
@@ -2825,6 +2935,13 @@
 
 - name: shuttle-plans-and-tests
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - kianv-boot-tt06
     - gf180-announcement
     - p10a-wafer-kit
     - p10a-wafer-g801
@@ -2914,6 +3031,11 @@
 
 - name: early-education-reports
   records:
+    - p100-basilisk-eth
+    - basilisk-measurements
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - johan-euphrosine
     - proppy-xls
     - proppy-profile
@@ -2997,6 +3119,9 @@
 
 - name: workshops-and-awards
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p89c-trit-notebook
     - p89c-trit-flow
     - p89c-trit-check
@@ -3149,6 +3274,9 @@
 
 - name: model-layout-studies
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - ttsky26e
     - ci-2612
     - ttsky26e-directory
@@ -3259,6 +3387,9 @@
 
 - name: early-community-notes
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - fsic-paris-2023
     - fsic-ihp
     - fsic-ljubljana
@@ -3341,6 +3472,14 @@
 
 - name: community-and-orbit
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
+    - p100-tropic-scope
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - kianv-boot-tt06
     - gf180-announcement
     - p10a-wafer-kit
     - p10a-wafer-g801
@@ -3431,6 +3570,20 @@
 
 - name: community-and-prototypes
   records:
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - tt05
+    - ci-2311
+    - tt05-index
+    - tt06
+    - ci-2404
+    - tt06-index
+    - kianv-boot-tt06
+    - p100-tropic-scope
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - geo-spasics-first-data-hu
     - bme-launch
     - geo-jst-ecos-education-cn
@@ -3571,6 +3724,10 @@
 
 - name: remaining-catalog-evidence
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
+    - iris-boot-report
     - riscv-isa-89
     - p90a-coriolis-notices
     - p90a-hurricane-cell
@@ -3889,6 +4046,9 @@
 
 - name: project-and-shuttle-reports
   records:
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
     - p90b-xiangshan-license
     - geo-xiangshan-forks-1000-cn
     - geo-ttsky25b-closes-us

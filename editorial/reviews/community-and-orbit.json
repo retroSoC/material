@@ -1,17 +1,17 @@
 {
   "batch": "community-and-orbit",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "7a423cbc35c49154907093100b730f31fc7e84ddeff67ce26e61502ce5786831",
-    "zh": "13934624fa8238cac4e13668100b1017913c91fe2af329a26155b360f9131bbd",
-    "en": "5d301f25fa71bcd0784c898ae2b37eed4e799b130d15f9a7aed56770ac71f492",
+    "facts": "639bab265857b3b7b2f87414f1012c353a3f2bde0123d3e5a1ce7a7c15440f8e",
+    "zh": "3bd8e5838521a09a836c6ca49b4acf78fe7cacaaf31db733f30fc81b4efcbc37",
+    "en": "b25a2f1e25a9a1aff36c3d291fe15dd20d685c57e649fa624a8ee05c6f628b90",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "1d5ac5640740fb06dd8e283d8c655c986371cde20dddbd37debee9e88c008ce7"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "e98b74bf3a228291e0137f29f9a0fe66b05c914d9a9b717d276152ceaa47260e"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:31.553Z",
+  "reviewedAt": "2026-12-29T02:42:27.166Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,54 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p100-tropic-scope",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv05",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv05-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv06-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot-tt06",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
     {
       "id": "gf180-announcement",
       "original": true,
@@ -331,5 +379,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 1ba810d8b7ff。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 6630561561ff。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

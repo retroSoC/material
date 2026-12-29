@@ -1,17 +1,17 @@
 {
   "batch": "measured-silicon",
-  "base": 101,
+  "base": 103,
   "versions": {
-    "facts": "9ba9d3ca8d733be4d80459850228938612fe36f3a2cdcad061950285fb480914",
-    "zh": "c6d8da921a6eee82a8c427ae9c689b4ed460cb230b320187223048cf123faebd",
-    "en": "58d1d045e28b531b8ea561312e569bca3f7e6400ab75967c921044eb83a33057",
+    "facts": "f185f733705e3a22c9b4d52302c192a987db130926ac32542e70a5e992ec68e4",
+    "zh": "0a4482f190430400b0dba5959ee69bcab960dca055ebbb52a0cb7713019eca8b",
+    "en": "2bebc062b580268e6134127a5c51c6bc79204bec5f0a7d2ef7cbae73add05000",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
-    "zh-tw": "1da33eb03c37418892f9dfa967692d6155ae78bdec5a02f21cc8c57d5f24759f"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "59ac497607000f93c8e24e75c175c970cb061241f023977a5ec1196d704054f4"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T01:32:33.585Z",
+  "reviewedAt": "2026-12-29T02:42:17.714Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,48 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-gallery-table",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-whisper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-whisper-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky25b-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "uoft-simproc",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky25b-handoff",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p100-basilisk-eth",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "shuttle-list",
       "original": true,
@@ -319,5 +361,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 96–98 · 校样 ffdf686320b3。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 9c5936ed05a3。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

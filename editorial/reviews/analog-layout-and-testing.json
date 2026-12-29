@@ -1,17 +1,17 @@
 {
   "batch": "analog-layout-and-testing",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "94197c9bb00e3e2ef86e578002bd2fd0ba35792ad5c09a2fa45f670449106c52",
-    "zh": "70607ba75394b140be238b1cc9270c74ae0f16958888db925aed86ca994e36dd",
-    "en": "96000a2fa8a5a45bd830d13b834888f1d71f6c866f9bfc20786d3e555d245e34",
+    "facts": "3ca31dee8c8e36ec4ff9df8df85c43fbdcd1c78525689fa697a014780b536bb8",
+    "zh": "08aad756c192f350726c6325b5fab320829d5be133cd60f163ec4906a2f9f8b5",
+    "en": "60d8f0bdff3021ae63e5033221791aeb7ea0de866c7b23513f051ca7ffb79240",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "ce30ea263644757de73f3e29b8148bbfd53175f3219d37f4f6f7f208a6d517f2"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "5360c3676ffb2ca162197c616056d8b8f6aca974f4f0375b1e54241b2eee2bd4"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:30.673Z",
+  "reviewedAt": "2026-12-29T02:42:24.171Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,54 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "tt05-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ringo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ringo-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-sar-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt07-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "chipalooza-first-89",
       "original": true,
@@ -331,5 +379,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 affb7d2bb286。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 e0c788ee12b6。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

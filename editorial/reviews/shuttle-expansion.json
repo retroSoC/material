@@ -1,17 +1,17 @@
 {
   "batch": "shuttle-expansion",
-  "base": 102,
+  "base": 103,
   "versions": {
-    "facts": "23dd6c41fa787c03246f95ad4bb894f0b0f135d8ee78035feab4ea1a09a7d753",
-    "zh": "4e8a11fcc01ab1caf41f9859769339ad13ba0d9776ef1461c584ccd7430e701d",
-    "en": "ffefbd744e8ad2519237dee1185dc1fa757192ef4abe781f18ae137f7f3db28a",
+    "facts": "71218c87f83ade6235cb32a5ce845c8006f715d0b2035ade96abeb6f21ff8138",
+    "zh": "923c815db05dd39c4279fae1b67790842523f28e49a436c6fefe9e759a3a0336",
+    "en": "1da85bf5e2a4eac53e9e4c11ae060ffe12881cb3f8ecf3a3e299dacc4b07efd4",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
-    "zh-tw": "a2448cb9780b094a8ed0146365245c91150daafc1eb39979ded43e7533e8d19a"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "4c2d7efe306df1e79883d7d3af5dc670954713e635e9c1a49abcb4c9e0b1ba71"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T01:32:33.783Z",
+  "reviewedAt": "2026-12-29T02:42:18.202Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,48 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-vga-cob",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-vga",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-vga-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-vga-std",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ttgf0p2-directory",
       "original": true,
@@ -247,5 +289,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 96–98 · 校样 2e1add4ea668。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 88e65d27c699。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

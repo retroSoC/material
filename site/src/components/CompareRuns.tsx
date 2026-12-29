@@ -76,7 +76,7 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       <button type="button" data-share="" hidden={ids.length<2}><span aria-live="polite">{({ zh: '复制对比链接', 'zh-tw': '複製比較連結', en: 'Copy comparison link', ja: '比較ページのリンクをコピー' })[lang]}</span></button>
     </div>
     <div role="status">
-      {duplicate && <p>{({ zh: '重复批次只计一次。', 'zh-tw': '重複批次只計一次。', en: 'Duplicate runs count once.', ja: '同じシャトルは1回だけ数えます。' })[lang]}</p>}
+      {duplicate && <p>{({ zh: '重复批次只计一次。', 'zh-tw': '重複批次只計一次。', en: 'Duplicate runs count once.', ja: '重複するシャトルは1件として扱います。' })[lang]}</p>}
       {unavailable && <p>{({ zh: '已跳过无效或本版不再收录的批次。', 'zh-tw': '已跳過無效或本版不再收錄的批次。', en: 'We skipped runs that are invalid or unavailable in this edition.', ja: '無効なシャトルやこの版にないシャトルは除外しました。' })[lang]}</p>}
       {excess && <p>{({ zh: '仅显示前 3 个有效批次。', 'zh-tw': '僅顯示前 3 個有效批次。', en: 'Only the first three eligible runs appear here.', ja: '有効なシャトルを先頭から3件まで表示します。' })[lang]}</p>}
       {ids.length===1 && <p>{({ zh: '再选一个批次即可对比。', 'zh-tw': '再選一個批次即可比較。', en: 'Select another run to compare.', ja: 'もう1件選ぶと比較できます。' })[lang]}</p>}
@@ -116,22 +116,22 @@ export default function CompareRuns({rows,citations,lang}:{rows:Row[]; citations
       </dl>
       </div>
       <div className="compare-explanation">
-        <b>{({ zh: '统计口径', 'zh-tw': '統計方式', en: 'Counting rules', ja: '集計方法' })[lang]}</b> {lang === 'ja' ? '応募数の記録がある'+measured+'件のみを集計し、親シャトルとの重複を除いています。' : zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Runs with submission counts: '+measured+'. Host shuttles are excluded to avoid double counting.'}
-        <p>{({ zh: '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。', 'zh-tw': '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證，投稿不代表已製造。', en: 'The sources confirm that each milestone was reached by the date shown. Other stages remain unconfirmed. Submission alone does not confirm fabrication.', ja: '日付は、その時点までに各段階に達したことを確認できる日です。記載のない段階は未確認です。応募だけでは製造を確認できません。' })[lang]}</p>
+        <b>{({ zh: '统计口径', 'zh-tw': '統計方式', en: 'Counting rules', ja: '集計方法' })[lang]}</b> {lang === 'ja' ? '応募件数が分かる'+measured+'件のみを集計し、親シャトルとの重複を除いています。' : zh?(lang === 'zh-tw' ? '僅彙總有指標的 ' : '仅汇总有指标的 ')+measured+(lang === 'zh-tw' ? ' 個批次，母批次不重複計數。' : ' 个批次，母批次不重复计数。'):'Runs with submission counts: '+measured+'. Host shuttles are excluded to avoid double counting.'}
+        <p>{({ zh: '阶段日期表示最迟已有证据的时间。未列阶段仍待核实，投稿不能证明已制造。', 'zh-tw': '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證，投稿不代表已製造。', en: 'The sources confirm that each milestone was reached by the date shown. Other stages remain unconfirmed. Submission alone does not confirm fabrication.', ja: '日付は、遅くともその日までに各段階に達していたことを示します。日付のない段階は未確認です。応募記録だけでは、製造されたかどうかは分かりません。' })[lang]}</p>
       </div>
       <div className="compare-notes">
       <dl data-size={ids.length}>
-        {field('metric-evidence',({ zh: '投稿依据', 'zh-tw': '投稿依據', en: 'Submission sources', ja: '応募数の出典' })[lang],({metric,run})=>
+        {field('metric-evidence',({ zh: '投稿依据', 'zh-tw': '投稿依據', en: 'Submission sources', ja: '応募件数の出典' })[lang],({metric,run})=>
           metric ? metric.sources.map(cite) : run.status==='submitted'?unknown:na)}
         {field('process-notes',({ zh: '工艺依据', 'zh-tw': '製程依據', en: 'Process sources', ja: '製造プロセスの出典' })[lang],({run})=>
-          run.processSource ? cite(run.processSource) : run.process ? (({ zh: '未单列工艺出处', 'zh-tw': '未單列製程出處', en: 'No separate process citation', ja: '製造プロセス単独の出典なし' })[lang]) : run.status==='host'?na:unknown)}
+          run.processSource ? cite(run.processSource) : run.process ? (({ zh: '未单列工艺出处', 'zh-tw': '未單列製程出處', en: 'No separate process citation', ja: '製造プロセスを個別に確認できる出典なし' })[lang]) : run.status==='host'?na:unknown)}
         {field('window',({ zh: '征集窗口', 'zh-tw': '徵稿期間', en: 'Submission window', ja: '募集期間' })[lang],({run,window})=>run.call ? <>
           {run.call.opens} – {run.call.deadline}
           <small>{({ zh: '核对日期 ', 'zh-tw': '核對日期 ', en: 'Checked ', ja: '確認日 ' })[lang]}{run.call.asOf}</small>{cite(run.call.source)}
         </> : window.length ? window.map(e=><a key={e.id} href={href(lang,'events/'+e.id)}>
           {e.kind==='opening'?(({ zh: '开放 ', 'zh-tw': '開放 ', en: 'Opens ', ja: '受付開始 ' })[lang]):(({ zh: '截止 ', 'zh-tw': '截止 ', en: 'Deadline ', ja: '締切 ' })[lang])}{e.on} ↗
         </a>) : run.status==='host' ? na : unknown)}
-        {field('stages',({ zh: '阶段与限定', 'zh-tw': '階段與限定', en: 'Milestones and caveats', ja: '進捗と確認範囲' })[lang],({run})=>run.progress?.map(step=>
+        {field('stages',({ zh: '阶段与限定', 'zh-tw': '階段與限定', en: 'Milestones and caveats', ja: '進捗と確認できた範囲' })[lang],({run})=>run.progress?.map(step=>
           <div className="step" key={step.stage+step.asOf+step.source}>
             <strong>{stages[step.stage]}</strong> · {({ zh: '截至 ', 'zh-tw': '截至 ', en: 'By ', ja: '確認時点：' })[lang]}{step.asOf}
             <p>{step.note[lang]}</p>{cite(step.source)}

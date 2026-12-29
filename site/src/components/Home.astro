@@ -57,20 +57,20 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
       </details>}
     </div>}
   </Section>
-  <Section title={({ zh: '流片日程', 'zh-tw': '投片時程', en: 'Shuttle calendar', ja: 'シャトル日程' })[lang]} icon="chip" more={({ zh: '全部批次', 'zh-tw': '全部批次', en: 'All runs', ja: 'シャトル一覧' })[lang]} href={href(lang,'tapeouts')}>
+  <Section title={({ zh: '流片日程', 'zh-tw': '投片時程', en: 'Shuttle calendar', ja: 'シャトルの募集日程' })[lang]} icon="chip" more={({ zh: '全部批次', 'zh-tw': '全部批次', en: 'All runs', ja: 'シャトル一覧' })[lang]} href={href(lang,'tapeouts')}>
     <OpenRuns {lang}/>
   </Section>
 </div>
 {insights.length>0 && <a class="insight-launch" href={href(lang,'insights')}>
   <b>{({ zh: '专题精选', 'zh-tw': '專題精選', en: 'Insights', ja: '特集' })[lang]}</b>
   <span>{insights[0].title[lang]}</span>
-  <small>{({ zh: '收录至', 'zh-tw': '收錄至', en: 'Through', ja: '収録期限' })[lang]} {insights[0].until}</small><Icon name="arrow"/>
+  <small>{({ zh: '收录至', 'zh-tw': '收錄至', en: 'Through', ja: '集計基準日' })[lang]} {insights[0].until}</small><Icon name="arrow"/>
 </a>}
-<Section title={({ zh: '百科选读', 'zh-tw': '百科選讀', en: 'Explore the wiki', ja: '事典のおすすめ' })[lang]} icon="book" more={more} href={href(lang,'wiki')}>
+<Section title={({ zh: '百科选读', 'zh-tw': '百科選讀', en: 'Explore the wiki', ja: 'おすすめの事典項目' })[lang]} icon="book" more={more} href={href(lang,'wiki')}>
   <WikiCards items={highlights} {lang}/>
 </Section>
 <dl class="edition-strip" data-pagefind-ignore>
   {latest && <div><dt>{({ zh: '最近报道日', 'zh-tw': '最近報導日', en: 'Latest report', ja: '最新記事の公開日' })[lang]}</dt><dd><time datetime={latest}>{latest}</time></dd></div>}
-  <div><dt>{({ zh: '签核数据版本', 'zh-tw': '簽核資料版本', en: 'Approved edition', ja: '確認済みデータの版' })[lang]}</dt><dd>{publicRevision?'v'+publicRevision:(({ zh: '本地预览', 'zh-tw': '本地預覽', en: 'Local preview', ja: 'ローカルプレビュー' })[lang])}</dd></div>
-  {insights.length>0 && <div><dt>{({ zh: '精选专题截止日', 'zh-tw': '精選專題截止日', en: 'Featured coverage through', ja: '特集の収録期限' })[lang]}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
+  <div><dt>{({ zh: '签核数据版本', 'zh-tw': '簽核資料版本', en: 'Approved edition', ja: '承認済みの公開版' })[lang]}</dt><dd>{publicRevision?'v'+publicRevision:(({ zh: '本地预览', 'zh-tw': '本地預覽', en: 'Local preview', ja: 'ローカルプレビュー' })[lang])}</dd></div>
+  {insights.length>0 && <div><dt>{({ zh: '精选专题截止日', 'zh-tw': '精選專題截止日', en: 'Featured coverage through', ja: '特集の集計基準日' })[lang]}</dt><dd><time datetime={insights[0].until}>{insights[0].until}</time></dd></div>}
 </dl>

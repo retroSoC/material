@@ -27,9 +27,9 @@ const primary = ['home','news','timeline','wiki','tapeouts'] as const;
 const explore = [
   ...(insights.length ? [{key:'insights', title:({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang], icon:'book' as const}] : []),
   {key:'landscape', title:({ zh: '技术全景', 'zh-tw': '技術全景', en: 'Landscape', ja: '技術一覧' })[lang], icon:'filters'},
-  {key:'atlas', title:({ zh: '事件地图', 'zh-tw': '事件地圖', en: 'Atlas', ja: '出来事の地図' })[lang], icon:'globe'},
+  {key:'atlas', title:({ zh: '事件地图', 'zh-tw': '事件地圖', en: 'Atlas', ja: '地図でたどる出来事' })[lang], icon:'globe'},
   {key:'statistics', title:({ zh: '数据统计', 'zh-tw': '資料統計', en: 'Statistics', ja: '統計' })[lang], icon:'stats'},
-  {key:'sources', title:({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources', ja: '出典と根拠' })[lang], icon:'source'},
+  {key:'sources', title:({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources', ja: '出典一覧' })[lang], icon:'source'},
   {key:'resources', title:({ zh: '订阅与下载', 'zh-tw': '訂閱與下載', en: 'Feeds & data', ja: '購読とダウンロード' })[lang], icon:'rss'},
 ] as const;
 ---
@@ -99,7 +99,7 @@ const explore = [
     <main id="main" class="wrap" data-pagefind-body><slot /></main>
     <footer class="wrap">
       {published ? <span>{({ zh: '开源芯片档案 · 简中、繁中、英文与日文', 'zh-tw': '開源晶片檔案 · 簡中、繁中、英文與日文', en: 'Open Silicon · Four languages', ja: 'オープンソースチップの記録 · 4言語対応' })[lang]} · <small>v{publicRevision}</small></span> :
-        <span><span class="led"></span> {({ zh: '本地四语预览 · 内容待编辑审核', 'zh-tw': '本機四語預覽 · 內容待編輯審核', en: 'Local four-language preview · Editorial review pending', ja: 'ローカルプレビュー（4言語）· 編集部の確認待ち' })[lang]}</span>}
+        <span><span class="led"></span> {({ zh: '本地四语预览 · 内容待编辑审核', 'zh-tw': '本機四語預覽 · 內容待編輯審核', en: 'Local four-language preview · Editorial review pending', ja: 'ローカルプレビュー（4言語）· 編集部での確認前' })[lang]}</span>}
       {insights.length>0 && <a href={href(lang,'insights')}>{({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang]}</a>}
       <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{({ zh: '订阅与数据下载', 'zh-tw': '訂閱與資料下載', en: 'Feeds & downloads', ja: '購読とデータのダウンロード' })[lang]}</a>
       <a href={href(lang,'sources')}>{({ zh: '来源与证据等级', 'zh-tw': '來源與證據等級', en: 'Sources and evidence grades', ja: '出典の種類と区分' })[lang]} <Icon name="arrow" size={16}/></a>

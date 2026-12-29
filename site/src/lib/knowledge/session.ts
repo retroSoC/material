@@ -36,13 +36,13 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
     } else if (result.subject) {
       const p=new URLSearchParams(result.subject).toString();
       links.push({kind:'selection',path:href(lang,'timeline')+'?'+p,label:lang === 'ja' ? 'すべての出来事' : lang === 'zh-tw' ? '檢視全部事件' : lang === 'zh' ? '查看全部事件' : 'View events'},
-        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang === 'ja' ? 'この項目と関係' : lang === 'zh-tw' ? '此條目和關係' : lang === 'zh' ? '此对象和关系' : 'This entry and role'});
+        {kind:'preview',path:href(lang,'resources')+'?'+p+'#following',label:lang === 'ja' ? 'この項目と選択した関係をフォロー' : lang === 'zh-tw' ? '此條目和關係' : lang === 'zh' ? '此对象和关系' : 'This entry and role'});
     } else if ('selection' in result && result.selection) {
       const {key,ids}=result.selection;
       const tech=key==='uses';
       links.push({kind:'selection',
         path:href(lang,tech?'landscape':'tapeouts')+'?'+key+'='+ids.join(',')+(tech?'#technical-links':''),
-        label:tech?(lang === 'ja' ? '該当する設計例' : lang === 'zh-tw' ? '檢視技術交集' : lang === 'zh' ? '查看技术交集' : 'View matching cases')+' · '+result.total:(lang === 'ja' ? '選択した試作回を比較' : lang === 'zh-tw' ? '比較所選批次' : lang === 'zh' ? '对比所选批次' : 'Compare these runs')});
+        label:tech?(lang === 'ja' ? '該当する設計例' : lang === 'zh-tw' ? '檢視技術交集' : lang === 'zh' ? '查看技术交集' : 'View matching cases')+' · '+result.total:(lang === 'ja' ? '選択したシャトルを比較' : lang === 'zh-tw' ? '比較所選批次' : lang === 'zh' ? '对比所选批次' : 'Compare these runs')});
     } else if (result.status!=='insufficient' && !result.comparison && !result.configuration) {
       links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
     }

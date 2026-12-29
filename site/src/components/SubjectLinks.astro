@@ -17,8 +17,8 @@ const rows=[
       <a data-scope={row.key} href={row.path}><span>{row.label}</span><strong>{row.count}</strong><b aria-hidden="true">↗</b></a>:
       <div data-scope={row.key}><span>{row.label}</span><strong>{({ zh: '暂无记录', 'zh-tw': '暫無紀錄', en: 'No records', ja: '記録なし' })[lang]}</strong></div>)}
   </div>
-  <p>{({ zh: '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。', 'zh-tw': '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實作紀錄，依事件和版本排除重複紀錄。', en: 'We count events separately for main subjects and other participants. Each documented use or implementation counts once per event and version.', ja: '主な対象として登場する場合と参加・協力する場合を別々に集計します。直接の使用例は、使用や実装が出典で確認できるものを、出来事とバージョンの組み合わせごとに1件と数えます。' })[lang]}</p>
-  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{({ zh: '按事件关系关注', 'zh-tw': '按事件關係追蹤', en: 'Follow by event role', ja: '出来事との関係でフォロー' })[lang]} →</a>
+  <p>{({ zh: '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。', 'zh-tw': '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實作紀錄，依事件和版本排除重複紀錄。', en: 'We count events separately for main subjects and other participants. Each documented use or implementation counts once per event and version.', ja: '主題となる出来事と、参加・協力した出来事は別々に集計します。直接の使用例は、使用や実装が出典で確認できるものを、出来事とバージョンの組み合わせごとに1件と数えます。' })[lang]}</p>
+  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{({ zh: '按事件关系关注', 'zh-tw': '按事件關係追蹤', en: 'Follow by event role', ja: 'この関係を指定してフォロー' })[lang]} →</a>
 </div>
 <style>
 .follow-entity{display:inline-block;color:var(--green);font-size:14px;font-weight:650;margin-top:10px}

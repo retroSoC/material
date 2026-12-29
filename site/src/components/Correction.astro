@@ -19,12 +19,12 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
       </select>
     </label>
     <a id="correct-original" target="_blank" rel="noopener noreferrer" href={source(refs[0]).url}>
-      {({ zh: '打开原出处核对', 'zh-tw': '開啟原始出處核對', en: 'Check the original source', ja: '元の資料を開く' })[lang]} ↗
+      {({ zh: '打开原出处核对', 'zh-tw': '開啟原始出處核對', en: 'Check the original source', ja: '出典を開く' })[lang]} ↗
     </a>
     <label>{({ zh: '建议如何修改？', 'zh-tw': '建議如何修改？', en: 'What should change?', ja: 'どのような訂正を提案しますか？' })[lang]}
-      <textarea id="correct-note" rows="3" placeholder={({ zh: '请说明具体字段和更正理由。', 'zh-tw': '請說明具體欄位和更正理由。', en: 'Describe the field and why it needs updating.', ja: '訂正する箇所と理由を具体的にご記入ください。' })[lang]} required maxlength="1200"></textarea>
+      <textarea id="correct-note" rows="3" placeholder={({ zh: '请说明具体字段和更正理由。', 'zh-tw': '請說明具體欄位和更正理由。', en: 'Describe the field and why it needs updating.', ja: '訂正箇所とその理由を具体的にご記入ください。' })[lang]} required maxlength="1200"></textarea>
     </label>
-    <label>{({ zh: '新证据链接', 'zh-tw': '新證據連結', en: 'Evidence URL', ja: '追加資料の URL' })[lang]}
+    <label>{({ zh: '新证据链接', 'zh-tw': '新證據連結', en: 'Evidence URL', ja: '補足資料のURL' })[lang]}
       <input id="correct-url" type="url" placeholder="https://" required maxlength="2048" />
     </label>
   <p>{({ zh: '请用英文说明更正理由，可以引用原文。草稿仅在本机生成。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。', 'zh-tw': '請用英文說明更正原因，可引用原文。草稿只在本機產生。提交至 GitHub 後內容公開，請勿填寫個人資料、金鑰或內部連結。', en: 'Write your explanation in English. You can quote the original text. This browser creates the draft locally. GitHub issues are public. Leave out personal details, credentials and private links.', ja: '訂正の理由は英語で記入してください。原文はそのまま引用できます。下書きはこのブラウザー内で作成します。GitHub に送信すると公開されます。個人情報、秘密鍵、内部リンクは入力しないでください。' })[lang]}</p>
@@ -39,7 +39,7 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
     {published && <div class="actions">
       <button id="correct-copy" class="outline">{({ zh: '复制草稿', 'zh-tw': '複製草稿', en: 'Copy draft', ja: '下書きをコピー' })[lang]}</button>
       <a href="https://github.com/retroSoC/material/issues/new" target="_blank" rel="noopener noreferrer">
-        {({ zh: '去 GitHub 粘贴并提交 ↗', 'zh-tw': '前往 GitHub 貼上並送出 ↗', en: 'Paste and submit on GitHub ↗', ja: 'GitHub に貼り付けて送信 ↗' })[lang]}
+        {({ zh: '去 GitHub 粘贴并提交 ↗', 'zh-tw': '前往 GitHub 貼上並送出 ↗', en: 'Paste and submit on GitHub ↗', ja: 'GitHubに貼り付けて送信 ↗' })[lang]}
       </a>
     </div>}
   </div>
@@ -103,14 +103,14 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
       valid = true;
       if (preview) {
         text.value = correctionDraft(draft, true);
-        status.textContent = ({ zh: '预览草稿，未关联发布版本。', 'zh-tw': '預覽草稿，未關聯發布版本。', en: 'Preview only. No published revision.', ja: 'プレビュー用の下書きです。公開版とは紐づいていません。' })[lang];
+        status.textContent = ({ zh: '预览草稿，未关联发布版本。', 'zh-tw': '預覽草稿，未關聯發布版本。', en: 'Preview only. No published revision.', ja: 'プレビュー用の下書きです。公開版には反映されません。' })[lang];
       } else {
         const fetchJson = async (path: string) => {
           const r = await fetch(base + '/api/v1/' + path, {cache:'no-store',signal:AbortSignal.timeout(8000)});
           if (!r.ok) throw new Error();
           return r.json();
         };
-        status.textContent = ({ zh: '正在核对版本…', 'zh-tw': '正在核對版本…', en: 'Checking edition…', ja: '版を確認中…' })[lang];
+        status.textContent = ({ zh: '正在核对版本…', 'zh-tw': '正在核對版本…', en: 'Checking edition…', ja: '公開版を確認しています…' })[lang];
         const ref = source.selectedOptions[0].dataset.ref;
         const [item, original] = await Promise.all([
           fetchJson('records/' + box.dataset.group + '/' + id + '.json'),
@@ -131,7 +131,7 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
     } catch {
       if (token !== request) return;
       status.textContent = valid
-        ? (({ zh: '版本核对失败。请保留建议，联网刷新页面后重试。', 'zh-tw': '版本核對失敗。請保留建議，連上網路後重新整理頁面後重試。', en: 'We couldn’t verify this edition. Save a copy of your suggestion and reconnect. Refresh the page to try again.', ja: '版を確認できませんでした。提案を保存し、インターネットに再接続してからページを再読み込みしてください。' })[lang])
+        ? (({ zh: '版本核对失败。请保留建议，联网刷新页面后重试。', 'zh-tw': '版本核對失敗。請保留建議，連上網路後重新整理頁面後重試。', en: 'We couldn’t verify this edition. Save a copy of your suggestion and reconnect. Refresh the page to try again.', ja: '公開版を確認できませんでした。提案を保存し、インターネットに再接続してからページを再読み込みしてください。' })[lang])
         : (({ zh: '请填写建议及不含账号密码的 HTTPS 证据链接。', 'zh-tw': '請填寫建議及不含帳號密碼的 HTTPS 證據連結。', en: 'Enter a suggestion and an HTTPS link without credentials.', ja: '訂正案と、ユーザー名やパスワードを含まない HTTPS の出典 URL を入力してください。' })[lang]);
     }
   };

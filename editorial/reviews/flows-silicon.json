@@ -1,18 +1,18 @@
 {
   "batch": "flows-silicon",
-  "base": 105,
+  "base": 106,
   "versions": {
     "facts": "13bb5589464d5e08413a7c1e669f477a5d4b51650a612c439b33e5d76cf9923b",
     "zh": "b3e44212cfd0d5bf03ccfc2b11fcaf530e3418bf97f6d60dea22b8655b02b4b7",
     "en": "8c1baef549ffac99217ad30b5e6114ec4005e948b733f999c0695649966ccaf9",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
     "zh-tw": "ede198783dc86f3c5deafa388b4c7444011a2cb2443ef47c7db9d8bb0c2d4582",
-    "ja": "f2e1b10a94f68f67dcaafd4a3bee99f0483deb472f284bd57edc8b35e8d21968"
+    "ja": "0da16b541935b05833ff637d71acdeced47eab40890d788cc1079966e634c315"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T08:37:24.384Z",
+  "reviewedAt": "2026-12-29T14:11:56.335Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -333,5 +333,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese launch review for flows-silicon. Proof 4c816271c994, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 51 sources."
+  "reason": "Authorized Japanese revision. Proof c62dd8e7df51, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 51 sources."
 }

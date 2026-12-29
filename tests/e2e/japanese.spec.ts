@@ -13,6 +13,15 @@ test('Japanese preserves the scope of dates, submissions, cancellations and desi
   await expect(page.locator('[data-stage=submitted]')).toHaveCount(0);
   await page.goto('ja/events/tt02-closes/');
   await expect(page.locator('main')).toContainText('164件の設計を含むレイアウト');
+  await page.goto('ja/events/ttihp26b-closes/');
+  await expect(page.locator('main')).toContainText('IHP-2609に123件の設計が提出された');
+  await page.goto('ja/events/lisbon-workshop/');
+  await expect(page.locator('main')).toContainText('ISEL');
+  await expect(page.locator('main')).not.toContainText('リスボン工科大学');
+  await page.goto('ja/events/tt09-closes/');
+  await expect(page.locator('main')).toContainText('面積利用率は95%');
+  await page.goto('ja/events/beyonddrc-study/');
+  await expect(page.locator('main')).toContainText('物理ストレス試験');
   await page.goto('ja/wiki/tinyqv/');
   await expect(page.locator('[data-design-link="ttgf0p2-039-tinyqv"]')).toContainText('#039');
   for(const peer of ['en','zh','zh-tw','ja'] as const){

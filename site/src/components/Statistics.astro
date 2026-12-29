@@ -37,15 +37,15 @@ const completeness=[
   [({ zh: '有版本说明的项目', 'zh-tw': '有版本說明的專案', en: 'Projects with disclosures', ja: 'バージョン情報のあるプロジェクト' })[lang],coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
   [({ zh: '有分层依据的项目', 'zh-tw': '有分層依據的專案', en: 'Projects with layer evidence', ja: 'レイヤー別の根拠資料あり' })[lang],coverage.withLayers,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.length)],
   [({ zh: '至少一层开放', 'zh-tw': '至少一層開放', en: 'At least one open layer', ja: '1つ以上のレイヤーを公開' })[lang],coverage.withOpen,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.some(l=>l.access==='open'))],
-  [({ zh: '芯片已实测', 'zh-tw': '晶片已實測', en: 'Silicon tested', ja: 'チップ実測済み' })[lang],coverage.validated,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon?.stage==='validated')],
-  [({ zh: '有硅片进展记录的项目', 'zh-tw': '有晶片進度紀錄的專案', en: 'Projects with a recorded chip status', ja: 'チップの進捗を記録したプロジェクト' })[lang],coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
+  [({ zh: '芯片已实测', 'zh-tw': '晶片已實測', en: 'Silicon tested', ja: '実チップで試験済み' })[lang],coverage.validated,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon?.stage==='validated')],
+  [({ zh: '有硅片进展记录的项目', 'zh-tw': '有晶片進度紀錄的專案', en: 'Projects with a recorded chip status', ja: '試作・検証状況を確認できたプロジェクト' })[lang],coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
 ] as const;
 const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
 <div class="stats">
   <header class="page-heading">
     <div><span class="folio">{({ zh: '探索 / 数据', 'zh-tw': '探索 / 資料', en: 'Explore / Data', ja: '探す / データ' })[lang]}</span><h1>{({ zh: '档案统计', 'zh-tw': '檔案統計', en: 'Archive statistics', ja: 'アーカイブ統計' })[lang]}</h1>
-      <p>{({ zh: '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。', 'zh-tw': '僅統計本站收錄的紀錄，不代表整體產業規模。展開明細可核對來源。', en: 'These figures cover only the records in this archive. Follow the links to check the sources.', ja: 'このサイトに収録した記録だけを集計しています。業界全体の数ではありません。内訳を開くと出典を確認できます。' })[lang]}</p>
+      <p>{({ zh: '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。', 'zh-tw': '僅統計本站收錄的紀錄，不代表整體產業規模。展開明細可核對來源。', en: 'These figures cover only the records in this archive. Follow the links to check the sources.', ja: '集計対象はこのサイトの収録分に限られます。業界全体の統計ではありません。内訳を開くと出典を確認できます。' })[lang]}</p>
     </div>
     <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{({ zh: '下载数据', 'zh-tw': '下載資料', en: 'Downloads', ja: 'データをダウンロード' })[lang]}</a>
   </header>
@@ -117,14 +117,14 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       </section>
     </div>
     <section class="stat-block">
-      <h2>{({ zh: '流片批次与投稿', 'zh-tw': '投片批次與投稿', en: 'Shuttles and submissions', ja: 'シャトルと応募数' })[lang]}</h2>
-      <p>{({ zh: '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。', 'zh-tw': '依建檔時的狀態統計。開放中的批次以核對過的時程為準，提交設計不代表已完成製造。', en: 'Status reflects the latest review. Check the schedule for current openings. Submitting a design does not confirm fabrication.', ja: '記録時の状況に基づいています。受付中のシャトルは最新の日程をご確認ください。設計の提出だけでは製造完了は確認できません。' })[lang]}</p>
+      <h2>{({ zh: '流片批次与投稿', 'zh-tw': '投片批次與投稿', en: 'Shuttles and submissions', ja: 'シャトルと応募件数' })[lang]}</h2>
+      <p>{({ zh: '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。', 'zh-tw': '依建檔時的狀態統計。開放中的批次以核對過的時程為準，提交設計不代表已完成製造。', en: 'Status reflects the latest review. Check the schedule for current openings. Submitting a design does not confirm fabrication.', ja: '状況は記録時点のものです。現在の募集状況は各シャトルの公式日程をご確認ください。設計の提出は製造の完了を意味しません。' })[lang]}</p>
       <div class="run-split">{(['host','submitted','open','cancelled'] as const).map(k=>
         <details data-stat-run={k}><summary>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></summary>
           {archive.tapeouts.filter(run=>run.status===k).map(run=>
             <a class="stat-item" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a>)}
         </details>)}</div>
-      <p>{({ zh: '仅汇总有计量记录的已提交批次，母批次不重复计数。', 'zh-tw': '僅統計已提交且有投稿數紀錄的批次，母批次不重複計算。', en: 'Totals include only submitted runs with a recorded submission count. Host shuttles are excluded to avoid double counting.', ja: '設計を提出済みで応募数の記録があるシャトルのみを集計しています。親シャトルとの重複は除いています。' })[lang]}</p>
+      <p>{({ zh: '仅汇总有计量记录的已提交批次，母批次不重复计数。', 'zh-tw': '僅統計已提交且有投稿數紀錄的批次，母批次不重複計算。', en: 'Totals include only submitted runs with a recorded submission count. Host shuttles are excluded to avoid double counting.', ja: '設計が提出され、応募件数が分かるシャトルのみを集計しています。親シャトルとの重複は除いています。' })[lang]}</p>
       <details open><summary>{({ zh: '投稿项目合计', 'zh-tw': '投稿專案合計', en: 'Total submissions', ja: '応募総数' })[lang]} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {({ zh: '批', 'zh-tw': '批', en: 'runs', ja: '件' })[lang]})</summary>
         <div class="stat-scroll">{measured.map(({run,metric})=><a class="stat-value" href={href(lang,'tapeouts/'+run.id)}>
           <span>{run.name}</span><i aria-hidden="true" style={bar(metric!.value,measured[0].metric!.value)}></i>{metric!.value}</a>)}</div>
@@ -133,7 +133,7 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
     <div class="stat-stack">
       <section class="stat-block">
         <h2>{({ zh: '项目开放范围', 'zh-tw': '專案開放範圍', en: 'Project openness', ja: 'プロジェクトの公開範囲' })[lang]}</h2>
-        <p>{({ zh: '按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。', 'zh-tw': '按專案和技術層分別統計，僅將明確開放的層計入開放數。部分開放、受限或未知不計入。', en: 'Only fully open layers count toward the total. Partially open, restricted and undocumented layers are excluded.', ja: 'プロジェクトごと、技術レイヤーごとに集計します。公開数には全面公開のレイヤーのみを含め、一部公開、制限付き、不明は除きます。' })[lang]}</p>
+        <p>{({ zh: '按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。', 'zh-tw': '按專案和技術層分別統計，僅將明確開放的層計入開放數。部分開放、受限或未知不計入。', en: 'Only fully open layers count toward the total. Partially open, restricted and undocumented layers are excluded.', ja: 'プロジェクトごと、技術レイヤーごとに集計します。公開数は全面公開のレイヤーのみを数え、一部公開や制限付き、公開状況が不明なものは除きます。' })[lang]}</p>
         <table class="layer-stats">
           <thead><tr><th>{({ zh: '技术层', 'zh-tw': '技術層', en: 'Layer', ja: '技術レイヤー' })[lang]}</th><th>{({ zh: '已开放', 'zh-tw': '已開放', en: 'Open', ja: '公開' })[lang]}</th><th>{({ zh: '有记录', 'zh-tw': '有紀錄', en: 'Known', ja: '記録あり' })[lang]}</th><th>{({ zh: '未知', 'zh-tw': '未知', en: 'Unknown', ja: '不明' })[lang]}</th><th>{({ zh: '不适用', 'zh-tw': '不適用', en: 'N/A', ja: '対象外' })[lang]}</th></tr></thead>
           <tbody>{byLayer.map(({key,documented,open,unknown,na})=><tr data-stat-layer={key}><th scope="row">

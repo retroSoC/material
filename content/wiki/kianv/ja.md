@@ -1,3 +1,3 @@
-Tiny Tapeoutは、TT06のエントリー番号910の設計者をHirosh Dabuiとしている。この設計は32ビットコアを搭載し、外部メモリからLinuxを起動できる。
+Tiny Tapeoutは、TT06の登録番号910の設計者をHirosh Dabuiとしている。この設計は32ビットコアを搭載し、外部メモリからLinuxを起動できる。
 
 @splinedriveはTT05版とTT06版で選択できる2つの起動方法を紹介した。また、wafer.spaceの第2回シャトルで製造されたKianV Legacyのチップを受け取ったと報告した。KianV Legacyでは3.3 Vの標準セルに切り替えた。

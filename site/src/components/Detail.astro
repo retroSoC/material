@@ -109,11 +109,11 @@ const Content = story && (await render(story)).Content;
       {event?.placeReview && <aside class="notice" data-place-note>
         {geoGroup && <a href={href(lang,'atlas')+'?geo='+geoGroup+'#atlas-'+event.id}>{geoLabels[geoGroup][lang]} ↗</a>}{' '}
         {event.placeReview.note[lang]}{' '}
-        <span>{({ zh: '地点依据', 'zh-tw': '地點依據', en: 'Location evidence', ja: '場所の根拠' })[lang]} {placeEvidence.map((sid,i)=>
+        <span>{({ zh: '地点依据', 'zh-tw': '地點依據', en: 'Location evidence', ja: '場所を裏付ける資料' })[lang]} {placeEvidence.map((sid,i)=>
           <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>
       </aside>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
-        {({ zh: '待复核 · 本地样例引用素材库摘记，尚未核实原帖。', 'zh-tw': '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。', en: 'Pending review · This preview draws on archive notes. The original post has not been verified.', ja: '要確認 · このローカル例は収集資料の抜粋に基づいています。元の投稿は未確認です。' })[lang]}
+        {({ zh: '待复核 · 本地样例引用素材库摘记，尚未核实原帖。', 'zh-tw': '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。', en: 'Pending review · This preview draws on archive notes. The original post has not been verified.', ja: '要確認 · このプレビューは収集資料の抜粋に基づいています。元の投稿は未確認です。' })[lang]}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
       {event && sequence && <div class="sequence">
@@ -155,7 +155,7 @@ const Content = story && (await render(story)).Content;
       {report && selected.length > 0 && <Section icon="clock" title={({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Related events', ja: '関連する出来事' })[lang]}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
-      {reportSteps.map(({run,step})=><Section icon="chip" title={({ zh: '样片与测试', 'zh-tw': '晶片樣品與測試', en: 'Chip samples and tests', ja: '試作品とテスト' })[lang]}>
+      {reportSteps.map(({run,step})=><Section icon="chip" title={({ zh: '样片与测试', 'zh-tw': '晶片樣品與測試', en: 'Chip samples and tests', ja: '試作チップと試験結果' })[lang]}>
         <div class="prose"><p>{step.note[lang]}</p></div>
         <a class="source-by" href={href(lang,'tapeouts/'+run.id)}>
           {run.name} · {runStages(lang)[step.stage]} · {({ zh: '截至', 'zh-tw': '截至', en: 'By', ja: '確認時点' })[lang]} {step.asOf} ↗
@@ -181,7 +181,7 @@ const Content = story && (await render(story)).Content;
         <figcaption>{({ zh: '芯片概念图', 'zh-tw': '晶片概念圖', en: 'Chip illustration', ja: 'チップのイメージ図' })[lang]}</figcaption>
       </figure>}
       {first && <div class="fact-plate light">
-        {({ zh: '最早收录的主体事件', 'zh-tw': '最早收錄的主體事件', en: 'First event as main subject', ja: '主な対象としての最初の記録' })[lang]}<b>{first.on.slice(0,4)}</b>
+        {({ zh: '最早收录的主体事件', 'zh-tw': '最早收錄的主體事件', en: 'First event as main subject', ja: 'この項目が主題となった最初の記録' })[lang]}<b>{first.on.slice(0,4)}</b>
         <a class="record" href={href(lang,'events/'+first.id)}>{first.title[lang]} ↗</a>
       </div>}
       {kit && <div class="fact-plate kit-plate">{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}<b>{kit.process}</b><a href="#kit">{kit.variants} ↗</a></div>}
@@ -198,7 +198,7 @@ const Content = story && (await render(story)).Content;
       {entity && <SubjectLinks {id} {lang}/>}
       <Trace ids={[id]} {lang}/>
       {report&&projects.length>0&&<details class="watch-actors">
-        <summary>{({ zh: '关注报道中的对象', 'zh-tw': '追蹤報導中的條目', en: 'Follow an entry in this story', ja: '記事中の項目をフォロー' })[lang]}</summary>
+        <summary>{({ zh: '关注报道中的对象', 'zh-tw': '追蹤報導中的條目', en: 'Follow an entry in this story', ja: '記事に登場する項目をフォロー' })[lang]}</summary>
         <div class="offer-list">{projects.map(p=>
           <a href={href(lang,'resources')+'?entity='+p.id+'&scope=all#following'}>{p.name[lang]} →</a>)}</div>
       </details>}

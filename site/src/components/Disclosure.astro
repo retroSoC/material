@@ -32,7 +32,7 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 <section class="disclosure">
   <div class:list={['section-heading',{'repo-title':!!repo}]}>
     <h2><Icon name="layers" size={20}/>{({ zh: '开放范围与验证', 'zh-tw': '開放範圍與驗證', en: 'Access & validation', ja: '公開範囲と検証状況' })[lang]}</h2>
-    {evidence&&<span class="version">{repo&&evidence.silicon?(({ zh: '硅进度 · ', 'zh-tw': '晶片製作進度 · ', en: 'Silicon scope · ', ja: 'チップの進捗 · ' })[lang]):''}{evidence.version}</span>}
+    {evidence&&<span class="version">{repo&&evidence.silicon?(({ zh: '硅进度 · ', 'zh-tw': '晶片製作進度 · ', en: 'Silicon scope · ', ja: 'チップの試作・検証状況 · ' })[lang]):''}{evidence.version}</span>}
   </div>
   {review&&<div class="assessment" id="assessment" data-purpose={review.purpose}>
     <strong>{purposeNames[review.purpose][lang]}</strong>
@@ -47,14 +47,14 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
     </div>}
   </div>}
   <dl>
-    {repo&&<div data-repository={repo.name}><dt>{({ zh: '代码归属与版本', 'zh-tw': '程式碼歸屬與版本', en: 'Repository and revision', ja: 'コードの出所とリビジョン' })[lang]}</dt>
+    {repo&&<div data-repository={repo.name}><dt>{({ zh: '代码归属与版本', 'zh-tw': '程式碼歸屬與版本', en: 'Repository and revision', ja: 'ソースコードの出典とリビジョン' })[lang]}</dt>
       <dd><a href={source(repo.source).url} rel="noopener noreferrer" target="_blank">{repo.name} · {repo.revision.slice(0,10)} ↗</a></dd>
     </div>}
     {repo&&<div><dt>{({ zh: '仓库许可声明', 'zh-tw': '儲存庫授權聲明', en: 'Repository terms', ja: 'リポジトリのライセンス表記' })[lang]}</dt>
       <dd>{repo.licenseSource?<a href={source(repo.licenseSource).url} rel="noopener noreferrer" target="_blank">{license} ↗</a>:
         <span>{({ zh: '未核实', 'zh-tw': '未核實', en: 'Unconfirmed', ja: '未確認' })[lang]}</span>}</dd>
     </div>}
-    {maintainers&&<div data-maintainers><dt>{({ zh: '文档列出的维护者', 'zh-tw': '文件列出的維護者', en: 'Documented maintainers', ja: '資料に記載されたメンテナー' })[lang]}</dt>
+    {maintainers&&<div data-maintainers><dt>{({ zh: '文档列出的维护者', 'zh-tw': '文件列出的維護者', en: 'Documented maintainers', ja: '資料に記載のメンテナー' })[lang]}</dt>
       <dd><a href={source(maintainers.source).url} rel="noopener noreferrer" target="_blank">{maintainers.names.join(' · ')} ↗</a></dd>
     </div>}
     {definitions.map(d=><div>
@@ -65,7 +65,7 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
       </dd>
     </div>)}
   </dl>
-  {repo&&evidence?.silicon&&<p>{({ zh: '仓库快照与硅进度分别核对。仅凭代码或版图无法证明芯片已完成实测。', 'zh-tw': '儲存庫快照與晶片製作進度分別核對。單憑程式碼或佈局無法證明晶片已完成實測。', en: 'The repository snapshot and the chip record are separate. Code or layout files alone cannot show whether anyone has tested the chip.', ja: 'リポジトリのスナップショットとチップの進捗は別々に確認しています。コードやレイアウトだけでは、チップの実測が行われたかどうかは分かりません。' })[lang]}</p>}
+  {repo&&evidence?.silicon&&<p>{({ zh: '仓库快照与硅进度分别核对。仅凭代码或版图无法证明芯片已完成实测。', 'zh-tw': '儲存庫快照與晶片製作進度分別核對。單憑程式碼或佈局無法證明晶片已完成實測。', en: 'The repository snapshot and the chip record are separate. Code or layout files alone cannot show whether anyone has tested the chip.', ja: 'リポジトリの内容とチップの試作・検証状況は別々に確認しています。コードやレイアウトが公開されていても、実チップで試験したとは限りません。' })[lang]}</p>}
   {repo&&<p>{({ zh: '开放层以所引文件为限。仓库声明不覆盖整颗芯片的授权，也不能单独证明维护者身份。', 'zh-tw': '開放層以所引檔案為限。儲存庫的聲明不代表整顆晶片的授權範圍，也無法單獨證明維護者身分。', en: 'The assessment applies only to the files cited. A repository license alone cannot tell you who maintains the project or which rights apply to the entire chip.', ja: '公開範囲は引用したファイルに限ります。リポジトリの表記だけでは、チップ全体のライセンスやメンテナーの身元は確認できません。' })[lang]}</p>}
   {datedEvidence.map(s=>
     <p class="layer-proof">{({ zh: '依据日期', 'zh-tw': '依據日期', en: 'Evidence date', ja: '根拠資料の日付' })[lang]} · <a href={s.url}>{s.published} · {s.name[lang]} ↗</a></p>)}

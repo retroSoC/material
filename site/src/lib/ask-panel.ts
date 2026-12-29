@@ -5,9 +5,9 @@ import type { Answer, createSession } from './knowledge/session';
 import { base } from './i18n';
 
 const statuses = {
-  answered: {zh:'有据可查', 'zh-tw':'有據可查',en:'Documented', ja: '根拠あり'},
+  answered: {zh:'有据可查', 'zh-tw':'有據可查',en:'Documented', ja: '出典あり'},
   qualified: {zh:'结论有限定', 'zh-tw':'結論有限定',en:'Qualified answer', ja: '条件付きの回答'},
-  corrected: {zh:'前提有误', 'zh-tw':'前提有誤',en:'Corrected premise', ja: '前提の訂正'},
+  corrected: {zh:'前提有误', 'zh-tw':'前提有誤',en:'Corrected premise', ja: '前提に誤りがあります'},
   insufficient: {zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence', ja: '根拠不足'},
 };
 
@@ -89,7 +89,7 @@ function render(result:Answer, lang:Language) {
       row.dataset.evidence=ref.id;
       const name=link(ref.url,ref.title);
       const stamp=ref.published ? (({ zh: '原文发布 · ', 'zh-tw': '原文發布 · ', en: 'Published · ', ja: '原文の公開日 · ' })[lang])+ref.published :
-        (({ zh: '原文日期未知', 'zh-tw': '原文日期未知', en: 'Publication date unknown', ja: '原文の公開日不明' })[lang]);
+        (({ zh: '原文日期未知', 'zh-tw': '原文日期未知', en: 'Publication date unknown', ja: '原文の公開日：不明' })[lang]);
       row.append(element('b',ref.grade),name,element('span',displayAuthor(ref.author, lang)+' · '+stamp));
       refs.append(row);
     }
@@ -140,13 +140,13 @@ export function setupAsk(panel:HTMLDialogElement) {
     const q=input.value.trim();
     if(!q){input.focus();return}
     if(!revision){
-      feedback.textContent=({ zh: '草稿预览未签核。请在已签核的站点使用问答。', 'zh-tw': '草稿預覽未簽核。請在已簽核的網站使用問答。', en: 'Ask a question on the published site. Answers are unavailable in this draft preview.', ja: 'このプレビューは承認前です。質問機能は公開版でご利用ください。' })[lang];
+      feedback.textContent=({ zh: '草稿预览未签核。请在已签核的站点使用问答。', 'zh-tw': '草稿預覽未簽核。請在已簽核的網站使用問答。', en: 'Ask a question on the published site. Answers are unavailable in this draft preview.', ja: 'このプレビューは承認前です。質問機能は公開版でご利用いただけます。' })[lang];
       return;
     }
     const token=generation;
     active=true;
     answerLanguage=language;
-    feedback.textContent=({ zh: '正在核对档案与出处…', 'zh-tw': '正在核對檔案與出處…', en: 'Checking records and sources…', ja: '記録と出典を確認中…' })[lang];
+    feedback.textContent=({ zh: '正在核对档案与出处…', 'zh-tw': '正在核對檔案與出處…', en: 'Checking records and sources…', ja: '記録と出典を確認しています…' })[lang];
     feedback.setAttribute('aria-busy','true');
     if(examples) examples.hidden=true;
     try {

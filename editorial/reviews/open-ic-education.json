@@ -1,18 +1,18 @@
 {
   "batch": "open-ic-education",
-  "base": 105,
+  "base": 106,
   "versions": {
     "facts": "d4f4d043a5e263cf62bd85b037fc8f64b0e66cdd509c426dab0b6776de0c6b75",
     "zh": "bbcf359b9a754afc6b88028639436ccd1c3c8a782d541a9e381d7dee2e3ea7cf",
     "en": "63f484d4f1239b38d5f8d7870cdc8de78654d7a8aba777be1393c82df7b3aa98",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
     "zh-tw": "2ef9078afb78020f21aa1b64bf38456edf90130c07f021cd2395b3d46bdab8cd",
-    "ja": "5105f6e38903ebf34b8f5ad5a30a1c56acebcabc97e2cf06a30c24c7c124306a"
+    "ja": "abece2842a5c089cc3b99152901476f68943bc85c10b07326a6f033a09ab5b13"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T08:37:24.872Z",
+  "reviewedAt": "2026-12-29T14:11:57.711Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -177,5 +177,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese launch review for open-ic-education. Proof b630ed973d07, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 25 sources."
+  "reason": "Authorized Japanese revision. Proof 8da34218ed81, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 25 sources."
 }

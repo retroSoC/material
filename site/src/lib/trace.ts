@@ -57,7 +57,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
           const code=repository.name+' @ '+repository.revision;
           row.versions.push(code);
           row.notes.push((({ zh: '仓库快照 · ', 'zh-tw': '儲存庫快照 · ', en: 'Repository snapshot · ', ja: 'リポジトリのスナップショット · ' })[lang])+code+' · '+repository.source);
-          if(silicon) row.notes.push((({ zh: '独立的硅进度记录 · ', 'zh-tw': '獨立的晶片製作進度紀錄 · ', en: 'Chip status tracked separately · ', ja: 'チップの進捗は別途確認 · ' })[lang])+version+' · '+silicon.source);
+          if(silicon) row.notes.push((({ zh: '独立的硅进度记录 · ', 'zh-tw': '獨立的晶片製作進度紀錄 · ', en: 'Chip status tracked separately · ', ja: 'チップの試作・検証状況は別途確認 · ' })[lang])+version+' · '+silicon.source);
         }
       }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);

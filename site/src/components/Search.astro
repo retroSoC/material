@@ -6,7 +6,7 @@ import Ask from './Ask.astro';
 import Icon from './Icon';
 const {lang}=Astro.props as {lang:Language};
 ---
-<button type="button" class="launch-search" aria-label={({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内を検索または質問' })[lang]} aria-haspopup="dialog" aria-controls="lookup">
+<button type="button" class="launch-search" aria-label={({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内検索・質問' })[lang]} aria-haspopup="dialog" aria-controls="lookup">
   <Icon name="search" size={17}/><span>{({ zh: '搜索 / 提问', 'zh-tw': '搜尋 / 提問', en: 'Search / Ask', ja: '検索 / 質問' })[lang]}</span><kbd>/</kbd>
 </button>
 <dialog id="lookup" aria-label={({ zh: '搜索与提问', 'zh-tw': '搜尋與提問', en: 'Search and ask', ja: '検索と質問' })[lang]} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
@@ -20,7 +20,7 @@ const {lang}=Astro.props as {lang:Language};
   <div id="search-view">
   <form method="dialog" class="search-input">
     <Icon name="search" size={21}/>
-    <label id="lookup-title" class="sr-only" for="lookup-query">{({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内を検索または質問' })[lang]}</label>
+    <label id="lookup-title" class="sr-only" for="lookup-query">{({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内検索・質問' })[lang]}</label>
     <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={({ zh: '搜索项目、别名、新闻和历史事件', 'zh-tw': '搜尋專案、別名、新聞和歷史事件', en: 'Search names, aliases, news and events', ja: 'プロジェクト名、別名、ニュース、出来事を検索' })[lang]}/>
   </form>
   <div class="empty-icon"><Icon name="search" size={40}/></div>
@@ -28,7 +28,7 @@ const {lang}=Astro.props as {lang:Language};
   <div class="lookup-recovery" hidden>
     <div class="empty-help">{({ zh: '试试项目全名、别名，或缩短关键词。', 'zh-tw': '試試專案全名、別名，或縮短關鍵字。', en: 'Try the full project name, an alias or a shorter search term.', ja: '正式名称や別名を使うか、キーワードを短くしてお試しください。' })[lang]}</div>
     <div class="suggestions" aria-label={({ zh: '搜索建议', 'zh-tw': '搜尋建議', en: 'Suggestions', ja: '検索候補' })[lang]}></div>
-    <button class="outline" type="button" data-retry hidden>{({ zh: '重新加载索引', 'zh-tw': '重新載入索引', en: 'Retry search', ja: '索引を再読み込み' })[lang]}</button>
+    <button class="outline" type="button" data-retry hidden>{({ zh: '重新加载索引', 'zh-tw': '重新載入索引', en: 'Retry search', ja: '検索インデックスを再読み込み' })[lang]}</button>
     <button class="outline" type="button" data-clear-search>{({ zh: '清空搜索', 'zh-tw': '清除搜尋', en: 'Clear search', ja: '検索をクリア' })[lang]}</button>
     <a class="outline lookup-wiki" href={href(lang,'wiki')}>{({ zh: '浏览百科', 'zh-tw': '瀏覽百科', en: 'Browse wiki', ja: '事典を見る' })[lang]} <Icon name="arrow" size={16}/></a>
   </div>
@@ -73,9 +73,9 @@ const {lang}=Astro.props as {lang:Language};
   let generation=0;
   let timer:number;
   function render(hits:Hit[],q:string,restricted=false){
-    status.textContent=(!hits.length?(({ zh: '没有找到匹配的档案', 'zh-tw': '找不到符合條件的檔案', en: 'No matches found', ja: '一致する記録がありません' })[lang]) :
+    status.textContent=(!hits.length?(({ zh: '没有找到匹配的档案', 'zh-tw': '找不到符合條件的檔案', en: 'No matches found', ja: '該当する記録がありません' })[lang]) :
       q ? (lang === 'ja' ? hits.length+'件の検索結果' : zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(({ zh: '浏览档案', 'zh-tw': '瀏覽檔案', en: 'Browse the archive', ja: 'アーカイブを見る' })[lang]))+
-      (restricted?(({ zh: ' · 全文索引不可用，显示快速检索结果', 'zh-tw': ' · 無法使用全文索引，改為顯示快速搜尋結果', en: ' · Full text unavailable, showing quick matches', ja: ' · 全文検索を利用できないため、簡易検索の結果を表示しています' })[lang]):'');
+      (restricted?(({ zh: ' · 全文索引不可用，显示快速检索结果', 'zh-tw': ' · 無法使用全文索引，改為顯示快速搜尋結果', en: ' · Full text unavailable, showing quick matches', ja: ' · 全文検索を利用できないため、簡易検索の結果を表示しています。' })[lang]):'');
     recovery.hidden=!!hits.length && !restricted;
     recovery.classList.toggle('restricted',restricted && hits.length>0);
     retry.hidden=!restricted;

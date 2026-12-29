@@ -16,7 +16,7 @@ export function projectQuestion(db:Library,raw:string,lang:Language):KnowledgeRe
   if(db.revision<102)return;
   const q=norm(raw);
   const tr=(zh:string,tw:string,en:string,ja:string)=>lang==='ja'?ja:lang==='zh'?zh:lang==='zh-tw'?tw:en;
-  const unknown=(note=tr('证据不足，请核对项目 ID、版本和技术层。','證據不足，請核對專案 ID、版本與技術層。','Insufficient evidence. Check the project ID, revision and layer.','資料が足りません。プロジェクト ID、版、技術レイヤーを確認してください。')):KnowledgeResult=>
+  const unknown=(note=tr('证据不足，请核对项目 ID、版本和技术层。','證據不足，請核對專案 ID、版本與技術層。','Insufficient evidence. Check the project ID, revision and layer.','資料からは確認できませんでした。プロジェクトID、バージョン、技術レイヤーをご確認ください。')):KnowledgeResult=>
     ({status:'insufficient',claims:[],candidates:[],note});
   const resolve=(label:string)=>{
     const exact=db.data.entities.find(e=>e.kind==='project' && e.projectReview && e.id===norm(label));
@@ -102,7 +102,7 @@ export function projectQuestion(db:Library,raw:string,lang:Language):KnowledgeRe
     for(const ref of row.sourceIds)refs.add(ref);
     const repository=row.repository && tr('代码版本 ','程式碼版本 ','Code revision ','コードのリビジョン ')+row.repository.revision.slice(0,10);
     const version=row.version && row.repository && row.silicon
-      ?tr('硅进度范围 ','晶片進度範圍 ','Silicon scope ','チップの対象範囲 ')+row.version:row.version;
+      ?tr('硅进度范围 ','晶片進度範圍 ','Silicon scope ','試作・検証の対象 ')+row.version:row.version;
     return {id:row.id,revision:db.revision,
       text:[repository,version,row.purpose&&purposeNames[row.purpose][lang],...facts,row.scope?.[lang]].filter(Boolean).join(' · '),
       evidence:[...refs].flatMap(id=>db.evidence(id,lang))};
@@ -110,7 +110,7 @@ export function projectQuestion(db:Library,raw:string,lang:Language):KnowledgeRe
   const missing=one && rows[0].layers.find(l=>l.layer===one[2])?.access==='unknown' || stage&&!rows[0].silicon;
   const summary=whole?tr('分层证据无法确认整颗芯片开源。','分層證據無法確認整顆晶片開放原始碼。','The layer evidence does not establish whole-chip openness.','個別のレイヤーに関する資料だけではチップ全体が公開されているとは判断できません。'):
     missing?tr('该项缺少证据。','此項缺少證據。','The requested fact is undocumented.','この項目の根拠となる資料がありません。'):
-    tr('仅适用于所列版本与范围。','僅適用於所列版本與範圍。','Findings apply only to the stated versions and scope.','記載された版と範囲にのみ当てはまります。');
+    tr('仅适用于所列版本与范围。','僅適用於所列版本與範圍。','Findings apply only to the stated versions and scope.','この回答は、資料に記載されたバージョンと範囲に限ります。');
   const note=rows.length<=5?summary:tr('共 '+rows.length+' 项，列出前 5 项。','共 '+rows.length+' 項，列出前 5 項。','Showing 5 of '+rows.length+'. ','全'+rows.length+'件のうち最初の5件を表示します。')+summary;
   return {status:missing?'insufficient':whole?'qualified':'answered',claims:rows.slice(0,5).map(describe),
     candidates:rows.slice(0,3).map(r=>r.id),total:rows.length,note,

@@ -14,8 +14,8 @@ const datasets=[
   {name:'events',title:({ zh: '历史事件', 'zh-tw': '歷史事件', en: 'Events', ja: '歴史上の出来事' })[lang],count:archive.events.length,formats:['json','csv','jsonl']},
   {name:'news',title:({ zh: '新闻报道', 'zh-tw': '新聞報導', en: 'Reports', ja: 'ニュース記事' })[lang],count:archive.news.length,formats:['json']},
   {name:'sources',title:({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Sources', ja: '出典' })[lang],count:archive.sources.length,formats:['json']},
-  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤーと根拠資料' })[lang],count:archive.entities.filter(e=>e.kind==='project').length,formats:['json']}] : []),
-  ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:({ zh: '事件地点与证据', 'zh-tw': '事件地點與證據', en: 'Event locations and evidence', ja: '場所と根拠資料' })[lang],count:archive.events.length,formats:['json']}] : []),
+  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤー別の公開範囲と出典' })[lang],count:archive.entities.filter(e=>e.kind==='project').length,formats:['json']}] : []),
+  ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:({ zh: '事件地点与证据', 'zh-tw': '事件地點與證據', en: 'Event locations and evidence', ja: '所在地・開催地・製造地と出典' })[lang],count:archive.events.length,formats:['json']}] : []),
   {name:'archive',title:({ zh: '完整四语数据', 'zh-tw': '完整四語資料', en: 'Four-language archive', ja: '全データ（4言語）' })[lang],count:null,formats:['json']},
 ];
 ---
@@ -28,7 +28,7 @@ const datasets=[
   <div class="resources-grid">
     <section>
       <span class="folio">{({ zh: '新闻订阅', 'zh-tw': '新聞訂閱', en: 'NEWS FEEDS', ja: 'ニュースを購読' })[lang]}</span>
-      <h2><label for="channel">{({ zh: '选择订阅范围', 'zh-tw': '選擇訂閱範圍', en: 'Choose a feed', ja: '購読する範囲を選択' })[lang]}</label></h2>
+      <h2><label for="channel">{({ zh: '选择订阅范围', 'zh-tw': '選擇訂閱範圍', en: 'Choose a feed', ja: '購読対象を選択' })[lang]}</label></h2>
       <select id="channel">
         <option value={feeds[0].prefix} data-count={feeds[0].reports.length}>{feeds[0].label}</option>
         {['project','topic','region'].map(group=>
@@ -52,8 +52,8 @@ const datasets=[
     </a>
     <section class="dataset-panel">
       <h2>{({ zh: '四语数据集', 'zh-tw': '四語資料集', en: 'Four-language datasets', ja: '4言語のデータセット' })[lang]}</h2>
-      <p>{published ? (({ zh: '四语版本共用 ID，保留更新时间和出处。', 'zh-tw': '四語版本共用 ID，保留更新時間和出處。', en: 'Records share the same IDs, timestamps and sources across all four languages.', ja: '4言語で同じ ID を使い、更新日時と出典を保持しています。' })[lang]) :
-        (({ zh: '当前为编辑预览，订阅和下载将在签核发布后开放。', 'zh-tw': '目前為編輯預覽，訂閱和下載將在簽核發布後開放。', en: 'Editorial preview. Feeds and downloads become available after approval and publication.', ja: '編集用プレビューです。購読とダウンロードは承認後の公開時に利用できます。' })[lang])}</p>
+      <p>{published ? (({ zh: '四语版本共用 ID，保留更新时间和出处。', 'zh-tw': '四語版本共用 ID，保留更新時間和出處。', en: 'Records share the same IDs, timestamps and sources across all four languages.', ja: '各記録には4言語共通のIDがあり、更新日時と出典も収録しています。' })[lang]) :
+        (({ zh: '当前为编辑预览，订阅和下载将在签核发布后开放。', 'zh-tw': '目前為編輯預覽，訂閱和下載將在簽核發布後開放。', en: 'Editorial preview. Feeds and downloads become available after approval and publication.', ja: '編集用のプレビューです。購読とダウンロードは、承認後に公開版でご利用いただけます。' })[lang])}</p>
       <ul>
         {datasets.map(set=><li>
           <strong>{set.title} <small>{set.count ?? (published?'v'+publicRevision:({ zh: '预览', 'zh-tw': '預覽', en: 'Preview', ja: 'プレビュー' })[lang])}</small></strong>

@@ -60,6 +60,9 @@ function archiveWith<T extends typeof legacyText | typeof localized>(localized: 
     disclosure: disclosure.optional(),
     projectReview: z.strictObject({
       purpose:z.enum(purposes), source:id, scope:localized, locator:localized,
+      // Sources for the batch check in locator, including unresolved cases.
+      // A citation here does not establish a design's inclusion in a shuttle.
+      runSources:links.optional(),
       // Process profiles require the kit registry, never just a tag.
       functions:z.array(z.strictObject({
         role:z.enum(['eda','ip','soc','shuttle','analog','hdl','ai']), source:id,

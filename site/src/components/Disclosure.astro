@@ -38,6 +38,10 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
     <strong>{purposeNames[review.purpose][lang]}</strong>
     <p>{review.scope[lang]}</p>
     <p class="basis"><a href={'#'+review.source}>{lang==='en'?'Source location':lang==='zh-tw'?'原文位置':'原文位置'} ↘</a> · {review.locator[lang]}</p>
+    {review.runSources && <div class="run-evidence">
+      <strong>{lang==='en'?'Shuttle evidence':lang==='zh-tw'?'批次查證依據':'批次查证依据'}</strong>
+      {review.runSources.map(ref=><a data-run-reference={ref} href={'#'+ref}>{source(ref).grade} · {source(ref).name[lang]} ↘</a>)}
+    </div>}
     {review.functions.length>0 && <div class="tag-evidence">
       {review.functions.map(f=><a data-tag-source={f.role} href={'#'+f.source} title={source(f.source).name[lang]}>{roles[f.role][lang]} · {source(f.source).grade} ↘</a>)}
     </div>}
@@ -73,6 +77,8 @@ definitions.sort((a,b)=>Number(!!b.ref)-Number(!!a.ref));
 .assessment strong {font-size:17px}
 .assessment .basis {font-size:14px;line-height:1.55}
 .assessment a {color:var(--action);font-weight:650}
+.run-evidence {display:grid;gap:6px;font-size:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.run-evidence strong {font-size:14px}
 .tag-evidence {display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:10px}
 
 @media(max-width:680px){.disclosure .section-heading{display:grid;gap:6px;overflow-wrap:anywhere}}

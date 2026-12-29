@@ -8,6 +8,7 @@
   parent: mpw7
   status: submitted
   process: SKY130
+  processSource: tt01-report
   sources:
     - tt01-report
     - shuttle-list
@@ -80,6 +81,7 @@
   status: submitted
   parent: ci-2211q
   process: SKY130
+  processSource: tt02-index
   sources:
     - shuttle-list
     - tt02-index
@@ -125,6 +127,7 @@
   status: submitted
   parent: ci-2309
   process: SKY130
+  processSource: tt04-index
   sources:
     - shuttle-list
     - tt04-index
@@ -147,6 +150,7 @@
   status: submitted
   parent: ci-2311
   process: SKY130
+  processSource: tt05-index
   sources:
     - shuttle-list
     - tt05-index
@@ -169,6 +173,7 @@
   status: submitted
   parent: ci-2404
   process: SKY130
+  processSource: tt06-index
   sources:
     - shuttle-list
     - tt06-index
@@ -191,6 +196,7 @@
   status: submitted
   parent: ci-2406
   process: SKY130
+  processSource: tt07-index
   sources:
     - shuttle-list
     - tt07-index
@@ -213,6 +219,7 @@
   status: submitted
   parent: ci-2411
   process: SKY130
+  processSource: tt09-index
   sources:
     - shuttle-list
     - tt09-index
@@ -236,6 +243,7 @@
   parent: ihp-2504
   status: submitted
   process: IHP SG13G2
+  processSource: ttihp0p2-directory
   sources:
     - shuttle-list
     - ttihp0p2-directory
@@ -253,6 +261,7 @@
   parent: ihp-2504
   status: submitted
   process: IHP SG13G2
+  processSource: ttihp25a-directory
   sources:
     - shuttle-list
     - ttihp25a-directory
@@ -283,6 +292,7 @@
   parent: ihp-2509
   status: submitted
   process: IHP SG13G2
+  processSource: ttihp25b-directory
   sources:
     - shuttle-list
     - ttihp25b-directory
@@ -305,6 +315,7 @@
   parent: ci-2509
   status: submitted
   process: SKY130
+  processSource: ttsky25a-directory
   sources:
     - shuttle-list
     - ttsky25a-directory
@@ -327,6 +338,7 @@
   parent: ci-2511
   status: submitted
   process: SKY130
+  processSource: ttsky25b-directory
   sources:
     - shuttle-list
     - ttsky25b-directory
@@ -359,6 +371,7 @@
   parent: ws-2512
   status: submitted
   process: GF180MCU D
+  processSource: ttgf0p2-directory
   sources:
     - shuttle-list
     - ttgf0p2-directory
@@ -381,6 +394,7 @@
   parent: ihp-2603
   status: submitted
   process: IHP SG13G2
+  processSource: ttihp26a-directory
   sources:
     - shuttle-list
     - ttihp26a-directory
@@ -403,6 +417,7 @@
   parent: ci-2605
   status: submitted
   process: SKY130
+  processSource: ttsky26a-directory
   sources:
     - shuttle-list
     - ttsky26a-directory
@@ -488,6 +503,7 @@
   parent: ws-2606
   status: submitted
   process: GF180MCU D
+  processSource: ttgf0p3-directory
   sources:
     - shuttle-list
     - ttgf0p3-directory
@@ -741,6 +757,7 @@
   status: submitted
   parent: ci-2304c
   process: SKY130
+  processSource: tt03-projects-list
   sources:
     - shuttle-list
     - tt03-projects-list
@@ -771,6 +788,7 @@
   status: submitted
   parent: ci-2409
   process: SKY130
+  processSource: tt08-projects-list
   sources:
     - shuttle-list
     - tt08-projects-list

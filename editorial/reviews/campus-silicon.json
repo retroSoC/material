@@ -1,17 +1,17 @@
 {
   "batch": "campus-silicon",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "a58e763daa834c092ac3de702dff18dbf8d7bc873b24f97f66259e805d84ee52",
-    "zh": "ee1a7f6db73e8c856a90fbd255ceb62e558e687928fbb8a98f3b2ecff5ea9b5b",
-    "en": "634e4287747df49e91fe0565718ae514fa87707b1828fbc6ce967717dc4132d5",
+    "facts": "c8e4fcf91867d4d3818f1e7408726da21fcd741d9400e5fc73bde31d0056542f",
+    "zh": "023836a3be3a7c99ac513fddb7a4ec73fe680ba514f2652b9c11c01ba35aeb7a",
+    "en": "0a893f982ca2a686d1a5f88eee0d793e1d9cb3ad3902221cd1b65197b14efb9c",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "514e487dbb4663ef94b9adbae9f39e2a92364fa37be272d2c2d07a49e59081c7"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "5b5a97f6f921264eb7ae3adb81a327028e9e0a533dd8c8ede21206c32549da7f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:28.764Z",
+  "reviewedAt": "2026-12-29T02:42:18.530Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p100-dtu-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90a-dtu-design",
       "original": true,
@@ -253,5 +277,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 649548f7b869。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 6a3cd501518f。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

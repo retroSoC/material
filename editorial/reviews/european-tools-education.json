@@ -1,17 +1,17 @@
 {
   "batch": "european-tools-education",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "d2671d080e95f66b619169931c8363e3576852f3d96a26e1cc8729ae34a0039a",
-    "zh": "fd299e29df8333871ab8148b1630e57b9e17fc0598006224efdec2fae3dfdb20",
-    "en": "b61f78165dff5c3580340e9c64798bd09beddce0a0d9edaec414421121542019",
+    "facts": "de2c991500c9053db9c80641e6cd9a9278879900344429666c27f48c69cb0827",
+    "zh": "087fa0ed989a84706f8c6116cdc1049b6cc6a1259f70f2ff4aa91ff20fa92b8e",
+    "en": "72de337377b6bca954c86e13fef0fafa54d9810661e09c8ec25563b259cb2574",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "7e2340561757a80c1606df3b08395c1c88165fb14a5590fb15b1647d351a8208"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "da9f10b33772bef2e1c63f25f462b82f8cea94811f41e474c8a883d257c7a54c"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:29.881Z",
+  "reviewedAt": "2026-12-29T02:42:22.060Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p100-tropic-scope",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p89c-tampere-course-fi",
       "original": true,
@@ -199,5 +205,5 @@
       "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 0891194ce127。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 490c94ae4450。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

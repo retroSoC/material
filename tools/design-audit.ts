@@ -41,6 +41,11 @@ export function inventory(data: Archive, revision: number) {
     return {
       id: p.id, version: disclosure?.version ?? null,
       revision: disclosure?.repository?.revision ?? null, silicon: disclosure?.silicon ?? null,
+      // Include a locator-only clarification in the diff even if the URL
+      // was already present. Preserve the old shape for pre-review editions.
+      ...(p.projectReview?.runSources ? {runEvidence:{
+        sources:unique(p.projectReview.runSources), locator:p.projectReview.locator,
+      }} : {}),
       sources: unique(p.sources), subjectRuns: unique(primary.map(e=>e.run)),
       subjectEvents: primary.map(e=>e.id), technicalEvents: unique(cases.filter(c=>c.subject===p.id).map(c=>c.event)),
       designs: unique(designs.filter(d=>d.project===p.id).map(d=>d.id)),

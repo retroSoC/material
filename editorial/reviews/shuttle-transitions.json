@@ -1,17 +1,17 @@
 {
   "batch": "shuttle-transitions",
-  "base": 101,
+  "base": 102,
   "versions": {
-    "facts": "3ff09f965209ede747f6a96e1fb337962b49b13178658757112e033d1c797b66",
-    "zh": "2a7c63fde16ff5635938f71a3837c02979481a1a13d5f92b8a48baa4f8747eb6",
-    "en": "8fafde5eccc7af7bde1007c7cafa4ed7c3357d02bdf33ff118cdf2c8d64e49be",
+    "facts": "a61047f76f5bc4b353863352a1980c52b0f654edd4e2d5278286e87216dccccf",
+    "zh": "6e4e50e1fe5b6dcebd30ceed46f56f18c0b582b93bef5b0514411759ca393e37",
+    "en": "9fc484280000e57f077b7baa069e48412d86d3c6abd2e32d0655c51d26f60755",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
-    "zh-tw": "86f4bcd0edbf4424f6e4d5936369e9d8395d90e79e499e2f4fdc08d15b6a62d8"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "227df4f66f6eb3d0d0236885b0780709484e54d8abd79c6e1fe225ec9172251b"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T15:12:01.719Z",
+  "reviewedAt": "2026-12-29T02:42:17.961Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "tt01-report",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p93-cnx-closure-comment",
       "original": true,
@@ -205,5 +211,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 92–95 · 校样 f2c142772dd5。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
+  "reason": "受托复核任务 99–101 · 校样 8dde6d1e6275。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

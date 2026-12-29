@@ -1,17 +1,17 @@
 {
   "batch": "analog-and-foundry-updates",
-  "base": 101,
+  "base": 103,
   "versions": {
-    "facts": "3e0954e263e3186be7c8414c20a0b9ee2f34c05c48fb39e16d5710c3151c3b20",
-    "zh": "ff3b62d50428b6e3ee16fe80a968f4c4b87cf6b1bb491b18dfb641c4ebd0b269",
-    "en": "74ef9fe6b0bef534700ab8cdbe8300b79470fd47c34dfccc1b85df7c9fd8b2d0",
+    "facts": "d9bcf44f6b9533a421ac00e0d5d8c717459726f29c75c9a91182616f4e72c465",
+    "zh": "2d8888a360f9f085639ba3082312e72d9c9899de548970a2fa31455be669552a",
+    "en": "3250b0e9c7f4d12f553fb332709beb8f6092f80a798b74c06a1aae95440d5b03",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
-    "zh-tw": "0caa95d0bf0d8e69fd0438b779391e225be547c51c30fe3cbba248338964b015"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "f69ba9a13209324fc8a5f05a6d3721c065c7fd81c56fa3e403f6922a453f035b"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T01:32:34.426Z",
+  "reviewedAt": "2026-12-29T02:42:24.515Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ecos-first-recap",
       "original": true,
@@ -367,5 +385,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 96–98 · 校样 3bbe216c1ec5。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 7061bd963c33。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

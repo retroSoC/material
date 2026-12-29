@@ -53,7 +53,8 @@ export function validateArchive(input: unknown, legacy = false): Archive {
     if(review){
       const path=at('entities',i,'projectReview');
       if(legacy || entity.kind!=='project')errors.push(path+': expected current project');
-      const refs=[review.source,...review.functions.map(f=>f.source)];
+      const refs=[review.source,...review.functions.map(f=>f.source),...review.runSources??[]];
+      if(review.runSources)checkRefs(path+'.runSources','sources',review.runSources);
       if(refs.some(s=>!entity.sources.includes(s))) errors.push(path+': missing project evidence');
       if(new Set(review.functions.map(f=>f.role)).size!==review.functions.length)
         errors.push(path+': duplicate function');

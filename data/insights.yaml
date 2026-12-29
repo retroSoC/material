@@ -73,7 +73,7 @@
         zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
         zh-tw: "9 月 22 日，ECOS 公布首輪 55 nm 晶片的板級測試結果。團隊在 7 月中旬已取得封裝完成的晶片。C2 和 C3 的 UART1 與 I²C 出現異常。晶片能啟動，並不代表所有介面都通過驗證。"
         en: On 22 September ECOS reported board tests on its first 55 nm run. Packaged chips were available by mid-July. UART1 and I²C showed anomalies on C2 and C3. Recording those exceptions distinguishes a successful bring-up from passing every interface test.
-  pin: 8b3a314dfb8cf2d6ca87a8a76399b20d031cb7fa61bd88c7ef026dd6bd56eb32
+  pin: c693c975bfe396d3da3fa4fb5ed09124774c7530881b1089547fadba77a70f24
 - id: verification-week
   period: week
   until: 2026-12-21

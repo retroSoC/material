@@ -1,17 +1,17 @@
 {
   "batch": "llm-hardware-studies",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "73d8847cdf0cd702e7b195278468d72ff49ecbd5d66db9e022ece073b4dcd353",
-    "zh": "ec462c9df6de85d188fb116cc173cb19f64f4545197540f4eada8bb5699c0a96",
-    "en": "064e8351a275e446572a733d08eb943f58f1601c7ded7dc29576fe049e834649",
+    "facts": "4dddfaf66bf01e997870ac0d6258b021e965408833b9920b5362d36c573d15b0",
+    "zh": "fd078a26a9bc08c9b9392ed47f10bb8e03ca9df13732bf962c6d5f400ba8f7b4",
+    "en": "1fd23b45fdb6144f4ad4643d5c7f1df4eaaeee5594e30020077da75934f8cc35",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "fe39cb76068c79d0bc4f2db96d0bc961e790d74cdc2058397c3a3d1131caf578"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "b118dcf279215d45e80bf3f1f827f9f0a3516e772ad725a103829f0a7e355ee7"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:28.980Z",
+  "reviewedAt": "2026-12-29T02:42:19.296Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,36 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p100-a1-integration",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt03-projects-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p100-a1-entry",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "shuttle-list",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt03-recap",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90a-qt-model",
       "original": true,
@@ -205,5 +235,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 6fa1513464cf。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 5f1a7df65280。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

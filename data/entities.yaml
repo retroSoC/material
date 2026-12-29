@@ -4,13 +4,16 @@
     source: tt01-report
     scope:
       zh: TT01 是 Tiny Tapeout 的首个共享设计批次，152 份投稿合并后经 Google MPW7 提交。
-      zh-tw: TT01 是 Tiny Tapeout 的首個共乘批次，152 份投稿整合後透過 Google MPW7 提交。
       en: TT01 is Tiny Tapeout’s first shared run. It combined 152 submissions for Google MPW7.
+      zh-tw: TT01 是 Tiny Tapeout 的首個共乘批次，152 份投稿整合後透過 Google MPW7 提交。
     locator:
-      zh: 首批报道正文开头列出 MPW7 和开放的 SkyWater 130 nm 工艺套件，投稿统计段列出 152 个项目。批次表的 TT01 行另列截止日。
-      zh-tw: 首批報導首段列出 MPW7 和開放的 SkyWater 130 nm 製程套件，投稿統計段列出 152 個專案。批次表的 TT01 列另列截止日。
-      en: The first-run report opens with MPW7 and the open SkyWater 130 nm kit. The submission paragraph counts 152 projects. The TT01 row in the run register lists the deadline separately.
+      zh: 首批报道正文开头列出 MPW7 和开放的 SkyWater 130 nm 工艺套件，投稿统计段列出 152 个项目。批次表的 TT01 行另列截止日。TT01 于 2022 年 8 月 17 日开放、9 月 1 日截止。9 月 4 日的报道确认整批已提交，未逐项确认制造。
+      zh-tw: 首批報導首段列出 MPW7 和開放的 SkyWater 130 nm 製程套件，投稿統計段列出 152 個專案。批次表的 TT01 列另列截止日。TT01 於 2022 年 8 月 17 日開放、9 月 1 日截止。9 月 4 日的報導確認整批已送件，未逐項確認製造。
+      en: The first-run report opens with MPW7 and the open SkyWater 130 nm kit. The submission paragraph counts 152 projects. The TT01 row in the run register lists the deadline separately. TT01 opened on 17 August 2022 and closed on 1 September. The 4 September report confirms submission of the combined design without reporting fabrication for each entry.
     functions: []
+    runSources:
+      - tt01-report
+      - shuttle-list
   kind: project
   name: { zh: Tiny Tapeout 01, "zh-tw":"Tiny Tapeout 01", en: Tiny Tapeout 01 }
   aliases: [TT01, Tiny Tapeout]
@@ -30,15 +33,18 @@
     source: xiangshan-docs
     scope:
       zh: 第一代香山处理器雁栖湖的回片运行了 Debian。RTL 记录只覆盖 XSCore.scala，未确认该提交就是投片版本。
-      zh-tw: 第一代香山處理器雁棲湖的樣片成功執行 Debian。RTL 紀錄僅涵蓋 XSCore.scala，尚未確認該提交即為投片版本。
       en: First-generation Yanqihu silicon ran Debian. The RTL record covers XSCore.scala. The exact revision used for fabrication remains unconfirmed.
+      zh-tw: 第一代香山處理器雁棲湖的樣片成功執行 Debian。RTL 紀錄僅涵蓋 XSCore.scala，尚未確認該提交即為投片版本。
     locator:
-      zh: 官方流片页 Gen1 雁栖湖一节报告回片与实测。f633dc2311 版 XSCore.scala 第 5 行标注木兰宽松许可第 2 版，第 316 行定义 XSCore。
-      zh-tw: 官方投片頁 Gen1 雁棲湖一節記錄收到晶片與實測結果。f633dc2311 版 XSCore.scala 第 5 行標示木蘭寬鬆授權第 2 版，第 316 行定義 XSCore。
-      en: See Gen1 Yanqihu on the tapeout page for chip return and tests. In XSCore.scala at f633dc2311, line 5 cites Mulan PSL v2 and line 316 defines XSCore.
+      zh: 官方流片页 Gen1 雁栖湖一节报告回片与实测。f633dc2311 版 XSCore.scala 第 5 行标注木兰宽松许可第 2 版，第 316 行定义 XSCore。同一节将 28 nm 雁栖湖的交付流片记为 2021 年 7 月，回片记为 2022 年 1 月。两项日期只精确到月，未列具体班车。
+      zh-tw: 官方投片頁 Gen1 雁棲湖一節記錄收到晶片與實測結果。f633dc2311 版 XSCore.scala 第 5 行標示木蘭寬鬆授權第 2 版，第 316 行定義 XSCore。同一節記載 28 nm 雁棲湖於 2021 年 7 月交付投片，2022 年 1 月收到晶片。兩項日期均只精確到月份，未列出特定投片批次。
+      en: See Gen1 Yanqihu on the tapeout page for chip return and tests. In XSCore.scala at f633dc2311, line 5 cites Mulan PSL v2 and line 316 defines XSCore. The same section dates the 28 nm Yanqihu submission to July 2021 and chip return to January 2022. Both dates have month precision. No shuttle run is named.
     functions:
       - role: ip
         source: xiangshan-docs
+    runSources:
+      - xiangshan-docs
+      - xiangshan-layer
   kind: project
   name:
     zh: 香山 · 雁栖湖
@@ -186,15 +192,18 @@
     source: skywater-shuttle
     scope:
       zh: Google 资助的首轮多项目晶圆班车收满 40 个名额。2021 年的提交和开放工艺套件记录只覆盖首轮。
-      zh-tw: Google 資助的首輪多專案晶圓共乘收滿 40 個名額。2021 年的提交與開放製程套件紀錄僅涵蓋首輪。
       en: The first Google-sponsored shared wafer run filled all 40 slots. The 2021 submission and open process kit records cover that run alone.
+      zh-tw: Google 資助的首輪多專案晶圓共乘收滿 40 個名額。2021 年的提交與開放製程套件紀錄僅涵蓋首輪。
     locator:
-      zh: SkyWater 2021 年 4 月 6 日的公告前两段列出 Efabless 的组织工作、名额和 130 nm 开放工艺套件。
-      zh-tw: SkyWater 2021 年 4 月 6 日公告前兩段列出 Efabless 的協調工作、名額與 130 nm 開放製程套件。
-      en: The first two paragraphs of SkyWater’s April 6, 2021 announcement describe Efabless’s role, the slots and the open 130 nm process kit.
+      zh: SkyWater 2021 年 4 月 6 日的公告前两段列出 Efabless 的组织工作、名额和 130 nm 开放工艺套件。公告区分 30 天征集期和 40 个已占用名额，未逐项报告回片。这里的首轮与 2022 年承载 TT01 的 MPW7 分开记录。
+      zh-tw: SkyWater 2021 年 4 月 6 日公告前兩段列出 Efabless 的協調工作、名額與 130 nm 開放製程套件。公告區分 30 天徵集期與 40 個已使用名額，未逐項報告收到晶片的情形。此處的首輪與 2022 年承載 TT01 的 MPW7 分開記錄。
+      en: The first two paragraphs of SkyWater’s April 6, 2021 announcement describe Efabless’s role, the slots and the open 130 nm process kit. The announcement records a 30-day call and 40 filled slots without giving per-design return results. This first run is separate from MPW7, which hosted TT01 in 2022.
     functions:
       - role: shuttle
         source: skywater-shuttle
+    runSources:
+      - skywater-shuttle
+      - tt01-report
   kind: project
   name: { zh: Google Open MPW, "zh-tw":"Google Open MPW", en: Google Open MPW }
   aliases: [MPW, 多项目晶圆, Google, Efabless, SkyWater]
@@ -206,7 +215,7 @@
     version: MPW / 2021
     layers: [{ layer: pdk, access: open, source: skywater-shuttle }]
     silicon: { stage: submitted, source: skywater-shuttle }
-  sources: [skywater-shuttle, sky130-talk]
+  sources: [skywater-shuttle, sky130-talk, tt01-report]
 
 - id: sky130
   kind: technology
@@ -285,15 +294,19 @@
     source: ihp-pilot-report
     scope:
       zh: Tiny Tapeout 汇集多项设计共享芯片。提交记录仅指 2024 年 IHP 试验批次。开放工具记录另指 tt_tool.py。
-      zh-tw: Tiny Tapeout 讓多個設計共用一顆晶片。提交紀錄僅指 2024 年 IHP 試驗批次。開放工具紀錄另指 tt_tool.py。
       en: Tiny Tapeout combines multiple designs on one chip. The submission record covers the 2024 IHP pilot. The separate tool record covers tt_tool.py.
+      zh-tw: Tiny Tapeout 讓多個設計共用一顆晶片。提交紀錄僅指 2024 年 IHP 試驗批次。開放工具紀錄另指 tt_tool.py。
     locator:
-      zh: 2024 年 8 月 10 日公告列出首批 SG13G2 芯片上的 24 项设计。18d837117b 版 tt_tool.py 第 174–176 行检查文档并读取项目，许可见 LICENSE。
-      zh-tw: 2024 年 8 月 10 日公告列出首批 SG13G2 晶片上的 24 項設計。18d837117b 版 tt_tool.py 第 174–176 行檢查文件並讀取專案，授權見 LICENSE。
-      en: The August 10, 2024 announcement lists 24 designs on the first SG13G2 pilot chip. At 18d837117b, tt_tool.py lines 174–176 check documentation and load the project. See LICENSE.
+      zh: 2024 年 8 月 10 日公告列出首批 SG13G2 芯片上的 24 项设计。18d837117b 版 tt_tool.py 第 174–176 行检查文档并读取项目，许可见 LICENSE。公告的试验芯片链接指向 IHP 0.1。另见 TT06 公告直链的第 229 项，锯齿波只验证 Matt Venn 的演示电路。
+      zh-tw: 2024 年 8 月 10 日公告列出首批 SG13G2 晶片上的 24 項設計。18d837117b 版 tt_tool.py 第 174–176 行檢查文件並讀取專案，授權見 LICENSE。公告的試驗晶片連到 IHP 0.1。另見 TT06 公告直接連結的第 229 項，鋸齒波只驗證 Matt Venn 的示範電路。
+      en: The August 10, 2024 announcement lists 24 designs on the first SG13G2 pilot chip. At 18d837117b, tt_tool.py lines 174–176 check documentation and load the project. See LICENSE. The pilot link points to IHP 0.1. The separate TT06 announcement links to entry 229. Its sawtooth trace covers only Matt Venn’s demonstration circuit.
     functions:
       - role: shuttle
         source: ihp-pilot-report
+    runSources:
+      - ihp-pilot-report
+      - p99-ihp-pilot
+      - tt06-analog-note
   kind: project
   name:
     zh: Tiny Tapeout
@@ -328,6 +341,9 @@
     - shuttle-list
     - tiny-platform-files-p8
     - tiny-platform-license-p8
+    - p99-ihp-pilot
+    - tt06-analog-note
+    - p99-dac
 
 - id: magic
   projectReview:
@@ -401,17 +417,21 @@
     source: ieda-preprint
     scope:
       zh: iEDA 提供物理实现和分析工具。首版论文报告三款芯片已投片，其中仅一款 110 nm 五级流水处理器当时已确认启动。
-      zh-tw: iEDA 提供實體設計與分析工具。首版論文報告三款晶片已投片，當時僅確認一款 110 nm 五級管線處理器已啟動。
       en: iEDA provides physical implementation and analysis tools. The first paper reports three tapeouts. At that point, only the five-stage 110 nm processor had a confirmed boot.
+      zh-tw: iEDA 提供實體設計與分析工具。首版論文報告三款晶片已投片，當時僅確認一款 110 nm 五級管線處理器已啟動。
     locator:
-      zh: arXiv 2308.01857v1 摘要列出布局、时钟树综合和布线等功能。第 3 页区分已启动的芯片与另外两款等待回片的设计。
-      zh-tw: arXiv 2308.01857v1 摘要列出元件擺置、時脈樹合成與繞線等功能。第 3 頁說明一款晶片已啟動，另外兩款仍在等待樣品。
-      en: The abstract of arXiv 2308.01857v1 lists placement, clock tree synthesis and routing. Page 3 distinguishes the booted chip from the two still awaiting silicon.
+      zh: arXiv 2308.01857v1 摘要列出布局、时钟树综合和布线等功能。第 3 页区分已启动的芯片与另外两款等待回片的设计。文中三款处理器分别采用 110 nm、110 nm 和 28 nm 工艺。项目页 001 和 002 均列 110 nm，未提供与现有批次匹配的编号。
+      zh-tw: arXiv 2308.01857v1 摘要列出元件擺置、時脈樹合成與繞線等功能。第 3 頁說明一款晶片已啟動，另外兩款仍在等待樣品。文中三款處理器分別採用 110 nm、110 nm 與 28 nm 製程。專案頁 001 與 002 均列出 110 nm，未提供能對應現有批次的編號。
+      en: The abstract of arXiv 2308.01857v1 lists placement, clock tree synthesis and routing. Page 3 distinguishes the booted chip from the two still awaiting silicon. The paper reports two 110 nm processors and one 28 nm processor. Project pages 001 and 002 both list 110 nm but give no identifier matching a documented run.
     functions:
       - role: eda
         source: ieda-preprint
     notApplicable:
       - isa
+    runSources:
+      - p90a-ieda-v1
+      - ieda-chip-001
+      - ieda-chip-002
   kind: project
   name: { zh: iEDA 物理设计工具, "zh-tw":"iEDA 實體設計工具", en: iEDA physical design tools }
   aliases: [iEDA]
@@ -423,7 +443,7 @@
     version: iEDA / arXiv v1
     layers: [{ layer: tools, access: open, source: ieda-preprint }]
     silicon: { stage: submitted, source: ieda-preprint }
-  sources: [ieda-preprint, p90a-ieda-v1]
+  sources: [ieda-preprint, p90a-ieda-v1, ieda-chip-001, ieda-chip-002]
 
 - id: ics55
   kind: technology
@@ -1066,15 +1086,19 @@
     source: basilisk-preprint
     scope:
       zh: Basilisk 是面向 IHP 130 nm 工艺的 RISC-V 片上系统。顶层 RTL 采用 SHL-0.51，软件另用 Apache-2.0，投片阶段以 2024 年论文为准。
-      zh-tw: Basilisk 是採用 IHP 130 nm 製程的 RISC-V 系統單晶片。頂層 RTL 採 SHL-0.51，軟體另採 Apache-2.0，投片階段依 2024 年論文記錄。
       en: Basilisk is a RISC-V SoC targeting IHP 130 nm. The top-level RTL uses SHL-0.51 and the software uses Apache-2.0. The tapeout status follows the 2024 paper.
+      zh-tw: Basilisk 是採用 IHP 130 nm 製程的 RISC-V 系統單晶片。頂層 RTL 採 SHL-0.51，軟體另採 Apache-2.0，投片階段依 2024 年論文記錄。
     locator:
-      zh: 论文摘要列出工艺、工具和投片。560f00f1c1 版 README 第 3–5、15 行说明 Iguana 旧名和许可例外，hw/iguana_chip.sv 第 1–10 行注明顶层授权。
-      zh-tw: 論文摘要列出製程、工具與投片。560f00f1c1 版 README 第 3–5、15 行說明 Iguana 舊名與授權例外，hw/iguana_chip.sv 第 1–10 行註明頂層授權。
-      en: The abstract identifies the process, tools and tapeout. At 560f00f1c1, README lines 3–5 and 15 explain the Iguana name and license exceptions. See hw/iguana_chip.sv lines 1–10 for the top level.
+      zh: 论文摘要列出工艺、工具和投片。560f00f1c1 版 README 第 3–5、15 行说明 Iguana 旧名和许可例外，hw/iguana_chip.sv 第 1–10 行注明顶层授权。苏黎世联邦理工学院的 2024 年芯片表列出 IHP 和 QFN88。2025 年论文报告 1.2 V 下实测 62 MHz，未将样片对应到上述源码版本或具体批次。
+      zh-tw: 論文摘要列出製程、工具與投片。560f00f1c1 版 README 第 3–5、15 行說明 Iguana 舊名與授權例外，hw/iguana_chip.sv 第 1–10 行註明頂層授權。蘇黎世聯邦理工學院的 2024 年晶片表列出 IHP 與 QFN88。2025 年論文報告在 1.2 V 下實測 62 MHz，未將樣品對應至上述原始碼版本或特定批次。
+      en: The abstract identifies the process, tools and tapeout. At 560f00f1c1, README lines 3–5 and 15 explain the Iguana name and license exceptions. See hw/iguana_chip.sv lines 1–10 for the top level. The 2024 ETH Zurich record lists IHP and QFN88. The 2025 paper reports 62 MHz at 1.2 V without identifying the sample’s exact source revision or shuttle run.
     functions:
       - role: soc
         source: basilisk-preprint
+    runSources:
+      - p100-basilisk-eth
+      - basilisk-measurements
+      - p90a-basilisk-rtl
   kind: "project"
   name: {"zh":"Basilisk 系统芯片","zh-tw":"Basilisk 系統單晶片", "en":"Basilisk SoC"}
   aliases: ["Basilisk", "Iguana"]
@@ -1103,7 +1127,7 @@
       source: p90a-basilisk-rtl
       license: SHL-0.51 (top-level RTL) / Apache-2.0 (software)
       licenseSource: p90a-basilisk-readme
-  sources: [basilisk-preprint, basilisk-post, basilisk-repo, p90a-basilisk-rtl, p90a-basilisk-readme]
+  sources: [basilisk-preprint, basilisk-post, basilisk-repo, p90a-basilisk-rtl, p90a-basilisk-readme, p100-basilisk-eth, basilisk-measurements]
 
 - id: greyhound
   projectReview:
@@ -1111,15 +1135,18 @@
     source: greyhound-fsic
     scope:
       zh: Greyhound 将 RISC-V 处理器与嵌入式 FPGA 集成在同一芯片上。开放记录限于设计工具和 IHP SG13G2 工艺套件，收片消息未确认实测。
-      zh-tw: Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。
       en: Greyhound combines a RISC-V processor and an embedded FPGA. The open entries cover design tools and the IHP SG13G2 kit. Receipt of the chip does not establish test results.
+      zh-tw: Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。
     locator:
-      zh: 2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。
-      zh-tw: 2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。
-      en: The opening paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. Moser confirms receipt at the start of his December update.
+      zh: 2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。摘要末段将 2025 年 4 月送制归入 IHP Free MPW。收片帖将焊接和首次上电列为后续工作。
+      zh-tw: 2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。摘要末段將 2025 年 4 月送製歸入 IHP Free MPW。收到晶片的貼文將焊接與首次上電列為後續工作。
+      en: The opening paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. Moser confirms receipt at the start of his December update. The abstract identifies the April 2025 IHP Free MPW submission. Moser’s receipt post lists soldering and initial bring-up as next steps.
     functions:
       - role: soc
         source: greyhound-fsic
+    runSources:
+      - greyhound-fsic
+      - greyhound-post
   kind: "project"
   name: {"zh":"Greyhound 系统芯片","zh-tw":"Greyhound 系統單晶片", "en":"Greyhound SoC"}
   aliases: ["Greyhound", "CV32E40X"]
@@ -1350,15 +1377,19 @@
     source: chipalooza-first-89
     scope:
       zh: 首届模拟电路挑战赛使用 SKY130。各模块和测试芯片的许可须分别核对。
-      zh-tw: 首屆類比電路挑戰賽採用 SKY130。各模組和測試晶片的授權條款須分別核對。
       en: The first analog design challenge used SKY130. Check individual IP blocks and test chips separately for license terms.
+      zh-tw: 首屆類比電路挑戰賽採用 SKY130。各模組和測試晶片的授權條款須分別核對。
     locator:
-      zh: 首届回顾开头说明两颗测试芯片及模块迁移，工艺库范围见 Google 的 SKY130 仓库。
-      zh-tw: 首屆回顧開頭說明兩顆測試晶片和模組移轉，製程套件範圍見 Google 的 SKY130 儲存庫。
-      en: "The Challenge #1 introduction identifies the two chips and IP migration. See Google’s SKY130 repository for the kit scope."
+      zh: 首届回顾开头说明两颗测试芯片及模块迁移，工艺库范围见 Google 的 SKY130 仓库。首届两颗测试芯片分别在 2024 年 4 月和 9 月送制。第三届赛程将 2027 年 5 月 31 日列为预计回片日。
+      zh-tw: 首屆回顧開頭說明兩顆測試晶片和模組移轉，製程套件範圍見 Google 的 SKY130 儲存庫。首屆兩顆測試晶片分別於 2024 年 4 月和 9 月送製。第三屆賽程將 2027 年 5 月 31 日列為預計收到晶片的日期。
+      en: "The Challenge #1 introduction identifies the two chips and IP migration. See Google’s SKY130 repository for the kit scope. The two Challenge 1 test chips went to fabrication in April and September 2024. The Challenge 3 schedule gives 31 May 2027 as an estimated return date."
     functions:
       - role: analog
         source: chipalooza-first-89
+    runSources:
+      - chipalooza-first-89
+      - chipalooza-schedule
+      - chipalooza-site
   disclosure:
     version: "Chipalooza #1 · SKY130 (2024)"
     layers:
@@ -1381,15 +1412,19 @@
   projectReview:
     purpose: resource
     source: jku-gallery
-    functions: []
     scope:
       zh: 画廊收录多个设计。版图记录只对应 TTSKY25b 的 IQ 调制器。
-      zh-tw: 圖庫收錄多項設計。佈局紀錄僅對應 TTSKY25b 的 IQ 調變器。
       en: The gallery contains several chips. The layout finding covers only the IQ modulator on TTSKY25b.
+      zh-tw: 圖庫收錄多項設計。佈局紀錄僅對應 TTSKY25b 的 IQ 調變器。
     locator:
-      zh: 索引表的 IQ Modulator 行及 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目录下的顶层 GDS。
-      zh-tw: 索引表的 IQ Modulator 列與 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目錄下的頂層 GDS。
-      en: See the IQ Modulator row and the top-level GDS in sky130A-iqmod-ttsky25b at ff5c1a5644.
+      zh: 索引表的 IQ Modulator 行及 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目录下的顶层 GDS。同版 README 的 IQ Modulator 一节链接 TTSKY25b 第 494 项 Tiny Whisper。该项清单指向发射器提交 16d90b3e10，2026 年 IHP 版使用改进的前端。
+      zh-tw: 索引表的 IQ Modulator 列與 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目錄下的頂層 GDS。同版 README 的 IQ Modulator 一節連到 TTSKY25b 第 494 項 Tiny Whisper。該項清單指向發射器提交版本 16d90b3e10，2026 年 IHP 版採用改良的前端。
+      en: See the IQ Modulator row and the top-level GDS in sky130A-iqmod-ttsky25b at ff5c1a5644. The IQ Modulator section of that README links to Tiny Whisper, TTSKY25b entry 494. Its manifest pins transmitter revision 16d90b3e10. The 2026 IHP version uses a revised front end.
+    functions: []
+    runSources:
+      - p99-gallery-table
+      - p99-whisper
+      - p99-whisper-pin
   kind: project
   name:
     zh: JKU 开源芯片画廊
@@ -1406,6 +1441,9 @@
     - jku-gallery
     - jku-gallery-project-files-p8
     - jku-gallery-project-license-p8
+    - p99-gallery-table
+    - p99-whisper
+    - p99-whisper-pin
   disclosure:
     version: iic-jku/open-source-chip-gallery · ff5c1a5644
     repository:
@@ -1425,17 +1463,20 @@
     source: p90b-pll
     scope:
       zh: 团队在 2026 年报告向 UNIC-CASS 2025 提交了 2.4 GHz 锁相环。版图开放记录只涵盖独立 PLL，联合版提交资料沿用上游条款。尚无回片实测依据。
-      zh-tw: 團隊於 2026 年報告向 UNIC-CASS 2025 提交了 2.4 GHz 鎖相迴路。佈局開放紀錄僅涵蓋獨立 PLL，聯合版本的送件資料沿用上游條款。尚無樣片實測依據。
       en: In 2026 the team reported submitting a 2.4 GHz PLL to UNIC-CASS 2025. The layout entry covers the standalone PLL. The shared submission files retain upstream terms. Silicon measurements remain unconfirmed.
+      zh-tw: 團隊於 2026 年報告向 UNIC-CASS 2025 提交了 2.4 GHz 鎖相迴路。佈局開放紀錄僅涵蓋獨立 PLL，聯合版本的送件資料沿用上游條款。尚無樣片實測依據。
     locator:
-      zh: 摘要介绍 LC-VCO 和开放工具。9d133dd3b5 版 README 第 10 节列出联合版与 gds/LC_VCO_FPLL.gds 的两层差异，第 14 节列出 Apache-2.0 及上游例外。
-      zh-tw: 摘要介紹 LC-VCO 與開放工具。9d133dd3b5 版 README 第 10 節列出聯合版與 gds/LC_VCO_FPLL.gds 的兩層差異，第 14 節列出 Apache-2.0 與上游例外。
-      en: The abstract describes the LC-VCO and open tools. At 9d133dd3b5, README §10 identifies two layers where the shared chip differs from gds/LC_VCO_FPLL.gds. Section 14 explains Apache-2.0 and third-party exceptions.
+      zh: 摘要介绍 LC-VCO 和开放工具。9d133dd3b5 版 README 第 10 节列出联合版与 gds/LC_VCO_FPLL.gds 的两层差异，第 14 节列出 Apache-2.0 及上游例外。第 10 节的 Final Chip 小节列出联合芯片顶层 MPC0388，所用 PLL 取自 bc5ef31。独立版与联合版的 Metal1 和 189/0 标记不同。
+      zh-tw: 摘要介紹 LC-VCO 與開放工具。9d133dd3b5 版 README 第 10 節列出聯合版與 gds/LC_VCO_FPLL.gds 的兩層差異，第 14 節列出 Apache-2.0 與上游例外。第 10 節的 Final Chip 小節列出聯合晶片頂層 MPC0388，所用 PLL 取自 bc5ef31。獨立版與聯合版的 Metal1 及 189/0 標記不同。
+      en: The abstract describes the LC-VCO and open tools. At 9d133dd3b5, README §10 identifies two layers where the shared chip differs from gds/LC_VCO_FPLL.gds. Section 14 explains Apache-2.0 and third-party exceptions. The Final Chip subsection in §10 names the shared top cell MPC0388 and PLL revision bc5ef31. The two layouts differ in Metal1 and a marker on layer 189/0.
     functions:
       - role: ip
         source: pll-paper
       - role: analog
         source: pll-paper
+    runSources:
+      - p90b-pll
+      - pll-paper
   kind: "project"
   name: {"zh":"2.4 GHz 分数分频锁相环","zh-tw":"2.4 GHz 小數型鎖相迴路", "en":"2.4 GHz fractional-N PLL"}
   aliases: ["LC-VCO", "UNIC-CASS", "ΔΣ PLL"]
@@ -1558,15 +1599,18 @@
     source: wafer-run-one
     scope:
       zh: wafer.space 为多项设计提供共享晶圆服务，首轮采用开放的 GF180MCU 套件，私有设计的版图已遮蔽。
-      zh-tw: wafer.space 為多個設計提供晶圓共乘服務，首輪採用開放的 GF180MCU 套件，非公開設計的佈局已遮蔽。
       en: wafer.space pools designs on shared wafers. Run 1 used the open GF180MCU kit and masked private designs in the public layout.
+      zh-tw: wafer.space 為多個設計提供晶圓共乘服務，首輪採用開放的 GF180MCU 套件，非公開設計的佈局已遮蔽。
     locator:
-      zh: 首轮公告列出 GF180MCU，技术页的 Design 步骤指向开放套件。G801 的 README 在 Public Projects 前说明遮蔽范围。回片报道只确认运营方收到了晶圆。
-      zh-tw: 首輪公告列出 GF180MCU，技術頁的 Design 步驟連到開放套件。G801 的 README 在 Public Projects 前說明遮蔽範圍。報導僅確認營運方收到晶圓。
-      en: The Run 1 announcement identifies GF180MCU. The Design step on the technology page identifies the open kit. The G801 README explains redactions above Public Projects. The return report establishes receipt by the operator only.
+      zh: 首轮公告列出 GF180MCU，技术页的 Design 步骤指向开放套件。G801 的 README 在 Public Projects 前说明遮蔽范围。回片报道只确认运营方收到了晶圆。G801 清单将 JKU1、KIAN 与 Tiny Tapeout 的 TTP2、TTPG 分列。运营方 2026 年 5 月 27 日确认已开始发货，未逐项确认签收。
+      zh-tw: 首輪公告列出 GF180MCU，技術頁的 Design 步驟連到開放套件。G801 的 README 在 Public Projects 前說明遮蔽範圍。報導僅確認營運方收到晶圓。G801 清單將 JKU1、KIAN 與 Tiny Tapeout 的 TTP2、TTPG 分列。營運方於 2026 年 5 月 27 日確認已開始出貨，未逐項確認收件。
+      en: The Run 1 announcement identifies GF180MCU. The Design step on the technology page identifies the open kit. The G801 README explains redactions above Public Projects. The return report establishes receipt by the operator only. G801 lists JKU1 and KIAN separately from Tiny Tapeout’s TTP2 and TTPG. On 27 May 2026 the operator reported shipping had started without confirming receipt for each design.
     functions:
       - role: shuttle
         source: wafer-run-one
+    runSources:
+      - p10a-wafer-g801
+      - wafer-first-return
   disclosure:
     version: wafer.space Run 1 · G801 / GF180MCU
     layers:
@@ -1591,15 +1635,17 @@
     source: opensusi-call
     scope:
       zh: 首轮使用东海理化 1 µm 开放 PDK。运营方已委托制造，尚不能确认回片或全部版图公开。
-      zh-tw: 首輪採用東海理化 1 µm 開放 PDK。營運方已委託製造，尚無法確認晶片交付或全部佈局公開。
       en: The first run used Tokai Rika’s open 1 µm PDK. The fabrication order does not establish chip delivery or publication of every layout.
+      zh-tw: 首輪採用東海理化 1 µm 開放 PDK。營運方已委託製造，尚無法確認晶片交付或全部佈局公開。
     locator:
-      zh: 首轮公告首段记录委托制造，背景及工艺表说明 PDK 和金属层。
-      zh-tw: 首輪公告首段記錄委託製造，背景與製程表說明 PDK 和金屬層。
-      en: See the opening announcement of the order, the PDK background and the process table.
+      zh: 首轮公告首段记录委托制造，背景及工艺表说明 PDK 和金属层。2026 年 10 月 16 日公告说明 9 月 18 日截止，共申请 49 个名额。汇总后已委托东海理化制造，公告未逐项确认交付。
+      zh-tw: 首輪公告首段記錄委託製造，背景與製程表說明 PDK 和金屬層。2026 年 10 月 16 日公告說明 9 月 18 日截止，共申請 49 個名額。彙整後已委託東海理化製造，公告未逐項確認交付。
+      en: See the opening announcement of the order, the PDK background and the process table. The 16 October 2026 release records applications for 49 slots by the 18 September deadline. It confirms a manufacturing order with Tokai Rika without reporting individual deliveries.
     functions:
       - role: shuttle
         source: opensusi-call
+    runSources:
+      - opensusi-call
   disclosure:
     version: "OpenSUSI-MPW #1 · TR-1µm"
     layers:
@@ -1799,15 +1845,19 @@
     source: croc-source
     scope:
       zh: Croc 是可扩展的 RISC-V 教学片上系统，实测结论限于 MLEM 的核心功能。
-      zh-tw: Croc 是可擴充的 RISC-V 教學系統單晶片，實測結論限於 MLEM 的核心功能。
       en: Croc is an extensible RISC-V teaching SoC. The silicon check covers MLEM’s core functionality only.
+      zh-tw: Croc 是可擴充的 RISC-V 教學系統單晶片，實測結論限於 MLEM 的核心功能。
     locator:
-      zh: 项目 README 的 Architecture 及其前两段说明 MLEM 的投片和验证。mlem-tapeout 提交 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行连接处理器域和用户域。
-      zh-tw: 專案 README 的 Architecture 及其前兩段說明 MLEM 的投片與驗證。mlem-tapeout 提交版本 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行連接處理器域與使用者域。
-      en: See Architecture and the two preceding paragraphs in the project README for MLEM fabrication and validation. In mlem-tapeout at f54fdab3f4, rtl/croc_soc.sv lines 75 and 109 instantiate the processor and user domains.
+      zh: 项目 README 的 Architecture 及其前两段说明 MLEM 的投片和验证。mlem-tapeout 提交 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行连接处理器域和用户域。README 记载 MLEM 于 2024 年 11 月投片，核心功能于 2026 年初通过实测。校方目录列出 IHP 和 QFN56，未列具体班车。
+      zh-tw: 專案 README 的 Architecture 及其前兩段說明 MLEM 的投片與驗證。mlem-tapeout 提交版本 f54fdab3f4 的 rtl/croc_soc.sv 第 75、109 行連接處理器域與使用者域。README 記載 MLEM 於 2024 年 11 月投片，核心功能於 2026 年初通過實測。校方目錄列出 IHP 與 QFN56，未列出特定投片批次。
+      en: See Architecture and the two preceding paragraphs in the project README for MLEM fabrication and validation. In mlem-tapeout at f54fdab3f4, rtl/croc_soc.sv lines 75 and 109 instantiate the processor and user domains. The README dates MLEM tapeout to November 2024 and verification of core functions to early 2026. The ETH catalog lists IHP and QFN56 without a shuttle ID.
     functions:
       - role: soc
         source: croc-source
+    runSources:
+      - croc-source
+      - ev82-mlem
+      - p10a-croc-mlem-soc
   kind: "project"
   name: {"zh":"Croc 教学系统芯片","zh-tw":"Croc 教學系統單晶片", "en":"Croc teaching SoC"}
   aliases: ["Croc", "MLEM", "VLSI2"]
@@ -1824,15 +1874,19 @@
     source: p90a-dtu-design
     scope:
       zh: DTU 2026 年的学生芯片集成了 Wildcat 处理器和外设。团队使用开源工具，报告 5 月已投片，未确认实测。
-      zh-tw: DTU 學生於 2026 年設計的系統單晶片整合 Wildcat 處理器與周邊。團隊採用開源工具，報告已於 5 月投片，尚未確認實測。
       en: The DTU student SoC integrates Wildcat and peripherals using an open-source flow. The team reported tapeout in May 2026. Silicon tests remain unconfirmed.
+      zh-tw: DTU 學生於 2026 年設計的系統單晶片整合 Wildcat 處理器與周邊。團隊採用開源工具，報告已於 5 月投片，尚未確認實測。
     locator:
-      zh: 6792d454c5 版 README 的 Chip Content 节列出处理器和外设。学生流片报告第 7–8 页介绍 LibreLane，第 17 页总结投片月份。
-      zh-tw: 6792d454c5 版 README 的 Chip Content 一節列出處理器與周邊。學生投片報告第 7–8 頁介紹 LibreLane，第 17 頁總結投片月份。
-      en: The Chip Content section of README at 6792d454c5 lists the processor and peripherals. See pages 7–8 of the student report for LibreLane and page 17 for the tapeout month.
+      zh: 6792d454c5 版 README 的 Chip Content 节列出处理器和外设。学生流片报告第 7–8 页介绍 LibreLane，第 17 页总结投片月份。2026 年 5 月 21 日校方报道的 Open-source tools 一节列出由 ChipFoundry 转交 SkyWater 的制造路径，未指明 Tiny Tapeout 批次或实测日期。
+      zh-tw: 6792d454c5 版 README 的 Chip Content 一節列出處理器與周邊。學生投片報告第 7–8 頁介紹 LibreLane，第 17 頁總結投片月份。校方 2026 年 5 月 21 日報導的 Open-source tools 一節指出設計經 ChipFoundry 交由 SkyWater 製造，未列出 Tiny Tapeout 批次或實測日期。
+      en: The Chip Content section of README at 6792d454c5 lists the processor and peripherals. See pages 7–8 of the student report for LibreLane and page 17 for the tapeout month. The university’s May 21, 2026 report names ChipFoundry and SkyWater under Open-source tools. It does not identify a Tiny Tapeout run or silicon test date.
     functions:
       - role: soc
         source: p90a-dtu-design
+    runSources:
+      - p100-dtu-report
+      - dtu-course-slides
+      - p90a-dtu-design
   kind: "project"
   name: {"zh":"丹麦技术大学教学芯片","zh-tw":"丹麥技術大學教學晶片", "en":"DTU teaching SoC"}
   aliases: ["dtu-soc-2026", "DTU Compute"]
@@ -1841,7 +1895,7 @@
     zh-tw: "丹麥技術大學把晶片設計引入大學部教學，學生使用個人電腦完成數位設計與實體實作。"
     en: "The Technical University of Denmark introduced chip design into its undergraduate program. Students used personal computers for digital design and physical implementation."
   disclosure: {"version":"dtu-soc-2026","layers":[{"layer":"tools","access":"open","source":"dtu-course-slides"}],"silicon":{"stage":"submitted","source":"dtu-course-slides"}}
-  sources: [dtu-course-slides, dtu-project, dtu-workshop-report, p90a-dtu-design]
+  sources: [dtu-course-slides, dtu-project, dtu-workshop-report, p90a-dtu-design, p100-dtu-report]
 
 - id: cornell-c2s2
   projectReview:
@@ -1878,15 +1932,18 @@
     source: utfsm-report
     scope:
       zh: UTFSM 团队将单周期处理器扩展至 RV32I。报道确认芯片到达供测试，未注明到达年份。
-      zh-tw: UTFSM 團隊將單週期處理器擴充至 RV32I。報導確認已收到供測試的晶片，未註明收到年份。
       en: The UTFSM team extended a single-cycle processor to RV32I. The report confirms receipt for testing without specifying the year of arrival.
+      zh-tw: UTFSM 團隊將單週期處理器擴充至 RV32I。報導確認已收到供測試的晶片，未註明收到年份。
     locator:
-      zh: RISC-V International 的 Research and Development Projects 一节首项列出 SKY130、OpenLane 与 8 月到货，未给出实测结论。
-      zh-tw: RISC-V International 的 Research and Development Projects 一節首項列出 SKY130、OpenLane 及 8 月到貨，未提供實測結論。
-      en: The first item under Research and Development Projects names SKY130 and OpenLane and reports receipt in August without test results.
+      zh: RISC-V International 的 Research and Development Projects 一节首项列出 SKY130、OpenLane 与 8 月到货，未给出实测结论。这里的 RV32I 设计见 2024 年 10 月 11 日的报道。报道未列到货年份或班车编号，开放工艺名称不足以确定批次。
+      zh-tw: RISC-V International 的 Research and Development Projects 一節首項列出 SKY130、OpenLane 及 8 月到貨，未提供實測結論。這項 RV32I 設計見於 2024 年 10 月 11 日的報導。文中未列出到貨年份或投片批次編號，單憑開放製程名稱無法判定批次。
+      en: The first item under Research and Development Projects names SKY130 and OpenLane and reports receipt in August without test results. The RV32I report appeared on October 11, 2024. It gives neither the year of receipt nor a run ID. The process name alone cannot identify the shuttle.
     functions:
       - role: ip
         source: utfsm-report
+    runSources:
+      - utfsm-report
+      - sky-preview
   disclosure:
     version: UTFSM RV32I · SKY130 / 2024 report
     layers:
@@ -2184,17 +2241,21 @@
     source: p90a-qt-model
     scope:
       zh: QTcore-C1 是通过与 GPT-4 对话设计的八位处理器。制造记录与扫描链测试代码均限定于 C1，早期 A1 是另一版。
-      zh-tw: QTcore-C1 是透過與 GPT-4 對話設計的八位元處理器。製造紀錄和掃描鏈測試程式碼均限定於 C1，早期 A1 是另一個版本。
       en: QTcore-C1 is an eight-bit processor designed through conversations with GPT-4. The fabrication report and scan-chain testbench cover C1. The earlier A1 is a separate design.
+      zh-tw: QTcore-C1 是透過與 GPT-4 對話設計的八位元處理器。製造紀錄和掃描鏈測試程式碼均限定於 C1，早期 A1 是另一個版本。
     locator:
-      zh: 1608f36d 版 README 第 7–20 行区分两版。qtcore_c1_4baddr_scan_test.v 第 11 行定义测试模块，根目录 LICENSE 列出 Apache-2.0。纽约大学的制成报道点名 C1。
-      zh-tw: 1608f36d 版 README 第 7–20 行區分兩版。qtcore_c1_4baddr_scan_test.v 第 11 行定義測試模組，根目錄 LICENSE 列出 Apache-2.0。紐約大學的製造報導指明 C1。
-      en: At 1608f36d, README lines 7–20 distinguish the two designs. See qtcore_c1_4baddr_scan_test.v line 11 and the Apache-2.0 root LICENSE. NYU names C1 in its fabrication report.
+      zh: 1608f36d 版 README 第 7–20 行区分两版。qtcore_c1_4baddr_scan_test.v 第 11 行定义测试模块，根目录 LICENSE 列出 Apache-2.0。纽约大学的制成报道点名 C1。TT03 目录第 44 项和顶层实例 kiwih_tt_top_044 对应 A1。第 72 项是另一个加锁版本。未核实 A1 的送制代码版本，也未确认 C1 的制造批次。
+      zh-tw: 1608f36d 版 README 第 7–20 行區分兩版。qtcore_c1_4baddr_scan_test.v 第 11 行定義測試模組，根目錄 LICENSE 列出 Apache-2.0。紐約大學的製造報導指明 C1。TT03 目錄第 44 項與頂層實例 kiwih_tt_top_044 對應 A1。第 72 項是另一個鎖定版本。A1 送製時的原始碼版本與 C1 所屬批次均待確認。
+      en: At 1608f36d, README lines 7–20 distinguish the two designs. See qtcore_c1_4baddr_scan_test.v line 11 and the Apache-2.0 root LICENSE. NYU names C1 in its fabrication report. TT03 entry 44 and the top-level instance kiwih_tt_top_044 identify A1. Entry 72 is a separate locked variant. The submitted A1 revision and the run for C1 remain unconfirmed.
     functions:
       - role: ip
         source: p90a-qt-model
       - role: ai
         source: p90a-qt-model
+    runSources:
+      - tt03-projects-list
+      - p100-a1-entry
+      - p100-a1-integration
   kind: project
   name:
     zh: Chip-Chat 对话式硬件设计
@@ -2230,6 +2291,9 @@
     - chip-chat-layer
     - p90a-qt-model
     - p90a-qt-license
+    - p100-a1-integration
+    - tt03-projects-list
+    - p100-a1-entry
 
 - id: rtllm
   projectReview:
@@ -2679,17 +2743,21 @@
     source: p10a-ot-architecture
     scope:
       zh: OpenTitan 提供可集成的安全 IP 和信任根系统，开放层记录仅覆盖 UART 模块。
-      zh-tw: OpenTitan 提供可整合的安全 IP 與信任根系統，開放層紀錄僅涵蓋 UART 模組。
       en: OpenTitan provides reusable security IP and root-of-trust systems. The disclosure covers the UART block only.
+      zh-tw: OpenTitan 提供可整合的安全 IP 與信任根系統，開放層紀錄僅涵蓋 UART 模組。
     locator:
-      zh: 架构文档的 IP blocks、Earl Grey 与 Darjeeling 三节区分模块和系统。提交 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 与 dv/tb/tb.sv 分别对应实现和验证。
-      zh-tw: 架構文件的 IP blocks、Earl Grey 與 Darjeeling 三節區分模組和系統。提交版本 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 與 dv/tb/tb.sv 分別對應實作和驗證。
-      en: See IP blocks, Earl Grey and Darjeeling in Product Architecture. At 33741b2936, hw/ip/uart contains the implementation in rtl/uart.sv and its testbench in dv/tb/tb.sv.
+      zh: 架构文档的 IP blocks、Earl Grey 与 Darjeeling 三节区分模块和系统。提交 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 与 dv/tb/tb.sv 分别对应实现和验证。Earl Grey 首次投片仅记 2023 年，lowRISC 公告写 6 月，项目历史页标题列 11 月。2025 年 2 月的量产启动记录未列出该 UART 版本对应的制造批次。
+      zh-tw: 架構文件的 IP blocks、Earl Grey 與 Darjeeling 三節區分模組和系統。提交版本 33741b2936 的 hw/ip/uart 下，rtl/uart.sv 與 dv/tb/tb.sv 分別對應實作和驗證。Earl Grey 首次投片僅記為 2023 年，lowRISC 公告記載 6 月，專案歷史頁標題列為 11 月。2025 年 2 月開始量產的紀錄未列出該 UART 版本對應的製造批次。
+      en: See IP blocks, Earl Grey and Darjeeling in Product Architecture. At 33741b2936, hw/ip/uart contains the implementation in rtl/uart.sv and its testbench in dv/tb/tb.sv. Earl Grey’s first tapeout is recorded as 2023. The lowRISC announcement says June and the history heading places it in November. The February 2025 production milestone does not tie that UART revision to a manufacturing run.
     functions:
       - role: ip
         source: p10a-ot-architecture
       - role: soc
         source: p10a-ot-architecture
+    runSources:
+      - ot-history
+      - ot-commercial
+      - opentitan-snapshot
   kind: "project"
   name: {"zh":"OpenTitan","zh-tw":"OpenTitan", "en":"OpenTitan"}
   aliases: ["Earl Grey", "硅信任根", "Silicon root of trust"]
@@ -2697,7 +2765,7 @@
     zh: "OpenTitan 将硅信任根设计用于独立芯片和更大系统中的安全执行环境。"
     zh-tw: "OpenTitan 將矽信任根設計用於獨立晶片和更大系統中的安全執行環境。"
     en: "OpenTitan provides a silicon root of trust both as a discrete chip and within a larger system."
-  sources: ["ot-history","ot-intro","ot-discrete","ot-integrated","ot-commercial","opentitan-snapshot","p10a-ot-architecture","p10a-ot-uart-dv"]
+  sources: ["ot-history","ot-intro","ot-discrete","ot-integrated","ot-commercial","opentitan-snapshot","p10a-ot-architecture","p10a-ot-uart-dv", p100-ot-uart-rtl, p100-ot-uart-tb]
   disclosure:
     version: "OpenTitan UART · 33741b2936"
     layers:
@@ -2733,19 +2801,22 @@
   projectReview:
     purpose: design
     source: core-v-manual
+    scope:
+      zh: CORE-V MCU 集成 CV32E40P 内核。公开 RTL 的说明明确排除了嵌入式 FPGA。
+      en: The CORE-V MCU integrates CV32E40P. Its RTL release explicitly excludes the embedded FPGA.
+      zh-tw: CORE-V MCU 整合 CV32E40P 核心。公開 RTL 的說明明確排除嵌入式 FPGA。
+    locator:
+      zh: 硬件手册中 MCU 逻辑的许可说明及处理器和 eFPGA 小节。手册说明 CV32E40P 所在的 MCU 已采用 22FDX 工艺制造，公开逻辑不含 eFPGA。2023 年 8 月 16 日是套件订购公告日，未注明送制批次。
+      zh-tw: 硬體手冊中 MCU 邏輯的授權說明、處理器與 eFPGA 小節。手冊說明整合 CV32E40P 的 MCU 已採用 22FDX 製程製造，公開邏輯不含 eFPGA。2023 年 8 月 16 日為套件開放訂購的公告日，未列出投片批次。
+      en: See the MCU logic license paragraph and the processor and eFPGA sections. The manual identifies a fabricated 22FDX MCU with a CV32E40P core and excludes the eFPGA from the public logic. The August 16, 2023 ordering announcement gives no run ID.
     functions:
       - role: ip
         source: core-v-manual
       - role: soc
         source: core-v-manual
-    scope:
-      zh: CORE-V MCU 集成 CV32E40P 内核。公开 RTL 的说明明确排除了嵌入式 FPGA。
-      zh-tw: CORE-V MCU 整合 CV32E40P 核心。公開 RTL 的說明明確排除嵌入式 FPGA。
-      en: The CORE-V MCU integrates CV32E40P. Its RTL release explicitly excludes the embedded FPGA.
-    locator:
-      zh: 硬件手册中 MCU 逻辑的许可说明及处理器和 eFPGA 小节。
-      zh-tw: 硬體手冊中 MCU 邏輯的授權說明、處理器與 eFPGA 小節。
-      en: See the MCU logic license paragraph and the processor and eFPGA sections.
+    runSources:
+      - core-v-manual
+      - core-v-orders
   kind: "project"
   name: {"zh":"CORE-V MCU 开发套件","zh-tw":"CORE-V MCU 開發套件", "en":"CORE-V MCU DevKit"}
   aliases: ["CORE-V MCU", "CV32E40P"]
@@ -2786,17 +2857,20 @@
   projectReview:
     purpose: design
     source: tropic-guide
+    scope:
+      zh: TROPIC01 集成 RISC-V 内核与 SPECT 协处理器。厂商只公开了可供审查的部分 RTL。
+      en: TROPIC01 combines a RISC-V core and SPECT coprocessor. The vendor publishes a subset of the RTL for audit.
+      zh-tw: TROPIC01 整合 RISC-V 核心與 SPECT 協同處理器。廠商僅公開可供審查的部分 RTL。
+    locator:
+      zh: 总览仓库首段说明架构，RTL 仓库开头限定审查范围。厂商于 2025 年 10 月 6 日宣布量产出货。740953d080 版 README 的 Design Data 节说明专有模块的替代方式，无法据此定位量产批次或认定量产版源码。
+      zh-tw: 總覽儲存庫首段說明架構，RTL 儲存庫開頭限定審查範圍。廠商於 2025 年 10 月 6 日宣布量產出貨。740953d080 版 README 的 Design Data 一節說明專有模組的替代方式，無法據此判定量產批次或量產版本的原始碼。
+      en: Compare the architecture in the main README with the opening scope statement in the RTL repository. The vendor announced volume shipments on October 6, 2025. Design Data in README at 740953d080 describes replacements for proprietary blocks. It does not identify a production run or establish the exact production RTL.
     functions:
       - role: soc
         source: tropic-guide
-    scope:
-      zh: TROPIC01 集成 RISC-V 内核与 SPECT 协处理器。厂商只公开了可供审查的部分 RTL。
-      zh-tw: TROPIC01 整合 RISC-V 核心與 SPECT 協同處理器。廠商僅公開可供審查的部分 RTL。
-      en: TROPIC01 combines a RISC-V core and SPECT coprocessor. The vendor publishes a subset of the RTL for audit.
-    locator:
-      zh: 总览仓库首段说明架构，RTL 仓库开头限定审查范围。
-      zh-tw: 總覽儲存庫首段說明架構，RTL 儲存庫開頭限定審查範圍。
-      en: Compare the architecture in the main README with the opening scope statement in the RTL repository.
+    runSources:
+      - p100-tropic-scope
+      - tropic-shipping
   kind: "project"
   name: {"zh":"TROPIC01","zh-tw":"TROPIC01", "en":"TROPIC01"}
   aliases: ["Tropic Square", "SPECT"]
@@ -2805,7 +2879,7 @@
     zh-tw: "Tropic Square 的安全晶片整合 RISC-V 核心和 SPECT 協處理器。廠商公開了部分設計供審查。"
     en: "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review."
   disclosure: {"version":"TROPIC01","layers":[{"layer":"rtl","access":"partial","source":"tropic-hw"}],"silicon":{"stage":"fabricated","source":"tropic-shipping"}}
-  sources: ["tropic-guide", "tropic-hw", "tropic-shipping"]
+  sources: ["tropic-guide", "tropic-hw", "tropic-shipping", p100-tropic-scope]
 
 - id: as2650
   projectReview:
@@ -3125,17 +3199,20 @@
     source: shakti-chips
     scope:
       zh: IRIS-LV 集成 C-Class 处理器。开放结论只适用于 RISC-V 指令集，芯片 RTL 许可待核。
-      zh-tw: IRIS-LV 整合 C-Class 處理器。開放結論僅適用於 RISC-V 指令集，晶片 RTL 授權待核。
       en: IRIS-LV integrates a C-Class processor. The open ISA finding covers RISC-V only. The chip RTL license remains unconfirmed.
+      zh-tw: IRIS-LV 整合 C-Class 處理器。開放結論僅適用於 RISC-V 指令集，晶片 RTL 授權待核。
     locator:
-      zh: IRIS-LV 的核心设计表列出 RV64IMAFC，芯片表列出 SCL 及封装，规范引言列出开放目标。
-      zh-tw: IRIS-LV 核心設計表列出 RV64IMAFC，晶片表列出 SCL 及封裝，規格引言列出開放目標。
-      en: See IRIS-LV Core Design Details for RV64IMAFC, Chip details for SCL and packaging, and the ISA introduction for openness.
+      zh: IRIS-LV 的核心设计表列出 RV64IMAFC，芯片表列出 SCL 及封装，规范引言列出开放目标。IRIS-LV 采用 SCL 180 nm CMOS 和 219 引脚 BGA 封装。印度理工学院马德拉斯分校于 2025 年 2 月 11 日报告芯片已启动，未列班车编号。
+      zh-tw: IRIS-LV 核心設計表列出 RV64IMAFC，晶片表列出 SCL 及封裝，規格引言列出開放目標。IRIS-LV 採用 SCL 180 nm CMOS 與 219 接腳 BGA 封裝。印度理工學院馬德拉斯分校於 2025 年 2 月 11 日報告晶片已啟動，未列出投片批次編號。
+      en: See IRIS-LV Core Design Details for RV64IMAFC, Chip details for SCL and packaging, and the ISA introduction for openness. IRIS-LV uses SCL 180 nm CMOS and a 219-pin BGA package. IIT Madras reported a successful boot on February 11, 2025 without naming a shuttle run.
     functions:
       - role: ip
         source: shakti-chips
       - role: soc
         source: shakti-chips
+    runSources:
+      - shakti-chips
+      - iris-boot-report
   disclosure:
     version: IRIS-LV · RV64IMAFC
     layers:
@@ -3152,7 +3229,7 @@
     zh: "印度理工学院马德拉斯分校设计的 SHAKTI C-Class 处理器用于 IRIS-LV 芯片。"
     zh-tw: "印度理工學院馬德拉斯分校設計的 SHAKTI C-Class 處理器用於 IRIS-LV 晶片。"
     en: "IRIS-LV uses a SHAKTI C-Class processor designed at IIT Madras."
-  sources: [shakti-chips, riscv-isa-89]
+  sources: [shakti-chips, riscv-isa-89, iris-boot-report]
 
 - id: uri-shaked
   kind: "person"
@@ -3266,17 +3343,21 @@
     source: kianv-tt06
     scope:
       zh: TT06 的 KianV 将 RISC-V 处理器与串口等外设集成在一起。RTL 记录仅限算术逻辑单元，该文件有独立的许可声明。
-      zh-tw: TT06 的 KianV 整合 RISC-V 處理器與序列埠等周邊。RTL 紀錄僅限算術邏輯單元，該檔案另有授權聲明。
       en: KianV on TT06 combines a RISC-V processor with peripherals including a UART. The RTL entry covers only the arithmetic logic unit, whose file has its own license notice.
+      zh-tw: TT06 的 KianV 整合 RISC-V 處理器與序列埠等周邊。RTL 紀錄僅限算術邏輯單元，該檔案另有授權聲明。
     locator:
-      zh: TT06 第 910 项列出处理器和外设。e6f0d3f5a9 版根目录 LICENSE 为 Apache-2.0，src/alu.v 第 4–16 行另有保留声明的要求。
-      zh-tw: TT06 第 910 項列出處理器與周邊。e6f0d3f5a9 版根目錄 LICENSE 為 Apache-2.0，src/alu.v 第 4–16 行另有保留聲明的要求。
-      en: TT06 entry 910 lists the processor and peripherals. The root LICENSE at e6f0d3f5a9 states Apache-2.0. Lines 4–16 of src/alu.v separately require retaining its notices.
+      zh: TT06 第 910 项列出处理器和外设。e6f0d3f5a9 版根目录 LICENSE 为 Apache-2.0，src/alu.v 第 4–16 行另有保留声明的要求。TT05 第 654 项与 TT06 第 910 项的清单分别指向 78f2bf1d2f 和 70facbbd14。Venn 的外接存储器启动演示限于 TT06。
+      zh-tw: TT06 第 910 項列出處理器與周邊。e6f0d3f5a9 版根目錄 LICENSE 為 Apache-2.0，src/alu.v 第 4–16 行另有保留聲明的要求。TT05 第 654 項與 TT06 第 910 項的清單分別指向 78f2bf1d2f 與 70facbbd14。Venn 使用外接記憶體的開機示範僅涵蓋 TT06。
+      en: TT06 entry 910 lists the processor and peripherals. The root LICENSE at e6f0d3f5a9 states Apache-2.0. Lines 4–16 of src/alu.v separately require retaining its notices. The manifests point to 78f2bf1d2f for TT05 entry 654 and 70facbbd14 for TT06 entry 910. Venn’s boot demonstration with external memory covers TT06 only.
     functions:
       - role: ip
         source: kianv-tt06
       - role: soc
         source: kianv-tt06
+    runSources:
+      - p99-kianv05-pin
+      - p99-kianv06-pin
+      - kianv-boot-tt06
   kind: project
   name:
     zh: KianV 系列
@@ -3297,6 +3378,10 @@
     - kianv-legacy
     - kianv-files-p8
     - kianv-license-p8
+    - p99-kianv05
+    - p99-kianv05-pin
+    - p99-kianv06-pin
+    - kianv-boot-tt06
   disclosure:
     version: splinedrive/KianV-RV32IMA-RISC-V-uLinux-SoC · e6f0d3f5a9
     repository:

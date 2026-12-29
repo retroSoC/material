@@ -1,17 +1,17 @@
 {
   "batch": "community-and-prototypes",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "3a5c5541ea24ce9dad3387a57701509d58d0b4093ede975e5d4f628d7c32bf2c",
-    "zh": "21cd68fd35e14a68860fb275154bd8d37d808cb3d1f76099ecaa4692520d260f",
-    "en": "aa0d27c863a79be1c01600cd9fa642649532d00ad4b088e3278f1a6116568395",
+    "facts": "a611938996d4af48124aba7d77e87eeb3b8438fa8f13f4a491049d30dcf47f24",
+    "zh": "bd1627f4d8553c7c2320cdbeb902cfb94c93b6c381f7bf577931a475fd6970b5",
+    "en": "2067b2ea235541e5a7776f84fc2bba39dab36a147ede09e2ce5c7ad55718eb3b",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "7130f088ae26d27caa707d1994caf4f2d41327db26c0be42d24103f51d4f0845"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "fb3754c1c9487fd2eb4f81ce7d3bb5e5aa642f6387371e4a921ace308c264e39"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:31.633Z",
+  "reviewedAt": "2026-12-29T02:42:27.480Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,66 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-kianv05",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv05-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-kianv06-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt05-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "kianv-boot-tt06",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://tinytapeout.com/contact/"
+    },
+    {
+      "id": "p100-tropic-scope",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-ihp-pilot",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt06-analog-note",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-dac",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "bme-launch",
       "original": true,
@@ -265,5 +325,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 1ba370404a49。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 e0566b63d5d5。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

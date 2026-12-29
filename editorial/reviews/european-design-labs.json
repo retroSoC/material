@@ -1,17 +1,17 @@
 {
   "batch": "european-design-labs",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "72de2a9901fada5e53aff3b18dc34118158f6d7b5e1de0a43cb7d8a42f9810ff",
-    "zh": "192e70c75b25449c960cd5e17c382acdf117d262d684b952bad0fe929d5de572",
-    "en": "4e2aae43f72c165a5121d6d51923081ba6d8897c34bd53b2591848e9be7f8acd",
+    "facts": "9cc96a980ad6c7de0394f25650cc5abe8daeb1720169c1def2f3e9558a6d85cf",
+    "zh": "d6f0b737353325c0feca39aebe79596d298f86f7ecfae6bbfb5077f4618d8268",
+    "en": "3bab1fa3f1362de4bb1e7693a807f2335c5f9c0e9de34af9b00bfeb331e57b0d",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "aefeba34249d20de3b291d33dcff863c3e3008d8d351fc0fd7146f409add25f7"
+    "ui": "356b63db8733763603e259c096202a37b5a7bab082b8cbeac7c1f94a906c863b",
+    "zh-tw": "666108d2260df0e04f9e222d47a1da772c934ca6cf600f902233cc488ecf3728"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:29.797Z",
+  "reviewedAt": "2026-12-29T02:42:21.775Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p99-gallery-table",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-whisper",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p99-whisper-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90b-xschem",
       "original": true,
@@ -199,5 +217,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 52b5eb05e42c。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 99–101 · 校样 aa9ba5752b71。核对三语项目与批次查证范围、工艺出处、版本、事件和界面。原有出处沿用指纹相同的原文与身份核验，未能重读的社交材料沿用原归因。未核实的批次不作映射。"
 }

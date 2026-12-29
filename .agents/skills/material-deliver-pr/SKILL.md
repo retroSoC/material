@@ -5,6 +5,10 @@ description: Prepare a short Material branch for review, hand off a draft PR, or
 
 # Deliver a Material change
 
+Follow [the repository delivery policy](../../../docs/delivery.md). Write all Git and GitHub collaboration in English, including generated commits, PR title and body, reviews and squash messages. Preserve source names, identifiers and localized quotations. Use the [PR template](../../../.github/PULL_REQUEST_TEMPLATE.md).
+
+Use the trusted automatic route for authorized internal ready PRs only after its separate rollout. Require independent AI review for the exact revision and maintainer approval for major changes. Keep branches on any missing or stale evidence. Never request deletion on merge. Only the protected cleanup job may remove an automated remote branch after the matching main run, deployment and production acceptance. Clean local merged branches manually after checking squash evidence, worktrees and unique commits.
+
 Use local Git and the authenticated gh CLI for retroSoC/material. Respect the requested scope throughout. A readiness assessment alone never authorizes a branch, staging, commits, metrics writes, retries or publishing. For a local-only request skip remote checks and identify what remains unverified.
 
 ## Prepare one reviewable goal

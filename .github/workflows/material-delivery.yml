@@ -1,0 +1,60 @@
+name: Material delivery preflight
+# Phase 6 is disabled by default. Even in observe mode this workflow has no
+# publisher, model secret, merge authority or branch deletion permission.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, edited, synchronize, ready_for_review, converted_to_draft, closed]
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Review preview evidence, Deploy reviewed Pages site]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Internal pull request number for a read-only preflight
+        type: number
+        required: true
+
+permissions: {}
+
+jobs:
+  observe:
+    if: >-
+      vars.MATERIAL_DELIVERY == 'observe' &&
+      github.repository == 'retroSoC/material' && github.repository_id == '1509356844' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_sha == github.sha)) &&
+      (github.event_name != 'pull_request_target' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.node-version
+            /tools/workflow/authority.ts
+            /tools/workflow/delivery-preflight.ts
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Report eligibility without spending or publishing a gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr || '' }}
+          OBSERVED_RUN: ${{ github.event.workflow_run.id || '' }}
+        run: node tools/workflow/delivery-preflight.ts >> "$GITHUB_STEP_SUMMARY"

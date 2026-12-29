@@ -67,7 +67,8 @@ export function squash(pr: number, head: string) {
   checkContext(process.env, 'material-merge.yml');
   requireState(positive(pr) && fullSha(head), 'Invalid merge identity');
   const response = request('repos/' + repo + '/pulls/' + pr + '/merge', process.env.APP_TOKEN,
-    { sha: head, merge_method: 'squash' }, 'PUT');
+    { sha: head, merge_method: 'squash', commit_title: 'chore: merge reviewed maintenance change (#' + pr + ')',
+      commit_message: 'Verified source revision ' + head + '.' }, 'PUT');
   requireState(response.ok, 'GitHub refused merge');
   const result = JSON.parse(response.output);
   requireState(result.merged === true && fullSha(result.sha), 'Unconfirmed merge');

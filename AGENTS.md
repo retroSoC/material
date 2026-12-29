@@ -7,3 +7,6 @@
 - A checked source means someone consulted that source. It does not represent editorial approval. Keep unconfirmed material clearly labelled. Never add private review notes or third-party source archives.
 - The source of the JSON Schema is schemas/archive.ts. After changing the contract run `pnpm schema` and inspect the generated diff. Do not hand-edit generated schemas or dist.
 - Use `pnpm validate` for data feedback and `pnpm check` for the full suite. For layout changes, inspect both languages on desktop and mobile. Report browser and CI coverage separately.
+- Follow [the repository delivery policy](docs/delivery.md) for both human and automated work. Use English for branch names, commits, PRs, issues, reviews, comments, merge messages and releases. Preserve localized content, original names, identifiers and quotations.
+- Keep local work local until delivery is authorized. Internal ready PRs require independent review and trusted checks. Major changes additionally require a maintainer decision. Never enable repository automation as part of local verification.
+- Keep remote branches until the matching main check, deployment and production acceptance all pass. Never delete a branch that advanced or was reused. Clean up merged local branches manually after checking unique commits and other worktrees.

@@ -159,10 +159,11 @@ describe('public engineering evidence', () => {
   });
 
   it('accepts bounded advice and rejects markup, mentions, links, secrets and unexpected fields', () => {
-    const finding = { priority: 'P1', area: 'ci', observation: 'PR 失败 2 次', next: '先检查 @playwright/test 版本' };
+    const finding = { priority: 'P1', area: 'ci', observation: 'Two PR checks failed', next: 'Check the @playwright/test version' };
     const render = (summary: string, findings: unknown[] = [finding]) => recommendations(JSON.stringify({ summary, findings }));
-    expect(render('状态正常')).toContain('检查 Playwright 版本');
-    expect(render('无异常', [])).toBe('无异常');
+    expect(render('Healthy')).toContain('Check the Playwright version');
+    expect(render('Healthy', [])).toBe('Healthy');
+    expect(() => render('状态正常')).toThrow();
     for (const value of ['a\n## title', 'https://example.org', '<img>', '@someone', 'sk-example', 'x'.repeat(421)]) {
       expect(() => render(value)).toThrow();
     }
@@ -178,6 +179,7 @@ describe('cloud inspection workflow', () => {
   const workflow = parse(source);
   const { collect, inspect, report } = workflow.jobs;
   it('runs only on main and keeps all GitHub access read-only', () => {
+    expect(source).toContain('Write a short English summary');
     expect(workflow.permissions).toEqual({});
     expect(workflow.on.workflow_run.workflows).toEqual(['Check bilingual preview']);
     expect(Object.keys(workflow.on).sort()).toEqual(['schedule', 'workflow_dispatch', 'workflow_run']);

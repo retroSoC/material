@@ -1,5 +1,11 @@
 # Contributing · 参与贡献
 
+## Git 与 GitHub 协作
+
+请遵循[开发、审查与分支清理规范](docs/delivery.md)。分支名、提交、PR 标题和正文、Issue、审核、评论、合并说明、发布说明及自动化协作文字一律使用英文。网站多语内容和中文文档保留原文。提交 PR 时使用[英文模板](.github/PULL_REQUEST_TEMPLATE.md)。
+
+See the [delivery policy](docs/delivery.md). Use English for Git and GitHub collaboration. Open a draft, then mark it ready for independent review. Retain the remote branch until production acceptance and clean up the merged local branch manually.
+
 原始 715 条记录已进入[编辑素材库](data/library/)。从[迁移对照表](data/library/mapping.tsv)定位记录，按[迁移说明](docs/migration.md)处理疑点。
 
 ## 内容审核

@@ -100,7 +100,7 @@ jobs:
           INSTRUCTIONS: |
             Inspect Material's engineering health using only the JSON below.
             Do not call tools, read files, access the network or run commands.
-            Write a short Simplified Chinese summary and up to three prioritized
+            Write a short English summary and up to three prioritized
             findings. Each must name an observed metric and value, its impact,
             and one specific follow-up for a maintainer. Use single-line plain
             text under 180 characters per field, without URLs, markup or mentions.

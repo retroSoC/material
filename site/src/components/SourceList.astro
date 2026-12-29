@@ -13,18 +13,18 @@ const {items, lang} = Astro.props;
         <span class="grade">{item.grade}</span>
         <span class="grade-desc">{grades[item.grade][lang]}</span>
         {item.verification === 'pending'
-          ? <span class="pending">{lang === 'zh-tw' ? '原貼文待複核' : lang === 'zh' ? '原帖待复核' : 'Original post pending review'}</span>
-          : <span class="checked"><Icon name="check" size={14}/>{lang === 'zh-tw' ? '已查閱' : lang === 'zh' ? '已查阅' : 'Source checked'}</span>}
+          ? <span class="pending">{({ zh: '原帖待复核', 'zh-tw': '原貼文待複核', en: 'Original post pending review', ja: '元の投稿は確認待ち' })[lang]}</span>
+          : <span class="checked"><Icon name="check" size={14}/>{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Source checked', ja: '原文を参照済み' })[lang]}</span>}
       </div>
       <a class="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
         {item.name[lang]} <Icon name="external" size={14}/>
       </a>
-      <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{displayAuthor(item.author, lang)} ↗</a> : displayAuthor(item.author, lang)}{'　/　'+(item.published??(lang === 'zh-tw' ? '未註明發布日期' : lang === 'zh' ? '发布日期未注明' : 'Undated'))}</div>
+      <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{displayAuthor(item.author, lang)} ↗</a> : displayAuthor(item.author, lang)}{'　/　'+(item.published??(({ zh: '发布日期未注明', 'zh-tw': '未註明發布日期', en: 'Undated', ja: '公開日の記載なし' })[lang]))}</div>
       <details class="origin-note">
-        <summary>{item.lines ? (lang === 'zh-tw' ? '素材行號' : lang === 'zh' ? '素材行号' : 'Source lines') : (lang === 'zh-tw' ? '查閱日期' : lang === 'zh' ? '查阅日期' : 'Consultation date')}</summary>
+        <summary>{item.lines ? (({ zh: '素材行号', 'zh-tw': '素材行號', en: 'Source lines', ja: '収集資料の行番号' })[lang]) : (({ zh: '查阅日期', 'zh-tw': '查閱日期', en: 'Consultation date', ja: '参照日' })[lang])}</summary>
         <div class="origin" tabindex={item.lines && item.lines.length>10?0:undefined}>
-        {item.lines && (lang === 'zh-tw' ? '素材庫' : lang === 'zh' ? '素材库' : 'Archive')}
-        {!item.lines && (lang === 'zh-tw' ? '查閱於 ' : lang === 'zh' ? '查阅于 ' : 'Consulted ') + formatDate(item.consulted,lang)}
+        {item.lines && (({ zh: '素材库', 'zh-tw': '素材庫', en: 'Archive', ja: '収集資料' })[lang])}
+        {!item.lines && (({ zh: '查阅于 ', 'zh-tw': '查閱於 ', en: 'Consulted ', ja: '参照日 ' })[lang]) + formatDate(item.consulted,lang)}
         {item.lines?.map(line => <a target="_blank" rel="noopener noreferrer"
           href={'https://github.com/retroSoC/material/blob/' + baseline + '/info.md#L' + line.replace('-', '-L')}>L{line}</a>)}
         </div>
@@ -72,9 +72,9 @@ const {items, lang} = Astro.props;
           (state.value!=='' && state.value!==row.dataset.state);
         if(!row.hidden)count++;
       }
-      if(invalid) feedback.textContent=lang === 'zh-tw' ? '篩選條件無效或重複。請修改標記的條件或清除篩選。' : lang === 'zh' ? '筛选条件无效或重复。请修改标记的条件或清空筛选。' : 'Invalid or repeated filters. Edit the marked fields or reset.';
-      else if(!count) feedback.textContent=lang === 'zh-tw' ? '找不到符合條件的來源' : lang === 'zh' ? '未找到匹配来源' : 'No matching sources';
-      else feedback.textContent=zh ? count+(lang === 'zh-tw' ? ' 筆來源' : ' 条来源') : count===1 ? '1 source' : count+' sources';
+      if(invalid) feedback.textContent=({ zh: '筛选条件无效或重复。请修改标记的条件或清空筛选。', 'zh-tw': '篩選條件無效或重複。請修改標記的條件或清除篩選。', en: 'Invalid or repeated filters. Edit the marked fields or reset.', ja: '無効な条件または重複した条件があります。該当項目を修正するか、絞り込みを解除してください。' })[lang];
+      else if(!count) feedback.textContent=({ zh: '未找到匹配来源', 'zh-tw': '找不到符合條件的來源', en: 'No matching sources', ja: '一致する出典がありません' })[lang];
+      else feedback.textContent=lang === 'ja' ? count+'件の出典' : zh ? count+(lang === 'zh-tw' ? ' 筆來源' : ' 条来源') : count===1 ? '1 source' : count+' sources';
       updateLanguageLinks(url.search,url.hash);
     };
     const save=(changed?:HTMLInputElement|HTMLSelectElement)=>{

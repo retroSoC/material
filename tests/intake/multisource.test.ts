@@ -65,7 +65,7 @@ it('prepares local-only release and linked-report diffs against edition 66', { t
       const batch = linked ? 'ecos-test' : 'libre-test';
       const save = (suffix: string, value: unknown) =>
         writeFileSync(join(dir, batch + suffix + '.yaml'), JSON.stringify(value));
-      const pair = { zh: '样例', 'zh-tw': '範例', en: 'Sample' };
+      const pair = { zh: '样例', 'zh-tw': '範例', en: 'Sample', ja: '例' };
       const proofs = {
         revision: 66,
         drafts: [{ group: g.id, version: g.version, title: pair, summary: pair, review: pair }],

@@ -1,5 +1,5 @@
 ---
-import { taiwanAlias } from '../lib/i18n';
+import { displayAlias } from '../lib/i18n';
 import { stageNames as runStages } from '../lib/shuttles';
 import { offers } from '../lib/follow-links';
 import SubjectLinks from './SubjectLinks.astro';
@@ -71,7 +71,7 @@ const sequence = event?.kind==='return' && event.sources.length
       row.sources.some(ref=>event.sources.includes(ref))) : undefined;
 const section = event ? 'timeline' : report ? 'news' : 'wiki';
 const recordType=entity ? (zh?entityKinds[entity.kind][lang]:({project:'Project',organization:'Organization',person:'Person',technology:'Technology'})[entity.kind])
-  : event ? (lang === 'zh-tw' ? '事件詳情' : lang === 'zh' ? '事件详情' : 'Event') : (lang === 'zh-tw' ? '報導詳情' : lang === 'zh' ? '报道详情' : 'Report');
+  : event ? (({ zh: '事件详情', 'zh-tw': '事件詳情', en: 'Event', ja: '出来事の詳細' })[lang]) : (({ zh: '报道详情', 'zh-tw': '報導詳情', en: 'Report', ja: '記事の詳細' })[lang]);
 const siliconStage=entity?.disclosure?.silicon;
 const story = entity && await getEntry('wiki', id + '/' + lang);
 if (entity && !story) throw new Error('Missing wiki page: ' + id + '/' + lang);
@@ -81,27 +81,27 @@ const Content = story && (await render(story)).Content;
   <div class="detail-actions">
     <a class="crumb" href={href(lang,section)}><Icon name="back" size={17}/><span>{nav[section][lang]}</span></a>
     <span class="crumb-type">{recordType}</span>
-    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span></button>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={15}/><span aria-live="polite">{({ zh: '复制链接', 'zh-tw': '複製連結', en: 'Copy link', ja: 'リンクをコピー' })[lang]}</span></button>
   </div>
   <div class="detail-grid">
     <div class="story">
       <div class="eyebrow">
         {event && <>{eventLabel(event,lang)}<span class="rule"/><EventDate on={event.on} end={event.end} {lang}/></>}
-        {report && <>{lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Report'} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
+        {report && <>{({ zh: '报道', 'zh-tw': '報導', en: 'Report', ja: '記事' })[lang]} <span class="rule"/>{formatDate(source(report.source).published,lang)}</>}
         {entity && recordType}
       </div>
       <div class="record-heading">
       {initials && <b class="monogram" aria-hidden="true">{initials}</b>}
       <div class="record-name">
       <h1 data-pagefind-meta={entity ? 'aliases[data-aliases]' : undefined}
-        data-aliases={entity && [...new Set([...Object.values(entity.name),...entity.aliases])].join(' ')}>{title}</h1>
-      {entity && <div class="aliases">{entity.aliases.map(alias=>lang==='zh-tw' ? taiwanAlias(alias) : alias).filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
+        data-aliases={entity && [...new Set([...Object.values(entity.name),...entity.aliases,...entity.aliases.map(alias=>displayAlias(alias, 'ja'))])].join(' ')}>{title}</h1>
+      {entity && <div class="aliases">{entity.aliases.map(alias=>displayAlias(alias, lang)).filter(alias=>alias!==title).map(alias=><span>{alias}</span>)}</div>}
       </div>
       </div>
       {report && <div class="byline-report"><span>{source(report.source).author}</span>
-        <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{lang === 'zh-tw' ? '閱讀原文' : lang === 'zh' ? '阅读原文' : 'Read the original'} <Icon name="external" size={14}/></a></div>}
+        <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{({ zh: '阅读原文', 'zh-tw': '閱讀原文', en: 'Read the original', ja: '原文を読む' })[lang]} <Icon name="external" size={14}/></a></div>}
       {event && <div class="aliases">
-        {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
+        {event.milestone&&<span><Icon name="milestone" size={14}/>{({ zh: '里程碑', 'zh-tw': '里程碑', en: 'Milestone', ja: '主な節目' })[lang]}</span>}
         {places.map(place=>place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
           <span>{regionRoles[place.role][lang]} · {place.name[lang]}</span>)}
         {event.topics?.map(topic=><a href={href(lang,'timeline')+'?topic='+topic}>{topicNames[topic][lang]}</a>)}
@@ -109,28 +109,28 @@ const Content = story && (await render(story)).Content;
       {event?.placeReview && <aside class="notice" data-place-note>
         {geoGroup && <a href={href(lang,'atlas')+'?geo='+geoGroup+'#atlas-'+event.id}>{geoLabels[geoGroup][lang]} ↗</a>}{' '}
         {event.placeReview.note[lang]}{' '}
-        <span>{lang === 'zh-tw' ? '地點依據' : lang === 'zh' ? '地点依据' : 'Location evidence'} {placeEvidence.map((sid,i)=>
+        <span>{({ zh: '地点依据', 'zh-tw': '地點依據', en: 'Location evidence', ja: '場所の根拠' })[lang]} {placeEvidence.map((sid,i)=>
           <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>
       </aside>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
-        {lang === 'zh-tw' ? '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。' : lang === 'zh' ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This preview draws on archive notes. The original post has not been verified.'}
+        {({ zh: '待复核 · 本地样例引用素材库摘记，尚未核实原帖。', 'zh-tw': '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。', en: 'Pending review · This preview draws on archive notes. The original post has not been verified.', ja: '要確認 · このローカル例は収集資料の抜粋に基づいています。元の投稿は未確認です。' })[lang]}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
       {event && sequence && <div class="sequence">
         {[sequence,event].map(step=><a class="record" href={href(lang,'events/'+step.id)}><b>{step.on.replaceAll('-','.')}</b>{eventLabel(step,lang)}</a>)}
       </div>}
-      {returnEvidence && <Section icon="chip" title={lang === 'zh-tw' ? '專案實測依據' : lang === 'zh' ? '项目实测依据' : 'Project measurements'}>
+      {returnEvidence && <Section icon="chip" title={({ zh: '项目实测依据', 'zh-tw': '專案實測依據', en: 'Project measurements', ja: '実測結果の出典' })[lang]}>
         <dl class="facts">
-          <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process'}</dt><dd>{returnEvidence.processNm} nm</dd></div>
-          <div><dt>{lang === 'zh-tw' ? '實測時脈頻率' : lang === 'zh' ? '实测主频' : 'Measured clock frequency'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
+          <div><dt>{({ zh: '制造工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}</dt><dd>{returnEvidence.processNm} nm</dd></div>
+          <div><dt>{({ zh: '实测主频', 'zh-tw': '實測時脈頻率', en: 'Measured clock frequency', ja: '実測クロック周波数' })[lang]}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
         </dl>
         <a class="source-by" href={'#'+returnEvidence.source}>{source(returnEvidence.source).name[lang]} ↘</a>
       </Section>}
       {silicon && <div class="spec-strip"><dl class="facts">
-        <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process node'}</dt><dd><a href={'#'+silicon.source}>{silicon.processNm} nm</a></dd></div>
-        <div><dt>{lang === 'zh-tw' ? '時脈頻率' : lang === 'zh' ? '主频' : 'Clock speed'}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
+        <div><dt>{({ zh: '制造工艺', 'zh-tw': '製程', en: 'Process node', ja: '製造プロセス' })[lang]}</dt><dd><a href={'#'+silicon.source}>{silicon.processNm} nm</a></dd></div>
+        <div><dt>{({ zh: '主频', 'zh-tw': '時脈頻率', en: 'Clock speed', ja: 'クロック周波数' })[lang]}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
       </dl>
-      {siliconStage && <dl class="stage-summary"><div><dt>{lang === 'zh-tw' ? '晶片驗證' : lang === 'zh' ? '硅验证' : 'Chip status'}</dt>
+      {siliconStage && <dl class="stage-summary"><div><dt>{({ zh: '硅验证', 'zh-tw': '晶片驗證', en: 'Chip status', ja: 'チップの検証状況' })[lang]}</dt>
         <dd><a href={'#'+siliconStage.source}>{stageNames[siliconStage.stage][lang]}</a></dd></div></dl>}
       </div>}
       {!report && <RunFacts {lang} {runs}/>}
@@ -147,30 +147,30 @@ const Content = story && (await render(story)).Content;
         const rows=selected.filter(e=>(e.entity===id)===primary);
         if (!rows.length) return null;
         return <div data-subject-events={primary?'primary':'related'}>
-          <Section icon="clock" title={primary?(lang === 'zh-tw' ? '主體事件' : lang === 'zh' ? '主体事件' : 'As main subject'):(lang === 'zh-tw' ? '關聯參與' : lang === 'zh' ? '关联参与' : 'As participant')}>
+          <Section icon="clock" title={primary?(({ zh: '主体事件', 'zh-tw': '主體事件', en: 'As main subject', ja: '主な対象' })[lang]):(({ zh: '关联参与', 'zh-tw': '關聯參與', en: 'As participant', ja: '参加・協力' })[lang])}>
             <EventList items={rows} {lang}/>
           </Section>
         </div>;
       })}
-      {report && selected.length > 0 && <Section icon="clock" title={lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Related events'}>
+      {report && selected.length > 0 && <Section icon="clock" title={({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Related events', ja: '関連する出来事' })[lang]}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
-      {reportSteps.map(({run,step})=><Section icon="chip" title={lang === 'zh-tw' ? '晶片樣品與測試' : lang === 'zh' ? '样片与测试' : 'Chip samples and tests'}>
+      {reportSteps.map(({run,step})=><Section icon="chip" title={({ zh: '样片与测试', 'zh-tw': '晶片樣品與測試', en: 'Chip samples and tests', ja: '試作品とテスト' })[lang]}>
         <div class="prose"><p>{step.note[lang]}</p></div>
         <a class="source-by" href={href(lang,'tapeouts/'+run.id)}>
-          {run.name} · {runStages(lang)[step.stage]} · {zh?'截至':'By'} {step.asOf} ↗
+          {run.name} · {runStages(lang)[step.stage]} · {({ zh: '截至', 'zh-tw': '截至', en: 'By', ja: '確認時点' })[lang]} {step.asOf} ↗
         </a>
         <a class="source-by" href={'#'+step.source}>{source(step.source).name[lang]} ↘</a>
       </Section>)}
       {report && <RunFacts {lang} {runs}/>}
-      {peers.length>0 && <Section icon="feed" title={lang === 'zh-tw' ? '同一事件的其他報導' : lang === 'zh' ? '同一事件的其他报道' : 'Other reports on the same event'}>
+      {peers.length>0 && <Section icon="feed" title={({ zh: '同一事件的其他报道', 'zh-tw': '同一事件的其他報導', en: 'Other reports on the same event', ja: '同じ出来事を扱った他の記事' })[lang]}>
         {peers.map(peer=><div class="peer-report">
           {selected.filter(e=>peer.events.includes(e.id)).map(e=>
             <a class="shared-event" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>)}
           <ReportList items={[peer]} {lang}/>
         </div>)}
       </Section>}
-      {!report && related.length > 0 && <Section icon="feed" title={lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Related coverage'}>
+      {!report && related.length > 0 && <Section icon="feed" title={({ zh: '相关报道', 'zh-tw': '相關報導', en: 'Related coverage', ja: '関連記事' })[lang]}>
         <ReportList items={related} lang={lang}/>
       </Section>}
     </div>
@@ -178,34 +178,34 @@ const Content = story && (await render(story)).Content;
       {illustrated && <figure class="profile-plate">
         <span>{illustrated.disclosure?.version}</span>
         <img src={base+'/illustrations/'+illustrated.id+'.svg'} width="640" height="422" alt={illustrated.name[lang]}/>
-        <figcaption>{lang === 'zh-tw' ? '晶片概念圖' : lang === 'zh' ? '芯片概念图' : 'Chip illustration'}</figcaption>
+        <figcaption>{({ zh: '芯片概念图', 'zh-tw': '晶片概念圖', en: 'Chip illustration', ja: 'チップのイメージ図' })[lang]}</figcaption>
       </figure>}
       {first && <div class="fact-plate light">
-        {lang === 'zh-tw' ? '最早收錄的主體事件' : lang === 'zh' ? '最早收录的主体事件' : 'First event as main subject'}<b>{first.on.slice(0,4)}</b>
+        {({ zh: '最早收录的主体事件', 'zh-tw': '最早收錄的主體事件', en: 'First event as main subject', ja: '主な対象としての最初の記録' })[lang]}<b>{first.on.slice(0,4)}</b>
         <a class="record" href={href(lang,'events/'+first.id)}>{first.title[lang]} ↗</a>
       </div>}
-      {kit && <div class="fact-plate kit-plate">{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}<b>{kit.process}</b><a href="#kit">{kit.variants} ↗</a></div>}
+      {kit && <div class="fact-plate kit-plate">{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}<b>{kit.process}</b><a href="#kit">{kit.variants} ↗</a></div>}
       {report && runs.length===1 && runs[0].process && <div class="fact-plate">
-        {lang === 'zh-tw' ? '關聯批次製程' : lang === 'zh' ? '关联批次工艺' : 'Related process'}<b>{runs[0].process}</b>
+        {({ zh: '关联批次工艺', 'zh-tw': '關聯批次製程', en: 'Related process', ja: '関連シャトルの製造プロセス' })[lang]}<b>{runs[0].process}</b>
         <a href={href(lang,'tapeouts/'+runs[0].id)}>{runs[0].name} ↗</a>
       </div>}
-      {entity?.kind==='person' && projects.length>0 && <Section icon="book" title={lang === 'zh-tw' ? '關聯條目' : lang === 'zh' ? '关联条目' : 'Related entries'}>
+      {entity?.kind==='person' && projects.length>0 && <Section icon="book" title={({ zh: '关联条目', 'zh-tw': '關聯條目', en: 'Related entries', ja: '関連項目' })[lang]}>
         <ProjectList items={projects} lang={lang}/>
       </Section>}
-      <Section icon="source" title={lang === 'zh-tw' ? '原始來源' : lang === 'zh' ? '原始来源' : 'Original sources'} more={lang === 'zh-tw' ? '等級說明' : lang === 'zh' ? '等级说明' : 'Grades'} href={href(lang,'sources')}>
+      <Section icon="source" title={({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Original sources', ja: '一次資料' })[lang]} more={({ zh: '等级说明', 'zh-tw': '等級說明', en: 'Grades', ja: '出典の区分' })[lang]} href={href(lang,'sources')}>
         <SourceList items={citations} lang={lang}/>
       </Section>
       {entity && <SubjectLinks {id} {lang}/>}
       <Trace ids={[id]} {lang}/>
       {report&&projects.length>0&&<details class="watch-actors">
-        <summary>{lang === 'zh-tw' ? '追蹤報導中的條目' : lang === 'zh' ? '关注报道中的对象' : 'Follow an entry in this story'}</summary>
+        <summary>{({ zh: '关注报道中的对象', 'zh-tw': '追蹤報導中的條目', en: 'Follow an entry in this story', ja: '記事中の項目をフォロー' })[lang]}</summary>
         <div class="offer-list">{projects.map(p=>
           <a href={href(lang,'resources')+'?entity='+p.id+'&scope=all#following'}>{p.name[lang]} →</a>)}</div>
       </details>}
-      {suggested.length>0&&<Section icon="feed" title={lang === 'zh-tw' ? '預覽追蹤' : lang === 'zh' ? '预览关注' : 'Preview a subscription'}>
+      {suggested.length>0&&<Section icon="feed" title={({ zh: '预览关注', 'zh-tw': '預覽追蹤', en: 'Preview a subscription', ja: 'フォロー内容をプレビュー' })[lang]}>
         <div class="offer-list">{suggested.map(item=><a href={item.path}>{item.label} →</a>)}</div>
       </Section>}
-      {entity?.kind!=='person' && projects.length>0 && <Section icon="book" title={lang === 'zh-tw' ? '關聯百科' : lang === 'zh' ? '关联百科' : 'Related entries'}>
+      {entity?.kind!=='person' && projects.length>0 && <Section icon="book" title={({ zh: '关联百科', 'zh-tw': '關聯百科', en: 'Related entries', ja: '関連項目' })[lang]}>
         <ProjectList items={projects} lang={lang}/>
       </Section>}
       <Correction {id} {lang} {title} group={entity?'entities':event?'events':'news'} refs={entity?.sources ?? event?.sources ?? (report ? [report.source] : [])} />

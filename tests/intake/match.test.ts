@@ -101,7 +101,7 @@ it('binds private proofs to the approved baseline and exact draft version', () =
     applyBatch(state, seed.feed, { holds: [], rows: [observation(seed, content)] }, new Date().toISOString());
   add('one');
   const initial = analyze(state, refs);
-  const pair = { zh: '试点', 'zh-tw': '試辦', en: 'Pilot' };
+  const pair = { zh: '试点', 'zh-tw': '試辦', en: 'Pilot', ja: '例' };
   const draft = {
     group: initial.groups[0].id,
     version: initial.groups[0].version,

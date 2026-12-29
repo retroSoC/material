@@ -24,9 +24,9 @@ export function getStaticPaths() {
       return {params:{lang,path:path||undefined},props:{lang,path,title,id}};
     }
     return [
-      ...(insights.length ? [page('insights',lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights'),
+      ...(insights.length ? [page('insights',({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang]),
         ...insights.map((i)=>page('insights/'+i.id,i.title[lang],i.id))] : []),
-      page('resources',lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'),
+      page('resources',({ zh: '订阅与数据下载', 'zh-tw': '訂閱與資料下載', en: 'Feeds & downloads', ja: '購読とデータのダウンロード' })[lang]),
       ...Object.entries(nav).map(([key,label])=>page(key==='home'?'':key,label[lang])),
       ...archive.tapeouts.map(r=>page('tapeouts/'+r.id,r.name,r.id)),
       ...archive.entities.map(p=>page('wiki/'+p.id,p.name[lang],p.id)),
@@ -41,25 +41,25 @@ const {lang,path,title,id}=Astro.props;
   {!path ? <Home {lang}/> : path.startsWith('insights') ? <Insights {lang} {id}/> : path==='resources' ? <Resources {lang}/> :
     path==='atlas' ? <Atlas {lang}/> : path==='statistics' ? <Statistics {lang}/> : path==='landscape' ? <Landscape {lang}/> : path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
-      <span class="folio">{lang === 'zh-tw' ? '資料索引' : lang === 'zh' ? '资料索引' : 'EVIDENCE'} / {archive.sources.length}</span>
-      <h1>{lang === 'zh-tw' ? '來源與證據' : lang === 'zh' ? '来源与证据' : 'Sources & evidence'}</h1>
-      <p class="lead">{lang === 'zh-tw' ? '等級說明來源類型。「已查閱」表示編輯曾查閱原文。' : lang === 'zh' ? '等级说明来源类型。已查阅表示编辑打开过原文。' : 'Grades indicate the type of source. A check mark means an editor consulted the source.'}
-       {!published && (lang === 'zh-tw' ? '內容仍須獨立審核。' : lang === 'zh' ? '内容仍须独立审核。' : ' Editorial approval is a separate step.')}</p>
+      <span class="folio">{({ zh: '资料索引', 'zh-tw': '資料索引', en: 'EVIDENCE', ja: '資料索引' })[lang]} / {archive.sources.length}</span>
+      <h1>{({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources & evidence', ja: '出典と根拠' })[lang]}</h1>
+      <p class="lead">{({ zh: '等级说明来源类型。已查阅表示编辑打开过原文。', 'zh-tw': '等級說明來源類型。「已查閱」表示編輯曾查閱原文。', en: 'Grades indicate the type of source. A check mark means an editor consulted the source.', ja: '区分は出典の種類を示します。「原文を参照済み」は編集者が元の資料を確認したことを示します。' })[lang]}
+       {!published && (({ zh: '内容仍须独立审核。', 'zh-tw': '內容仍須獨立審核。', en: ' Editorial approval is a separate step.', ja: '内容の承認には別途審査が必要です。' })[lang])}</p>
       <div class="legend">{Object.entries(grades).map(([key,label])=><span><b class="grade">{key}</b><strong>{archive.sources.filter(item=>item.grade===key).length}</strong><span class="grade-name">{label[lang]}</span></span>)}</div>
       <form class="source-filters interactive" role="search">
-        <input type="search" name="q" aria-label={lang === 'zh-tw' ? '查詢來源' : lang === 'zh' ? '查找来源' : 'Find a source'} placeholder={lang === 'zh-tw' ? '查詢來源或署名' : lang === 'zh' ? '查找来源或署名' : 'Find a source or author'}/>
-        <select aria-label={lang === 'zh-tw' ? '來源等級' : lang === 'zh' ? '来源等级' : 'Grade'} name="grade">
-          <option value="">{lang === 'zh-tw' ? '全部等級' : lang === 'zh' ? '全部等级' : 'All grades'}</option>
-          <option value="invalid" disabled hidden>{lang === 'zh-tw' ? '等級無效' : lang === 'zh' ? '等级无效' : 'Invalid grade'}</option>
+        <input type="search" name="q" aria-label={({ zh: '查找来源', 'zh-tw': '查詢來源', en: 'Find a source', ja: '出典を検索' })[lang]} placeholder={({ zh: '查找来源或署名', 'zh-tw': '查詢來源或署名', en: 'Find a source or author', ja: '出典名または著者名を検索' })[lang]}/>
+        <select aria-label={({ zh: '来源等级', 'zh-tw': '來源等級', en: 'Grade', ja: '出典の区分' })[lang]} name="grade">
+          <option value="">{({ zh: '全部等级', 'zh-tw': '全部等級', en: 'All grades', ja: 'すべての区分' })[lang]}</option>
+          <option value="invalid" disabled hidden>{({ zh: '等级无效', 'zh-tw': '等級無效', en: 'Invalid grade', ja: '無効な区分' })[lang]}</option>
           {Object.entries(grades).map(([key,label])=><option value={key}>{key} · {label[lang]}</option>)}
         </select>
-        <select aria-label={lang === 'zh-tw' ? '查閱狀態' : lang === 'zh' ? '查阅状态' : 'Review status'} name="state">
-          <option value="">{lang === 'zh-tw' ? '全部查閱狀態' : lang === 'zh' ? '全部查阅状态' : 'All states'}</option>
-          <option value="invalid" disabled hidden>{lang === 'zh-tw' ? '狀態無效' : lang === 'zh' ? '状态无效' : 'Invalid status'}</option>
-          <option value="checked">{lang === 'zh-tw' ? '已查閱' : lang === 'zh' ? '已查阅' : 'Consulted'}</option>
-          <option value="pending">{lang === 'zh-tw' ? '待複核' : lang === 'zh' ? '待复核' : 'Pending'}</option>
+        <select aria-label={({ zh: '查阅状态', 'zh-tw': '查閱狀態', en: 'Review status', ja: '参照状況' })[lang]} name="state">
+          <option value="">{({ zh: '全部查阅状态', 'zh-tw': '全部查閱狀態', en: 'All states', ja: 'すべての参照状況' })[lang]}</option>
+          <option value="invalid" disabled hidden>{({ zh: '状态无效', 'zh-tw': '狀態無效', en: 'Invalid status', ja: '無効な状況' })[lang]}</option>
+          <option value="checked">{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Consulted', ja: '参照済み' })[lang]}</option>
+          <option value="pending">{({ zh: '待复核', 'zh-tw': '待複核', en: 'Pending', ja: '要確認' })[lang]}</option>
         </select>
-        <button type="reset" class="outline">{lang === 'zh-tw' ? '清除' : lang === 'zh' ? '清空' : 'Reset'}</button>
+        <button type="reset" class="outline">{({ zh: '清空', 'zh-tw': '清除', en: 'Reset', ja: 'クリア' })[lang]}</button>
         <span aria-live="polite"></span>
       </form>
       <SourceList lang={lang} items={archive.sources}/>

@@ -31,7 +31,7 @@ export function prepareReview(root: string, state: Edition, name: string) {
   save(
     file,
     [
-      '# Review Simplified Chinese, Taiwan Traditional Chinese, English and every source. Edit only the review section.',
+      '# Review Simplified Chinese, Taiwan Traditional Chinese, English, Japanese and every source. Edit only the review section.',
       '# Set decision to approve or changes-requested. Supply editor, ISO reviewedAt and public reason.',
       '# Never put confidential notes here. The decision will enter Git.',
       stringify(content, { lineWidth: 0 }),
@@ -57,9 +57,9 @@ export function recordReview(root: string, state: Edition, name: string) {
 
 export function candidates(root: string, state: Edition, names: string[], reason: string): Action {
   const issues: string[] = [];
-  if (state.legacy) {
+  if (state.legacy || state.trilingual) {
     const missing = [...state.active.keys()].filter(name => !names.includes(name));
-    if (missing.length) issues.push('Migrate every active batch to three languages together. Missing: ' + missing.join(', '));
+    if (missing.length) issues.push('Migrate every active batch to four languages together. Missing: ' + missing.join(', '));
   }
   const list = new Map(batches(root).map(batch => [batch.name, batch]));
   const inspect = draftInspector(root, true);

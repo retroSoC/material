@@ -52,7 +52,7 @@ it('gives Blit a bounded, traceable bilingual shortlist', () => {
   }
 }, 30000);
 
-it('renders Taiwan digests only from a reviewed trilingual batch', () => {
+it('renders Taiwan and Japanese digests only from a reviewed batch', () => {
   const f = fixture();
   try {
     f.decide('tt01');
@@ -63,6 +63,9 @@ it('renders Taiwan digests only from a reviewed trilingual batch', () => {
     expect(digest).toContain('本機草稿，尚未發布');
     expect(digest).toContain('/zh-tw/news/tt01-on-mpw7/');
     expect(digest).toContain(selection.news[0].summary['zh-tw']);
+    const japanese=renderDigest(selection,'ja');
+    expect(japanese).toContain('/ja/news/tt01-on-mpw7/');
+    expect(japanese).toContain(selection.news[0].summary.ja);
     expect(digest).not.toContain('undefined');
     expect(renderDigest(selectEntries([entry], 1, 'blit', '2022-09-30'), 'zh-tw')).toContain('選題依據');
   } finally {

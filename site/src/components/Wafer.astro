@@ -6,7 +6,7 @@ const {lang, compact=false}=Astro.props as {lang:Language;compact?:boolean};
 ---
 <img class="wafer-art" src={large} srcset={small+' 768w, '+large+' 1536w'} sizes={compact?'(max-width:900px) 100vw, 400px':'90vw'}
   width="1536" height="1024" alt="" loading={compact?'lazy':'eager'}/>
-<small class="art-note">{lang === 'zh-tw' ? 'AI 概念圖' : lang === 'zh' ? 'AI 概念图' : 'AI illustration'}</small>
+<small class="art-note">{({ zh: 'AI 概念图', 'zh-tw': 'AI 概念圖', en: 'AI illustration', ja: 'AI によるイメージ図' })[lang]}</small>
 <style>
   .wafer-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
   .art-note { position:absolute; bottom:16px; right:16px; background:#19150fbd; color:white; padding:2px 7px; font-size:12px; border-radius:4px; }

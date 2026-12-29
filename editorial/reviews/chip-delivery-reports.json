@@ -1,17 +1,18 @@
 {
   "batch": "chip-delivery-reports",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "8904542683c81ad3612bf565d529640a4e52bea74d8b7d35648fc377ef461c76",
     "zh": "e678dd5a7d802697c95450d71947e1b6072944ae54bfcb7f0543725c8e0e6a36",
     "en": "20d97c909a1d55aea4fb52e40983414c6ec96def27ecb4a49ea06f3cbd1b7cdc",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "089852988898bd8cd3729eaf3cdc1d6f6735c726910976af6fc9f0819b95292e"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "089852988898bd8cd3729eaf3cdc1d6f6735c726910976af6fc9f0819b95292e",
+    "ja": "67328f927ced5fa4ebe8eed3500eac8eee6924ae21c2d747a18397bc00d40ff4"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:27.277Z",
+  "reviewedAt": "2026-12-29T08:38:04.502Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -361,5 +363,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，chip-delivery-reports 校样 74170d7d0f89，界面 508377640b39。核对本批次 13 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 56 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch. Proof 192d95b8ad68, UI eac44ecda7f5. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and prior text unchanged. Retained v105 source and identity checks for 56 sources."
 }

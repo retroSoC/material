@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { type DesignLink, archiveSchema, legacyArchiveSchema, languages, type Archive } from '../schemas/archive';
+import { type DesignLink, archiveSchema, legacyArchiveSchema, trilingualArchiveSchema, languages, type Archive } from '../schemas/archive';
 
 export const baseline = 'b68c07ee6dde988c7bd29c81e10c86cc0c44afa0';
 
@@ -10,8 +10,8 @@ function at(collection: string, index: number, field: string) {
   return `data/${collection}.yaml[${index}].${field}`;
 }
 
-export function validateArchive(input: unknown, legacy = false): Archive {
-  const result = (legacy ? legacyArchiveSchema : archiveSchema).safeParse(input);
+export function validateArchive(input: unknown, legacy = false, trilingual = false): Archive {
+  const result = (legacy ? legacyArchiveSchema : trilingual ? trilingualArchiveSchema : archiveSchema).safeParse(input);
   if (!result.success) {
     throw new Error(result.error.issues.map(({path, message}) => {
       const [collection, index, ...rest] = path;
@@ -98,7 +98,7 @@ export function validateArchive(input: unknown, legacy = false): Archive {
     const claims=new Set<string>();
     for(const [j,link] of (event.designLinks??[]).entries()){
       const path=at('events',i,'designLinks.'+j);
-      if(legacy || ids.has(link.id))errors.push(path+': expected a distinct design ID in a trilingual record');
+      if(legacy || ids.has(link.id))errors.push(path+': expected a distinct design ID in a multilingual record');
       const run=data.tapeouts.find(t=>t.id===link.run);
       if(!run || run.status==='host')errors.push(path+': expected a non-host shuttle');
       const project=data.entities.find(p=>p.id===link.project);
@@ -197,7 +197,7 @@ export function validateArchive(input: unknown, legacy = false): Archive {
     for (const item of row.progress ?? []) {
       const path = at('tapeouts', i, 'progress');
       if (item.sample && (!['returned','tested','shipped'].includes(item.stage) ||
-          !(legacy ? [item.note.zh,item.note.en] : languages.map(lang => item.note[lang])).every(note=>note.includes(item.sample!))))
+          !(legacy ? [item.note.zh,item.note.en] : (trilingual ? languages.filter(l=>l!=='ja') : languages).map(lang => item.note[lang])).every(note=>note.includes(item.sample!))))
         errors.push(path+': identify the same sample in all languages');
       if (!row.sources.includes(item.source)) errors.push(path + ': missing stage evidence');
       if (stages.has('cancelled')) errors.push(path + ': no stage may follow cancellation');

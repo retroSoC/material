@@ -1,0 +1,3 @@
+Digital Equipment CorporationのPaul Wassonは、Verilogで記述した回路とCで書かれたAlphaプロセッサのモデルを一緒に動かす必要があった。1994年に、回路記述をCのコードに変換する方法を考案した。
+
+プロジェクトの資料では公開までの経緯を2つの節目に分けている。1998年にDigitalがソースコードの公開に同意し、2001年にWilson SnyderがSystemCモードを追加してVerilator2の名称でパッケージを一般公開した。

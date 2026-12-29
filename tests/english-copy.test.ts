@@ -8,7 +8,7 @@ test('both English TT02 prompts keep the two counts tied to their respective evi
   const data = loadArchive();
   const articles = readWiki(data);
   const wiki = Object.fromEntries(data.entities.map(({ id }) => [id, {
-    zh: articles[id + '/zh.md'], 'zh-tw': articles[id + '/zh-tw.md'], en: articles[id + '/en.md'],
+    zh: articles[id + '/zh.md'], 'zh-tw': articles[id + '/zh-tw.md'], en: articles[id + '/en.md'], ja: articles[id + '/ja.md'],
   }]));
   const db = knowledge({ ...data, wiki, versions: {}, revision: 1, updatedAt: '2026-01-01T00:00:00Z' });
   const index = makeIndex(db);

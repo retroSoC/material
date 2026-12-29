@@ -6,7 +6,7 @@ import {profilesFor} from '../site/src/lib/profiles';
 import {relations,queries} from '../site/src/lib/relations';
 import {evidenceIndex} from '../site/src/lib/evidence';
 import {subjectIndex} from '../site/src/lib/subjects';
-import {archiveSchema} from '../schemas/archive';
+import {archiveSchema,trilingualArchiveSchema,languages} from '../schemas/archive';
 
 test('the v82 reference set and the new material stay independently auditable',()=>{
   const base=replay(history('.').slice(0,82)).data;
@@ -43,11 +43,13 @@ test('the v82 reference set and the new material stay independently auditable',(
   expect(sample.progress).toContainEqual(expect.objectContaining({stage:'returned',source:'uoft-simproc',sample:'SimProc'}));
   const corrupted=structuredClone(sample);
   corrupted.progress![1].sample='tinyCGRA';
-  expect(()=>validateArchive({...data,tapeouts:data.tapeouts.map(t=>t.id===sample.id?corrupted:t)})).toThrow(/same sample/);
-  expect(archiveSchema.safeParse(data).success).toBe(true);
+  expect(()=>validateArchive({...data,tapeouts:data.tapeouts.map(t=>t.id===sample.id?corrupted:t)},false,true)).toThrow(/same sample/);
+  expect(trilingualArchiveSchema.safeParse(data).success).toBe(true);
+  expect(archiveSchema.safeParse(data).success).toBe(false);
+  expect(archiveSchema.safeParse(loadArchive()).success).toBe(true);
   const broken=structuredClone(data);
   broken.entities.find(e=>e.id==='retrosoc')!.disclosure!.repository!.revision='a'.repeat(40);
-  expect(()=>validateArchive(broken)).toThrow(/repository evidence/);
+  expect(()=>validateArchive(broken,false,true)).toThrow(/repository evidence/);
   const partial={...data,sources:data.sources.filter(s=>s.id!=='retrosoc-files-p8')};
   expect(profilesFor(partial,config).byEntity.has('retrosoc')).toBe(false);
   expect(()=>profilesFor(partial,config,true)).toThrow();
@@ -70,7 +72,7 @@ test('all current same-version technical intersections agree between the graph a
         edges.some(l=>l.version===v&&l.target===t))).map(v=>e.id+'/'+v);
     }).sort();
     expect(index.matching(terms).map(c=>c.event.id+'/'+c.version).sort()).toEqual(direct);
-    for(const lang of ['zh','en'] as const)
+    for(const lang of languages)
       expect(service.findCases(terms,lang).map(c=>c.eventId+'/'+c.version).sort()).toEqual(direct);
   }
 },30000);

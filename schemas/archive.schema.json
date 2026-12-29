@@ -678,12 +678,16 @@
         },
         "zh-tw": {
           "$ref": "#/$defs/__schema2"
+        },
+        "ja": {
+          "$ref": "#/$defs/__schema2"
         }
       },
       "required": [
         "zh",
         "en",
-        "zh-tw"
+        "zh-tw",
+        "ja"
       ],
       "additionalProperties": false
     },

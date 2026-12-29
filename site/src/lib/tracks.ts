@@ -103,12 +103,12 @@ export function setupTracks(form: HTMLFormElement, rows: FilterRow[], change: ()
         button.disabled = !count;
         button.dataset.level = String(!count ? 0 : count < 4 ? 1 : count < 10 ? 2 : count < 20 ? 3 : count < 40 ? 4 : 5);
         button.setAttribute('aria-pressed', String(value === year.value && key === topic.value));
-        button.setAttribute('aria-label', name + ' · ' + value + ' · ' + count + (zh ? (lang === 'zh-tw' ? ' 個事件' : ' 个事件') : count===1?' event':' events'));
+        button.setAttribute('aria-label', name + ' · ' + value + ' · ' + count + (lang === 'ja' ? '件' : zh ? (lang === 'zh-tw' ? ' 個事件' : ' 个事件') : count===1?' event':' events'));
       }
     }
     const count = rows.filter(row => matches(row, params)).length;
     jump.hidden = !count;
-    jump.textContent = zh ? (lang === 'zh-tw' ? '檢視 ' : '查看 ')+count+(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓') : 'View '+count+(count === 1 ? ' event ↓' : ' events ↓');
+    jump.textContent = lang === 'ja' ? count+'件の出来事を見る ↓' : zh ? (lang === 'zh-tw' ? '檢視 ' : '查看 ')+count+(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓') : 'View '+count+(count === 1 ? ' event ↓' : ' events ↓');
     if (opening && year.value) {
       const header = viewport.querySelector<HTMLElement>('button[data-column][aria-pressed=true]');
       if (header) viewport.scrollLeft = header.getBoundingClientRect().left - viewport.getBoundingClientRect().left - lines[0].cells[0].offsetWidth;

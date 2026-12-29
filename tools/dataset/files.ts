@@ -1,13 +1,13 @@
 import {projectRows} from '../../site/src/lib/project-index';
 import {packQuestions} from '../../site/src/lib/question-snapshot';
 import { eventRegions, locationRows, placeIndex } from '../../site/src/lib/places';
-import { bilingualContent, datasetFormat, legacyLanguages } from '../../site/src/lib/record-keys';
+import { bilingualContent, trilingualContent, datasetFormat, editionLanguages } from '../../site/src/lib/record-keys';
 import { subjectRows } from '../../site/src/lib/subject-file';
 import { kitIndex, profilesFor } from '../../site/src/lib/profiles';
 import { relations } from '../../site/src/lib/relations';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { languages, type Archive } from '../../schemas/archive';
+import { type Archive } from '../../schemas/archive';
 import { digest, groups, slug } from '../editorial/batch';
 import { stamps, write } from '../editorial/distribution';
 import type { Entry } from '../editorial/history';
@@ -21,17 +21,17 @@ export const fingerprint = (bytes: string | Buffer) => ({
 type FileInfo = ReturnType<typeof fingerprint>;
 export const bucketPath = (key: Key) => 'catalog/' + digest(key)[0] + '.json';
 
-function pages(base: string, group: Group, id: string, legacy: boolean) {
+function pages(base: string, group: Group, id: string, locales: readonly string[]) {
   const path = {
     entities: 'wiki/' + id, events: 'events/' + id, news: 'news/' + id,
     tapeouts: 'tapeouts/' + id, sources: 'sources', geography: 'atlas', metrics: 'statistics',
   }[group];
-  return Object.fromEntries((legacy ? legacyLanguages : languages).map((lang) => [lang, base + '/' + lang + '/' + path + '/']));
+  return Object.fromEntries(locales.map((lang) => [lang, base + '/' + lang + '/' + path + '/']));
 }
 
 export function configurationRows(edition: Replay['edition'], profiles: string | null) {
   const kits = kitIndex(edition.data, profiles);
-  return edition.legacy ? bilingualContent(kits) : kits;
+  return edition.legacy ? bilingualContent(kits) : edition.trilingual ? trilingualContent(kits) : kits;
 }
 
 export function eventIndexes(data: Archive) {
@@ -57,7 +57,8 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   if (!report) return;
   const { revision, counts, total, contentHash, changes } = report;
   const { data, wiki, legacy } = edition;
-  const languageInfo = legacy ? {} : { format: datasetFormat, languages };
+  const locales = editionLanguages(edition);
+  const languageInfo = legacy ? {} : { format: edition.trilingual ? 'trilingual' : datasetFormat, languages: locales };
   const versions = stamps(edition, log);
   const prefix = 'editions/' + revision + '/';
   const header = { schemaVersion, revision };
@@ -90,7 +91,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
       buckets.get(bucket)![key] = save('records/' + key + '.json', {
         group, record: row, batch: versions.get(row.id),
         ...current.get(key), ...(group === 'entities' ? { wiki: wiki[row.id] } : {}),
-        sourceIds: sourceIds(row), pages: pages(base, group, row.id, legacy),
+        sourceIds: sourceIds(row), pages: pages(base, group, row.id, locales),
       });
     }
   }

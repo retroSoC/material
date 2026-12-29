@@ -10,9 +10,9 @@ import { materialize } from './output';
 
 const usage = `pnpm editorial <command>
   status | validate | history
-  translate <record-id> <target zh|zh-tw|en>    prepare a translation packet
-  apply <record-id> <target zh|zh-tw|en>        apply only the translated text
-  review <batch>                                prepare a trilingual review form
+  translate <record-id> <target zh|zh-tw|en|ja>    prepare a translation packet
+  apply <record-id> <target zh|zh-tw|en|ja>        apply only the translated text
+  review <batch>                                prepare a four-language review form
   decide <batch>                         record the editor's completed form
   publish <batch...> --reason <public change note>
   withdraw <record-id> --editor <name> --reason <public change note>
@@ -59,10 +59,10 @@ async function run([cmd = 'status', ...args]: string[]) {
     const rows = batchStatuses(root, state, list);
     console.table(rows);
     console.log('Active public batches:', state.active.size, '· Revision:', state.last?.sequence ?? 0);
-    if (state.legacy)
-      console.log('The active history is bilingual. Review and publish all active batches together before serving a trilingual edition.');
+    if (state.legacy || state.trilingual)
+      console.log('The active history needs a language migration. Review and publish all active batches together before serving a four-language edition.');
     if (cmd === 'validate' && rows.some((r) => r.status === 'incomplete'))
-      throw new Error('Invalid batch reference or trilingual input');
+      throw new Error('Invalid batch reference or four-language input');
     return;
   }
   if ((cmd === 'translate' || cmd === 'apply') && args.length === 2) {
@@ -70,7 +70,7 @@ async function run([cmd = 'status', ...args]: string[]) {
     if (cmd === 'translate') console.log(translation(root, args[0], lang));
     else {
       applyTranslation(root, args[0], lang);
-      console.log('Draft updated. Review all three languages before publication.');
+      console.log('Draft updated. Review all four languages before publication.');
     }
     return;
   }

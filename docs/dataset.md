@@ -1,20 +1,20 @@
 # 版本化数据集与静态查询 · Versioned data and static queries
 
-## 三语迁移 · Three-language migration
+## 四语迁移 · Four-language migration
 
-三语版沿用 `api/v1/`、`schemaVersion: 1` 和既有 ID。站点 `manifest.json`、API 的 `editions.json` 及 `editions/{revision}/manifest.json` 均声明以下字段。此处只列语言信息。
+四语版沿用 `api/v1/`、`schemaVersion: 1` 和既有 ID。站点 `manifest.json`、API 的 `editions.json` 及 `editions/{revision}/manifest.json` 均声明以下字段。此处只列语言信息。
 
 ```json
-{ "format": "trilingual", "languages": ["zh", "zh-tw", "en"] }
+{ "format": "quadrilingual", "languages": ["zh", "zh-tw", "en", "ja"] }
 ```
 
-应用升级时，先让读取器识别格式和完整语言列表，再更换数据。两个 API 清单必须一致。切换格式后应清除旧分片、索引及快照，按新清单重新读取。只有第 1–97 版的历史双语包可同时省略两个声明。新版缺字段、语言混用、摘要不符或语言次序错误时停止读取。历史包没有繁中译文，不能向其请求 `zh-tw`。
+应用升级时，先让读取器识别格式和完整语言列表，再更换数据。两个 API 清单必须一致。切换格式后应清除旧分片、索引及快照，按新清单重新读取。只有第 1–97 版的历史双语包可同时省略两个声明。新版缺字段、语言混用、摘要不符或语言次序错误时停止读取。双语包不提供 `zh-tw` 或 `ja`。v98–v105 必须标明 `trilingual`，按 `zh`、`zh-tw`、`en` 的顺序声明语言，不能请求 `ja`。严格三语客户端应在四语首发前升级。
 
-The paths, IDs and schema version stay stable. Read both API markers before opening a package. Upgrade strict field lists first, then replace the entire local cache on a format change. Only historical editions 1–97 may omit both declarations. Reject partial declarations, inconsistent languages or missing translations. The checked [Blit client](blit-example.mjs) reads either format.
+The paths, IDs and schema version stay stable. Read both API markers before opening a package. Upgrade strict field lists first, then replace the entire local cache on a format change. Only historical editions 1–97 may omit both declarations. Reject partial declarations, inconsistent languages or missing translations. The checked [Blit client](blit-example.mjs) checks all three historical formats and rejects mixed editions.
 
-第一次从双语迁移到三语时，记录与整包的 `contentHash` 包含繁中译文。`changes.modified` 只按迁移前已存在的字段比较，新增译文不会单独触发更正。后续三语版本的任一译文变化均参与比较。关注规则和已读状态沿用原存储，实际更正及撤回继续提示。
+三语迁移增加繁中，四语迁移再增加日文。记录与整包的 `contentHash` 包含全部译文。`changes.modified` 只按迁移前已存在的字段比较，新增译文不会单独触发更正。后续四语版本的任一译文变化均参与比较。关注规则和已读状态沿用原存储，实际更正及撤回继续提示。
 
-Full content hashes include every translation. At the first transition, the change list compares the fields present in the previous edition. Adding Traditional Chinese alone creates no correction alert. Later translation edits count as changes. Existing follows and read state carry forward, including real corrections and withdrawals.
+Full content hashes include every translation. At the first transition, the change list compares the fields present in the previous edition. Adding Traditional Chinese or Japanese alone at the respective migration creates no correction alert. Later translation edits count as changes. Existing follows and read state carry forward, including real corrections and withdrawals.
 
 ## 本地复现 · Local reproduction
 
@@ -68,7 +68,7 @@ The manifest covers the compact relation index. Each case has one subject, event
 
 ## 字段与来源 · Contract and evidence
 
-[档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。三语版的本地化文本和百科正文均使用非空 `{zh,"zh-tw",en}`。稳定 ID 在全库唯一。
+[档案字段定义及取值范围](../schemas/archive.schema.json)由 [archive.ts](../schemas/archive.ts) 生成。每个 `record` 直接使用对应组的严格类型，缺失的可选字段省略。日期精度保留年、月或日。四语版的本地化文本和百科正文均使用非空 `{zh,"zh-tw",en,ja}`。稳定 ID 在全库唯一。
 
 | 组 / Group | 字段及语义 / Fields |
 | --- | --- |

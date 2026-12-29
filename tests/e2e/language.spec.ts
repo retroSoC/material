@@ -22,7 +22,7 @@ test.describe('English browser preference', () => {
 
 test('the entry follows browser order, preserves the URL suffix and does not trap Back', async ({ page, baseURL }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'languages', { value: ['ja', 'zh-TW', 'en'] });
+    Object.defineProperty(navigator, 'languages', { value: ['fr', 'zh-TW', 'ja', 'en'] });
   });
   await page.goto('en/wiki/tiny-tapeout/');
   const visits: string[] = [];
@@ -143,11 +143,13 @@ test('one native language menu supports keyboard, outside dismissal and all peer
   await expect(options).toBeHidden();
   await toggle.press('Enter');
   await expect(options.locator('[aria-current]')).toHaveText('English');
-  await expect(options.locator('a.language')).toHaveText(['简体中文', '繁體中文']);
+  await expect(options.locator('a.language')).toHaveText(['简体中文', '繁體中文', '日本語']);
   await page.keyboard.press('ArrowDown');
   await expect(languageLink(page, 'zh')).toBeFocused();
   await page.keyboard.press('ArrowDown');
   await expect(languageLink(page, 'zh-tw')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(languageLink(page, 'ja')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(options).toBeHidden();
   await expect(toggle).toBeFocused();
@@ -157,7 +159,7 @@ test('one native language menu supports keyboard, outside dismissal and all peer
   await page.locator('.mast').click({ position: { x: 3, y: 5 } });
   await expect(options).toBeHidden();
   expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
-  for (const lang of ['zh-tw','zh','en','zh','zh-tw','en'] as const) {
+  for (const lang of ['zh-tw','zh','en','zh','zh-tw','en','ja','zh','ja','zh-tw','ja','en'] as const) {
     await switchLanguage(page, lang);
     await expect(page).toHaveURL(baseURL + lang + '/sources/?grade=S&state=checked#tt01-report');
     await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
@@ -166,10 +168,10 @@ test('one native language menu supports keyboard, outside dismissal and all peer
   }
 });
 
-test('both peers retain malformed filters and editable URL state', async ({ page, baseURL }) => {
+test('all three peers retain malformed filters and editable URL state', async ({ page, baseURL }) => {
   const suffix = '?grade=S&grade=C&state=unknown#tt01-report';
   await page.goto('zh/sources/' + suffix);
-  for (const lang of ['zh-tw', 'en'] as const) {
+  for (const lang of ['zh-tw', 'en', 'ja'] as const) {
     await expect(languageLink(page, lang)).toHaveAttribute('href', baseURL + lang + '/sources/' + suffix);
   }
   await switchLanguage(page, 'zh-tw');
@@ -179,4 +181,44 @@ test('both peers retain malformed filters and editable URL state', async ({ page
   await switchLanguage(page, 'en');
   await expect(page.locator('.source-filters [aria-invalid=true]')).toHaveCount(1);
   await expect(page.locator('.sources li:visible')).toHaveCount(0);
+});
+
+test('Japanese browser order, explicit links, recovery and saved choices agree', async ({ page, baseURL }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { value: location.search.includes('ref=home') ? ['fr', 'ja-JP', 'zh-TW', 'en'] : ['en-US'] });
+  });
+  await page.goto('./?ref=home#main', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(baseURL + 'ja/?ref=home#main');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('.language-name')).toHaveText('日本語');
+  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+
+  await page.goto('zh-tw/wiki/tiny-tapeout/');
+  await expect(page).toHaveURL(baseURL + 'zh-tw/wiki/tiny-tapeout/');
+  await switchLanguage(page, 'ja');
+  await expect(page).toHaveURL(baseURL + 'ja/wiki/tiny-tapeout/');
+  await expect(page.locator('a.language')).toHaveCount(3);
+  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe('ja');
+
+  expect((await page.goto('ja/unknown/en/'))?.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('[data-copy=ja]').first()).toBeVisible();
+  await expect(page.locator('[data-copy]:not([data-copy=ja]):visible')).toHaveCount(0);
+  await page.goto('en/');
+  await expect(page).toHaveURL(baseURL + 'en/');
+  await page.goto('./', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(baseURL + 'ja/');
+});
+
+test('Japanese quick search accepts half-width katakana and keeps Japanese routes', async ({ page }) => {
+  await page.goto('ja/');
+  await page.locator('.launch-search').click();
+  const query = page.locator('#lookup-query');
+  for (const text of ['テープアウト', 'てーぷあうと', 'ﾃｰﾌﾟｱｳﾄ']) {
+    await query.fill(text);
+    await expect(page.locator('#lookup li a').first()).toHaveAttribute('href', /^.*\/ja\//);
+    await expect(page.locator('#lookup li a:not([href*="/ja/"])')).toHaveCount(0);
+  }
+  await query.fill('YQH');
+  await expect(page.locator('#lookup a[href$="/ja/wiki/xiangshan/"]')).toHaveCount(1);
 });

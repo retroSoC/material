@@ -36,11 +36,11 @@ it('keeps the A cohort, project-level stages, dates and quantities independent o
   const log=history('.');
   const before=replay(log.slice(0,103)).data;
   // Check the Phase 11 evidence expansion against the two signed editions.
-  // Later English revisions must preserve every other field, including both Chinese texts.
+  // English revisions and the Japanese migration preserve every other field, including both Chinese texts.
   const expanded=replay(log.slice(0,104)).data;
   const expandedRuns=new Map(expanded.tapeouts.map(t=>[t.id,t]));
   const facts=(value:unknown)=>JSON.parse(JSON.stringify(value,function(key,entry){
-    return key==='en' && Object.hasOwn(this,'zh') && Object.hasOwn(this,'zh-tw') ? undefined : entry;
+    return (key==='en' || key==='ja') && Object.hasOwn(this,'zh') && Object.hasOwn(this,'zh-tw') ? undefined : entry;
   }));
   const current=designIndex(data);
   for(const row of designIndex(expanded).rows){
@@ -49,6 +49,8 @@ it('keeps the A cohort, project-level stages, dates and quantities independent o
     for(const link of links){
       expect(link.name.en.trim()).not.toBe('');
       expect(link.note.en.trim()).not.toBe('');
+      expect(link.name.ja.trim()).not.toBe('');
+      expect(link.note.ja.trim()).not.toBe('');
     }
   }
   for(const run of expanded.tapeouts)expect(facts(runs.get(run.id)),run.id).toEqual(facts(run));

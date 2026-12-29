@@ -7,7 +7,7 @@ import { batchStatus, candidates, prepareReview } from '../tools/editorial/revie
 import { applyTranslation, translation } from '../tools/editorial/translation';
 import { fixture } from './editorial-fixture';
 
-it('replays the exact historical chain and requires one complete first trilingual release', () => {
+it('replays the exact historical chain and requires an atomic upgrade even when skipping over the trilingual era', () => {
   const f = fixture({ withHistory: true });
   try {
     const log = history(f.root).slice(0, 97);
@@ -21,7 +21,7 @@ it('replays the exact historical chain and requires one complete first trilingua
 
     const names = f.decideAll(before);
     expect(() => candidates(f.root, before, ['tt01'], 'Partial migration')).toThrow('every active batch');
-    const change = candidates(f.root, before, names, 'Isolated trilingual rehearsal');
+    const change = candidates(f.root, before, names, 'Isolated migration rehearsal');
     const current = replay([...log, issue(before.last, change)]);
     expect(current.legacy).toBe(false);
     expect(current.wiki['tiny-tapeout']['zh-tw']).toContain('晶片');

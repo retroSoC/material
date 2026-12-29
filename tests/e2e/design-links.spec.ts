@@ -10,7 +10,7 @@ for(const [i,lang] of languages.entries()){
     await expect(view.locator('summary').first()).toContainText('05c3ee5be9');
     await view.locator('[data-design-run]').press('Enter');
     await expect(page).toHaveURL(/tapeouts\/ttgf0p2\/#design-ttgf0p2-039-tinyqv$/);
-    await switchLanguage(page,languages[(i+1)%3]);
+    await switchLanguage(page,languages[(i+1)%languages.length]);
     await expect(page).toHaveURL(/#design-ttgf0p2-039-tinyqv$/);
     await view.locator('[data-design-event]').click();
     await expect(page).toHaveURL(/events\/tinyqv-gf02\/#design-ttgf0p2-039-tinyqv$/);

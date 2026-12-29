@@ -2,6 +2,8 @@
 
 [数据契约 / Data contract](dataset.md) · [MCP 工具 / MCP tools](knowledge.md) · [编辑审核 / Editorial review](editorial.md) · [署名与使用 / Credits](credits.md)
 
+工程协作统一使用英文。PR 审查、自动合并前置条件及分支清理见[交付规范](delivery.md)。四语切换和客户端升级见[日文与四语发布说明](japanese.md)。
+
 ## 1　准备可重现的环境 · Reproduce a release
 
 从干净的工作区进入仓库根目录。使用 .node-version 和 package.json 中锁定的 Node 与 pnpm 版本。首次运行需要 Playwright Chromium。下列 PowerShell 命令安装锁定依赖，验证已签核的公开页面并生成可信文件清单。不会部署网站。
@@ -43,7 +45,7 @@ node docs/blit-example.mjs --online $pin
 
 The v63→64 delta has three records for one story. The v64→65 and v65→66 deltas have no fact changes. Compare IDs and content hashes, not batch timestamps. A missed revision requires a verified full snapshot. Keep replay reports private.
 
-运行 `pnpm dataset relations` 导出当前同版关系与流片索引。下面的例子复查 2024 年 6 月的 Blit 选题。两种语言通过同一个事件 ID 追到 Basilisk 论文。工具共同出现的资料不计入交集。
+运行 `pnpm dataset relations` 导出当前同版关系与流片索引。下面的例子复查 2024 年 6 月的 Blit 选题。各语言版本通过同一个事件 ID 追到 Basilisk 论文。工具共同出现的资料不计入交集。
 
 Use the current edition for a retrospective June 2024 Blit brief. The example verifies the manifest and traces the Basilisk milestone to a version-specific tool chain and its paper.
 
@@ -81,13 +83,13 @@ Open Feeds & downloads. A project and topic must match the same event. Reports a
 
 ## 5　纠错与移交 · Submit and review a correction
 
-在新闻、事件、百科或流片详情的原始出处下展开“建议更正”。页面版本与当前发布版本不同时，先刷新并核对原文。选原出处、填写建议和公开 HTTPS 证据链接。生成的草稿含双语标签，建议保留读者原文。复制后由读者自己粘贴并提交到 GitHub。公开提交前去掉私密信息。页面不会发送内容，也不会代替编辑签核。
+在新闻、事件、百科或流片详情的原始出处下展开“建议更正”。页面版本与当前发布版本不同时，先刷新并核对原文。选原出处、填写建议和公开 HTTPS 证据链接。提交到 GitHub 的 Issue 标题、正文和标签使用英文。引用读者原文、原始链接和必要复现文本时附英文说明。复制后由读者自己粘贴并提交到 GitHub。公开提交前去掉私密信息。页面不会发送内容，也不会代替编辑签核。
 
-On a detail page select Suggest a correction. Refresh an outdated page and review the current record before drafting. Pick the original source and supply a proposed change and a public HTTPS link. The bilingual form preserves the contributor's wording. Nothing is posted automatically. Review the draft for private information before choosing to paste it into a public issue.
+On a detail page select Suggest a correction. Refresh an outdated page and review the current record before drafting. Pick the original source and supply a proposed change and a public HTTPS link. Use English for issue titles, labels and explanations. Keep the original wording as a quotation where needed. Nothing is posted automatically. Review the draft for private information before choosing to paste it into a public issue.
 
-编辑只将每份草稿末尾的单行 JSON 放入本地文件，一行一份。以下命令读取标准输入、核对当前版本和原出处，不请求新链接、不修改档案。重复识别范围为本次输入。先检查同类旧反馈，再核对作者、原始材料和双语变动，通过编辑流程重新签核。对有害或错误信息可先撤回，再处理更正。
+编辑只将每份草稿末尾的单行 JSON 放入本地文件，一行一份。以下命令读取标准输入、核对当前版本和原出处，不请求新链接、不修改档案。重复识别范围为本次输入。先检查同类旧反馈，再核对作者、原始材料和四语变动，通过编辑流程重新签核。对有害或错误信息可先撤回，再处理更正。
 
-Editors can copy the last JSON line of each draft into a local file, one per line. The command never visits proposed URLs or writes to the archive. Deduplication applies within that input. Check earlier issues separately, review provenance, update both languages, and use the normal approval process before any publication.
+Editors can copy the last JSON line of each draft into a local file, one per line. The command never visits proposed URLs or writes to the archive. Deduplication applies within that input. Check earlier issues separately, review provenance, update all four languages, and use the normal approval process before any publication.
 
 ```powershell
 Get-Content .cache/corrections.jsonl -Encoding utf8 | pnpm --silent corrections
@@ -116,9 +118,9 @@ Cite the record ID, edition, author, original URL and consultation date. Check t
 
 ## 版本化工艺查询 · Versioned process queries
 
-[工艺与证据](phase7-evidence.md)说明 `editions/{revision}/kits.json` 的证据边界。按同版清单校验此文件，结合该版归档中的来源 ID 查询。人物与机构在事件中的贡献见可选字段 `events[].contributions[]`，其中 `actor` 为参与者 ID，`role` 为中英文说明，`source` 为事件引用的来源。
+[工艺与证据](phase7-evidence.md)说明 `editions/{revision}/kits.json` 的证据边界。按同版清单校验此文件，结合该版归档中的来源 ID 查询。人物与机构在事件中的贡献见可选字段 `events[].contributions[]`，其中 `actor` 为参与者 ID，`role` 为四语说明，`source` 为事件引用的来源。
 
-Check the [configuration guide](phase7-evidence.md) before using `find_kits`. Match the file against the edition manifest and resolve citations only in that snapshot. Each optional event contribution names its actor, bilingual role and a source listed on the same event.
+Check the [configuration guide](phase7-evidence.md) before using `find_kits`. Match the file against the edition manifest and resolve citations only in that snapshot. Each optional event contribution names its actor, role in four languages and a source listed on the same event.
 
 v80 起，严格拒绝未知字段的 v1 读取器需要同步 [Archive Schema](../schemas/archive.schema.json)。旧版事件没有贡献字段，不得从相邻条目推断贡献角色。
 
@@ -145,7 +147,7 @@ The optional progress field `sample` narrows a stage to a named sample. Keep the
 
 ## 项目比较、证据和关注 · Project evidence · v102
 
-在百科或全景选择 2–3 个项目，可切换三种语言、复制链接、进入证据页再返回。使用 `?compareProjects=opentitan,tropic01,tinyqv#project-compare` 复现。技术层只说明列出的模块和版本。代码提交、硅片进展和主体事件关联的批次分别核对。项目名相近时用稳定 ID。无效或重复的选择需由读者修正。
+在百科或全景选择 2–3 个项目，可切换四种语言、复制链接、进入证据页再返回。使用 `?compareProjects=opentitan,tropic01,tinyqv#project-compare` 复现。技术层只说明列出的模块和版本。代码提交、硅片进展和主体事件关联的批次分别核对。项目名相近时用稳定 ID。无效或重复的选择需由读者修正。
 
 在「專案全景」或百科選擇兩至三個專案，查看各技術層和原始資料。「資料未說明」表示證據不足，「不適用」須有明確的範圍依據。點選「追蹤這些專案」可預覽清單，確認新增後才會儲存在目前的瀏覽器。
 
@@ -154,7 +156,7 @@ Select two or three projects in Wiki or Landscape, then check the scope and sour
 | 入口 | 示例 |
 | --- | --- |
 | 项目比较 | `landscape/?compareProjects=opentitan,tropic01#project-compare` |
-| 三语问答 | 哪些项目只有部分 RTL 开放？ ／ 哪些專案只有部分 RTL 開放？ ／ Which projects have partially open RTL? |
+| 四语问答 | 哪些项目只有部分 RTL 开放？ ／ 哪些專案只有部分 RTL 開放？ ／ Which projects have partially open RTL? ／ RTL の一部だけを公開しているプロジェクトは？ |
 | 条件交集 | `projects layer=gds access=open role=analog` |
 | 关注预览 | `resources/?layer=rtl&access=partial#following` |
 

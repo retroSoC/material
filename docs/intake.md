@@ -1,6 +1,6 @@
 # 新闻采集试点 · Local news intake
 
-本文记录四源试点。当前已扩至十个登记入口，后续流程见[双语采编与内容 PR](intake-editorial.md)和[运营与恢复手册](intake-operations.md)。
+本文记录四源试点。当前已扩至十个登记入口，后续流程见[四语采编与内容 PR](intake-editorial.md)和[运营与恢复手册](intake-operations.md)。
 
 本地命令从[四个发布方](../editorial/feeds.yaml)发现线索，以已签核历史和原始素材索引作为比对基准。采集、候选报告和校样均与站点构建隔离。运行这些命令不会修改 data/、content/、editorial/history/ 或发布网站。
 
@@ -38,7 +38,7 @@ pnpm intake replay --fixture local --twice
 
 报告中的 known-source 表示与公开出处匹配，historical-source 仅命中历史素材，possible-event 是待核的有关事件，unmatched 是暂未匹配，revision 表示原始材料有新版本。网址相同不能证明正文未改，关联相同批次也不能将计划、提交和回片合并。
 
-## 双语校样
+## 四语校样
 
 ```sh
 pnpm intake template --batch pilot-002
@@ -46,7 +46,7 @@ pnpm intake propose --batch pilot-002 --dry-run
 pnpm intake propose --batch pilot-002
 ```
 
-先生成 `.intake/pilot-002.yaml`，在两次命令之间对照队列与原文，删去暂不处理的组，完成每组 title、summary 和 review 的 zh/en 文字。模板最多十组，不覆盖已有文件。可从队列 JSON 选择其他 group 和 version。两种语言、证据、日期、单位、术语和不确定性需一起核验。新稿默认待审，来源或基准变动后需重新比较。校样写入 `.intake/pilot-002.proof.md`，去重报告位于 `.intake/report.md`。
+先生成 `.intake/pilot-002.yaml`，在两次命令之间对照队列与原文，删去暂不处理的组，完成每组 title、summary 和 review 的 zh/zh-tw/en/ja 文字。模板最多十组，不覆盖已有文件。可从队列 JSON 选择其他 group 和 version。四种语言、证据、日期、单位、术语和不确定性需一起核验。新稿默认待审，来源或基准变动后需重新比较。校样写入 `.intake/pilot-002.proof.md`，去重报告位于 `.intake/report.md`。
 
 ## 试点验收 · v63
 

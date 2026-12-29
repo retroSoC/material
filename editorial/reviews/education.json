@@ -1,17 +1,18 @@
 {
   "batch": "education",
-  "base": 103,
+  "base": 105,
   "versions": {
     "facts": "e6c5040d64b8af71578a62e0beaa8ad4d8e33e92104f8c18b2c9a0cb9a81922e",
     "zh": "653e259991652f184f1f30f3345aca15bb52fdd7d05d9512446f92410b076493",
     "en": "0f30b266aa2c74666148408318f86c97b14b4b6d9a4ebab6a0841795dabab7e2",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "b8a4bfeb3623b4e90e1415c079629fe0b2c990169a38abee1d56bc42e02d882b"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "b8a4bfeb3623b4e90e1415c079629fe0b2c990169a38abee1d56bc42e02d882b",
+    "ja": "dd42e43ff9f88472698c517dbb9e0c5be55d35a74d54a3d3c866a384c6493d20"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.472Z",
+  "reviewedAt": "2026-12-29T08:37:24.014Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -55,5 +57,5 @@
       "identityEvidence": "https://x.com/openecos"
     }
   ],
-  "reason": "经维护者授权复核英文修订，education 校样 1248aac562a3，界面 508377640b39。核对本批次 9 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 5 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for education. Proof d5439cbf1999, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 5 sources."
 }

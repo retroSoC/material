@@ -16,6 +16,6 @@ const pin = api ? {
 };
 const service = createTools(library(api ?? join(root, 'api/v1'), pin));
 if (name === 'mcp') await service.server.connect(new StdioServerTransport());
-else console.log(JSON.stringify(service.call(name, json === 'zh' || json === 'zh-tw' || json === 'en' ?
+else console.log(JSON.stringify(service.call(name, json === 'zh' || json === 'zh-tw' || json === 'en' || json === 'ja' ?
   { lang: json, [name === 'ask' ? 'question' : name === 'search' ? 'query' : 'id']: text.join(' ') } :
   JSON.parse(json === '-' ? readFileSync(0, 'utf8') : json ?? '{}')), null, 2));

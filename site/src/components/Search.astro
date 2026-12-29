@@ -6,34 +6,34 @@ import Ask from './Ask.astro';
 import Icon from './Icon';
 const {lang}=Astro.props as {lang:Language};
 ---
-<button type="button" class="launch-search" aria-label={lang === 'zh-tw' ? '搜尋全站或提問' : lang === 'zh' ? '搜索全站或提问' : 'Search archive or ask a question'} aria-haspopup="dialog" aria-controls="lookup">
-  <Icon name="search" size={17}/><span>{lang === 'zh-tw' ? '搜尋 / 提問' : lang === 'zh' ? '搜索 / 提问' : 'Search / Ask'}</span><kbd>/</kbd>
+<button type="button" class="launch-search" aria-label={({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内を検索または質問' })[lang]} aria-haspopup="dialog" aria-controls="lookup">
+  <Icon name="search" size={17}/><span>{({ zh: '搜索 / 提问', 'zh-tw': '搜尋 / 提問', en: 'Search / Ask', ja: '検索 / 質問' })[lang]}</span><kbd>/</kbd>
 </button>
-<dialog id="lookup" aria-label={lang === 'zh-tw' ? '搜尋與提問' : lang === 'zh' ? '搜索与提问' : 'Search and ask'} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
+<dialog id="lookup" aria-label={({ zh: '搜索与提问', 'zh-tw': '搜尋與提問', en: 'Search and ask', ja: '検索と質問' })[lang]} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
   <div class="lookup-modes">
     <div class="lookup-tabs">
-    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{lang === 'zh-tw' ? '搜尋' : lang === 'zh' ? '搜索' : 'Search'}</button>
-    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view">{lang === 'zh-tw' ? '提問' : lang === 'zh' ? '提问' : 'Ask'}</button>
+    <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{({ zh: '搜索', 'zh-tw': '搜尋', en: 'Search', ja: '検索' })[lang]}</button>
+    <button type="button" id="ask-mode" aria-pressed="false" aria-controls="ask-view">{({ zh: '提问', 'zh-tw': '提問', en: 'Ask', ja: '質問' })[lang]}</button>
     </div>
-    <button id="lookup-close" type="button" aria-label={lang === 'zh-tw' ? '關閉' : lang === 'zh' ? '关闭' : 'Close'}><Icon name="close" size={18}/></button>
+    <button id="lookup-close" type="button" aria-label={({ zh: '关闭', 'zh-tw': '關閉', en: 'Close', ja: '閉じる' })[lang]}><Icon name="close" size={18}/></button>
   </div>
   <div id="search-view">
   <form method="dialog" class="search-input">
     <Icon name="search" size={21}/>
-    <label id="lookup-title" class="sr-only" for="lookup-query">{lang === 'zh-tw' ? '搜尋全站或提問' : lang === 'zh' ? '搜索全站或提问' : 'Search archive or ask a question'}</label>
-    <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={lang === 'zh-tw' ? '搜尋專案、別名、新聞和歷史事件' : lang === 'zh' ? '搜索项目、别名、新闻和历史事件' : 'Search names, aliases, news and events'}/>
+    <label id="lookup-title" class="sr-only" for="lookup-query">{({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内を検索または質問' })[lang]}</label>
+    <input type="search" id="lookup-query" autocomplete="off" maxlength="120" placeholder={({ zh: '搜索项目、别名、新闻和历史事件', 'zh-tw': '搜尋專案、別名、新聞和歷史事件', en: 'Search names, aliases, news and events', ja: 'プロジェクト名、別名、ニュース、出来事を検索' })[lang]}/>
   </form>
   <div class="empty-icon"><Icon name="search" size={40}/></div>
   <p role="status" aria-live="polite"></p>
   <div class="lookup-recovery" hidden>
-    <div class="empty-help">{lang === 'zh-tw' ? '試試專案全名、別名，或縮短關鍵字。' : lang === 'zh' ? '试试项目全名、别名，或缩短关键词。' : 'Try the full project name, an alias or a shorter search term.'}</div>
-    <div class="suggestions" aria-label={lang === 'zh-tw' ? '搜尋建議' : lang === 'zh' ? '搜索建议' : 'Suggestions'}></div>
-    <button class="outline" type="button" data-retry hidden>{lang === 'zh-tw' ? '重新載入索引' : lang === 'zh' ? '重新加载索引' : 'Retry search'}</button>
-    <button class="outline" type="button" data-clear-search>{lang === 'zh-tw' ? '清除搜尋' : lang === 'zh' ? '清空搜索' : 'Clear search'}</button>
-    <a class="outline lookup-wiki" href={href(lang,'wiki')}>{lang === 'zh-tw' ? '瀏覽百科' : lang === 'zh' ? '浏览百科' : 'Browse wiki'} <Icon name="arrow" size={16}/></a>
+    <div class="empty-help">{({ zh: '试试项目全名、别名，或缩短关键词。', 'zh-tw': '試試專案全名、別名，或縮短關鍵字。', en: 'Try the full project name, an alias or a shorter search term.', ja: '正式名称や別名を使うか、キーワードを短くしてお試しください。' })[lang]}</div>
+    <div class="suggestions" aria-label={({ zh: '搜索建议', 'zh-tw': '搜尋建議', en: 'Suggestions', ja: '検索候補' })[lang]}></div>
+    <button class="outline" type="button" data-retry hidden>{({ zh: '重新加载索引', 'zh-tw': '重新載入索引', en: 'Retry search', ja: '索引を再読み込み' })[lang]}</button>
+    <button class="outline" type="button" data-clear-search>{({ zh: '清空搜索', 'zh-tw': '清除搜尋', en: 'Clear search', ja: '検索をクリア' })[lang]}</button>
+    <a class="outline lookup-wiki" href={href(lang,'wiki')}>{({ zh: '浏览百科', 'zh-tw': '瀏覽百科', en: 'Browse wiki', ja: '事典を見る' })[lang]} <Icon name="arrow" size={16}/></a>
   </div>
   <ul></ul>
-  <div class="shortcut">{lang === 'zh-tw' ? '↑ ↓ 選擇　Enter 開啟　Esc 關閉' : lang === 'zh' ? '↑ ↓ 选择　Enter 打开　Esc 关闭' : '↑ ↓  Navigate　 Enter  Open　 Esc  Close'}</div>
+  <div class="shortcut">{({ zh: '↑ ↓ 选择　Enter 打开　Esc 关闭', 'zh-tw': '↑ ↓ 選擇　Enter 開啟　Esc 關閉', en: '↑ ↓  Navigate　 Enter  Open　 Esc  Close', ja: '↑ ↓ 選択　Enter 開く　Esc 閉じる' })[lang]}</div>
   </div>
   <Ask {lang}/>
 </dialog>
@@ -41,6 +41,7 @@ const {lang}=Astro.props as {lang:Language};
   import { languageFromTag } from '../lib/i18n';
 
   import {setupAsk} from '../lib/ask-panel';
+  import {fullTextQuery,isIMEKey} from '../lib/japanese-query';
   import {fold} from '../lib/browse';
   type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[]};
   const launch=document.querySelector<HTMLButtonElement>('.launch-search')!;
@@ -68,18 +69,19 @@ const {lang}=Astro.props as {lang:Language};
   let loading:Promise<void>|undefined;
   type Index={search:(query:string)=>Promise<{results:{data:()=>Promise<{url:string;content:string}>}[]}>};
   let index:Promise<Index>|undefined;
+  let composing=false;
   let generation=0;
   let timer:number;
   function render(hits:Hit[],q:string,restricted=false){
-    status.textContent=(!hits.length?(lang === 'zh-tw' ? '找不到符合條件的檔案' : lang === 'zh' ? '没有找到匹配的档案' : 'No matches found') :
-      q ? (zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(lang === 'zh-tw' ? '瀏覽檔案' : lang === 'zh' ? '浏览档案' : 'Browse the archive'))+
-      (restricted?(lang === 'zh-tw' ? ' · 無法使用全文索引，改為顯示快速搜尋結果' : lang === 'zh' ? ' · 全文索引不可用，显示快速检索结果' : ' · Full text unavailable, showing quick matches'):'');
+    status.textContent=(!hits.length?(({ zh: '没有找到匹配的档案', 'zh-tw': '找不到符合條件的檔案', en: 'No matches found', ja: '一致する記録がありません' })[lang]) :
+      q ? (lang === 'ja' ? hits.length+'件の検索結果' : zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(({ zh: '浏览档案', 'zh-tw': '瀏覽檔案', en: 'Browse the archive', ja: 'アーカイブを見る' })[lang]))+
+      (restricted?(({ zh: ' · 全文索引不可用，显示快速检索结果', 'zh-tw': ' · 無法使用全文索引，改為顯示快速搜尋結果', en: ' · Full text unavailable, showing quick matches', ja: ' · 全文検索を利用できないため、簡易検索の結果を表示しています' })[lang]):'');
     recovery.hidden=!!hits.length && !restricted;
     recovery.classList.toggle('restricted',restricted && hits.length>0);
     retry.hidden=!restricted;
     suggestions.replaceChildren();
     if (!hits.length && !restricted && entries) {
-      const prefix = q.match(/^[a-z]+[0-9]+|^[a-z]{3,}|^[\u3400-\u9fff]{2}/)?.[0];
+      const prefix = q.match(/^[a-z]+[0-9]+|^[a-z]{3,}|^[\u3040-\u30ff\u3400-\u9fff]{2}/)?.[0];
       const matches = prefix && entries.filter(item=>[item.name,...item.aliases].some(name=>fold(name).startsWith(prefix)));
       const choices = matches && matches.length ? matches : entries;
       for (const name of new Set(choices.slice(0,2).map(item=>item.name))) {
@@ -102,7 +104,7 @@ const {lang}=Astro.props as {lang:Language};
     }
   }
   function draw() {
-    if(!entries || searchView.hidden || !panel.open)return;
+    if(composing || !entries || searchView.hidden || !panel.open)return;
     const token=++generation;
     delete status.dataset.engine;
     window.clearTimeout(timer);
@@ -114,7 +116,7 @@ const {lang}=Astro.props as {lang:Language};
     render(hits,q);
     const modulePath=panel.dataset.fulltext;
     if(!modulePath || !q)return;
-    const query=input.value.trim();
+    const query=fullTextQuery(input.value.trim());
     const known=new Map(entries.map(item=>[item.url,item]));
     // Only accept hits that are part of this edition and language.
     timer=window.setTimeout(async()=>{
@@ -143,7 +145,7 @@ const {lang}=Astro.props as {lang:Language};
   async function load() {
     recovery.hidden=true;
     suggestions.replaceChildren();
-    status.textContent=lang === 'zh-tw' ? '正在載入…' : lang === 'zh' ? '正在加载…' : 'Loading…';
+    status.textContent=({ zh: '正在加载…', 'zh-tw': '正在載入…', en: 'Loading…', ja: '読み込み中…' })[lang];
     try {
       const response=await fetch(panel.dataset.url!,{cache:'no-cache'});
       if(!response.ok)throw new Error();
@@ -154,7 +156,7 @@ const {lang}=Astro.props as {lang:Language};
       list.replaceChildren();
       recovery.hidden=false;
       retry.hidden=false;
-      status.textContent=lang === 'zh-tw' ? '暫時無法搜尋，請稍後再試。' : lang === 'zh' ? '搜索暂不可用，请重试。' : 'Search unavailable. Please try again.';
+      status.textContent=({ zh: '搜索暂不可用，请重试。', 'zh-tw': '暫時無法搜尋，請稍後再試。', en: 'Search unavailable. Please try again.', ja: '検索を利用できません。もう一度お試しください。' })[lang];
     } finally {loading=undefined}
   }
   function switchMode(asking:boolean) {
@@ -181,14 +183,24 @@ const {lang}=Astro.props as {lang:Language};
   launch.addEventListener('click',show);
   panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
   panel.addEventListener('close',()=>{
+    composing=false;
     ++generation;
     window.clearTimeout(timer);
     ask.show(false);
     launch.focus({preventScroll:true});
   });
-  input.addEventListener('input',draw);
+  input.addEventListener('compositionstart',()=>{
+    composing=true;
+    ++generation;
+    window.clearTimeout(timer);
+  });
+  input.addEventListener('compositionend',()=>{
+    composing=false;
+    draw();
+  });
+  input.addEventListener('input',event=>{if(!(event as InputEvent).isComposing)draw()});
   document.addEventListener('keydown',async e=>{
-    if(e.isComposing || document.querySelector('dialog[open]:not(#lookup)'))return;
+    if(composing || isIMEKey(e) || document.querySelector('dialog[open]:not(#lookup)'))return;
     if(!panel.open){
       if(e.target instanceof HTMLElement && (e.target.closest('input,select,textarea')||e.target.isContentEditable))return;
       if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')) {e.preventDefault();show()}

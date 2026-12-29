@@ -28,7 +28,7 @@ export function atlasLinks(lang: Language) {
     }
     query.set('from','atlas');
     back.href = target.href;
-    back.querySelector('span')!.textContent = (lang!=='en'?'返回':'Back to ') + nav.atlas[lang];
+    back.querySelector('span')!.textContent = (({ zh: '返回', 'zh-tw': '返回', en: 'Back to ', ja: '戻る' })[lang]) + nav.atlas[lang];
   }
   updateLanguageLinks(query.toString(), url.hash);
   return true;
@@ -97,9 +97,9 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     page.querySelector<HTMLElement>('.atlas-grid')!.hidden=evidenceOnly;
     const explain=page.querySelector<HTMLElement>('[data-explain]')!;
     explain.hidden=!evidenceOnly;
-    explain.textContent=mode==='online'?(lang === 'zh-tw' ? '線上參與不代表實體會場。' : lang === 'zh' ? '线上参与不代表实体会场。' : 'Online participation does not tell us where the event was held.'):
-      mode==='planned'?(lang === 'zh-tw' ? '這些是預定會場。活動是否舉行需查閱後續紀錄。' : lang === 'zh' ? '这些是预定会场。活动是否举行需查阅后续记录。' : 'These venues were announced. Check later records for confirmation.'):
-      (lang === 'zh-tw' ? '證據暫時無法確認地區。可在事件下提交更正線索。' : lang === 'zh' ? '证据暂时无法确认地区。可在事件下提交更正线索。' : 'The sources do not confirm a region. You can suggest a correction on the event page.');
+    explain.textContent=mode==='online'?(({ zh: '线上参与不代表实体会场。', 'zh-tw': '線上參與不代表實體會場。', en: 'Online participation does not tell us where the event was held.', ja: 'オンライン参加の記録だけでは、実際の会場は分かりません。' })[lang]):
+      mode==='planned'?(({ zh: '这些是预定会场。活动是否举行需查阅后续记录。', 'zh-tw': '這些是預定會場。活動是否舉行需查閱後續紀錄。', en: 'These venues were announced. Check later records for confirmation.', ja: '開催が予定されていた会場です。実際に開催されたかどうかは、後日の記録をご確認ください。' })[lang]):
+      (({ zh: '证据暂时无法确认地区。可在事件下提交更正线索。', 'zh-tw': '證據暫時無法確認地區。可在事件下提交更正線索。', en: 'The sources do not confirm a region. You can suggest a correction on the event page.', ja: '資料から地域を特定できません。各出来事のページで訂正を提案できます。' })[lang]);
     for(const field of [region,role])field.parentElement!.hidden=evidenceOnly && !field.value;
     const geoParams=new URLSearchParams(params);
     geoParams.delete('zoom');
@@ -133,7 +133,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     if(scope.topic) query.set('topic',scope.topic);
     unknownLink.href=href(lang,'timeline')+'?'+query;
     unknownLink.hidden=!unknown;
-    unknownLink.textContent=unknown+(lang === 'zh-tw' ? ' 筆事件尚未確認地區 ↗' : lang === 'zh' ? ' 个事件无已核实地区 ↗' : ' events without a confirmed region ↗');
+    unknownLink.textContent=unknown+(({ zh: ' 个事件无已核实地区 ↗', 'zh-tw': ' 筆事件尚未確認地區 ↗', en: ' events without a confirmed region ↗', ja: '件の出来事で地域が未確認 ↗' })[lang]);
     const max = Math.max(1,...counts.values());
     for (const node of page.querySelectorAll<HTMLElement>('[data-overlay]')) {
       node.hidden = node.dataset.overlay !== zoom;
@@ -146,7 +146,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       shape.classList.toggle('chosen',code===region.value && counts.has(code));
       const title = shape.querySelector('title')!;
       const label = regions.find(r=>r.dataset.region===code)?.dataset.label ?? code.toUpperCase();
-      title.textContent = label+' · '+(counts.get(code) ?? (lang === 'zh-tw' ? '資料不足' : lang === 'zh' ? '数据不足' : 'Insufficient data'));
+      title.textContent = label+' · '+(counts.get(code) ?? (({ zh: '数据不足', 'zh-tw': '資料不足', en: 'Insufficient data', ja: '資料不足' })[lang]));
     }
     if (cluster) {
       cluster.hidden = !euroCount;
@@ -162,7 +162,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       const n = counts.get(code)??0;
       const selected = code===region.value;
       button.setAttribute('aria-pressed',String(selected));
-      button.setAttribute('aria-label',button.dataset.label+' · '+n+(zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):n===1?' event':' events'));
+      button.setAttribute('aria-label',button.dataset.label+' · '+n+(lang === 'ja' ? '件' : zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):n===1?' event':' events'));
       button.querySelector('b')!.textContent = String(n);
       const bar = button.querySelector('i');
       if (bar) {
@@ -176,7 +176,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const active = region.value ? region.selectedOptions[0].text : '';
     page.querySelector('[data-map-total]')!.textContent = active
       ? active+' · '+visible.size+' / '+total+' ↓'
-      : (lang === 'zh-tw' ? '檢視 ' : lang === 'zh' ? '查看 ' : 'View ')+resultCount+(zh?(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓'):resultCount===1?' event ↓':' events ↓');
+      : (({ zh: '查看 ', 'zh-tw': '檢視 ', en: 'View ', ja: '表示：' })[lang])+resultCount+(lang === 'ja' ? '件 ↓' : zh?(lang === 'zh-tw' ? ' 個事件 ↓' : ' 个事件 ↓'):resultCount===1?' event ↓':' events ↓');
     for (const {node,matches} of rows) {
       const point=matches[0];
       node.hidden = !mapped || !visible.has(point.id);
@@ -188,7 +188,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
         el.hidden=!el.dataset.evidenceFor!.split(',').some(idx=>included[Number(idx)]);
       linkEvent(node,point.id,params);
     }
-    const label = active || (valid?geoLabels[mode as keyof typeof geoLabels][lang]:(lang === 'zh-tw' ? '無效篩選' : lang === 'zh' ? '无效筛选' : 'Invalid selection'));
+    const label = active || (valid?geoLabels[mode as keyof typeof geoLabels][lang]:(({ zh: '无效筛选', 'zh-tw': '無效篩選', en: 'Invalid selection', ja: '無効な条件' })[lang]));
     page.querySelector('[data-results]')!.textContent = label + ' · ' + resultCount;
     empty.hidden = !!resultCount;
     if (write) {
@@ -215,7 +215,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
       // Never broaden a saved selection when a country has no outline or a
       // withdrawal removed the last event in a year. Use the reviewed options.
       if (value && ![...field.options].some(o=>o.value===value)) {
-        field.add(new Option(value.toUpperCase()+(lang === 'zh-tw' ? ' · 資料不足' : lang === 'zh' ? ' · 数据不足' : ' · Insufficient data'),value));
+        field.add(new Option(value.toUpperCase()+(({ zh: ' · 数据不足', 'zh-tw': ' · 資料不足', en: ' · Insufficient data', ja: ' · 資料不足' })[lang]),value));
       }
       field.value = value;
       if (field.selectedIndex < 0) field.selectedIndex = 0;

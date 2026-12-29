@@ -1,17 +1,18 @@
 {
   "batch": "silicon-in-use",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "92670b4fe72912aa58b60ee25e350fd80da7dbcae552b9af78a954e7d9366ea1",
     "zh": "700629ac90341d26a9177f4e5cc4fb43ff5099d7ab0a52eee19cee6038dba0f0",
     "en": "9d619d1164a8cc3387f1441b2250e0380c0e4f62bfc1394ca6788c1a96701633",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "57c0c02a777678d3a08a7d04eb7163660d7324d1d7f963237d23cc162d8df499"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "57c0c02a777678d3a08a7d04eb7163660d7324d1d7f963237d23cc162d8df499",
+    "ja": "21508cf55d8a08d0086aa8bcf0efd37d921c6836ecb4d59cfab298a5a3fd2b7d"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.244Z",
+  "reviewedAt": "2026-12-29T08:37:25.820Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -169,5 +171,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，silicon-in-use 校样 4e179807006b，界面 508377640b39。核对本批次 3 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 24 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for silicon-in-use. Proof 912b157a7b6f, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 24 sources."
 }

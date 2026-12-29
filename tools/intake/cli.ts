@@ -169,7 +169,7 @@ else if (['extract', 'check-facts', 'stage', 'pr'].includes(command)) {
       else {
         const path = join(dir, batch + '.yaml');
         writeFileSync(path, template, { flag: 'wx', mode: 0o600 });
-        console.log('Complete all three languages and check the original sources in', path);
+        console.log('Complete all four languages and check the original sources in', path);
       }
       return;
     }

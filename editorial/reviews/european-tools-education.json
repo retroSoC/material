@@ -1,17 +1,18 @@
 {
   "batch": "european-tools-education",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "de2c991500c9053db9c80641e6cd9a9278879900344429666c27f48c69cb0827",
     "zh": "087fa0ed989a84706f8c6116cdc1049b6cc6a1259f70f2ff4aa91ff20fa92b8e",
     "en": "e8360e00af8542319d7536d9669cf5a0ea183ef1e3aa1cbdab31af15c173f97e",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "da9f10b33772bef2e1c63f25f462b82f8cea94811f41e474c8a883d257c7a54c"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "da9f10b33772bef2e1c63f25f462b82f8cea94811f41e474c8a883d257c7a54c",
+    "ja": "a0ff7785ba36230c24a89f3419e4cfdbfda05b3bbe19356fc62fafabaa61d1e1"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.617Z",
+  "reviewedAt": "2026-12-29T08:37:26.732Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -205,5 +207,5 @@
       "identityEvidence": "https://sheffield-chip-design-team.github.io/SHaRC/"
     }
   ],
-  "reason": "经维护者授权复核英文修订，european-tools-education 校样 164fb9961829，界面 508377640b39。核对本批次 3 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 30 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for european-tools-education. Proof 11611f1d8f52, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 30 sources."
 }

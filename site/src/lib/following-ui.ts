@@ -13,8 +13,8 @@ export function startFollowing() {
   const items: Item[] = JSON.parse(root.dataset.items!);
   const lang = languageFromTag(document.documentElement.lang);
   const zh = lang !== 'en';
-  const tr=(cn:string,tw:string,en:string)=>lang==='en'?en:lang==='zh-tw'?tw:cn;
-  const projectLabel=tr('项目','專案','Project');
+  const tr = (zh:string, tw:string, en:string, ja:string) => ({ zh, 'zh-tw':tw, en, ja })[lang];
+  const projectLabel=tr('项目','專案','Project', 'プロジェクト');
   const key = 'material:' + base + ':following:1';
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
   const project = get<HTMLSelectElement>('project');
@@ -79,7 +79,7 @@ export function startFollowing() {
   let ready = false;
   let visible = 6;
   let changesOnly = false;
-  const failure = () => { summary.textContent = lang === 'zh-tw' ? '無法儲存，請檢查瀏覽器儲存或訂閱檔案。' : lang === 'zh' ? '无法保存，请检查浏览器存储或订阅文件。' : 'Could not save your subscriptions. Check browser storage or the file you imported.'; };
+  const failure = () => { summary.textContent = ({ zh: '无法保存，请检查浏览器存储或订阅文件。', 'zh-tw': '無法儲存，請檢查瀏覽器儲存或訂閱檔案。', en: 'Could not save your subscriptions. Check browser storage or the file you imported.', ja: '保存できませんでした。ブラウザーのストレージまたは読み込んだファイルをご確認ください。' })[lang]; };
   function restore() {
     if (!revision) return;
     const raw = localStorage.getItem(key);
@@ -150,7 +150,7 @@ export function startFollowing() {
   }
   function describe(rule:Rule) {
     if ('compareProjects' in rule)
-      return tr('比较','比較','Comparison')+' · '+rule.compareProjects.map(id=>label(project,id)).join(' + ');
+      return tr('比较','比較','Comparison', '比較')+' · '+rule.compareProjects.map(id=>label(project,id)).join(' + ');
     if (isProjectRule(rule)) {
       const names=rule.role?.split(',').map(id=>roleInputs.find(t=>t.value===id)?.parentElement?.textContent?.trim()||id)??[];
       return [rule.purpose&&label(purpose,rule.purpose),rule.layer&&label(layer,rule.layer),
@@ -174,36 +174,36 @@ export function startFollowing() {
     const samples=get('samples');
     samples.replaceChildren();
     preview.hidden=!invalid && !rule && !comparing && !conditions;
-    if (invalid) preview.textContent = lang === 'zh-tw' ? '連結中的組合無效或已撤回。請重新選擇。' : lang === 'zh' ? '链接中的组合无效或已撤回。请重新选择。' : 'This selection is invalid or has been withdrawn. Choose another.';
-    else if (!ready) preview.textContent=lang === 'zh-tw' ? '等待核對版本。' : lang === 'zh' ? '等待核对版本。' : 'Waiting for edition verification.';
-    else if (comparing && !rule) preview.textContent=tr('请选择 2 至 3 个不同项目。','請選擇 2 至 3 個不同的專案。','Choose two or three distinct projects.');
+    if (invalid) preview.textContent = ({ zh: '链接中的组合无效或已撤回。请重新选择。', 'zh-tw': '連結中的組合無效或已撤回。請重新選擇。', en: 'This selection is invalid or has been withdrawn. Choose another.', ja: 'リンク先の組み合わせは無効か、取り下げられています。選び直してください。' })[lang];
+    else if (!ready) preview.textContent=({ zh: '等待核对版本。', 'zh-tw': '等待核對版本。', en: 'Waiting for edition verification.', ja: '版の確認待ちです。' })[lang];
+    else if (comparing && !rule) preview.textContent=tr('请选择 2 至 3 个不同项目。','請選擇 2 至 3 個不同的專案。','Choose two or three distinct projects.', '異なるプロジェクトを2～3件選んでください。');
     else if (conditions && !rule) preview.textContent=tr(
       '选择用途、功能或一组技术层与开放状态。技术层和状态须同时选择。',
       '選擇用途、功能，或一組技術層與開放狀態。技術層和狀態須一起選取。',
-      'Choose a purpose, functions, or both a layer and its access status.');
+      'Choose a purpose, functions, or both a layer and its access status.', '用途、機能、または技術レイヤーと公開状況の組み合わせを選んでください。技術レイヤーと公開状況は両方選ぶ必要があります。');
     else if (rule && isProjectRule(rule) && !available(rule))
-      preview.textContent=tr('没有符合条件的项目，请调整后再保存。','沒有符合條件的專案，請調整後再儲存。','No matching projects. Adjust the selection to save.');
-    else if (rule && !available(rule)) preview.textContent=lang === 'zh-tw' ? '該組合沒有有效的直接案例，無法儲存。' : lang === 'zh' ? '该组合没有有效的直接案例，无法保存。' : 'No documented case matches. Change the selection before saving.';
+      preview.textContent=tr('没有符合条件的项目，请调整后再保存。','沒有符合條件的專案，請調整後再儲存。','No matching projects. Adjust the selection to save.', '条件に合うプロジェクトがありません。条件を変更してから保存してください。');
+    else if (rule && !available(rule)) preview.textContent=({ zh: '该组合没有有效的直接案例，无法保存。', 'zh-tw': '該組合沒有有效的直接案例，無法儲存。', en: 'No documented case matches. Change the selection before saving.', ja: '該当する設計例がないため保存できません。条件を変更してください。' })[lang];
     else if (rule) {
       const rows=matchingItems(items,[rule]);
       const count=rows.length;
       const cases='uses' in rule ? caseCount(items,rule.uses) : null;
-      const scope=describe(rule)+(cases===null?'':' · '+cases+(zh?(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):cases===1?' case':' cases'));
+      const scope=describe(rule)+(cases===null?'':' · '+cases+(lang === 'ja' ? '件の事例' : zh?(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):cases===1?' case':' cases'));
       for (const row of rows.slice(0,comparing?3:2)){
         const example=document.createElement('a');
         example.href=href(lang,row.path+'/'+row.id)+(row.profile?'#assessment':'');
         const byline=document.createElement('small');
-        const type=row.path==='news'?(lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Report'):(zh?'事件':'Event');
-        byline.textContent=row.profile?projectLabel:(row.date || (lang === 'zh-tw' ? '未標日期' : lang === 'zh' ? '未标日期' : 'Undated'))+'　/　'+type;
+        const type=row.path==='news'?(({ zh: '报道', 'zh-tw': '報導', en: 'Report', ja: '記事' })[lang]):(({ zh: '事件', 'zh-tw': '事件', en: 'Event', ja: '出来事' })[lang]);
+        byline.textContent=row.profile?projectLabel:(row.date || (({ zh: '未标日期', 'zh-tw': '未標日期', en: 'Undated', ja: '日付不明' })[lang]))+'　/　'+type;
         example.append(byline,row.title);
         samples.append(example);
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
       if(isProjectRule(rule)){
-        preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ')+
-          (saved?tr('已关注。','已追蹤。','Already following.'):
-          tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.'));
-      } else preview.textContent=zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
+        preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ', '件のプロジェクト。')+
+          (saved?tr('已关注。','已追蹤。','Already following.', 'フォロー中です。'):
+          tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.', '「フォロー」を押すと、プロジェクトと出典の変更を追跡できます。'));
+      } else preview.textContent=lang === 'ja' ? scope+' · '+count+'件の更新。'+(saved?'フォロー中です。':'「フォロー」を押すと設定が保存されます。') : zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
     root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || (!rule&&(comparing||conditions)) || !!rule && !available(rule);
@@ -237,9 +237,9 @@ export function startFollowing() {
     get('rules').replaceChildren();
     for (const r of rules) {
       const button = document.createElement('button');
-      const title = describe(r)+(available(r)?'':(zh?' · 已失效':' · Unavailable'));
+      const title = describe(r)+(available(r)?'':(({ zh: ' · 已失效', 'zh-tw': ' · 已失效', en: ' · Unavailable', ja: ' · 無効' })[lang]));
       button.textContent = title + '  ×';
-      button.ariaLabel = (zh ? '移除 ' : 'Remove ') + title;
+      button.ariaLabel = (({ zh: '移除 ', 'zh-tw': '移除 ', en: 'Remove ', ja: '削除：' })[lang]) + title;
       button.disabled = !ready;
       button.onclick = () => change(rules.filter((x) => ruleKey(x) !== ruleKey(r)));
       get('rules').append(button);
@@ -249,8 +249,8 @@ export function startFollowing() {
     for (const id of ['export','clear']) get<HTMLButtonElement>(id).disabled = !rules.length;
     list.replaceChildren();
     const updates = baseline?.updates ?? emptyUpdates();
-    const changes = new Map([...updates.added.map((id) => [id,zh?'新增':'New'] as const),
-      ...updates.corrected.map((id) => [id,zh?'更正':'Updated'] as const)]);
+    const changes = new Map([...updates.added.map((id) => [id,({ zh: '新增', 'zh-tw': '新增', en: 'New', ja: '新着' })[lang]] as const),
+      ...updates.corrected.map((id) => [id,({ zh: '更正', 'zh-tw': '更正', en: 'Updated', ja: '訂正' })[lang]] as const)]);
     const left = new Set(updates.left??[]);
     const count = changes.size + updates.withdrawn.length + left.size;
     get('read').hidden = !ready || !count;
@@ -262,13 +262,13 @@ export function startFollowing() {
     const projectCount=rows.filter(item=>item.profile).length;
     const stories=rows.length-projectCount;
     const totals=[
-      projectCount?projectCount+tr(' 个项目',' 個專案',projectCount===1?' project':' projects'):'',
-      stories||!rules.some(isProjectRule)?stories+tr(' 条动态',' 則動態',stories===1?' story':' stories'):'',
+      projectCount?projectCount+tr(' 个项目',' 個專案',projectCount===1?' project':' projects', '件のプロジェクト'):'',
+      stories||!rules.some(isProjectRule)?stories+tr(' 条动态',' 則動態',stories===1?' story':' stories', '件の更新'):'',
     ].filter(Boolean);
-    if(!totals.length)totals.push('0'+tr(' 个项目',' 個專案',' projects'));
-    summary.textContent = !rules.length ? (lang === 'zh-tw' ? '尚未新增追蹤' : lang === 'zh' ? '尚未添加关注' : 'No subscriptions yet') :
-      !ready ? (lang === 'zh-tw' ? '暫不展示未核驗的內容' : lang === 'zh' ? '暂不展示未核验的内容' : 'Waiting for a verified edition') :
-      totals.join(' · ')+' · '+count+tr(' 条变更',' 則變更',count===1?' change':' changes');
+    if(!totals.length)totals.push('0'+tr(' 个项目',' 個專案',' projects', '件のプロジェクト'));
+    summary.textContent = !rules.length ? (({ zh: '尚未添加关注', 'zh-tw': '尚未新增追蹤', en: 'No subscriptions yet', ja: 'フォロー中の項目はありません' })[lang]) :
+      !ready ? (({ zh: '暂不展示未核验的内容', 'zh-tw': '暫不展示未核驗的內容', en: 'Waiting for a verified edition', ja: '版を確認できるまで表示できません' })[lang]) :
+      totals.join(' · ')+' · '+count+tr(' 条变更',' 則變更',count===1?' change':' changes', '件の変更');
     const line = (tag: string) => {
       const li = document.createElement('li');
       const s = document.createElement('span');
@@ -277,13 +277,13 @@ export function startFollowing() {
       list.append(li);
       return li;
     };
-    if (ready) for (const id of updates.withdrawn) line(zh?'已撤回':'Withdrawn').append(String(id));
+    if (ready) for (const id of updates.withdrawn) line(({ zh: '已撤回', 'zh-tw': '已撤回', en: 'Withdrawn', ja: '取り下げ' })[lang]).append(String(id));
     if(ready && left.size)for(const item of items){
       if(!left.has(item.id)||!item.profile) continue;
       const link=document.createElement('a');
       link.href=href(lang,'wiki/'+item.id)+'#assessment';
       link.textContent=item.title;
-      line(tr('不再匹配','不再符合','No longer matches')).append(link);
+      line(tr('不再匹配','不再符合','No longer matches', '条件に一致しなくなりました')).append(link);
     }
     for (const row of rows.slice(0, visible)) {
       const link = document.createElement('a');
@@ -294,7 +294,7 @@ export function startFollowing() {
       if (updates.corrected.includes(row.id)) {
         const check = document.createElement('a');
         check.href = row.profile?href(lang,'wiki/'+row.id)+'#'+row.profile.source:link.href+'#correction';
-        check.textContent = lang === 'zh-tw' ? '核對來源' : lang === 'zh' ? '核对来源' : 'Review source';
+        check.textContent = ({ zh: '核对来源', 'zh-tw': '核對來源', en: 'Review source', ja: '出典を確認' })[lang];
         check.className = 'watch-review';
         li.append(check);
       }
@@ -319,12 +319,12 @@ export function startFollowing() {
         if (rules.length) save(rules, advance(baseline, revision, items, rules));
       }
       ready = true;
-      sync.textContent = revision ? (lang === 'zh-tw' ? '已核對 · v' : lang === 'zh' ? '已核对 · v' : 'Verified · v') + revision :
-        (lang === 'zh-tw' ? '預覽 · 不儲存' : lang === 'zh' ? '预览 · 不保存' : 'Preview · not saved');
+      sync.textContent = revision ? (({ zh: '已核对 · v', 'zh-tw': '已核對 · v', en: 'Verified · v', ja: '確認済み · v' })[lang]) + revision :
+        (({ zh: '预览 · 不保存', 'zh-tw': '預覽 · 不儲存', en: 'Preview · not saved', ja: 'プレビュー · 保存されません' })[lang]);
     } catch {
       if (token !== attempt) return;
       ready = false;
-      sync.textContent = (lang === 'zh-tw' ? '離線或版本不符 · 上次同步 ' : lang === 'zh' ? '离线或版本不符 · 上次同步 ' : 'Offline or stale · last sync ') +
+      sync.textContent = (({ zh: '离线或版本不符 · 上次同步 ', 'zh-tw': '離線或版本不符 · 上次同步 ', en: 'Offline or stale · last sync ', ja: 'オフラインまたは版が一致しません · 最終同期 ' })[lang]) +
         (baseline?.revision ? 'v' + baseline.revision : '—');
     }
     draw();
@@ -334,11 +334,11 @@ export function startFollowing() {
     if (invalid || !ready) return;
     const rule=selected();
     if (!rule || !available(rule)) {
-      summary.textContent = lang === 'zh-tw' ? '請選擇追蹤條件。' : lang === 'zh' ? '请选择关注条件。' : 'Choose what to follow.';
+      summary.textContent = ({ zh: '请选择关注条件。', 'zh-tw': '請選擇追蹤條件。', en: 'Choose what to follow.', ja: 'フォローする条件を選んでください。' })[lang];
       return;
     }
     if (rules.some((r) => ruleKey(r) === ruleKey(rule))) {
-      summary.textContent = lang === 'zh-tw' ? '已追蹤這個組合。' : lang === 'zh' ? '已关注这个组合。' : 'You already follow this selection.';
+      summary.textContent = ({ zh: '已关注这个组合。', 'zh-tw': '已追蹤這個組合。', en: 'You already follow this selection.', ja: 'この組み合わせはすでにフォローしています。' })[lang];
       return;
     }
     if('region' in rule && !rule.placeRole) {
@@ -362,7 +362,7 @@ export function startFollowing() {
     if (baseline && ready) try { save(rules, {...baseline, updates: emptyUpdates()}); draw(); } catch { failure(); }
   };
   get('clear').onclick = () => {
-    if (confirm(lang === 'zh-tw' ? '清除此瀏覽器中的全部追蹤？' : lang === 'zh' ? '清空此浏览器中的全部关注？' : 'Clear all subscriptions in this browser?')) change([]);
+    if (confirm(({ zh: '清空此浏览器中的全部关注？', 'zh-tw': '清除此瀏覽器中的全部追蹤？', en: 'Clear all subscriptions in this browser?', ja: 'このブラウザーのフォローをすべて解除しますか？' })[lang])) change([]);
   };
   get('export').onclick = () => {
     const a = document.createElement('a');

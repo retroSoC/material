@@ -1,0 +1,1 @@
+チームはTiny Tapeoutとwafer.spaceの共同プロジェクトを通じて、Aeolus CPUコアとSPI RAMの設計を提出したと報告した。記事の公開時点では、まだチップの到着を待っていた。

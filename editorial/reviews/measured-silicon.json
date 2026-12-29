@@ -1,17 +1,18 @@
 {
   "batch": "measured-silicon",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "f185f733705e3a22c9b4d52302c192a987db130926ac32542e70a5e992ec68e4",
     "zh": "0a4482f190430400b0dba5959ee69bcab960dca055ebbb52a0cb7713019eca8b",
     "en": "d4b118b34172a73f9d0e6643118af90d8cf2327b162f704683d7cc9c1d985ca4",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "59ac497607000f93c8e24e75c175c970cb061241f023977a5ec1196d704054f4"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "59ac497607000f93c8e24e75c175c970cb061241f023977a5ec1196d704054f4",
+    "ja": "bd16cd3312f25a2421ba0729e76bff33f41aa87a2a62ec2f6cb29a72d98e6bca"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.758Z",
+  "reviewedAt": "2026-12-29T08:37:24.579Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -361,5 +363,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，measured-silicon 校样 42d1ec3de87b，界面 508377640b39。核对本批次 15 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 56 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for measured-silicon. Proof aa368abf72a6, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 56 sources."
 }

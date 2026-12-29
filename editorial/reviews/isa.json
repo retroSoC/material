@@ -1,17 +1,18 @@
 {
   "batch": "isa",
-  "base": 98,
+  "base": 99,
   "versions": {
     "facts": "f4db04195327088f0a551a2d26688e832a0865f7f5d0de939e66d4287f30e4d4",
     "zh": "48a12b256f9c3a5b7e659f6a90ae772795a82cee59cb3bd1fc4babdb28d57f56",
     "en": "2dffee8fc6df14bcac7c15cdc153507293237ffbcdd48ed7933b82809bf7f22e",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "29605738a03833e234bbfcaf66044b600fd220572e8aa2676ca7bbea5c123601",
-    "zh-tw": "130b882670c0f64a4a154407b9a1643ed1864c8ce9fc3a1dc3aaa1cc80222b28"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "130b882670c0f64a4a154407b9a1643ed1864c8ce9fc3a1dc3aaa1cc80222b28",
+    "ja": "bdd5a8596a3c43e8ed9c95516ff97e1ffc43289604c744937540f729cbe2b19a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T11:06:17.148Z",
+  "reviewedAt": "2026-12-29T08:37:23.890Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -31,5 +33,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核台湾繁中修订，isa 校样 3af21b11e280，界面 29605738a038。批次正文未改，共用术语及界面更新。核对三语对照、日期与单位、归因及不确定性、专业术语、界面和图注。事实、简中、英文及原始署名未改，沿用 v98 的 1 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for isa. Proof c896277de84e, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 1 sources."
 }

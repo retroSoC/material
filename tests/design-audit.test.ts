@@ -66,7 +66,7 @@ test('every original candidate, process gap and pinned submission remains identi
 
 test('two events can support a single design without changing old relationships or the run metric', () => {
   const data=structuredClone(signed.data);
-  const name={zh:'示例','zh-tw':'範例',en:'Example'};
+  const name={zh:'示例','zh-tw':'範例',en:'Example',ja:'例'};
   const link:DesignLink={id:'design-example',project:'tiny-tapeout',run:'tt01',
     role:'design',stage:'listed',entry:'003',sources:['tt01-report'],name,note:name};
   const first=data.events.find(e=>e.id==='tt01-opens')!;

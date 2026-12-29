@@ -2,6 +2,7 @@ import { expect, test, type CDPSession, type Page } from '@playwright/test';
 import { languages } from '../../schemas/archive';
 import { languageTags } from '../../site/src/lib/i18n';
 
+const klee = /KleeOne/i;
 const wenkai = /LXGWWenKai/i;
 const latin = /Manrope/i;
 const mono = /IBMPlexMono/i;
@@ -55,20 +56,20 @@ for (const lang of languages) {
       }
 
       const english = lang === 'en';
-      await check('main .index-page h1', english ? /[a-z]/i : /\p{Script=Han}/u, english ? latin : wenkai);
-      await check('main .index-page p.lead', english ? /[a-z]/i : /\p{Script=Han}.*。/u, english ? latin : wenkai);
+      const bodyFamily = lang === 'ja' ? klee : english ? latin : wenkai;
+      await check('main .index-page h1', english ? /[a-z]/i : /\p{Script=Han}/u, bodyFamily);
+      await check('main .index-page p.lead', english ? /[a-z]/i : lang === 'ja' ? /\p{Script=Hiragana}.*。/u : /\p{Script=Han}.*。/u, bodyFamily);
       await check('.brand', /Open Silicon/, latin);
       await check('.legend > span:first-child strong', /^\d+$/, latin);
       await check('.sources li:first-child .grade', /^[SABC]$/, mono);
 
-      // The two Chinese labels in the English version are visible only when open.
+      // The closest language tag must select the right CJK glyphs inside a multilingual menu.
       await page.locator('.language-toggle').click();
-      if (english) {
-        await check('a.language[data-lang="zh"]', /^简体中文$/, wenkai);
-        await check('a.language[data-lang="zh-tw"]', /^繁體中文$/, wenkai);
-      } else {
-        await check('a.language[data-lang="en"]', /^English$/, latin);
-      }
+      if (lang !== 'zh') await check('a.language[data-lang="zh"]', /^简体中文$/, wenkai);
+      if (lang !== 'zh-tw') await check('a.language[data-lang="zh-tw"]', /^繁體中文$/, wenkai);
+      if (!english) await check('a.language[data-lang="en"]', /^English$/, latin);
+      if (lang !== 'ja') await check('a.language[data-lang="ja"]', /^日本語$/, klee);
+      else await check('.language-options [aria-current]', /^日本語$/, klee);
       await cdp.detach();
       expect(requests.length).toBeGreaterThan(0);
       for (const url of requests) expect(new URL(url).origin).toBe(new URL(page.url()).origin);

@@ -10,57 +10,57 @@ const {lang}=Astro.props as {lang:Language};
 const list=channels(archive,lang);
 const feeds=list.map(item=>({...item,prefix:href(lang)+item.directory}));
 const datasets=[
-  {name:'entities',title:lang === 'zh-tw' ? '百科條目' : lang === 'zh' ? '百科条目' : 'Wiki entries',count:archive.entities.length,formats:['json','csv','jsonl']},
-  {name:'events',title:lang === 'zh-tw' ? '歷史事件' : lang === 'zh' ? '历史事件' : 'Events',count:archive.events.length,formats:['json','csv','jsonl']},
-  {name:'news',title:lang === 'zh-tw' ? '新聞報導' : lang === 'zh' ? '新闻报道' : 'Reports',count:archive.news.length,formats:['json']},
-  {name:'sources',title:lang === 'zh-tw' ? '原始來源' : lang === 'zh' ? '原始来源' : 'Sources',count:archive.sources.length,formats:['json']},
-  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:lang==='en'?'Project layers and evidence':lang==='zh-tw'?'專案分層與證據':'项目分层与证据',count:archive.entities.filter(e=>e.kind==='project').length,formats:['json']}] : []),
-  ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:lang === 'zh-tw' ? '事件地點與證據' : lang === 'zh' ? '事件地点与证据' : 'Event locations and evidence',count:archive.events.length,formats:['json']}] : []),
-  {name:'archive',title:lang === 'zh-tw' ? '完整三語資料' : lang === 'zh' ? '完整三语数据' : 'Trilingual archive',count:null,formats:['json']},
+  {name:'entities',title:({ zh: '百科条目', 'zh-tw': '百科條目', en: 'Wiki entries', ja: '事典の項目' })[lang],count:archive.entities.length,formats:['json','csv','jsonl']},
+  {name:'events',title:({ zh: '历史事件', 'zh-tw': '歷史事件', en: 'Events', ja: '歴史上の出来事' })[lang],count:archive.events.length,formats:['json','csv','jsonl']},
+  {name:'news',title:({ zh: '新闻报道', 'zh-tw': '新聞報導', en: 'Reports', ja: 'ニュース記事' })[lang],count:archive.news.length,formats:['json']},
+  {name:'sources',title:({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Sources', ja: '出典' })[lang],count:archive.sources.length,formats:['json']},
+  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤーと根拠資料' })[lang],count:archive.entities.filter(e=>e.kind==='project').length,formats:['json']}] : []),
+  ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:({ zh: '事件地点与证据', 'zh-tw': '事件地點與證據', en: 'Event locations and evidence', ja: '場所と根拠資料' })[lang],count:archive.events.length,formats:['json']}] : []),
+  {name:'archive',title:({ zh: '完整四语数据', 'zh-tw': '完整四語資料', en: 'Four-language archive', ja: '全データ（4言語）' })[lang],count:null,formats:['json']},
 ];
 ---
 <div class="resources">
   <header class="page-heading" id="feeds"><div>
-    <span class="folio">Open Silicon / {published?'v'+publicRevision:lang === 'zh-tw' ? '預覽' : lang === 'zh' ? '预览' : 'Preview'}</span>
-    <h1>{lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'}</h1>
-    <p>{lang === 'zh-tw' ? '選擇追蹤的內容，或下載保留原始出處的三語資料。' : lang === 'zh' ? '选择关注的内容，或下载保留原始出处的三语数据。' : 'Follow a topic or download records in all three languages, including their sources.'}</p>
-  </div><a class="outline" href="#following">{lang === 'zh-tw' ? '我的追蹤' : lang === 'zh' ? '我的关注' : 'Following'} <Icon name="arrow"/></a></header>
+    <span class="folio">Open Silicon / {published?'v'+publicRevision:({ zh: '预览', 'zh-tw': '預覽', en: 'Preview', ja: 'プレビュー' })[lang]}</span>
+    <h1>{({ zh: '订阅与数据下载', 'zh-tw': '訂閱與資料下載', en: 'Feeds & downloads', ja: '購読とデータのダウンロード' })[lang]}</h1>
+    <p>{({ zh: '选择关注的内容，或下载保留原始出处的四语数据。', 'zh-tw': '選擇追蹤的內容，或下載保留原始出處的四語資料。', en: 'Follow a topic or download records in all four languages, including their sources.', ja: '関心のあるテーマをフォローするか、出典を含む4言語のデータをダウンロードできます。' })[lang]}</p>
+  </div><a class="outline" href="#following">{({ zh: '我的关注', 'zh-tw': '我的追蹤', en: 'Following', ja: 'フォロー中' })[lang]} <Icon name="arrow"/></a></header>
   <div class="resources-grid">
     <section>
-      <span class="folio">{lang === 'zh-tw' ? '新聞訂閱' : lang === 'zh' ? '新闻订阅' : 'NEWS FEEDS'}</span>
-      <h2><label for="channel">{lang === 'zh-tw' ? '選擇訂閱範圍' : lang === 'zh' ? '选择订阅范围' : 'Choose a feed'}</label></h2>
+      <span class="folio">{({ zh: '新闻订阅', 'zh-tw': '新聞訂閱', en: 'NEWS FEEDS', ja: 'ニュースを購読' })[lang]}</span>
+      <h2><label for="channel">{({ zh: '选择订阅范围', 'zh-tw': '選擇訂閱範圍', en: 'Choose a feed', ja: '購読する範囲を選択' })[lang]}</label></h2>
       <select id="channel">
         <option value={feeds[0].prefix} data-count={feeds[0].reports.length}>{feeds[0].label}</option>
         {['project','topic','region'].map(group=>
-          <optgroup label={group==='project'?(lang === 'zh-tw' ? '按專案' : lang === 'zh' ? '按项目' : 'Projects'):group==='topic'?(lang === 'zh-tw' ? '按技術分類' : lang === 'zh' ? '按技术分类' : 'Topics'):(lang === 'zh-tw' ? '按地區' : lang === 'zh' ? '按地区' : 'Regions')}>
+          <optgroup label={group==='project'?(({ zh: '按项目', 'zh-tw': '按專案', en: 'Projects', ja: 'プロジェクト別' })[lang]):group==='topic'?(({ zh: '按技术分类', 'zh-tw': '按技術分類', en: 'Topics', ja: '技術分野別' })[lang]):(({ zh: '按地区', 'zh-tw': '按地區', en: 'Regions', ja: '地域別' })[lang])}>
             {feeds.filter(s=>s.type===group).map(s=><option value={s.prefix} data-count={s.reports.length}>{s.label}</option>)}
           </optgroup>)}
       </select>
-      <small aria-live="polite"><span id="feed-count">{feeds[0].reports.length}</span> {lang === 'zh-tw' ? '篇報導' : lang === 'zh' ? '篇报道' : 'reports'}</small>
+      <small aria-live="polite"><span id="feed-count">{feeds[0].reports.length}</span> {({ zh: '篇报道', 'zh-tw': '篇報導', en: 'reports', ja: '件の記事' })[lang]}</small>
       <ul>
         {formats.map(f=><li data-format={f.file}>
           <strong>{f.name}</strong>
-          {published ? <><a href={feeds[0].prefix+f.file}>{lang === 'zh-tw' ? '開啟' : lang === 'zh' ? '打开' : 'Open'} <Icon name="external" size={13}/></a>
-          <button class="outline" type="button">{lang === 'zh-tw' ? '複製網址' : lang === 'zh' ? '复制地址' : 'Copy URL'}</button></> : <span>{lang === 'zh-tw' ? '待發布' : lang === 'zh' ? '待发布' : 'Not published'}</span>}
+          {published ? <><a href={feeds[0].prefix+f.file}>{({ zh: '打开', 'zh-tw': '開啟', en: 'Open', ja: '開く' })[lang]} <Icon name="external" size={13}/></a>
+          <button class="outline" type="button">{({ zh: '复制地址', 'zh-tw': '複製網址', en: 'Copy URL', ja: 'URL をコピー' })[lang]}</button></> : <span>{({ zh: '待发布', 'zh-tw': '待發布', en: 'Not published', ja: '公開前' })[lang]}</span>}
         </li>)}
       </ul>
     </section>
     <a class="watch-link" href="#following">
-      <b>{lang === 'zh-tw' ? '我的追蹤' : lang === 'zh' ? '我的关注' : 'Following'}</b>
-      <span>{lang === 'zh-tw' ? '按專案、主題或技術交集預覽追蹤內容。' : lang === 'zh' ? '按项目、主题或技术交集预览关注内容。' : 'Preview updates by project, topic or technology combination.'}</span>
+      <b>{({ zh: '我的关注', 'zh-tw': '我的追蹤', en: 'Following', ja: 'フォロー中' })[lang]}</b>
+      <span>{({ zh: '按项目、主题或技术交集预览关注内容。', 'zh-tw': '按專案、主題或技術交集預覽追蹤內容。', en: 'Preview updates by project, topic or technology combination.', ja: 'プロジェクト、分野、技術の組み合わせごとに更新内容をプレビューできます。' })[lang]}</span>
       <Icon name="arrow" size={22}/>
     </a>
     <section class="dataset-panel">
-      <h2>{lang === 'zh-tw' ? '三語資料集' : lang === 'zh' ? '三语数据集' : 'Trilingual datasets'}</h2>
-      <p>{published ? (lang === 'zh-tw' ? '三語版本共用 ID，保留更新時間和出處。' : lang === 'zh' ? '三语版本共用 ID，保留更新时间和出处。' : 'Records share the same IDs, timestamps and sources across all three languages.') :
-        (lang === 'zh-tw' ? '目前為編輯預覽，訂閱和下載將在簽核發布後開放。' : lang === 'zh' ? '当前为编辑预览，订阅和下载将在签核发布后开放。' : 'Editorial preview. Feeds and downloads become available after approval and publication.')}</p>
+      <h2>{({ zh: '四语数据集', 'zh-tw': '四語資料集', en: 'Four-language datasets', ja: '4言語のデータセット' })[lang]}</h2>
+      <p>{published ? (({ zh: '四语版本共用 ID，保留更新时间和出处。', 'zh-tw': '四語版本共用 ID，保留更新時間和出處。', en: 'Records share the same IDs, timestamps and sources across all four languages.', ja: '4言語で同じ ID を使い、更新日時と出典を保持しています。' })[lang]) :
+        (({ zh: '当前为编辑预览，订阅和下载将在签核发布后开放。', 'zh-tw': '目前為編輯預覽，訂閱和下載將在簽核發布後開放。', en: 'Editorial preview. Feeds and downloads become available after approval and publication.', ja: '編集用プレビューです。購読とダウンロードは承認後の公開時に利用できます。' })[lang])}</p>
       <ul>
         {datasets.map(set=><li>
-          <strong>{set.title} <small>{set.count ?? (published?'v'+publicRevision:lang === 'zh-tw' ? '預覽' : lang === 'zh' ? '预览' : 'Preview')}</small></strong>
+          <strong>{set.title} <small>{set.count ?? (published?'v'+publicRevision:({ zh: '预览', 'zh-tw': '預覽', en: 'Preview', ja: 'プレビュー' })[lang])}</small></strong>
           {set.formats.map(ext=>published?<a download href={base+'/api/v1/'+set.name+'.'+ext}>{ext.toUpperCase()}</a>:<span>{ext.toUpperCase()}</span>)}
         </li>)}
       </ul>
-      {published && <a class="more" href={base+'/manifest.json'}>{lang === 'zh-tw' ? '檢視發布清單' : lang === 'zh' ? '查看发布清单' : 'Release manifest'}<Icon name="arrow" size={15}/></a>}
+      {published && <a class="more" href={base+'/manifest.json'}>{({ zh: '查看发布清单', 'zh-tw': '檢視發布清單', en: 'Release manifest', ja: '公開ファイル一覧' })[lang]}<Icon name="arrow" size={15}/></a>}
     </section>
   </div>
   <Following {lang} />
@@ -84,9 +84,9 @@ const datasets=[
       const link=button.parentElement!.querySelector('a')!.href;
       try {
         await navigator.clipboard.writeText(link);
-        button.textContent=lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
-        setTimeout(()=>{button.textContent=lang === 'zh-tw' ? '複製網址' : lang === 'zh' ? '复制地址' : 'Copy URL'},1600);
-      } catch {window.prompt(lang === 'zh-tw' ? '複製訂閱網址' : lang === 'zh' ? '复制订阅地址' : 'Copy feed URL',link)}
+        button.textContent=({ zh: '已复制', 'zh-tw': '已複製', en: 'Copied', ja: 'コピーしました' })[lang];
+        setTimeout(()=>{button.textContent=({ zh: '复制地址', 'zh-tw': '複製網址', en: 'Copy URL', ja: 'URL をコピー' })[lang]},1600);
+      } catch {window.prompt(({ zh: '复制订阅地址', 'zh-tw': '複製訂閱網址', en: 'Copy feed URL', ja: 'フィードの URL をコピー' })[lang],link)}
     });
   }
 </script>

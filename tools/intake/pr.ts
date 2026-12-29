@@ -9,7 +9,7 @@ const repo = 'retroSoC/material';
 const git = (...args: string[]) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 8_000_000 }).trimEnd();
 const gh = (...args: string[]) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 2_000_000 }).trim();
-const title = (batch: string) => 'content: review ' + batch + ' trilingual release';
+const title = (batch: string) => 'content: review ' + batch + ' four-language release';
 export const branchFor = (batch: string) => 'dev/intake-' + batch;
 
 export function verifyScope(changed: string[], expected: Files, contents: (path: string) => string) {
@@ -123,9 +123,9 @@ export function checkHandoff(dir: string, batch: string, head: string) {
     signed ? 'Reviewed snapshot · ' + last.id : 'Draft only. No publication decision.',
     'Revision · ' + head,
     '## Verification',
-    'Recheck all three languages and evidence. The branch scope was compared with the local proposal. Verify the current GitHub preview and protected review before merging.',
+    'Recheck all four languages and evidence. The branch scope was compared with the local proposal. Verify the current GitHub preview and protected review before merging.',
     '## Recovery',
-    'Withdraw the affected source or issue a new signed correction. Rebuild and verify all three language routes.',
+    'Withdraw the affected source or issue a new signed correction. Rebuild and verify all four language routes.',
   ].join('\n\n');
   return { branch, head, base, batch, signed, summary, paths: changed };
 }

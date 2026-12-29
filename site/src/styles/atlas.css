@@ -148,7 +148,7 @@
 .geo-tabs button { display:flex; align-items:baseline; justify-content:space-between; gap:6px; background:var(--wash); padding:13px 16px; font-size:14px; font-weight:620; text-align:left; border-bottom:3px solid transparent; }
 .geo-tabs button[aria-pressed=true] { color:var(--paper,#fff); background:var(--ink); border-color:var(--spot); }
 .geo-tabs button:not([aria-pressed=true]):hover { background:var(--soft); color:var(--action); }
-.geo-tabs b { font:500 20px var(--mono); }
+.geo-tabs b { font:500 20px var(--mono); flex:none; white-space:nowrap; }
 .geo-explain { padding:12px 16px; background:var(--wash); border-left:3px solid var(--spot); font-size:14px; }
 .geo-links { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px; font-weight:650; font-size:14px; color:var(--green); }
 .geo-links a:hover,.geo-correct:hover { text-decoration:underline; }

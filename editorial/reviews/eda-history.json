@@ -1,17 +1,18 @@
 {
   "batch": "eda-history",
-  "base": 102,
+  "base": 105,
   "versions": {
     "facts": "321b249dbddb4507c0590e8fe4eac71ecf0be31f7583faaef168902040d746dc",
     "zh": "1c2d81fd3792a07442882e98a45ad697c3ea05d2474c3b7067cccc2dbff5440f",
     "en": "f3147a348b3f182fc40f0ad64460007e06d5ca6ea803ab22de3668ea5d9fe418",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "787a15ea3eab500e1529cedbad505fb4133ec987a78faf98b639bd2c0afd9783"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "787a15ea3eab500e1529cedbad505fb4133ec987a78faf98b639bd2c0afd9783",
+    "ja": "c0237f31aca3995308a32304776f9a28f6ed7817578a9e7f58d7f0d710df165f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.534Z",
+  "reviewedAt": "2026-12-29T08:37:24.206Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -205,5 +207,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，eda-history 校样 8dddbe0c4f6e，界面 508377640b39。核对本批次 10 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 30 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for eda-history. Proof 57579466d48c, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 30 sources."
 }

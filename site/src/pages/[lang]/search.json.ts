@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import { languages, type Language } from '../../../../schemas/archive';
 import { insights, shuttles } from '../../lib/catalog';
-import { nav, href } from '../../lib/i18n';
+import { nav, href, displayAlias } from '../../lib/i18n';
 import { listing } from '../../lib/records';
 import { fold } from '../../lib/browse';
 
@@ -20,8 +20,8 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
       name: row.title,
       kind: row.section,
       info: 'on' in row.item ? [row.label, [row.date,row.item.end].filter(Boolean).join(' – ')].join(' · ') : row.label,
-      terms: fold(row.meta.text + ' ' + (section === 'wiki' ? (bodies.get(row.id + '/' + lang) ?? '') : '')),
-      aliases: 'name' in row.item ? row.item.aliases.map(fold) : [],
+      terms: fold(row.meta.text + ' ' + (section === 'wiki' ? languages.map(code => bodies.get(row.id + '/' + code) ?? '').join(' ') : '')),
+      aliases: 'name' in row.item ? row.item.aliases.flatMap(alias=>[fold(alias),fold(displayAlias(alias, 'ja'))]) : [],
     })),
   );
   const records = shuttles.map(({run,host}) => ({
@@ -36,11 +36,11 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
   const features = insights.map((issue) => ({
     url: href(lang,'insights/'+issue.id),
     name: issue.title[lang],
-    kind: lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights',
+    kind: ({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang],
     info: issue.until,
-    aliases: [fold(issue.id), fold(issue.title.zh), fold(issue.title.en)],
-    terms: fold([issue.id, (lang === 'zh-tw' ? 'Insights 專題與精選' : 'Insights 专题与精选'), issue.title.zh, issue.title.en, issue.intro[lang],
-      ...issue.sections.flatMap((section) => [section.event, section.heading[lang], section.body[lang]])].join(' ')),
+    aliases: [fold(issue.id), ...Object.values(issue.title).map(fold)],
+    terms: fold([issue.id, 'Insights 專題與精選 专题与精选 特集', ...Object.values(issue.title), ...Object.values(issue.intro),
+      ...issue.sections.flatMap((section) => [section.event, ...Object.values(section.heading), ...Object.values(section.body)])].join(' ')),
   }));
   return Response.json([...items,...records,...features]);
 };

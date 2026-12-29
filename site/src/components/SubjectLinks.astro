@@ -5,20 +5,20 @@ import {href} from '../lib/i18n';
 const {id,lang}=Astro.props as {id:string;lang:Language};
 const entry=subjects.get(id)!;
 const rows=[
-  {key:'primary',label:lang === 'zh-tw' ? '主體事件' : lang === 'zh' ? '主体事件' : 'Main subject',count:entry.primary.length,path:href(lang,'timeline')+'?entity='+id+'&scope=primary'},
-  {key:'related',label:lang === 'zh-tw' ? '關聯參與' : lang === 'zh' ? '关联参与' : 'Participant',count:entry.related.length,path:href(lang,'timeline')+'?entity='+id+'&scope=related'},
-  {key:'reports',label:lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Reports',count:entry.reports.length,path:href(lang,'news')+'?entity='+id},
-  {key:'cases',label:lang === 'zh-tw' ? '直接技術案例' : lang === 'zh' ? '直接技术案例' : 'Direct uses',count:entry.cases.length,path:href(lang,'landscape')+'?uses='+id+'#technical-links'},
+  {key:'primary',label:({ zh: '主体事件', 'zh-tw': '主體事件', en: 'Main subject', ja: '主な対象' })[lang],count:entry.primary.length,path:href(lang,'timeline')+'?entity='+id+'&scope=primary'},
+  {key:'related',label:({ zh: '关联参与', 'zh-tw': '關聯參與', en: 'Participant', ja: '参加・協力' })[lang],count:entry.related.length,path:href(lang,'timeline')+'?entity='+id+'&scope=related'},
+  {key:'reports',label:({ zh: '相关报道', 'zh-tw': '相關報導', en: 'Reports', ja: '関連記事' })[lang],count:entry.reports.length,path:href(lang,'news')+'?entity='+id},
+  {key:'cases',label:({ zh: '直接技术案例', 'zh-tw': '直接技術案例', en: 'Direct uses', ja: '直接の使用例' })[lang],count:entry.cases.length,path:href(lang,'landscape')+'?uses='+id+'#technical-links'},
 ];
 ---
 <div class="subject-links" data-pagefind-ignore>
   <div class="destinations">
     {rows.map(row=>row.count?
       <a data-scope={row.key} href={row.path}><span>{row.label}</span><strong>{row.count}</strong><b aria-hidden="true">↗</b></a>:
-      <div data-scope={row.key}><span>{row.label}</span><strong>{lang === 'zh-tw' ? '暫無紀錄' : lang === 'zh' ? '暂无记录' : 'No records'}</strong></div>)}
+      <div data-scope={row.key}><span>{row.label}</span><strong>{({ zh: '暂无记录', 'zh-tw': '暫無紀錄', en: 'No records', ja: '記録なし' })[lang]}</strong></div>)}
   </div>
-  <p>{lang === 'zh-tw' ? '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實作紀錄，依事件和版本排除重複紀錄。' : lang === 'zh' ? '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。' : 'We count events separately for main subjects and other participants. Each documented use or implementation counts once per event and version.'}</p>
-  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{lang === 'zh-tw' ? '按事件關係追蹤' : lang === 'zh' ? '按事件关系关注' : 'Follow by event role'} →</a>
+  <p>{({ zh: '主体事件与关联参与分开计数。直接技术案例只计有来源的使用或实现记录，按事件和版本去重。', 'zh-tw': '主體事件與關聯參與分開計數。直接技術案例只計有來源的使用或實作紀錄，依事件和版本排除重複紀錄。', en: 'We count events separately for main subjects and other participants. Each documented use or implementation counts once per event and version.', ja: '主な対象として登場する場合と参加・協力する場合を別々に集計します。直接の使用例は、使用や実装が出典で確認できるものを、出来事とバージョンの組み合わせごとに1件と数えます。' })[lang]}</p>
+  <a class="follow-entity" href={href(lang,'resources')+'?entity='+id+'&scope=all#following'}>{({ zh: '按事件关系关注', 'zh-tw': '按事件關係追蹤', en: 'Follow by event role', ja: '出来事との関係でフォロー' })[lang]} →</a>
 </div>
 <style>
 .follow-entity{display:inline-block;color:var(--green);font-size:14px;font-weight:650;margin-top:10px}

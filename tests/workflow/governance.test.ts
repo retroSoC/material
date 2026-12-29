@@ -178,6 +178,11 @@ it('keeps the observation workflow read-only, disabled by default and bound to p
     number:7,state:'open',draft:false,base:{repo:{full_name:repo},ref:'main',sha:env.GITHUB_SHA},
     head:{repo:{full_name:repo},sha:'b'.repeat(40)}};
   expect(observe(env,get)).toContain('ready');
+  const old=(state:string)=>(path:string)=>path==='branches/main'?get(path):{
+    ...get(path),state,base:{repo:{full_name:repo},ref:'main',sha:'d'.repeat(40)}};
+  expect(observe(env,old('closed'))).toContain('closed. Not eligible');
+  expect(()=>observe(env,old('open'))).toThrow('Changed revision');
+  expect(()=>observe(env,old('unknown'))).toThrow('Changed revision');
   expect(()=>observe({...env,GITHUB_SHA:'c'.repeat(40)},get)).toThrow();
 });
 it('accepts a quoted local term in English prose, never a quote alone',async()=>{

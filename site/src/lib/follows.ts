@@ -5,7 +5,7 @@ import { roleMatch, roles, unclassified } from './functions';
 import { accessOptions, matchesProject, projectFacts, purposeNames, type ProjectFacts } from './project-facts';
 import {geography,matchesGeo,placeIndex,placeRoles,type GeoInfo} from './places';
 import { involves, scopes, type Scope } from './subjects';
-import { bilingualContent, lastBilingualRevision } from './record-keys';
+import { bilingualContent, lastBilingualRevision, trilingualContent, lastTrilingualRevision } from './record-keys';
 
 export type LegacyRule = { project:string; topic:string };
 export type ProjectConditions = {layer?:string; access?:string; purpose?:string; role?:string};
@@ -13,7 +13,7 @@ export type ProjectRule = {compareProjects:string[]} | ProjectConditions;
 export type Rule = LegacyRule | ProjectRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
 export type CaseLink={event:string;version:string;targets:string[]};
 export type Item = {
-  id: string; path: string; title: string; date: string; hash: string; legacyHash?:string; bilingualHash?:string;
+  id: string; path: string; title: string; date: string; hash: string; legacyHash?:string; bilingualHash?:string; trilingualHash?:string;
   profile?: ProjectFacts & { roles:string[]; source:string };
   eventIds: string[]; conditions: { projects: string[]; topics: string[]; geography?:GeoInfo; cases?:CaseLink[] }[];
 };
@@ -54,7 +54,9 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
     return {
       id: row.id, path: report ? 'news' : 'events', title: row.title[lang],
       date: report ? sources.get(row.source)?.published ?? '' : row.on,
-      legacyHash, bilingualHash, hash: hash(payload), eventIds: related.map((e) => e.id), conditions: related.map(condition),
+      legacyHash, bilingualHash,
+      trilingualHash: Object.hasOwn(row.title,'ja') ? hash(trilingualContent(payload)) : undefined,
+      hash: hash(payload), eventIds: related.map((e) => e.id), conditions: related.map(condition),
     };
   }
   // A project is a separate record. No event conditions means that legacy
@@ -67,9 +69,12 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
     if(cited.some(s=>s?.verification!=='checked') ||
       ![review.source,...review.functions.map(f=>f.source),...(entity.disclosure?.layers??[]).map(l=>l.source)]
         .every(s=>entity.sources.includes(s))) continue;
+    const body = article?.(entity.id);
+    const oldBody = Array.isArray(body) ? body.slice(0,3) : body;
     profiles.push({
       id:entity.id, path:'wiki', title:entity.name[lang], date:'', eventIds:[], conditions:[],
-      hash:hash([entity,cited,article?.(entity.id)]),
+      hash:hash([entity,cited,body]),
+      trilingualHash: Object.hasOwn(entity.name,'ja') ? hash(trilingualContent([entity,cited,oldBody])) : undefined,
       profile:{ ...projectFacts(entity), roles:review.functions.map(f=>f.role), source:review.source },
     });
   }
@@ -228,7 +233,9 @@ export function advance(previous: Baseline | undefined, revision: number, items:
     // Compare the evidence they actually saw, then store the full new hash.
     const priorHashes = previous.revision <= lastBilingualRevision
       ? new Map(items.map(item=>[item.id,previous.revision<95 && revision>=95 && item.legacyHash
-        ? item.legacyHash : item.bilingualHash])) : undefined;
+        ? item.legacyHash : item.bilingualHash]))
+      : previous.revision <= lastTrilingualRevision && revision > lastTrilingualRevision
+        ? new Map(items.map(item=>[item.id,item.trilingualHash])) : undefined;
     const active = new Set(items.flatMap((i) => [i.id, ...i.eventIds]));
     for (const id of Object.keys(seen)) {
       if (!Object.hasOwn(previous.seen, id)) updates.added.push(id);

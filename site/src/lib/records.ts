@@ -2,7 +2,7 @@ import {projectFacts} from './project-facts';
 import {documentedPlaces, geography, eventRegions, placeIndex} from './places';
 import { eventFacet } from './event-filter';
 import { archive, profiles, events, forEntity, participants, project, relatedEvents, reports, source } from './catalog';
-import { entityKinds, formatDate, href, eventLabel, nav, topicNames } from './i18n';
+import { entityKinds, formatDate, href, eventLabel, nav, topicNames, localizedAliases } from './i18n';
 import type { Language, Milestone, Project, Report } from '../../../schemas/archive';
 import type { Facet, FilterRow, Section } from './browse';
 
@@ -27,7 +27,7 @@ export function metadata(item: Milestone | Report | Project, occurrence?: Milest
   const facets = related.map(facet);
   const labels =
     'name' in item
-      ? [...Object.values(item.name), ...Object.values(item.intro), ...item.aliases]
+      ? [...Object.values(item.name), ...Object.values(item.intro), ...localizedAliases(item.aliases)]
       : [...Object.values(item.title), ...Object.values(item.summary)];
   if ('events' in item) {
     const ref = source(item.source);
@@ -38,7 +38,7 @@ export function metadata(item: Milestone | Report | Project, occurrence?: Milest
   if (!('name' in item)) {
     for (const id of new Set(related.flatMap(participants))) {
       const entity = project(id);
-      labels.push(...Object.values(entity.name), ...entity.aliases);
+      labels.push(...Object.values(entity.name), ...localizedAliases(entity.aliases));
     }
   }
   for (const event of related) {

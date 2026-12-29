@@ -24,8 +24,8 @@ test('exports preserve evidence and per-batch revisions across releases', { time
     const load = (file: string) => JSON.parse(read(file));
     publicFiles(out, edition, languages.flatMap(lang => [lang + '/', lang + '/events/tt01-opens/']), [first, second]);
     expect(load('manifest.json')).toMatchObject({
-      revision: 2, format: 'trilingual', languages: ['zh','zh-tw','en'],
-      totals: { pages: 6, entities: 2, events: 4, news: 2 },
+      revision: 2, format: 'quadrilingual', languages: ['zh','zh-tw','en','ja'],
+      totals: { pages: 8, entities: 2, events: 4, news: 2 },
     });
     const archive = load('api/v1/archive.json');
     expect(archive.versions['tt01-opens']).toEqual({ revision: 1, updatedAt: first.createdAt });
@@ -44,12 +44,16 @@ test('exports preserve evidence and per-batch revisions across releases', { time
       expect(read(stem + '.csv')).toContain(evidence);
       expect(read(stem + '.csv')).toContain(first.createdAt);
       const [header, record] = read(stem + '.csv').split('\r\n');
-      expect(header).toMatch(/"updated_at","zh-tw","summary_zh-tw"$/);
+      expect(header).toMatch(/"updated_at","zh-tw","summary_zh-tw","ja","summary_ja"$/);
       const tw = (rows[0].name ?? rows[0].title)['zh-tw'];
       const summary = (rows[0].intro ?? rows[0].summary)['zh-tw'];
       expect(tw).toBeTruthy();
       expect(summary).toBeTruthy();
-      expect(record.endsWith(',' + csvCell(tw) + ',' + csvCell(summary))).toBe(true);
+      const titleJa = (rows[0].name ?? rows[0].title).ja;
+      const summaryJa = (rows[0].intro ?? rows[0].summary).ja;
+      expect(titleJa).toBeTruthy();
+      expect(summaryJa).toBeTruthy();
+      expect(record.endsWith(',' + [tw, summary, titleJa, summaryJa].map(s=>csvCell(s)).join(','))).toBe(true);
     }
     for (const lang of languages) {
       const prefix = lang + '/feeds/project/tiny-tapeout/';
@@ -71,7 +75,7 @@ test('exports preserve evidence and per-batch revisions across releases', { time
       expect(read(prefix + 'atom.xml').match(/<entry>/g)).toHaveLength(1);
       const sitemap = read(lang + '/sitemap.xml');
       expect(sitemap.match(/<loc>/g)).toHaveLength(2);
-      expect(sitemap.match(/hreflang=/g)).toHaveLength(6);
+      expect(sitemap.match(/hreflang=/g)).toHaveLength(2 * languages.length);
       for (const other of languages) {
         expect(sitemap).toContain('hreflang="' + languageTags[other] + '" href="' +
           siteAddress().site + other + '/events/tt01-opens/"');

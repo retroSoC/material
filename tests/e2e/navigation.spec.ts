@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { languages } from '../../schemas/archive';
 import { navigate } from './navigation';
 
 test('one keyboard navigation across the menu breakpoint', async ({page})=>{
@@ -10,7 +11,10 @@ test('one keyboard navigation across the menu breakpoint', async ({page})=>{
     await expect(page.locator('nav')).toHaveCount(1);
     await expect(page.locator('#lookup')).toHaveCount(1);
     await expect(page.locator('.language-picker')).toHaveCount(1);
-    await expect(page.locator('.language')).toHaveCount(2);
+    const peers=page.locator('a.language');
+    await expect(peers).toHaveCount(languages.length-1);
+    expect(await peers.evaluateAll(links=>links.map(a=>a.getAttribute('data-lang'))))
+      .toEqual(languages.filter(lang=>lang!=='en'));
     await expect(region).toBeHidden();
     await button.press('Enter');
     await expect(button).toHaveAttribute('aria-expanded','true');

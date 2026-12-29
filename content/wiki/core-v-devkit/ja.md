@@ -1,0 +1,1 @@
+開発ボードにはGlobalFoundriesの22FDXプロセスで製造したチップを搭載している。チップはCV32E40Pコア、メモリ、周辺回路、QuickLogicの組み込みFPGAを集積している。マニュアルによると、組み込みFPGAはSolderpad 2.1の下で公開されたRTLの範囲に含まれない。

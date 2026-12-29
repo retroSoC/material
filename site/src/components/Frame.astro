@@ -20,17 +20,17 @@ interface Props {
 }
 const { lang, path, title } = Astro.props;
 const zh = lang !== 'en';
-const languageLabel = { zh: '选择语言', 'zh-tw': '選擇語言', en: 'Choose language' };
-const abbreviations = { zh: '简', 'zh-tw': '繁', en: 'EN' };
+const languageLabel = { zh: '选择语言', 'zh-tw': '選擇語言', en: 'Choose language', ja: '言語を選択' };
+const abbreviations = { zh: '简', 'zh-tw': '繁', en: 'EN', ja: '日' };
 const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || 'home';
 const primary = ['home','news','timeline','wiki','tapeouts'] as const;
 const explore = [
-  ...(insights.length ? [{key:'insights', title:lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights', icon:'book' as const}] : []),
-  {key:'landscape', title:lang === 'zh-tw' ? '技術全景' : lang === 'zh' ? '技术全景' : 'Landscape', icon:'filters'},
-  {key:'atlas', title:lang === 'zh-tw' ? '事件地圖' : lang === 'zh' ? '事件地图' : 'Atlas', icon:'globe'},
-  {key:'statistics', title:lang === 'zh-tw' ? '資料統計' : lang === 'zh' ? '数据统计' : 'Statistics', icon:'stats'},
-  {key:'sources', title:lang === 'zh-tw' ? '來源與證據' : lang === 'zh' ? '来源与证据' : 'Sources', icon:'source'},
-  {key:'resources', title:lang === 'zh-tw' ? '訂閱與下載' : lang === 'zh' ? '订阅与下载' : 'Feeds & data', icon:'rss'},
+  ...(insights.length ? [{key:'insights', title:({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang], icon:'book' as const}] : []),
+  {key:'landscape', title:({ zh: '技术全景', 'zh-tw': '技術全景', en: 'Landscape', ja: '技術一覧' })[lang], icon:'filters'},
+  {key:'atlas', title:({ zh: '事件地图', 'zh-tw': '事件地圖', en: 'Atlas', ja: '出来事の地図' })[lang], icon:'globe'},
+  {key:'statistics', title:({ zh: '数据统计', 'zh-tw': '資料統計', en: 'Statistics', ja: '統計' })[lang], icon:'stats'},
+  {key:'sources', title:({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources', ja: '出典と根拠' })[lang], icon:'source'},
+  {key:'resources', title:({ zh: '订阅与下载', 'zh-tw': '訂閱與下載', en: 'Feeds & data', ja: '購読とダウンロード' })[lang], icon:'rss'},
 ] as const;
 ---
 <!doctype html>
@@ -49,14 +49,14 @@ const explore = [
       <link rel="alternate" hreflang={languageTags[locale]} href={publicOrigin+href(locale,path)} />)}
   </head>
   <body>
-    <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
+    <a class="skip" href="#main">{({ zh: '跳到正文', 'zh-tw': '跳到正文', en: 'Skip to content', ja: '本文へ移動' })[lang]}</a>
     <header class="mast">
       <div class="wrap head">
         <a class="brand" href={href(lang)}><img src={base + '/mark.svg'} width="34" height="34" alt=""/>Open Silicon</a>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={lang === 'zh-tw' ? '主選單' : lang === 'zh' ? '主菜单' : 'Main menu'}>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={({ zh: '主菜单', 'zh-tw': '主選單', en: 'Main menu', ja: 'メインメニュー' })[lang]}>
           <Icon name="menu" size={21}/>
         </button>
-        <nav id="navigation" aria-label={lang === 'zh-tw' ? '主導覽列' : lang === 'zh' ? '主导航' : 'Main navigation'}>
+        <nav id="navigation" aria-label={({ zh: '主导航', 'zh-tw': '主導覽列', en: 'Main navigation', ja: 'メインナビゲーション' })[lang]}>
           <div class="primary-links">
             {primary.map(key=>
               <a href={href(lang,key==='home'?'':key)} aria-current={active===key?'page':undefined}>
@@ -64,7 +64,7 @@ const explore = [
               </a>)}
             <button class="explore-toggle" aria-expanded="false" aria-controls="explore"
               aria-current={explore.some(item=>item.key===active)?'true':undefined}>
-              {zh?'探索':'Explore'}<Icon name="down" size={14}/>
+              {({ zh: '探索', 'zh-tw': '探索', en: 'Explore', ja: '探す' })[lang]}<Icon name="down" size={14}/>
             </button>
           </div>
           <div id="explore">
@@ -98,11 +98,11 @@ const explore = [
     </header>
     <main id="main" class="wrap" data-pagefind-body><slot /></main>
     <footer class="wrap">
-      {published ? <span>{lang === 'zh-tw' ? '開源晶片檔案 · 簡中、繁中與英文' : lang === 'zh' ? '开源芯片档案 · 简中、繁中与英文' : 'Open Silicon · Three languages'} · <small>v{publicRevision}</small></span> :
-        <span><span class="led"></span> {lang === 'zh-tw' ? '本機三語預覽 · 內容待編輯審核' : lang === 'zh' ? '本地三语预览 · 内容待编辑审核' : 'Local trilingual preview · Editorial review pending'}</span>}
-      {insights.length>0 && <a href={href(lang,'insights')}>{lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights'}</a>}
-      <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{lang === 'zh-tw' ? '訂閱與資料下載' : lang === 'zh' ? '订阅与数据下载' : 'Feeds & downloads'}</a>
-      <a href={href(lang,'sources')}>{lang === 'zh-tw' ? '來源與證據等級' : lang === 'zh' ? '来源与证据等级' : 'Sources and evidence grades'} <Icon name="arrow" size={16}/></a>
+      {published ? <span>{({ zh: '开源芯片档案 · 简中、繁中、英文与日文', 'zh-tw': '開源晶片檔案 · 簡中、繁中、英文與日文', en: 'Open Silicon · Four languages', ja: 'オープンソースチップの記録 · 4言語対応' })[lang]} · <small>v{publicRevision}</small></span> :
+        <span><span class="led"></span> {({ zh: '本地四语预览 · 内容待编辑审核', 'zh-tw': '本機四語預覽 · 內容待編輯審核', en: 'Local four-language preview · Editorial review pending', ja: 'ローカルプレビュー（4言語）· 編集部の確認待ち' })[lang]}</span>}
+      {insights.length>0 && <a href={href(lang,'insights')}>{({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang]}</a>}
+      <a href={href(lang,'resources')}><Icon name="feed" size={16}/>{({ zh: '订阅与数据下载', 'zh-tw': '訂閱與資料下載', en: 'Feeds & downloads', ja: '購読とデータのダウンロード' })[lang]}</a>
+      <a href={href(lang,'sources')}>{({ zh: '来源与证据等级', 'zh-tw': '來源與證據等級', en: 'Sources and evidence grades', ja: '出典の種類と区分' })[lang]} <Icon name="arrow" size={16}/></a>
     </footer>
     <script>
       import '../lib/mast';

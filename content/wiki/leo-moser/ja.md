@@ -1,0 +1,1 @@
+LibreLaneのパッケージ情報には、MoserとMohamed Gaberがメンテナーとして記載されている。MoserはGreyhoundの発表で、RISC-VのSoCと組み込みFPGAを密結合する方法を説明した。

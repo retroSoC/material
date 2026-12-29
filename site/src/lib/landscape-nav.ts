@@ -38,7 +38,7 @@ export function landscapeLinks(lang: Language) {
     }
     selected.set('from','landscape');
     back.href = target.href;
-    back.querySelector('span')!.textContent = (lang !== 'en' ? '返回' : 'Back to ') + nav.landscape[lang];
+    back.querySelector('span')!.textContent = (({ zh: '返回', 'zh-tw': '返回', en: 'Back to ', ja: '戻る' })[lang]) + nav.landscape[lang];
   }
   if (page) {
     const query = new URLSearchParams(selected);
@@ -97,7 +97,7 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
       option.parentElement!.querySelector('small')!.textContent = String(
         matching.filter(({meta}) => !option.value || meta.topics.includes(option.value)).length);
     }
-    count.textContent = lang !== 'en' ? total + (lang === 'zh-tw' ? ' 個專案' : ' 个项目') : total + (total === 1 ? ' project' : ' projects');
+    count.textContent = lang === 'ja' ? total+'件のプロジェクト' : lang !== 'en' ? total + (lang === 'zh-tw' ? ' 個專案' : ' 个项目') : total + (total === 1 ? ' project' : ' projects');
     empty.hidden = !!total;
     grid.hidden = !total;
     if (update) {
@@ -114,12 +114,12 @@ export function setupLandscape(form: HTMLFormElement, lang: Language) {
     const kits=form.querySelector<HTMLSelectElement>('[name=pdk]')!;
     const pdk=query.get('pdk');
     if(pdk && ![...kits.options].some(option=>option.value===pdk))
-      kits.add(new Option(lang!=='en'?(lang === 'zh-tw' ? '不可用的製程套件' : '不可用的工艺套件'):'Unavailable PDK',pdk));
+      kits.add(new Option(lang === 'ja' ? '利用できない PDK' : lang!=='en'?(lang === 'zh-tw' ? '不可用的製程套件' : '不可用的工艺套件'):'Unavailable PDK',pdk));
     for (const field of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')) {
       const value = query.get(field.name) ?? '';
       if(field instanceof HTMLSelectElement && value && projectFilters.some(k=>field.name===k) &&
         ![...field.options].some(o=>o.value===value))
-        field.add(new Option(lang==='en'?'Unavailable':lang==='zh-tw'?'不可用':'不可用',value));
+        field.add(new Option(({ zh: '不可用', 'zh-tw': '不可用', en: 'Unavailable', ja: '利用不可' })[lang],value));
       if (field instanceof HTMLInputElement && field.type !== 'search') field.checked = field.name==='role'?value.split(',').includes(field.value):field.value === value;
       else {
         field.value = value;

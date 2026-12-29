@@ -1,4 +1,5 @@
 @import './wenkai.css';
+@import './klee.css';
 
 :root {
   --bg: #faf9f5;
@@ -34,6 +35,20 @@
 }
 :root:is(:lang(zh-TW), :lang(zh-Hant)) {
   --han-fallback: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+/* Select shared Han characters by the nearest language tag. The Japanese
+   subsets intentionally exclude ASCII so part numbers and units stay legible. */
+:root:lang(ja), [lang]:lang(ja) {
+  --sans: 'Klee One', 'Manrope Variable', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  --mono: 'Klee One', 'IBM Plex Mono', 'Yu Gothic', 'Meiryo', monospace;
+  font-family: var(--sans);
+  line-break: strict;
+  word-break: normal;
+}
+:root:lang(ja) [lang]:lang(zh) {
+  --sans: 'LXGW WenKai', 'Manrope Variable', var(--han-fallback);
+  --mono: 'LXGW WenKai', 'IBM Plex Mono', monospace;
+  font-family: var(--sans);
 }
 * { box-sizing: border-box; }
 :where(input, select, textarea, option) { font-family: inherit; }

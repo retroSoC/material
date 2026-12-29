@@ -23,7 +23,7 @@ process.env.SITE_BASE = '/material/';
 process.env.SITE_ORIGIN = 'https://retrosoc.github.io';
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 const cache = resolve('.cache');
-const evidence = join(cache, 'hant', 'rehearsal.json');
+const evidence = join(cache, 'ja', 'rehearsal.json');
 const startedAt = new Date().toISOString();
 
 function protectedFiles() {
@@ -62,7 +62,7 @@ try {
     }
     const old = sample.state();
     const names = sample.decideAll(old);
-    const action = candidates(root, old, names, 'Private trilingual rehearsal. Simulated decisions only.');
+    const action = candidates(root, old, names, 'Private four-language rehearsal. Simulated decisions only.');
     console.log('SIMULATED_BATCHES', names.length, 'after revision', old.last?.sequence);
     const { revision, pages } = await materialize(root, action);
     build = { revision, pages, history: history(root).at(-1)!.id, artifact: fingerprint(fileMap(out)) };

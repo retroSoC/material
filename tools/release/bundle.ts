@@ -1,4 +1,4 @@
-import { lastBilingualRevision } from '../../site/src/lib/record-keys.ts';
+import { lastBilingualRevision, lastTrilingualRevision, legacyLanguages, trilingualLanguages, currentLanguages } from '../../site/src/lib/record-keys.ts';
 import { createHash } from 'node:crypto';
 import { cpSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -17,7 +17,7 @@ export function fileMap(dir: string) {
     const file = join(entry.parentPath, entry.name);
     const key = relative(dir, file).replaceAll('\\', '/');
     assert(
-      /^(?:_astro|api|en|illustrations|licenses|pagefind|zh|zh-tw)\/|^(?:404\.html|index\.html|manifest\.json|mark\.svg|sitemap\.xml)$/.test(
+      /^(?:_astro|api|en|ja|illustrations|licenses|pagefind|zh|zh-tw)\/|^(?:404\.html|index\.html|manifest\.json|mark\.svg|sitemap\.xml)$/.test(
         key,
       ),
       'Unexpected public file ' + key,
@@ -38,8 +38,6 @@ export function fingerprint(files: Record<string, string>) {
 
 // The Pages verifier runs in a clean Node checkout with no package installation.
 // Keep the closed list here independent of the schema module and its npm imports.
-const currentLanguages = ['zh', 'zh-tw', 'en'];
-const previousLanguages = ['zh', 'en'];
 
 export function verifyBundle(dir: string, sha: string, run: string, attempt: string, manual = false) {
   assert(
@@ -62,8 +60,10 @@ export function verifyBundle(dir: string, sha: string, run: string, attempt: str
   assert.equal(receipt.views, receipt.pages * 2);
   // Only an explicitly requested restore may accept a historical unmarked release.
   const legacy = manual && manifest.revision <= lastBilingualRevision && !Object.hasOwn(manifest, 'format');
-  if (!legacy) assert.equal(manifest.format, 'trilingual');
-  const languages = legacy ? previousLanguages : currentLanguages;
+  const trilingual = manual && manifest.revision > lastBilingualRevision &&
+    manifest.revision <= lastTrilingualRevision && manifest.format === 'trilingual';
+  if (!legacy && !trilingual) assert.equal(manifest.format, 'quadrilingual');
+  const languages: readonly string[] = legacy ? legacyLanguages : trilingual ? trilingualLanguages : currentLanguages;
   assert.deepEqual(manifest.languages, languages);
   const files = fileMap(root);
   assert.equal(Object.keys(files).length, receipt.files);
@@ -77,6 +77,7 @@ export function verifyBundle(dir: string, sha: string, run: string, attempt: str
     'sitemap.xml',
   ])
     assert(files[path], path);
+  if (legacy || trilingual) assert(!Object.keys(files).some(path=>path.startsWith('ja/')), 'Mixed language formats');
   if (legacy) {
     assert(!Object.keys(files).some(path => path.startsWith('zh-tw/')), 'Mixed language formats');
   } else {
@@ -97,7 +98,7 @@ export function verifyBundle(dir: string, sha: string, run: string, attempt: str
   for (const lang of languages) {
     assert(readFileSync(join(root, lang, 'index.html'), 'utf8').includes('href="' + site + lang + '/"'));
   }
-  return { revision: receipt.revision, artifact: receipt.artifact, files: receipt.files, legacy };
+  return { revision: receipt.revision, artifact: receipt.artifact, files: receipt.files, legacy, trilingual };
 }
 
 export function bundle(cache: string, dir: string, sha: string, run: string, attempt: string) {

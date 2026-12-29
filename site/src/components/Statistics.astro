@@ -10,16 +10,15 @@ import Icon from './Icon';
 import '../styles/statistics.css';
 
 const {lang}=Astro.props as {lang:Language};
-const zh=lang !== 'en';
 const { annual, byTopic, byGrade, runs, measured, byLayer, projects, coverage }=statistics(archive);
 const dateMax=Math.max(1,...annual.flatMap(r=>[r.events,r.news]));
 const fmt=(n:number)=>n.toLocaleString('en-US');
 const pct=(n:number,m:number)=>m?Math.round(n/m*100)+'%':'—';
 const cards=[
-  ['events',lang === 'zh-tw' ? '歷史事件' : lang === 'zh' ? '历史事件' : 'Events',archive.events.length,'timeline'],
-  ['news',lang === 'zh-tw' ? '新聞報導' : lang === 'zh' ? '新闻报道' : 'Reports',archive.news.length,'news'],
-  ['projects',lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Projects',projects.length,'landscape'],
-  ['sources',lang === 'zh-tw' ? '證據來源' : lang === 'zh' ? '证据来源' : 'Sources',archive.sources.length,'sources'],
+  ['events',({ zh: '历史事件', 'zh-tw': '歷史事件', en: 'Events', ja: '歴史上の出来事' })[lang],archive.events.length,'timeline'],
+  ['news',({ zh: '新闻报道', 'zh-tw': '新聞報導', en: 'Reports', ja: 'ニュース記事' })[lang],archive.news.length,'news'],
+  ['projects',({ zh: '项目', 'zh-tw': '專案', en: 'Projects', ja: 'プロジェクト' })[lang],projects.length,'landscape'],
+  ['sources',({ zh: '证据来源', 'zh-tw': '證據來源', en: 'Sources', ja: '出典' })[lang],archive.sources.length,'sources'],
 ] as const;
 const recent=annual.filter(row=>row.year!=='undated').slice(0,12).reverse();
 const tones=['#cf4a1b','#383a33','#ad7049','#ffb179'];
@@ -33,33 +32,33 @@ const series=['events','news'] as const;
 const places=placeIndex(archive);
 const states=archive.events.map(e=>geography(e,places).geo);
 const completeness=[
-  [lang === 'zh-tw' ? '有地點紀錄的事件' : lang === 'zh' ? '有地点记录的事件' : 'Events with a known location',coverage.location,archive.events.length,'events',locatedEvents(archive)],
-  [lang === 'zh-tw' ? '有發布日期的報導' : lang === 'zh' ? '有发布日期的报道' : 'Dated reports',coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
-  [lang === 'zh-tw' ? '有版本說明的專案' : lang === 'zh' ? '有版本说明的项目' : 'Projects with disclosures',coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
-  [lang==='en'?'Projects with layer evidence':lang==='zh-tw'?'有分層依據的專案':'有分层依据的项目',coverage.withLayers,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.length)],
-  [lang==='en'?'At least one open layer':lang==='zh-tw'?'至少一層開放':'至少一层开放',coverage.withOpen,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.some(l=>l.access==='open'))],
-  [lang==='en'?'Silicon tested':lang==='zh-tw'?'晶片已實測':'芯片已实测',coverage.validated,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon?.stage==='validated')],
-  [lang === 'zh-tw' ? '有晶片進度紀錄的專案' : lang === 'zh' ? '有硅片进展记录的项目' : 'Projects with a recorded chip status',coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
+  [({ zh: '有地点记录的事件', 'zh-tw': '有地點紀錄的事件', en: 'Events with a known location', ja: '場所の記録がある出来事' })[lang],coverage.location,archive.events.length,'events',locatedEvents(archive)],
+  [({ zh: '有发布日期的报道', 'zh-tw': '有發布日期的報導', en: 'Dated reports', ja: '公開日が分かる記事' })[lang],coverage.dated,archive.news.length,'news',archive.news.filter(n=>source(n.source).published)],
+  [({ zh: '有版本说明的项目', 'zh-tw': '有版本說明的專案', en: 'Projects with disclosures', ja: 'バージョン情報のあるプロジェクト' })[lang],coverage.disclosure,projects.length,'wiki',projects.filter(p=>p.disclosure)],
+  [({ zh: '有分层依据的项目', 'zh-tw': '有分層依據的專案', en: 'Projects with layer evidence', ja: 'レイヤー別の根拠資料あり' })[lang],coverage.withLayers,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.length)],
+  [({ zh: '至少一层开放', 'zh-tw': '至少一層開放', en: 'At least one open layer', ja: '1つ以上のレイヤーを公開' })[lang],coverage.withOpen,projects.length,'wiki',projects.filter(p=>p.disclosure?.layers.some(l=>l.access==='open'))],
+  [({ zh: '芯片已实测', 'zh-tw': '晶片已實測', en: 'Silicon tested', ja: 'チップ実測済み' })[lang],coverage.validated,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon?.stage==='validated')],
+  [({ zh: '有硅片进展记录的项目', 'zh-tw': '有晶片進度紀錄的專案', en: 'Projects with a recorded chip status', ja: 'チップの進捗を記録したプロジェクト' })[lang],coverage.silicon,projects.length,'wiki',projects.filter(p=>p.disclosure?.silicon)],
 ] as const;
 const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
 ---
 <div class="stats">
   <header class="page-heading">
-    <div><span class="folio">{lang === 'zh-tw' ? '探索 / 資料' : lang === 'zh' ? '探索 / 数据' : 'Explore / Data'}</span><h1>{lang === 'zh-tw' ? '檔案統計' : lang === 'zh' ? '档案统计' : 'Archive statistics'}</h1>
-      <p>{lang === 'zh-tw' ? '僅統計本站收錄的紀錄，不代表整體產業規模。展開明細可核對來源。' : lang === 'zh' ? '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。' : 'These figures cover only the records in this archive. Follow the links to check the sources.'}</p>
+    <div><span class="folio">{({ zh: '探索 / 数据', 'zh-tw': '探索 / 資料', en: 'Explore / Data', ja: '探す / データ' })[lang]}</span><h1>{({ zh: '档案统计', 'zh-tw': '檔案統計', en: 'Archive statistics', ja: 'アーカイブ統計' })[lang]}</h1>
+      <p>{({ zh: '仅统计本站收录的记录，不代表行业总量。展开明细可核对来源。', 'zh-tw': '僅統計本站收錄的紀錄，不代表整體產業規模。展開明細可核對來源。', en: 'These figures cover only the records in this archive. Follow the links to check the sources.', ja: 'このサイトに収録した記録だけを集計しています。業界全体の数ではありません。内訳を開くと出典を確認できます。' })[lang]}</p>
     </div>
-    <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{lang === 'zh-tw' ? '下載資料' : lang === 'zh' ? '下载数据' : 'Downloads'}</a>
+    <a class="outline" href={href(lang,'resources')}><Icon name="layers" size={16}/>{({ zh: '下载数据', 'zh-tw': '下載資料', en: 'Downloads', ja: 'データをダウンロード' })[lang]}</a>
   </header>
   <div class="stat-cards">{cards.map(([id,name,count,path])=>
     <a href={href(lang,path)}><span>{name}<Icon name="arrow" size={16}/></span><b data-stat={id}>{fmt(count)}</b></a>
   )}</div>
   <div class="stat-columns">
     <section class="stat-block annual">
-      <h2>{lang === 'zh-tw' ? '年度趨勢' : lang === 'zh' ? '年度趋势' : 'Annual trends'}</h2>
+      <h2>{({ zh: '年度趋势', 'zh-tw': '年度趨勢', en: 'Annual trends', ja: '年別の推移' })[lang]}</h2>
 
       {recent.length>0 && <>
-        <div class="chart-key">{zh?'事件':'Events'} <span>{lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Reports'}</span> <small>{recent[0].year} – {recent.at(-1)!.year}</small></div>
-        <div class="column-chart" role="group" aria-label={lang === 'zh-tw' ? '年度事件和報導比較' : lang === 'zh' ? '年度事件和报道对比' : 'Events and reports by year'}>
+        <div class="chart-key">{({ zh: '事件', 'zh-tw': '事件', en: 'Events', ja: '出来事' })[lang]} <span>{({ zh: '报道', 'zh-tw': '報導', en: 'Reports', ja: '記事' })[lang]}</span> <small>{recent[0].year} – {recent.at(-1)!.year}</small></div>
+        <div class="column-chart" role="group" aria-label={({ zh: '年度事件和报道对比', 'zh-tw': '年度事件和報導比較', en: 'Events and reports by year', ja: '出来事と記事の年別比較' })[lang]}>
           {recent.map(row=><div>
             {series.map(kind=><a href={row[kind]?href(lang,kind==='news'?'news':'timeline')+'?year='+row.year:undefined}
               title={row.year+' · '+(kind==='news'?cards[1][1]:cards[0][1])+' · '+row[kind]}
@@ -68,12 +67,12 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
           </div>)}
         </div>
       </>}
-      <p>{lang === 'zh-tw' ? '事件按起始年、報導按原文發布年計數。僅列有紀錄的年份，兩個系列使用相同刻度。' : lang === 'zh' ? '事件按起始年、报道按原文发布年计数。仅列有记录的年份，两个系列使用相同刻度。' : 'Events count by start year and reports by publication year. Both series use the same scale. Only years with records appear.'}</p>
-      <details><summary>{lang === 'zh-tw' ? '檢視全部年份與未標日期紀錄' : lang === 'zh' ? '查看全部年份与未标日期记录' : 'All years and undated records'}</summary>
+      <p>{({ zh: '事件按起始年、报道按原文发布年计数。仅列有记录的年份，两个系列使用相同刻度。', 'zh-tw': '事件按起始年、報導按原文發布年計數。僅列有紀錄的年份，兩個系列使用相同刻度。', en: 'Events count by start year and reports by publication year. Both series use the same scale. Only years with records appear.', ja: '出来事は開始年、記事は元の公開年で集計し、記録のある年のみ同じ目盛りで表示しています。' })[lang]}</p>
+      <details><summary>{({ zh: '查看全部年份与未标日期记录', 'zh-tw': '檢視全部年份與未標日期紀錄', en: 'All years and undated records', ja: '全期間と日付不明の記録を見る' })[lang]}</summary>
       <table>
-        <thead><tr><th scope="col">{zh?'年份':'Year'}</th><th scope="col">{zh?'事件':'Events'}</th><th scope="col">{lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Reports'}</th></tr></thead>
+        <thead><tr><th scope="col">{({ zh: '年份', 'zh-tw': '年份', en: 'Year', ja: '年' })[lang]}</th><th scope="col">{({ zh: '事件', 'zh-tw': '事件', en: 'Events', ja: '出来事' })[lang]}</th><th scope="col">{({ zh: '报道', 'zh-tw': '報導', en: 'Reports', ja: '記事' })[lang]}</th></tr></thead>
         <tbody>{annual.map(row=><tr data-stat-year={row.year}>
-          <th scope="row">{row.year==='undated'?(zh?'未知':'Undated'):row.year}</th>
+          <th scope="row">{row.year==='undated'?(({ zh: '未知', 'zh-tw': '未知', en: 'Undated', ja: '不明' })[lang]):row.year}</th>
           {series.map(kind=><td>{row[kind]?
             <a class="stat-value" href={href(lang,kind==='news'?'news':'timeline')+'?year='+row.year}>
               <i aria-hidden="true" style={bar(row[kind],dateMax)}></i>{row[kind]}</a>:<span>0</span>}</td>)}
@@ -82,29 +81,29 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       </details>
     </section>
       <section class="stat-block">
-        <h2>{lang === 'zh-tw' ? '來源等級' : lang === 'zh' ? '来源等级' : 'Source grades'}</h2>
+        <h2>{({ zh: '来源等级', 'zh-tw': '來源等級', en: 'Source grades', ja: '出典の区分' })[lang]}</h2>
 
         {archive.sources.length>0 && <div class="grade-ring" aria-hidden="true" style={'background:conic-gradient('+slices.join(',')+')'}>
-          <div><b>{archive.sources.length}</b>{lang === 'zh-tw' ? '個來源' : lang === 'zh' ? '个来源' : 'Sources'}</div>
+          <div><b>{archive.sources.length}</b>{({ zh: '个来源', 'zh-tw': '個來源', en: 'Sources', ja: '件の出典' })[lang]}</div>
         </div>}
         {byGrade.map(({key,sources})=><details data-stat-grade={key}>
           <summary><span>{key} · {grades[key][lang]}</span><b>{sources.length} <small>({pct(sources.length,archive.sources.length)})</small></b></summary>
           <div class="stat-scroll" data-pagefind-ignore>{sources.map(s=><a class="stat-item" href={href(lang,'sources')+'#'+s.id}>{s.name[lang]}</a>)}</div>
         </details>)}
-        <p>{lang === 'zh-tw' ? '每個來源 ID 只計一次。等級表示證據類型，展開可查原文。' : lang === 'zh' ? '每个来源 ID 只计一次。等级表示证据类型，展开可查原文。' : 'Each source ID counts once. Grades indicate the type of source. Expand a row to see the citations.'}</p>
+        <p>{({ zh: '每个来源 ID 只计一次。等级表示证据类型，展开可查原文。', 'zh-tw': '每個來源 ID 只計一次。等級表示證據類型，展開可查原文。', en: 'Each source ID counts once. Grades indicate the type of source. Expand a row to see the citations.', ja: '同じ出典 ID は1件と数えます。区分は資料の種類を示します。展開すると原文を確認できます。' })[lang]}</p>
       </section>
     <div class="stat-stack">
       <section class="stat-block">
-        <h2>{lang === 'zh-tw' ? '技術主題' : lang === 'zh' ? '技术主题' : 'Event topics'}</h2>
-        <p>{lang === 'zh-tw' ? '以全部事件為分母。同一事件可以屬於多個主題，各項不能相加。' : lang === 'zh' ? '以全部事件为分母。同一事件可以属于多个主题，各项不能相加。' : 'Percentages are based on all events. An event can cover more than one topic, so the counts overlap.'}</p>
+        <h2>{({ zh: '技术主题', 'zh-tw': '技術主題', en: 'Event topics', ja: '技術分野' })[lang]}</h2>
+        <p>{({ zh: '以全部事件为分母。同一事件可以属于多个主题，各项不能相加。', 'zh-tw': '以全部事件為分母。同一事件可以屬於多個主題，各項不能相加。', en: 'Percentages are based on all events. An event can cover more than one topic, so the counts overlap.', ja: '全件に対する割合です。1つの出来事が複数の分野に含まれるため、合算はできません。' })[lang]}</p>
         {byTopic.map(({key,count})=><a class="stat-line" href={count?href(lang,'timeline')+'?topic='+key:undefined} data-stat-topic={key}>
           <span>{topicNames[key][lang]}</span><b>{count}</b><small>{pct(count,archive.events.length)}</small>
           <i aria-hidden="true" style={bar(count,archive.events.length)}></i>
         </a>)}
       </section>
       <section class="stat-block">
-        <h2>{lang === 'zh-tw' ? '資料完整性' : lang === 'zh' ? '数据完整性' : 'Data coverage'} <a href={href(lang,'atlas')} class="more">{lang === 'zh-tw' ? '地圖' : lang === 'zh' ? '地图' : 'Atlas'} ↗</a></h2>
-        <p>{lang === 'zh-tw' ? '各項使用對應類型的紀錄總數。未紀錄的屬性保持未知。' : lang === 'zh' ? '各项使用对应类型的记录总数。未记录的属性保持未知。' : 'Each fraction shows how many records of that type include the field. Missing values remain unknown.'}</p>
+        <h2>{({ zh: '数据完整性', 'zh-tw': '資料完整性', en: 'Data coverage', ja: 'データの収録状況' })[lang]} <a href={href(lang,'atlas')} class="more">{({ zh: '地图', 'zh-tw': '地圖', en: 'Atlas', ja: '地図' })[lang]} ↗</a></h2>
+        <p>{({ zh: '各项使用对应类型的记录总数。未记录的属性保持未知。', 'zh-tw': '各項使用對應類型的紀錄總數。未紀錄的屬性保持未知。', en: 'Each fraction shows how many records of that type include the field. Missing values remain unknown.', ja: '各項目の分母は該当する種類の記録総数です。記載のない属性は不明のままにしています。' })[lang]}</p>
         {geoGroups.filter(g=>g!=='all').map(key=>
           <a class="stat-line" href={href(lang,'atlas')+'?geo='+key} data-geo-total={key}>
             <span>{geoLabels[key][lang]}</span><b>{states.filter(s=>s===key).length}</b>
@@ -118,25 +117,25 @@ const bar=(n:number,max:number)=>'--size:'+100*n/Math.max(1,max)+'%';
       </section>
     </div>
     <section class="stat-block">
-      <h2>{lang === 'zh-tw' ? '投片批次與投稿' : lang === 'zh' ? '流片批次与投稿' : 'Shuttles and submissions'}</h2>
-      <p>{lang === 'zh-tw' ? '依建檔時的狀態統計。開放中的批次以核對過的時程為準，提交設計不代表已完成製造。' : lang === 'zh' ? '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。' : 'Status reflects the latest review. Check the schedule for current openings. Submitting a design does not confirm fabrication.'}</p>
+      <h2>{({ zh: '流片批次与投稿', 'zh-tw': '投片批次與投稿', en: 'Shuttles and submissions', ja: 'シャトルと応募数' })[lang]}</h2>
+      <p>{({ zh: '按归档时的状态统计，开放批次以核实日程为准。提交设计不代表制造完成。', 'zh-tw': '依建檔時的狀態統計。開放中的批次以核對過的時程為準，提交設計不代表已完成製造。', en: 'Status reflects the latest review. Check the schedule for current openings. Submitting a design does not confirm fabrication.', ja: '記録時の状況に基づいています。受付中のシャトルは最新の日程をご確認ください。設計の提出だけでは製造完了は確認できません。' })[lang]}</p>
       <div class="run-split">{(['host','submitted','open','cancelled'] as const).map(k=>
         <details data-stat-run={k}><summary>{runLabels[k][lang]}<b>{runs.statuses[k]}</b></summary>
           {archive.tapeouts.filter(run=>run.status===k).map(run=>
             <a class="stat-item" href={href(lang,'tapeouts/'+run.id)}>{run.name}</a>)}
         </details>)}</div>
-      <p>{lang === 'zh-tw' ? '僅統計已提交且有投稿數紀錄的批次，母批次不重複計算。' : lang === 'zh' ? '仅汇总有计量记录的已提交批次，母批次不重复计数。' : 'Totals include only submitted runs with a recorded submission count. Host shuttles are excluded to avoid double counting.'}</p>
-      <details open><summary>{lang === 'zh-tw' ? '投稿專案合計' : lang === 'zh' ? '投稿项目合计' : 'Total submissions'} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {zh?'批':'runs'})</summary>
+      <p>{({ zh: '仅汇总有计量记录的已提交批次，母批次不重复计数。', 'zh-tw': '僅統計已提交且有投稿數紀錄的批次，母批次不重複計算。', en: 'Totals include only submitted runs with a recorded submission count. Host shuttles are excluded to avoid double counting.', ja: '設計を提出済みで応募数の記録があるシャトルのみを集計しています。親シャトルとの重複は除いています。' })[lang]}</p>
+      <details open><summary>{({ zh: '投稿项目合计', 'zh-tw': '投稿專案合計', en: 'Total submissions', ja: '応募総数' })[lang]} · <b data-stat="submissions">{runs.submissions===null?'—':fmt(runs.submissions)}</b> ({runs.measured} {({ zh: '批', 'zh-tw': '批', en: 'runs', ja: '件' })[lang]})</summary>
         <div class="stat-scroll">{measured.map(({run,metric})=><a class="stat-value" href={href(lang,'tapeouts/'+run.id)}>
           <span>{run.name}</span><i aria-hidden="true" style={bar(metric!.value,measured[0].metric!.value)}></i>{metric!.value}</a>)}</div>
       </details>
     </section>
     <div class="stat-stack">
       <section class="stat-block">
-        <h2>{lang === 'zh-tw' ? '專案開放範圍' : lang === 'zh' ? '项目开放范围' : 'Project openness'}</h2>
-        <p>{lang === 'zh-tw' ? '按專案和技術層分別統計，僅將明確開放的層計入開放數。部分開放、受限或未知不計入。' : lang === 'zh' ? '按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。' : 'Only fully open layers count toward the total. Partially open, restricted and undocumented layers are excluded.'}</p>
+        <h2>{({ zh: '项目开放范围', 'zh-tw': '專案開放範圍', en: 'Project openness', ja: 'プロジェクトの公開範囲' })[lang]}</h2>
+        <p>{({ zh: '按项目和技术层分别统计，仅将明确开放的层计入开放数。部分开放、受限或未知不计入。', 'zh-tw': '按專案和技術層分別統計，僅將明確開放的層計入開放數。部分開放、受限或未知不計入。', en: 'Only fully open layers count toward the total. Partially open, restricted and undocumented layers are excluded.', ja: 'プロジェクトごと、技術レイヤーごとに集計します。公開数には全面公開のレイヤーのみを含め、一部公開、制限付き、不明は除きます。' })[lang]}</p>
         <table class="layer-stats">
-          <thead><tr><th>{lang === 'zh-tw' ? '技術層' : lang === 'zh' ? '技术层' : 'Layer'}</th><th>{lang === 'zh-tw' ? '已開放' : lang === 'zh' ? '已开放' : 'Open'}</th><th>{lang === 'zh-tw' ? '有紀錄' : lang === 'zh' ? '有记录' : 'Known'}</th><th>{zh?'未知':'Unknown'}</th><th>{lang==='en'?'N/A':lang==='zh-tw'?'不適用':'不适用'}</th></tr></thead>
+          <thead><tr><th>{({ zh: '技术层', 'zh-tw': '技術層', en: 'Layer', ja: '技術レイヤー' })[lang]}</th><th>{({ zh: '已开放', 'zh-tw': '已開放', en: 'Open', ja: '公開' })[lang]}</th><th>{({ zh: '有记录', 'zh-tw': '有紀錄', en: 'Known', ja: '記録あり' })[lang]}</th><th>{({ zh: '未知', 'zh-tw': '未知', en: 'Unknown', ja: '不明' })[lang]}</th><th>{({ zh: '不适用', 'zh-tw': '不適用', en: 'N/A', ja: '対象外' })[lang]}</th></tr></thead>
           <tbody>{byLayer.map(({key,documented,open,unknown,na})=><tr data-stat-layer={key}><th scope="row">
             {documented?<a href={href(lang,'landscape')+'?layer='+key}>{layerNames[key][lang]}</a>:layerNames[key][lang]}</th>
             <td><a href={href(lang,'landscape')+'?layer='+key+'&access=open#directory'}>{open}</a></td><td>{documented}</td>

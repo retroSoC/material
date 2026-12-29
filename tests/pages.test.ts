@@ -55,7 +55,7 @@ test('only the public tree survives transfer and a changed, missing or extra fil
     save(join(root, 'editorial/review.yaml'), 'private fixture');
     for (const name of ['index.html', '404.html', 'pagefind/pagefind.js', 'pagefind/pagefind-entry.json', 'api/v1/archive.json', 'sitemap.xml'])
       save(join(input, name), 'fixture');
-    const languages = ['zh', 'zh-tw', 'en'];
+    const languages = ['zh', 'zh-tw', 'en', 'ja'];
     for (const lang of languages) {
       save(join(input, lang, 'index.html'), '<link href="' + site + lang + '/">');
       save(join(input, lang, 'search.json'), '[]');
@@ -63,14 +63,14 @@ test('only the public tree survives transfer and a changed, missing or extra fil
     }
     save(
       join(input, 'manifest.json'),
-      JSON.stringify({ revision: 1, format: 'trilingual', languages, pages: languages.map(lang => '/material/' + lang + '/') }),
+      JSON.stringify({ revision: 1, format: 'quadrilingual', languages, pages: languages.map(lang => '/material/' + lang + '/') }),
     );
     const files = fileMap(input);
     const publicCheck = {
       site,
       revision: 1,
-      views: 6,
-      pages: 3,
+      views: 8,
+      pages: 4,
       files: Object.keys(files).length,
       errors: 0,
       artifact: fingerprint(files),
@@ -81,6 +81,7 @@ test('only the public tree survives transfer and a changed, missing or extra fil
     const result = bundle(root, dir, sha, '456', '2');
     expect(result.artifact).toBe(publicCheck.artifact);
     expect(result.legacy).toBe(false);
+    expect(productionSamples(files,false)).toHaveLength(11);
     expect(productionSamples(files, result.legacy).map(([path]) => path).sort()).toEqual([
       'api/v1/archive.json', 'manifest.json', 'pagefind/pagefind-entry.json',
       ...languages.flatMap(lang => [lang + '/', lang + '/feed.json']),
@@ -158,16 +159,27 @@ test('only manual restore accepts an unmarked historical pair and its seven live
     save('zh-tw/feed.json');
     receipt(pair);
     expect(() => verify(true)).toThrow();
-    receipt(triple, 'trilingual');
-    expect(() => verify()).toThrow(/quick search/);
+    receipt(triple, 'trilingual',undefined,undefined,98);
+    expect(() => verify(true)).toThrow(/quick search/);
     for (const lang of triple) save(lang + '/search.json');
-    receipt(triple, 'trilingual', undefined, 4);
+    receipt(triple, 'trilingual', undefined, 4,105);
+    expect(() => verify(true)).toThrow();
+    const prior=receipt(triple, 'trilingual', undefined, undefined,105);
     expect(() => verify()).toThrow();
-    receipt(triple, 'trilingual');
-    expect(verify().legacy).toBe(false);
-    expect(verify(true).legacy).toBe(false);
+    expect(verify(true).trilingual).toBe(true);
+    expect(productionSamples(prior,false,true)).toHaveLength(9);
+    receipt(triple, 'trilingual', undefined, undefined,106);
+    expect(() => verify(true)).toThrow();
+    save('ja/index.html', '<link href="' + site + 'ja/">');
+    save('ja/feed.json');
+    save('ja/search.json');
+    receipt(triple, 'trilingual', undefined, undefined,105);
+    expect(() => verify(true)).toThrow(/Mixed/);
+    const four=[...triple,'ja'];
+    receipt(four,'quadrilingual');
+    expect(verify().trilingual).toBe(false);
     save('zh/wiki/test/index.html');
-    receipt(triple, 'trilingual', [...triple.map(lang => '/material/' + lang + '/'), '/material/zh/wiki/test/']);
+    receipt(four, 'quadrilingual', [...four.map(lang => '/material/' + lang + '/'), '/material/zh/wiki/test/']);
     expect(() => verify()).toThrow(/Missing language peer/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -204,8 +216,8 @@ test('PR checks are read-only and only the protected deploy job can publish', ()
   expect(pages.jobs.prepare.outputs.legacy).toBe('${{ steps.integrity.outputs.legacy }}');
   const online = pages.jobs.online.steps[0];
   expect(online.env.LEGACY).toBe('${{ needs.prepare.outputs.legacy }}');
-  expect(online.run).toContain("if (legacy) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch')");
-  expect(online.run).toContain("legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en']");
+  expect(online.run).toContain("if (legacy || trilingual) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch')");
+  expect(online.run).toContain("legacy ? ['zh', 'en'] : trilingual ? ['zh', 'zh-tw', 'en'] : ['zh', 'zh-tw', 'en', 'ja']");
   expect(online.run).toContain('assert.equal(samples.size, required.length)');
   expect(online.run).toContain('assert.equal(digest, samples.get(key), key)');
   expect(deploy.steps).toHaveLength(1);

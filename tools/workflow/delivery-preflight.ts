@@ -34,7 +34,12 @@ export function observe(env:NodeJS.ProcessEnv, get:typeof read) {
   requireState(positive(pr)&&['pull_request_target','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME??''),
     'Missing PR identity');
   const p=get('pulls/'+pr);
-  requireState(p.number===pr&&p.base.sha===env.GITHUB_SHA&&fullSha(p.head.sha)&&
+  // GitHub keeps the pre-merge base on closed PRs. A close notification is
+  // terminal and must not be treated as new evidence for review or deletion.
+  if(p.number===pr && p.state==='closed' && p.base.repo.full_name===repo && p.base.ref==='main' &&
+      p.head.repo?.full_name===repo && fullSha(p.head.sha) && fullSha(p.base.sha))
+    return 'PR #'+pr+' · closed. Not eligible. Observation only.';
+  requireState(p.number===pr&&p.state==='open'&&p.base.sha===env.GITHUB_SHA&&fullSha(p.head.sha)&&
     typeof p.draft==='boolean','Changed revision');
   const state=eligibility({repository:repo,headRepo:p.head.repo?.full_name,baseRepo:p.base.repo.full_name,
     target:p.base.ref,open:p.state==='open',draft:p.draft});

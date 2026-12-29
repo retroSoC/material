@@ -1,0 +1,1 @@
+Simon Dorrer、Jonathan Hager、Matthias Jung、Harald Pretlの4人による共同プロジェクトである。IHPのSG13CMOSプロセスデザインキットを使い、WSPRに必要な変調信号をチップ上で生成する。

@@ -1,0 +1,1 @@
+@Amaar_Ali12が紹介したフローでは、Icarus Verilogでシミュレーションを行い、GTKWaveで波形を確認する。続いてYosysで論理合成を行い、OpenLane 2で実装を進める。

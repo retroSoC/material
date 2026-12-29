@@ -13,7 +13,7 @@ const draft=loadArchive();
 const profiles=profilesFor(draft,profileCopy('.'),true);
 if(process.argv.includes('--public')){
   const {revision,format,languages:active}=read('editions.json');
-  assert.equal(format,'trilingual');
+  assert.equal(format,'quadrilingual');
   assert.deepEqual(active,languages);
   const prefix='editions/'+revision+'/';
   const snapshot=read(prefix+'archive.json');

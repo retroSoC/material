@@ -1,0 +1,1 @@
+Sylvain LefebvreはTiny Tapeout 9への応募用にSiliceのテンプレートを用意した。参加者はこのリポジトリをひな型にして設計ファイルを整理できる。

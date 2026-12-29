@@ -1,4 +1,4 @@
-# 43–44 双语专题与读者反馈 · Insights and reader feedback
+# 43–44 四语专题与读者反馈 · Insights and reader feedback
 
 ## 读者入口 · Reader paths
 
@@ -19,12 +19,12 @@ Counts are calculated from the current reviewed archive using event start dates 
 ## 编辑流程 · Editorial workflow
 
 1. 运行 pnpm intake digest 选取已有签核版本，按 week、month 或 year 复核候选与原始出处。编辑工作目录只在本地使用。不要向公开仓库提交原文快照。
-2. 编辑 data/insights.yaml。每篇使用唯一 ID、period、until 和成对的 title、intro。每节用 event 关联单一事件，选填 news 和 run。sources 至少列出一个可支撑本节的来源，另填双语 heading 与 body。只写经过核实的编辑叙述。
+2. 编辑 data/insights.yaml。每篇使用唯一 ID、period、until 和四语 title、intro。每节用 event 关联单一事件，选填 news 和 run。sources 至少列出一个可支撑本节的来源，另填四语 heading 与 body。只写经过核实的编辑叙述。
 3. 首次编写时用 64 个零作临时 pin 字符串。运行 pnpm insights:proof 核对按期生成的两份原始报告草稿和一份对照校样。产物在 .cache/insights/v版本号/。同名但有改动的文件需先保留到其他目录。仅在核对原文和所有引用后，才把输出的证据摘要填回 pin。
-4. 运行 pnpm build 检查草稿。专题正文参与全站界面版本计算，变更会使旧签核失效。编辑核对双语、单位、时间和证据后，按[编辑操作指南](editorial.md)明确签核。签核确认文章和界面，不能用证据摘要替代签核。
+4. 运行 pnpm build 检查草稿。专题正文参与全站界面版本计算，变更会使旧签核失效。编辑核对四语、单位、时间和证据后，按[编辑操作指南](editorial.md)明确签核。签核确认文章和界面，不能用证据摘要替代签核。
 5. 发布构建只把当前仍可核对的专题放进隔离目录。缺少关联记录、证据内容变化、时间超界或版本不一致时，文章从首页推荐、归档、详情、站点地图和搜索输出移除。处理更正时先恢复证据、复核文字和新校样，再签核。所有文章均失效时，栏目入口和列表一并隐藏。
 
-Use the digest to select material, then review the bilingual copy and evidence pin. An issue needs at least one event inside its period. A cited report must refer to that event and include its source. An attached shuttle must match the event. The pin covers event, report, shuttle and source content. The editorial review also binds the complete issue file to the interface revision. When evidence changes, rebuild against the latest release and re-review the issue before restoring it.
+Use the digest to select material, then review all four translations and evidence pin. An issue needs at least one event inside its period. A cited report must refer to that event and include its source. An attached shuttle must match the event. The pin covers event, report, shuttle and source content. The editorial review also binds the complete issue file to the interface revision. When evidence changes, rebuild against the latest release and re-review the issue before restoring it.
 
 ## 订阅与纠错 · Changes and corrections
 

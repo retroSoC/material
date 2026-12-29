@@ -46,7 +46,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   assert(edition.active.size > 0, 'An empty release cannot be deployed');
   if (fixture) {
     assert.equal(fixtureRoot(root), root);
-    assert(!edition.legacy && edition.last?.id === fixture.history, 'Changed rehearsal history');
+    assert(!edition.legacy && !edition.trilingual && edition.last?.id === fixture.history, 'Changed rehearsal history');
     assert.equal(edition.approvedUI, interfaceRevision(root), 'Changed rehearsal interface');
     assert([...edition.active.values()].every(({review}) => review.editor === 'Fixture editor'),
       'A retained rehearsal requires simulated approvals for every active batch');
@@ -57,7 +57,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   const { out } = build;
   const manifest = JSON.parse(read(join(out, 'manifest.json')));
   const paths: string[] = manifest.pages;
-  assert.equal(manifest.format, 'trilingual');
+  assert.equal(manifest.format, 'quadrilingual');
   assert.deepEqual(manifest.languages, languages);
   const pageSet = new Set(paths);
   assert.equal(pageSet.size, paths.length);
@@ -141,7 +141,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
         const anchors = new Map<string, string[]>();
         const page = await browser.newPage({
           viewport: { width, height: width === 390 ? 844 : 880 },
-          locale: width === 390 ? 'zh-TW' : 'en-GB',
+          locale: width === 390 ? 'ja-JP' : 'en-GB',
           reducedMotion: 'reduce',
         });
         let expected404: string | undefined;
@@ -153,7 +153,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
         page.on('requestfailed', (request) => {
           if (!request.failure()?.errorText.includes('ERR_ABORTED')) errors.add(request.url());
         });
-        await verifyLanguageEntry(page, local + pagePrefix, width === 390 ? 'zh-tw' : 'en');
+        await verifyLanguageEntry(page, local + pagePrefix, width === 390 ? 'ja' : 'en');
         for (const lang of languages) {
           expected404 = local + pagePrefix + lang + '/missing-language-check/';
           assert.equal((await page.goto(expected404))?.status(), 404);

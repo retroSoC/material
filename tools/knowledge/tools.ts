@@ -21,7 +21,8 @@ export function createTools(db: Library) {
       run: (args: z.output<T>) => object) {
     function invoke(raw: unknown) {
       const args = schema.parse(raw);
-      if ((args as {lang?: string}).lang === 'zh-tw' && !db.languages.includes('zh-tw'))
+      const requested = (args as {lang?: typeof languages[number]}).lang;
+      if (requested && !db.languages.includes(requested))
         throw new Error('Translation unavailable in this edition');
       db.check((args as { revision?: number }).revision);
       const response = { revision: db.revision, ...run(args) };

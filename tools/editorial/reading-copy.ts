@@ -67,6 +67,12 @@ export function readingCopy(snapshot: PublishedSnapshot, form: Pick<ReturnType<t
         copy.push(['projectReview.scope',scope],['projectReview.locator',locator]);
         facts.projectReview=evidence;
       }
+      if ('designLinks' in row && row.designLinks) {
+        facts.designLinks=row.designLinks.map(({name,note,...entry})=>{
+          copy.push(['design.'+entry.id+'.name',name],['design.'+entry.id+'.note',note]);
+          return entry;
+        });
+      }
       if ('placeReview' in row && row.placeReview) {
         const {note,...rest}=row.placeReview;
         copy.push(['placeReview.note',note]);

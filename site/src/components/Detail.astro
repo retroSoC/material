@@ -12,6 +12,8 @@ import { base, href, nav, eventLabel, formatDate, stageNames } from '../lib/i18n
 import { featured, profiles, archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Contributions from './Contributions.astro';
 import '../styles/details.css';
+import DesignEvidence from './DesignEvidence.astro';
+import {designs} from '../lib/catalog';
 import Section from './Section.astro';
 import Profile from './Profile.astro';
 import Disclosure from './Disclosure.astro';
@@ -134,6 +136,8 @@ const Content = story && (await render(story)).Content;
       {!report && <RunFacts {lang} {runs}/>}
       {entity && kit && <Profile {entity} {lang}/>}
       {entity && (entity.kind==='project'||entity.kind==='technology') && <Disclosure {entity} {lang}/>}
+      {entity?.kind==='project' && <DesignEvidence {lang} context="wiki" rows={designs.forProject(id)}/>}
+      {event && <DesignEvidence {lang} context="events" rows={designs.forEvent(id)}/>}
       {entity && !kit && <Profile {entity} {lang}/>}
       {Content && <div class="prose"><Content /></div>}
       {(event || entity?.kind==='person' || entity?.kind==='organization') &&

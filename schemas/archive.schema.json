@@ -373,18 +373,25 @@
           "related": {
             "$ref": "#/$defs/__schema5"
           },
-          "technologyLinks": {
+          "designLinks": {
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/$defs/__schema7"
             }
           },
-          "contributions": {
+          "technologyLinks": {
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/$defs/__schema8"
+            }
+          },
+          "contributions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema9"
             }
           },
           "on": {
@@ -409,7 +416,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema9"
+              "$ref": "#/$defs/__schema10"
             }
           },
           "placeReview": {
@@ -555,7 +562,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema10"
+              "$ref": "#/$defs/__schema11"
             }
           },
           "sources": {
@@ -724,6 +731,68 @@
     "__schema7": {
       "type": "object",
       "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "project": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "run": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "design",
+            "component",
+            "demonstration",
+            "intent"
+          ]
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "listed",
+            "submitted",
+            "fabricated",
+            "returned",
+            "tested"
+          ]
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "note": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "sources": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "id",
+        "project",
+        "run",
+        "role",
+        "stage",
+        "name",
+        "note",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
         "target": {
           "$ref": "#/$defs/__schema0"
         },
@@ -750,7 +819,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema8": {
+    "__schema9": {
       "type": "object",
       "properties": {
         "actor": {
@@ -770,7 +839,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema9": {
+    "__schema10": {
       "type": "object",
       "properties": {
         "place": {
@@ -800,7 +869,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema10": {
+    "__schema11": {
       "type": "object",
       "properties": {
         "stage": {

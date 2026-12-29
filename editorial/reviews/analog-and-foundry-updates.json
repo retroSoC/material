@@ -1,17 +1,17 @@
 {
   "batch": "analog-and-foundry-updates",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "80be245277d70c69b290931f58151908be75918b531fb686dc4b091d15cb17bf",
-    "zh": "702e6f2de260e5db5c882144dd7a65913a9c36472da9a720cc8a7be3bfe320d1",
-    "en": "709dfb81762c88bb9a347ab6168df07ebfb40cc78ada81df97f3b3e5dcd50eb7",
+    "facts": "3e0954e263e3186be7c8414c20a0b9ee2f34c05c48fb39e16d5710c3151c3b20",
+    "zh": "ff3b62d50428b6e3ee16fe80a968f4c4b87cf6b1bb491b18dfb641c4ebd0b269",
+    "en": "74ef9fe6b0bef534700ab8cdbe8300b79470fd47c34dfccc1b85df7c9fd8b2d0",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "75dff201e574c7806e677698870712e96809d28abbdf8efe9d5b74afb7a082dc"
+    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
+    "zh-tw": "0caa95d0bf0d8e69fd0438b779391e225be547c51c30fe3cbba248338964b015"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:30.756Z",
+  "reviewedAt": "2026-12-29T01:32:34.426Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,12 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "ecos-first-recap",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://x.com/openecos"
+    },
     {
       "id": "p89c-ecos-pll",
       "original": true,
@@ -361,5 +367,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 9df25db9498a。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 96–98 · 校样 3bbe216c1ec5。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
 }

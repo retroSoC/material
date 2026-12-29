@@ -8,6 +8,8 @@ import EventList from './EventList.astro';
 import ProjectList from './ProjectList.astro';
 import ReportList from './ReportList.astro';
 import SourceList from './SourceList.astro';
+import DesignEvidence from './DesignEvidence.astro';
+import {designs} from '../lib/catalog';
 import Section from './Section.astro';
 import Icon from './Icon';
 import Correction from './Correction.astro';
@@ -47,6 +49,7 @@ const stages = stageNames(lang);
         {run.status==='submitted' && <div><dt>{lang === 'zh-tw' ? '投稿專案' : lang === 'zh' ? '投稿项目' : 'Submissions'}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
         {run.status==='host' && <div><dt>{lang === 'zh-tw' ? '已收錄子批次' : lang === 'zh' ? '已收录子批次' : 'Listed child runs'}</dt><dd>{children.length}</dd></div>}
       </dl>
+      <DesignEvidence {lang} context="tapeouts" rows={designs.forRun(id)}/>
       {events.length>0 && <Section icon="clock" title={lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Related events'}>
         <EventList {lang} items={events}/>
       </Section>}

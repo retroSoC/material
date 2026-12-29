@@ -233,6 +233,13 @@ export function revisions(snapshot: PublishedSnapshot) {
         append(row.id,'projectReview.locator',locator);
         facts.projectReview=evidence;
       }
+      if ('designLinks' in row && row.designLinks) {
+        facts.designLinks=row.designLinks.map(({name,note,...entry})=>{
+          append(row.id,'design.'+entry.id+'.name',name);
+          append(row.id,'design.'+entry.id+'.note',note);
+          return entry;
+        });
+      }
       if (group === 'events' && 'placeReview' in row && row.placeReview) {
         const {note,...entry}=row.placeReview;
         append(row.id, 'placeReview.note', note);

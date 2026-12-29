@@ -1,0 +1,83 @@
+---
+import type { Language,DesignLink } from '../../../schemas/archive';
+import type {DesignEvidence} from '../lib/designs';
+import {source} from '../lib/catalog';
+import {href} from '../lib/i18n';
+import Icon from './Icon';
+interface Props {lang:Language; rows:DesignEvidence[]; context:'wiki'|'events'|'tapeouts'}
+const {lang,rows,context}=Astro.props;
+const t=(zh:string,tw:string,en:string)=>lang==='en'?en:lang==='zh-tw'?tw:zh;
+const roles:Record<DesignLink['role'],string>={
+  intent:t('投稿意向','投稿意向','Submission intent'),
+  design:t('设计','設計','Design'),
+  component:t('电路模块','電路模組','Circuit block'),
+  demonstration:t('演示所用部件','示範所用元件','Demo component'),
+};
+const stages:Record<DesignLink['stage'],string>={
+  planned:t('计划','計畫','Planned'),
+  listed:t('目录收录','目錄收錄','Listed'),
+  submitted:t('已提交','已送件','Submitted'),
+  fabricated:t('已制造','已製造','Fabricated'),
+  returned:t('收到样片','收到樣片','Sample received'),
+  tested:t('有实测记录','有實測紀錄','Test reported'),
+};
+---
+{rows.length>0 && <section class="designs" id="designs">
+  <div class="section-heading">
+    <h2><Icon name="chip" size={20}/>{t('设计与批次证据','設計與批次證據','Designs and shuttle evidence')}</h2>
+  </div>
+  <p class="limit">{t('只列出有出处的关联。下方日期属于事件，进展仅适用于所列设计或样品。',
+    '僅列有出處的關聯。下方日期屬於事件，進度僅適用於所列設計或樣品。',
+    'Dates refer to events. Each finding covers only the named design or sample.')}</p>
+  {rows.map(row=><article class="instance" id={'design-'+row.id} data-design-link={row.id}>
+    <header>
+      <div class="identity">
+        {context!=='tapeouts' ? <a data-design-run={row.run.id} href={href(lang,'tapeouts/'+row.run.id)+'#design-'+row.id}>{row.run.name} ↗</a> : <span>{row.run.name}</span>}
+        {row.entry && <span class="slot">#{row.entry}</span>}
+        {row.run.status==='cancelled'&&<strong>{t('批次已取消','批次已取消','Run cancelled')}</strong>}
+      </div>
+      <h3>{row.claims[0].link.name[lang]}</h3>
+      {context!=='wiki'&&<a data-design-project={row.project.id} href={href(lang,'wiki/'+row.project.id)+'#design-'+row.id}>{row.project.name[lang]} ↗</a>}
+    </header>
+    {row.revision&&<details class="revision">
+      <summary>{t('设计提交版本','設計提交版本','Design revision')} · <code>{row.revision.slice(0,10)}</code></summary>
+      <code>{row.revision}</code>
+    </details>}
+    {row.claims.map(({event,link})=><div class="claim" data-design-stage={link.stage}>
+      <div class="stage"><span>{roles[link.role]}</span><b>{stages[link.stage]}</b></div>
+      <p>{link.note[lang]}</p>
+      {context!=='events' && <a class="event" data-design-event={event.id} href={href(lang,'events/'+event.id)+'#design-'+row.id}>
+        <time datetime={event.on}>{event.on}{event.end?' – '+event.end:''}</time> · {event.title[lang]} ↗
+      </a>}
+      <details class="proofs">
+        <summary>{t('核对原文','核對原文','Check sources')} · {link.sources.length}</summary>
+        {link.sources.map(id=><a data-design-ref={id} href={source(id).url} target="_blank" rel="noopener noreferrer">
+          <span>{source(id).grade}</span> {source(id).name[lang]} ↗</a>)}
+      </details>
+    </div>)}
+  </article>)}
+</section>}
+<style>
+.designs{margin:28px 0;scroll-margin-top:100px}
+.limit,.instance .event,.revision{font-size:14px;color:var(--muted);line-height:1.6}
+.instance{border:1px solid var(--border);border-radius:10px;margin-top:16px;padding:18px 22px;background:#fffefa;scroll-margin-top:110px;overflow-wrap:anywhere}
+.instance:target{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+.identity,.stage{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.identity,.slot,time,code{font-family:var(--mono)}
+.identity{font-weight:600}
+.slot{color:var(--muted)}
+.identity strong{color:var(--green)}
+.instance h3{font-size:20px;line-height:1.35;margin:8px 0 4px}
+.instance a,.instance summary{font-size:14px;color:var(--green);font-weight:650;line-height:1.6}
+.instance a:hover{text-decoration:underline}
+.instance summary{cursor:pointer}
+.revision{margin-top:8px}
+.revision summary{color:var(--muted);font-weight:500}
+.claim{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.claim p{line-height:1.75;font-size:15px;margin:8px 0}
+.stage b{border-radius:4px;background:var(--soft);padding:3px 8px}
+.proofs{margin-top:9px}
+.proofs a{display:block;margin:6px 0}
+.proofs span{display:inline-block;font:12px var(--mono);border:1px solid var(--line);color:var(--muted);padding:2px 5px}
+@media(max-width:640px){.instance{padding:14px 15px}.instance h3{font-size:18px}}
+</style>

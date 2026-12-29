@@ -16,6 +16,8 @@ const date = z.union([
 export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
 export const purposes = ['design','tool','platform','course','conference','model','batch','predictive-pdk','program','study','resource'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
+export const designRoles = ['design','component','demonstration','intent'] as const;
+export const designStages = ['planned','listed','submitted','fabricated','returned','tested'] as const;
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 
 // The legacy validator is reserved for replaying immutable bilingual snapshots.
@@ -83,6 +85,14 @@ function archiveWith<T extends typeof legacyText | typeof localized>(localized: 
     topics: z.array(z.enum(topics)).min(1).optional(),
     milestone: z.boolean().optional(),
     related: links.optional(),
+    // One instance may have evidence in several events. Neither the event date
+    // nor the run's aggregate status is a date or result for the whole design.
+    designLinks: z.array(z.strictObject({
+      id, project:id, run:id, role:z.enum(designRoles), stage:z.enum(designStages),
+      entry:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/).optional(),
+      revision:z.string().regex(/^[0-9a-f]{40}$/).optional(),
+      name:localized, note:localized, sources:links,
+    })).min(1).optional(),
     technologyLinks: z.array(technologyLink).min(1).optional(),
     contributions: z.array(z.strictObject({
       actor:id, role:localized, source:id,
@@ -148,6 +158,7 @@ export const archiveSchema = archiveWith(localized);
 export type Archive = z.infer<typeof archiveSchema>;
 export type Project = Archive['entities'][number];
 export type Milestone = Archive['events'][number];
+export type DesignLink = NonNullable<Milestone['designLinks']>[number];
 export type Report = Archive['news'][number];
 export type Source = Archive['sources'][number];
 

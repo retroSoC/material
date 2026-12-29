@@ -1,17 +1,17 @@
 {
   "batch": "open-processes",
-  "base": 101,
+  "base": 102,
   "versions": {
-    "facts": "de6f3214e9497ca678eea21877303d9dbed8790c9414333d5fe799d2867bd0bd",
-    "zh": "03521fa77a2fdf4449dde6e3af8b223b913357725a86aa5be4e3ab1537cbf5b6",
-    "en": "a68756ee4446dbf30a047eb8ef0dabce3482a06768ecc6ea6f74a548be3ae40d",
+    "facts": "6bec02086dc461d14efdd88215261c3b7694aabfba97083641dde17fa1721d27",
+    "zh": "80bcb9bd3df513ab07ad0a0982fac193c597d86dae469c3a002d975734167b64",
+    "en": "c1058c4dee9724a938cfdbb8d3d88ba07d1aae297f4eb6770c3a1c4f045fb492",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "49c428bd2e7f23f5e2057b85c5e3992fc477cb4f736b670e518ed34d6a91bc03",
-    "zh-tw": "c3b7793faedf925368b759017b9927ed2c923f1e99cdfec1a9c63f4782cfb0f7"
+    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
+    "zh-tw": "3b993107cd05bf8a12ffcfe921ea48f90e1fbc5c34a85efacd5dd6267612b717"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T15:12:01.645Z",
+  "reviewedAt": "2026-12-29T01:32:33.382Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,30 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "tt06-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11b-tt06-231-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "tt07-index",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11b-tt07-233-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "proppy-xls",
       "original": true,
@@ -199,5 +223,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 92–95 · 校样 08ae96a1cd1b。核对人物与组织的具体角色、三语来源、日期与归因、专题引文、比较与追踪界面及问答范围。原有出处沿用指纹相同的身份与原文核验。"
+  "reason": "受托复核任务 96–98 · 校样 1c221703a85c。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
 }

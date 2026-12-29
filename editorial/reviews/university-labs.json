@@ -1,17 +1,17 @@
 {
   "batch": "university-labs",
-  "base": 100,
+  "base": 101,
   "versions": {
-    "facts": "ba491febb2ff7a17b1837f82c3c19ae2e2ba08a05ac508a26096ce56f5b7a1bf",
-    "zh": "03e35ed8fe62d8e000084666f8240b8aca04dfdfdbd75fb740c61eae5a40775c",
-    "en": "12feffa2d225ad3d66772dd371df4cbb49e4635f75665236bc8d8533fd78bde5",
+    "facts": "d7af45541e1ea15e2785b74450a3e829b3c4040af5290a4ffdcefc8be1cf6020",
+    "zh": "d9cdb2d162984dbf6d53a3b2e2a2d060adf80abe5990b5cdc7950805ff6f489a",
+    "en": "48d30c653ac83ac00aeb1b5fd0cc6acc9142a2fe7cf1305a1da2d6f83fb0e130",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "281813a74efa01383948ef145cbad5f7d1555d044865e30ac6da5ed1086b1c30"
+    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
+    "zh-tw": "b42c30f97963b16f2e40a5bc18a8a16eab96d5642b53b5b06e2db92294045ae3"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:28.917Z",
+  "reviewedAt": "2026-12-29T01:32:33.990Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,78 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "p11a-iitd-preprint",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11a-iitd-ring-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11a-iitd-xbar-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11a-iitd-stdp-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26b-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26b-json",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26b-pdk-config",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26b-release-91",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11a-tinycgra-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p11a-pcslite-pin",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky25b-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky25b-handoff",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p89c-simproc-pin",
       "original": true,
@@ -325,5 +397,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 33e9f17bc3c1。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 96–98 · 校样 d88919862402。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
 }

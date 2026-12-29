@@ -1,17 +1,17 @@
 {
   "batch": "model-layout-studies",
-  "base": 99,
+  "base": 101,
   "versions": {
-    "facts": "0ec373f5e3402f4ae26a854c51804265a669039ec9b1a141872ece559af2c978",
-    "zh": "a77e94ddc696f064d5b0888bfce9112c4cbf4d6c9829861538a87226009aa8e6",
-    "en": "95ab9328ff0451aca69eac9caebf246111a7f1708318458ad39d433dd280178d",
+    "facts": "61dee355cf481cbe17bd4cc94e6d041aa16556387f46cbf54591f3a59cc0d829",
+    "zh": "5ddab596f2d806dea2b036c82c012b4e65eb9de7d8f1a1f42200a12b7eb9af92",
+    "en": "c6bf69a3178771f2113dc33e542b25782b7f495ac679927b71e95262216d777e",
     "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "7cea97952cc9716f6292c4cb7977431d3db6bc1271d078c309f8d6fbb1032b26",
-    "zh-tw": "99fc28b82ba665c5edbe73f1b608eef654df8109313bb54f85af77e8f1d1a6fd"
+    "ui": "765b89a94ca56f37cbba00ce24d3159457e6b6c52bea69b943f604cbe6b19b40",
+    "zh-tw": "31b2bf8b9175e4d44662e0994a65e36847acf88e0b6f2a58e024f7bb4c1b0298"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-28T14:13:31.395Z",
+  "reviewedAt": "2026-12-29T01:32:34.627Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -24,6 +24,24 @@
     "zh-tw": true
   },
   "evidence": [
+    {
+      "id": "ttsky26e-directory",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26e-json",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ttsky26e-release-91",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p89c-drc-eval",
       "original": true,
@@ -409,5 +427,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "受托复核任务 89–91 · 校样 1627b1398cde。核对用途、逐项功能来源、版本和开放层及三语文本和界面。沿用指纹相同的原文及身份核验，无法重读的社交媒体内容仅按原有归因限定。"
+  "reason": "受托复核任务 96–98 · 校样 a3b9acc4c4b3。核对设计实例与批次、目录编号、提交版本、样品范围、证据与三语互查页面。仅将有出处的结论归于具体设计，保留投稿意向和取消限定。原有出处沿用指纹相同的身份与原文核验，未能重读的 TT10 原帖和 SDR 视频按既有归因限定。"
 }

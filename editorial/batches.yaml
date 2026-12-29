@@ -345,6 +345,14 @@
 
 - name: open-processes
   records:
+    - tt06
+    - ci-2404
+    - tt06-index
+    - p11b-tt06-231-pin
+    - tt07
+    - ci-2406
+    - tt07-index
+    - p11b-tt07-233-pin
     - johan-euphrosine
     - proppy-xls
     - proppy-profile
@@ -407,6 +415,10 @@
 
 - name: measured-silicon
   records:
+    - ttsky25a
+    - ci-2509
+    - shuttle-list
+    - ttsky25a-directory
     - p90a-ciel-cli
     - p90a-ciel-package
     - chipalooza-first-89
@@ -570,6 +582,9 @@
 
 - name: shuttle-expansion
   records:
+    - ttgf0p2
+    - ws-2512
+    - ttgf0p2-directory
     - junichi-okamura
     - okamura-aist
     - tinyqv-039-pin
@@ -830,6 +845,23 @@
 
 - name: university-labs
   records:
+    - ttsky26a
+    - ci-2605
+    - p11a-iitd-preprint
+    - p11a-iitd-ring-pin
+    - p11a-iitd-xbar-pin
+    - p11a-iitd-stdp-pin
+    - ttsky26b
+    - ttsky26b-directory
+    - ttsky26b-json
+    - ttsky26b-pdk-config
+    - ttsky26b-release-91
+    - p11a-tinycgra-pin
+    - p11a-pcslite-pin
+    - ttsky25b
+    - ci-2511
+    - ttsky25b-directory
+    - ttsky25b-handoff
     - p89c-simproc-pin
     - p89c-simproc-page
     - p89c-simproc-rtl
@@ -1003,6 +1035,15 @@
 
 - name: design-agent-studies
   records:
+    - ttihp26b
+    - ihp-2609
+    - shuttle-list
+    - ttihp26b-directory
+    - ttihp26b-json
+    - ttihp26b-pdk-config
+    - ttihp26b-release-91
+    - ttihp26b-news-91
+    - p11b-aion-42-pin
     - p90a-ac-license
     - p90b-rtllm-accu
     - p90b-rtllm-tb
@@ -2512,6 +2553,8 @@
 
 - name: analog-and-foundry-updates
   records:
+    - ecos-55-first
+    - ecos-first-recap
     - p89c-ecos-pll
     - chipalooza-first-89
     - sky-preview
@@ -3106,6 +3149,11 @@
 
 - name: model-layout-studies
   records:
+    - ttsky26e
+    - ci-2612
+    - ttsky26e-directory
+    - ttsky26e-json
+    - ttsky26e-release-91
     - p89c-drc-eval
     - p89c-drc-terms
     - p89c-int8-readme

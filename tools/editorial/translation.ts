@@ -36,6 +36,14 @@ function material(root: string, id: string, to: Language) {
       fields.set('projectReview.'+field,{value:review[field],path:['projectReview',field]});
   }
   if (group === 'events') {
+    const designs=z.array(z.object({id:slug,name:localized,note:localized})).default([]);
+    designs.parse(row.designLinks).forEach((entry,i)=>{
+      for(const field of ['name','note'] as const){
+        const key='design.'+entry.id+'.'+field;
+        if(fields.has(key))throw Error(id+': duplicate design ID');
+        fields.set(key,{value:entry[field],path:['designLinks',i,field]});
+      }
+    });
     roles.parse(row.contributions).forEach(({ actor, role }, i) => {
       fields.set('role.' + actor, { value: role, path: ['contributions', i, 'role'] });
     });

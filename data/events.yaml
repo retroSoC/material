@@ -59,18 +59,48 @@
   sources: [tt01-report, shuttle-list]
 
 - id: retrosoc-plan
-  placeReview: {"status":"insufficient","note":{"zh":"向 TT10 投稿只是个人计划，收到 TT07 开发板不能定位该计划。","zh-tw":"向 TT10 投稿只是個人計畫，收到 TT07 開發板不能定位該計畫。", "en":"The TT10 proposal was personal. Receiving a TT07 board does not locate that proposal."},"source":"tt10-post"}
-  on: '2025-02-13'
-  kind: plan
-  entity: retrosoc
-  topics: [processor, fabrication]
-  shuttle: tt10
-  title: { zh: retroSoC 计划向 TT10 提交精简版设计, "zh-tw":"retroSoC 計畫向 TT10 提交精簡版設計", en: A compact retroSoC design proposed for TT10 }
+  title:
+    zh: retroSoC 计划向 TT10 提交精简版设计
+    en: A compact retroSoC design proposed for TT10
+    zh-tw: retroSoC 計畫向 TT10 提交精簡版設計
   summary:
     zh: Yuchi Miao 在收到 TT07 开发板后提到了这个计划。原帖说明了设计意向，未确认已提交设计或完成流片。
-    zh-tw: "Yuchi Miao 在收到 TT07 開發板後提到了這個計畫。原始貼文說明了設計意向，未確認已提交設計或完成投片。"
     en: Yuchi Miao described the plan after receiving a TT07 board. The post establishes intent, without confirming a submission or tapeout.
-  sources: [tt10-post]
+    zh-tw: Yuchi Miao 在收到 TT07 開發板後提到了這個計畫。原始貼文說明了設計意向，未確認已提交設計或完成投片。
+  kind: plan
+  topics:
+    - processor
+    - fabrication
+  on: 2025-02-13
+  entity: retrosoc
+  shuttle: tt10
+  sources:
+    - tt10-post
+    - shuttle-list
+  placeReview:
+    status: insufficient
+    note:
+      zh: 向 TT10 投稿只是个人计划，收到 TT07 开发板不能定位该计划。
+      en: The TT10 proposal was personal. Receiving a TT07 board does not locate that proposal.
+      zh-tw: 向 TT10 投稿只是個人計畫，收到 TT07 開發板不能定位該計畫。
+    source: tt10-post
+  designLinks:
+    - id: retrosoc-tt10-intent
+      project: retrosoc
+      run: tt10
+      role: intent
+      stage: planned
+      name:
+        zh: retroSoC 精简版投稿意向
+        zh-tw: retroSoC 精簡版投稿意向
+        en: Proposed reduced retroSoC design
+      note:
+        zh: 作者于 2025 年 2 月 13 日提到投稿意向。TT10 后来取消，具体取消日期不详，未确认该设计已提交。
+        zh-tw: 作者於 2025 年 2 月 13 日提到投稿意向。TT10 後來取消，確切取消日期不詳，尚未確認該設計已提交。
+        en: The author described a possible submission on February 13, 2025. TT10 was later cancelled. The cancellation date and any actual submission remain unconfirmed.
+      sources:
+        - tt10-post
+        - shuttle-list
 
 - id: opencores-start
   placeReview: {"status":"insufficient","note":{"zh":"创办人的后续学校署名不能确定社区的创办地点。","zh-tw":"創辦人的後續學校署名不能確定社群的創辦地點。", "en":"A later student affiliation does not locate the founding of OpenCores."},"source":"fossi-retrospective"}
@@ -186,34 +216,89 @@
   sources: [ihp-pilot-report]
 
 - id: ecos-first-results
-  placeReview: {"status":"located","note":{"zh":"按参与测试的中科院计算所 ECOS 团队定位，测试地点未披露。","zh-tw":"按參與測試的中科院計算所 ECOS 團隊定位，測試地點未公開。", "en":"The ECOS team at ICT, CAS participated. The test site is unspecified."},"source":"ecos-results"}
-  location: "geo-ecos-first-results-cn"
-  on: 2026-09-22
+  title:
+    zh: ECOS 公布首轮 55 nm 芯片测试结果
+    en: ECOS shares results from its first 55 nm run
+    zh-tw: ECOS 公布首輪 55 nm 晶片測試結果
+  summary:
+    zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
+    en: ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces.
+    zh-tw: ECOS 介紹了 YSYX-8 系列晶片的板級測試。報告列出已通過的測試項目，也說明部分串列埠與 I²C 介面的異常。
   kind: results
-  entity: ysyx
-  related:
-    - ecos
-    - ics55
   topics:
     - processor
     - fabrication
   milestone: true
-  title:
-    zh: ECOS 公布首轮 55 nm 芯片测试结果
-    zh-tw: "ECOS 公布首輪 55 nm 晶片測試結果"
-    en: ECOS shares results from its first 55 nm run
-  summary:
-    zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
-    zh-tw: "ECOS 介紹了 YSYX-8 系列晶片的板級測試。報告列出已通過的測試項目，也說明部分串列埠與 I²C 介面的異常。"
-    en: ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces.
-  sources:
-    - ecos-results
+  related:
+    - ecos
+    - ics55
   technologyLinks:
     - target: ics55
+      relation: uses-pdk
       version: YSYX-8-C1 / C2 / C3
       source: ecos-results
-      relation: uses-pdk
+  on: 2026-09-22
+  entity: ysyx
   shuttle: ecos-55-first
+  sources:
+    - ecos-results
+  location: geo-ecos-first-results-cn
+  placeReview:
+    status: located
+    note:
+      zh: 按参与测试的中科院计算所 ECOS 团队定位，测试地点未披露。
+      en: The ECOS team at ICT, CAS participated. The test site is unspecified.
+      zh-tw: 按參與測試的中科院計算所 ECOS 團隊定位，測試地點未公開。
+    source: ecos-results
+  designLinks:
+    - id: ysyx-8-c1
+      project: ysyx
+      run: ecos-55-first
+      entry: SoC3
+      role: design
+      stage: tested
+      name:
+        zh: YSYX-8-C1 处理器芯片
+        zh-tw: YSYX-8-C1 處理器晶片
+        en: YSYX-8-C1 processor chip
+      note:
+        zh: ECOS 2026 年 9 月 22 日的首轮报告将 C1 对应到 SoC3。C1 通过了报告列出的板级测试，测试日期未单列。
+        zh-tw: ECOS 2026 年 9 月 22 日的首輪報告將 C1 對應至 SoC3。C1 通過報告列出的板級測試，未另列測試日期。
+        en: The September 22, 2026 report identifies C1 as SoC3 and confirms that it passed the listed board tests. The test date is unspecified.
+      sources:
+        - ecos-results
+    - id: ysyx-8-c2
+      project: ysyx
+      run: ecos-55-first
+      entry: SoC1
+      role: design
+      stage: tested
+      name:
+        zh: YSYX-8-C2 处理器芯片
+        zh-tw: YSYX-8-C2 處理器晶片
+        en: YSYX-8-C2 processor chip
+      note:
+        zh: 2026 年 9 月 22 日发布的首轮报告将 C2 对应到 SoC1。板级测试发现 UART1 和 I²C 异常，其余所列项目通过。
+        zh-tw: 2026 年 9 月 22 日發布的首輪報告將 C2 對應至 SoC1。板級測試發現 UART1 與 I²C 異常，其餘列出的項目均通過。
+        en: The report dated September 22, 2026, identifies C2 as SoC1. Board tests found UART1 and I²C anomalies. The other listed checks passed.
+      sources:
+        - ecos-results
+    - id: ysyx-8-c3
+      project: ysyx
+      run: ecos-55-first
+      entry: SoC2
+      role: design
+      stage: tested
+      name:
+        zh: YSYX-8-C3 处理器芯片
+        zh-tw: YSYX-8-C3 處理器晶片
+        en: YSYX-8-C3 processor chip
+      note:
+        zh: 2026 年 9 月 22 日的报告记录了 YSYX-8-C3（SoC2）的 UART1 和 I²C 异常。同一报告另列社区设计 ECOS C3（SoC4）。
+        zh-tw: 2026 年 9 月 22 日的報告記載 YSYX-8-C3（SoC2）的 UART1 與 I²C 異常。同一報告另列社群設計 ECOS C3（SoC4）。
+        en: The report dated September 22, 2026, records UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately.
+      sources:
+        - ecos-results
 
 - id: ttihp-call
   placeReview: {"status":"located","note":{"zh":"征集表列出德国 IHP 的 2703 班车，未据此确认已提交。","zh-tw":"徵集表列出德國 IHP 的 2703 共乘批次，無法據此確認已提交。", "en":"The call lists shuttle 2703 from Germany’s IHP. Submission is unconfirmed."},"source":"shuttle-list"}
@@ -959,10 +1044,15 @@
   sources: ["tt06-analog-note"]
 
 - id: tt-sdr-demo
-  placeReview: {"status":"insufficient","note":{"zh":"无线电演示组合两轮设计，视频未明确演示地点。","zh-tw":"無線電示範組合兩輪設計，影片未明確示範地點。", "en":"The radio demo combines two runs. The recording gives no confirmed demonstration site."},"source":"sdr-demonstration"}
-  on: 2025-02-09
+  title:
+    zh: 两批 Tiny Tapeout 设计组成无线电接收机
+    en: Two Tiny Tapeout designs power a radio receiver
+    zh-tw: 兩批 Tiny Tapeout 設計組成無線電接收機
+  summary:
+    zh: Sylvain Munaut 公开演示了 TT06 转换器与 TT07 混频器的组合。该日期来自作者发布的演示记录。
+    en: Sylvain Munaut showed the TT06 converter working with a TT07 mixer. The date comes from the publication of his demonstration.
+    zh-tw: Sylvain Munaut 公開示範了 TT06 轉換器與 TT07 混頻器的組合。該日期來自作者釋出的示範記錄。
   kind: results
-  entity: tt-sdr
   topics:
     - fabrication
     - community
@@ -970,32 +1060,76 @@
     - tiny-platform
     - sylvain-munaut
     - kolos-koblasz
-  title:
-    zh: 两批 Tiny Tapeout 设计组成无线电接收机
-    zh-tw: "兩批 Tiny Tapeout 設計組成無線電接收機"
-    en: Two Tiny Tapeout designs power a radio receiver
-  summary:
-    zh: Sylvain Munaut 公开演示了 TT06 转换器与 TT07 混频器的组合。该日期来自作者发布的演示记录。
-    zh-tw: "Sylvain Munaut 公開示範了 TT06 轉換器與 TT07 混頻器的組合。該日期來自作者釋出的示範記錄。"
-    en: Sylvain Munaut showed the TT06 converter working with a TT07 mixer. The date comes from the publication of his demonstration.
+  contributions:
+    - actor: sylvain-munaut
+      role:
+        zh: Sylvain Munaut 演示了把 TT06 模数转换器和 TT07 混频器接成无线电接收机的方法。
+        en: Sylvain Munaut demonstrated a receiver combining the TT06 analog-to-digital converter with a TT07 mixer.
+        zh-tw: Sylvain Munaut 示範了把 TT06 類比數位轉換器和 TT07 混頻器接成無線電接收機的方法。
+      source: sdr-hackaday
+    - actor: kolos-koblasz
+      role:
+        zh: Kolos Koblász 设计了演示所用的 TT07 吉尔伯特混频器。
+        en: Kolos Koblász designed the TT07 Gilbert cell mixer used in the demonstration.
+        zh-tw: Kolos Koblász 設計了示範所用的 TT07 吉爾伯特混頻器。
+      source: sdr-hackaday
+  on: 2025-02-09
+  entity: tt-sdr
   sources:
     - sdr-demonstration
     - tt06-sar-adc
     - tt07-gilbert
     - sdr-hackaday
-  contributions:
-    - actor: sylvain-munaut
-      source: sdr-hackaday
-      role:
-        zh: Sylvain Munaut 演示了把 TT06 模数转换器和 TT07 混频器接成无线电接收机的方法。
-        zh-tw: "Sylvain Munaut 示範了把 TT06 類比數位轉換器和 TT07 混頻器接成無線電接收機的方法。"
-        en: Sylvain Munaut demonstrated a receiver combining the TT06 analog-to-digital converter with a TT07 mixer.
-    - actor: kolos-koblasz
-      source: sdr-hackaday
-      role:
-        zh: Kolos Koblász 设计了演示所用的 TT07 吉尔伯特混频器。
-        zh-tw: "Kolos Koblász 設計了示範所用的 TT07 吉爾伯特混頻器。"
-        en: Kolos Koblász designed the TT07 Gilbert cell mixer used in the demonstration.
+    - p11b-tt06-231-pin
+    - p11b-tt07-233-pin
+  placeReview:
+    status: insufficient
+    note:
+      zh: 无线电演示组合两轮设计，视频未明确演示地点。
+      en: The radio demo combines two runs. The recording gives no confirmed demonstration site.
+      zh-tw: 無線電示範組合兩輪設計，影片未明確示範地點。
+    source: sdr-demonstration
+  designLinks:
+    - id: tt-sdr-tt06-adc
+      project: tt-sdr
+      run: tt06
+      entry: "231"
+      revision: d984a8fd2ff3b8c06f39e494a74959d559f3c8c2
+      role: demonstration
+      stage: tested
+      name:
+        zh: TT06 八位逐次逼近模数转换器
+        zh-tw: TT06 八位元逐次逼近類比數位轉換器
+        en: TT06 eight-bit SAR ADC
+      note:
+        zh: 2025 年 2 月 9 日发布的接收演示中，Wulff 的转换器对 TT07 混频器的输出采样。测试记录限于这套组合。
+        zh-tw: 2025 年 2 月 9 日發布的接收示範中，Wulff 的轉換器對 TT07 混頻器的輸出取樣。測試紀錄僅涵蓋這組搭配。
+        en: In the receiver demo published on February 9, 2025, Wulff’s converter sampled the TT07 mixer output. The test covers this combination only.
+      sources:
+        - sdr-demonstration
+        - tt06-sar-adc
+        - sdr-hackaday
+        - p11b-tt06-231-pin
+    - id: tt-sdr-tt07-mixer
+      project: tt-sdr
+      run: tt07
+      entry: "233"
+      revision: 79ce878d2f4c3760930e311514db15b78f7d6d6f
+      role: demonstration
+      stage: tested
+      name:
+        zh: TT07 吉尔伯特射频混频器
+        zh-tw: TT07 吉爾伯特射頻混頻器
+        en: TT07 Gilbert RF mixer
+      note:
+        zh: 2025 年 2 月 9 日发布的接收演示中，Koblász 的混频器把信号送入 TT06 转换器。两件器件来自不同批次。
+        zh-tw: 2025 年 2 月 9 日發布的接收示範中，Koblász 的混頻器將訊號送入 TT06 轉換器。兩個元件來自不同批次。
+        en: In the receiver demo published on February 9, 2025, Koblász’s mixer fed the TT06 converter. The components came from separate runs.
+      sources:
+        - sdr-demonstration
+        - tt07-gilbert
+        - sdr-hackaday
+        - p11b-tt07-233-pin
 
 - id: basilisk-bringup
   placeReview: {"status":"located","note":{"zh":"Basilisk 由瑞士苏黎世联邦理工学院和意大利博洛尼亚大学合作研发。上电地点未披露。","zh-tw":"Basilisk 由瑞士蘇黎世聯邦理工學院和義大利博洛尼亞大學合作研發。通電地點未公開。", "en":"Basilisk partners include ETH Zurich in Switzerland and the University of Bologna in Italy. The bring-up site is unspecified."},"source":"basilisk-hello"}
@@ -1096,17 +1230,50 @@
   sources: ["jku-gallery"]
 
 - id: mosbius-tutorial
-  placeReview: {"status":"insufficient","note":{"zh":"Mini MOSBius 指南是接线与测试说明，未列实施实验的单位。","zh-tw":"Mini MOSBius 指南是接線與測試說明，未列實施實驗的單位。", "en":"The Mini MOSBius wiring guide specifies no institution conducting the experiments."},"source":"mini-mosbius-guide"}
-  on: "2026-06-01"
-  kind: "release"
-  entity: "mini-mosbius"
-  topics: ["education"]
-  title: {"zh":"Tiny Tapeout 发布 Mini MOSBius 实验教程","zh-tw":"Tiny Tapeout 釋出 Mini MOSBius 實驗教學文件", "en":"Tiny Tapeout publishes Mini MOSBius experiments"}
+  title:
+    zh: Tiny Tapeout 发布 Mini MOSBius 实验教程
+    en: Tiny Tapeout publishes Mini MOSBius experiments
+    zh-tw: Tiny Tapeout 釋出 Mini MOSBius 實驗教學文件
   summary:
-    zh: "文章演示如何连接并测试反相器和锁存器。"
-    zh-tw: "文章示範如何接線並測試反相器和栓鎖器。"
-    en: "The guide demonstrates how to wire and test an inverter and a latch."
-  sources: ["mini-mosbius-guide"]
+    zh: 文章演示如何连接并测试反相器和锁存器。
+    en: The guide demonstrates how to wire and test an inverter and a latch.
+    zh-tw: 文章示範如何接線並測試反相器和栓鎖器。
+  kind: release
+  topics:
+    - education
+  on: 2026-06-01
+  entity: mini-mosbius
+  sources:
+    - mini-mosbius-guide
+    - p10b-mini-entry
+    - p10b-mini-commit
+  placeReview:
+    status: insufficient
+    note:
+      zh: Mini MOSBius 指南是接线与测试说明，未列实施实验的单位。
+      en: The Mini MOSBius wiring guide specifies no institution conducting the experiments.
+      zh-tw: Mini MOSBius 指南是接線與測試說明，未列實施實驗的單位。
+    source: mini-mosbius-guide
+  designLinks:
+    - id: ttsky25a-490-mini-mosbius
+      project: mini-mosbius
+      run: ttsky25a
+      entry: "490"
+      revision: cfccc0edef23d26abc23f99665dc7c0686fa4ccd
+      role: demonstration
+      stage: listed
+      name:
+        zh: Mini MOSBius 反相器与 SR 锁存器
+        zh-tw: Mini MOSBius 反相器與 SR 栓鎖器
+        en: Mini MOSBius inverter and SR latch
+      note:
+        zh: 2026 年 6 月 1 日的教程只展示反相器和 SR 锁存器的实测波形。教程链接到第 490 项，未指明受测样片的批次或代码版本。
+        zh-tw: 2026 年 6 月 1 日的教學文章僅展示反相器與 SR 栓鎖器的實測波形。文章連到第 490 項，未指明受測樣品的批次或程式碼版本。
+        en: The 1 June 2026 tutorial shows measured waveforms for an inverter and an SR latch. It links to entry 490 without identifying the run or code revision of the sample tested.
+      sources:
+        - mini-mosbius-guide
+        - p10b-mini-entry
+        - p10b-mini-commit
 
 - id: sg13-pll-submitted
   placeReview: {"status":"located","note":{"zh":"论文列出斯里兰卡莫拉图瓦大学、芬兰阿尔托大学和加拿大不列颠哥伦比亚大学。仅标署名单位。","zh-tw":"論文列出斯里蘭卡莫拉圖瓦大學、芬蘭阿爾託大學和加拿大不列顛哥倫比亞大學。僅標署名單位。", "en":"The paper lists Moratuwa in Sri Lanka, Aalto in Finland and the University of British Columbia in Canada. Only affiliations are shown."},"source":"pll-paper"}
@@ -1501,11 +1668,15 @@
   sources: ["opensusi-call"]
 
 - id: tinyqv-gf02
-  placeReview: {"status":"located","note":{"zh":"TinyQV 载于新加坡 wafer.space 的班车，项目档案不确定生产厂址。","zh-tw":"TinyQV 載於新加坡 wafer.space 的共乘批次，專案檔案不確定生產廠址。", "en":"TinyQV used a run operated by Singapore-based wafer.space. The archive does not locate production."},"source":"tinyqv-layout"}
-  location: "geo-tinyqv-gf02-sg"
-  on: 2025-11
+  title:
+    zh: TinyQV 列入 Tiny Tapeout GF 0.2
+    en: TinyQV listed on Tiny Tapeout GF 0.2
+    zh-tw: TinyQV 列入 Tiny Tapeout GF 0.2
+  summary:
+    zh: wafer.space 的版图档案将这项设计列在 11 月，使用 12 个单元。
+    en: The wafer.space layout archive dates this 12-tile design entry to November.
+    zh-tw: wafer.space 的佈局檔案將這項設計列在 11 月，使用 12 個單元。
   kind: results
-  entity: tinyqv
   topics:
     - processor
     - fabrication
@@ -1514,16 +1685,6 @@
     - wafer-space
     - gf180mcu
     - librelane
-  title:
-    zh: TinyQV 列入 Tiny Tapeout GF 0.2
-    zh-tw: "TinyQV 列入 Tiny Tapeout GF 0.2"
-    en: TinyQV listed on Tiny Tapeout GF 0.2
-  summary:
-    zh: wafer.space 的版图档案将这项设计列在 11 月，使用 12 个单元。
-    zh-tw: "wafer.space 的佈局檔案將這項設計列在 11 月，使用 12 個單元。"
-    en: The wafer.space layout archive dates this 12-tile design entry to November.
-  sources:
-    - tinyqv-layout
   technologyLinks:
     - target: gf180mcu
       relation: uses-pdk
@@ -1533,6 +1694,40 @@
       relation: uses-tool
       version: "TTGF0p2 · TTP2 #039 · LibreLane 3.0.0.dev45"
       source: tinyqv-layout
+  on: 2025-11
+  entity: tinyqv
+  sources:
+    - tinyqv-layout
+    - ttgf0p2-directory
+    - tinyqv-039-pin
+  location: geo-tinyqv-gf02-sg
+  placeReview:
+    status: located
+    note:
+      zh: TinyQV 载于新加坡 wafer.space 的班车，项目档案不确定生产厂址。
+      en: TinyQV used a run operated by Singapore-based wafer.space. The archive does not locate production.
+      zh-tw: TinyQV 載於新加坡 wafer.space 的共乘批次，專案檔案不確定生產廠址。
+    source: tinyqv-layout
+  designLinks:
+    - id: ttgf0p2-039-tinyqv
+      project: tinyqv
+      run: ttgf0p2
+      entry: "039"
+      revision: 05c3ee5be9221ce617564e19ce953a90410641c7
+      role: design
+      stage: listed
+      name:
+        zh: TinyQV RISC-V 系统芯片
+        zh-tw: TinyQV RISC-V 系統單晶片
+        en: TinyQV RISC-V SoC
+      note:
+        zh: wafer.space 将占用 3 × 4 个单元的第 039 项列在 2025 年 11 月。该月指批次时间，代码版本另据收录清单核对。
+        zh-tw: wafer.space 將占用 3 × 4 個單元的第 039 項列在 2025 年 11 月。該月指批次時間，程式碼版本另依收錄清單核對。
+        en: The layout archive lists the 3 × 4 tile entry 039 under November 2025. This is the run month. The shuttle manifest separately identifies the code revision.
+      sources:
+        - tinyqv-layout
+        - ttgf0p2-directory
+        - tinyqv-039-pin
 
 - id: tt-review-2025
   placeReview: {"status":"located","note":{"zh":"年报列出的合作方包括德国 IHP、美国 ChipFoundry 和新加坡 wafer.space。机构所在国不等于三家工厂的位置。","zh-tw":"年報列出的合作方包括德國 IHP、美國 ChipFoundry 和新加坡 wafer.space。機構所在國不等於三家工廠的位置。", "en":"The review names IHP in Germany, ChipFoundry in the US and wafer.space in Singapore as partners. These are organizational locations, not a map of the three fabs."},"source":"tt-recap-2025"}
@@ -2080,18 +2275,112 @@
   end: "2026-11-11"
 
 - id: iitd-sky130
-  on: "2026"
-  kind: "tapeout"
-  entity: "iitd-neuro"
-  topics: ["fabrication", "education"]
-  related: ["tiny-platform"]
-  title: {"zh":"德里团队的神经形态模块参加 SKY130 流片","zh-tw":"德里團隊的神經形態模組參加 SKY130 投片", "en":"IIT Delhi tapes out neuromorphic blocks on SKY130"}
+  title:
+    zh: 德里团队的神经形态模块参加 SKY130 流片
+    en: IIT Delhi tapes out neuromorphic blocks on SKY130
+    zh-tw: 德里團隊的神經形態模組參加 SKY130 投片
   summary:
-    zh: "实验室画廊将四个模块和集成设计列入已制造一栏，时间精度为年。"
-    zh-tw: "實驗室畫廊將四個模組和整合設計列入已製造一欄，時間精度為年。"
-    en: "The lab gallery lists four blocks and the integrated design as fabricated, with dates given to the year."
-  location: "place-iitd-sky130"
-  sources: ["iitd-chips"]
+    zh: 实验室画廊将四个模块和集成设计列入已制造一栏，时间精度为年。
+    en: The lab gallery lists four blocks and the integrated design as fabricated, with dates given to the year.
+    zh-tw: 實驗室畫廊將四個模組和整合設計列入已製造一欄，時間精度為年。
+  kind: tapeout
+  topics:
+    - fabrication
+    - education
+  related:
+    - tiny-platform
+  on: "2026"
+  entity: iitd-neuro
+  sources:
+    - iitd-chips
+    - p11a-iitd-preprint
+    - ttsky26a-directory
+    - p11a-iitd-ring-pin
+    - p11a-iitd-xbar-pin
+    - p11a-iitd-stdp-pin
+    - p89c-iitd-pin
+  location: place-iitd-sky130
+  designLinks:
+    - id: ttsky26a-454-pvt-sensor
+      project: iitd-neuro
+      run: ttsky26a
+      entry: "454"
+      revision: e99a4a3fa3c55d5fdbe0fa27ca6ac7594bca0429
+      role: component
+      stage: submitted
+      name:
+        zh: 环形振荡器 PVT 传感器
+        zh-tw: 環形振盪器 PVT 感測器
+        en: Ring-oscillator PVT sensor
+      note:
+        zh: 2026 年 6 月的论文确认传感器已提交。实验室将 SKY130 系列标为已制造，未标明制成样片所用的传感器代码版本。
+        zh-tw: 2026 年 6 月的論文確認已提交感測器。實驗室將 SKY130 系列列為已製造，未標明樣品採用的感測器程式碼版本。
+        en: The June 2026 paper reports submission of the sensor. The lab lists the SKY130 family as fabricated without identifying the sensor revision in silicon.
+      sources:
+        - iitd-chips
+        - p11a-iitd-preprint
+        - ttsky26a-directory
+        - p11a-iitd-ring-pin
+    - id: ttsky26a-456-crossbar
+      project: iitd-neuro
+      run: ttsky26a
+      entry: "456"
+      revision: 718f170bab4f35ae68ef18e6c66bb24c4b802c20
+      role: component
+      stage: submitted
+      name:
+        zh: 忆阻交叉阵列控制器
+        zh-tw: 憶阻交叉陣列控制器
+        en: Memristive crossbar controller
+      note:
+        zh: 2026 年 6 月的论文确认已提交交叉阵列控制器。实验室的 SKY130 制造记录未区分控制器版本，论文仅报告仿真与实现结果。
+        zh-tw: 2026 年 6 月的論文確認已提交交叉陣列控制器。實驗室的 SKY130 製造紀錄未區分控制器版本，論文僅報告模擬與實作結果。
+        en: The June 2026 paper reports submission of the controller and gives simulation and implementation results. The lab’s SKY130 fabrication record does not specify a controller revision.
+      sources:
+        - iitd-chips
+        - p11a-iitd-preprint
+        - ttsky26a-directory
+        - p11a-iitd-xbar-pin
+    - id: ttsky26a-458-stdp
+      project: iitd-neuro
+      run: ttsky26a
+      entry: "458"
+      revision: 8385cf0ad475fad8424d6cb6916c9fadf0553f76
+      role: component
+      stage: submitted
+      name:
+        zh: 数字 STDP 学习控制器
+        zh-tw: 數位 STDP 學習控制器
+        en: Digital STDP learning controller
+      note:
+        zh: 2026 年 6 月的论文将 STDP 控制器列为四个送制模块之一。实验室另列 SKY130 系列已制造，未确认芯片采用此版控制器。
+        zh-tw: 2026 年 6 月的論文將 STDP 控制器列為四個送製模組之一。實驗室另列 SKY130 系列已製造，未確認晶片採用此版控制器。
+        en: The June 2026 paper identifies the STDP controller among four submitted blocks. The lab reports fabrication of the SKY130 family without confirming this controller revision in silicon.
+      sources:
+        - iitd-chips
+        - p11a-iitd-preprint
+        - ttsky26a-directory
+        - p11a-iitd-stdp-pin
+    - id: ttsky26a-460-lif-neuron
+      project: iitd-neuro
+      run: ttsky26a
+      entry: "460"
+      revision: 225ce6e781b143a3bf05c25812468d187c808e46
+      role: component
+      stage: submitted
+      name:
+        zh: 随机 LIF 神经元
+        zh-tw: 隨機 LIF 神經元
+        en: Stochastic LIF neuron
+      note:
+        zh: 2026 年 6 月的论文确认随机神经元已送制。实验室的制造记录适用于 SKY130 系列，未对应到此项代码提交，也未给出该版本的硅片实测。
+        zh-tw: 2026 年 6 月的論文確認隨機神經元已送製。實驗室的製造紀錄適用於 SKY130 系列，未對應到這次程式碼提交，也未提供該版本的晶片實測結果。
+        en: The June 2026 paper confirms submission of the stochastic neuron. The lab’s SKY130 fabrication record neither identifies this commit nor gives silicon measurements for it.
+      sources:
+        - iitd-chips
+        - p11a-iitd-preprint
+        - ttsky26a-directory
+        - p89c-iitd-pin
 
 - id: eecs151-class
   placeReview: {"status":"located","note":{"zh":"加州大学伯克利分校是课程所属机构。集成计划未确定制造地点。","zh-tw":"加州大學柏克萊分校是課程所屬機構。整合計畫未確定製造地點。", "en":"The course belongs to UC Berkeley in the US. Its integration plan gives no manufacturing location."},"source":"berkeley-tapeout"}
@@ -2170,18 +2459,67 @@
   sources: ["sscs-2026-call"]
 
 - id: uoft-two-designs
-  on: "2026-05"
-  kind: "tapeout"
-  entity: "uoft-asic"
-  topics: ["education", "fabrication"]
-  related: ["tiny-platform"]
-  title: {"zh":"多伦多学生团队提交两个单格设计","zh-tw":"多倫多學生團隊提交兩個單格設計", "en":"Toronto students submit two single-tile designs"}
+  title:
+    zh: 多伦多学生团队提交两个单格设计
+    en: Toronto students submit two single-tile designs
+    zh-tw: 多倫多學生團隊提交兩個單格設計
   summary:
-    zh: "tinyCGRA 和 PCS Lite 通过 TTSKY26b 进入制造，均采用 SKY130。"
-    zh-tw: "tinyCGRA 和 PCS Lite 透過 TTSKY26b 進入製造，均採用 SKY130。"
-    en: "Both tinyCGRA and PCS Lite entered fabrication on TTSKY26b using SKY130."
-  location: "place-uoft-two-designs"
-  sources: ["uoft-pair"]
+    zh: tinyCGRA 和 PCS Lite 通过 TTSKY26b 进入制造，均采用 SKY130。
+    en: Both tinyCGRA and PCS Lite entered fabrication on TTSKY26b using SKY130.
+    zh-tw: tinyCGRA 和 PCS Lite 透過 TTSKY26b 進入製造，均採用 SKY130。
+  kind: tapeout
+  topics:
+    - education
+    - fabrication
+  related:
+    - tiny-platform
+  on: 2026-05
+  entity: uoft-asic
+  sources:
+    - uoft-pair
+    - ttsky26b-directory
+    - p11a-tinycgra-pin
+    - p11a-pcslite-pin
+  location: place-uoft-two-designs
+  designLinks:
+    - id: ttsky26b-206-tinycgra
+      project: uoft-asic
+      run: ttsky26b
+      entry: "206"
+      revision: dae472971637d55ed140f1137156f97c2318397b
+      role: design
+      stage: submitted
+      name:
+        zh: tinyCGRA 2 × 2 可重构阵列
+        zh-tw: tinyCGRA 2 × 2 可重組陣列
+        en: tinyCGRA 2 × 2 reconfigurable array
+      note:
+        zh: 多伦多团队在 2026 年 5 月将单格 2 × 2 阵列送制。报道中的模型比对在送制前完成，未确认样片返还。
+        zh-tw: 多倫多團隊於 2026 年 5 月將占一個單元的 2 × 2 陣列送製。報導中的模型比對在送製前完成，未確認收到樣品。
+        en: In May 2026 the Toronto team submitted the single-tile 2 × 2 array for fabrication. Model checks preceded submission. The report does not confirm receipt of samples.
+      sources:
+        - uoft-pair
+        - ttsky26b-directory
+        - p11a-tinycgra-pin
+    - id: ttsky26b-874-pcs-lite
+      project: uoft-asic
+      run: ttsky26b
+      entry: "874"
+      revision: 2063bc0ac5aa03c691564728702efa17b8bb48c6
+      role: design
+      stage: submitted
+      name:
+        zh: PCS Lite 异步串行器与解串器
+        zh-tw: PCS Lite 非同步串列器與解串列器
+        en: PCS Lite asynchronous SerDes
+      note:
+        zh: 多伦多团队于 2026 年 5 月送制 PCS Lite。报道提到为回片准备的测试计划和脚本，未给出硅片实测结果。
+        zh-tw: 多倫多團隊於 2026 年 5 月送製 PCS Lite。報導提到為收到樣品後準備的測試計畫與指令碼，未提供晶片實測結果。
+        en: The Toronto team submitted PCS Lite for fabrication in May 2026. Its report describes a test plan and a script for future bring-up, with no silicon measurement results.
+      sources:
+        - uoft-pair
+        - ttsky26b-directory
+        - p11a-pcslite-pin
 
 - id: croc-teaching-study
   placeReview: {"status":"located","note":{"zh":"Croc 课程在瑞士苏黎世联邦理工学院开展。论文还列出英国 lowRISC 和意大利博洛尼亚大学。","zh-tw":"Croc 課程在瑞士蘇黎世聯邦理工學院進行。論文還列出英國 lowRISC 和義大利博洛尼亞大學。", "en":"ETH Zurich in Switzerland ran the Croc course. The paper also credits lowRISC in the UK and the University of Bologna in Italy."},"source":"croc-class"}
@@ -2280,19 +2618,54 @@
   sources: ["portugal-tt"]
 
 - id: simproc-received
-  placeReview: {"status":"located","note":{"zh":"SimProc 团队隶属加拿大多伦多大学，收件地址未单独确认。","zh-tw":"SimProc 團隊隸屬加拿大多倫多大學，收件地址未單獨確認。", "en":"The SimProc team belongs to the University of Toronto in Canada. The delivery address is unconfirmed."},"source":"uoft-simproc"}
-  location: "geo-simproc-received-ca"
-  on: "2026-12"
-  kind: "return"
-  entity: "uoft-asic"
-  topics: ["education", "fabrication"]
-  related: ["tiny-platform"]
-  title: {"zh":"多伦多团队收到 SimProc 演示板","zh-tw":"多倫多團隊收到 SimProc 展示板", "en":"Toronto team receives the SimProc demonstration board"}
+  title:
+    zh: 多伦多团队收到 SimProc 演示板
+    en: Toronto team receives the SimProc demonstration board
+    zh-tw: 多倫多團隊收到 SimProc 展示板
   summary:
-    zh: "团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。"
-    zh-tw: "團隊於 12 月 4 日報告晶片已送回並開始除錯，未單獨標註實際送達日。"
-    en: "The team reported the return and start of bring-up on December 4 without specifying the exact delivery day."
-  sources: ["uoft-simproc"]
+    zh: 团队于 12 月 4 日报告芯片已经返回并开始调试，未单独标注实际送达日。
+    en: The team reported the return and start of bring-up on December 4 without specifying the exact delivery day.
+    zh-tw: 團隊於 12 月 4 日報告晶片已送回並開始除錯，未單獨標註實際送達日。
+  kind: return
+  topics:
+    - education
+    - fabrication
+  related:
+    - tiny-platform
+  on: 2026-12
+  entity: uoft-asic
+  sources:
+    - uoft-simproc
+    - ttsky25b-directory
+    - p89c-simproc-pin
+  location: geo-simproc-received-ca
+  placeReview:
+    status: located
+    note:
+      zh: SimProc 团队隶属加拿大多伦多大学，收件地址未单独确认。
+      en: The SimProc team belongs to the University of Toronto in Canada. The delivery address is unconfirmed.
+      zh-tw: SimProc 團隊隸屬加拿大多倫多大學，收件地址未單獨確認。
+    source: uoft-simproc
+  designLinks:
+    - id: ttsky25b-642-simproc
+      project: uoft-asic
+      run: ttsky25b
+      entry: "642"
+      revision: 1d97772cd933faeb5d330074d0dc58b07378f15c
+      role: design
+      stage: returned
+      name:
+        zh: SimProc 8 位处理器
+        zh-tw: SimProc 8 位元處理器
+        en: SimProc 8-bit processor
+      note:
+        zh: 多伦多团队在 2026 年 12 月 4 日报告已收到 SimProc 演示板并开始调试，未说明实际到货日或整批交付情况。
+        zh-tw: 多倫多團隊於 2026 年 12 月 4 日報告已收到 SimProc 展示板並開始除錯，未說明實際到貨日或整批交付情形。
+        en: On 4 December 2026 the Toronto team reported receiving its SimProc demo board and starting bring-up. The report gives no arrival date or evidence of delivery across the run.
+      sources:
+        - uoft-simproc
+        - ttsky25b-directory
+        - p89c-simproc-pin
 
 - id: chip-chat-paper
   placeReview: {"status":"located","note":{"zh":"Chip-Chat 首版列出的作者单位为美国纽约大学与澳大利亚新南威尔士大学。","zh-tw":"Chip-Chat 首版列出的作者單位為美國紐約大學與澳洲新南威爾斯大學。", "en":"The first Chip-Chat preprint lists New York University in the US and the University of New South Wales in Australia."},"source":"chipchat-preprint"}
@@ -2485,18 +2858,54 @@
   sources: ["analogcoder-pro-study"]
 
 - id: aion-tapeout
-  placeReview: {"status":"located","note":{"zh":"AION 论文署名实验室在瑞士洛桑的 EPFL，批次号只标识投稿。","zh-tw":"AION 論文署名實驗室在瑞士洛桑的 EPFL，批次號只標識投稿。", "en":"The AION paper names EPFL’s lab in Lausanne, Switzerland. The run ID identifies the submission."},"source":"aion-study"}
-  location: "geo-aion-tapeout-ch"
-  on: "2026-09"
-  kind: "tapeout"
-  entity: "aion"
-  topics: ["eda", "fabrication"]
-  title: {"zh":"AION 研究报告 posit 运算单元流片","zh-tw":"AION 研究報告 posit 運算單元投片", "en":"AION study reports tapeout of a posit arithmetic unit"}
+  title:
+    zh: AION 研究报告 posit 运算单元流片
+    en: AION study reports tapeout of a posit arithmetic unit
+    zh-tw: AION 研究報告 posit 運算單元投片
   summary:
-    zh: "论文记载，该运算单元在 9 月通过 Tiny Tapeout 提交流片。项目目录将它列为 TTIHP26b 的 42 号设计。"
-    zh-tw: "論文記載，該運算單元在 9 月透過 Tiny Tapeout 提交投片。專案目錄將它列為 TTIHP26b 的 42 號設計。"
-    en: "The paper dates the Tiny Tapeout submission to September. The project directory lists the arithmetic unit as design 42 on TTIHP26b."
-  sources: ["aion-study", "aion-tile"]
+    zh: 论文记载，该运算单元在 9 月通过 Tiny Tapeout 提交流片。项目目录将它列为 TTIHP26b 的 42 号设计。
+    en: The paper dates the Tiny Tapeout submission to September. The project directory lists the arithmetic unit as design 42 on TTIHP26b.
+    zh-tw: 論文記載，該運算單元在 9 月透過 Tiny Tapeout 提交投片。專案目錄將它列為 TTIHP26b 的 42 號設計。
+  kind: tapeout
+  topics:
+    - eda
+    - fabrication
+  on: 2026-09
+  entity: aion
+  sources:
+    - aion-study
+    - aion-tile
+    - aion-paper
+    - p11b-aion-42-pin
+  location: geo-aion-tapeout-ch
+  placeReview:
+    status: located
+    note:
+      zh: AION 论文署名实验室在瑞士洛桑的 EPFL，批次号只标识投稿。
+      en: The AION paper names EPFL’s lab in Lausanne, Switzerland. The run ID identifies the submission.
+      zh-tw: AION 論文署名實驗室在瑞士洛桑的 EPFL，批次號只標識投稿。
+    source: aion-study
+  designLinks:
+    - id: aion-ttihp26b-42
+      project: aion
+      run: ttihp26b
+      entry: "42"
+      revision: b5784f326e694c28d6072e881b44395b340fcac5
+      role: design
+      stage: submitted
+      name:
+        zh: AION 16/32 位 posit 运算单元
+        zh-tw: AION 16/32 位元 posit 運算單元
+        en: AION 16/32-bit posit arithmetic unit
+      note:
+        zh: 论文记载 16 位和 32 位 posit 运算单元于 2026 年 9 月提交。该记录未确认回片或实测。
+        zh-tw: 論文記載 16 位元與 32 位元 posit 運算單元於 2026 年 9 月提交。此紀錄未確認收到晶片或完成實測。
+        en: The paper dates submission of the 16-bit and 32-bit posit unit to September 2026. It does not establish chip delivery or silicon tests.
+      sources:
+        - aion-study
+        - aion-paper
+        - aion-tile
+        - p11b-aion-42-pin
 
 - id: relay-preprint
   placeReview: {"status":"located","note":{"zh":"ReLay 作者分别署名美国布朗大学和密歇根大学安娜堡分校。","zh-tw":"ReLay 作者分別署名美國布朗大學和密西根大學安娜堡分校。", "en":"ReLay lists Brown University and the University of Michigan in Ann Arbor, both in the US."},"source":"relay-layout-study"}
@@ -4926,18 +5335,64 @@
   sources: ["factory-sram-pll-post"]
 
 - id: factory-ip-tools
-  placeReview: {"status":"located","note":{"zh":"ECOS 将存储器生成器列为 Factory 的组成部分，项目由中国科学院计算技术研究所牵头。","zh-tw":"ECOS 將記憶體生成器列為 Factory 的組成部分，專案由中國科學院計算技術研究所主導。", "en":"ECOS lists the memory generators under Factory. The project is led by the Institute of Computing Technology of the Chinese Academy of Sciences in China."},"source":"factory-ip-tools-post"}
-  location: "geo-factory-ip-tools-cn"
-  on: "2026-09-22"
-  kind: "release"
-  entity: "ecos-factory-ip"
-  topics: ["pdk", "fabrication"]
-  title: {"zh":"ECOS Factory 介绍存储器生成工具","zh-tw":"ECOS Factory 介紹記憶體生成工具", "en":"ECOS Factory presents memory generation tools"}
+  title:
+    zh: ECOS Factory 介绍存储器生成工具
+    en: ECOS Factory presents memory generation tools
+    zh-tw: ECOS Factory 介紹記憶體生成工具
   summary:
-    zh: "团队介绍了 SRAM 编译器、在线 ROM 编译器和锁相环等 IP，目标工艺为 ICsprout 55 nm。"
-    zh-tw: "團隊介紹了 SRAM 編譯器、線上 ROM 編譯器和鎖相迴路等 IP，目標製程為 ICsprout 55 nm。"
-    en: "The team highlighted its SRAM compiler, online ROM compiler and PLL for the ICsprout 55 nm process."
-  sources: ["factory-ip-tools-post", "ecos-results"]
+    zh: 团队介绍了 SRAM 编译器、在线 ROM 编译器和锁相环等 IP，目标工艺为 ICsprout 55 nm。
+    en: The team highlighted its SRAM compiler, online ROM compiler and PLL for the ICsprout 55 nm process.
+    zh-tw: 團隊介紹了 SRAM 編譯器、線上 ROM 編譯器和鎖相迴路等 IP，目標製程為 ICsprout 55 nm。
+  kind: release
+  topics:
+    - pdk
+    - fabrication
+  on: 2026-09-22
+  entity: ecos-factory-ip
+  sources:
+    - factory-ip-tools-post
+    - ecos-results
+  location: geo-factory-ip-tools-cn
+  placeReview:
+    status: located
+    note:
+      zh: ECOS 将存储器生成器列为 Factory 的组成部分，项目由中国科学院计算技术研究所牵头。
+      en: ECOS lists the memory generators under Factory. The project is led by the Institute of Computing Technology of the Chinese Academy of Sciences in China.
+      zh-tw: ECOS 將記憶體生成器列為 Factory 的組成部分，專案由中國科學院計算技術研究所主導。
+    source: factory-ip-tools-post
+  designLinks:
+    - id: ecos-55-t1-pll
+      project: ecos-factory-ip
+      run: ecos-55-first
+      entry: SoC6
+      role: component
+      stage: tested
+      name:
+        zh: ECOS T1 片上锁相环
+        zh-tw: ECOS T1 晶片內建鎖相迴路
+        en: ECOS T1 on-chip PLL
+      note:
+        zh: 2026 年 9 月 22 日的首轮报告将 T1 对应到 SoC6。集成在 T1 上的锁相环实测输出符合预期，结论仅限该模块。
+        zh-tw: 2026 年 9 月 22 日的首輪報告將 T1 對應至 SoC6。整合於 T1 的鎖相迴路實測輸出符合預期，結論僅限此模組。
+        en: The report dated September 22, 2026, identifies T1 as SoC6. The integrated PLL produced the expected outputs. This result covers only that block.
+      sources:
+        - ecos-results
+    - id: ecos-55-t2-pll
+      project: ecos-factory-ip
+      run: ecos-55-first
+      entry: Ana1
+      role: component
+      stage: tested
+      name:
+        zh: ECOS T2 独立锁相环
+        zh-tw: ECOS T2 獨立鎖相迴路
+        en: ECOS T2 standalone PLL
+      note:
+        zh: 2026 年 9 月 22 日的首轮报告将 T2 对应到 Ana1。T2 是独立验证锁相环的对照芯片，仅测试了锁相环，结果符合预期。
+        zh-tw: 2026 年 9 月 22 日的首輪報告將 T2 對應至 Ana1。T2 是獨立驗證鎖相迴路的對照晶片，僅測試鎖相迴路，結果符合預期。
+        en: The report dated September 22, 2026, identifies T2 as Ana1. The control chip was tested only for standalone PLL operation and gave the expected results.
+      sources:
+        - ecos-results
 
 - id: boat-selection
   placeReview: {"status":"insufficient","note":{"zh":"BOAT 列出的拟收录设计无法确定征集或制造地点。","zh-tw":"BOAT 列出的擬收錄設計無法確定徵集或製造地點。", "en":"The proposed BOAT designs establish no location for the call or fabrication."},"source":"boat-selection-post"}
@@ -6292,18 +6747,55 @@
   sources: ["int8-lanes-post", "int8-second-note"]
 
 - id: agent-adc-report
-  placeReview: {"status":"located","note":{"zh":"论文署名单位是瑞士苏黎世联邦理工学院。版图仿真不提供制造地。","zh-tw":"論文署名單位是瑞士蘇黎世聯邦理工學院。佈局模擬不提供製造地。", "en":"The paper lists ETH Zurich in Switzerland. Layout simulations give no fabrication site."},"source":"vco-adc-paper"}
-  location: "geo-agent-adc-report-ch"
-  on: "2026-12-20"
-  kind: "results"
-  entity: "vco-analog-agent"
-  topics: ["eda", "fabrication"]
-  title: {"zh":"Zhishuai Zhang 报告已提交模拟芯片设计","zh-tw":"Zhishuai Zhang 報告已提交類比晶片設計", "en":"Zhishuai Zhang reports submitting an analog chip design"}
+  title:
+    zh: Zhishuai Zhang 报告已提交模拟芯片设计
+    en: Zhishuai Zhang reports submitting an analog chip design
+    zh-tw: Zhishuai Zhang 報告已提交類比晶片設計
   summary:
-    zh: "作者称该设计已通过 Tiny Tapeout 提交。论文中的 79.5 dB 是版图后仿真结果之一，未报告硅片实测。"
-    zh-tw: "作者稱該設計已透過 Tiny Tapeout 提交。論文中的 79.5 dB 是佈局後模擬結果之一，未報告晶片實測。"
-    en: "The author reported submitting the design through Tiny Tapeout. The 79.5 dB figure is one post-layout simulation result in the paper. No silicon measurement was reported."
-  sources: ["agent-adc-report-post", "vco-adc-paper"]
+    zh: 作者称该设计已通过 Tiny Tapeout 提交。论文中的 79.5 dB 是版图后仿真结果之一，未报告硅片实测。
+    en: The author reported submitting the design through Tiny Tapeout. The 79.5 dB figure is one post-layout simulation result in the paper. No silicon measurement was reported.
+    zh-tw: 作者稱該設計已透過 Tiny Tapeout 提交。論文中的 79.5 dB 是佈局後模擬結果之一，未報告晶片實測。
+  kind: results
+  topics:
+    - eda
+    - fabrication
+  on: 2026-12-20
+  entity: vco-analog-agent
+  sources:
+    - agent-adc-report-post
+    - vco-adc-paper
+    - p89c-vco-entry
+    - ttsky26e-directory
+    - p89c-vco-pin
+  location: geo-agent-adc-report-ch
+  placeReview:
+    status: located
+    note:
+      zh: 论文署名单位是瑞士苏黎世联邦理工学院。版图仿真不提供制造地。
+      en: The paper lists ETH Zurich in Switzerland. Layout simulations give no fabrication site.
+      zh-tw: 論文署名單位是瑞士蘇黎世聯邦理工學院。佈局模擬不提供製造地。
+    source: vco-adc-paper
+  designLinks:
+    - id: ttsky26e-774-vco-adc
+      project: vco-analog-agent
+      run: ttsky26e
+      entry: "774"
+      revision: b3f02de6c7a6575a045ffb84ed7c7efb1c99e21e
+      role: design
+      stage: submitted
+      name:
+        zh: 二阶 VCO ΔΣ 模数转换器
+        zh-tw: 二階 VCO ΔΣ 類比數位轉換器
+        en: Second-order VCO ΔΣ ADC
+      note:
+        zh: 2026 年 12 月的论文注明该设计已提交至 TTSKY26e，未给出具体提交日。79.5 dB 来自版图后仿真，论文未报告样片实测。
+        zh-tw: 2026 年 12 月的論文註明此設計已提交至 TTSKY26e，未列確切提交日。79.5 dB 來自佈局後模擬，論文未報告樣品實測結果。
+        en: The December 2026 paper identifies TTSKY26e without dating the design submission. The reported 79.5 dB comes from post-layout simulation. The paper gives no silicon measurements.
+      sources:
+        - vco-adc-paper
+        - p89c-vco-entry
+        - ttsky26e-directory
+        - p89c-vco-pin
 
 - id: opensusi-ai-plan
   placeReview: {"status":"insufficient","note":{"zh":"社区讨论拟建平台，未确定开发团队的机构归属。","zh-tw":"社群討論擬建平台，未確定開發團隊的所屬機構。", "en":"The proposal does not identify an institutional home for the platform developers."},"source":"opensusi-ai-plan-post"}

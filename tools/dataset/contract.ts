@@ -30,6 +30,12 @@ function references(row: Row) {
   }
   if ('events' in row) for (const id of row.events) refs.push(keyOf('events', id));
   if ('shuttle' in row && row.shuttle) refs.push(keyOf('tapeouts', row.shuttle));
+  if ('designLinks' in row) {
+    for(const link of row.designLinks??[]){
+      for(const ref of [keyOf('entities',link.project),keyOf('tapeouts',link.run)])
+        if(!refs.includes(ref))refs.push(ref);
+    }
+  }
   if ('parent' in row && row.parent) refs.push(keyOf('tapeouts', row.parent));
   return refs;
 }

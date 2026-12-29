@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { archiveSchema, legacyArchiveSchema, languages, type Archive } from '../schemas/archive';
+import { type DesignLink, archiveSchema, legacyArchiveSchema, languages, type Archive } from '../schemas/archive';
 
 export const baseline = 'b68c07ee6dde988c7bd29c81e10c86cc0c44afa0';
 
@@ -89,9 +89,41 @@ export function validateArchive(input: unknown, legacy = false): Archive {
   data.geography.forEach((place,i)=>{
     if(place.region && !/^[a-z]{2}$/.test(place.region)) errors.push(at('geography',i,'region')+': invalid region code');
   });
+  const designs=new Map<string,DesignLink>();
+  const slots=new Map<string,string>();
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     const edges = new Set<string>();
+    const claims=new Set<string>();
+    for(const [j,link] of (event.designLinks??[]).entries()){
+      const path=at('events',i,'designLinks.'+j);
+      if(legacy || ids.has(link.id))errors.push(path+': expected a distinct design ID in a trilingual record');
+      const run=data.tapeouts.find(t=>t.id===link.run);
+      if(!run || run.status==='host')errors.push(path+': expected a non-host shuttle');
+      const project=data.entities.find(p=>p.id===link.project);
+      if(project?.kind!=='project' || ![event.entity,...event.related??[]].includes(link.project))
+        errors.push(path+': expected a participating project');
+      checkRefs(path,'sources',link.sources);
+      if(link.sources.some(id=>!event.sources.includes(id)))errors.push(path+': missing event citation');
+      if((link.stage==='planned')!==(link.role==='intent') ||
+        (event.kind==='plan' && link.stage!=='planned') ||
+        (run?.status!=='submitted' && link.stage!=='planned'))
+        errors.push(path+': unsupported design stage');
+      if(link.role==='intent' && (link.entry || link.revision))
+        errors.push(path+': intent cannot establish an accepted entry or revision');
+      if(claims.has(link.id))errors.push(path+': duplicate design in one event');
+      claims.add(link.id);
+      const previous=designs.get(link.id);
+      if(previous && (previous.project!==link.project || previous.run!==link.run ||
+        previous.entry!==link.entry || previous.revision!==link.revision))
+        errors.push(path+': conflicting design identity');
+      designs.set(link.id,link);
+      if(link.entry){
+        const slot=link.run+'/'+link.entry.replace(/^0+(?=\d+$)/,'');
+        if(slots.has(slot) && slots.get(slot)!==link.id)errors.push(path+': conflicting design entry');
+        slots.set(slot,link.id);
+      }
+    }
     const actors = new Set<string>();
     for (const item of event.contributions ?? []) {
       const path=at('events',i,'contributions');

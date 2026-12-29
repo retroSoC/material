@@ -36,7 +36,7 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
   <a data-follow-uses href={href(lang,'resources')} hidden>{({ zh: '预览关注这个技术交集', 'zh-tw': '預覽追蹤這個技術交集', en: 'Preview updates for this combination', ja: 'この技術の組み合わせをプレビュー' })[lang]} →</a>
   <div class="networks">
     <header>
-      <h2>{({ zh: '技术关系图', 'zh-tw': '技術關係圖', en: 'Technology map', ja: '技術の関連図' })[lang]}</h2>
+      <h2>{({ zh: '技术关系图', 'zh-tw': '技術關係圖', en: 'Technology map', ja: '技術の関係図' })[lang]}</h2>
       <label class="chooser"><span class="sr-only">{({ zh: '选择案例', 'zh-tw': '選擇案例', en: 'Case study', ja: '設計例を選択' })[lang]}</span>
         <select id="tech-case" class="interactive">{cases.map(({version},i)=>
           <option value={keys[i]}>{version}</option>)}</select>
@@ -135,9 +135,9 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
         group.querySelector('summary span')!.textContent=selected.length?' · '+selected.length:'';
       }
       map!.querySelector('[data-match]')!.textContent = !filtered ? '' : unavailable ?
-        (({ zh: '部分目标无效或本版已无相关证据，请重新选择。', 'zh-tw': '部分目標無效或本版已無相關證據，請重新選擇。', en: 'Invalid target or evidence unavailable in this edition. Choose again.', ja: '無効な対象があるか、この版に根拠資料がありません。選び直してください。' })[lang]) :
+        (({ zh: '部分目标无效或本版已无相关证据，请重新选择。', 'zh-tw': '部分目標無效或本版已無相關證據，請重新選擇。', en: 'Invalid target or evidence unavailable in this edition. Choose again.', ja: '選択した項目が無効か、現在の公開版に裏付けとなる資料がありません。選び直してください。' })[lang]) :
         results.length ? (lang === 'ja' ? results.length+'件の設計例が一致' : zh?'匹配 '+results.length+(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):results.length+(results.length===1?' matching case':' matching cases')) :
-        (({ zh: '本版没有同一案例、同一版本的组合证据。', 'zh-tw': '本版沒有證據顯示這些技術同時用於同一案例的同一版本。', en: 'No single case documents this combination in the same version of a design.', ja: 'この版には、同じ設計例の同じバージョンでこの組み合わせを確認できる資料がありません。' })[lang]);
+        (({ zh: '本版没有同一案例、同一版本的组合证据。', 'zh-tw': '本版沒有證據顯示這些技術同時用於同一案例的同一版本。', en: 'No single case documents this combination in the same version of a design.', ja: '現在の公開版では、この組み合わせが一つの設計例の同一バージョンで使われたことを確認できません。' })[lang]);
       if (filtered && !unavailable) map!.querySelector('[data-match]')!.append(' · '+buttons.filter(b=>ids.includes(b.dataset.uses!)).map(b=>b.dataset.name).join(' + '));
       for (const item of cases) {
         item.node.hidden = filtered ? !results.includes(item) : item.node.dataset.case!==select.value;

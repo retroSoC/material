@@ -10,7 +10,7 @@ import '../styles/insights.css';
 
 const { lang, id } = Astro.props as {lang:Language; id?:string};
 const zh = lang !== 'en';
-const labels = lang === 'ja' ? {week:'今週のおすすめ',month:'今月の特集',year:'年間の振り返り'} : zh ? {week:(lang === 'zh-tw' ? '周選' : '周选'),month:(lang === 'zh-tw' ? '月度專題' : '月度专题'),year:(lang === 'zh-tw' ? '年度回顧' : '年度回顾')} :
+const labels = lang === 'ja' ? {week:'今週のおすすめ',month:'今月の特集',year:'一年を振り返る'} : zh ? {week:(lang === 'zh-tw' ? '周選' : '周选'),month:(lang === 'zh-tw' ? '月度專題' : '月度专题'),year:(lang === 'zh-tw' ? '年度回顧' : '年度回顾')} :
   {week:'Weekly picks',month:'Monthly feature',year:'Year in review'};
 const current = insights.find((a) => a.id === id);
 const lead = current ?? insights[0];
@@ -28,7 +28,7 @@ const version = published ? 'v' + publicRevision : ({ zh: '待审预览', 'zh-tw
   </header>
   <div class="insight-hero">
     <div>
-      <div class="issue-meta">{labels[lead.period]} <span> / </span> {({ zh: '截至', 'zh-tw': '截至', en: 'Through', ja: '収録期限' })[lang]} {lead.until}</div>
+      <div class="issue-meta">{labels[lead.period]} <span> / </span> {({ zh: '截至', 'zh-tw': '截至', en: 'Through', ja: '収録対象期間の末日' })[lang]} {lead.until}</div>
       {current ? <h1>{lead.title[lang]}</h1> : <h2><a href={path(lead)}>{lead.title[lang]}</a></h2>}
       <p>{lead.intro[lang]}</p>
       {!current && <a class="issue-cta" data-issue={lead.id} href={path(lead)}>{({ zh: '阅读专题', 'zh-tw': '閱讀專題', en: 'Read the feature', ja: '特集を読む' })[lang]} →</a>}
@@ -42,7 +42,7 @@ const version = published ? 'v' + publicRevision : ({ zh: '待审预览', 'zh-tw
     <section class="issue-scope" data-insight-stats>
       <div>
         <h2>{({ zh: '统计范围', 'zh-tw': '統計範圍', en: 'Coverage', ja: '集計対象' })[lang]} · {figures.range.since} — {figures.range.until}</h2>
-        <p>{({ zh: '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。', 'zh-tw': '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。', en: 'Events count by start date and reports by original publication date. Totals include only dates that fall entirely within this period. Earlier examples are marked as background.', ja: '出来事は開始日、記事は元の公開日を使い、日付の範囲がすべて今号の対象期間に収まる記録だけを集計しています。過去の事例には「背景」と表示しています。' })[lang]}</p>
+        <p>{({ zh: '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。', 'zh-tw': '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。', en: 'Events count by start date and reports by original publication date. Totals include only dates that fall entirely within this period. Earlier examples are marked as background.', ja: '出来事は開始日、記事は元の公開日を基準にしています。年や月までしか分からない記録は、その年や月の全体が今号の対象期間に収まる場合に限り集計します。過去の事例には「背景」と表示しています。' })[lang]}</p>
         <small>{({ zh: '全库未标日期', 'zh-tw': '全庫未標日期', en: 'Undated in archive', ja: '日付不明の記録' })[lang]} {figures.undated} · {({ zh: '日期跨界', 'zh-tw': '日期跨界', en: 'Uncertain at boundary', ja: '期間をまたぐ記録' })[lang]} {figures.uncertain} · {version}</small>
       </div>
       <dl>

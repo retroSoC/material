@@ -48,7 +48,7 @@ export function queries(index:Relations) {
     if (selected.length<2 || selected.length>3) throw Error('Choose two or three distinct shuttles');
     const {measured,submissions}=tapeoutSummary(selected);
     return {measured,submissions,
-      note:({ zh: '仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。', 'zh-tw': '僅統計有投稿指標的批次。依現有證據，最遲在所列日期已達到該階段，未列出的階段仍待查證。', en: 'Only runs with recorded submission counts contribute to the total. The dates show when each milestone had been reached. Other stages remain unconfirmed.', ja: '応募数の記録があるシャトルのみを集計しています。各段階の日付は、その時点までに到達したことを確認できる日です。記載のない段階は未確認です。' })[lang],
+      note:({ zh: '仅统计有投稿指标的批次。阶段日期是证据上界，未列阶段未知。', 'zh-tw': '僅統計有投稿指標的批次。依現有證據，最遲在所列日期已達到該階段，未列出的階段仍待查證。', en: 'Only runs with recorded submission counts contribute to the total. The dates show when each milestone had been reached. Other stages remain unconfirmed.', ja: '応募件数が分かるシャトルのみを集計しています。日付は、遅くともその日までに各段階に達していたことを示します。記載のない段階は未確認です。' })[lang],
       items:selected.map(({run,metric,events})=>({
         id:run.id,name:run.name,status:run.status,host:run.parent??null,
         process:run.process??null,processSource:run.processSource??null,call:run.call??null,events,

@@ -22,7 +22,7 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
       </div>
     </article>
   })}
-  <p class="quiet" hidden={!!calls.length}>{({ zh: '暂无已核实的开放批次。', 'zh-tw': '暫無已核實的開放批次。', en: 'No verified submission windows are open.', ja: '現在、受付中と確認できるシャトルはありません。' })[lang]}</p>
+  <p class="quiet" hidden={!!calls.length}>{({ zh: '暂无已核实的开放批次。', 'zh-tw': '暫無已核實的開放批次。', en: 'No verified submission windows are open.', ja: '現在、応募受付中と確認できるシャトルはありません。' })[lang]}</p>
 </div>
 <script>
   import { languageFromTag } from '../lib/i18n';
@@ -35,7 +35,7 @@ const calls=archive.tapeouts.filter(r=>r.status==='open' && r.call && source(r.c
       for(const row of panel.querySelectorAll<HTMLElement>('.run-call')){
         const state=windowState(row.dataset.open!,row.dataset.deadline!,today);
         row.hidden=state==='closed';
-        row.querySelector('[data-window]')!.textContent=state==='open'?(({ zh: '投稿期内', 'zh-tw': '投稿期內', en: 'Open for submissions', ja: '受付中' })[lang]):state==='upcoming'?(({ zh: '即将开放', 'zh-tw': '即將開放', en: 'Upcoming', ja: 'まもなく受付開始' })[lang]):(({ zh: '截止日 · 请核对时间', 'zh-tw': '截止日 · 請核對時間', en: 'Deadline today · Check time', ja: '本日締切・時刻をご確認ください' })[lang]);
+        row.querySelector('[data-window]')!.textContent=state==='open'?(({ zh: '投稿期内', 'zh-tw': '投稿期內', en: 'Open for submissions', ja: '受付中' })[lang]):state==='upcoming'?(({ zh: '即将开放', 'zh-tw': '即將開放', en: 'Upcoming', ja: 'まもなく受付開始' })[lang]):(({ zh: '截止日 · 请核对时间', 'zh-tw': '截止日 · 請核對時間', en: 'Deadline today · Check time', ja: '本日締切です。締切時刻をご確認ください。' })[lang]);
       }
       panel.querySelector<HTMLElement>('.quiet')!.hidden=!!panel.querySelector('.run-call:not([hidden])');
     }

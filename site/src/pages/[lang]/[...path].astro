@@ -42,9 +42,9 @@ const {lang,path,title,id}=Astro.props;
     path==='atlas' ? <Atlas {lang}/> : path==='statistics' ? <Statistics {lang}/> : path==='landscape' ? <Landscape {lang}/> : path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
       <span class="folio">{({ zh: '资料索引', 'zh-tw': '資料索引', en: 'EVIDENCE', ja: '資料索引' })[lang]} / {archive.sources.length}</span>
-      <h1>{({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources & evidence', ja: '出典と根拠' })[lang]}</h1>
-      <p class="lead">{({ zh: '等级说明来源类型。已查阅表示编辑打开过原文。', 'zh-tw': '等級說明來源類型。「已查閱」表示編輯曾查閱原文。', en: 'Grades indicate the type of source. A check mark means an editor consulted the source.', ja: '区分は出典の種類を示します。「原文を参照済み」は編集者が元の資料を確認したことを示します。' })[lang]}
-       {!published && (({ zh: '内容仍须独立审核。', 'zh-tw': '內容仍須獨立審核。', en: ' Editorial approval is a separate step.', ja: '内容の承認には別途審査が必要です。' })[lang])}</p>
+      <h1>{({ zh: '来源与证据', 'zh-tw': '來源與證據', en: 'Sources & evidence', ja: '出典一覧' })[lang]}</h1>
+      <p class="lead">{({ zh: '等级说明来源类型。已查阅表示编辑打开过原文。', 'zh-tw': '等級說明來源類型。「已查閱」表示編輯曾查閱原文。', en: 'Grades indicate the type of source. A check mark means an editor consulted the source.', ja: '区分は資料の種類を表します。「原文を確認済み」は、編集者が元の資料に目を通したことを示します。' })[lang]}
+       {!published && (({ zh: '内容仍须独立审核。', 'zh-tw': '內容仍須獨立審核。', en: ' Editorial approval is a separate step.', ja: '原文を確認しただけでは、記事の内容を承認したことにはなりません。' })[lang])}</p>
       <div class="legend">{Object.entries(grades).map(([key,label])=><span><b class="grade">{key}</b><strong>{archive.sources.filter(item=>item.grade===key).length}</strong><span class="grade-name">{label[lang]}</span></span>)}</div>
       <form class="source-filters interactive" role="search">
         <input type="search" name="q" aria-label={({ zh: '查找来源', 'zh-tw': '查詢來源', en: 'Find a source', ja: '出典を検索' })[lang]} placeholder={({ zh: '查找来源或署名', 'zh-tw': '查詢來源或署名', en: 'Find a source or author', ja: '出典名または著者名を検索' })[lang]}/>
@@ -54,9 +54,9 @@ const {lang,path,title,id}=Astro.props;
           {Object.entries(grades).map(([key,label])=><option value={key}>{key} · {label[lang]}</option>)}
         </select>
         <select aria-label={({ zh: '查阅状态', 'zh-tw': '查閱狀態', en: 'Review status', ja: '参照状況' })[lang]} name="state">
-          <option value="">{({ zh: '全部查阅状态', 'zh-tw': '全部查閱狀態', en: 'All states', ja: 'すべての参照状況' })[lang]}</option>
+          <option value="">{({ zh: '全部查阅状态', 'zh-tw': '全部查閱狀態', en: 'All states', ja: '原文の確認状況（すべて）' })[lang]}</option>
           <option value="invalid" disabled hidden>{({ zh: '状态无效', 'zh-tw': '狀態無效', en: 'Invalid status', ja: '無効な状況' })[lang]}</option>
-          <option value="checked">{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Consulted', ja: '参照済み' })[lang]}</option>
+          <option value="checked">{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Consulted', ja: '確認済み' })[lang]}</option>
           <option value="pending">{({ zh: '待复核', 'zh-tw': '待複核', en: 'Pending', ja: '要確認' })[lang]}</option>
         </select>
         <button type="reset" class="outline">{({ zh: '清空', 'zh-tw': '清除', en: 'Reset', ja: 'クリア' })[lang]}</button>

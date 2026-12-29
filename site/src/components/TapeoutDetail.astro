@@ -46,7 +46,7 @@ const stages = stageNames(lang);
           <dd><a class="run-link" href={href(lang,'tapeouts/'+host.id)}>{host.name} ↗</a></dd></div>}
         {run.status!=='host' && <div><dt>{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}</dt><dd>{processLabel(row,lang)}</dd></div>}
         {run.status==='submitted' && <div><dt>{({ zh: '投稿项目', 'zh-tw': '投稿專案', en: 'Submissions', ja: '応募件数' })[lang]}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
-        {run.status==='host' && <div><dt>{({ zh: '已收录子批次', 'zh-tw': '已收錄子批次', en: 'Runs on this shuttle', ja: '収録した子シャトル' })[lang]}</dt><dd>{children.length}</dd></div>}
+        {run.status==='host' && <div><dt>{({ zh: '已收录子批次', 'zh-tw': '已收錄子批次', en: 'Runs on this shuttle', ja: '関連する子シャトル' })[lang]}</dt><dd>{children.length}</dd></div>}
       </dl>
       <DesignEvidence {lang} context="tapeouts" rows={designs.forRun(id)}/>
       {events.length>0 && <Section icon="clock" title={({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Related events', ja: '関連する出来事' })[lang]}>
@@ -54,7 +54,7 @@ const stages = stageNames(lang);
       </Section>}
       {run.progress && <section class="stage-trail">
         <h2>{({ zh: '阶段与证据', 'zh-tw': '階段與證據', en: 'Stages and evidence', ja: '進捗と根拠資料' })[lang]}</h2>
-        <p>{({ zh: '按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。', 'zh-tw': '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證。', en: 'The sources confirm that each milestone had been reached by the date shown. Other stages remain unconfirmed.', ja: '各段階に達したことを出典で確認できる日付を示しています。実際の日付はそれ以前の可能性があります。記載のない段階は未確認です。' })[lang]}</p>
+        <p>{({ zh: '按可查证的进展列示。日期表示最迟在该时点已有依据，未列阶段仍待核实。', 'zh-tw': '依現有證據，最遲在所列日期已達到該階段。未列出的階段仍待查證。', en: 'The sources confirm that each milestone had been reached by the date shown. Other stages remain unconfirmed.', ja: '出典から、各段階に達していたことを確認できる時点を示します。実際の到達日はそれより早い場合があります。記載のない段階は未確認です。' })[lang]}</p>
         <ol>{run.progress.map((step,index,steps)=><li data-stage={step.stage}
           id={steps.findIndex(s=>s.stage===step.stage)===index?'progress-'+step.stage:undefined}>
           <strong>{stages[step.stage]}</strong>
@@ -64,8 +64,8 @@ const stages = stageNames(lang);
         </li>)}</ol>
       </section>}
       <Trace ids={[id]} {lang}/>
-      {run.status==='submitted' && <p class="run-info">{({ zh: '已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。', 'zh-tw': '「已提交」表示設計已送交該批次。是否已製造、收到晶片或完成驗證，須另查相關證據。', en: 'A submission means the team sent in a design. Fabrication, chip delivery and testing each require separate evidence.', ja: '「提出済み」はそのシャトルに設計を提出したことを示します。製造、チップの受領、検証にはそれぞれ別の根拠が必要です。' })[lang]}</p>}
-      {run.status==='cancelled' && <p class="run-info">{({ zh: '此批次已取消。投稿意向不计入实际投稿或完成流片。', 'zh-tw': '此批次已取消。投稿意向不計入實際投稿或完成投片。', en: 'This run was cancelled. Proposals do not count as submissions or completed tapeouts.', ja: 'このシャトルは中止されました。応募の意向は、実際の応募やテープアウトの実績には含まれません。' })[lang]}</p>}
+      {run.status==='submitted' && <p class="run-info">{({ zh: '已提交指设计已送交该批次。芯片制造、回片及验证进度需另查证据。', 'zh-tw': '「已提交」表示設計已送交該批次。是否已製造、收到晶片或完成驗證，須另查相關證據。', en: 'A submission means the team sent in a design. Fabrication, chip delivery and testing each require separate evidence.', ja: '「提出済み」は、シャトルに設計データを提出した段階を指します。製造やチップの受領、実機での検証については、それぞれ別の記録をご確認ください。' })[lang]}</p>}
+      {run.status==='cancelled' && <p class="run-info">{({ zh: '此批次已取消。投稿意向不计入实际投稿或完成流片。', 'zh-tw': '此批次已取消。投稿意向不計入實際投稿或完成投片。', en: 'This run was cancelled. Proposals do not count as submissions or completed tapeouts.', ja: 'このシャトルは中止されました。応募の意向を表明しただけでは、応募やテープアウトの実績には数えません。' })[lang]}</p>}
       {kit && <p class="run-info"><a class="run-link" href={href(lang,'wiki/'+kit.id)+'#kit'}>
         {({ zh: '工艺套件、工具与设计案例', 'zh-tw': '製程套件、工具與設計案例', en: 'Process design kit, tools and examples', ja: 'PDK、ツール、設計例' })[lang]} · {run.process} ↗
       </a></p>}

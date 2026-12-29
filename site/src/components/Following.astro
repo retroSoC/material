@@ -28,13 +28,13 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
     <small id="watch-sync" role="status"></small>
   </div>
   <p>{publicRevision
-    ? (({ zh: '偏好仅保存在当前浏览器，四种语言共用。', 'zh-tw': '偏好僅儲存在目前瀏覽器，四種語言共用。', en: 'This browser saves your preferences for all four languages.', ja: '設定はこのブラウザーにのみ保存され、4言語で共通です。' })[lang])
+    ? (({ zh: '偏好仅保存在当前浏览器，四种语言共用。', 'zh-tw': '偏好僅儲存在目前瀏覽器，四種語言共用。', en: 'This browser saves your preferences for all four languages.', ja: '設定はお使いのブラウザーにのみ保存され、どの言語でも共通です。' })[lang])
     : (({ zh: '预览时刷新页面会清空选择。', 'zh-tw': '預覽時重新整理頁面會清除選擇。', en: 'Reloading the page clears your preview selections.', ja: 'プレビュー中にページを再読み込みすると、選択内容が消えます。' })[lang])}</p>
   <div class="watch-layout">
     <div class="watch-editor">
     <h3>{({ zh: '新建关注', 'zh-tw': '新增追蹤', en: 'What to follow', ja: 'フォローを追加' })[lang]}</h3>
   <form id="watch-form">
-  <label class="watch-type"><span class="sr-only">{({ zh: '关注方式', 'zh-tw': '追蹤方式', en: 'Follow by', ja: 'フォローの条件' })[lang]}</span>
+  <label class="watch-type"><span class="sr-only">{({ zh: '关注方式', 'zh-tw': '追蹤方式', en: 'Follow by', ja: 'フォロー条件' })[lang]}</span>
     <select id="watch-mode">
       <option value="legacy">{({ zh: '项目与主题', 'zh-tw': '專案與主題', en: 'Project & topic', ja: 'プロジェクトと分野' })[lang]}</option>
       <option value="compareProjects">{tr('比较中的项目','比較中的專案','Compared projects', '比較中のプロジェクト')}</option>
@@ -78,7 +78,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       </select>
     </label>
     <fieldset hidden class="watch-pickers" id="watch-compare">
-      <legend>{tr('关注 2 至 3 个项目的资料和证据变化','追蹤 2 至 3 個專案的資料與證據變更','Follow changes to two or three projects and their sources', '2～3件のプロジェクトの情報と出典の変更をフォロー')}</legend>
+      <legend>{tr('关注 2 至 3 个项目的资料和证据变化','追蹤 2 至 3 個專案的資料與證據變更','Follow changes to two or three projects and their sources', '2～3件のプロジェクトについて、内容や出典の変更をフォローします。')}</legend>
       {[1,2,3].map(index=><label>
         {tr('项目 ','專案 ','Project ', 'プロジェクト ')+index+(index===3?tr('（可选）','（選填）',' (optional)', '（任意）'):'')}
         <select id={'watch-compare-'+index}>
@@ -87,7 +87,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       </label>)}
     </fieldset>
     <fieldset hidden class="watch-pickers" id="watch-conditions">
-      <legend>{tr('所有条件须在同一个项目中满足','同一個專案須符合所有條件','All criteria must match the same project', '1つのプロジェクトがすべての条件を満たす必要があります')}</legend>
+      <legend>{tr('所有条件须在同一个项目中满足','同一個專案須符合所有條件','All criteria must match the same project', 'すべての条件を満たすプロジェクトのみが対象です。')}</legend>
       <label>{tr('项目用途','專案用途','Project purpose', 'プロジェクトの用途')}
         <select id="watch-purpose">
           <option value="">{tr('全部用途','全部用途','Any purpose', 'すべての用途')}</option>
@@ -114,7 +114,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       </fieldset>
     </fieldset>
     <fieldset hidden id="watch-uses">
-      <legend>{({ zh: '同一案例和版本中同时使用或实现', 'zh-tw': '同一案例的同一版本中同時使用或實作', en: 'Used or implemented together in the same version of a design', ja: '同じ設計例の同じバージョンで一緒に使用または実装された技術' })[lang]}</legend>
+      <legend>{({ zh: '同一案例和版本中同时使用或实现', 'zh-tw': '同一案例的同一版本中同時使用或實作', en: 'Used or implemented together in the same version of a design', ja: '同一バージョンの設計で併用・実装された技術' })[lang]}</legend>
       {archive.entities.filter(e=>evidence.byTarget.has(e.id)).map(e=>
         <label><input type="checkbox" value={e.id}/><span>{e.name[lang]}</span></label>)}
     </fieldset>

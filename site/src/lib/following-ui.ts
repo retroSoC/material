@@ -175,7 +175,7 @@ export function startFollowing() {
     samples.replaceChildren();
     preview.hidden=!invalid && !rule && !comparing && !conditions;
     if (invalid) preview.textContent = ({ zh: '链接中的组合无效或已撤回。请重新选择。', 'zh-tw': '連結中的組合無效或已撤回。請重新選擇。', en: 'This selection is invalid or has been withdrawn. Choose another.', ja: 'リンク先の組み合わせは無効か、取り下げられています。選び直してください。' })[lang];
-    else if (!ready) preview.textContent=({ zh: '等待核对版本。', 'zh-tw': '等待核對版本。', en: 'Waiting for edition verification.', ja: '版の確認待ちです。' })[lang];
+    else if (!ready) preview.textContent=({ zh: '等待核对版本。', 'zh-tw': '等待核對版本。', en: 'Waiting for edition verification.', ja: '公開版を確認しています。' })[lang];
     else if (comparing && !rule) preview.textContent=tr('请选择 2 至 3 个不同项目。','請選擇 2 至 3 個不同的專案。','Choose two or three distinct projects.', '異なるプロジェクトを2～3件選んでください。');
     else if (conditions && !rule) preview.textContent=tr(
       '选择用途、功能或一组技术层与开放状态。技术层和状态须同时选择。',
@@ -200,10 +200,10 @@ export function startFollowing() {
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
       if(isProjectRule(rule)){
-        preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ', '件のプロジェクト。')+
+        preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ', '件のプロジェクトが該当します。')+
           (saved?tr('已关注。','已追蹤。','Already following.', 'フォロー中です。'):
-          tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.', '「フォロー」を押すと、プロジェクトと出典の変更を追跡できます。'));
-      } else preview.textContent=lang === 'ja' ? scope+' · '+count+'件の更新。'+(saved?'フォロー中です。':'「フォロー」を押すと設定が保存されます。') : zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
+          tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.', '「フォロー」を押すと、プロジェクトや出典の変更を確認できます。'));
+      } else preview.textContent=lang === 'ja' ? scope+' · '+count+'件の更新があります。'+(saved?'フォロー中です。':'「フォロー」を押すと設定が保存されます。') : zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
     root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || (!rule&&(comparing||conditions)) || !!rule && !available(rule);
@@ -267,7 +267,7 @@ export function startFollowing() {
     ].filter(Boolean);
     if(!totals.length)totals.push('0'+tr(' 个项目',' 個專案',' projects', '件のプロジェクト'));
     summary.textContent = !rules.length ? (({ zh: '尚未添加关注', 'zh-tw': '尚未新增追蹤', en: 'No subscriptions yet', ja: 'フォロー中の項目はありません' })[lang]) :
-      !ready ? (({ zh: '暂不展示未核验的内容', 'zh-tw': '暫不展示未核驗的內容', en: 'Waiting for a verified edition', ja: '版を確認できるまで表示できません' })[lang]) :
+      !ready ? (({ zh: '暂不展示未核验的内容', 'zh-tw': '暫不展示未核驗的內容', en: 'Waiting for a verified edition', ja: '公開版を確認できるまで表示できません' })[lang]) :
       totals.join(' · ')+' · '+count+tr(' 条变更',' 則變更',count===1?' change':' changes', '件の変更');
     const line = (tag: string) => {
       const li = document.createElement('li');
@@ -324,7 +324,7 @@ export function startFollowing() {
     } catch {
       if (token !== attempt) return;
       ready = false;
-      sync.textContent = (({ zh: '离线或版本不符 · 上次同步 ', 'zh-tw': '離線或版本不符 · 上次同步 ', en: 'Offline or stale · last sync ', ja: 'オフラインまたは版が一致しません · 最終同期 ' })[lang]) +
+      sync.textContent = (({ zh: '离线或版本不符 · 上次同步 ', 'zh-tw': '離線或版本不符 · 上次同步 ', en: 'Offline or stale · last sync ', ja: 'オフラインか、公開版とバージョンが異なります · 最終同期 ' })[lang]) +
         (baseline?.revision ? 'v' + baseline.revision : '—');
     }
     draw();

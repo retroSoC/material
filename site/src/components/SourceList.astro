@@ -13,8 +13,8 @@ const {items, lang} = Astro.props;
         <span class="grade">{item.grade}</span>
         <span class="grade-desc">{grades[item.grade][lang]}</span>
         {item.verification === 'pending'
-          ? <span class="pending">{({ zh: '原帖待复核', 'zh-tw': '原貼文待複核', en: 'Original post pending review', ja: '元の投稿は確認待ち' })[lang]}</span>
-          : <span class="checked"><Icon name="check" size={14}/>{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Source checked', ja: '原文を参照済み' })[lang]}</span>}
+          ? <span class="pending">{({ zh: '原帖待复核', 'zh-tw': '原貼文待複核', en: 'Original post pending review', ja: '元の投稿は未確認' })[lang]}</span>
+          : <span class="checked"><Icon name="check" size={14}/>{({ zh: '已查阅', 'zh-tw': '已查閱', en: 'Source checked', ja: '原文を確認済み' })[lang]}</span>}
       </div>
       <a class="source-link" href={item.url} target="_blank" rel="noopener noreferrer">
         {item.name[lang]} <Icon name="external" size={14}/>
@@ -72,7 +72,7 @@ const {items, lang} = Astro.props;
           (state.value!=='' && state.value!==row.dataset.state);
         if(!row.hidden)count++;
       }
-      if(invalid) feedback.textContent=({ zh: '筛选条件无效或重复。请修改标记的条件或清空筛选。', 'zh-tw': '篩選條件無效或重複。請修改標記的條件或清除篩選。', en: 'Invalid or repeated filters. Edit the marked fields or reset.', ja: '無効な条件または重複した条件があります。該当項目を修正するか、絞り込みを解除してください。' })[lang];
+      if(invalid) feedback.textContent=({ zh: '筛选条件无效或重复。请修改标记的条件或清空筛选。', 'zh-tw': '篩選條件無效或重複。請修改標記的條件或清除篩選。', en: 'Invalid or repeated filters. Edit the marked fields or reset.', ja: '絞り込み条件に誤りまたは重複があります。該当する条件を修正するか、絞り込みを解除してください。' })[lang];
       else if(!count) feedback.textContent=({ zh: '未找到匹配来源', 'zh-tw': '找不到符合條件的來源', en: 'No matching sources', ja: '一致する出典がありません' })[lang];
       else feedback.textContent=lang === 'ja' ? count+'件の出典' : zh ? count+(lang === 'zh-tw' ? ' 筆來源' : ' 条来源') : count===1 ? '1 source' : count+' sources';
       updateLanguageLinks(url.search,url.hash);

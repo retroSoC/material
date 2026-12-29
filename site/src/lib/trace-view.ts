@@ -19,7 +19,7 @@ function render(t:Trail) {
     if (t.added.length) summary.append(text('p',(({ zh: '新增 · ', 'zh-tw': '新增 · ', en: 'Added · ', ja: '追加 · ' })[lang])+t.added.join(', ')));
     if (t.indirect) summary.append(text('p',({ zh: '引用有更新，记录本身未修改。', 'zh-tw': '引用的資料已更新，這筆紀錄本身沒有變動。', en: 'References changed. The record itself is unchanged.', ja: '参照先が更新されました。記録自体に変更はありません。' })[lang]));
     if (!t.direct.length && !t.added.length && !t.indirect)
-      summary.append(text('p',({ zh: '本次所列记录及其引用无变化。', 'zh-tw': '本次所列紀錄及其引用無變化。', en: 'No changes to the listed records or their references.', ja: '表示中の記録と参照先に変更はありません。' })[lang]));
+      summary.append(text('p',({ zh: '本次所列记录及其引用无变化。', 'zh-tw': '本次所列紀錄及其引用無變化。', en: 'No changes to the listed records or their references.', ja: 'この記録にも参照先にも変更はありません。' })[lang]));
   }
   content.append(summary,text('h3',({ zh: '记录与签核批次', 'zh-tw': '紀錄與簽核批次', en: 'Records and approval batches', ja: '記録と承認履歴' })[lang]));
   for (const r of t.rows) {
@@ -68,7 +68,7 @@ async function refresh(panel:HTMLDetailsElement) {
   const ctrl=new AbortController();
   requests.set(panel,ctrl);
   const timer=window.setTimeout(()=>ctrl.abort(),12000);
-  body.textContent=({ zh: '正在核对当前版本…', 'zh-tw': '正在核對目前版本…', en: 'Checking the current edition…', ja: '現在の版を確認中…' })[lang];
+  body.textContent=({ zh: '正在核对当前版本…', 'zh-tw': '正在核對目前版本…', en: 'Checking the current edition…', ja: '公開版を確認しています…' })[lang];
   try {
     const {readTrace}=await import('./read-trace');
     const t=await readTrace(panel.dataset.trace!.split(','),lang,revision,ctrl.signal);

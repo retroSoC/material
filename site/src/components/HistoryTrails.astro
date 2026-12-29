@@ -19,7 +19,7 @@ const number=(value:number)=>String(value).padStart(2,'0');
   {paths.map(path=><details data-trail={path.id}>
     <summary id={'guide-'+path.id} data-close={({ zh: '全部导读', 'zh-tw': '全部導讀', en: 'All guides', ja: 'ガイド一覧' })[lang]}>{path.title}</summary>
     <p class="guide-intro">{lang === 'ja' ? path.stops.length+'件の出来事を出典とともにたどります。' : zh?(lang === 'zh-tw' ? '沿著 ' : '沿着 ')+path.stops.length+(lang === 'zh-tw' ? ' 個節點閱讀事件和出處。' : ' 个节点阅读事件和出处。'):'Explore '+path.stops.length+' events and their sources.'}
-      {path.id==='origins' && (({ zh: '1999 年两项记录的日期精度不同，无法确定先后。', 'zh-tw': '1999 年兩項紀錄的日期精度不同，無法確定先後。', en: ' The two records for 1999 do not establish which came first.', ja: ' 1999年の2件は記録された日付の精度が異なるため、前後関係は不明です。' })[lang])}
+      {path.id==='origins' && (({ zh: '1999 年两项记录的日期精度不同，无法确定先后。', 'zh-tw': '1999 年兩項紀錄的日期精度不同，無法確定先後。', en: ' The two records for 1999 do not establish which came first.', ja: ' 1999年の2件については、出典の日付だけではどちらが先か分かりません。' })[lang])}
     </p>
     <div class="guide-layout">
       <div>
@@ -47,7 +47,7 @@ const number=(value:number)=>String(value).padStart(2,'0');
           <small>{({ zh: 'AI 概念图', 'zh-tw': 'AI 概念圖', en: 'AI illustration', ja: 'AI によるイメージ図' })[lang]}</small>
           <span class="folio">{({ zh: '精选档案', 'zh-tw': '精選檔案', en: 'Featured archive', ja: '注目のプロジェクト' })[lang]}</span>{path.project.name[lang]}
         </a>}
-        <h3>{({ zh: '阅读路径', 'zh-tw': '閱讀路徑', en: 'Chapters', ja: '読み進め方' })[lang]}</h3>
+        <h3>{({ zh: '阅读路径', 'zh-tw': '閱讀路徑', en: 'Chapters', ja: 'このガイドの読み方' })[lang]}</h3>
         {path.stops.map((event,i)=>
           <a class="chapter" href={'#entry-stop-'+path.id+'-'+event.id}>
             <span>{number(i+1)}</span>{event.title[lang]}<Icon name="arrow" size={16}/>

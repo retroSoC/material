@@ -13,7 +13,7 @@ const {lang,years,topics}=Astro.props;
   <div class="track-caption">
     <div>
       <h2 id="tracks-title">{({ zh: '技术主题与年份', 'zh-tw': '技術主題與年份', en: 'Topics by year', ja: '技術分野と年' })[lang]}</h2>
-      <p>{({ zh: '选择年份、主题或格子查看下方事件。跨主题事件在合计中只算一次。', 'zh-tw': '選擇年份、主題或格子檢視下方事件。跨主題事件在合計中只算一次。', en: 'Select a year, topic or cell to see events below. Totals count each event once across all tracks.', ja: '年、分野、マスを選ぶと下に出来事が表示されます。複数の分野にまたがる出来事も合計では1件と数えます。' })[lang]}</p>
+      <p>{({ zh: '选择年份、主题或格子查看下方事件。跨主题事件在合计中只算一次。', 'zh-tw': '選擇年份、主題或格子檢視下方事件。跨主題事件在合計中只算一次。', en: 'Select a year, topic or cell to see events below. Totals count each event once across all tracks.', ja: '年、分野、または表のマスを選ぶと、該当する出来事が下に表示されます。複数の分野にまたがる出来事も合計では1件と数えます。' })[lang]}</p>
     </div>
     <div class="track-pan">
       <button type="button" data-step="-1" aria-label={({ zh: '向左查看年份', 'zh-tw': '向左檢視年份', en: 'Scroll years left', ja: '前の年へスクロール' })[lang]}>←</button>
@@ -41,7 +41,7 @@ const {lang,years,topics}=Astro.props;
     <span class="track-key" aria-hidden="true">
       {['0','1–3','4–9','10–19','20–39','40+'].map((label,i)=><span data-level={i}>{label}</span>)}
     </span>
-    <span>{({ zh: '按起始年份分组，仅列有记录的年份。深色表示事件较多。', 'zh-tw': '按起始年份分組，僅列有紀錄的年份。深色表示事件較多。', en: 'Only years in which events began are shown. Darker cells indicate more events.', ja: '開始年別に、記録のある年のみを表示しています。色が濃いほど件数が多くなります。' })[lang]}</span>
+    <span>{({ zh: '按起始年份分组，仅列有记录的年份。深色表示事件较多。', 'zh-tw': '按起始年份分組，僅列有紀錄的年份。深色表示事件較多。', en: 'Only years in which events began are shown. Darker cells indicate more events.', ja: '出来事の開始年ごとに集計し、記録のある年だけを表示しています。色が濃いほど件数が多くなります。' })[lang]}</span>
     <a href="#track-matches" data-jump></a>
   </div>
 </section>

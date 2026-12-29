@@ -17,7 +17,7 @@ const runs = new Map(archive.tapeouts.map(run=>[run.id,run.name]));
 const events = new Map(archive.events.map(event=>[event.id,event]));
 const fields = [
   ['name',tr('项目与版本','專案與版本','Project & version', 'プロジェクトとバージョン')],
-  ['scope',tr('证据范围','證據範圍','Evidence scope', '根拠資料の対象範囲')],
+  ['scope',tr('证据范围','證據範圍','Evidence scope', '資料で確認できる範囲')],
   ...layers.map(layer=>[layer,layerNames[layer][lang]]),
   ['silicon',tr('硅验证进展','晶片驗證進展','Silicon stage', 'チップの検証状況')],
   ['runs',tr('关联批次','關聯批次','Linked runs', '関連シャトル')],
@@ -66,7 +66,7 @@ const missingVersion = tr('版本未说明','版本未說明','Version not docum
       '开放状态仅适用于所引版本。资料未说明时，无法判断是否开放。批次链接来自项目作为主体的事件，投稿不代表已制造。',
       '開放狀態僅適用於所引版本。資料未說明時，無法判斷是否開放。批次連結來自以該專案為主體的事件，投稿不代表已製造。',
       'Access applies to the cited version. Missing evidence leaves access unknown. Runs come from events about the project itself. Submission alone does not establish fabrication.'
-    , '公開状況は出典に記載されたバージョンに限ります。資料に記載がない場合は公開の有無を判断できません。関連シャトルはこのプロジェクトが主な対象となった出来事を基に表示しています。応募だけでは製造を確認できません。')}</p>
+    , '公開状況は出典に記載されたバージョンに限ります。資料に記載がない場合は公開の有無を判断できません。関連シャトルはこのプロジェクトが主な対象となった出来事を基に表示しています。応募記録だけでは、製造されたかどうかは分かりません。')}</p>
     <dl class="pc-grid">
       {fields.map(([key,label])=><div class="pc-row" data-project-field={key}><dt>{label}</dt></div>)}
     </dl>
@@ -84,7 +84,7 @@ const missingVersion = tr('版本未说明','版本未說明','Version not docum
         <a data-compare-context href={page}>{name} ↗</a>
         {row.purpose && <span>{purposeNames[row.purpose][lang]}</span>}
         <span class="pc-version">
-          {repo && row.silicon && tr('硅进度范围 · ','晶片製作進度範圍 · ','Silicon scope · ', 'チップの進捗の対象 · ')}
+          {repo && row.silicon && tr('硅进度范围 · ','晶片製作進度範圍 · ','Silicon scope · ', '試作・検証の対象 · ')}
           {row.version || missingVersion}
         </span>
         {repo && (row.silicon || !row.version?.includes(repo.revision.slice(0,8))) &&
@@ -118,7 +118,7 @@ const missingVersion = tr('版本未说明','版本未說明','Version not docum
         </> : unknown}
       </div>
       <div data-piece="runs">
-        {!links.length && <span>{tr('主体事件未关联批次','以此專案為主體的事件未關聯批次','No runs linked by events with this project as the main subject', 'このプロジェクトが主な対象となった出来事に関連シャトルはありません。')}</span>}
+        {!links.length && <span>{tr('主体事件未关联批次','以此專案為主體的事件未關聯批次','No runs linked by events with this project as the main subject', 'このプロジェクトを主題とする出来事には、関連するシャトルの記録がありません。')}</span>}
         {links.map(id=><div class="pc-run">
           <a data-compare-context href={href(lang,'tapeouts/'+id)}>{runs.get(id)} ↗</a>
           {row.runs.filter(r=>r.id===id).map(({event})=>{

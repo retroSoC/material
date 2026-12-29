@@ -87,8 +87,8 @@ export function comparison(db: Library, question: string, lang: Language) {
         if (!layout || [layout,String(metric.value)].sort().join()!==counts.slice(1).sort().join()) return done([]);
       }
       return done([claim(metric.id,(ja?'応募件数 · ':lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
-        claim(id,(ja?'確認日 · ':zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
-        ja?'応募件数と、製造用に提出したレイアウトに含まれる設計数です。集計対象が異なるため合算できません。':lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'One count covers submissions. The other covers designs included in the layout sent for fabrication. Do not add the two counts.');
+        claim(id,(ja?'資料で確認できる時点 · ':zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
+        ja?'一方は応募件数、もう一方は製造用に提出したレイアウトに含まれる設計数です。集計対象が異なるため、両者を足し合わせることはできません。':lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'One count covers submissions. The other covers designs included in the layout sent for fabrication. Do not add the two counts.');
     }
     if (/^@\s*的(?:投稿)?截止日和报道日(?:期)?分别(?:是什么|是哪天)$|^what were the @ deadline and report date$|^when was the @ deadline and when was it reported$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');

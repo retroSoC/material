@@ -42,9 +42,21 @@ describe('Japanese reader', () => {
     expect(hits.length).toBeGreaterThan(0);
     expect(index.rank('ﾃｰﾌﾟｱｳﾄ').map(r=>r.entry.row.id)).toEqual(hits);
   });
+  it('presents examples as examples without equating categories with project names',()=>{
+    for (const [term, id] of [['PDK','sky130'],['SRAMコンパイラ','openram'],['Verilog シミュレーター','verilator'],['シリコンルートオブトラスト','opentitan'],['三重化（TMR）','tmrx']]){
+      const result=ask(term+'とは何ですか？');
+      expect(result.status,term).toBe('qualified');
+      expect(result.claims[0]?.id).toBe(id);
+      expect(result.note).toContain('具体例');
+    }
+    expect(ask('Verilatorとは何ですか？').status).toBe('answered');
+  });
   it('answers the Japanese examples from the same records and citations as the CLI and MCP', () => {
     const tools=createTools({...db,languages,check(){}});
     for(const [question, status] of [
+      ['TT02の165件と164件は、それぞれ何を数えたものですか？','qualified'],
+      ['TT02への応募件数を教えてください。','answered'],
+      ['TT10の募集はいつ再開されますか？','insufficient'],
       ['ＴＴ０２の応募件数は何件ですか？','answered'],
       ['TT02 の 165 件と 164 件の違いは何ですか？','qualified'],
       ['OpenLane が対応する PDK は？','qualified'],
@@ -70,6 +82,7 @@ describe('Japanese reader', () => {
     expect(counts.claims[1].text).toContain('164');
     expect(counts.claims[1].evidence[0].id).toBe('tt02-manufacture');
     expect(ask('TT02の166件と164件の違いは？').status).toBe('insufficient');
+    expect(ask('TT02の166件と164件は、それぞれ何を数えたものですか？').status).toBe('insufficient');
     expect(ask('TT02で実測に成功した設計は何件ですか？').status).toBe('insufficient');
     expect(ask('TT9999の応募件数は何件ですか？').status).toBe('insufficient');
     expect(ask('TT10 の募集はいつ再開しますか？').claims[0].text).toContain('中止');

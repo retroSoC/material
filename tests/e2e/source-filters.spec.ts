@@ -7,7 +7,7 @@ const visible = '.index-page .sources li:visible';
 
 for (const lang of ['zh', 'zh-tw', 'en', 'ja'] as const) {
   const peer = lang === 'en' ? 'zh' : 'en';
-  const warning = { zh:/无效或重复/, 'zh-tw':/無效或重複/, en:/invalid or repeated/i, ja:/無効な条件または重複/ }[lang];
+  const warning = { zh:/无效或重复/, 'zh-tw':/無效或重複/, en:/invalid or repeated/i, ja:/絞り込み条件に誤りまたは重複があります。/ }[lang];
 
   test(`source filters reject unknown, empty and repeated parameters · ${lang}`, async ({ page }) => {
     const form = page.locator('.source-filters');

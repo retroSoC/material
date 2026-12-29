@@ -1,10 +1,12 @@
 // Match complete predicates before ranking. Reuse the same evidence checks for
 // every language, without stripping a qualifier or inventing an answer.
 const patterns: [RegExp, string][] = [
+  [/^(tt[a-z0-9]+)\s*の\s*(\d+)\s*件と\s*(\d+)\s*件は[、,]?\s*それぞれ何を数えたものですか$/i,'Why does $1 list both $2 and $3'],
+  [/^(tt[a-z0-9]+)\s*(?:の|への)\s*応募(?:件数|数)(?:は|を教えてください)$/i,'How many submissions for $1'],
   [/^(tt[a-z0-9]+)\s*(?:の|に)?\s*(?:応募件数|応募数|応募した(?:設計|プロジェクト)数|応募された(?:設計|プロジェクト)|投稿数|提出件数|提出された設計)(?:は|が)?(?:何件|いくつ|何個)(?:ですか|でしたか|ありますか|ありましたか)?$/i, 'How many submissions for $1'],
-  [/^(tt[a-z0-9]+)\s*(?:には|に|の)\s*(?:何件|いくつ)(?:の設計|のプロジェクト)?(?:が|の)?(?:応募|提出)(?:がありましたか|されましたか|があった|された)$/i,'How many submissions for $1'],
+  [/^(tt[a-z0-9]+)\s*(?:には|に|の)\s*(?:何件|いくつ)(?:の設計|のプロジェクト)?(?:が|の)?(?:応募|提出)(?:がありましたか|があった|されましたか|された)$/i,'How many submissions for $1'],
   [/^(tt[a-z0-9]+)\s*の\s*(\d+)\s*件?\s*と\s*(\d+)\s*件?\s*の違い(?:は何ですか|は|を教えてください)?$/i, 'Why does $1 list both $2 and $3'],
-  [/^(tt[a-z0-9]+)\s*の応募数と(?:製造に回した設計数|製造用に提出した設計数)の違いは(?:何ですか)?$/i, 'How do $1 submissions differ from designs sent for fabrication'],
+  [/^(tt[a-z0-9]+)\s*の応募(?:件)?数と(?:製造に回した設計数|製造用に提出した設計数|製造用レイアウトに含まれる設計数)の違いは(?:何ですか)?$/i, 'How do $1 submissions differ from designs sent for fabrication'],
   [/^(tt[a-z0-9]+)\s*と\s*(tt[a-z0-9]+)\s*の応募(?:件)?数(?:を比較してください|を比較|は)$/i, 'Compare submissions for $1 and $2'],
   [/^(tt[a-z0-9]+)\s*と\s*(tt[a-z0-9]+)\s*の(?:プロセス|製造プロセス|PDK)(?:の違いは|を比較してください|を比較)$/i, 'Compare processes for $1 and $2'],
   [/^(tt[a-z0-9]+)\s*(?:が|で|に|の)?\s*(?:採用した|使った|使用した|使用された)?\s*(?:製造プロセス|プロセス(?:ノード)?|PDK)\s*(?:は何ですか|はどれですか|は|を教えてください)$/i, 'Which process did $1 use'],
@@ -40,7 +42,7 @@ const patterns: [RegExp, string][] = [
   [/^(.+?)\s*に関連する(?:出来事|イベント)は何件(?:ありますか|ですか)?$/i,'How many events involve $1'],
   [/^(.+?)\s*の(?:時系列|年表)(?:を教えてください|は)?$/i,'$1 timeline'],
   [/^v?(\d+)\s*(?:版)?と\s*v?(\d+)\s*(?:版)?の(?:違い|差分|変更点)は(?:何ですか)?$/i,'Compare editions $1 and $2'],
-  [/^(.+?)\s*(?:とは(?:何ですか)?|について教えてください)$/i,'What is $1'],
+  [/^(.+?)\s*(?:とは(?:何ですか|どういう意味ですか)?|って何ですか|について教えてください)$/i,'What is $1'],
 ];
 
 export function japaneseIntent(input:string) {

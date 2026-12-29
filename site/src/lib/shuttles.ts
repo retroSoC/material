@@ -36,7 +36,7 @@ export function series({run, host}: RunRecord) {
 export function stageNames(lang: Language) {
   return {
     planned:({ zh: '计划', 'zh-tw': '計畫', en: 'Plan', ja: '計画' })[lang], submitted:({ zh: '提交', 'zh-tw': '提交', en: 'Submission', ja: '提出' })[lang], fabricated:({ zh: '制造', 'zh-tw': '製造', en: 'Fabrication', ja: '製造' })[lang],
-    returned:({ zh: '回片', 'zh-tw': '收到晶片', en: 'Chips received', ja: 'チップ受領' })[lang], tested:({ zh: '实测', 'zh-tw': '實測', en: 'Testing', ja: '実測' })[lang], shipped:({ zh: '发货', 'zh-tw': '出貨', en: 'Shipping', ja: '出荷' })[lang], cancelled:({ zh: '取消', 'zh-tw': '取消', en: 'Cancellation', ja: '中止' })[lang],
+    returned:({ zh: '回片', 'zh-tw': '收到晶片', en: 'Chips received', ja: 'チップ受領' })[lang], tested:({ zh: '实测', 'zh-tw': '實測', en: 'Testing', ja: '実機試験' })[lang], shipped:({ zh: '发货', 'zh-tw': '出貨', en: 'Shipping', ja: '出荷' })[lang], cancelled:({ zh: '取消', 'zh-tw': '取消', en: 'Cancellation', ja: '中止' })[lang],
   };
 }
 

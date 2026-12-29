@@ -42,8 +42,8 @@ const periods=timeline && years.length ? Array.from({length:end-start+1},(_,i)=>
 }):[];
 const peak=Math.max(1,...periods.map(row=>row.total));
 const descriptions={
-  timeline:({ zh: '按事件发生时间浏览，保留原始资料的日期精度。', 'zh-tw': '按事件發生時間瀏覽，保留原始資料的日期精度。', en: 'Browse events by date. Some sources give only a month or year.', ja: '出来事を時系列でたどれます。日付は出典で確認できる年・月・日までを表示します。' })[lang],
-  news:({ zh: '按原文发布日期排列，未标明日期的报道列在最后。', 'zh-tw': '按原文發布日期排列，未標明日期的報導列在最後。', en: 'Reports appear in order of publication, with undated reports last.', ja: '元記事の公開日順に表示します。日付が不明な記事は末尾にまとめています。' })[lang],
+  timeline:({ zh: '按事件发生时间浏览，保留原始资料的日期精度。', 'zh-tw': '按事件發生時間瀏覽，保留原始資料的日期精度。', en: 'Browse events by date. Some sources give only a month or year.', ja: '出来事を時系列でたどれます。日付は出典に合わせて年のみ、年月、または年月日で表示します。' })[lang],
+  news:({ zh: '按原文发布日期排列，未标明日期的报道列在最后。', 'zh-tw': '按原文發布日期排列，未標明日期的報導列在最後。', en: 'Reports appear in order of publication, with undated reports last.', ja: '元記事の公開日を基準に並べています。日付が不明な記事は末尾にまとめています。' })[lang],
   wiki:({ zh: '查阅项目、人物、组织和技术，追溯事件与资料。', 'zh-tw': '查閱專案、人物、組織和技術，追溯事件與資料。', en: 'Follow the connections between projects, people, organizations and technologies.', ja: 'プロジェクト、人物、組織、技術のつながりを、出来事と出典からたどれます。' })[lang],
 };
 ---
@@ -125,9 +125,9 @@ const descriptions={
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
     {news && <fieldset class="date-basis">
-      <legend class="sr-only">{({ zh: '年份依据', 'zh-tw': '年份依據', en: 'Filter years by', ja: '年の基準' })[lang]}</legend>
+      <legend class="sr-only">{({ zh: '年份依据', 'zh-tw': '年份依據', en: 'Filter years by', ja: '年の集計基準' })[lang]}</legend>
       <label><input type="radio" name="yearBasis" value="published" checked/><span>{({ zh: '按报道年', 'zh-tw': '按報導年', en: 'Publication year', ja: '記事の公開年' })[lang]}</span></label>
-      <label><input type="radio" name="yearBasis" value="event"/><span>{({ zh: '按事件年', 'zh-tw': '按事件年', en: 'Event year', ja: '出来事の発生年' })[lang]}</span></label>
+      <label><input type="radio" name="yearBasis" value="event"/><span>{({ zh: '按事件年', 'zh-tw': '按事件年', en: 'Event year', ja: '出来事の開始年' })[lang]}</span></label>
       </fieldset>
     }
     <div class="filter-row">
@@ -159,7 +159,7 @@ const descriptions={
             {facets.some(f=>hasRegion(f,'unknown'))&&<option value="unknown">{({ zh: '地区未标注', 'zh-tw': '地區未標註', en: 'Unspecified', ja: '地域の記載なし' })[lang]}</option>}
           </select>
         </label>
-        <label><span class="sr-only">{({ zh: '地点证据', 'zh-tw': '地點證據', en: 'Location evidence', ja: '場所の根拠' })[lang]}</span>
+        <label><span class="sr-only">{({ zh: '地点证据', 'zh-tw': '地點證據', en: 'Location evidence', ja: '場所の確認状況' })[lang]}</span>
           <select name="geo"><option value="">{({ zh: '全部地点状态', 'zh-tw': '全部地點狀態', en: 'Any location status', ja: 'すべての確認状況' })[lang]}</option>
             {geoGroups.map(k=><option value={k}>{geoLabels[k][lang]}</option>)}
           </select>
@@ -181,7 +181,7 @@ const descriptions={
           <option value="related">{({ zh: '关联参与', 'zh-tw': '關聯參與', en: 'Related participant', ja: '参加・協力' })[lang]}</option>
         </select>
       </label>
-      <a class="follow-scope" href={href(lang,'resources')}>{({ zh: '只关注该对象和关系', 'zh-tw': '只追蹤該條目和關係', en: 'Follow just this entry and role', ja: 'この項目と関係のみフォロー' })[lang]} →</a>
+      <a class="follow-scope" href={href(lang,'resources')}>{({ zh: '只关注该对象和关系', 'zh-tw': '只追蹤該條目和關係', en: 'Follow just this entry and role', ja: 'この項目と選択した関係に絞ってフォロー' })[lang]} →</a>
       <a class="subject-wiki" href={href(lang,'wiki')}>{({ zh: '查看百科', 'zh-tw': '檢視百科', en: 'Open entry', ja: '事典で見る' })[lang]} ↗</a>
     </div>}
     {!wiki&&<p role="alert" class="invalid-subject" hidden>{({ zh: '对象已撤回或条件冲突。请重新选择对象或清空筛选。', 'zh-tw': '條目已撤回或篩選條件互相衝突。請重新選擇條目或清除篩選條件。', en: 'This entry is unavailable or conflicts with another filter. Choose a different entry or reset the filters.', ja: '項目が取り下げられたか、条件が矛盾しています。項目を選び直すか、絞り込みを解除してください。' })[lang]}</p>}
@@ -190,7 +190,7 @@ const descriptions={
       <header><h2 id="filter-title">{lang === 'ja' ? nav[section][lang]+'を絞り込む' : zh?(lang === 'zh-tw' ? '篩選' : '筛选')+nav[section][lang]:'Filter '+nav[section][lang].toLowerCase()}</h2>
         <button type="button" data-finish aria-label={({ zh: '关闭', 'zh-tw': '關閉', en: 'Close', ja: '閉じる' })[lang]}><Icon name="close" size={22}/></button></header>
     {wiki && <fieldset class="role-options" data-pagefind-ignore>
-      <legend>{({ zh: '按功能筛选 · 同时符合所选项', 'zh-tw': '按功能篩選 · 同時符合所選項', en: 'Functions · match all', ja: '機能で絞り込み（すべてに一致）' })[lang]}</legend>
+      <legend>{({ zh: '按功能筛选 · 同时符合所选项', 'zh-tw': '按功能篩選 · 同時符合所選項', en: 'Functions · match all', ja: '選択した機能をすべて備える項目に絞り込む' })[lang]}</legend>
       <label><input type="checkbox" name="role" value="unclassified"/><span>{({ zh: '尚未分类', 'zh-tw': '尚未分類', en: 'Unclassified', ja: '未分類' })[lang]}</span></label>
       {roleKeys.map(role=>
         <label><input type="checkbox" name="role" value={role}/><span>{roles[role][lang]}</span></label>)}
@@ -259,7 +259,7 @@ const descriptions={
                   {wiki ? <><Icon name="clock" size={14}/>{linked.length} {lang === 'ja' ? '件' : zh?(lang === 'zh-tw' ? '個事件' : '个事件'):linked.length===1?'event':'events'}</>:
                     <><span class="grade">{ref.grade}</span>
                     {news&&<><span>{grades[ref.grade][lang]}</span>
-                      <span>{linked.length} {lang === 'ja' ? '件の関連イベント' : zh?(lang === 'zh-tw' ? '個關聯事件' : '个关联事件'):linked.length===1?'linked event':'linked events'}</span>
+                      <span>{linked.length} {lang === 'ja' ? '件の関連記録' : zh?(lang === 'zh-tw' ? '個關聯事件' : '个关联事件'):linked.length===1?'linked event':'linked events'}</span>
                       <span class="meta-extra">{project(linked[0].entity).name[lang]}</span></>}
                     </>}
                   {hasPendingEvidence(item)&&<span class="pending">{({ zh: '待核实', 'zh-tw': '待核實', en: 'Pending', ja: '未確認' })[lang]}</span>}
@@ -286,8 +286,8 @@ const descriptions={
   </div>
   <section class="no-results" hidden>
     <Icon name="search" size={30}/>
-    <h2>{({ zh: '没有匹配的记录', 'zh-tw': '沒有符合條件的紀錄', en: 'No matching records', ja: '該当する記録はありません' })[lang]}</h2>
-    <p>{({ zh: '请换个关键词，或减少筛选条件。', 'zh-tw': '請換個關鍵字，或減少篩選條件。', en: 'Try another term or remove a filter.', ja: 'キーワードを変えるか、絞り込み条件を減らしてください。' })[lang]}</p>
+    <h2>{({ zh: '没有匹配的记录', 'zh-tw': '沒有符合條件的紀錄', en: 'No matching records', ja: '条件に合う記録がありません' })[lang]}</h2>
+    <p>{({ zh: '请换个关键词，或减少筛选条件。', 'zh-tw': '請換個關鍵字，或減少篩選條件。', en: 'Try another term or remove a filter.', ja: 'キーワードを変えるか、条件を減らしてお試しください。' })[lang]}</p>
     <button type="button" class="outline" data-clear>{({ zh: '显示全部', 'zh-tw': '顯示全部', en: 'Show all', ja: 'すべて表示' })[lang]}</button>
   </section>
   </div>

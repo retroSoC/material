@@ -38,10 +38,10 @@ const fields = [
 <div class="run-index">
   <header class="run-intro">
     <div>
-      <div class="folio">Open Silicon / {({ zh: '制造与流片', 'zh-tw': '製造與投片', en: 'Fabrication', ja: '製造とテープアウト' })[lang]}</div>
+      <div class="folio">Open Silicon / {({ zh: '制造与流片', 'zh-tw': '製造與投片', en: 'Fabrication', ja: 'テープアウトと製造' })[lang]}</div>
       <h1><span>{({ zh: '流片批次', 'zh-tw': '投片批次', en: 'Shuttle runs', ja: 'シャトル一覧' })[lang]}</span><span>{({ zh: '批次对比', 'zh-tw': '批次比較', en: 'Compare runs', ja: 'シャトルを比較' })[lang]}</span></h1>
-      <p class="compare-intro">{({ zh: '投稿只反映征集结果。送制、回片和测试各有独立证据。', 'zh-tw': '投稿數僅反映收件情形。送交製造、收到晶片與實測各有獨立的佐證。', en: 'Submission totals count entries. Fabrication, delivery and testing each require separate evidence.', ja: '応募数は受け付けた設計の件数です。製造への引き渡し、チップの受領、テストの状況は個別に確認してください。' })[lang]}</p>
-      <p>{({ zh: '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。', 'zh-tw': '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。', en: 'Check the sources for submission dates, fabrication processes and host shuttles.', ja: '応募期間、製造プロセス、親シャトルから各記録の出典をたどれます。' })[lang]}</p>
+      <p class="compare-intro">{({ zh: '投稿只反映征集结果。送制、回片和测试各有独立证据。', 'zh-tw': '投稿數僅反映收件情形。送交製造、收到晶片與實測各有獨立的佐證。', en: 'Submission totals count entries. Fabrication, delivery and testing each require separate evidence.', ja: '応募件数は、応募を受け付けた設計の数です。製造用データの提出、チップの受領、実機での試験については、それぞれの記録をご確認ください。' })[lang]}</p>
+      <p>{({ zh: '查找投稿时间、工艺和母批次，沿每条记录回查原始证据。', 'zh-tw': '查詢投稿時間、製程和母批次，沿每筆紀錄回查原始證據。', en: 'Check the sources for submission dates, fabrication processes and host shuttles.', ja: '応募期間、製造プロセス、親シャトルを手がかりに、各記録の出典をたどれます。' })[lang]}</p>
     </div>
     <a href="#compare" class="interactive outline">{({ zh: '批次对比', 'zh-tw': '批次比較', en: 'Compare runs', ja: 'シャトルを比較' })[lang]} <Icon name="arrow"/></a>
   </header>
@@ -75,7 +75,7 @@ const fields = [
   <div class="run-list">
     <div class="run-grid run-cols" aria-hidden="true">
       <span>{({ zh: '批次', 'zh-tw': '批次', en: 'Run', ja: 'シャトル' })[lang]}</span><span>{({ zh: '状态', 'zh-tw': '狀態', en: 'Status', ja: '状況' })[lang]}</span><span>{({ zh: '母批次', 'zh-tw': '母批次', en: 'Host', ja: '親シャトル' })[lang]}</span>
-      <span>{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}</span><span>{({ zh: '最近日期', 'zh-tw': '最近日期', en: 'Latest date', ja: '最新の日付' })[lang]}</span><span>{({ zh: '投稿数', 'zh-tw': '投稿數', en: 'Submissions', ja: '応募数' })[lang]}</span>
+      <span>{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}</span><span>{({ zh: '最近日期', 'zh-tw': '最近日期', en: 'Latest date', ja: '最新の日付' })[lang]}</span><span>{({ zh: '投稿数', 'zh-tw': '投稿數', en: 'Submissions', ja: '応募件数' })[lang]}</span>
       <span>{({ zh: '对比', 'zh-tw': '比較', en: 'Compare', ja: '比較' })[lang]}</span>
     </div>
     {rows.map(row=>{
@@ -89,7 +89,7 @@ const fields = [
         <span><small>{({ zh: '母批次', 'zh-tw': '母批次', en: 'Host', ja: '親シャトル' })[lang]}</small>{host?.name ?? (run.status==='host'?'—':unknown)}</span>
         <span><small>{({ zh: '工艺', 'zh-tw': '製程', en: 'Process', ja: '製造プロセス' })[lang]}</small>{processLabel(row,lang)}</span>
         <span><small>{({ zh: '最近日期', 'zh-tw': '最近日期', en: 'Latest date', ja: '最新の日付' })[lang]}</small>{date?<time datetime={date}>{date}</time>:'—'}</span>
-        <span><small>{({ zh: '投稿数', 'zh-tw': '投稿數', en: 'Submissions', ja: '応募数' })[lang]}</small>{metric?.value ?? (run.status==='submitted'?unknown:'—')}</span>
+        <span><small>{({ zh: '投稿数', 'zh-tw': '投稿數', en: 'Submissions', ja: '応募件数' })[lang]}</small>{metric?.value ?? (run.status==='submitted'?unknown:'—')}</span>
         <Icon name="arrow" size={16}/>
       </a>
         <label class="interactive"><input type="checkbox" data-compare-run={run.id}
@@ -104,6 +104,6 @@ const fields = [
       [({ zh: '投稿项目合计', 'zh-tw': '投稿專案合計', en: 'Total submissions', ja: '応募総数' })[lang],totals.submissions?.toLocaleString('en-US') ?? '—']].map(([label,value])=>
         <div><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>
-  <p class="count-note">{lang === 'ja' ? '応募数を記録した'+totals.measured+'件を集計しています。親シャトルとの重複を除いています。設計の提出だけでは製造を確認できません。' : zh?(lang === 'zh-tw' ? '投稿總數按有紀錄的 ' : '投稿总数按有记录的 ')+totals.measured+(lang === 'zh-tw' ? ' 個批次彙總。母批次不重複計數，已提交不代表已製成。' : ' 个批次汇总。母批次不重复计数，已提交不代表已制成。'):
+  <p class="count-note">{lang === 'ja' ? '応募件数が分かる'+totals.measured+'件のシャトルを集計し、親シャトルとの重複を除いています。設計の提出は製造の完了を意味しません。' : zh?(lang === 'zh-tw' ? '投稿總數按有紀錄的 ' : '投稿总数按有记录的 ')+totals.measured+(lang === 'zh-tw' ? ' 個批次彙總。母批次不重複計數，已提交不代表已製成。' : ' 个批次汇总。母批次不重复计数，已提交不代表已制成。'):
     'Runs with recorded submission counts: '+totals.measured+'. Host shuttles are excluded to avoid double counting. Submission does not confirm fabrication.'}</p>
 </div>

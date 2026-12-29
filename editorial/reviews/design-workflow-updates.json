@@ -1,18 +1,18 @@
 {
   "batch": "design-workflow-updates",
-  "base": 105,
+  "base": 106,
   "versions": {
     "facts": "d57c06f088c9d68b31811f3e8f8310d510af185008b18274d940a9aab14440bb",
     "zh": "03a4824245af8405f41fb95b631bff6e81a79a7ab04233e81e56afde667377a5",
     "en": "5bf5322c9d2129dd090b3e55ee9b779df76ce5405e0f4eeae912f630b0a66a98",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
     "zh-tw": "3885bd6d439387d7c979a58a720c8451e86f76057e7f640b9b985350831c390a",
-    "ja": "f3306c20118975b304f2e8df58a486c8f7c6338574d60056f85dc811dfdfabc0"
+    "ja": "2f35e1d616e3d820fdd2038b24d83960fcd59c4138b47a81d0a2332cb2df5d84"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T08:38:03.794Z",
+  "reviewedAt": "2026-12-29T14:12:02.992Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -453,5 +453,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese launch. Proof c96a83500b22, UI eac44ecda7f5. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and prior text unchanged. Retained v105 source and identity checks for 71 sources."
+  "reason": "Authorized Japanese revision. Proof 22c76337ffdd, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 71 sources."
 }

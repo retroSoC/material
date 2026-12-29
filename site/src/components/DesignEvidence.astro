@@ -18,17 +18,17 @@ const stages:Record<DesignLink['stage'],string>={
   listed:t('目录收录','目錄收錄','Listed', '一覧に掲載'),
   submitted:t('已提交','已送件','Submitted', '提出済み'),
   fabricated:t('已制造','已製造','Fabricated', '製造済み'),
-  returned:t('收到样片','收到樣片','Sample received', '試作品を受領'),
-  tested:t('有实测记录','有實測紀錄','Test reported', '実測記録あり'),
+  returned:t('收到样片','收到樣片','Sample received', '試作チップを受領'),
+  tested:t('有实测记录','有實測紀錄','Test reported', '実チップでの試験記録あり'),
 };
 ---
 {rows.length>0 && <section class="designs" id="designs">
   <div class="section-heading">
-    <h2><Icon name="chip" size={20}/>{t('设计与批次证据','設計與批次證據','Designs and shuttle evidence', '設計とシャトルの対応')}</h2>
+    <h2><Icon name="chip" size={20}/>{t('设计与批次证据','設計與批次證據','Designs and shuttle evidence', '設計とシャトルの関係')}</h2>
   </div>
   <p class="limit">{t('只列出有出处的关联。下方日期属于事件，进展仅适用于所列设计或样品。',
     '僅列有出處的關聯。下方日期屬於事件，進度僅適用於所列設計或樣品。',
-    'Only documented links appear here. Dates refer to events. Each result applies only to the design or sample named.', '出典のある関連のみを掲載しています。日付は出来事の日付で、進捗は記載した設計や試作品に限ります。')}</p>
+    'Only documented links appear here. Dates refer to events. Each result applies only to the design or sample named.', '出典で確認できた関係のみを掲載しています。日付は出来事の日付です。進捗は個々の設計や試作チップについてのもので、シャトル全体には当てはまりません。')}</p>
   {rows.map(row=><article class="instance" id={'design-'+row.id} data-design-link={row.id}>
     <header>
       <div class="identity">

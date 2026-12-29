@@ -15,7 +15,7 @@ export const nav = {
   news: { zh: '新闻', 'zh-tw':'新聞', en: 'News', ja: 'ニュース' },
   timeline: { zh: '时间线', 'zh-tw':'時間軸', en: 'Timeline', ja: '年表' },
   wiki: { zh: '百科', 'zh-tw':'百科', en: 'Wiki', ja: '事典' },
-  landscape: { zh: '全景', 'zh-tw':'全景', en: 'Landscape', ja: '技術一覧' },
+  landscape: { zh: '全景', 'zh-tw':'全景', en: 'Landscape', ja: 'プロジェクト' },
   tapeouts: { zh: '流片', 'zh-tw':'投片', en: 'Tapeouts', ja: 'シャトル' },
   atlas: { zh: '地图', 'zh-tw':'地圖', en: 'Atlas', ja: '地図' },
   statistics: { zh: '统计', 'zh-tw':'統計', en: 'Stats', ja: '統計' },
@@ -43,7 +43,7 @@ export function eventLabel(event: Milestone, lang: Language) {
 
 export const grades = {
   S: { zh: '一手文档', 'zh-tw':'第一手文件', en: 'Primary document', ja: '一次資料' },
-  A: { zh: '维护者自述', 'zh-tw':'維護者說明', en: 'Maintainer account', ja: 'メンテナーの説明' },
+  A: { zh: '维护者自述', 'zh-tw':'維護者說明', en: 'Maintainer account', ja: 'メンテナーの投稿' },
   B: { zh: '媒体报道', 'zh-tw':'媒體報導', en: 'Press report', ja: '報道記事' },
   C: { zh: '社区动态', 'zh-tw':'社群動態', en: 'Community post', ja: 'コミュニティの投稿' },
 } satisfies Record<Source['grade'], Record<Language, string>>;
@@ -112,7 +112,7 @@ export const stageNames = {
   submitted: { zh: '已提交设计', 'zh-tw':'已提交設計', en: 'Design submitted', ja: '設計提出済み' },
   fabricated: { zh: '已制造', 'zh-tw':'已製造', en: 'Fabricated', ja: '製造済み' },
   returned: { zh: '已回片', 'zh-tw':'已收到晶片', en: 'Silicon received', ja: 'チップ受領済み' },
-  validated: { zh: '已实测', 'zh-tw':'已實測', en: 'Silicon tested', ja: '実測済み' },
+  validated: { zh: '已实测', 'zh-tw':'已實測', en: 'Silicon tested', ja: '実チップで試験済み' },
 };
 
 // Keep the recorded spellings available to search and evidence consumers.

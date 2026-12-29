@@ -98,7 +98,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     const explain=page.querySelector<HTMLElement>('[data-explain]')!;
     explain.hidden=!evidenceOnly;
     explain.textContent=mode==='online'?(({ zh: '线上参与不代表实体会场。', 'zh-tw': '線上參與不代表實體會場。', en: 'Online participation does not tell us where the event was held.', ja: 'オンライン参加の記録だけでは、実際の会場は分かりません。' })[lang]):
-      mode==='planned'?(({ zh: '这些是预定会场。活动是否举行需查阅后续记录。', 'zh-tw': '這些是預定會場。活動是否舉行需查閱後續紀錄。', en: 'These venues were announced. Check later records for confirmation.', ja: '開催が予定されていた会場です。実際に開催されたかどうかは、後日の記録をご確認ください。' })[lang]):
+      mode==='planned'?(({ zh: '这些是预定会场。活动是否举行需查阅后续记录。', 'zh-tw': '這些是預定會場。活動是否舉行需查閱後續紀錄。', en: 'These venues were announced. Check later records for confirmation.', ja: '開催予定の会場です。実際にここで開催されたかどうかは、後日の記録をご確認ください。' })[lang]):
       (({ zh: '证据暂时无法确认地区。可在事件下提交更正线索。', 'zh-tw': '證據暫時無法確認地區。可在事件下提交更正線索。', en: 'The sources do not confirm a region. You can suggest a correction on the event page.', ja: '資料から地域を特定できません。各出来事のページで訂正を提案できます。' })[lang]);
     for(const field of [region,role])field.parentElement!.hidden=evidenceOnly && !field.value;
     const geoParams=new URLSearchParams(params);
@@ -133,7 +133,7 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     if(scope.topic) query.set('topic',scope.topic);
     unknownLink.href=href(lang,'timeline')+'?'+query;
     unknownLink.hidden=!unknown;
-    unknownLink.textContent=unknown+(({ zh: ' 个事件无已核实地区 ↗', 'zh-tw': ' 筆事件尚未確認地區 ↗', en: ' events without a confirmed region ↗', ja: '件の出来事で地域が未確認 ↗' })[lang]);
+    unknownLink.textContent=unknown+(({ zh: ' 个事件无已核实地区 ↗', 'zh-tw': ' 筆事件尚未確認地區 ↗', en: ' events without a confirmed region ↗', ja: '件は地域が未確認です ↗' })[lang]);
     const max = Math.max(1,...counts.values());
     for (const node of page.querySelectorAll<HTMLElement>('[data-overlay]')) {
       node.hidden = node.dataset.overlay !== zoom;

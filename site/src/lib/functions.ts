@@ -4,7 +4,7 @@ export const roles = {
   ip:{zh:'处理器与 IP', 'zh-tw':'處理器與 IP',en:'Processors & IP'},
   soc:{zh:'片上系统', 'zh-tw':'系統單晶片',en:'SoC'},
   shuttle:{zh:'流片平台', 'zh-tw':'投片平台',en:'Shuttles'},
-  analog:{zh:'模拟与混合信号', 'zh-tw':'類比與混合訊號',en:'Analog & mixed signal'},
+  analog:{zh:'模拟与混合信号', 'zh-tw':'類比與混合訊號',en:'Analog & mixed-signal'},
   hdl:{zh:'硬件描述语言', 'zh-tw':'硬體描述語言',en:'HDL'},
   ai:{zh:'AI 与芯片设计', 'zh-tw':'AI 與晶片設計',en:'AI + IC'},
 };

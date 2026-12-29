@@ -1,1 +1,1 @@
-India’s year-end review lists 1.2 µm and 0.8 µm processes. It reports 362 design submissions in three months for the first multi-project wafer run. This figure counts submissions.
+India’s annual government review lists two processes: 1.2 µm and 0.8 µm. It reports that the first multi-project wafer run attracted 362 design submissions in three months. The number counts submissions, not fabricated designs.

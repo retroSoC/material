@@ -33,11 +33,29 @@ it('binds all 21 follow-up reviews to the specific sources and three locales',()
 });
 
 it('keeps the A cohort, project-level stages, dates and quantities independent of design supplements',{timeout:45000},()=>{
-  const before=replay(history('.').slice(0,103)).data;
-  const old=designIndex(before);
+  const log=history('.');
+  const before=replay(log.slice(0,103)).data;
+  // Check the Phase 11 evidence expansion against the two signed editions.
+  // Later English revisions must preserve every other field, including both Chinese texts.
+  const expanded=replay(log.slice(0,104)).data;
+  const expandedRuns=new Map(expanded.tapeouts.map(t=>[t.id,t]));
+  const facts=(value:unknown)=>JSON.parse(JSON.stringify(value,function(key,entry){
+    return key==='en' && Object.hasOwn(this,'zh') && Object.hasOwn(this,'zh-tw') ? undefined : entry;
+  }));
   const current=designIndex(data);
+  for(const row of designIndex(expanded).rows){
+    const links=current.rows.find(r=>r.id===row.id)!.claims.map(c=>c.link);
+    for(const claim of row.claims)expect(facts(links)).toContainEqual(facts(claim.link));
+    for(const link of links){
+      expect(link.name.en.trim()).not.toBe('');
+      expect(link.note.en.trim()).not.toBe('');
+    }
+  }
+  for(const run of expanded.tapeouts)expect(facts(runs.get(run.id)),run.id).toEqual(facts(run));
+  const old=designIndex(before);
+  const historical=designIndex(expanded);
   for(const row of old.rows){
-    const found=current.rows.find(r=>r.id===row.id)!;
+    const found=historical.rows.find(r=>r.id===row.id)!;
     for(const claim of row.claims)expect(found.claims.map(c=>c.link)).toContainEqual(claim.link);
   }
   for(const project of before.entities){
@@ -49,7 +67,7 @@ it('keeps the A cohort, project-level stages, dates and quantities independent o
     expect([entity,shuttle,on,end],id).toEqual([event.entity,event.shuttle,event.on,event.end]);
   }
   for(const run of before.tapeouts){
-    const currentRun=runs.get(run.id)!;
+    const currentRun=expandedRuns.get(run.id)!;
     if(!baseline.inventory.missingProcessSource.includes(run.id))expect(currentRun).toEqual(run);
     else {
       const {processSource,...rest}=currentRun;

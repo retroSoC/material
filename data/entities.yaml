@@ -4,12 +4,12 @@
     source: tt01-report
     scope:
       zh: TT01 是 Tiny Tapeout 的首个共享设计批次，152 份投稿合并后经 Google MPW7 提交。
-      en: TT01 is Tiny Tapeout’s first shared run. It combined 152 submissions for Google MPW7.
+      en: "Tiny Tapeout combined 152 submissions into a single design for TT01, its first shared run, and submitted it to Google MPW7."
       zh-tw: TT01 是 Tiny Tapeout 的首個共乘批次，152 份投稿整合後透過 Google MPW7 提交。
     locator:
       zh: 首批报道正文开头列出 MPW7 和开放的 SkyWater 130 nm 工艺套件，投稿统计段列出 152 个项目。批次表的 TT01 行另列截止日。TT01 于 2022 年 8 月 17 日开放、9 月 1 日截止。9 月 4 日的报道确认整批已提交，未逐项确认制造。
       zh-tw: 首批報導首段列出 MPW7 和開放的 SkyWater 130 nm 製程套件，投稿統計段列出 152 個專案。批次表的 TT01 列另列截止日。TT01 於 2022 年 8 月 17 日開放、9 月 1 日截止。9 月 4 日的報導確認整批已送件，未逐項確認製造。
-      en: The first-run report opens with MPW7 and the open SkyWater 130 nm kit. The submission paragraph counts 152 projects. The TT01 row in the run register lists the deadline separately. TT01 opened on 17 August 2022 and closed on 1 September. The 4 September report confirms submission of the combined design without reporting fabrication for each entry.
+      en: "The opening paragraphs of the first run report describe MPW7 and SkyWater’s open 130 nm process design kit. The section on submissions lists 152 projects. See the TT01 entry in the shuttle schedule for the deadline. TT01 opened on August 17, 2022 and closed on September 1. The September 4 report confirms that the team submitted the combined design. It does not confirm fabrication of each entry."
     functions: []
     runSources:
       - tt01-report
@@ -24,7 +24,7 @@
   intro:
     zh: 首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。
     zh-tw: "首批參與者在瀏覽器中建構數位電路。Tiny Tapeout 將各自的設計整合至同一顆晶片，再透過 Google MPW7 送交製造。"
-    en: The first contributors could build circuits in a browser. Tiny Tapeout brought their designs together on a single chip for the Google MPW7 shuttle.
+    en: Tiny Tapeout’s first participants designed circuits in a browser. The team combined their designs on a single chip for the Google MPW7 shuttle.
   sources: [tt01-report, shuttle-list]
 
 - id: xiangshan
@@ -38,7 +38,7 @@
     locator:
       zh: 官方流片页 Gen1 雁栖湖一节报告回片与实测。f633dc2311 版 XSCore.scala 第 5 行标注木兰宽松许可第 2 版，第 316 行定义 XSCore。同一节将 28 nm 雁栖湖的交付流片记为 2021 年 7 月，回片记为 2022 年 1 月。两项日期只精确到月，未列具体班车。
       zh-tw: 官方投片頁 Gen1 雁棲湖一節記錄收到晶片與實測結果。f633dc2311 版 XSCore.scala 第 5 行標示木蘭寬鬆授權第 2 版，第 316 行定義 XSCore。同一節記載 28 nm 雁棲湖於 2021 年 7 月交付投片，2022 年 1 月收到晶片。兩項日期均只精確到月份，未列出特定投片批次。
-      en: See Gen1 Yanqihu on the tapeout page for chip return and tests. In XSCore.scala at f633dc2311, line 5 cites Mulan PSL v2 and line 316 defines XSCore. The same section dates the 28 nm Yanqihu submission to July 2021 and chip return to January 2022. Both dates have month precision. No shuttle run is named.
+      en: "See Gen1 Yanqihu on the tapeout page for details of chip delivery and testing. In XSCore.scala at f633dc2311, line 5 cites Mulan PSL v2 and line 316 defines XSCore. The same section dates the submission of the 28 nm Yanqihu design to July 2021 and the arrival of the chips to January 2022. It gives only the month for each milestone and names no specific shuttle run."
     functions:
       - role: ip
         source: xiangshan-docs
@@ -78,7 +78,7 @@
   intro:
     zh: 雁栖湖是第一代香山处理器。从交付设计到拿到芯片，团队用两个时间节点记录这颗开源 RISC-V 处理器的诞生。
     zh-tw: "雁棲湖是第一代香山處理器。團隊記錄了設計送出與收到晶片的時間，呈現這顆開源 RISC-V 處理器的開發歷程。"
-    en: Yanqihu was the first XiangShan processor. Two milestones trace this open RISC-V design from tapeout to the return of physical silicon.
+    en: "Yanqihu was the first generation of the open-source XiangShan RISC-V processor. The team recorded two milestones: sending the design for fabrication and receiving the first chips."
   sources:
     - xiangshan-docs
     - xiangshan-layer
@@ -95,7 +95,7 @@
     locator:
       zh: 707d40eeca 版 README 第 3 行说明平台用途，mgmt_core_wrapper.sv 第 2、13 行标注许可和模块。TT10 原帖只表达意向，批次表列出取消状态。
       zh-tw: 707d40eeca 版 README 第 3 行說明平台用途，mgmt_core_wrapper.sv 第 2、13 行標示授權與模組。TT10 原文僅表達意向，批次表列出取消狀態。
-      en: See README line 3 and mgmt_core_wrapper.sv lines 2 and 13 at 707d40eeca. The post records an intention and the run list marks TT10 cancelled.
+      en: See README line 3 and mgmt_core_wrapper.sv lines 2 and 13 at 707d40eeca. The post describes a proposed submission. The shuttle schedule lists TT10 as cancelled.
     functions:
       - role: soc
         source: p90b-retrosoc
@@ -125,7 +125,7 @@
   intro:
     zh: 开发者曾计划向 Tiny Tapeout 10 提交一个精简版 retroSoC。这个批次后来取消了，开发者的原帖保留了当时的设计意向。
     zh-tw: "開發者原定向 Tiny Tapeout 10 提交精簡版 retroSoC。該批次後來取消，當時的設計構想仍可見於開發者的原始貼文。"
-    en: A developer proposed a compact version of retroSoC for Tiny Tapeout 10. The original post preserves that idea even though the run was later cancelled.
+    en: A developer proposed submitting a compact version of retroSoC to Tiny Tapeout 10. The original post describes the idea. The organizers later cancelled the run.
   sources:
     - tt10-post
     - shuttle-list
@@ -150,7 +150,7 @@
     scope:
       zh: LEON 是可综合的 SPARC V8 处理器。1999 年 10 月发布的 VHDL 模型采用 GPL，后续 2.0 版和容错版的条款不同。
       zh-tw: LEON 是可合成的 SPARC V8 處理器。1999 年 10 月釋出的 VHDL 模型採 GPL，後續 2.0 版與容錯版的條款不同。
-      en: LEON is a synthesizable SPARC V8 processor. The October 1999 VHDL release used the GPL. The later 2.0 and fault-tolerant versions had different terms.
+      en: LEON is a synthesizable SPARC V8 processor. The VHDL model released in October 1999 was licensed under the GPL. Different terms applied to version 2.0 and the fault-tolerant version.
     locator:
       zh: Gaisler 的 LEON-1 评估报告第 5 页将 1.2 版、改用 LGPL 的 2.0 版和单独授权的 LEON-FT 分开说明。
       zh-tw: Gaisler 的 LEON-1 評估報告第 5 頁分別說明 1.2 版、改採 LGPL 的 2.0 版與另行授權的 LEON-FT。
@@ -192,7 +192,7 @@
     source: skywater-shuttle
     scope:
       zh: Google 资助的首轮多项目晶圆班车收满 40 个名额。2021 年的提交和开放工艺套件记录只覆盖首轮。
-      en: The first Google-sponsored shared wafer run filled all 40 slots. The 2021 submission and open process kit records cover that run alone.
+      en: All 40 slots on the first Google-sponsored multi-project wafer run filled up. The 2021 submission records and open PDK information apply only to that run.
       zh-tw: Google 資助的首輪多專案晶圓共乘收滿 40 個名額。2021 年的提交與開放製程套件紀錄僅涵蓋首輪。
     locator:
       zh: SkyWater 2021 年 4 月 6 日的公告前两段列出 Efabless 的组织工作、名额和 130 nm 开放工艺套件。公告区分 30 天征集期和 40 个已占用名额，未逐项报告回片。这里的首轮与 2022 年承载 TT01 的 MPW7 分开记录。
@@ -210,7 +210,7 @@
   intro:
     zh: 这项计划让多个独立设计共享一轮晶圆制造。Google 赞助的首轮班车用满了全部 40 个名额。
     zh-tw: "這項計畫讓多個獨立設計共用同一批晶圓。Google 贊助的首輪共乘批次共有 40 個名額，全數額滿。"
-    en: The program grouped independent designs on shared wafers. All 40 places on the first Google-sponsored shuttle were filled.
+    en: The program let independent teams share space on a wafer. All 40 slots on the first Google-sponsored shuttle were filled.
   disclosure:
     version: MPW / 2021
     layers: [{ layer: pdk, access: open, source: skywater-shuttle }]
@@ -224,7 +224,7 @@
   intro:
     zh: SKY130 是 SkyWater 130 nm 工艺的设计套件。公开工艺资料让设计者能够针对真实制造条件准备版图。
     zh-tw: "SKY130 是 SkyWater 130 nm 製程的設計套件。公開製程資料讓設計者能夠針對真實製造條件準備佈局。"
-    en: SKY130 is the process design kit for SkyWater’s 130 nm technology. Public process data lets designers prepare layouts for fabrication.
+    en: SKY130 is the process design kit for SkyWater’s 130 nm process. Designers can use the published process data to prepare layouts for fabrication.
   disclosure:
     version: SKY130 / 2020
     layers: [{ layer: pdk, access: open, source: sky130-talk }]
@@ -237,7 +237,7 @@
   intro:
     zh: FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。
     zh-tw: "FOSSi 基金會透過技術演講和報導記錄開源晶片社群的發展。2020 年 6 月的 Dial-Up 介紹了開放製程和共享投片的進展。"
-    en: The FOSSi Foundation documents open silicon through talks and reporting. Its June 2020 Dial-Up brought news of an open process and shared fabrication.
+    en: The FOSSi Foundation documents the open silicon community through talks and news coverage. Its June 2020 Dial-Up session covered advances in open processes and shared wafer runs.
   sources: [sky130-talk]
 
 - id: tim-ansell
@@ -352,11 +352,11 @@
     scope:
       zh: Magic 用于模拟电路的版图设计与验证。开放记录限于论文列出的工具功能，未涉及具体工艺的规则文件。
       zh-tw: Magic 用於類比電路的佈局設計與驗證。開放紀錄僅涵蓋論文列出的工具功能，未涉及特定製程的規則檔案。
-      en: Magic supports analog layout and verification. The open entry covers the tool functions listed in the paper. Process-specific rule files are outside this scope.
+      en: Magic supports analog layout and verification. The assessment of which features are open covers only the functions listed in the paper. It excludes process-specific rule files.
     locator:
       zh: ISPD 2024 论文第 137 页表 1 在模拟设计步骤中列出 Magic 的版图编辑、设计规则检查、版图与原理图比对及寄生参数提取。
       zh-tw: ISPD 2024 論文第 137 頁表 1 在類比設計步驟中列出 Magic 的佈局編輯、設計規則檢查、佈局與電路圖比對及寄生參數萃取。
-      en: Table 1 on page 137 of the ISPD 2024 paper lists Magic for analog layout, design rule checks, layout versus schematic checks and parasitic extraction.
+      en: "Table 1 on page 137 of the ISPD 2024 paper lists Magic for analog layout, design rule checking, layout versus schematic verification and parasitic extraction."
     functions:
       - role: eda
         source: magic-retrospective
@@ -386,7 +386,7 @@
     scope:
       zh: 2020 年 Efabless 发布了支持 SKY130 的 OpenLane 数字设计流程。公告列出的 Apache-2.0 适用于当时的工具。
       zh-tw: 2020 年 Efabless 發布支援 SKY130 的 OpenLane 數位設計流程。公告列出的 Apache-2.0 適用於當時的工具。
-      en: Efabless released an OpenLane digital design flow supporting SKY130 in 2020. The announcement identifies Apache-2.0 for that tool release.
+      en: "In 2020, Efabless released a version of the OpenLane digital design flow with SKY130 support. The announcement specifies Apache-2.0 for that release."
     locator:
       zh: 查 SkyWater 2020 年 11 月 12 日征集公告中介绍 openLANE 的段落，列有 RTL 到 GDS 的流程与许可。
       zh-tw: 見 SkyWater 2020 年 11 月 12 日徵件公告介紹 openLANE 的段落，列有 RTL 到 GDS 的流程與授權。
@@ -405,7 +405,7 @@
   intro:
     zh: OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。
     zh-tw: "OpenLane 將數位設計從暫存器傳輸層級描述轉換為晶片佈局。Efabless 在早期開放投片計畫中提供了支援 SKY130 的版本。"
-    en: OpenLane takes a digital design from register-transfer level to chip layout. Efabless supplied a version supporting SKY130 for early open shuttle runs.
+    en: OpenLane takes a digital design from register-transfer level (RTL) to a physical layout. Efabless provided a version with SKY130 support for early open shuttle runs.
   disclosure:
     version: OpenLane / 2020
     layers: [{ layer: tools, access: open, source: mpw-call }]
@@ -417,12 +417,12 @@
     source: ieda-preprint
     scope:
       zh: iEDA 提供物理实现和分析工具。首版论文报告三款芯片已投片，其中仅一款 110 nm 五级流水处理器当时已确认启动。
-      en: iEDA provides physical implementation and analysis tools. The first paper reports three tapeouts. At that point, only the five-stage 110 nm processor had a confirmed boot.
+      en: "iEDA provides tools for physical implementation and analysis. The first version of the paper reported three tapeouts. At the time, only the 110 nm processor with a five-stage pipeline was confirmed to have booted."
       zh-tw: iEDA 提供實體設計與分析工具。首版論文報告三款晶片已投片，當時僅確認一款 110 nm 五級管線處理器已啟動。
     locator:
       zh: arXiv 2308.01857v1 摘要列出布局、时钟树综合和布线等功能。第 3 页区分已启动的芯片与另外两款等待回片的设计。文中三款处理器分别采用 110 nm、110 nm 和 28 nm 工艺。项目页 001 和 002 均列 110 nm，未提供与现有批次匹配的编号。
       zh-tw: arXiv 2308.01857v1 摘要列出元件擺置、時脈樹合成與繞線等功能。第 3 頁說明一款晶片已啟動，另外兩款仍在等待樣品。文中三款處理器分別採用 110 nm、110 nm 與 28 nm 製程。專案頁 001 與 002 均列出 110 nm，未提供能對應現有批次的編號。
-      en: The abstract of arXiv 2308.01857v1 lists placement, clock tree synthesis and routing. Page 3 distinguishes the booted chip from the two still awaiting silicon. The paper reports two 110 nm processors and one 28 nm processor. Project pages 001 and 002 both list 110 nm but give no identifier matching a documented run.
+      en: "The abstract of arXiv 2308.01857v1 lists placement, clock tree synthesis and routing. Page 3 identifies the chip that booted and the two designs for which the team was still waiting for chips. The paper describes two 110 nm processors and one 28 nm processor. Project pages 001 and 002 both list 110 nm but give no identifier that matches a documented run."
     functions:
       - role: eda
         source: ieda-preprint
@@ -465,7 +465,7 @@
     scope:
       zh: Verilator 检查 Verilog 和 SystemVerilog 代码并生成仿真模型。工具采用 LGPL 第 3 版或 Artistic 2.0。
       zh-tw: Verilator 檢查 Verilog 與 SystemVerilog 程式碼並產生模擬模型。工具採用 LGPL 第 3 版或 Artistic 2.0。
-      en: Verilator checks Verilog and SystemVerilog code and generates simulation models. The tool offers a choice of LGPL version 3 or Artistic 2.0.
+      en: Verilator checks Verilog and SystemVerilog code and generates simulation models. Users can choose between LGPL version 3 and the Artistic License 2.0.
     locator:
       zh: 官网 What Verilator Does 说明语言输入与模型输出。9089007659 版 README.rst 第 5 行及 Open License 一节列出两种许可。
       zh-tw: 官網 What Verilator Does 說明輸入語言與輸出模型。9089007659 版 README.rst 第 5 行及 Open License 一節列出兩種授權。
@@ -650,7 +650,7 @@
     scope:
       zh: VLSIDA 维护的 OpenRAM 可生成 SRAM 版图和时序模型。本条仅记录编译器本身的 BSD 三条款许可。
       zh-tw: VLSIDA 維護的 OpenRAM 可產生 SRAM 佈局與時序模型。BSD 三條款授權僅就編譯器本身記錄。
-      en: VLSIDA maintains OpenRAM, which generates SRAM layouts and timing models. The BSD 3-Clause entry covers the compiler itself.
+      en: "VLSIDA maintains OpenRAM, which generates SRAM layouts and timing models. The BSD 3-Clause license cited here covers only the compiler."
     locator:
       zh: 官网页首列出维护方。2f7b386641 版 README 的 What is OpenRAM 和 License 两节说明输出与许可。
       zh-tw: 官網頁首列出維護單位。2f7b386641 版 README 的 What is OpenRAM 和 License 兩節說明輸出與授權。
@@ -745,11 +745,11 @@
     scope:
       zh: OpenSTA 检查门级网表的时序。开放版本采用 GPL 第 3 版或后续版本，Parallax Software 另提供商业许可。
       zh-tw: OpenSTA 檢查閘級網表的時序。開放版本採用 GPL 第 3 版或後續版本，Parallax Software 另提供商業授權。
-      en: OpenSTA checks timing in gate-level netlists. The open edition uses GPL version 3 or later. Parallax Software also offers commercial terms.
+      en: OpenSTA analyzes timing in gate-level netlists. The open-source version is licensed under GPL version 3 or later. Parallax Software also offers commercial licenses.
     locator:
       zh: 16719e0cbf 版 README 开头列出输入文件，第 63–65 行介绍两类许可，第 364–367 行说明开放版本条款。
       zh-tw: 16719e0cbf 版 README 開頭列出輸入檔案，第 63–65 行介紹兩類授權，第 364–367 行說明開放版本條款。
-      en: At 16719e0cbf the README opens with the input formats. Lines 63–65 describe both licensing options and lines 364–367 specify the open terms.
+      en: "The README at 16719e0cbf lists the input formats at the top. Lines 63–65 describe both licensing options, and lines 364–367 give the terms for the open-source version."
     functions:
       - role: eda
         source: p90b-opensta
@@ -764,7 +764,7 @@
   intro:
     zh: OpenSTA 在门级网表上检查信号传输时间。它读取单元库、时序约束和延迟数据，报告哪些路径未满足设计要求。
     zh-tw: "OpenSTA 在閘級網表上檢查訊號傳遞時間。它讀取元件庫、時序限制和延遲資料，報告哪些路徑未滿足設計要求。"
-    en: OpenSTA checks signal timing on gate-level netlists. It reads cell libraries, timing constraints and delay data to report paths that miss design requirements.
+    en: "OpenSTA reads gate-level netlists, cell libraries, timing constraints and delay data to identify paths that violate timing constraints."
   disclosure:
     version: OpenSTA
     layers:
@@ -991,7 +991,7 @@
     scope:
       zh: 该容器为模拟与数字设计提供工具环境。启动脚本采用 Apache-2.0，预装工具和工艺套件需要逐项核对许可。
       zh-tw: 這套容器提供類比與數位設計工具環境。啟動指令碼採 Apache-2.0，預裝工具與製程套件須逐項核對授權。
-      en: The container provides analog and digital design tools. The launch script uses Apache-2.0. Bundled tools and process kits require individual license checks.
+      en: The container includes analog and digital design tools. The Apache-2.0 license covers the launch script. Check the license for each bundled tool and process design kit separately.
     locator:
       zh: 50f397eb48 版 README 第 13 行说明用途，Installed PDKs 节列出预装工艺套件。start_shell.sh 第 3–12 行注明脚本职责和许可。
       zh-tw: 50f397eb48 版 README 第 13 行說明用途，Installed PDKs 一節列出預裝製程套件。start_shell.sh 第 3–12 行註明指令碼用途與授權。
@@ -1135,12 +1135,12 @@
     source: greyhound-fsic
     scope:
       zh: Greyhound 将 RISC-V 处理器与嵌入式 FPGA 集成在同一芯片上。开放记录限于设计工具和 IHP SG13G2 工艺套件，收片消息未确认实测。
-      en: Greyhound combines a RISC-V processor and an embedded FPGA. The open entries cover design tools and the IHP SG13G2 kit. Receipt of the chip does not establish test results.
+      en: Greyhound integrates a RISC-V processor and an embedded FPGA on one chip. The openness assessment covers the design tools and IHP SG13G2 process design kit only. The delivery report does not confirm any test results.
       zh-tw: Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。
     locator:
       zh: 2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。摘要末段将 2025 年 4 月送制归入 IHP Free MPW。收片帖将焊接和首次上电列为后续工作。
       zh-tw: 2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。摘要末段將 2025 年 4 月送製歸入 IHP Free MPW。收到晶片的貼文將焊接與首次上電列為後續工作。
-      en: The opening paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. Moser confirms receipt at the start of his December update. The abstract identifies the April 2025 IHP Free MPW submission. Moser’s receipt post lists soldering and initial bring-up as next steps.
+      en: "The first two paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. At the start of his December update, Moser confirms that the chip had arrived. The abstract links the April 2025 submission to the IHP Free MPW program. In his post about receiving the chip, Moser lists soldering and initial bring-up as the next steps."
     functions:
       - role: soc
         source: greyhound-fsic
@@ -1202,7 +1202,7 @@
     scope:
       zh: Spade 用硬件描述语言表达流水线，工具层只记录 0.15.0 编译器，标准库另有许可。
       zh-tw: Spade 以硬體描述語言表達管線，工具層只記錄 0.15.0 編譯器，標準函式庫另有授權。
-      en: Spade is a hardware description language for expressing pipelines. The tools entry covers the 0.15.0 compiler. The standard library has separate terms.
+      en: Spade is a hardware description language for pipelined designs. The assessment covers version 0.15.0 of the compiler. The standard library has separate licensing terms.
     locator:
       zh: 版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 入口。README 第 40–44 行将编译器的 EUPL-1.2 与标准库的 MIT 和 Apache 条款分开。
       zh-tw: 版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 進入點。README 第 40–44 行區分編譯器的 EUPL-1.2 與標準函式庫的 MIT 和 Apache 條款。
@@ -1414,7 +1414,7 @@
     source: jku-gallery
     scope:
       zh: 画廊收录多个设计。版图记录只对应 TTSKY25b 的 IQ 调制器。
-      en: The gallery contains several chips. The layout finding covers only the IQ modulator on TTSKY25b.
+      en: The gallery features several designs. The layout record here covers only the IQ modulator on TTSKY25b.
       zh-tw: 圖庫收錄多項設計。佈局紀錄僅對應 TTSKY25b 的 IQ 調變器。
     locator:
       zh: 索引表的 IQ Modulator 行及 ff5c1a5644 版 sky130A-iqmod-ttsky25b 目录下的顶层 GDS。同版 README 的 IQ Modulator 一节链接 TTSKY25b 第 494 项 Tiny Whisper。该项清单指向发射器提交 16d90b3e10，2026 年 IHP 版使用改进的前端。
@@ -1550,7 +1550,7 @@
     scope:
       zh: 非商业流片计划使用 IHP 开放工艺套件。SG13CMOS 不提供 SG13G2 中的 HBT 器件。
       zh-tw: 非商業投片計畫採用 IHP 開放製程套件。SG13CMOS 未提供 SG13G2 的 HBT 元件。
-      en: The noncommercial shuttle uses the IHP open kit. SG13CMOS omits the HBT devices available in SG13G2.
+      en: IHP’s noncommercial shuttle uses its open process design kit. SG13CMOS lacks the HBT devices available in SG13G2.
     locator:
       zh: 设计库首页的批次表下注释比较两种工艺，遴选标准另列设计许可要求。
       zh-tw: 設計庫首頁的批次表下方比較兩種製程，遴選標準另列設計授權要求。
@@ -1604,7 +1604,7 @@
     locator:
       zh: 首轮公告列出 GF180MCU，技术页的 Design 步骤指向开放套件。G801 的 README 在 Public Projects 前说明遮蔽范围。回片报道只确认运营方收到了晶圆。G801 清单将 JKU1、KIAN 与 Tiny Tapeout 的 TTP2、TTPG 分列。运营方 2026 年 5 月 27 日确认已开始发货，未逐项确认签收。
       zh-tw: 首輪公告列出 GF180MCU，技術頁的 Design 步驟連到開放套件。G801 的 README 在 Public Projects 前說明遮蔽範圍。報導僅確認營運方收到晶圓。G801 清單將 JKU1、KIAN 與 Tiny Tapeout 的 TTP2、TTPG 分列。營運方於 2026 年 5 月 27 日確認已開始出貨，未逐項確認收件。
-      en: The Run 1 announcement identifies GF180MCU. The Design step on the technology page identifies the open kit. The G801 README explains redactions above Public Projects. The return report establishes receipt by the operator only. G801 lists JKU1 and KIAN separately from Tiny Tapeout’s TTP2 and TTPG. On 27 May 2026 the operator reported shipping had started without confirming receipt for each design.
+      en: "The Run 1 announcement identifies GF180MCU. The Design step on the technology page links to the open PDK. The G801 README explains the redactions above Public Projects. The delivery report confirms only that the operator received the wafers. G801 lists JKU1 and KIAN separately from Tiny Tapeout’s TTP2 and TTPG. On May 27, 2026, the operator announced that shipping had begun. The announcement does not confirm delivery of each design."
     functions:
       - role: shuttle
         source: wafer-run-one
@@ -1635,7 +1635,7 @@
     source: opensusi-call
     scope:
       zh: 首轮使用东海理化 1 µm 开放 PDK。运营方已委托制造，尚不能确认回片或全部版图公开。
-      en: The first run used Tokai Rika’s open 1 µm PDK. The fabrication order does not establish chip delivery or publication of every layout.
+      en: The first run used Tokai Rika’s open 1 µm PDK. The order for fabrication does not confirm that participants received chips or that all layouts were published.
       zh-tw: 首輪採用東海理化 1 µm 開放 PDK。營運方已委託製造，尚無法確認晶片交付或全部佈局公開。
     locator:
       zh: 首轮公告首段记录委托制造，背景及工艺表说明 PDK 和金属层。2026 年 10 月 16 日公告说明 9 月 18 日截止，共申请 49 个名额。汇总后已委托东海理化制造，公告未逐项确认交付。
@@ -1874,7 +1874,7 @@
     source: p90a-dtu-design
     scope:
       zh: DTU 2026 年的学生芯片集成了 Wildcat 处理器和外设。团队使用开源工具，报告 5 月已投片，未确认实测。
-      en: The DTU student SoC integrates Wildcat and peripherals using an open-source flow. The team reported tapeout in May 2026. Silicon tests remain unconfirmed.
+      en: DTU students used an open-source flow to integrate the Wildcat processor and peripherals into an SoC. The team reported taping out in May 2026. Testing on silicon remains unconfirmed.
       zh-tw: DTU 學生於 2026 年設計的系統單晶片整合 Wildcat 處理器與周邊。團隊採用開源工具，報告已於 5 月投片，尚未確認實測。
     locator:
       zh: 6792d454c5 版 README 的 Chip Content 节列出处理器和外设。学生流片报告第 7–8 页介绍 LibreLane，第 17 页总结投片月份。2026 年 5 月 21 日校方报道的 Open-source tools 一节列出由 ChipFoundry 转交 SkyWater 的制造路径，未指明 Tiny Tapeout 批次或实测日期。
@@ -1932,7 +1932,7 @@
     source: utfsm-report
     scope:
       zh: UTFSM 团队将单周期处理器扩展至 RV32I。报道确认芯片到达供测试，未注明到达年份。
-      en: The UTFSM team extended a single-cycle processor to RV32I. The report confirms receipt for testing without specifying the year of arrival.
+      en: The UTFSM team extended a single-cycle processor to support RV32I. The report confirms that chips arrived for testing but does not give the year they arrived.
       zh-tw: UTFSM 團隊將單週期處理器擴充至 RV32I。報導確認已收到供測試的晶片，未註明收到年份。
     locator:
       zh: RISC-V International 的 Research and Development Projects 一节首项列出 SKY130、OpenLane 与 8 月到货，未给出实测结论。这里的 RV32I 设计见 2024 年 10 月 11 日的报道。报道未列到货年份或班车编号，开放工艺名称不足以确定批次。
@@ -2002,7 +2002,7 @@
     locator:
       zh: AEMY 2026 年 4 月 20 日的课程报告在开篇和结论中区分了完成版图的 14 组与提交流片的 5 项设计。
       zh-tw: AEMY 2026 年 4 月 20 日的課程報告在開篇與結論中區分完成佈局的 14 組及提交投片的 5 項設計。
-      en: The opening and results sections of AEMY’s April 20, 2026 report distinguish 14 teams reaching GDS from five designs submitted for fabrication.
+      en: "The introduction and results sections of AEMY’s April 20, 2026 report distinguish the 14 teams that produced GDS files from the five designs submitted for fabrication."
     functions: []
     notApplicable:
       - isa
@@ -2125,7 +2125,7 @@
     scope:
       zh: 多伦多大学学生团队设计多款芯片。这里的 RTL 和回片记录只覆盖 SimProc，12 月 4 日报道时仍在进行板级调试。
       zh-tw: 多倫多大學學生團隊設計多款晶片。此處的 RTL 與收到晶片的紀錄限於 SimProc，12 月 4 日報導時仍在進行電路板除錯。
-      en: The University of Toronto team designs several chips. The RTL and sample receipt here concern SimProc only. Board bring-up was still underway in the December 4 report.
+      en: The University of Toronto team designs several chips. The RTL and chip delivery records here apply only to SimProc. The December 4 report said board bring-up was still underway.
     locator:
       zh: TTSKY25b 的 commit_id.json 指向 1d97772cd9，见 simproc_system.sv 中的 simproc 模块。12 月 4 日回顾首段记录收到展示板。
       zh-tw: TTSKY25b 的 commit_id.json 指向 1d97772cd9，見 simproc_system.sv 中的 simproc 模組。12 月 4 日回顧首段記錄收到展示板。
@@ -2609,7 +2609,7 @@
     locator:
       zh: arXiv 2611.25328 摘要分列版图转代码、函数复用与语言模型实验。仅凭三种开放工艺套件，无法确定生成器的许可。
       zh-tw: arXiv 2611.25328 摘要分列佈局轉程式碼、函式重用與語言模型實驗。僅憑三種開放製程套件的授權，無法判定產生器本身的授權條款。
-      en: The abstract of arXiv 2611.25328 describes code recovery, function reuse and model experiments. Its three open PDKs do not establish the generator’s license.
+      en: "The abstract of arXiv 2611.25328 describes recovering code from layouts, reusing functions and testing language models. The use of three open PDKs does not establish the license for the generator itself."
     functions:
       - role: analog
         source: relay-layout-study
@@ -3133,7 +3133,7 @@
     scope:
       zh: 开发者称 TapeLoop 是用于准备 Tiny Tapeout 投稿的终端助手，未确认实际提交。
       zh-tw: 開發者表示 TapeLoop 是協助準備 Tiny Tapeout 投稿的終端機助理，未確認實際提交。
-      en: The developer describes TapeLoop as a terminal assistant for preparing Tiny Tapeout entries. No actual submission is confirmed.
+      en: The developer describes TapeLoop as a command-line assistant for preparing Tiny Tapeout entries. The source does not confirm that any design was submitted.
     locator:
       zh: 据原素材第 1575 行的作者自述摘要，作者 @nikhilrdev 的产品介绍提到 Pi 框架和多模型接入，未指明工具许可。
       zh-tw: 依原始資料第 1575 行的貼文摘要，作者 @nikhilrdev 的產品介紹提到 Pi 框架及多種模型的支援，未說明工具授權。
@@ -3574,7 +3574,7 @@
     scope:
       zh: 短波发射芯片集成数字控制与模拟调制电路。版图证据限于 IHP130 版本。
       zh-tw: 短波發射晶片整合數位控制與類比調變電路。佈局證據限於 IHP130 版本。
-      en: The transmitter combines digital control and analog modulation. Layout evidence covers only the IHP130 implementation.
+      en: This shortwave transmitter chip combines digital control with analog modulation. The layout record applies only to the IHP130 implementation.
     locator:
       zh: 项目说明的发射机架构及 fef492849a 版 ihp130/layout。
       zh-tw: 專案說明中的發射器架構與 fef492849a 版 ihp130/layout。
@@ -4181,7 +4181,7 @@
     scope:
       zh: 悉尼首届 Down Underflow 将技术报告与设计工作坊分两天举行，会议本身不对应单一芯片。
       zh-tw: 雪梨首屆 Down Underflow 分兩天舉辦技術報告與設計工作坊，會議本身不對應單一晶片。
-      en: The first Down Underflow in Sydney devoted separate days to talks and a workshop. The conference covers multiple projects.
+      en: The first Down Underflow conference in Sydney held talks and a design workshop on separate days. The conference was not tied to any one chip.
     locator:
       zh: FOSSi 的 2026 年议程将 2 月 28 日列为会议日，3 月 1 日安排 Tiny Tapeout 工作坊。
       zh-tw: FOSSi 的 2026 年議程將 2 月 28 日列為會議日，3 月 1 日安排 Tiny Tapeout 工作坊。
@@ -4424,7 +4424,7 @@
     locator:
       zh: 设计名录快照 007b83e9 的 1291 号条目列出项目和作者。快照时间无法确定实际流片日。
       zh-tw: 設計名錄快照 007b83e9 的第 1291 項列出專案與作者。快照時間無法確定實際投片日。
-      en: Entry 1291 in directory snapshot 007b83e9 names the project and author. The snapshot does not date a tapeout.
+      en: Entry 1291 in directory snapshot 007b83e9 names the project and its author. The snapshot date does not establish when the design was taped out.
     functions: []
   kind: "project"
   name: {"zh":"Uriel Jaramillo 的测试芯片项目","zh-tw":"Uriel Jaramillo 的測試晶片專案", "en":"Uriel Jaramillo’s test chip project"}

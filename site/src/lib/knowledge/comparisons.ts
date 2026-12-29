@@ -20,7 +20,7 @@ export function comparison(db: Library, question: string, lang: Language) {
   const done=(claims:ReturnType<typeof claim>[],note='')=>{
     if (!claims.length || claims.some(c=>!c.evidence.length)) return {
       status:'insufficient' as const,claims:[],candidates:[],
-      note:lang === 'zh-tw' ? '本版缺少可依相同標準比較的證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks comparable evidence.',
+      note:lang === 'zh-tw' ? '本版缺少可依相同標準比較的證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks enough evidence for a fair comparison.',
     };
     return {status:note?'qualified' as const:'answered' as const,claims,note,
       candidates:[...new Set(claims.map(c=>c.id))].slice(0,3)};
@@ -73,7 +73,8 @@ export function comparison(db: Library, question: string, lang: Language) {
   if (runs.length===1) {
     const id=runs[0];
     const counts=request.match(/^@\s*的?\s*(\d+)\s*(?:和|与)\s*(\d+)\s*(?:有何区别|有什么区别|有什么不同|为什么不同)$/)
-      ?? request.match(/^why do @ counts differ between (\d+) and (\d+)$/);
+      ?? request.match(/^why do @ counts differ between (\d+) and (\d+)$/)
+      ?? request.match(/^why does @ list both (\d+) and (\d+)$/);
     if (counts || /^@\s*的投稿数与送制设计数有何区别$|^how do @ submissions differ from designs sent for fabrication$/.test(request)) {
       const metric=db.data.metrics.find(m=>m.shuttle===id);
       const stage=db.runs.get(id)?.progress?.find(s=>s.stage==='submitted' && /版图/.test(s.note.zh) && /fabrication|manufacture/.test(s.note.en));
@@ -81,12 +82,12 @@ export function comparison(db: Library, question: string, lang: Language) {
       if (counts) {
         // Check both supplied numbers. Never promote a number in prose to
         // a new metric, or accept an arbitrary pair from the question.
-        const layout=stage.note.en.match(/\b(\d+) designs on the layout\b/)?.[1];
+        const layout=stage.note.en.match(/\b(\d+) designs (?:in|on) the layout\b/)?.[1];
         if (!layout || [layout,String(metric.value)].sort().join()!==counts.slice(1).sort().join()) return done([]);
       }
       return done([claim(metric.id,(lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
         claim(id,(zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
-        lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'The layout count and submission metric have different scopes. Do not add them.');
+        lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'One count covers submissions. The other covers designs included in the layout sent for fabrication. Do not add the two counts.');
     }
     if (/^@\s*的(?:投稿)?截止日和报道日(?:期)?分别(?:是什么|是哪天)$|^what were the @ deadline and report date$|^when was the @ deadline and when was it reported$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');

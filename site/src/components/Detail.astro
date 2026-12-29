@@ -99,7 +99,7 @@ const Content = story && (await render(story)).Content;
       </div>
       </div>
       {report && <div class="byline-report"><span>{source(report.source).author}</span>
-        <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{lang === 'zh-tw' ? '閱讀原文' : lang === 'zh' ? '阅读原文' : 'Read original'} <Icon name="external" size={14}/></a></div>}
+        <a class="source-by" href={source(report.source).url} target="_blank" rel="noopener noreferrer">{lang === 'zh-tw' ? '閱讀原文' : lang === 'zh' ? '阅读原文' : 'Read the original'} <Icon name="external" size={14}/></a></div>}
       {event && <div class="aliases">
         {event.milestone&&<span><Icon name="milestone" size={14}/>{zh?'里程碑':'Milestone'}</span>}
         {places.map(place=>place.region ? <a href={href(lang,'atlas')+'?region='+place.region+'&role='+place.role}>{regionRoles[place.role][lang]} · {place.name[lang]}</a> :
@@ -113,7 +113,7 @@ const Content = story && (await render(story)).Content;
           <a href={'#'+sid} aria-label={source(sid).name[lang]} title={source(sid).name[lang]}>[{i+1}] </a>)}</span>
       </aside>}
       {citations.some(s => s.verification === 'pending') && <div class="notice">
-        {lang === 'zh-tw' ? '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。' : lang === 'zh' ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This local example uses archive notes. The original post is unverified.'}
+        {lang === 'zh-tw' ? '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。' : lang === 'zh' ? '待复核 · 本地样例引用素材库摘记，尚未核实原帖。' : 'Pending review · This preview draws on archive notes. The original post has not been verified.'}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
       {event && sequence && <div class="sequence">
@@ -122,7 +122,7 @@ const Content = story && (await render(story)).Content;
       {returnEvidence && <Section icon="chip" title={lang === 'zh-tw' ? '專案實測依據' : lang === 'zh' ? '项目实测依据' : 'Project measurements'}>
         <dl class="facts">
           <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process'}</dt><dd>{returnEvidence.processNm} nm</dd></div>
-          <div><dt>{lang === 'zh-tw' ? '實測時脈頻率' : lang === 'zh' ? '实测主频' : 'Measured clock'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
+          <div><dt>{lang === 'zh-tw' ? '實測時脈頻率' : lang === 'zh' ? '实测主频' : 'Measured clock frequency'}</dt><dd>{returnEvidence.frequencyGHz} GHz</dd></div>
         </dl>
         <a class="source-by" href={'#'+returnEvidence.source}>{source(returnEvidence.source).name[lang]} ↘</a>
       </Section>}
@@ -130,7 +130,7 @@ const Content = story && (await render(story)).Content;
         <div><dt>{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '制造工艺' : 'Process node'}</dt><dd><a href={'#'+silicon.source}>{silicon.processNm} nm</a></dd></div>
         <div><dt>{lang === 'zh-tw' ? '時脈頻率' : lang === 'zh' ? '主频' : 'Clock speed'}</dt><dd><a href={'#'+silicon.source}>{silicon.frequencyGHz} GHz</a></dd></div>
       </dl>
-      {siliconStage && <dl class="stage-summary"><div><dt>{lang === 'zh-tw' ? '晶片驗證' : lang === 'zh' ? '硅验证' : 'Silicon stage'}</dt>
+      {siliconStage && <dl class="stage-summary"><div><dt>{lang === 'zh-tw' ? '晶片驗證' : lang === 'zh' ? '硅验证' : 'Chip status'}</dt>
         <dd><a href={'#'+siliconStage.source}>{stageNames[siliconStage.stage][lang]}</a></dd></div></dl>}
       </div>}
       {!report && <RunFacts {lang} {runs}/>}
@@ -155,7 +155,7 @@ const Content = story && (await render(story)).Content;
       {report && selected.length > 0 && <Section icon="clock" title={lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Related events'}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}
-      {reportSteps.map(({run,step})=><Section icon="chip" title={lang === 'zh-tw' ? '晶片樣品與測試' : lang === 'zh' ? '样片与测试' : 'Samples and tests'}>
+      {reportSteps.map(({run,step})=><Section icon="chip" title={lang === 'zh-tw' ? '晶片樣品與測試' : lang === 'zh' ? '样片与测试' : 'Chip samples and tests'}>
         <div class="prose"><p>{step.note[lang]}</p></div>
         <a class="source-by" href={href(lang,'tapeouts/'+run.id)}>
           {run.name} · {runStages(lang)[step.stage]} · {zh?'截至':'By'} {step.asOf} ↗
@@ -181,7 +181,7 @@ const Content = story && (await render(story)).Content;
         <figcaption>{lang === 'zh-tw' ? '晶片概念圖' : lang === 'zh' ? '芯片概念图' : 'Chip illustration'}</figcaption>
       </figure>}
       {first && <div class="fact-plate light">
-        {lang === 'zh-tw' ? '最早收錄的主體事件' : lang === 'zh' ? '最早收录的主体事件' : 'Earliest recorded subject event'}<b>{first.on.slice(0,4)}</b>
+        {lang === 'zh-tw' ? '最早收錄的主體事件' : lang === 'zh' ? '最早收录的主体事件' : 'First event as main subject'}<b>{first.on.slice(0,4)}</b>
         <a class="record" href={href(lang,'events/'+first.id)}>{first.title[lang]} ↗</a>
       </div>}
       {kit && <div class="fact-plate kit-plate">{lang === 'zh-tw' ? '製程' : lang === 'zh' ? '工艺' : 'Process'}<b>{kit.process}</b><a href="#kit">{kit.variants} ↗</a></div>}

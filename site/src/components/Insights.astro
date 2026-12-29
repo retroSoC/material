@@ -42,7 +42,7 @@ const version = published ? 'v' + publicRevision : lang === 'zh-tw' ? '待審預
     <section class="issue-scope" data-insight-stats>
       <div>
         <h2>{lang === 'zh-tw' ? '統計範圍' : lang === 'zh' ? '统计范围' : 'Coverage'} · {figures.range.since} — {figures.range.until}</h2>
-        <p>{lang === 'zh-tw' ? '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。' : lang === 'zh' ? '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。' : 'Archive totals use event start dates and original report dates. Only dates wholly within the window count. Earlier examples are marked as background.'}</p>
+        <p>{lang === 'zh-tw' ? '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。' : lang === 'zh' ? '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。' : 'Events count by start date and reports by original publication date. Totals include only dates that fall entirely within this period. Earlier examples are marked as background.'}</p>
         <small>{lang === 'zh-tw' ? '全庫未標日期' : lang === 'zh' ? '全库未标日期' : 'Undated in archive'} {figures.undated} · {zh?'日期跨界':'Uncertain at boundary'} {figures.uncertain} · {version}</small>
       </div>
       <dl>

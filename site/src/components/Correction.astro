@@ -28,7 +28,7 @@ const zh = lang !== 'en';
     <label>{lang === 'zh-tw' ? '新證據連結' : lang === 'zh' ? '新证据链接' : 'Evidence URL'}
       <input id="correct-url" type="url" placeholder="https://" required maxlength="2048" />
     </label>
-  <p>{lang === 'zh-tw' ? '先在本機產生三語草稿。提交至 GitHub 後內容公開，請勿填寫個人資料、金鑰或內部連結。' : lang === 'zh' ? '先在本机生成三语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。' : 'Draft locally with trilingual labels. GitHub issues are public. Omit personal details, secrets and private links.'}</p>
+  <p>{lang === 'zh-tw' ? '先在本機產生三語草稿。提交至 GitHub 後內容公開，請勿填寫個人資料、金鑰或內部連結。' : lang === 'zh' ? '先在本机生成三语草稿。提交至 GitHub 后内容公开，请勿填写个人隐私、密钥或内部链接。' : 'Create a draft in this browser with labels in all three languages. GitHub issues are public. Leave out personal details, credentials and private links.'}</p>
     <div class="draft-actions">
       <small>{zh?'尚未提交':'Not submitted'}</small>
       <button type="submit" class="outline">{zh?'生成草稿':'Create draft'}　→</button>
@@ -132,7 +132,7 @@ const zh = lang !== 'en';
     } catch {
       if (token !== request) return;
       status.textContent = valid
-        ? (lang === 'zh-tw' ? '版本核對失敗。請保留建議，連上網路後重新整理頁面後重試。' : lang === 'zh' ? '版本核对失败。请保留建议，联网刷新页面后重试。' : 'Version check failed. Refresh after saving your note and reconnecting.')
+        ? (lang === 'zh-tw' ? '版本核對失敗。請保留建議，連上網路後重新整理頁面後重試。' : lang === 'zh' ? '版本核对失败。请保留建议，联网刷新页面后重试。' : 'We couldn’t verify this edition. Save a copy of your suggestion and reconnect. Refresh the page to try again.')
         : (lang === 'zh-tw' ? '請填寫建議及不含帳號密碼的 HTTPS 證據連結。' : lang === 'zh' ? '请填写建议及不含账号密码的 HTTPS 证据链接。' : 'Enter a suggestion and an HTTPS link without credentials.');
     }
   };

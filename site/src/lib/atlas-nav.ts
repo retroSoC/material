@@ -97,9 +97,9 @@ export function setupAtlas(page: HTMLElement, lang: Language) {
     page.querySelector<HTMLElement>('.atlas-grid')!.hidden=evidenceOnly;
     const explain=page.querySelector<HTMLElement>('[data-explain]')!;
     explain.hidden=!evidenceOnly;
-    explain.textContent=mode==='online'?(lang === 'zh-tw' ? '線上參與不代表實體會場。' : lang === 'zh' ? '线上参与不代表实体会场。' : 'An online session does not establish a physical venue.'):
+    explain.textContent=mode==='online'?(lang === 'zh-tw' ? '線上參與不代表實體會場。' : lang === 'zh' ? '线上参与不代表实体会场。' : 'Online participation does not tell us where the event was held.'):
       mode==='planned'?(lang === 'zh-tw' ? '這些是預定會場。活動是否舉行需查閱後續紀錄。' : lang === 'zh' ? '这些是预定会场。活动是否举行需查阅后续记录。' : 'These venues were announced. Check later records for confirmation.'):
-      (lang === 'zh-tw' ? '證據暫時無法確認地區。可在事件下提交更正線索。' : lang === 'zh' ? '证据暂时无法确认地区。可在事件下提交更正线索。' : 'A region could not be verified. Suggest a correction below an event.');
+      (lang === 'zh-tw' ? '證據暫時無法確認地區。可在事件下提交更正線索。' : lang === 'zh' ? '证据暂时无法确认地区。可在事件下提交更正线索。' : 'The sources do not confirm a region. You can suggest a correction on the event page.');
     for(const field of [region,role])field.parentElement!.hidden=evidenceOnly && !field.value;
     const geoParams=new URLSearchParams(params);
     geoParams.delete('zoom');

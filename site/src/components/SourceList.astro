@@ -21,7 +21,7 @@ const {items, lang} = Astro.props;
       </a>
       <div class="byline">{item.authorUrl ? <a href={item.authorUrl} target="_blank" rel="noopener noreferrer">{displayAuthor(item.author, lang)} ↗</a> : displayAuthor(item.author, lang)}{'　/　'+(item.published??(lang === 'zh-tw' ? '未註明發布日期' : lang === 'zh' ? '发布日期未注明' : 'Undated'))}</div>
       <details class="origin-note">
-        <summary>{item.lines ? (lang === 'zh-tw' ? '素材行號' : lang === 'zh' ? '素材行号' : 'Archive lines') : (lang === 'zh-tw' ? '查閱日期' : lang === 'zh' ? '查阅日期' : 'Consultation date')}</summary>
+        <summary>{item.lines ? (lang === 'zh-tw' ? '素材行號' : lang === 'zh' ? '素材行号' : 'Source lines') : (lang === 'zh-tw' ? '查閱日期' : lang === 'zh' ? '查阅日期' : 'Consultation date')}</summary>
         <div class="origin" tabindex={item.lines && item.lines.length>10?0:undefined}>
         {item.lines && (lang === 'zh-tw' ? '素材庫' : lang === 'zh' ? '素材库' : 'Archive')}
         {!item.lines && (lang === 'zh-tw' ? '查閱於 ' : lang === 'zh' ? '查阅于 ' : 'Consulted ') + formatDate(item.consulted,lang)}

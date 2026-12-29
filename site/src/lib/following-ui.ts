@@ -79,7 +79,7 @@ export function startFollowing() {
   let ready = false;
   let visible = 6;
   let changesOnly = false;
-  const failure = () => { summary.textContent = lang === 'zh-tw' ? '無法儲存，請檢查瀏覽器儲存或訂閱檔案。' : lang === 'zh' ? '无法保存，请检查浏览器存储或订阅文件。' : 'Could not save. Check storage or the subscription file.'; };
+  const failure = () => { summary.textContent = lang === 'zh-tw' ? '無法儲存，請檢查瀏覽器儲存或訂閱檔案。' : lang === 'zh' ? '无法保存，请检查浏览器存储或订阅文件。' : 'Could not save your subscriptions. Check browser storage or the file you imported.'; };
   function restore() {
     if (!revision) return;
     const raw = localStorage.getItem(key);
@@ -174,7 +174,7 @@ export function startFollowing() {
     const samples=get('samples');
     samples.replaceChildren();
     preview.hidden=!invalid && !rule && !comparing && !conditions;
-    if (invalid) preview.textContent = lang === 'zh-tw' ? '連結中的組合無效或已撤回。請重新選擇。' : lang === 'zh' ? '链接中的组合无效或已撤回。请重新选择。' : 'This selection is invalid or withdrawn. Choose again.';
+    if (invalid) preview.textContent = lang === 'zh-tw' ? '連結中的組合無效或已撤回。請重新選擇。' : lang === 'zh' ? '链接中的组合无效或已撤回。请重新选择。' : 'This selection is invalid or has been withdrawn. Choose another.';
     else if (!ready) preview.textContent=lang === 'zh-tw' ? '等待核對版本。' : lang === 'zh' ? '等待核对版本。' : 'Waiting for edition verification.';
     else if (comparing && !rule) preview.textContent=tr('请选择 2 至 3 个不同项目。','請選擇 2 至 3 個不同的專案。','Choose two or three distinct projects.');
     else if (conditions && !rule) preview.textContent=tr(
@@ -183,7 +183,7 @@ export function startFollowing() {
       'Choose a purpose, functions, or both a layer and its access status.');
     else if (rule && isProjectRule(rule) && !available(rule))
       preview.textContent=tr('没有符合条件的项目，请调整后再保存。','沒有符合條件的專案，請調整後再儲存。','No matching projects. Adjust the selection to save.');
-    else if (rule && !available(rule)) preview.textContent=lang === 'zh-tw' ? '該組合沒有有效的直接案例，無法儲存。' : lang === 'zh' ? '该组合没有有效的直接案例，无法保存。' : 'No documented matching case. Adjust the selection to save.';
+    else if (rule && !available(rule)) preview.textContent=lang === 'zh-tw' ? '該組合沒有有效的直接案例，無法儲存。' : lang === 'zh' ? '该组合没有有效的直接案例，无法保存。' : 'No documented case matches. Change the selection before saving.';
     else if (rule) {
       const rows=matchingItems(items,[rule]);
       const count=rows.length;
@@ -334,11 +334,11 @@ export function startFollowing() {
     if (invalid || !ready) return;
     const rule=selected();
     if (!rule || !available(rule)) {
-      summary.textContent = lang === 'zh-tw' ? '請選擇追蹤條件。' : lang === 'zh' ? '请选择关注条件。' : 'Choose a follow condition.';
+      summary.textContent = lang === 'zh-tw' ? '請選擇追蹤條件。' : lang === 'zh' ? '请选择关注条件。' : 'Choose what to follow.';
       return;
     }
     if (rules.some((r) => ruleKey(r) === ruleKey(rule))) {
-      summary.textContent = lang === 'zh-tw' ? '已追蹤這個組合。' : lang === 'zh' ? '已关注这个组合。' : 'Already following this selection.';
+      summary.textContent = lang === 'zh-tw' ? '已追蹤這個組合。' : lang === 'zh' ? '已关注这个组合。' : 'You already follow this selection.';
       return;
     }
     if('region' in rule && !rule.placeRole) {

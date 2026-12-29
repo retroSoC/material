@@ -1,1 +1,1 @@
-The team said it used AI agents and an open process kit. Its December 2026 update described readiness for tapeout. It did not report submission to a foundry or the return of chips.
+The team said it used AI agents and an open process design kit. In December 2026 it reported that the design was ready for tapeout. It did not report sending the design to a foundry or receiving chips.

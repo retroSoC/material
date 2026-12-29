@@ -11,7 +11,7 @@ const {lang}=Astro.props as {lang:Language};
 const examples=[
   {available:archive.tapeouts.some(t=>t.id==='tt02' && t.progress?.some(p=>p.stage==='submitted')) &&
     archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:lang === 'zh-tw' ? '投稿與送交製造' : lang === 'zh' ? '投稿与送制' : 'Counting designs',
-    zh:'TT02 的 165 和 164 有何区别？', 'zh-tw':'TT02 的 165 和 164 有何差異？', en:'Why do TT02 counts differ between 165 and 164?'},
+    zh:'TT02 的 165 和 164 有何区别？', 'zh-tw':'TT02 的 165 和 164 有何差異？', en:'Why does TT02 list both 165 and 164?'},
   {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Design tools',
     zh:'哪些案例同时使用 Yosys 和 OpenROAD？', 'zh-tw':'哪些案例同時使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?'},
   {available:profiles.kits.some(k=>k.tools.some(t=>t.id==='openlane')),title:lang === 'zh-tw' ? '製程設定' : lang === 'zh' ? '工艺配置' : 'PDK configurations',
@@ -30,8 +30,8 @@ const examples=[
     <textarea id="ask-query" rows="2" maxlength="240" spellcheck="false" required
       placeholder={lang === 'zh-tw' ? '想了解哪個專案、事件或投片批次？' : lang === 'zh' ? '想了解哪个项目、事件或流片批次？' : 'Ask about a project, event or shuttle…'}></textarea></div>
     <div class="ask-actions">
-      <span>{lang === 'zh-tw' ? '問題僅在此瀏覽器中處理' : lang === 'zh' ? '问题仅在此浏览器中处理' : 'Questions stay in this browser'}</span>
-      <button type="submit" id="ask-submit">{lang === 'zh-tw' ? '查詢答案' : lang === 'zh' ? '查找答案' : 'Find answer'}<Icon name="arrow" size={16}/></button>
+      <span>{lang === 'zh-tw' ? '問題僅在此瀏覽器中處理' : lang === 'zh' ? '问题仅在此浏览器中处理' : 'Your question stays in this browser'}</span>
+      <button type="submit" id="ask-submit">{lang === 'zh-tw' ? '查詢答案' : lang === 'zh' ? '查找答案' : 'Get an answer'}<Icon name="arrow" size={16}/></button>
     </div>
   </form>
   <div class="ask-scroll">
@@ -52,7 +52,7 @@ const examples=[
         <small>{e.title}</small><span>{e[lang]}</span><Icon name="arrow" size={15}/>
       </button>)}
     </div>}
-    <div class="ask-caption">{lang === 'zh-tw' ? '根據已審核的三語檔案和固定規則回答。請核對每項結論的原文。' : lang === 'zh' ? '根据已审核的三语档案和固定规则回答。请核对每项结论的原文。' : 'Answers use rules and reviewed records. Check the sources for each claim.'}</div>
+    <div class="ask-caption">{lang === 'zh-tw' ? '根據已審核的三語檔案和固定規則回答。請核對每項結論的原文。' : lang === 'zh' ? '根据已审核的三语档案和固定规则回答。请核对每项结论的原文。' : 'Answers are based on a set of rules and reviewed records. Follow the citations to check each claim.'}</div>
   </div>
 </section>
 

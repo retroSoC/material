@@ -1,3 +1,3 @@
-VLSI Korea separates two questions. Can open tools produce a manufacturable layout? Will a foundry accept the verification results and associated production risk?
+VLSI Korea asks two separate questions. Can open tools produce a manufacturable layout? Will a foundry accept the verification results and the associated production risk?
 
-The article points to qualification, agreement with silicon measurements and responsibility for failures. Requirements for individual projects depend on the foundry.
+The article discusses tool qualification, how closely predictions match silicon measurements and who takes responsibility for failures. Each foundry sets its own requirements.

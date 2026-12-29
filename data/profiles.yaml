@@ -57,7 +57,7 @@ kits:
     scope:
       zh: "文档列出设计规则、模型和标准单元。可靠性认证尚未完成，禁止商业量产。首次发布月份不能作为文档发布日期。"
       zh-tw: "文件列出設計規則、模型和標準元件。可靠性認證尚未完成，禁止商業量產。首次釋出月份不能作為文件發布日期。"
-      en: "The documentation covers rules, models and standard cells. Qualification is incomplete and commercial mass production is prohibited. The kit launch month does not date the documentation."
+      en: "The documentation lists design rules, models and standard cells. Reliability qualification is incomplete, and commercial mass production is prohibited. The month the kit was released does not tell us when the documentation was published."
     sources: [ics55-docs]
     tools:
       - {id: yosys, source: ecc-ics-toolchain, detail: {zh: "ECC 提供同时安装 Yosys 和 ICS55 的选项，具体设计使用的工具版本仍需另查。", "zh-tw":"ECC 提供同時安裝 Yosys 和 ICS55 的選項，具體設計使用的工具版本仍需另查。", en: "ECC offers a joint Yosys and ICS55 installation. Check each design for its actual tool versions."}}

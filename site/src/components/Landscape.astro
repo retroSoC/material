@@ -28,7 +28,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
     <div>
       <div class="folio">{lang === 'zh-tw' ? '探索 / 專案' : lang === 'zh' ? '探索 / 项目' : 'Explore / Projects'}</div>
       <h1>{lang === 'zh-tw' ? '專案全景' : lang === 'zh' ? '项目全景' : 'Project landscape'}</h1>
-      <p>{lang === 'zh-tw' ? '按同一事件和版本核對使用的工具、製程套件與指令集。' : lang === 'zh' ? '按同一事件和版本核对使用的工具、工艺套件与指令集。' : 'Trace the tools, process kits and ISAs documented for one event and version.'}</p>
+      <p>{lang === 'zh-tw' ? '按同一事件和版本核對使用的工具、製程套件與指令集。' : lang === 'zh' ? '按同一事件和版本核对使用的工具、工艺套件与指令集。' : 'Explore the tools, process design kits and instruction sets used in a specific version of a design.'}</p>
     </div>
     {evidence.cases.length>0 && <div class="land-jump">
       <a href="#technical-links">{lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Technology'}</a>
@@ -42,7 +42,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
   </div>
     <dl class="directory-stats">
       {[[lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Projects',items.length],[lang === 'zh-tw' ? '有事件紀錄' : lang === 'zh' ? '有事件记录' : 'With events',items.filter(i=>i.events.length).length],
-      [lang === 'zh-tw' ? '有版本說明' : lang === 'zh' ? '有版本说明' : 'With disclosures',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
+      [lang === 'zh-tw' ? '有版本說明' : lang === 'zh' ? '有版本说明' : 'With access details',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
   <ProjectCompare {lang} section="landscape"/>
@@ -58,7 +58,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
       </fieldset>
       <div class="land-actions">
         <fieldset class="land-roles">
-          <legend>{lang === 'zh-tw' ? '專案功能 · 同時符合全部所選項' : lang === 'zh' ? '项目功能 · 同时符合全部所选项' : 'Project functions · match all selected'}</legend>
+          <legend>{lang === 'zh-tw' ? '專案功能 · 同時符合全部所選項' : lang === 'zh' ? '项目功能 · 同时符合全部所选项' : 'Functions · match all'}</legend>
           {roleKeys.map(k=><label><input type="checkbox" name="role" value={k}/><span>{roles[k][lang]}</span></label>)}
           <label><input type="checkbox" name="role" value="unclassified"/><span>{lang === 'zh-tw' ? '尚未分類' : lang === 'zh' ? '尚未分类' : 'Unclassified'}</span></label>
         </fieldset>
@@ -67,7 +67,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
             <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={lang === 'zh-tw' ? '搜尋名稱、別名或簡介' : lang === 'zh' ? '搜索名称、别名或简介' : 'Search names, aliases or summaries'} placeholder={lang === 'zh-tw' ? '搜尋專案或別名' : lang === 'zh' ? '搜索项目或别名' : 'Find a project or alias'}/>
           </label>
           <ProjectFilters {lang}/>
-          <label><span class="sr-only">{lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Silicon stage'}</span>
+          <label><span class="sr-only">{lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Chip status'}</span>
             <select name="stage"><option value="">{lang === 'zh-tw' ? '全部驗證階段' : lang === 'zh' ? '全部验证阶段' : 'All stages'}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
               <option value="unknown">{unknown}</option>
@@ -94,8 +94,8 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
       </div>
     </form>
     <section class="land-results" aria-label={lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}>
-      <p class="land-note">{lang==='zh'?'用途仅覆盖已复核项目。技术层与开放状态按同一层匹配，结论限于所引版本。':lang==='zh-tw'?'用途僅列已複核專案。技術層與開放狀態須在同一層相符，結論限於所引版本。':'Purpose covers reviewed projects only. Access must match the selected layer and applies only to the cited version.'} </p>
-      <p class="land-note">{lang === 'zh-tw' ? '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。' : lang === 'zh' ? '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。' : 'A project can span topics. Shared events show co-occurrence. Check the cited evidence before inferring a technical dependency.'}</p>
+      <p class="land-note">{lang==='zh'?'用途仅覆盖已复核项目。技术层与开放状态按同一层匹配，结论限于所引版本。':lang==='zh-tw'?'用途僅列已複核專案。技術層與開放狀態須在同一層相符，結論限於所引版本。':'Only reviewed projects have a listed purpose. Access filters apply to the selected layer of the cited version.'} </p>
+      <p class="land-note">{lang === 'zh-tw' ? '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。' : lang === 'zh' ? '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。' : 'A project can span several topics. Two projects may appear in the same event without one depending on the other. Check the sources for technical links.'}</p>
       <div class="land-grid">
         {items.map(({project:p,events,topics,meta,relations})=>{
           const url=href(lang,'wiki/'+p.id);

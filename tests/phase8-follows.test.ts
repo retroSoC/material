@@ -14,22 +14,28 @@ test('a bilingual reading baseline migrates once without masking corrections or 
   // Use the byte-order-sensitive hash stored by the actual browser, not the sorted catalog digest.
   const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   const rules = parseRules([{ project: 'tiny-tapeout', topic: '' }]);
-  const before = replay(history('.').slice(0, 97));
+  const log = history('.');
+  const before = replay(log.slice(0, 97));
+  // Test the actual language migration separately from subsequent English corrections.
+  const migrated = replay(log.slice(0, 98)).data;
   const old = feedItems(before.data, 'en', hash);
   const previous = advance(undefined, 97, old, rules);
   const id = 'tt01-on-mpw7';
   expect(previous.seen[id]).toBeTruthy();
-  const items = feedItems(archive, 'zh-tw', hash);
+  const items = feedItems(migrated, 'zh-tw', hash);
   const current = advance(previous, 98, items, rules);
   expect(current.updates).toEqual({added:[], corrected:[], withdrawn:[]});
   expect(current.seen[id]).not.toBe(previous.seen[id]);
-  expect(advance(current, 99, feedItems(archive, 'zh', hash), rules).updates.corrected).toEqual([]);
+  expect(advance(current, 99, feedItems(migrated, 'zh', hash), rules).updates.corrected).toEqual([]);
+  const edited = feedItems(archive, 'en', hash);
+  expect(advance(previous, log.length + 1, edited, rules).updates.corrected).toContain(id);
+  expect(advance(current, log.length + 1, edited, rules).updates.corrected).toContain(id);
   const unread = { ...previous, updates: { ...previous.updates, added: [id] } };
   expect(advance(unread, 98, items, rules).updates.added).toEqual([id]);
-  const evidence = structuredClone(archive);
+  const evidence = structuredClone(migrated);
   evidence.sources.find(source => source.id === 'tt01-report')!.published = '2022-09-05';
   expect(advance(previous, 98, feedItems(evidence, 'zh-tw', hash), rules).updates.corrected).toContain(id);
-  const translated = structuredClone(archive);
+  const translated = structuredClone(migrated);
   translated.news.find(report => report.id === id)!.title['zh-tw'] += '（修訂）';
   expect(advance(current, 99, feedItems(translated, 'en', hash), rules).updates.corrected).toContain(id);
   expect(advance(previous, 98, items.filter(item => item.id !== id), rules).updates.withdrawn).toContain(id);

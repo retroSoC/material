@@ -1,3 +1,3 @@
-The archive preserves early packages that used Berkeley SPICE’s directory structure. The maintainers explain that these packages predate the ngspice name.
+The repository preserves early packages that followed Berkeley SPICE’s directory structure. The maintainers explain that these packages predate the name ngspice.
 
-The release log dates ng-spice-rework-4 precisely. The earlier packages lack dates in this archive, leaving the year of the first release unresolved.
+The release log gives an exact date for ng-spice-rework-4. The archive does not date the earlier packages, so the year of the first release remains uncertain.

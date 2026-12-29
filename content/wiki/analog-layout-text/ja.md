@@ -1,0 +1,1 @@
+Jakob RatschenbergerとHarald Pretlは『From Code to Chip』でオープンソースのツールを使った実装方法を解説している。作例ではSKY130のプロセスデザインキットを使ってレイアウトを生成し、Magicで確認できる。

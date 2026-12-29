@@ -10,7 +10,6 @@ import EventDate from './EventDate.astro';
 import '../styles/atlas.css';
 
 const {lang} = Astro.props as {lang: Language};
-const zh = lang !== 'en';
 const items = locate(archive);
 const rows = [...Map.groupBy(items,i=>i.event.id).values()];
 const byEvent=new Map(rows.map(group=>[group[0].event.id,group]));
@@ -48,57 +47,57 @@ const views = [
   {id:'world', box:[0,3,360,148], pins:countries.filter(c=>!c.shape?.europe)},
   {id:'europe', box:[157,24,66,32], pins:europe},
 ];
-const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地区' : 'Countries & regions';
+const key = ({ zh: '国家和地区', 'zh-tw': '國家和地區', en: 'Countries & regions', ja: '国・地域' })[lang];
 ---
 <div class="atlas">
   <header class="page-heading">
-    <div><span class="folio">{lang === 'zh-tw' ? '探索 / 地圖' : lang === 'zh' ? '探索 / 地图' : 'Explore / Atlas'}</span><h1>{lang === 'zh-tw' ? '事件地圖' : lang === 'zh' ? '事件地图' : 'Global atlas'}</h1>
-      <p>{lang === 'zh-tw' ? '依機構所在地、活動會場、製造地或作者所在地查詢事件。' : lang === 'zh' ? '按记录的机构、会场、制造地或作者所在地查找事件。' : 'Explore events by venue, institutional affiliation, fabrication site or author location.'}</p>
+    <div><span class="folio">{({ zh: '探索 / 地图', 'zh-tw': '探索 / 地圖', en: 'Explore / Atlas', ja: '探す / 地図' })[lang]}</span><h1>{({ zh: '事件地图', 'zh-tw': '事件地圖', en: 'Global atlas', ja: '出来事の地図' })[lang]}</h1>
+      <p>{({ zh: '按记录的机构、会场、制造地或作者所在地查找事件。', 'zh-tw': '依機構所在地、活動會場、製造地或作者所在地查詢事件。', en: 'Explore events by venue, institutional affiliation, fabrication site or author location.', ja: '機関の所在地、会場、製造地、著者の所在地から出来事を探せます。' })[lang]}</p>
     </div>
     <div class="browse-actions"><button data-share class="outline interactive" type="button">
-      <Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span>
+      <Icon name="source" size={15}/><span aria-live="polite">{({ zh: '复制链接', 'zh-tw': '複製連結', en: 'Copy link', ja: 'リンクをコピー' })[lang]}</span>
     </button></div>
   </header>
-  <div role="group" class="geo-tabs interactive" aria-label={lang === 'zh-tw' ? '按地點證據瀏覽' : lang === 'zh' ? '按地点证据浏览' : 'Browse events by location'}>
+  <div role="group" class="geo-tabs interactive" aria-label={({ zh: '按地点证据浏览', 'zh-tw': '按地點證據瀏覽', en: 'Browse events by location', ja: '場所の根拠から探す' })[lang]}>
     {geoGroups.map(key=><button type="button" data-geo={key} aria-pressed={key==='located'?'true':'false'} aria-controls="atlas-results">
       <span>{geoLabels[key][lang]}</span>
       <b>{key==='all'?total:directory.filter(r=>r.geo===key).length}</b>
     </button>)}
   </div>
   <div class="atlas-strip">
-  <form class="atlas-filters interactive" aria-label={lang === 'zh-tw' ? '篩選地圖' : lang === 'zh' ? '筛选地图' : 'Filter map'}>
-    <label><span class="sr-only">{lang === 'zh-tw' ? '地點類型' : lang === 'zh' ? '地点类型' : 'Location type'}</span><select name="role">
-      <option value="">{lang === 'zh-tw' ? '全部地點類型' : lang === 'zh' ? '全部地点类型' : 'All location types'}</option>
+  <form class="atlas-filters interactive" aria-label={({ zh: '筛选地图', 'zh-tw': '篩選地圖', en: 'Filter map', ja: '地図を絞り込む' })[lang]}>
+    <label><span class="sr-only">{({ zh: '地点类型', 'zh-tw': '地點類型', en: 'Location type', ja: '場所の種類' })[lang]}</span><select name="role">
+      <option value="">{({ zh: '全部地点类型', 'zh-tw': '全部地點類型', en: 'All location types', ja: 'すべての種類' })[lang]}</option>
       {roles.map(k=><option value={k}>{regionRoles[k][lang]} ({new Set(items.filter(i=>i.point.role===k).map(i=>i.event.id)).size})</option>)}
     </select></label>
-    <label><span class="sr-only">{zh?'起始年份':'Start year'}</span><select name="year">
-      <option value="">{zh?'全部年份':'All years'}</option>
+    <label><span class="sr-only">{({ zh: '起始年份', 'zh-tw': '起始年份', en: 'Start year', ja: '開始年' })[lang]}</span><select name="year">
+      <option value="">{({ zh: '全部年份', 'zh-tw': '全部年份', en: 'All years', ja: 'すべての年' })[lang]}</option>
       {years.map(y=><option value={y}>{y}</option>)}
     </select></label>
-    <label><span class="sr-only">{lang === 'zh-tw' ? '技術主題' : lang === 'zh' ? '技术主题' : 'Topic'}</span><select name="topic">
-      <option value="">{lang === 'zh-tw' ? '全部主題' : lang === 'zh' ? '全部主题' : 'All topics'}</option>
+    <label><span class="sr-only">{({ zh: '技术主题', 'zh-tw': '技術主題', en: 'Topic', ja: '技術分野' })[lang]}</span><select name="topic">
+      <option value="">{({ zh: '全部主题', 'zh-tw': '全部主題', en: 'All topics', ja: 'すべての分野' })[lang]}</option>
       {topics.map(([k,label])=><option value={k}>{label[lang]}</option>)}
     </select></label>
     <label><span class="sr-only">{key}</span><select name="region">
-      <option value="">{lang === 'zh-tw' ? '全部地區' : lang === 'zh' ? '全部地区' : 'All regions'}</option>
+      <option value="">{({ zh: '全部地区', 'zh-tw': '全部地區', en: 'All regions', ja: 'すべての地域' })[lang]}</option>
       {countries.map(c=><option value={c.code}>{c.name}</option>)}
     </select></label>
-    <button type="reset">{zh?'重置':'Reset'}</button>
+    <button type="reset">{({ zh: '重置', 'zh-tw': '重置', en: 'Reset', ja: 'リセット' })[lang]}</button>
   </form>
     <div class="map-coverage" data-missing={JSON.stringify(missing)} aria-live="polite">
       <strong data-coverage-count>{rows.length} / {total}</strong>
-      {lang === 'zh-tw' ? '筆事件已確認地區' : lang === 'zh' ? '个事件有已核实地区' : 'events with a confirmed region'} · <span data-percent>{percentage}</span>
+      {({ zh: '个事件有已核实地区', 'zh-tw': '筆事件已確認地區', en: 'events with a confirmed region', ja: '件の出来事で地域を確認済み' })[lang]} · <span data-percent>{percentage}</span>
     </div>
   </div>
   <p class="geo-explain" hidden data-explain></p>
   <div class="atlas-grid">
-    <section class="atlas-map" aria-label={lang === 'zh-tw' ? '各國事件分布' : lang === 'zh' ? '按国家统计的事件分布' : 'Events by country'}>
+    <section class="atlas-map" aria-label={({ zh: '按国家统计的事件分布', 'zh-tw': '各國事件分布', en: 'Events by country', ja: '国別の件数' })[lang]}>
       <div class="atlas-toolbar">
         <div class="atlas-zoom interactive">
-          <button type="button" data-view="world" aria-pressed="true">{zh?'全球':'World'}</button>
-          {europe.length>0 && <button type="button" data-view="europe" aria-pressed="false">{lang === 'zh-tw' ? '歐洲' : lang === 'zh' ? '欧洲' : 'Europe'}</button>}
+          <button type="button" data-view="world" aria-pressed="true">{({ zh: '全球', 'zh-tw': '全球', en: 'World', ja: '世界' })[lang]}</button>
+          {europe.length>0 && <button type="button" data-view="europe" aria-pressed="false">{({ zh: '欧洲', 'zh-tw': '歐洲', en: 'Europe', ja: 'ヨーロッパ' })[lang]}</button>}
         </div>
-        <a href="#atlas-results" data-map-total>{rows.length} {lang === 'zh-tw' ? '個事件' : lang === 'zh' ? '个事件' : 'events'} ↓</a>
+        <a href="#atlas-results" data-map-total>{rows.length} {({ zh: '个事件', 'zh-tw': '個事件', en: 'events', ja: '件' })[lang]} ↓</a>
       </div>
       <div class="atlas-canvas">
         <svg class="atlas-earth" viewBox="0 3 360 148" preserveAspectRatio="none" aria-hidden="true">
@@ -130,20 +129,20 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
             </button>)}
           {id==='world' && euroCount>0 &&
             <button type="button" class="map-pin map-cluster interactive" data-cluster>
-              {lang === 'zh-tw' ? '歐洲' : lang === 'zh' ? '欧洲' : 'Europe'} <b>{euroCount}</b> ＋
+              {({ zh: '欧洲', 'zh-tw': '歐洲', en: 'Europe', ja: 'ヨーロッパ' })[lang]} <b>{euroCount}</b> ＋
             </button>}
         </div>)}
       </div>
       {inset.length>0 && <div class="atlas-inset" data-inset>
-        <span>{lang === 'zh-tw' ? '其他地區' : lang === 'zh' ? '其他地区' : 'Additional regions'}</span>
+        <span>{({ zh: '其他地区', 'zh-tw': '其他地區', en: 'Additional regions', ja: 'その他の地域' })[lang]}</span>
         {inset.map(c=><button type="button" class="map-pin" data-region={c.code}
           data-label={c.name} aria-pressed="false">{c.name} <b>{c.count}</b></button>)}
       </div>}
       <div class="atlas-key">
-        <span>{lang === 'zh-tw' ? '事件數' : lang === 'zh' ? '事件数' : 'Events'}</span>
-        {[(lang === 'zh-tw' ? '資料不足' : lang === 'zh' ? '数据不足' : 'Insufficient data'),'1','2–3','4+'].map((label,i)=><span><i data-level={i}/>{label}</span>)}
+        <span>{({ zh: '事件数', 'zh-tw': '事件數', en: 'Events', ja: '件数' })[lang]}</span>
+        {[(({ zh: '数据不足', 'zh-tw': '資料不足', en: 'Insufficient data', ja: '資料不足' })[lang]),'1','2–3','4+'].map((label,i)=><span><i data-level={i}/>{label}</span>)}
       </div>
-      <p class="atlas-foot">{lang === 'zh-tw' ? '標記代表國家，顏色只表示本站收錄的事件數。放大歐洲地圖只會改變顯示範圍。' : lang === 'zh' ? '标记指向国家，颜色只表示本站收录量。欧洲放大只改变视野。' : 'Markers show countries. Color indicates how many events the archive covers. Zooming in on Europe changes only the map view.'}
+      <p class="atlas-foot">{({ zh: '标记指向国家，颜色只表示本站收录量。欧洲放大只改变视野。', 'zh-tw': '標記代表國家，顏色只表示本站收錄的事件數。放大歐洲地圖只會改變顯示範圍。', en: 'Markers show countries. Color indicates how many events the archive covers. Zooming in on Europe changes only the map view.', ja: 'マーカーは国を、色はこのサイトの収録件数を示します。ヨーロッパを拡大しても集計は変わりません。' })[lang]}
         <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener noreferrer">Natural Earth ↗</a>
       </p>
     </section>
@@ -156,23 +155,23 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
         </button>)}
       </div>
       <div class="atlas-overview">
-    <a hidden={!unplaced} href={href(lang,'timeline')+'?region=unknown'}>{unplaced} {lang === 'zh-tw' ? '筆事件尚未確認地區' : lang === 'zh' ? '个事件无已核实地区' : 'events without a confirmed region'} ↗</a>
+    <a hidden={!unplaced} href={href(lang,'timeline')+'?region=unknown'}>{unplaced} {({ zh: '个事件无已核实地区', 'zh-tw': '筆事件尚未確認地區', en: 'events without a confirmed region', ja: '件の出来事で地域が未確認' })[lang]} ↗</a>
   </div>
     </section>
   </div>
   <section class="atlas-records" id="atlas-results" tabindex="-1">
     <div class="geo-links interactive">
-      <a data-geo-link="timeline">{lang === 'zh-tw' ? '在時間軸檢視' : lang === 'zh' ? '在时间线查看' : 'Open timeline'} ↗</a>
-      <a data-geo-link="news">{lang === 'zh-tw' ? '相關報導' : lang === 'zh' ? '相关报道' : 'Related news'} ↗</a>
-      <a data-geo-link="wiki">{lang === 'zh-tw' ? '相關百科' : lang === 'zh' ? '相关百科' : 'Related entries'} ↗</a>
-      <a data-geo-follow hidden>{lang === 'zh-tw' ? '預覽地區追蹤' : lang === 'zh' ? '预览地区关注' : 'Preview updates for this region'} ↗</a>
+      <a data-geo-link="timeline">{({ zh: '在时间线查看', 'zh-tw': '在時間軸檢視', en: 'Open timeline', ja: '年表で見る' })[lang]} ↗</a>
+      <a data-geo-link="news">{({ zh: '相关报道', 'zh-tw': '相關報導', en: 'Related news', ja: '関連記事' })[lang]} ↗</a>
+      <a data-geo-link="wiki">{({ zh: '相关百科', 'zh-tw': '相關百科', en: 'Related entries', ja: '関連項目' })[lang]} ↗</a>
+      <a data-geo-follow hidden>{({ zh: '预览地区关注', 'zh-tw': '預覽地區追蹤', en: 'Preview updates for this region', ja: '地域別フォローをプレビュー' })[lang]} ↗</a>
     </div>
     <div class="atlas-subhead">
-      <h2 aria-live="polite" data-results>{lang === 'zh-tw' ? '關聯事件' : lang === 'zh' ? '关联事件' : 'Matching events'} · {rows.length}</h2>
-      <a href={href(lang,'statistics')}>{lang === 'zh-tw' ? '檢視統計' : lang === 'zh' ? '查看统计' : 'Statistics'} ↗</a>
+      <h2 aria-live="polite" data-results>{({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Matching events', ja: '関連する出来事' })[lang]} · {rows.length}</h2>
+      <a href={href(lang,'statistics')}>{({ zh: '查看统计', 'zh-tw': '檢視統計', en: 'Statistics', ja: '統計を見る' })[lang]} ↗</a>
     </div>
-    <p class="atlas-empty" hidden={!!items.length}>{lang === 'zh-tw' ? '資料不足，沒有符合目前條件的事件。' : lang === 'zh' ? '数据不足，当前条件下没有匹配事件。' : 'Insufficient data. No events match these filters.'}
-      <button type="button" class="interactive">{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清除筛选' : 'Clear filters'}</button></p>
+    <p class="atlas-empty" hidden={!!items.length}>{({ zh: '数据不足，当前条件下没有匹配事件。', 'zh-tw': '資料不足，沒有符合目前條件的事件。', en: 'Insufficient data. No events match these filters.', ja: '条件に合う出来事がありません。資料が不足している可能性があります。' })[lang]}
+      <button type="button" class="interactive">{({ zh: '清除筛选', 'zh-tw': '清除篩選', en: 'Clear filters', ja: '絞り込みを解除' })[lang]}</button></p>
     <ul>
       {directory.map(({event,row,geo})=>{
         const evidence=row.length?[...new Set(row.flatMap(i=>i.place.sources))]:
@@ -191,7 +190,7 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
             {additional.map(id=><a class="note-source" href={source(id).url} target="_blank" rel="noopener noreferrer"
               title={source(id).name[lang]}> {source(id).name[lang]} ↗</a>)}
           </p>}
-          <a class="geo-correct" href={href(lang,'events/'+event.id)+'#correction'}>{lang === 'zh-tw' ? '補充或更正地點' : lang === 'zh' ? '补充或纠正地点' : 'Suggest a location correction'} ↗</a>
+          <a class="geo-correct" href={href(lang,'events/'+event.id)+'#correction'}>{({ zh: '补充或纠正地点', 'zh-tw': '補充或更正地點', en: 'Suggest a location correction', ja: '場所の情報を追加・訂正' })[lang]} ↗</a>
         </div>
         <div class="atlas-evidence">{evidence.map(id=><a
           data-evidence-for={row.flatMap(({place},idx)=>place.sources.includes(id)?[idx]:[]).join(',')} href={source(id).url} target="_blank" rel="noopener noreferrer" title={source(id).name[lang]}>
@@ -200,10 +199,10 @@ const key = lang === 'zh-tw' ? '國家和地區' : lang === 'zh' ? '国家和地
     </ul>
   </section>
   <details class="atlas-method">
-    <summary>{lang === 'zh-tw' ? '資料來源與解讀' : lang === 'zh' ? '数据来源与解读' : 'Sources and interpretation'}</summary>
-    <p>{lang === 'zh-tw' ? '用事件網址末尾的 ID 提問，例如「地點 spasics-launch」、「機構 basilisk-release」或「計畫會場 openroad-vlsid」。' : lang === 'zh' ? '用事件网址末尾的 ID 提问，例如“地点 spasics-launch”、“机构 basilisk-release”或“计划会场 openroad-vlsid”。' : 'Use the ID at the end of an event URL. Try “Locations for spasics-launch”, “Institution basilisk-release” or “Planned venue openroad-vlsid”.'}</p>
-    <p>{lang === 'zh-tw' ? '按起始年和主題統計有地區依據的事件。選擇地點類型可篩選地圖標記，選擇國家可篩選下方清單。跨國合作在每個相關國家各計一次，全球與歐洲的統計各自排除重複事件。預告中的預定會場不計入已舉辦活動。機構所在地不代表製造地。沒有紀錄的地區只表示資料不足，不能據此判斷當地產業規模或活躍度。' : lang === 'zh' ? '按起始年和主题统计有地区依据的事件。地点类型筛选标记，国家筛选下方列表。跨国合作在每个相关国家各计一次，全球和欧洲汇总各按事件去重。预告中的计划会场不计入已举办活动。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。' : 'Filter events by start year and topic. Location type filters the map markers. Selecting a country filters the list below. An event counts once per country and once in each applicable total (world or Europe). Announced venues are excluded until the event is confirmed. An institution’s address does not tell us where a chip was fabricated. Gaps in coverage tell us little about the size or activity of the local industry.'}</p>
-    <p>{lang === 'zh-tw' ? '原始素材另有按大洲編寫的定性觀察，未折算為事件數或地圖色階。' : lang === 'zh' ? '原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。' : 'The regional notes describe trends by continent. They do not affect the counts or map colors.'}
-      <a href="https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md#L183-L199">{lang === 'zh-tw' ? '查閱原始說明' : lang === 'zh' ? '查阅原始说明' : 'Read the original notes'} ↗</a></p>
+    <summary>{({ zh: '数据来源与解读', 'zh-tw': '資料來源與解讀', en: 'Sources and interpretation', ja: '出典と地図の見方' })[lang]}</summary>
+    <p>{({ zh: '用事件网址末尾的 ID 提问，例如“地点 spasics-launch”、“机构 basilisk-release”或“计划会场 openroad-vlsid”。', 'zh-tw': '用事件網址末尾的 ID 提問，例如「地點 spasics-launch」、「機構 basilisk-release」或「計畫會場 openroad-vlsid」。', en: 'Use the ID at the end of an event URL. Try “Locations for spasics-launch”, “Institution basilisk-release” or “Planned venue openroad-vlsid”.', ja: '各ページの URL 末尾にある出来事の ID を使って質問できます。例「spasics-launch の場所」「basilisk-release の機関」「openroad-vlsid の予定会場」。' })[lang]}</p>
+    <p>{({ zh: '按起始年和主题统计有地区依据的事件。地点类型筛选标记，国家筛选下方列表。跨国合作在每个相关国家各计一次，全球和欧洲汇总各按事件去重。预告中的计划会场不计入已举办活动。机构所在地不代表制造地。没有记录的地区只表示资料不足，不能据此判断当地产业规模或活跃度。', 'zh-tw': '按起始年和主題統計有地區依據的事件。選擇地點類型可篩選地圖標記，選擇國家可篩選下方清單。跨國合作在每個相關國家各計一次，全球與歐洲的統計各自排除重複事件。預告中的預定會場不計入已舉辦活動。機構所在地不代表製造地。沒有紀錄的地區只表示資料不足，不能據此判斷當地產業規模或活躍度。', en: 'Filter events by start year and topic. Location type filters the map markers. Selecting a country filters the list below. An event counts once per country and once in each applicable total (world or Europe). Announced venues are excluded until the event is confirmed. An institution’s address does not tell us where a chip was fabricated. Gaps in coverage tell us little about the size or activity of the local industry.', ja: '地域を裏付ける資料がある出来事を、開始年と分野ごとに集計しています。場所の種類を選ぶと地図のマーカーが、国を選ぶと下の一覧が絞り込まれます。国際共同プロジェクトは関係する国ごとに1件と数え、世界とヨーロッパの合計ではそれぞれ重複を除きます。会場の予告だけでは開催済みとみなしません。機関の所在地と製造地は異なることがあります。記録がない地域では資料が不足しており、現地の産業規模や活動状況は判断できません。' })[lang]}</p>
+    <p>{({ zh: '原始素材另有按大洲编写的定性观察，未折算为事件数或地图色阶。', 'zh-tw': '原始素材另有按大洲編寫的定性觀察，未折算為事件數或地圖色階。', en: 'The regional notes describe trends by continent. They do not affect the counts or map colors.', ja: '元の資料には大陸別の考察もありますが、地図の件数や色分けには反映していません。' })[lang]}
+      <a href="https://github.com/retroSoC/material/blob/b68c07ee6dde988c7bd29c81e10c86cc0c44afa0/info.md#L183-L199">{({ zh: '查阅原始说明', 'zh-tw': '查閱原始說明', en: 'Read the original notes', ja: '元の解説を読む' })[lang]} ↗</a></p>
   </details>
 </div>

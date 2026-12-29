@@ -1,17 +1,18 @@
 {
   "batch": "analog-layout-and-testing",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "3ca31dee8c8e36ec4ff9df8df85c43fbdcd1c78525689fa697a014780b536bb8",
     "zh": "08aad756c192f350726c6325b5fab320829d5be133cd60f163ec4906a2f9f8b5",
     "en": "819f06fb5b531ceee4258c21c7281b2c698455e8ee627e1fc019d5c80a301b28",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "5360c3676ffb2ca162197c616056d8b8f6aca974f4f0375b1e54241b2eee2bd4"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "5360c3676ffb2ca162197c616056d8b8f6aca974f4f0375b1e54241b2eee2bd4",
+    "ja": "4c8dba961997d7af30383fa687e8b5e496240daf2063e221baa5086e5e774ca3"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:27.112Z",
+  "reviewedAt": "2026-12-29T08:38:04.171Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -379,5 +381,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，analog-layout-and-testing 校样 af327b5e8c33，界面 508377640b39。核对本批次 10 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 59 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch. Proof 8323ac9db044, UI eac44ecda7f5. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and prior text unchanged. Retained v105 source and identity checks for 59 sources."
 }

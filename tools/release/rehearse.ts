@@ -103,7 +103,7 @@ try {
           expected.records,
         );
         assert.equal(manifest.records.includes('ihp-news'), revision === active);
-        assert.equal(manifest.format, 'trilingual');
+        assert.equal(manifest.format, 'quadrilingual');
         assert.deepEqual(manifest.languages, languages);
         for (const lang of languages) {
           const home = url + lang + '/';

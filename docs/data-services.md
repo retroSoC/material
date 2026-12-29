@@ -1,14 +1,14 @@
 # 订阅、搜索与数据下载 · Feeds, search and downloads
 
-进入 `zh/resources/`、`zh-tw/resources/` 或 `en/resources/`，选择全站、项目、地区或技术分类。复制订阅地址，或直接下载带来源的三语数据。编辑预览显示待审内容的范围和数量。只有公开构建才提供下载和订阅地址。
+进入 `zh/resources/`、`zh-tw/resources/`、`en/resources/` 或 `ja/resources/`，选择全站、项目、地区或技术分类。复制订阅地址，或直接下载带来源的四语数据。编辑预览显示待审内容的范围和数量。只有公开构建才提供下载和订阅地址。
 
-Choose a feed in `zh/resources/`, `zh-tw/resources/` or `en/resources/`. Downloads include all three languages. The editorial preview shows draft counts. Feed links and downloads become available in published builds.
+Choose a feed in `zh/resources/`, `zh-tw/resources/`, `en/resources/` or `ja/resources/`. Downloads include all four languages. The editorial preview shows draft counts. Feed links and downloads become available in published builds.
 
 ## 地址 · Paths
 
-以站点根路径为起点，例如 `/material/`。`{lang}` 取 `zh`、`zh-tw` 或 `en`，订阅与站点地图的语言标签依次为 `zh-Hans`、`zh-Hant-TW` 和 `en`。原有简中和英文地址继续有效。
+以站点根路径为起点，例如 `/material/`。`{lang}` 取 `zh`、`zh-tw`、`en` 或 `ja`，订阅与站点地图的语言标签依次为 `zh-Hans`、`zh-Hant-TW`、`en` 和 `ja`。原有简中和英文地址继续有效。
 
-Resolve these paths against the project base, for example `/material/`. Use `zh`, `zh-tw` or `en` in URLs. Feeds and sitemaps identify these languages as `zh-Hans`, `zh-Hant-TW` and `en`. Append `feed.xml` (RSS 2.0), `atom.xml` (Atom) or `feed.json` (JSON Feed 1.1) to each feed directory.
+Resolve these paths against the project base, for example `/material/`. Use `zh`, `zh-tw`, `en` or `ja` in URLs. Feeds and sitemaps identify these languages as `zh-Hans`, `zh-Hant-TW`, `en` and `ja`. Append `feed.xml` (RSS 2.0), `atom.xml` (Atom) or `feed.json` (JSON Feed 1.1) to each feed directory.
 
 | 内容 / Coverage | 路径 / Path |
 | --- | --- |
@@ -18,7 +18,7 @@ Resolve these paths against the project base, for example `/material/`. Use `zh`
 | 地区 / Region | `{lang}/feeds/region/{code}/` |
 | 站点地图 / Sitemaps | `sitemap.xml`, `{lang}/sitemap.xml` |
 | 发布清单 / Manifest | `manifest.json` |
-| 三语档案 / Trilingual archive | `api/v1/archive.json` |
+| 四语档案 / Four-language archive | `api/v1/archive.json` |
 | 分组记录 / Datasets | `api/v1/{entities,projects,events,news,sources,metrics,tapeouts,geography}.json` |
 | 批量下载 / Bulk downloads | `api/v1/{entities,events}.csv`, `api/v1/{entities,events}.jsonl` |
 | [版本清单与静态查询 / Versioned datasets](dataset.md) | `api/v1/editions.json`, `api/v1/records/{group}/{id}.json` |
@@ -34,12 +34,12 @@ Resolve these paths against the project base, for example `/material/`. Use `zh`
 - CSV 使用带 BOM 的 UTF-8，字段内的引号会转义。可能触发表格公式的值会添加单引号前缀。完整嵌套字段请使用 JSONL 或 JSON。
 - CSV uses UTF-8 with a BOM, doubles embedded quotes and prefixes possible formulas with an apostrophe. Use JSONL or JSON for lossless nested records.
 
-三语版在原有 CSV 表尾追加两列，实体与事件共用以下表头。旧客户端应按列名取值，移除固定列数限制。JSONL 沿用同组 JSON 的记录结构。本地化文本、百科正文和记录的页面地址均使用 `zh`、`zh-tw`、`en` 作键。详见[迁移和旧缓存处理](dataset.md)。
+四语版在原有 CSV 表尾追加两列，实体与事件共用以下表头。旧客户端应按列名取值，移除固定列数限制。JSONL 沿用同组 JSON 的记录结构。本地化文本、百科正文和记录的页面地址均使用 `zh`、`zh-tw`、`en`、`ja` 作键。详见[迁移和旧缓存处理](dataset.md)。
 
-The last two columns add the Traditional Chinese title and summary. Read headers by name and remove fixed-width assumptions. JSONL items match the corresponding JSON group. The [migration guide](dataset.md) explains when to replace cached data.
+The last two columns add the Japanese title and summary. Read headers by name and remove fixed-width assumptions. JSONL items match the corresponding JSON group. The [migration guide](dataset.md) explains when to replace cached data.
 
 ```csv
-"id","kind","zh","en","summary_zh","summary_en","on","end","entity","source_ids","source_urls","revision","updated_at","zh-tw","summary_zh-tw"
+"id","kind","zh","en","summary_zh","summary_en","on","end","entity","source_ids","source_urls","revision","updated_at","zh-tw","summary_zh-tw","ja","summary_ja"
 ```
 
 ## 验证 · Verification

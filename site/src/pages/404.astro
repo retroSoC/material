@@ -8,6 +8,7 @@ import '../styles/fallback.css';
 const messages = {
   zh: { title: '页面未找到', heading: '找不到这个页面', body: '链接可能已变更，或相关内容暂时无法访问。', home: '返回简体中文首页' },
   'zh-tw': { title: '找不到頁面', heading: '找不到這個頁面', body: '連結可能已變更，或暫時無法存取相關內容。', home: '返回繁體中文首頁' },
+  ja: { title: 'ページが見つかりません', heading: 'ページが見つかりません', body: 'リンク先が変更されたか、一時的にアクセスできない可能性があります。', home: '日本語のホームへ' },
   en: { title: 'Page not found', heading: 'Page not found', body: 'The link may have changed, or the entry may be unavailable.', home: 'English home' },
 };
 const titles = Object.fromEntries(languages.map(locale => [locale, messages[locale].title]));
@@ -23,7 +24,7 @@ const titles = Object.fromEntries(languages.map(locale => [locale, messages[loca
     <script is:inline define:vars={{ base, languageTags, titles }}>
       const prefix = base + '/';
       const route = location.pathname.startsWith(prefix) ? location.pathname.slice(prefix.length).split('/')[0] : '';
-      const locale = route === 'en' || route === 'zh-tw' ? route : 'zh';
+      const locale = route === 'en' || route === 'zh-tw' || route === 'ja' ? route : 'zh';
       document.documentElement.lang = languageTags[locale];
       document.documentElement.dataset.locale = locale;
       document.title = titles[locale] + ' · Open Silicon';

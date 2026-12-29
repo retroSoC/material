@@ -22,11 +22,11 @@ export function eventRegions(event: Milestone, index: PlaceIndex) {
 }
 
 export const geoLabels = {
-  all:{zh:'全部事件', 'zh-tw':'全部事件',en:'All events'},
-  located:{zh:'已定位', 'zh-tw':'已定位',en:'Located'},
-  online:{zh:'线上活动', 'zh-tw':'線上活動',en:'Online'},
-  planned:{zh:'仅计划会场', 'zh-tw':'僅有預定會場',en:'Planned only'},
-  insufficient:{zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence'},
+  all:{zh:'全部事件', 'zh-tw':'全部事件',en:'All events', ja: 'すべての出来事'},
+  located:{zh:'已定位', 'zh-tw':'已定位',en:'Located', ja: '場所を確認済み'},
+  online:{zh:'线上活动', 'zh-tw':'線上活動',en:'Online', ja: 'オンライン開催'},
+  planned:{zh:'仅计划会场', 'zh-tw':'僅有預定會場',en:'Planned only', ja: '予定会場のみ'},
+  insufficient:{zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence', ja: '根拠不足'},
 } as const;
 export type GeoGroup = Exclude<keyof typeof geoLabels,'all'>;
 export const geoGroups=Object.keys(geoLabels) as (keyof typeof geoLabels)[];

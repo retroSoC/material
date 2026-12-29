@@ -15,11 +15,11 @@ const paths=trails(archive.events,lang).map(path=>({
 const number=(value:number)=>String(value).padStart(2,'0');
 ---
 {paths.length>0&&<div class="paths">
-  <h2><span>{lang === 'zh-tw' ? '時間軸' : lang === 'zh' ? '时间线' : 'Timeline'}　/　</span>{lang === 'zh-tw' ? '歷史導讀' : lang === 'zh' ? '历史导读' : 'History guides'}</h2>
+  <h2><span>{({ zh: '时间线', 'zh-tw': '時間軸', en: 'Timeline', ja: '年表' })[lang]}　/　</span>{({ zh: '历史导读', 'zh-tw': '歷史導讀', en: 'History guides', ja: '歴史ガイド' })[lang]}</h2>
   {paths.map(path=><details data-trail={path.id}>
-    <summary id={'guide-'+path.id} data-close={lang === 'zh-tw' ? '全部導讀' : lang === 'zh' ? '全部导读' : 'All guides'}>{path.title}</summary>
-    <p class="guide-intro">{zh?(lang === 'zh-tw' ? '沿著 ' : '沿着 ')+path.stops.length+(lang === 'zh-tw' ? ' 個節點閱讀事件和出處。' : ' 个节点阅读事件和出处。'):'Explore '+path.stops.length+' events and their sources.'}
-      {path.id==='origins' && (lang === 'zh-tw' ? '1999 年兩項紀錄的日期精度不同，無法確定先後。' : lang === 'zh' ? '1999 年两项记录的日期精度不同，无法确定先后。' : ' The two records for 1999 do not establish which came first.')}
+    <summary id={'guide-'+path.id} data-close={({ zh: '全部导读', 'zh-tw': '全部導讀', en: 'All guides', ja: 'ガイド一覧' })[lang]}>{path.title}</summary>
+    <p class="guide-intro">{lang === 'ja' ? path.stops.length+'件の出来事を出典とともにたどります。' : zh?(lang === 'zh-tw' ? '沿著 ' : '沿着 ')+path.stops.length+(lang === 'zh-tw' ? ' 個節點閱讀事件和出處。' : ' 个节点阅读事件和出处。'):'Explore '+path.stops.length+' events and their sources.'}
+      {path.id==='origins' && (({ zh: '1999 年两项记录的日期精度不同，无法确定先后。', 'zh-tw': '1999 年兩項紀錄的日期精度不同，無法確定先後。', en: ' The two records for 1999 do not establish which came first.', ja: ' 1999年の2件は記録された日付の精度が異なるため、前後関係は不明です。' })[lang])}
     </p>
     <div class="guide-layout">
       <div>
@@ -31,7 +31,7 @@ const number=(value:number)=>String(value).padStart(2,'0');
         <ol>{path.stops.map((event,i)=>
           <li>
             <a class="jump folio" href={href(lang,'timeline')+'?trail='+path.id+'#year-'+event.on.slice(0,4)}
-              aria-label={(zh?'跳至 ':'Jump to ')+event.on.slice(0,4)}>{number(i+1)}　 /　 <time datetime={event.on}>{event.on}</time></a>
+              aria-label={(({ zh: '跳至 ', 'zh-tw': '跳至 ', en: 'Jump to ', ja: '移動先：' })[lang])+event.on.slice(0,4)}>{number(i+1)}　 /　 <time datetime={event.on}>{event.on}</time></a>
             <a data-stop={path.id} id={'entry-stop-'+path.id+'-'+event.id} href={href(lang,'events/'+event.id)}>
               <strong>{event.title[lang]}</strong><span>{event.summary[lang]}</span>
             </a>
@@ -44,10 +44,10 @@ const number=(value:number)=>String(value).padStart(2,'0');
       <aside>
         {path.project && <a class="guide-cover" href={href(lang,'wiki/'+path.project.id)}>
           <img src={cover} width="768" height="512" loading="lazy" alt=""/>
-          <small>{lang === 'zh-tw' ? 'AI 概念圖' : lang === 'zh' ? 'AI 概念图' : 'AI illustration'}</small>
-          <span class="folio">{lang === 'zh-tw' ? '精選檔案' : lang === 'zh' ? '精选档案' : 'Featured archive'}</span>{path.project.name[lang]}
+          <small>{({ zh: 'AI 概念图', 'zh-tw': 'AI 概念圖', en: 'AI illustration', ja: 'AI によるイメージ図' })[lang]}</small>
+          <span class="folio">{({ zh: '精选档案', 'zh-tw': '精選檔案', en: 'Featured archive', ja: '注目のプロジェクト' })[lang]}</span>{path.project.name[lang]}
         </a>}
-        <h3>{lang === 'zh-tw' ? '閱讀路徑' : lang === 'zh' ? '阅读路径' : 'Chapters'}</h3>
+        <h3>{({ zh: '阅读路径', 'zh-tw': '閱讀路徑', en: 'Chapters', ja: '読み進め方' })[lang]}</h3>
         {path.stops.map((event,i)=>
           <a class="chapter" href={'#entry-stop-'+path.id+'-'+event.id}>
             <span>{number(i+1)}</span>{event.title[lang]}<Icon name="arrow" size={16}/>
@@ -55,7 +55,7 @@ const number=(value:number)=>String(value).padStart(2,'0');
       </aside>
     </div>
     {path.id==='origins'&&paths.some(p=>p.id==='china')&&
-      <a class="next-guide" href={href(lang,'timeline')+'?trail=china#guide-china'}>{lang === 'zh-tw' ? '繼續閱讀國內路徑' : lang === 'zh' ? '继续阅读国内路径' : 'Explore chip design in China'} →</a>}
+      <a class="next-guide" href={href(lang,'timeline')+'?trail=china#guide-china'}>{({ zh: '继续阅读国内路径', 'zh-tw': '繼續閱讀國內路徑', en: 'Explore chip design in China', ja: '中国の取り組みを読む' })[lang]} →</a>}
   </details>)}
 </div>}
 <style>

@@ -4,7 +4,7 @@
 
 Query a verified public edition locally. The CLI and MCP share a multilingual index and use approved fields for answers. No model, network listener or account is required.
 
-三语版的语言参数接受 `zh`、`zh-tw` 和 `en`。例如可运行 `pnpm knowledge ask zh-tw "TT01 有多少件投稿？"`。旧双语快照只接受原有两种语言。参见[三语数据规范](dataset.md)。
+四语版的语言参数接受 `zh`、`zh-tw`、`en` 和 `ja`。例如 `pnpm knowledge ask ja "TT02 の 165 件と 164 件の違いは何ですか？"`。双语和三语快照仅接受已签核的语言，详见[数据迁移](dataset.md)。日文提问沿用原有证据限制，回答语言独立于浏览语言。
 
 ## 快速使用 · Quick start
 

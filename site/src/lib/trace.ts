@@ -15,7 +15,6 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
   if (revision>1 && (delta?.revision!==revision || delta.from!==revision-1)) throw Error('Wrong change window');
   const rows=new Map<string,Row>();
   const refs=new Set<string>();
-  const zh=lang !== 'en';
   const index=evidenceIndex(data,revision);
   function stamp(id:string) {
     const batch=data.versions[id];
@@ -31,7 +30,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
     const sources='sources' in item ? item.sources : 'source' in item ? [item.source] : [id];
     const label='title' in item ? item.title[lang] : 'name' in item ?
       (typeof item.name==='string'?item.name:item.name[lang]) :
-      (lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submitted projects · ')+item.value;
+      (({ zh: '投稿项目 · ', 'zh-tw': '投稿專案 · ', en: 'Submitted projects · ', ja: '応募件数 · ' })[lang])+item.value;
     const row:Row={id,group,label,batch:stamp(id),dates:[],versions:[],notes:[],sources};
     rows.set(id,row);
     for (const ref of sources) refs.add(ref);
@@ -41,8 +40,8 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
       for (const link of item.technologyLinks??[]) {
         const target=data.entities.find(e=>e.id===link.target);
         if (!target) throw Error('Unavailable target');
-        const verb=link.relation==='implements-isa'?(lang === 'zh-tw' ? '實作' : lang === 'zh' ? '实现' : 'Implements'):
-          link.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件' : lang === 'zh' ? '使用工艺套件' : 'Uses PDK'):(zh?'使用工具':'Uses tool');
+        const verb=link.relation==='implements-isa'?(({ zh: '实现', 'zh-tw': '實作', en: 'Implements', ja: '実装' })[lang]):
+          link.relation==='uses-pdk'?(({ zh: '使用工艺套件', 'zh-tw': '使用製程套件', en: 'Uses PDK', ja: '使用した PDK' })[lang]):(({ zh: '使用工具', 'zh-tw': '使用工具', en: 'Uses tool', ja: '使用したツール' })[lang]);
         row.notes.push(verb+' '+target.name[lang]+' · '+link.version+' · '+link.source);
       }
       for (const link of item.placeLinks??[]) add(link.place);
@@ -57,8 +56,8 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
         if (repository) {
           const code=repository.name+' @ '+repository.revision;
           row.versions.push(code);
-          row.notes.push((lang === 'zh-tw' ? '儲存庫快照 · ' : lang === 'zh' ? '仓库快照 · ' : 'Repository snapshot · ')+code+' · '+repository.source);
-          if(silicon) row.notes.push((lang === 'zh-tw' ? '獨立的晶片製作進度紀錄 · ' : lang === 'zh' ? '独立的硅进度记录 · ' : 'Chip status tracked separately · ')+version+' · '+silicon.source);
+          row.notes.push((({ zh: '仓库快照 · ', 'zh-tw': '儲存庫快照 · ', en: 'Repository snapshot · ', ja: 'リポジトリのスナップショット · ' })[lang])+code+' · '+repository.source);
+          if(silicon) row.notes.push((({ zh: '独立的硅进度记录 · ', 'zh-tw': '獨立的晶片製作進度紀錄 · ', en: 'Chip status tracked separately · ', ja: 'チップの進捗は別途確認 · ' })[lang])+version+' · '+silicon.source);
         }
       }
       for (const c of index.cases) if (c.event.entity===id || c.edges.some(edge=>edge.target===id)) add(c.event.id);
@@ -66,7 +65,7 @@ export function trace(data: Published, ids: string[], lang: Language, delta?: De
       const run=index.runs.get(id)!;
       if (item.process) row.versions.push(item.process);
       if (item.call) row.dates.push(item.call.opens+' – '+item.call.deadline);
-      for (const step of item.progress??[]) row.dates.push((zh?'截至 ':'By ')+step.asOf+' · '+step.note[lang]+' · '+step.source);
+      for (const step of item.progress??[]) row.dates.push((({ zh: '截至 ', 'zh-tw': '截至 ', en: 'By ', ja: '確認時点：' })[lang])+step.asOf+' · '+step.note[lang]+' · '+step.source);
       if (run.metric) add(run.metric.id);
       for (const e of run.events) add(e.id);
     }

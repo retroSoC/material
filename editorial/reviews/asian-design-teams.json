@@ -1,17 +1,18 @@
 {
   "batch": "asian-design-teams",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "25804a1c086179bbe7c70fb049c8aceffa5af7ce82fe53c44172699dbbbe1af3",
     "zh": "468bee24a372fe63f92cbd3137ca2487b7e0be13df99f85dafd0edc03ca30d02",
     "en": "a8044b3fe06742be0b2754e0fb4fbf282af9fb80223fe3e1c18a0523488535d7",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "c3d99f14012488c87a93fc0c2e2c5859a0e416e206980985924b9b6b512d75c1"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "c3d99f14012488c87a93fc0c2e2c5859a0e416e206980985924b9b6b512d75c1",
+    "ja": "5e740ab7a2a3657c999a63f0069ede24789f0f2036798a973a5c67ac1ac1ef71"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.483Z",
+  "reviewedAt": "2026-12-29T08:37:26.349Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -313,5 +315,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，asian-design-teams 校样 c3a6f6333211，界面 508377640b39。核对本批次 7 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 48 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for asian-design-teams. Proof 03e94c66c9d1, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 48 sources."
 }

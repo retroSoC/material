@@ -86,7 +86,7 @@ export function reviewPlan(stats: Change[]) {
     steps.push('Use pnpm validate for early feedback.');
   }
   if (totals.has('preview') || totals.has('paired intake')) {
-    steps.push('Check zh and en at desktop and mobile sizes. Report visual evidence separately.');
+    steps.push('Check zh, zh-tw, en and ja at desktop and mobile sizes. Report visual evidence separately.');
   }
   if (stats.length) steps.push('Run pnpm check before delivery. Verify the hosted preview separately.');
   return { totals, steps };

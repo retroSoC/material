@@ -10,7 +10,7 @@ import '../styles/insights.css';
 
 const { lang, id } = Astro.props as {lang:Language; id?:string};
 const zh = lang !== 'en';
-const labels = zh ? {week:(lang === 'zh-tw' ? '周選' : '周选'),month:(lang === 'zh-tw' ? '月度專題' : '月度专题'),year:(lang === 'zh-tw' ? '年度回顧' : '年度回顾')} :
+const labels = lang === 'ja' ? {week:'今週のおすすめ',month:'今月の特集',year:'年間の振り返り'} : zh ? {week:(lang === 'zh-tw' ? '周選' : '周选'),month:(lang === 'zh-tw' ? '月度專題' : '月度专题'),year:(lang === 'zh-tw' ? '年度回顧' : '年度回顾')} :
   {week:'Weekly picks',month:'Monthly feature',year:'Year in review'};
 const current = insights.find((a) => a.id === id);
 const lead = current ?? insights[0];
@@ -18,36 +18,36 @@ const path = (row:Issue) => href(lang, 'insights/' + row.id);
 const figures = stats(archive, lead);
 const number = (n:number) => String(n).padStart(2,'0');
 const ordered = [...insights].sort((a,b) => b.until.localeCompare(a.until));
-const version = published ? 'v' + publicRevision : lang === 'zh-tw' ? '待審預覽' : lang === 'zh' ? '待审预览' : 'Draft preview';
+const version = published ? 'v' + publicRevision : ({ zh: '待审预览', 'zh-tw': '待審預覽', en: 'Draft preview', ja: '確認前のプレビュー' })[lang];
 ---
 <div class="insight">
   <header class="insight-nav">
-    {current ? <a href={href(lang,'insights')}>← {lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'All insights'}</a> :
-      <div><div class="folio">{lang === 'zh-tw' ? '編輯精選' : lang === 'zh' ? '编辑精选' : 'INSIGHTS'} / {number(insights.length)}</div><h1>{lang === 'zh-tw' ? '專題與精選' : lang === 'zh' ? '专题与精选' : 'Insights'}</h1></div>}
-    {current ? <span>Open Silicon / {version}</span> : <a class="insight-feed" href={href(lang,'resources')}>{lang === 'zh-tw' ? '訂閱新聞' : lang === 'zh' ? '订阅新闻' : 'News feeds'}　↗</a>}
+    {current ? <a href={href(lang,'insights')}>← {({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'All insights', ja: '特集・おすすめ' })[lang]}</a> :
+      <div><div class="folio">{({ zh: '编辑精选', 'zh-tw': '編輯精選', en: 'INSIGHTS', ja: '編集部のおすすめ' })[lang]} / {number(insights.length)}</div><h1>{({ zh: '专题与精选', 'zh-tw': '專題與精選', en: 'Insights', ja: '特集・おすすめ' })[lang]}</h1></div>}
+    {current ? <span>Open Silicon / {version}</span> : <a class="insight-feed" href={href(lang,'resources')}>{({ zh: '订阅新闻', 'zh-tw': '訂閱新聞', en: 'News feeds', ja: 'ニュースを購読' })[lang]}　↗</a>}
   </header>
   <div class="insight-hero">
     <div>
-      <div class="issue-meta">{labels[lead.period]} <span> / </span> {zh?'截至':'Through'} {lead.until}</div>
+      <div class="issue-meta">{labels[lead.period]} <span> / </span> {({ zh: '截至', 'zh-tw': '截至', en: 'Through', ja: '収録期限' })[lang]} {lead.until}</div>
       {current ? <h1>{lead.title[lang]}</h1> : <h2><a href={path(lead)}>{lead.title[lang]}</a></h2>}
       <p>{lead.intro[lang]}</p>
-      {!current && <a class="issue-cta" data-issue={lead.id} href={path(lead)}>{lang === 'zh-tw' ? '閱讀專題' : lang === 'zh' ? '阅读专题' : 'Read the feature'} →</a>}
+      {!current && <a class="issue-cta" data-issue={lead.id} href={path(lead)}>{({ zh: '阅读专题', 'zh-tw': '閱讀專題', en: 'Read the feature', ja: '特集を読む' })[lang]} →</a>}
     </div>
     <Wafer {lang}/>
   </div>
   {current ? <>
     <div class="issue-layout">
-      <aside><h2>{lang === 'zh-tw' ? '本篇目錄' : lang === 'zh' ? '本篇目录' : 'In this issue'}</h2>
+      <aside><h2>{({ zh: '本篇目录', 'zh-tw': '本篇目錄', en: 'In this issue', ja: '目次' })[lang]}</h2>
         {current.sections.map((part,i)=><a href={'#case-'+part.event}><span>{number(i+1)}</span>{part.heading[lang]}</a>)}
     <section class="issue-scope" data-insight-stats>
       <div>
-        <h2>{lang === 'zh-tw' ? '統計範圍' : lang === 'zh' ? '统计范围' : 'Coverage'} · {figures.range.since} — {figures.range.until}</h2>
-        <p>{lang === 'zh-tw' ? '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。' : lang === 'zh' ? '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。' : 'Events count by start date and reports by original publication date. Totals include only dates that fall entirely within this period. Earlier examples are marked as background.'}</p>
-        <small>{lang === 'zh-tw' ? '全庫未標日期' : lang === 'zh' ? '全库未标日期' : 'Undated in archive'} {figures.undated} · {zh?'日期跨界':'Uncertain at boundary'} {figures.uncertain} · {version}</small>
+        <h2>{({ zh: '统计范围', 'zh-tw': '統計範圍', en: 'Coverage', ja: '集計対象' })[lang]} · {figures.range.since} — {figures.range.until}</h2>
+        <p>{({ zh: '按全库事件起始日和报道原文发布日期分别计数。只统计日期范围完全落在本期的记录。背景案例单独标注。', 'zh-tw': '按全庫事件起始日和報導原文發布日期分別計數。只統計日期範圍完全落在本期的紀錄。背景案例單獨標註。', en: 'Events count by start date and reports by original publication date. Totals include only dates that fall entirely within this period. Earlier examples are marked as background.', ja: '出来事は開始日、記事は元の公開日を使い、日付の範囲がすべて今号の対象期間に収まる記録だけを集計しています。過去の事例には「背景」と表示しています。' })[lang]}</p>
+        <small>{({ zh: '全库未标日期', 'zh-tw': '全庫未標日期', en: 'Undated in archive', ja: '日付不明の記録' })[lang]} {figures.undated} · {({ zh: '日期跨界', 'zh-tw': '日期跨界', en: 'Uncertain at boundary', ja: '期間をまたぐ記録' })[lang]} {figures.uncertain} · {version}</small>
       </div>
       <dl>
-        <div><dt>{zh?'事件':'Events'}</dt><dd>{figures.events}</dd></div>
-        <div><dt>{lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Reports'}</dt><dd>{figures.news}</dd></div>
+        <div><dt>{({ zh: '事件', 'zh-tw': '事件', en: 'Events', ja: '出来事' })[lang]}</dt><dd>{figures.events}</dd></div>
+        <div><dt>{({ zh: '报道', 'zh-tw': '報導', en: 'Reports', ja: '記事' })[lang]}</dt><dd>{figures.news}</dd></div>
       </dl>
     </section>
       </aside>
@@ -55,13 +55,13 @@ const version = published ? 'v' + publicRevision : lang === 'zh-tw' ? '待審預
         const event = archive.events.find((e)=>e.id===part.event)!;
         const context = classify(event.on,figures.range)==='past';
         return <section id={'case-'+part.event} data-insight-event={event.id}>
-          <div class="issue-meta">{number(i+1)} <span>/</span> {event.on} · {context ? (zh?'背景':'Background') : (zh?'本期':'In this issue')}</div>
+          <div class="issue-meta">{number(i+1)} <span>/</span> {event.on} · {context ? (({ zh: '背景', 'zh-tw': '背景', en: 'Background', ja: '背景' })[lang]) : (({ zh: '本期', 'zh-tw': '本期', en: 'In this issue', ja: '今号' })[lang])}</div>
           <h2>{part.heading[lang]}</h2>
           <p>{part.body[lang]}</p>
           <div class="issue-links">
-            <a href={href(lang,'events/'+event.id)}>{zh?'事件':'Event'} · {event.id} ↗</a>
-            {part.news && <a href={href(lang,'news/'+part.news)}>{lang === 'zh-tw' ? '報導' : lang === 'zh' ? '报道' : 'Report'} · {part.news} ↗</a>}
-            {part.run && <a href={href(lang,'tapeouts/'+part.run)}>{zh?'批次':'Run'} · {part.run} ↗</a>}
+            <a href={href(lang,'events/'+event.id)}>{({ zh: '事件', 'zh-tw': '事件', en: 'Event', ja: '出来事' })[lang]} · {event.id} ↗</a>
+            {part.news && <a href={href(lang,'news/'+part.news)}>{({ zh: '报道', 'zh-tw': '報導', en: 'Report', ja: '記事' })[lang]} · {part.news} ↗</a>}
+            {part.run && <a href={href(lang,'tapeouts/'+part.run)}>{({ zh: '批次', 'zh-tw': '批次', en: 'Run', ja: 'シャトル' })[lang]} · {part.run} ↗</a>}
           </div>
           <ul>{part.sources.map((key)=>{
             const s=source(key);
@@ -72,7 +72,7 @@ const version = published ? 'v' + publicRevision : lang === 'zh-tw' ? '待審預
       })}</article>
     </div>
   </> : ordered.length>1 && <section class="issue-archive">
-    <h2>{lang === 'zh-tw' ? '更多專題' : lang === 'zh' ? '更多专题' : 'More insights'}</h2>
+    <h2>{({ zh: '更多专题', 'zh-tw': '更多專題', en: 'More insights', ja: '他の特集' })[lang]}</h2>
     {ordered.filter(issue=>issue!==lead).map((issue)=><a data-issue={issue.id} href={path(issue)}>
       <div class="issue-meta">{labels[issue.period]}<time datetime={issue.until}>{issue.until}</time></div>
       <div><h3>{issue.title[lang]}</h3><p>{issue.intro[lang]}</p></div><span aria-hidden="true">↗</span>

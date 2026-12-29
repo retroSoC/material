@@ -1,17 +1,18 @@
 {
   "batch": "university-labs",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "9bf545195a5393cbfacf7d1a0dbc87bbff979cb3e611ac516940c0bea2d80571",
     "zh": "3587745e788c54a7137d970f0ce340d732dd9e04a81a1dd1138150de084ea7eb",
     "en": "c6f3b664220e069e9e7f12c3100f2224b2c57097123414db368b87eb99b1a59b",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "214ca5486df4022dce79e329fa6b0addd7d351e9cb4060daf8886b2169a1cd6b"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "214ca5486df4022dce79e329fa6b0addd7d351e9cb4060daf8886b2169a1cd6b",
+    "ja": "756cd8b632a8f30849203e2190cc04a8cb77342d5e1a22a6cd854b9fb966bd5c"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.046Z",
+  "reviewedAt": "2026-12-29T08:37:25.227Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -415,5 +417,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，university-labs 校样 2ac84c67c4b5，界面 508377640b39。核对本批次 17 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 65 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for university-labs. Proof b3c8c4bf49b9, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 65 sources."
 }

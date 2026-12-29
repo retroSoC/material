@@ -1,13 +1,14 @@
+import { isIMEKey } from './japanese-query';
 import { displayAuthor, languageFromTag, languageTags } from './i18n';
 import type { Language } from '../../../schemas/archive';
 import type { Answer, createSession } from './knowledge/session';
 import { base } from './i18n';
 
 const statuses = {
-  answered: {zh:'有据可查', 'zh-tw':'有據可查',en:'Documented'},
-  qualified: {zh:'结论有限定', 'zh-tw':'結論有限定',en:'Qualified answer'},
-  corrected: {zh:'前提有误', 'zh-tw':'前提有誤',en:'Corrected premise'},
-  insufficient: {zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence'},
+  answered: {zh:'有据可查', 'zh-tw':'有據可查',en:'Documented', ja: '根拠あり'},
+  qualified: {zh:'结论有限定', 'zh-tw':'結論有限定',en:'Qualified answer', ja: '条件付きの回答'},
+  corrected: {zh:'前提有误', 'zh-tw':'前提有誤',en:'Corrected premise', ja: '前提の訂正'},
+  insufficient: {zh:'证据不足', 'zh-tw':'證據不足',en:'Insufficient evidence', ja: '根拠不足'},
 };
 
 function element<K extends keyof HTMLElementTagNameMap>(tag:K, text:string, className='') {
@@ -30,10 +31,10 @@ function render(result:Answer, lang:Language) {
   if ('comparison' in result && result.comparison) {
     const {from,counts,path,truncated}=result.comparison;
     const changes=element('div','', 'answer-note');
-    const labels=zh?['新增','修改','移除','引用更新']:['Added','Modified','Removed','References changed'];
+    const labels=lang === 'ja' ? ['追加','変更','削除','参照先の更新'] : zh?['新增','修改','移除','引用更新']:['Added','Modified','Removed','References changed'];
     changes.append(link(base+'/'+path,'v'+from+' → v'+result.revision),
       element('div',['added','modified','removed','invalidated'].map((k,i)=>labels[i]+' '+counts[k]).join(' · ')));
-    if (truncated) changes.append(element('div',lang === 'zh-tw' ? '僅展示部分變更。' : lang === 'zh' ? '仅展示部分变更。' : 'Showing a subset of the changes.'));
+    if (truncated) changes.append(element('div',({ zh: '仅展示部分变更。', 'zh-tw': '僅展示部分變更。', en: 'Showing a subset of the changes.', ja: '変更の一部を表示しています。' })[lang]));
     fragment.append(changes);
   }
   if ('coverage' in result && result.coverage) {
@@ -43,14 +44,14 @@ function render(result:Answer, lang:Language) {
     fragment.append(note);
   }
   for (const option of result.claims[0]?.links ?? []) {
-    const label=option.kind==='preview' ? (lang === 'zh-tw' ? '預覽追蹤 · ' : lang === 'zh' ? '预览关注 · ' : 'Preview subscription · ')+option.label : option.label;
+    const label=option.kind==='preview' ? (({ zh: '预览关注 · ', 'zh-tw': '預覽追蹤 · ', en: 'Preview subscription · ', ja: 'フォローのプレビュー · ' })[lang])+option.label : option.label;
     const action=link(option.path,label);
     action.className='answer-option';
     action.dataset.action=option.kind;
     fragment.append(action);
     if (option.kind==='selection' && result.selection?.key==='uses') {
       const target=base+'/'+lang+'/resources/?uses='+result.selection.ids.join(',')+'#following';
-      const follow=link(target,lang === 'zh-tw' ? '預覽追蹤此技術交集' : lang === 'zh' ? '预览关注此技术交集' : 'Preview this combination');
+      const follow=link(target,({ zh: '预览关注此技术交集', 'zh-tw': '預覽追蹤此技術交集', en: 'Preview this combination', ja: 'この技術の組み合わせをプレビュー' })[lang]);
       follow.className='answer-option';
       follow.dataset.action='intersection';
       fragment.append(follow);
@@ -63,15 +64,15 @@ function render(result:Answer, lang:Language) {
     title.title=claim.id;
     title.className='answer-target';
     const header=element('div','','answer-targets');
-    const copy=element('button',lang === 'zh-tw' ? '複製條目連結' : lang === 'zh' ? '复制条目链接' : 'Copy record link');
+    const copy=element('button',({ zh: '复制条目链接', 'zh-tw': '複製條目連結', en: 'Copy record link', ja: '項目のリンクをコピー' })[lang]);
     copy.type='button';
     copy.onclick=async()=>{
       const url=new URL(claim.path,location.origin).href;
       try {
         await navigator.clipboard.writeText(url);
-        copy.textContent=lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
+        copy.textContent=({ zh: '已复制', 'zh-tw': '已複製', en: 'Copied', ja: 'コピーしました' })[lang];
       } catch {
-        window.prompt(lang === 'zh-tw' ? '複製條目連結' : lang === 'zh' ? '复制条目链接' : 'Copy record link',url);
+        window.prompt(({ zh: '复制条目链接', 'zh-tw': '複製條目連結', en: 'Copy record link', ja: '項目のリンクをコピー' })[lang],url);
       }
     };
     header.append(title,copy);
@@ -79,16 +80,16 @@ function render(result:Answer, lang:Language) {
     const fact=claim.date ? claim.text.replace(claim.date+' · '+claim.name+' · ','') : claim.text;
     article.append(header,element('div',fact,'answer-fact'));
     if (claim.date && !fact.startsWith(claim.date)) {
-      article.append(element('div',(claim.group==='news'?(lang === 'zh-tw' ? '報導日期 · ' : lang === 'zh' ? '报道日期 · ' : 'Reported · '):
-        (zh?'事件日期 · ':'Event date · '))+claim.date,'answer-date'));
+      article.append(element('div',(claim.group==='news'?(({ zh: '报道日期 · ', 'zh-tw': '報導日期 · ', en: 'Reported · ', ja: '記事の公開日 · ' })[lang]):
+        (({ zh: '事件日期 · ', 'zh-tw': '事件日期 · ', en: 'Event date · ', ja: '出来事の日付 · ' })[lang]))+claim.date,'answer-date'));
     }
     const refs=element('div','','answer-refs');
     for (const ref of claim.evidence) {
       const row=element('div','','answer-ref');
       row.dataset.evidence=ref.id;
       const name=link(ref.url,ref.title);
-      const stamp=ref.published ? (lang === 'zh-tw' ? '原文發布 · ' : lang === 'zh' ? '原文发布 · ' : 'Published · ')+ref.published :
-        (zh?'原文日期未知':'Publication date unknown');
+      const stamp=ref.published ? (({ zh: '原文发布 · ', 'zh-tw': '原文發布 · ', en: 'Published · ', ja: '原文の公開日 · ' })[lang])+ref.published :
+        (({ zh: '原文日期未知', 'zh-tw': '原文日期未知', en: 'Publication date unknown', ja: '原文の公開日不明' })[lang]);
       row.append(element('b',ref.grade),name,element('span',displayAuthor(ref.author, lang)+' · '+stamp));
       refs.append(row);
     }
@@ -128,20 +129,24 @@ export function setupAsk(panel:HTMLDialogElement) {
   function unavailable() {
     reset();
     session?.clear();
-    feedback.textContent=lang === 'zh-tw' ? '無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。' : lang === 'zh' ? '无法核实当前版本。请联网刷新页面，或切回搜索。' : 'Cannot verify this edition. Reconnect and refresh, or switch to Search.';
+    feedback.textContent=({ zh: '无法核实当前版本。请联网刷新页面，或切回搜索。', 'zh-tw': '無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。', en: 'Cannot verify this edition. Reconnect and refresh, or switch to Search.', ja: '現在の版を確認できません。インターネットに再接続してページを再読み込みするか、検索に切り替えてください。' })[lang];
   }
+  let composing=false;
+  input.addEventListener('compositionstart',()=>{composing=true;reset()});
+  input.addEventListener('compositionend',()=>{composing=false});
   async function submit(language=lang) {
+    if(composing)return;
     reset();
     const q=input.value.trim();
     if(!q){input.focus();return}
     if(!revision){
-      feedback.textContent=lang === 'zh-tw' ? '草稿預覽未簽核。請在已簽核的網站使用問答。' : lang === 'zh' ? '草稿预览未签核。请在已签核的站点使用问答。' : 'Ask a question on the published site. Answers are unavailable in this draft preview.';
+      feedback.textContent=({ zh: '草稿预览未签核。请在已签核的站点使用问答。', 'zh-tw': '草稿預覽未簽核。請在已簽核的網站使用問答。', en: 'Ask a question on the published site. Answers are unavailable in this draft preview.', ja: 'このプレビューは承認前です。質問機能は公開版でご利用ください。' })[lang];
       return;
     }
     const token=generation;
     active=true;
     answerLanguage=language;
-    feedback.textContent=lang === 'zh-tw' ? '正在核對檔案與出處…' : lang === 'zh' ? '正在核对档案与出处…' : 'Checking records and sources…';
+    feedback.textContent=({ zh: '正在核对档案与出处…', 'zh-tw': '正在核對檔案與出處…', en: 'Checking records and sources…', ja: '記録と出典を確認中…' })[lang];
     feedback.setAttribute('aria-busy','true');
     if(examples) examples.hidden=true;
     try {
@@ -170,7 +175,7 @@ export function setupAsk(panel:HTMLDialogElement) {
   }
   input.addEventListener('input',reset);
   input.addEventListener('keydown',e=>{
-    if(e.key==='Enter' && !e.shiftKey && !e.isComposing){e.preventDefault();void submit()}
+    if(e.key==='Enter' && !e.shiftKey && !composing && !isIMEKey(e)){e.preventDefault();void submit()}
   });
   view.querySelector('form')!.onsubmit=e=>{e.preventDefault();void submit()};
   for(const button of view.querySelectorAll<HTMLButtonElement>('[data-example]')){
@@ -198,6 +203,7 @@ export function setupAsk(panel:HTMLDialogElement) {
     if(asking) input.focus();
     else {
       reset();
+      composing=false;
       input.value='';
       session?.clear();
     }

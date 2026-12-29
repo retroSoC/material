@@ -2,10 +2,12 @@
   period: month
   until: 2026-09-30
   title:
+    ja: "オープンPDKから実際のチップを手にするまで"
     zh: 从开放 PDK 到真实回片
     zh-tw: "從開放 PDK 到收到實體晶片"
     en: From open PDKs to working silicon
   intro:
+    ja: "プロセスデザインキット、応募一覧、動作する基板からは、それぞれ何が分かるのか。SKY130とICsproutの55 nmプロセスを使った二つの事例を追い、実物を初めて確認できる段階を見極める。"
     zh: 一份工艺文件、一张投稿表、一块点亮的板卡，分别能证明什么？沿着 SKY130 和 ICsprout 55 nm 两条路径，看看芯片走到哪一步才有了实物证据。
     zh-tw: "一份製程文件、一張投稿表、一塊成功啟動的電路板，各自能證明什麼？以 SKY130 和 ICsprout 55 nm 為例，看看設計走到哪一步，才有證據證明晶片已經製成。"
     en: "What can a process design kit, a submission list and a working board each tell us? Follow two paths to silicon, through SKY130 and ICsprout 55 nm, to see when the first physical evidence appears."
@@ -15,10 +17,12 @@
       sources:
         - sky130-talk
       heading:
+        ja: "まずプロセスを理解する"
         zh: 第一步是读懂工艺
         zh-tw: "第一步是讀懂製程"
         en: Start with the process
       body:
+        ja: "2020年6月のFOSSiの講演では、SKY130のプロセス資料と相乗り試作計画が紹介された。資料を読めばレイアウトで守るべきルールが分かり、計画を見れば設計の提出先が分かる。ただし、どちらからも特定のチップが製造されたことまでは確認できない。"
         zh: 2020 年 6 月的 FOSSi 讲座把 SKY130 工艺资料和共享制造计划放到了一起。前者让设计者知道版图需要遵守哪些规则，后者回答设计可以送到哪里。两项进展都还不能证明某颗芯片已经制成。
         zh-tw: "2020 年 6 月的 FOSSi 講座同時介紹 SKY130 製程資料與共乘投片計畫。前者告訴設計者佈局要遵守哪些規則，後者說明設計可以送往何處。兩者都無法證明特定晶片已經製成。"
         en: A June 2020 FOSSi talk covered SKY130 process data and plans for shared fabrication. The process data tells designers which layout rules to follow. The shuttle plans tell them where to send their designs. Neither confirms that a particular chip was fabricated.
@@ -29,10 +33,12 @@
         - shuttle-list
         - tt02-manufacture
       heading:
+        ja: "応募件数と製造に回った設計数"
         zh: 投稿与制造，各有一个数字
         zh-tw: "投稿數與送交製造的設計數有何不同？"
         en: Two counts for one shuttle
       body:
+        ja: "TT02のシャトル一覧には応募が165件とある。一方、主催者によれば、ファウンドリに送ったレイアウトに含まれていた設計は164件だった。前者は参加規模を、後者はレイアウトの内訳を示す。両者が異なる理由は資料に記載されていない。"
         zh: TT02 的批次表记录了 165 份投稿，组织者在送制造报告中写的是 164 项设计。前一个数字用于统计参与量，后一个说明送交的版图中包含多少设计。现有资料没有解释差额。
         zh-tw: "TT02 批次表列出 165 份投稿，主辦單位的製造報告則列出 164 項設計。前者統計參與情形，後者計算送交製造的佈局中有多少項設計。現有資料未解釋兩者為何相差一項。"
         en: The TT02 shuttle list records 165 submissions. The organizer counted 164 designs in the layout sent to the foundry. The first figure measures participation. The second describes the layout. The sources do not explain the difference.
@@ -42,10 +48,12 @@
         - tt02-bench
         - tt02-working
       heading:
+        ja: "スキャンチェーンの試験で分かること"
         zh: 一条扫描链能说明多少
         zh-tw: "一條掃描鏈能說明什麼？"
         en: What a scan-chain test tells us
       body:
+        ja: "2023年10月21日付の初期動作確認報告から、遅くともこの日までにチームがTT02のチップを受け取っていたことが分かる。報告にはスキャンチェーンの試験についても記載があるが、正確な到着日は分からない。個々の設計が動いたかどうかを判断するには、該当する設計の試験結果が必要だ。"
         zh: 到 2023 年 10 月 21 日，TT02 的上电记录已能证明芯片回到团队手中，也记录了扫描链测试。这个日期给出了回片时间的上界。要判断某项用户设计是否正常，还需查看针对它的测试。
         zh-tw: "截至 2023 年 10 月 21 日，TT02 的通電報告已確認團隊收到晶片，並記錄了掃描鏈測試。這只能說明團隊最遲在當天已收到晶片。要判斷某項使用者設計是否正常，還得查看該設計的測試結果。"
         en: "A bring-up report dated October 21, 2023 confirms that the team had received the TT02 chips by then and describes tests of the scan chain. It does not give the exact delivery date. To know whether a particular design worked, we need test results for that design."
@@ -53,10 +61,12 @@
       sources:
         - ics55-docs
       heading:
+        ja: "ICS55を使ったもう一つの試作例"
         zh: 另一条路径从 ICS55 开始
         zh-tw: "另一條路徑從 ICS55 開始"
         en: Another path to silicon with ICS55
       body:
+        ja: "ECOSの記録によると、ICS55の初回公開は2025年10月。文書には教育・研究向けの少量試作が用途として挙げられている。公開時期は月までしか分からない。"
         zh: ECOS 将 ICS55 首次发布记为 2025 年 10 月，应用范围包括教学和科研的小批量测试。月精度是这条记录的边界。
         zh-tw: "ECOS 記載 ICS55 於 2025 年 10 月首次釋出，應用範圍包括教學與研究用的小批量測試。資料僅列出月份，無法確認確切日期。"
         en: ECOS first released ICS55 in October 2025. Its documentation describes small test runs for teaching and research. The source gives the month of release but no specific day.
@@ -66,22 +76,26 @@
       sources:
         - ecos-results
       heading:
+        ja: "異常も試験結果に残す"
         zh: 把异常也写进测试结果
         zh-tw: "測試結果也應記錄異常"
         en: Report the test anomalies
       body:
+        ja: "9月22日、ECOSは初回の55 nm試作で得たチップの基板上での試験結果を公表した。チームは7月中旬までにパッケージ済みチップを入手していた。C2とC3ではUART1とI²Cで異常が見つかった。電源を入れて起動しただけでは、すべてのインターフェースが試験に合格したとはいえない。"
         zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
         zh-tw: "9 月 22 日，ECOS 公布首輪 55 nm 晶片的板級測試結果。團隊在 7 月中旬已取得封裝完成的晶片。C2 和 C3 的 UART1 與 I²C 出現異常。晶片能啟動，並不代表所有介面都通過驗證。"
         en: "On September 22, ECOS reported board-level test results for its first 55 nm run. The team had packaged chips by mid-July. Tests revealed problems with UART1 and I²C on C2 and C3. A successful power-up does not mean every interface passed its tests."
-  pin: aa9659fee132a1b0f500958a5648179bc4b696406cddfd1deb92e2fb0da66d19
+  pin: 5a99cdf1c1aaba6283ac58448697e563cb8134cc79b034d99f810f05f0f64655
 - id: verification-week
   period: week
   until: 2026-12-21
   title:
+    ja: "検証はどこから始まるのか"
     zh: 验证从哪里开始？
     zh-tw: "驗證從哪裡開始？"
     en: Where does verification begin?
   intro:
+    ja: "設計フローの各工程では何を確かめるのか。今週は設計のエラボレーション、ランダムなテスト刺激、配置配線ツールの比較という三つの事例を取り上げる。"
     zh: 从设计展开、随机激励到布局布线对照实验，本周选出三个看似相邻、检验对象却不同的环节。
     zh-tw: "本週選出三個驗證環節，從設計展開、隨機測試向量到擺置與繞線的對照實驗。這些步驟彼此相關，檢查的對象卻各不相同。"
     en: "What does each step in the design flow actually check? This week we look at design elaboration, random test stimuli and a comparison of placement and routing tools."
@@ -91,10 +105,12 @@
       sources:
         - yosys-072-source
       heading:
+        ja: "検証対象の設計を準備する"
         zh: 准备待验证的设计
         zh-tw: "準備待驗證的設計"
         en: Prepare the design
       body:
+        ja: "Yosys 0.72ではprepコマンドに-formalオプションが加わった。実験を再現する際は、検証結果を解釈する前に、ツールのバージョンとエラボレーション時のオプションを記録する。"
         zh: Yosys 0.72 为 prep 加入 -formal 选项。复现实验时先记下工具版本与展开选项，再看验证结果。
         zh-tw: "Yosys 0.72 為 prep 加入 -formal 選項。重現實驗時先記下工具版本與展開選項，再看驗證結果。"
         en: Yosys 0.72 adds -formal to prep. Record the tool version and elaboration options before interpreting a verification result.
@@ -102,10 +118,12 @@
       sources:
         - chips-verilator
       heading:
+        ja: "ランダムなテスト刺激の分布を確認する"
         zh: 确认随机激励的分布
         zh-tw: "確認隨機測試向量的分布"
         en: Check the stimulus distribution
       body:
+        ja: "CHIPS Allianceは、Verilatorにおける制約付きランダム化の改良点を紹介した。ここでは、制約を満たす解の間で生成結果がどのように分布するかに注目する。年表ではチームが記事を共有した日を採用した。技術記事自体はそれ以前に公開されている。"
         zh: CHIPS Alliance 介绍了 Verilator 约束随机化的改进。这里关注满足约束的结果如何分布。时间线记的是分享日，技术文章发表于此前。
         zh-tw: "CHIPS Alliance 介紹 Verilator 在受限隨機化方面的改進。本節探討符合限制條件的結果如何分布。時間軸採用分享日，技術文章則更早發表。"
         en: "CHIPS Alliance described improvements to constrained randomization in Verilator. Here we look at how the results are distributed among valid solutions. The timeline uses the date the team shared the article, which appeared earlier."
@@ -114,22 +132,26 @@
       sources:
         - ppa-study
       heading:
+        ja: "比較の対象を確認する"
         zh: 先看比较范围
         zh-tw: "先看比較範圍"
         en: What the comparison covers
       body:
+        ja: "論文の著者らは七つの設計を45 nmと7 nmの二つのプロセスノードでそれぞれ評価した。試験は計十四通りだが、独立した設計が十四件あったわけではない。"
         zh: 论文作者将七个设计分别放在 45 nm 和 7 nm 条件下比较。十四个案例来自这两组条件，不能当作十四个独立设计。
         zh-tw: "論文作者將七個設計分別放在 45 nm 和 7 nm 條件下比較。十四個案例來自這兩組條件，不能當作十四個獨立設計。"
         en: "The authors evaluated seven designs at two process nodes, 45 nm and 7 nm. That makes fourteen test cases, not fourteen independent designs."
-  pin: 101111f2086f07038c89a184ae5bfe0c802b452b8d0e9f85b939ce15e978e0df
+  pin: da8197d413a41478f59dc555d1f89c8ff449030cdab892315c96d2ce03c4c310
 - id: learning-in-2025
   period: year
   until: 2025-12-31
   title:
+    ja: "2025年を振り返る · 授業からチップの実装へ"
     zh: 2025 回顾：从课堂到实现
     zh-tw: "2025 年回顧：從課堂到晶片實作"
     en: 2025 in review · From class to implementation
   intro:
+    ja: "一生一芯（YSYX）の講演、検証ツールの解説、大学のチップ実装科目という三つの事例を通して、オープンソースチップ教育の一年を振り返る。"
     zh: 从一生一芯的课程分享，到验证工具的交流，再到大学开设的实现课程，三个节点记录了开源芯片教学的一年。
     zh-tw: "從一生一芯的課程分享、驗證工具交流，到大學開設的晶片實作課程，三項活動串起開源晶片教學的一年。"
     en: "Three events illustrate a year in open silicon education: a YSYX presentation, a session on verification tools and a university course on chip implementation."
@@ -139,10 +161,12 @@
         - latchup-2025-schedule
         - fossi-venues
       heading:
+        ja: "授業の経験をコミュニティで共有"
         zh: 教学经验走进社区
         zh-tw: "教學經驗走進社群"
         en: Teaching meets the community
       body:
+        ja: "サンタバーバラでの会議プログラムには、一生一芯（YSYX）によるRISC-V教育の講演が掲載された。二つの資料で閉幕日が異なるため、ここでは両方に共通する開幕日だけを採用した。"
         zh: 圣巴巴拉的议程列出一生一芯的 RISC-V 课程分享。两份会议资料对闭幕日的记载不同，因此只采用共同确认的开幕日。
         zh-tw: "聖塔芭芭拉的議程列出一生一芯的 RISC-V 課程分享。兩份會議資料對閉幕日的記載不同，因此只採用共同確認的開幕日。"
         en: The Santa Barbara program included a YSYX session on RISC-V education. Two listings disagree about the closing day. This review uses the opening date they share.
@@ -150,10 +174,12 @@
       sources:
         - orconf-2025-agenda
       heading:
+        ja: "検証を設計フローに組み込む"
         zh: 把验证带进设计流程
         zh-tw: "把驗證帶進設計流程"
         en: Bring verification into the flow
       body:
+        ja: "バレンシアでのORConfのプログラムには、Verilatorを用いた検証の講演が掲載された。プログラムから分かるのは発表予定の内容であり、ツールの性能を判断できるデータは示されていない。"
         zh: 瓦伦西亚的 ORConf 议程安排了 Verilator 验证报告。议程可以证明课程与社区讨论的主题，不能据此推断工具性能。
         zh-tw: "瓦倫西亞的 ORConf 議程安排了 Verilator 驗證報告。議程可以證明課程與社群討論的主題，不能據此推斷工具效能。"
         en: The ORConf program in Valencia listed a session on verification with Verilator. The agenda tells us what the speakers planned to cover. It provides no performance data.
@@ -161,11 +187,13 @@
       sources:
         - tampere-course
       heading:
+        ja: "システム設計から実装へ"
         zh: 从系统设计走向实现
         zh-tw: "從系統設計走向實作"
         en: From systems to implementation
       body:
+        ja: "タンペレ大学は、Edu4Chipにおける「Chip Implementation」の位置付けを紹介した。学生は先に履修したシステム設計の授業を土台に、自らの設計をチップに実装する。"
         zh: 坦佩雷大学介绍了与 Edu4Chip 相关的芯片实现课程。校方把它与先前的系统设计课衔接起来，让学生继续探索如何实现自己的设计。
         zh-tw: "坦佩雷大學介紹了與 Edu4Chip 相關的晶片實作課程。校方讓學生在完成系統設計課程後，繼續學習如何實作自己的設計。"
         en: Tampere University described how its Chip Implementation course fits into Edu4Chip. Students build on their previous system design coursework by implementing their own designs.
-  pin: 421a324bf6d9716d4e5a6a83bd332ba9ed49d14abc430a4c516041d8456a9fb5
+  pin: 7a53869deaea51d9606daa1da7d1f5ad7629a7748165fe8347b08ce8bceb89fe

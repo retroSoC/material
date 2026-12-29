@@ -1,17 +1,18 @@
 {
   "batch": "skywater",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "f3548c358e492cf906290692454767f627b5882f6c99b135f71b372c8fb43047",
     "zh": "9aa3fd82b30e8c77b4098efc6837b2183ae255cf9390f3b08feeea2358fff95f",
     "en": "f253cc6042411c3c224bdcafd45df8dc19a98b1885a466f4cfe53d8f85e3a106",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "7113364580a51e500c9683645274cb6ec669f14323e323d22ad677c85bc993bc"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "7113364580a51e500c9683645274cb6ec669f14323e323d22ad677c85bc993bc",
+    "ja": "b2b7c4aeb84ab27c7c1615e152531180af23bcce0504dfd4de561da54e6e4148"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.452Z",
+  "reviewedAt": "2026-12-29T08:37:23.948Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -55,5 +57,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，skywater 校样 cda84196f5fa，界面 508377640b39。核对本批次 6 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 5 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for skywater. Proof a1f96158116d, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 5 sources."
 }

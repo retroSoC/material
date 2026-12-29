@@ -6,7 +6,7 @@ import {roleKeys,type Role} from './functions';
 export {roles,roleKeys,type Role} from './functions';
 
 const text = z.string().trim().min(1);
-const pair = z.strictObject({zh:text,'zh-tw':text,en:text});
+const pair = z.strictObject({zh:text,'zh-tw':text,en:text, ja: text});
 const unique = (values:string[])=>new Set(values).size===values.length;
 const ids = z.array(text).refine(unique);
 const shape = z.strictObject({

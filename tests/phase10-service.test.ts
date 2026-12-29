@@ -13,7 +13,7 @@ import {createTools} from '../tools/knowledge/tools';
 import {readEdition} from '../site/src/lib/read-edition';
 import {buildEngine} from '../site/src/lib/knowledge/session';
 import {projectRows,findProjects} from '../site/src/lib/project-index';
-import {layers,languages} from '../schemas/archive';
+import {layers} from '../schemas/archive';
 import {accessOptions,matchesProject,projectFacts} from '../site/src/lib/project-facts';
 
 const prompts=[
@@ -68,7 +68,9 @@ test('v102 browser and MCP return the same scoped records and citations from sig
     expect(paths.some(path=>path.endsWith('archive.json'))).toBe(false);
     expect(verified.data).toEqual(reader.snapshot());
     const engine=buildEngine(verified);
-    for(const row of prompts)for(const [i,lang] of languages.entries()){
+    expect(reader.languages).toEqual(['zh','zh-tw','en']);
+    expect(()=>call('ask',{question:'OpenTitanとは何ですか？',lang:'ja'})).toThrow();
+    for(const row of prompts)for(const [i,lang] of reader.languages.entries()){
       const question=row[i];
       const result=engine.ask(question,lang);
       const plain={...result,claims:result.claims.map(({id,text,revision,evidence})=>({id,text,revision,evidence}))};

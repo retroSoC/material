@@ -18,6 +18,7 @@ main a:hover { background:var(--action); color:white; }
 h1 [data-copy] { display:block; }
 html[data-locale="zh"] [data-copy]:not([data-copy="zh"]),
 html[data-locale="zh-tw"] [data-copy]:not([data-copy="zh-tw"]),
+html[data-locale="ja"] [data-copy]:not([data-copy="ja"]),
 html[data-locale="en"] [data-copy]:not([data-copy="en"]) { display:none; }
 @media(max-width:680px) {
   main.wrap { padding:30px 24px; }

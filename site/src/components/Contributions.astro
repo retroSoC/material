@@ -8,7 +8,7 @@ const {lang,events,actor}=Astro.props;
 const rows=events.flatMap(event=>(event.contributions??[])
   .filter(item=>!actor || actor===item.actor).map(item=>({event,item,ref:source(item.source)})));
 ---
-{rows.length>0&&<Section icon="book" title={lang === 'zh-tw' ? '參與與貢獻' : lang === 'zh' ? '参与与贡献' : 'Contributions'}>
+{rows.length>0&&<Section icon="book" title={({ zh: '参与与贡献', 'zh-tw': '參與與貢獻', en: 'Contributions', ja: '参加・貢献' })[lang]}>
   <ul class="contributions">
     {rows.map(({event,item,ref})=><li data-contributor={item.actor}>
       <div>
@@ -18,7 +18,7 @@ const rows=events.flatMap(event=>(event.contributions??[])
       </div>
       <p>{item.role[lang]}</p>
       <a class="role-source" target="_blank" rel="noopener noreferrer" href={ref.url}>
-        {lang === 'zh-tw' ? '原始資料' : lang === 'zh' ? '原始资料' : 'Source'} · {ref.name[lang]} ↗
+        {({ zh: '原始资料', 'zh-tw': '原始資料', en: 'Source', ja: '出典' })[lang]} · {ref.name[lang]} ↗
       </a>
     </li>)}
   </ul>

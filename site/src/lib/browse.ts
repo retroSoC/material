@@ -1,4 +1,5 @@
 import {matchesProject,retainProjectFilters,type ProjectFacts} from './project-facts';
+import { normalizeJapanese } from './japanese-query';
 import { foldChinese } from './chinese-query';
 import { roleMatch, roleParams } from './functions';
 import { scopes } from './subjects';
@@ -19,7 +20,7 @@ export interface FilterRow {
 }
 
 export const fold = (value: string) =>
-  foldChinese(value)
+  foldChinese(normalizeJapanese(value))
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[‐‑–—-]/g, '')

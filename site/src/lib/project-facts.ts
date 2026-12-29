@@ -3,22 +3,22 @@ import {accessNames,layerNames} from './i18n';
 
 type Review=NonNullable<Project['projectReview']>;
 export const purposeNames={
-  design:{zh:'芯片与电路设计','zh-tw':'晶片與電路設計',en:'Chip & circuit design'},
-  tool:{zh:'软件工具','zh-tw':'軟體工具',en:'Software tool'},
-  platform:{zh:'服务平台','zh-tw':'服務平台',en:'Service platform'},
-  course:{zh:'教学课程','zh-tw':'教學課程',en:'Course'},
-  conference:{zh:'会议','zh-tw':'研討會',en:'Conference'},
-  model:{zh:'研究模型','zh-tw':'研究模型',en:'Research model'},
-  batch:{zh:'流片批次','zh-tw':'投片批次',en:'Shuttle run'},
-  program:{zh:'项目与社群计划','zh-tw':'專案與社群計畫',en:'Community program'},
-  study:{zh:'研究实验','zh-tw':'研究實驗',en:'Research study'},
-  resource:{zh:'资料与评测集','zh-tw':'資料與評測集',en:'Resources'},
-  'predictive-pdk':{zh:'预测性工艺套件','zh-tw':'預測性製程套件',en:'Predictive PDK'},
+  design:{zh:'芯片与电路设计','zh-tw':'晶片與電路設計',en:'Chip & circuit design', ja: 'チップ・回路設計'},
+  tool:{zh:'软件工具','zh-tw':'軟體工具',en:'Software tool', ja: 'ソフトウェアツール'},
+  platform:{zh:'服务平台','zh-tw':'服務平台',en:'Service platform', ja: 'サービス基盤'},
+  course:{zh:'教学课程','zh-tw':'教學課程',en:'Course', ja: '教育課程'},
+  conference:{zh:'会议','zh-tw':'研討會',en:'Conference', ja: '会議'},
+  model:{zh:'研究模型','zh-tw':'研究模型',en:'Research model', ja: '研究モデル'},
+  batch:{zh:'流片批次','zh-tw':'投片批次',en:'Shuttle run', ja: 'シャトル'},
+  program:{zh:'项目与社群计划','zh-tw':'專案與社群計畫',en:'Community program', ja: 'プロジェクト・コミュニティ活動'},
+  study:{zh:'研究实验','zh-tw':'研究實驗',en:'Research study', ja: '研究・実験'},
+  resource:{zh:'资料与评测集','zh-tw':'資料與評測集',en:'Resources', ja: '資料・評価用データ'},
+  'predictive-pdk':{zh:'预测性工艺套件','zh-tw':'預測性製程套件',en:'Predictive PDK', ja: '予測モデルに基づく PDK'},
 } satisfies Record<Review['purpose'],Record<Language,string>>;
 export const accessOptions={
   ...accessNames,
-  unknown:{zh:'资料未说明','zh-tw':'資料未說明',en:'Not documented'},
-  na:{zh:'不适用','zh-tw':'不適用',en:'Not applicable'},
+  unknown:{zh:'资料未说明','zh-tw':'資料未說明',en:'Not documented', ja: '資料に記載なし'},
+  na:{zh:'不适用','zh-tw':'不適用',en:'Not applicable', ja: '対象外'},
 };
 
 export const projectFilters=['layer','access','purpose'] as const;

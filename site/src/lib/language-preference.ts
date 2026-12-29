@@ -8,6 +8,7 @@ export function matchLanguage(languages?: readonly string[], fallback?: string):
     if (!tag) continue;
     try {
       const { language, script, region } = new Intl.Locale(tag);
+      if (language === 'ja') return 'ja';
       if (language === 'en') return 'en';
       if (language !== 'zh') continue;
       if (script === 'Hans') return 'zh';
@@ -23,7 +24,7 @@ export function matchLanguage(languages?: readonly string[], fallback?: string):
 export function entryLanguage(): Language {
   try {
     const saved = localStorage.getItem(key);
-    if (saved === 'zh' || saved === 'zh-tw' || saved === 'en') return saved;
+    if (saved === 'zh' || saved === 'zh-tw' || saved === 'en' || saved === 'ja') return saved;
   } catch {
     // Browsers may block even reading localStorage.
   }
@@ -31,7 +32,7 @@ export function entryLanguage(): Language {
 }
 
 export function rememberLanguage(language: string) {
-  if (language !== 'zh' && language !== 'zh-tw' && language !== 'en') return;
+  if (language !== 'zh' && language !== 'zh-tw' && language !== 'en' && language !== 'ja') return;
   try {
     localStorage.setItem(key, language);
   } catch {
@@ -39,7 +40,7 @@ export function rememberLanguage(language: string) {
   }
 }
 
-export const languageNames = { zh: '简体中文', 'zh-tw': '繁體中文', en: 'English' } as const;
+export const languageNames = { zh: '简体中文', 'zh-tw': '繁體中文', en: 'English', ja: '日本語' } as const;
 
 // Only propagate context. Leave the path of each server-rendered link intact.
 export function updateLanguageLinks(search: string, hash: string) {

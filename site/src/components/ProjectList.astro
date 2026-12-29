@@ -13,9 +13,9 @@ const {items, lang} = Astro.props;
     return <li>
       <a href={href(lang, 'wiki/' + item.id)}>
         <div>
-          <span>{entityKinds[item.kind][lang]} · {count} {lang !== 'en'?(lang === 'zh-tw' ? '個事件' : '个事件'):count===1?'event':'events'}</span>
+          <span>{entityKinds[item.kind][lang]} · {count} {lang === 'ja' ? '件' : lang !== 'en'?(lang === 'zh-tw' ? '個事件' : '个事件'):count===1?'event':'events'}</span>
           <strong>{item.name[lang]}</strong>
-          {hasPendingEvidence(item)&&<small class="pending">{lang === 'zh-tw' ? '待核實' : lang === 'zh' ? '待核实' : 'Pending'}</small>}
+          {hasPendingEvidence(item)&&<small class="pending">{({ zh: '待核实', 'zh-tw': '待核實', en: 'Pending', ja: '未確認' })[lang]}</small>}
         </div>
         <Icon name="arrow" size={17}/>
       </a>

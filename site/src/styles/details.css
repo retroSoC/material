@@ -124,3 +124,9 @@
   .detail .sequence a { font-size:13px; }
   .detail .profile-plate { margin:0; }
 }
+
+@media (max-width: 480px) {
+  .detail-actions:lang(ja) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; }
+  .detail-actions:lang(ja) .outline { grid-column:2; grid-row:1/3; white-space:nowrap; }
+  .detail-actions:lang(ja) .crumb-type::before { content:none; }
+}

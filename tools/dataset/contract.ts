@@ -1,19 +1,20 @@
-import { bilingualContent, sourceIds } from '../../site/src/lib/record-keys';
+import { bilingualContent, trilingualContent, sourceIds } from '../../site/src/lib/record-keys';
 import { z } from 'zod';
 import { archiveSchema, type Archive } from '../../schemas/archive';
-import { digest, groups, slug, snapshotSchema, legacySnapshotSchema } from '../editorial/batch';
+import { digest, groups, slug, snapshotSchema, trilingualSnapshotSchema, legacySnapshotSchema } from '../editorial/batch';
 import type { Edition } from '../editorial/history';
 
 export const schemaVersion = 1;
 export const groupSchema = archiveSchema.keyof();
 export type Group = keyof Archive;
 type Row = Archive[Group][number];
-export type PublicData = Pick<Edition, 'data' | 'wiki' | 'legacy'>;
+export type PublicData = Pick<Edition, 'data' | 'wiki' | 'legacy'> & { trilingual?: boolean };
 export type Key = `${Group}/${string}`;
 export const keyOf = (group: Group, id: string): Key => `${group}/${slug.parse(id)}`;
 
 export const stamp = z.strictObject({ revision: z.int().positive(), updatedAt: z.iso.datetime({ offset: true }) });
 export const wikiText = snapshotSchema.shape.wiki.valueType;
+export const trilingualWikiText = trilingualSnapshotSchema.shape.wiki.valueType;
 export const legacyWikiText = legacySnapshotSchema.shape.wiki.valueType;
 export { sourceIds } from '../../site/src/lib/record-keys';
 
@@ -41,9 +42,9 @@ function references(row: Row) {
 }
 
 export type Catalog = Map<Key, { contentHash: string; references: Key[] }>;
-export function catalog({ data, wiki, legacy }: PublicData, compareBilingual = false): Catalog {
+export function catalog({ data, wiki, legacy, trilingual }: PublicData, compareBilingual: boolean | 'trilingual' = false): Catalog {
   const result: Catalog = new Map();
-  const text = legacy ? legacyWikiText : wikiText;
+  const text = legacy ? legacyWikiText : trilingual ? trilingualWikiText : wikiText;
   if (Object.keys(wiki).length !== data.entities.length) throw new Error('Wiki coverage mismatch');
   for (const group of groups) {
     for (const row of data[group]) {
@@ -51,7 +52,7 @@ export function catalog({ data, wiki, legacy }: PublicData, compareBilingual = f
       const body = group === 'entities' ? text.parse(wiki[row.id]) : null;
       if (result.has(key)) throw new Error('Repeated record ' + key);
       const payload = [group, row, body];
-      result.set(key, { contentHash: digest(compareBilingual ? bilingualContent(payload) : payload), references: references(row) });
+      result.set(key, { contentHash: digest(compareBilingual === 'trilingual' ? trilingualContent(payload) : compareBilingual ? bilingualContent(payload) : payload), references: references(row) });
     }
   }
   for (const [key, item] of result)

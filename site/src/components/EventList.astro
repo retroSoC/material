@@ -22,7 +22,7 @@ const { items, lang, expanded } = Astro.props;
               geoLabels[item.placeReview?.status==='planned'?'planned':item.placeReview?.status==='online'?'online':'insufficient'][lang]}
           </small>}
           {expanded && <span class="event-summary">{item.summary[lang]}</span>}
-          {item.sources.some(id => source(id).verification === 'pending') && <small class="pending">{lang === 'zh-tw' ? '待複核' : lang === 'zh' ? '待复核' : 'Pending'}</small>}
+          {item.sources.some(id => source(id).verification === 'pending') && <small class="pending">{({ zh: '待复核', 'zh-tw': '待複核', en: 'Pending', ja: '要確認' })[lang]}</small>}
         </span>
         <Icon name="external" size={15}/>
       </a>

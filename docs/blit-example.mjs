@@ -30,9 +30,10 @@ const manifest = await checked(prefix + 'manifest.json', root.manifest);
 assert.equal(manifest.revision, v);
 assert.equal(manifest.schemaVersion, 1);
 const legacy = v <= 97 && !Object.hasOwn(root, 'format') && !Object.hasOwn(root, 'languages');
-const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+const triple = v >= 98 && v <= 105 && root.format === 'trilingual';
+const languages = legacy ? ['zh', 'en'] : triple ? ['zh', 'zh-tw', 'en'] : ['zh', 'zh-tw', 'en', 'ja'];
 for (const entry of [root, manifest]) {
-  assert.equal(entry.format, legacy ? undefined : 'trilingual', 'Refresh the edition and reader');
+  assert.equal(entry.format, legacy ? undefined : triple ? 'trilingual' : 'quadrilingual', 'Refresh the edition and reader');
   assert.deepEqual(entry.languages, legacy ? undefined : languages, 'Mixed language formats');
 }
 function localized(text) {

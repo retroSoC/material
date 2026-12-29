@@ -1,17 +1,18 @@
 {
   "batch": "open-ic-education",
-  "base": 102,
+  "base": 105,
   "versions": {
     "facts": "d4f4d043a5e263cf62bd85b037fc8f64b0e66cdd509c426dab0b6776de0c6b75",
     "zh": "bbcf359b9a754afc6b88028639436ccd1c3c8a782d541a9e381d7dee2e3ea7cf",
     "en": "63f484d4f1239b38d5f8d7870cdc8de78654d7a8aba777be1393c82df7b3aa98",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "2ef9078afb78020f21aa1b64bf38456edf90130c07f021cd2395b3d46bdab8cd"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "2ef9078afb78020f21aa1b64bf38456edf90130c07f021cd2395b3d46bdab8cd",
+    "ja": "5105f6e38903ebf34b8f5ad5a30a1c56acebcabc97e2cf06a30c24c7c124306a"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.903Z",
+  "reviewedAt": "2026-12-29T08:37:24.872Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -175,5 +177,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，open-ic-education 校样 04da2112ee66，界面 508377640b39。核对本批次 2 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 25 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for open-ic-education. Proof b630ed973d07, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 25 sources."
 }

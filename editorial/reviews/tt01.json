@@ -1,17 +1,18 @@
 {
   "batch": "tt01",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "99d6cb5903b14e7d67553e6f1480188f57f19ac932e2c0c7aec31690a21a1ac1",
     "zh": "70e51e0e23725a04e636e802ccc8fece28785f83afa1539d68f1211c4d57ca9b",
     "en": "f7ecd35bab600bda67d8d763ab3ed77aee7a21c6e1d7f8ccf80a79e3575a36cb",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "3ce2513544de3545315646457e83b06c4edae065b71e22ebc7325035e5d1f0fa"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "3ce2513544de3545315646457e83b06c4edae065b71e22ebc7325035e5d1f0fa",
+    "ja": "3ea68ad2007bd4cf4ea491fd543046023310463db204cbdf17616ab22ef24180"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.378Z",
+  "reviewedAt": "2026-12-29T08:37:23.645Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -43,5 +45,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，tt01 校样 55f4580a9bc9，界面 508377640b39。核对本批次 8 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 3 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for tt01. Proof fd6e77e47c12, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 3 sources."
 }

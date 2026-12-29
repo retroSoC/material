@@ -42,7 +42,7 @@ test('legacy packages remain bilingual and cannot be mistaken for a new language
   }
 });
 
-test('v1 readers agree on three languages and reject mixed manifests, cached formats and incomplete snapshots',
+test('v1 readers agree on four languages and reject mixed manifests, cached formats and incomplete snapshots',
   { timeout: 30000 }, async () => {
     const f = fixture();
     try {
@@ -59,7 +59,7 @@ test('v1 readers agree on three languages and reject mixed manifests, cached for
       const file = 'editions/1/manifest.json';
       const manifest = read(file);
       for (const meta of [root, manifest]) expect(meta).toMatchObject({
-        schemaVersion: 1, revision: 1, format: 'trilingual', languages: ['zh', 'zh-tw', 'en'],
+        schemaVersion: 1, revision: 1, format: 'quadrilingual', languages: ['zh', 'zh-tw', 'en', 'ja'],
       });
       const client = openDataset(api, 1);
       const signal = new AbortController().signal;
@@ -84,6 +84,13 @@ test('v1 readers agree on three languages and reject mixed manifests, cached for
       // A matching file digest is insufficient if any required translation is missing.
       const archive = 'editions/1/archive.json';
       const partial = read(archive);
+      const originalWiki = structuredClone(partial.wiki['tiny-tapeout']);
+      delete partial.wiki['tiny-tapeout'].ja;
+      manifest.files[archive] = save(archive, partial);
+      save('editions.json', { ...root, manifest: save(file, manifest) });
+      expect(() => openDataset(api, 1).snapshot()).toThrow(/ja/);
+      await expect(readEdition(1, signal)).rejects.toThrow(/ja/);
+      partial.wiki['tiny-tapeout'] = originalWiki;
       delete partial.wiki['tiny-tapeout']['zh-tw'];
       manifest.files[archive] = save(archive, partial);
       save('editions.json', { ...root, manifest: save(file, manifest) });

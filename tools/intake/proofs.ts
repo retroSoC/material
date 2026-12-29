@@ -6,7 +6,7 @@ import type { analyze } from './match';
 
 type Report = ReturnType<typeof analyze>;
 const text = z.string().trim().min(1).max(1200);
-const localized = z.strictObject({ zh: text, 'zh-tw': text, en: text });
+const localized = z.strictObject({ zh: text, 'zh-tw': text, en: text, ja: text });
 const draftSchema = z.strictObject({
   revision: z.int().positive(),
   drafts: z
@@ -30,7 +30,7 @@ export function renderProofs(input: unknown, report: Pick<Report, 'revision' | '
   if (drafts.revision !== report.revision) throw Error('Archive changed; compare again');
   const seen = new Set<string>();
   const lines = [
-    '# 本地三语校样 · 本機三語校樣 · Local trilingual proofs',
+    '# 本地四语校样 · 本機四語校樣 · Local four-language proofs · 四言語の校正刷り',
     '',
     '待编辑复核，未签核，未发布。待編輯複核，尚未簽核或發布。Pending review. Unpublished.',
     '',
@@ -60,6 +60,12 @@ export function renderProofs(input: unknown, report: Pick<Report, 'revision' | '
       escape(item.summary.en),
       '',
       '**Review** ' + escape(item.review.en),
+      '',
+      '### ' + escape(item.title.ja),
+      '',
+      escape(item.summary.ja),
+      '',
+      '**要確認** ' + escape(item.review.ja),
       '',
       'Group `' + g.id.slice(0, 12) + '` · ' + g.route + ' · ' + g.entities.join(', '),
       '',
@@ -146,9 +152,9 @@ export function proofTemplate(report: Report) {
     drafts: chosen.map((g) => ({
       group: g.id,
       version: g.version,
-      title: { zh: '', 'zh-tw': '', en: '' },
-      summary: { zh: '', 'zh-tw': '', en: '' },
-      review: { zh: '', 'zh-tw': '', en: '' },
+      title: { zh: '', 'zh-tw': '', en: '', ja: '' },
+      summary: { zh: '', 'zh-tw': '', en: '', ja: '' },
+      review: { zh: '', 'zh-tw': '', en: '', ja: '' },
     })),
   };
 }

@@ -1,0 +1,1 @@
+Jean-Luc Aufrancが2010年に創刊したメディアである。2025年3月、CNX Softwareの公式アカウントはEfablessが事業を停止したと伝えた。

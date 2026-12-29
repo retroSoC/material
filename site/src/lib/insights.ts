@@ -6,7 +6,7 @@ import { bounds, classify } from './report-period';
 
 const slug = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const phrase = z.string().trim().min(1);
-const pair = z.strictObject({ zh: phrase, 'zh-tw': phrase, en: phrase });
+const pair = z.strictObject({ zh: phrase, 'zh-tw': phrase, en: phrase, ja: phrase });
 const unique = (values: string[]) => new Set(values).size === values.length;
 const item = z.strictObject({
   event: slug,

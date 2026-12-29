@@ -50,15 +50,15 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
       const entry = link('events/'+event.id,event.title+' ↗');
       entry.id = 'entry-coverage-'+event.id;
       const label = document.createElement('span');
-      label.textContent = (zh?'事件 · ':'Event · ')+event.on+(event.end?' – '+event.end:'');
+      label.textContent = (({ zh: '事件 · ', 'zh-tw': '事件 · ', en: 'Event · ', ja: '出来事 · ' })[lang])+event.on+(event.end?' – '+event.end:'');
       heading.append(label,entry);
       const list = document.createElement('ul');
       // Keep publication order within each group, with undated articles last.
       for (const story of children.values()) {
         const li = document.createElement('li');
         const date = document.createElement('span');
-        date.textContent = (story.date ? (lang === 'zh-tw' ? '報導 · ' : lang === 'zh' ? '报道 · ' : 'Published · ')+story.date : (lang === 'zh-tw' ? '報導日期未知' : lang === 'zh' ? '报道日期未知' : 'Undated report'))+
-          ' · '+story.author+(story.pending ? (lang === 'zh-tw' ? ' · 待核實' : lang === 'zh' ? ' · 待核实' : ' · Pending'):'');
+        date.textContent = (story.date ? (({ zh: '报道 · ', 'zh-tw': '報導 · ', en: 'Published · ', ja: '記事 · ' })[lang])+story.date : (({ zh: '报道日期未知', 'zh-tw': '報導日期未知', en: 'Undated report', ja: '記事の公開日不明' })[lang]))+
+          ' · '+story.author+(story.pending ? (({ zh: ' · 待核实', 'zh-tw': ' · 待核實', en: ' · Pending', ja: ' · 未確認' })[lang]):'');
         li.append(date,link('news/'+story.id,story.title));
         list.append(li);
       }
@@ -68,7 +68,7 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
     area.hidden = !groups.length;
     multi.querySelector('b')!.textContent=String(groups.filter(group=>group.stories.size>1).length);
     multi.hidden=!groups.length;
-    return zh ? groups.length+(lang === 'zh-tw' ? ' 個事件 · ' : ' 个事件 · ')+count+(lang === 'zh-tw' ? ' 篇報導（去重）' : ' 篇报道（去重）') :
+    return lang === 'ja' ? groups.length+'件の出来事 · 記事'+count+'件（重複を除く）' : zh ? groups.length+(lang === 'zh-tw' ? ' 個事件 · ' : ' 个事件 · ')+count+(lang === 'zh-tw' ? ' 篇報導（去重）' : ' 篇报道（去重）') :
       groups.length+(groups.length===1?' event · ':' events · ')+count+(count===1?' distinct report':' distinct reports');
   };
 }

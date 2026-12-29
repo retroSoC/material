@@ -1,17 +1,18 @@
 {
   "batch": "design-flow-reports",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "9801fd8efd548b4963ede8cf9ac50caa3da11a09f324f2b54b4270f638178bab",
     "zh": "aa00d811de4e524451e2b28134e5ce5b62e1b164c80aada0c22555e1f6c2d8ab",
     "en": "c1d5684c299423838cb682a88d03fe4c7657f51097dc735cdce0905f2159782a",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "f67f5517da91831199d31ecae0911f98b61fe7ffef08d31c6bf7eb0312dea823"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "f67f5517da91831199d31ecae0911f98b61fe7ffef08d31c6bf7eb0312dea823",
+    "ja": "b446e26c057f337aebf5a45349a822d5651f9964589cde4f827e1367a631df02"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.848Z",
+  "reviewedAt": "2026-12-29T08:38:03.690Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -391,5 +393,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，design-flow-reports 校样 f5687caa60af，界面 508377640b39。核对本批次 7 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 61 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch. Proof c59d82d57856, UI eac44ecda7f5. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and prior text unchanged. Retained v105 source and identity checks for 61 sources."
 }

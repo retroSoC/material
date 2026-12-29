@@ -69,7 +69,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     f.decide('yanqihu');
     const first = candidates(f.root, f.state(), ['tt01', 'yanqihu'], 'Fixture release');
     await materialize(f.root, first);
-    expect(manifest().pages.length).toBe(60);
+    expect(manifest().pages.length).toBe(20 * languages.length);
     expect(manifest().records).not.toContain('retrosoc');
     expect(existsSync(file('illustrations/retrosoc.svg'))).toBe(false);
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
@@ -83,7 +83,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       'Fixture approval note',
       '1889856202001273007',
       'retrosoc-plan',
-      '本地双语预览','本地三语预览','本地三語預覽','Local trilingual preview',
+      'Local four-language preview','本地四语预览','本地双语预览','本地三语预览','本地三語預覽','Local trilingual preview',
       'Local bilingual preview',
     ]) {
       expect(visible.includes(marker), marker).toBe(false);
@@ -207,7 +207,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     await page.locator('#correction form button').click();
     await expect(page.locator('#correct-result textarea')).toHaveValue(/tt01-opens · v2/);
     expect(read(file('zh/wiki/tiny-tapeout/index.html'))).toContain('>152</dd>');
-    expect(manifest().pages.length).toBe(72);
+    expect(manifest().pages.length).toBe(24 * languages.length);
     for (const lang of ['zh', 'en']) {
       expect(
         (await browserSearch(page, lang, sentinel)).some((path) => path.endsWith('/news/retrosoc-tt10/')),
@@ -234,7 +234,7 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
       editor: 'Fixture editor',
       reason: 'Source retracted',
     });
-    expect(manifest().pages.length).toBe(42);
+    expect(manifest().pages.length).toBe(14 * languages.length);
     expect(manifest().revision).toBe(3);
     await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
     await expect(page.locator('.ask-feedback')).toContainText('无法核实');
@@ -351,7 +351,7 @@ test('published search, subscription scopes and language links agree on the proj
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'languages', { value: ['ja', 'zh-TW', 'en'] });
     });
-    await verifyLanguageEntry(page, host + '/', 'zh-tw');
+    await verifyLanguageEntry(page, host + '/', 'ja');
     const { site } = siteAddress();
     const files = readdirSync(out, { recursive: true, encoding: 'utf8' });
     const documents = files
@@ -400,6 +400,20 @@ test('published search, subscription scopes and language links agree on the proj
         );
       }
       await page.locator('.launch-search').click();
+      if(lang==='ja'){
+        const search=async(value:string)=>{
+          await page.locator('#lookup-query').fill(value);
+          await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine','pagefind');
+          return page.locator('#lookup li a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
+        };
+        const tt=await search('TT01');
+        expect(tt).toContain(base+'/ja/wiki/tiny-tapeout/');
+        expect(await search('ＴＴ０１')).toEqual(tt);
+        const kana=await search('テープアウト');
+        expect(kana.length).toBeGreaterThan(0);
+        expect(await search('てーぷあうと')).toEqual(kana);
+        expect(await search('ﾃｰﾌﾟｱｳﾄ')).toEqual(kana);
+      }
       await page.locator('#lookup-query').fill('152');
       await expect(page.locator('#lookup [role=status]')).toHaveAttribute('data-engine', 'pagefind');
       await expect(page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]')).toHaveCount(1);
@@ -413,7 +427,7 @@ test('published search, subscription scopes and language links agree on the proj
       const prompt=page.locator('#ask-query');
       await expect(prompt).toBeFocused();
       expect(requests.some(u=>u.includes('/api/v1/'))).toBe(false);
-      await prompt.fill(lang==='zh-tw'?'TT01 有多少件投稿？':lang==='zh'?'TT01 有多少个投稿项目？':'How many projects were submitted to TT01?');
+      await prompt.fill(lang==='ja'?'TT01 の応募件数は何件ですか？':lang==='zh-tw'?'TT01 有多少件投稿？':lang==='zh'?'TT01 有多少个投稿项目？':'How many projects were submitted to TT01?');
       await prompt.press('Enter');
       const answer=page.locator('[data-claim=tt01-projects]');
       await expect(answer).toContainText('152');
@@ -438,7 +452,7 @@ test('published search, subscription scopes and language links agree on the proj
       await page.route(host+'/api/v1/editions.json',r=>r.abort());
       await prompt.fill('When did TT01 close?');
       await prompt.press('Enter');
-      await expect(page.locator('.ask-feedback')).toContainText(lang==='zh-tw'?'無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。':lang==='zh'?'无法核实':'Cannot verify');
+      await expect(page.locator('.ask-feedback')).toContainText(lang==='ja'?'現在の版を確認できません':lang==='zh-tw'?'無法確認目前版本。請連上網路後重新整理頁面，或切回搜尋。':lang==='zh'?'无法核实':'Cannot verify');
       await expect(page.locator('#answer-body a')).toHaveCount(0);
       await page.unroute(host+'/api/v1/editions.json');
       await page.locator('#search-mode').click();
@@ -457,7 +471,7 @@ test('a submitted correction needs editorial review and yields one bilingual upd
   try {
     const data = f.snapshot('tt01').data;
     const original = data.sources.find((s) => s.id === 'tt01-report')!;
-    const pair = { zh:'示例专题', 'zh-tw':'範例專題', en:'Fixture perspective' };
+    const pair = { zh:'示例专题', 'zh-tw':'範例專題', en:'Fixture perspective', ja:'テスト用の特集' };
     const issue: Issue = {
       id:'fixture', period:'year', until:'2022-12-31', title:pair, intro:pair,
       sections:[{event:'tt01-opens', sources:[original.id], heading:pair, body:pair}], pin:'',

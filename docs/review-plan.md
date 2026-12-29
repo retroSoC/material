@@ -39,9 +39,9 @@
 
 1. 运行 `pnpm review:plan A02` 查看该批的行段、原始 ID、整理目标、疑点和已关联 ID。`pnpm review:plan` 列出全部批次，两条命令都会把完整对照表写到本地 `.cache/editorial/backlog.tsv`。用原始 ID 在 [mapping.tsv](../data/library/mapping.tsv) 和对应类型文件中查回上下文。
 2. 编辑按主张检查原始链接、作者身份、日期精度、计量口径和原文限定语。查 [review.json](../data/library/review.json) 中的疑点及相近记录。遇到不同口径的数字分别说明。保留线索、证据不足、仍有冲突的项目要在 PR 中列出原始 ID 和公开可写的理由，不以填满批次为目标。
-3. 开发者复用已有事实 ID。维护顶层 YAML、成对百科正文和 [批次引用](../editorial/batches.yaml)。在 [计划](../editorial/backlog.yaml) 的该批填写 `batch` 对应的编辑批次名。修改 [映射规则](../tools/migration/links.ts) 后运行 `pnpm migrate` 并检查生成差异。不要修改 `info.md` 或直接编辑生成文件。
-4. 按[编辑指南](editorial.md)生成双语校样，取得对应版本的人工决定。审核通过才将快照加入历史。未获批的草稿、留档的身份线索和暂停字段均不得进入公开输出。程序中的 `linked` 要求该行每个整理目标均能指向指定批次内的生效记录。只留档的行继续计入未关联量，审核进度和公开关联量分开记录。
-5. 一个审核批次使用一个短期分支和一个 PR。运行 `pnpm validate`、`pnpm check` 和 `pnpm review:plan`，核对既有版本、去重、日期、失效引用和中英文切换。通过独立审查和托管检查后合并，核对 [Pages 部署](pages.md)、线上样本与版本清单，再删除对应分支。
+3. 开发者复用已有事实 ID。维护顶层 YAML、四语百科正文和 [批次引用](../editorial/batches.yaml)。在 [计划](../editorial/backlog.yaml) 的该批填写 `batch` 对应的编辑批次名。修改 [映射规则](../tools/migration/links.ts) 后运行 `pnpm migrate` 并检查生成差异。不要修改 `info.md` 或直接编辑生成文件。
+4. 按[编辑指南](editorial.md)生成四语校样，取得对应版本的编辑决定。审核通过才将快照加入历史。未获批的草稿、留档的身份线索和暂停字段均不得进入公开输出。程序中的 `linked` 要求该行每个整理目标均能指向指定批次内的生效记录。只留档的行继续计入未关联量，审核进度和公开关联量分开记录。
+5. 独立审核批次使用短期分支和 PR。共用记录或语言切换需要同步发布时，把相关批次放在同一 PR 并逐批签核。遵循[开发和交付规范](delivery.md)，Git 与 GitHub 协作使用英文。运行 `pnpm validate`、`pnpm check` 和 `pnpm review:plan`，核对既有版本、去重、日期、失效引用与四语切换。独立审查和托管检查通过后合并，重大变更另需维护者确认。核对同一合并提交的主分支检查、[Pages 部署](pages.md)、线上样本和版本清单。线上验收通过后才可清理对应远端分支，本地分支手动清理。
 
 ### 首版中仍有待核目标的行
 

@@ -38,6 +38,7 @@ jobs:
     outputs:
       samples: ${{ steps.integrity.outputs.samples }}
       legacy: ${{ steps.integrity.outputs.legacy }}
+      trilingual: ${{ steps.integrity.outputs.trilingual }}
     env:
       SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.check_run }}
       TRIGGER_ATTEMPT: ${{ github.event.workflow_run.run_attempt || '' }}
@@ -104,6 +105,7 @@ jobs:
         env:
           SAMPLES: ${{ needs.prepare.outputs.samples }}
           LEGACY: ${{ needs.prepare.outputs.legacy }}
+          TRILINGUAL: ${{ needs.prepare.outputs.trilingual }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -115,8 +117,11 @@ jobs:
           const samples = new Map(entries);
           assert(['true', 'false'].includes(process.env.LEGACY));
           const legacy = process.env.LEGACY === 'true';
-          if (legacy) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch');
-          const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+          assert(['true', 'false'].includes(process.env.TRILINGUAL));
+          const trilingual = process.env.TRILINGUAL === 'true';
+          assert(!(legacy && trilingual));
+          if (legacy || trilingual) assert.equal(process.env.GITHUB_EVENT_NAME, 'workflow_dispatch');
+          const languages = legacy ? ['zh', 'en'] : trilingual ? ['zh', 'zh-tw', 'en'] : ['zh', 'zh-tw', 'en', 'ja'];
           const required = [
             'manifest.json', 'api/v1/archive.json', 'pagefind/pagefind-entry.json',
             ...languages.flatMap(lang => [lang + '/', lang + '/feed.json']),

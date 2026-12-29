@@ -2,7 +2,7 @@
 import type { Language, Project } from '../../../schemas/archive';
 interface Props { lang: Language; project: Project }
 const { lang, project } = Astro.props;
-const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare' }[lang];
+const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare', ja: '比較' }[lang];
 ---
 <div class="project-pick interactive" data-pagefind-ignore>
   <label>
@@ -11,6 +11,6 @@ const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare' }[lang];
     {compare}
   </label>
   <a href="#project-compare" hidden>
-    {lang==='en'?'View selection':lang==='zh-tw'?'查看已選專案':'查看已选项目'} ↑
+    {({ zh: '查看已选项目', 'zh-tw': '查看已選專案', en: 'View selection', ja: '選択中のプロジェクトを見る' })[lang]} ↑
   </a>
 </div>

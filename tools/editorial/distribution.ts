@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { languages, type Language } from '../../schemas/archive';
+import { type Language } from '../../schemas/archive';
 import { languageTags } from '../../site/src/lib/i18n';
-import { datasetFormat, legacyLanguages } from '../../site/src/lib/record-keys';
+import { datasetFormat, editionLanguages } from '../../site/src/lib/record-keys';
 import { channels, formats } from '../../site/src/lib/subscriptions';
 import { groups } from './batch';
 import type { Edition, Entry } from './history';
@@ -126,8 +126,9 @@ ${entries.join('\n')}
   }
 }
 
-function sitemap(site: string, paths: string[], legacy: boolean) {
-  const locales = legacy ? legacyLanguages : languages;
+function sitemap(site: string, paths: string[], edition: Edition) {
+  const {legacy} = edition;
+  const locales = editionLanguages(edition);
   const entries = paths.map((path) => {
     const slash = path.indexOf('/');
     if (slash < 0 || !locales.some(lang => lang === path.slice(0, slash))) throw Error('Invalid language path ' + path);
@@ -145,7 +146,7 @@ ${entries.join('\n')}
 export function publicFiles(out: string, edition: Edition, paths: string[], log: Entry[]) {
   const { site, base } = siteAddress();
   const { data, wiki, last, legacy } = edition;
-  const locales = legacy ? legacyLanguages : languages;
+  const locales = editionLanguages(edition);
   const stamp = { revision: last?.sequence ?? 0, updatedAt: last?.createdAt ?? null };
   const versions = stamps(edition, log);
   const totals = {
@@ -158,7 +159,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
     join(out, 'manifest.json'),
     json({
       ...stamp,
-      ...(legacy ? {} : { format: datasetFormat }),
+      ...(legacy ? {} : { format: edition.trilingual ? 'trilingual' : datasetFormat }),
       languages: locales,
       totals,
       records: groups.flatMap((group) => data[group].map((row) => row.id)),
@@ -170,7 +171,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
   // query snapshot, retaining the exact historical encoding for old pins.
   const archive = { ...stamp, totals, ...data, wiki, versions: Object.fromEntries(versions) };
   write(join(api, 'archive.json'), stamp.revision < 94 ? json(archive) : JSON.stringify(archive)+'\n');
-  write(join(out, 'sitemap.xml'), sitemap(site, paths, legacy));
+  write(join(out, 'sitemap.xml'), sitemap(site, paths, edition));
   if (!last) return;
   const source = new Map(data.sources.map((s) => [s.id, s.url]));
   for (const group of groups) {
@@ -200,6 +201,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
       'revision',
       'updated_at',
       ...(legacy ? [] : ['zh-tw', 'summary_zh-tw']),
+      ...(locales.includes('ja') ? ['ja', 'summary_ja'] : []),
     ];
     const csv = [header.map(csvCell).join(',')];
     for (const row of rows) {
@@ -220,6 +222,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
           row.revision,
           row.updatedAt,
           ...(legacy ? [] : [title['zh-tw'], summary['zh-tw']]),
+          ...(locales.includes('ja') ? [title.ja, summary.ja] : []),
         ]
           .map(csvCell)
           .join(','),
@@ -235,7 +238,7 @@ export function publicFiles(out: string, edition: Edition, paths: string[], log:
       sitemap(
         site,
         paths.filter((p) => p.startsWith(lang + '/')),
-        legacy,
+        edition,
       ),
     );
     feeds(out, site, edition, lang, versions);

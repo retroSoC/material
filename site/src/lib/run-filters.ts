@@ -80,7 +80,7 @@ export function setupRuns(lang: Language) {
     empty.hidden = count !== 0;
     document.querySelector<HTMLElement>('.run-list')!.hidden = !count;
     document.querySelector<HTMLElement>('[data-run-count]')!.textContent =
-      zh ? '共 '+count+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录') : count+(count===1?' record':' records');
+      lang === 'ja' ? '全'+count+'件' : zh ? '共 '+count+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录') : count+(count===1?' record':' records');
     if (update) {
       const url = new URL(location.href);
       url.search = params.toString();

@@ -29,11 +29,11 @@ const original = {
 };
 
 describe('preview replay', () => {
-  it('counts language triplets and hashes sorted relative paths and exact bytes without listing contents', () => {
+  it('counts all four languages and hashes sorted relative paths and exact bytes without listing contents', () => {
     const files = preview();
     const summary = summarizePreview(new Map([...files].reverse()), '/');
     expect(summary).toEqual(original.dist);
-    expect(summary).toMatchObject({ files: 9, zh: 1, 'zh-tw': 1, en: 1 });
+    expect(summary).toMatchObject({ files: 11, zh: 1, 'zh-tw': 1, en: 1, ja: 1 });
     expect(JSON.stringify(summary)).not.toMatch(/style\.css|example|index\.html/);
     files.set('_astro/style.css', Buffer.from('example\n'));
     const changed = summarizePreview(files, '/');
@@ -60,7 +60,7 @@ describe('preview replay', () => {
     expect(() => summarizePreview(preview().set('en/index.html', files.get('zh/index.html')!), '/')).toThrow();
   });
 
-  it('requires both distinct alternate language targets and rejects a mixed-script label', () => {
+  it('requires three distinct alternate language targets and rejects a mixed-script label', () => {
     const files = preview('/material/');
     const html = files.get('en/index.html')!.toString();
     for (const bad of [

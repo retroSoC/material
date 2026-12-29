@@ -35,7 +35,7 @@ const manifest = z.strictObject({
     tests: z.literal('not-run'),
   }),
   dist: z.strictObject({
-    files: count, zh: count, 'zh-tw': count, en: count, pathsSha256: digest, sha256: digest,
+    files: count, zh: count, 'zh-tw': count, en: count, ja: count, pathsSha256: digest, sha256: digest,
   }),
 });
 
@@ -46,8 +46,8 @@ const hash = (input: string | Buffer) => createHash('sha256').update(input).dige
 // checkout path, filesystem ordering, timestamps and local path separators.
 export function summarizePreview(files: Map<string, Buffer>, base: string) {
   const names = [...files.keys()].sort();
-  const pages = { zh: 0, 'zh-tw': 0, en: 0 };
-  const bad = () => new ReplayError('Missing or invalid trilingual preview for SITE_BASE.');
+  const pages = { zh: 0, 'zh-tw': 0, en: 0, ja: 0 };
+  const bad = () => new ReplayError('Missing or invalid four-language preview for SITE_BASE.');
   for (const path of ['index.html', '404.html', ...languages.flatMap(lang =>
     [lang + '/index.html', lang + '/search.json'])]) {
     if (!files.has(path)) throw bad();

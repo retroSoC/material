@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { archiveSchema, legacyArchiveSchema, languages, type Archive, type Language } from '../../schemas/archive';
+import { archiveSchema, legacyArchiveSchema, trilingualArchiveSchema, languages, type Archive, type Language } from '../../schemas/archive';
 import { validateArchive } from '../archive';
 
 export const slug = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
@@ -39,7 +39,7 @@ export function batches(root: string) {
 
 export function glossary(root: string) {
   const terms = z
-    .array(z.strictObject({ zh: label, 'zh-tw': label, en: label, aliases: z.array(label) }))
+    .array(z.strictObject({ zh: label, 'zh-tw': label, en: label, ja: label, aliases: z.array(label) }))
     .min(1)
     .parse(yamlInput(root, 'editorial/glossary.yaml'));
   if (!unique(terms.map((t) => t.zh))) throw new Error('Duplicate glossary term');
@@ -94,18 +94,26 @@ export const legacySnapshotSchema = z.strictObject({
   glossary: hash,
   ui: hash,
 });
-export const snapshotSchema = legacySnapshotSchema.extend({
-  data: archiveSchema,
+export const trilingualSnapshotSchema = legacySnapshotSchema.extend({
+  data: trilingualArchiveSchema,
   wiki: z.record(z.string(), z.strictObject({ zh: label, 'zh-tw': label, en: label })),
 });
+export const snapshotSchema = trilingualSnapshotSchema.extend({
+  data: archiveSchema,
+  wiki: z.record(z.string(), trilingualSnapshotSchema.shape.wiki.valueType.extend({ ja: label })),
+});
 export type Snapshot = z.infer<typeof snapshotSchema>;
-export type PublishedSnapshot = Snapshot | z.infer<typeof legacySnapshotSchema>;
+export type PublishedSnapshot = Snapshot | z.infer<typeof trilingualSnapshotSchema> | z.infer<typeof legacySnapshotSchema>;
 
 // Each valid batch contains at least one entity. Strict snapshot parsing rules
-// out a mixture of two- and three-language fields within it.
+// out a mixture of language sets within it.
 export function legacySnapshot(snapshot: PublishedSnapshot) {
   const first = snapshot.data.entities[0];
   return !!first && !Object.hasOwn(first.name, 'zh-tw');
+}
+export function trilingualSnapshot(snapshot: PublishedSnapshot) {
+  const first = snapshot.data.entities[0];
+  return !!first && Object.hasOwn(first.name, 'zh-tw') && !Object.hasOwn(first.name, 'ja');
 }
 type Group = keyof Archive;
 export type Draft = { group: Group; index: number; row: Record<string, unknown> & { id: string } };
@@ -134,7 +142,7 @@ export function social(url: string) {
 }
 
 export function checkSnapshot(snapshot: PublishedSnapshot, requireChecked = true) {
-  const data = validateArchive(snapshot.data, legacySnapshot(snapshot));
+  const data = validateArchive(snapshot.data, legacySnapshot(snapshot), trilingualSnapshot(snapshot));
   if (!data.entities.length) throw new Error(snapshot.name + ': a publication batch needs a project');
   const keys = Object.keys(snapshot.wiki);
   if (data.entities.length !== keys.length || data.entities.some((p) => !Object.hasOwn(snapshot.wiki, p.id))) {
@@ -181,7 +189,7 @@ function selectDraft(
   );
   const wiki: Snapshot['wiki'] = {};
   for (const { id } of data.entities) {
-    const pair = { zh: article(root, id, 'zh'), 'zh-tw': article(root, id, 'zh-tw'), en: article(root, id, 'en') };
+    const pair = { zh: article(root, id, 'zh'), 'zh-tw': article(root, id, 'zh-tw'), en: article(root, id, 'en'), ja: article(root, id, 'ja') };
     for (const lang of languages)
       if (!pair[lang]) throw new Error('Missing translation: content/wiki/' + id + '/' + lang + '.md');
     wiki[id] = pair;
@@ -212,10 +220,11 @@ export const localizedFields = {
 export function revisions(snapshot: PublishedSnapshot) {
   const shared: unknown[] = [];
   const legacy = legacySnapshot(snapshot);
-  const copy: Record<Language, unknown[]> = { zh: [], 'zh-tw': [], en: [] };
+  const hasJapanese = !legacy && !trilingualSnapshot(snapshot);
+  const copy: Record<Language, unknown[]> = { zh: [], 'zh-tw': [], en: [], ja: [] };
   const append = (id: string, field: string, text: Partial<Record<Language, string>>) => {
     for (const lang of languages) {
-      if (legacy && lang === 'zh-tw') continue;
+      if ((legacy && lang === 'zh-tw') || (!hasJapanese && lang === 'ja')) continue;
       copy[lang].push([id, field, text[lang]]);
     }
   };
@@ -267,6 +276,7 @@ export function revisions(snapshot: PublishedSnapshot) {
     zh: digest(copy.zh),
     ...(legacy ? {} : { 'zh-tw': digest(copy['zh-tw']) }),
     en: digest(copy.en),
+    ...(hasJapanese ? { ja: digest(copy.ja) } : {}),
     glossary: snapshot.glossary,
     ui: snapshot.ui,
   };

@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
-export const languages = ['zh', 'zh-tw', 'en'] as const;
+export const languages = ['zh', 'zh-tw', 'en', 'ja'] as const;
 export type Language = typeof languages[number];
 const text = z.string().trim().min(1);
 const legacyText = z.strictObject({ zh: text, en: text });
-const localized = legacyText.extend({ 'zh-tw': text });
+const trilingualText = legacyText.extend({ 'zh-tw': text });
+const localized = trilingualText.extend({ ja: text });
 const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const links = z.array(id).min(1);
 const date = z.union([
@@ -21,7 +22,7 @@ export const designStages = ['planned','listed','submitted','fabricated','return
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 
 // The legacy validator is reserved for replaying immutable bilingual snapshots.
-function archiveWith<T extends typeof legacyText | typeof localized>(localized: T) {
+function archiveWith<T extends typeof legacyText | typeof trilingualText | typeof localized>(localized: T) {
   const source = z.strictObject({
     id,
     name: localized,
@@ -157,6 +158,7 @@ function archiveWith<T extends typeof legacyText | typeof localized>(localized: 
 }
 
 export const legacyArchiveSchema = archiveWith(legacyText);
+export const trilingualArchiveSchema = archiveWith(trilingualText);
 export const archiveSchema = archiveWith(localized);
 export type Archive = z.infer<typeof archiveSchema>;
 export type Project = Archive['entities'][number];

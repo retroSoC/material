@@ -27,7 +27,7 @@ import { writeDataset } from '../dataset/files';
 // draft Markdown, YAML, migration input or editorial forms during this build.
 function render(root: string, stage: string, edition: Edition, profiles:string|null) {
   if (!edition.active.size) return [];
-  if (edition.legacy) throw new Error('A full trilingual review is required before publishing this interface.');
+  if (edition.legacy || edition.trilingual) throw new Error('A full four-language review is required before publishing this interface.');
   const copy = insightCopy(root);
   if (edition.approvedUI !== interfaceRevision(root, copy, profiles)) {
     throw new Error('Interface copy has changed since review. Review the interface with a current batch.');
@@ -91,7 +91,7 @@ function render(root: string, stage: string, edition: Edition, profiles:string|n
   ];
   const expected = languages.flatMap((lang) => routes.map((r) => lang + '/' + r)).sort();
   if (JSON.stringify(paths) !== JSON.stringify(expected))
-    throw new Error('Unexpected or missing trilingual HTML pages');
+    throw new Error('Unexpected or missing four-language HTML pages');
   return paths;
 }
 

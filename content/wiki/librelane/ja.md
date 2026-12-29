@@ -1,0 +1,3 @@
+Mohamed Gaberの回顧によると、2022年にEfablessでKareem Farid、Mohamed ShalanとともにOpenLaneの書き直しに着手した。従来の設定ファイルとの互換性を保ちつつ、フローの拡張を容易にすることが狙いだった。
+
+Efablessの事業停止後、GaberはFOSSi財団に加わってコードの保守を続けた。チームは後継版をLibreLaneの名称で公開した。

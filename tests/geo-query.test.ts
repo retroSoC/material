@@ -39,7 +39,8 @@ describe('second geography pass and role-specific queries',()=>{
     type Review=(typeof data.events)[number]['placeReview'];
     const locationFacts=(review:Review|null)=>{
       if(!review)return review;
-      const {en,...translations}=review.note;
+      const {en,ja,...translations}=review.note;
+      if(ja!==undefined)expect(ja.trim()).not.toBe('');
       expect(en.trim()).not.toBe('');
       return {...review,note:translations};
     };

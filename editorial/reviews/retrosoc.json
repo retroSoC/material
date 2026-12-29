@@ -1,17 +1,18 @@
 {
   "batch": "retrosoc",
-  "base": 103,
+  "base": 105,
   "versions": {
     "facts": "791ff041d7866d700c8bea1b572a5d80a6b737f2c656bb0a550db19a2fd077dd",
     "zh": "1321fcb34176cccb257959fd96f7566c0abdef76e73271fbc85aff2329094104",
     "en": "ecfa53cf22d9084b47e48377ab722695340360868b1ee6b04e1859d8b66375dc",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "1393915017fc7dde70fc14d72414fd7f91df3a6b301e59604031ab4012225a33"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "1393915017fc7dde70fc14d72414fd7f91df3a6b301e59604031ab4012225a33",
+    "ja": "cf93976c09064841cdcf9ec4c3f57eb5d18b32f4ba6989fa6548a47c41242e06"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.412Z",
+  "reviewedAt": "2026-12-29T08:37:23.769Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -55,5 +57,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，retrosoc 校样 098d167e5b8c，界面 508377640b39。核对本批次 9 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 5 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for retrosoc. Proof 415b34229776, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 5 sources."
 }

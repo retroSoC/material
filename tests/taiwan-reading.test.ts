@@ -14,7 +14,7 @@ import { createTools } from '../tools/knowledge/tools';
 const data = loadArchive();
 const articles = readWiki(data);
 const wiki = Object.fromEntries(data.entities.map(({id}) => [id, {
-  zh: articles[id+'/zh.md'], 'zh-tw': articles[id+'/zh-tw.md'], en: articles[id+'/en.md'],
+  zh: articles[id+'/zh.md'], 'zh-tw': articles[id+'/zh-tw.md'], en: articles[id+'/en.md'], ja: articles[id+'/ja.md'],
 }]));
 const db = knowledge({ ...data, wiki, versions: {}, revision: 1, updatedAt: '2026-01-01T00:00:00Z' });
 const index = makeIndex(db);
@@ -22,8 +22,8 @@ const ask = (question: string) => answer(db, index, question, 'zh-tw');
 
 describe('Taiwan Chinese publication inputs', () => {
   it('has independent copy including every wiki body, insight and stage', () => {
-    expect(languages).toEqual(['zh', 'zh-tw', 'en']);
-    expect(Object.keys(articles)).toHaveLength(3 * data.entities.length);
+    expect(languages).toEqual(['zh', 'zh-tw', 'en', 'ja']);
+    expect(Object.keys(articles)).toHaveLength(languages.length * data.entities.length);
     const raw = read('data/insights.yaml');
     expect(approvedIssues(data, raw)).toEqual(parseIssues(raw));
     expect(wiki['tiny-tapeout']['zh-tw']).toContain('硬體描述語言');

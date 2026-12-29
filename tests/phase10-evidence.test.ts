@@ -14,7 +14,7 @@ const projects=data.entities.filter(e=>e.kind==='project');
 const roles:Record<string,string[]>=baseline.roles;
 const known=new Map(data.sources.map(s=>[s.id,s]));
 
-test('the remaining 57 gaps and 45 existing profiles have individual trilingual decisions',()=>{
+test('the remaining 57 gaps and 45 existing profiles have individual four-language decisions',()=>{
   const rows=projects.filter(e=>Object.hasOwn(baseline.projects,e.id));
   expect(rows).toHaveLength(114);
   const groups=[0,0,0,0];
@@ -73,7 +73,8 @@ test('11 shuttle packages record evidence dates without inventing manufacturing 
     for(const item of prior.progress??[]){
       const updated=current.progress!.find(p=>p.stage===item.stage && p.source===item.source)!;
       expect(updated,old.id).toBeDefined();
-      const {en,...otherTranslations}=updated.note;
+      const {en,ja,...otherTranslations}=updated.note;
+      expect(ja.trim(),old.id).not.toBe('');
       expect(en.trim(),old.id).not.toBe('');
       expect(otherTranslations).toEqual({zh:item.note.zh,'zh-tw':item.note['zh-tw']});
       expect({...updated,note:otherTranslations}).toEqual({...item,note:otherTranslations});

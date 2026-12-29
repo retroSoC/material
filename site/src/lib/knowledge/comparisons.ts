@@ -5,7 +5,8 @@ import { normalize } from './search';
 // Recognize only whole requests. A missing target, qualifier or record
 // must not silently turn an intersection into a broader lookup.
 export function comparison(db: Library, question: string, lang: Language) {
-  const zh=lang !== 'en';
+  const ja=lang==='ja';
+  const zh=lang==='zh'||lang==='zh-tw';
   const original=normalize(question).replace(/\.$/,'');
   const pdkOnly=/是哪些案例实际使用的工艺$/.test(original);
   const q=original
@@ -20,7 +21,7 @@ export function comparison(db: Library, question: string, lang: Language) {
   const done=(claims:ReturnType<typeof claim>[],note='')=>{
     if (!claims.length || claims.some(c=>!c.evidence.length)) return {
       status:'insufficient' as const,claims:[],candidates:[],
-      note:lang === 'zh-tw' ? '本版缺少可依相同標準比較的證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks enough evidence for a fair comparison.',
+      note:ja?'この版には同じ条件で比較できる資料がありません。':lang === 'zh-tw' ? '本版缺少可依相同標準比較的證據。' : lang === 'zh' ? '本版没有足以比较的同口径证据。' : 'This edition lacks enough evidence for a fair comparison.',
     };
     return {status:note?'qualified' as const:'answered' as const,claims,note,
       candidates:[...new Set(claims.map(c=>c.id))].slice(0,3)};
@@ -46,8 +47,8 @@ export function comparison(db: Library, question: string, lang: Language) {
         requested.get(e.target)===(e.relation==='implements-isa'));
       if (new Set(edges.map(e=>e.target)).size!==requested.size) return [];
       const links=edges.map(e=>{
-        const verb=e.relation==='implements-isa'?(lang === 'zh-tw' ? '實作 ' : lang === 'zh' ? '实现 ' : 'implements '):
-          e.relation==='uses-pdk'?(lang === 'zh-tw' ? '使用製程套件 ' : lang === 'zh' ? '使用工艺套件 ' : 'uses PDK '):(zh?'使用工具 ':'uses tool ');
+        const verb=e.relation==='implements-isa'?(ja?'実装した命令セット：':lang === 'zh-tw' ? '實作 ' : lang === 'zh' ? '实现 ' : 'implements '):
+          e.relation==='uses-pdk'?(ja?'使用した PDK：':lang === 'zh-tw' ? '使用製程套件 ' : lang === 'zh' ? '使用工艺套件 ' : 'uses PDK '):(ja?'使用ツール：':zh?'使用工具 ':'uses tool ');
         const target=db.data.entities.find(t=>t.id===e.target)!;
         return verb+target.name[lang];
       });
@@ -66,7 +67,7 @@ export function comparison(db: Library, question: string, lang: Language) {
     const {items}=db.compareRuns(runs,lang);
     if(items.some(r=>metric?!r.metric:!r.process)) return done([]);
     const result=done(items.map(row=>metric?
-      claim(row.metric!.id,row.name+(lang === 'zh-tw' ? ' 投稿專案 · ' : lang === 'zh' ? ' 投稿项目 · ' : ' submissions · ')+row.metric!.value):
+      claim(row.metric!.id,row.name+(ja?' 応募件数 · ':lang === 'zh-tw' ? ' 投稿專案 · ' : lang === 'zh' ? ' 投稿项目 · ' : ' submissions · ')+row.metric!.value):
       claim(row.id,row.name+' · '+row.process,row.processSource?[row.processSource]:row.sources)));
     return result.claims.length ? {...result,selection:{key:'compare' as const,ids:runs}} : result;
   }
@@ -85,9 +86,9 @@ export function comparison(db: Library, question: string, lang: Language) {
         const layout=stage.note.en.match(/\b(\d+) designs (?:in|on) the layout\b/)?.[1];
         if (!layout || [layout,String(metric.value)].sort().join()!==counts.slice(1).sort().join()) return done([]);
       }
-      return done([claim(metric.id,(lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
-        claim(id,(zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
-        lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'One count covers submissions. The other covers designs included in the layout sent for fabrication. Do not add the two counts.');
+      return done([claim(metric.id,(ja?'応募件数 · ':lang === 'zh-tw' ? '投稿專案 · ' : lang === 'zh' ? '投稿项目 · ' : 'Submissions · ')+metric.value),
+        claim(id,(ja?'確認日 · ':zh?'截至 ':'By ')+stage.asOf+' · '+stage.note[lang],[stage.source])],
+        ja?'応募件数と、製造用に提出したレイアウトに含まれる設計数です。集計対象が異なるため合算できません。':lang === 'zh-tw' ? '送交製造的設計數與投稿數分開列示，不能相加。' : lang === 'zh' ? '送制记录与投稿指标分别列示，不能相加。' : 'One count covers submissions. The other covers designs included in the layout sent for fabrication. Do not add the two counts.');
     }
     if (/^@\s*的(?:投稿)?截止日和报道日(?:期)?分别(?:是什么|是哪天)$|^what were the @ deadline and report date$|^when was the @ deadline and when was it reported$/.test(request)) {
       const deadlines=db.data.events.filter(e=>e.shuttle===id && e.kind==='deadline');
@@ -98,8 +99,8 @@ export function comparison(db: Library, question: string, lang: Language) {
       const [report]=articles;
       const publication=db.evidence(report.id,lang)[0].published;
       if (!publication) return done([]);
-      return done([claim(event.id,(zh?'截止 · ':'Deadline · ')+event.on),
-        claim(report.id,(lang === 'zh-tw' ? '原文發布 · ' : lang === 'zh' ? '原文发布 · ' : 'Published · ')+publication)]);
+      return done([claim(event.id,(ja?'応募締切 · ':zh?'截止 · ':'Deadline · ')+event.on),
+        claim(report.id,(ja?'記事公開日 · ':lang === 'zh-tw' ? '原文發布 · ' : lang === 'zh' ? '原文发布 · ' : 'Published · ')+publication)]);
     }
   }
   const number=q.match(/^(?:risc ?v\s*技术报告\s*(20\d\d \d+)\s*何时发布|when was risc v (?:technical )?report (20\d\d \d+) published)$/);

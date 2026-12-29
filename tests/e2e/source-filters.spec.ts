@@ -5,9 +5,9 @@ import { loadArchive } from '../../tools/archive';
 const { sources } = loadArchive();
 const visible = '.index-page .sources li:visible';
 
-for (const lang of ['zh', 'en'] as const) {
-  const peer = lang === 'zh' ? 'en' : 'zh';
-  const warning = lang === 'zh' ? /无效或重复/ : /invalid or repeated/i;
+for (const lang of ['zh', 'zh-tw', 'en', 'ja'] as const) {
+  const peer = lang === 'en' ? 'zh' : 'en';
+  const warning = { zh:/无效或重复/, 'zh-tw':/無效或重複/, en:/invalid or repeated/i, ja:/無効な条件または重複/ }[lang];
 
   test(`source filters reject unknown, empty and repeated parameters · ${lang}`, async ({ page }) => {
     const form = page.locator('.source-filters');
@@ -53,7 +53,7 @@ for (const lang of ['zh', 'en'] as const) {
     await expect(form.locator('[aria-invalid=true]')).toHaveCount(0);
     await expect(page.locator(visible)).toHaveCount(1);
     await expect(page.locator(visible)).toHaveAttribute('id', sample.id);
-    await expect(form.locator('[aria-live]')).toHaveText(lang === 'zh' ? '1 条来源' : '1 source');
+    await expect(form.locator('[aria-live]')).toHaveText({ zh:'1 条来源', 'zh-tw':'1 筆來源', en:'1 source', ja:'1件の出典' }[lang]);
     expect(new URL(page.url()).searchParams.getAll('grade')).toEqual([sample.grade]);
     await page.goto(lang + '/sources/?q=TT01&q=MPW7#' + sample.id);
     await expect(page.locator(visible)).toHaveCount(0);

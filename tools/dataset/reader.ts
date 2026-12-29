@@ -7,11 +7,11 @@ import { relations } from '../../site/src/lib/relations';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { archiveSchema, legacyArchiveSchema } from '../../schemas/archive';
-import { datasetLanguages, legacyLanguages } from '../../site/src/lib/record-keys';
+import { archiveSchema, legacyArchiveSchema, trilingualArchiveSchema } from '../../schemas/archive';
+import { datasetLanguages, legacyLanguages, trilingualLanguages } from '../../site/src/lib/record-keys';
 import { digest, groups, hash, slug } from '../editorial/batch';
 import { validateArchive } from '../archive';
-import { catalog, groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, legacyWikiText, type Group } from './contract';
+import { catalog, groupSchema, keyOf, schemaVersion, sourceIds, stamp, wikiText, legacyWikiText, trilingualWikiText, type Group } from './contract';
 import { bucketPath, fingerprint } from './files';
 
 const fileInfo = z.strictObject({ bytes: z.int().positive(), sha256: hash });
@@ -34,6 +34,7 @@ const archiveFields = {
   versions: z.record(slug, stamp),
 };
 const archive = archiveSchema.extend({ ...archiveFields, wiki: z.record(slug, wikiText) });
+const threeArchive = trilingualArchiveSchema.extend({ ...archiveFields, wiki: z.record(slug, trilingualWikiText) });
 const oldArchive = legacyArchiveSchema.extend({ ...archiveFields, wiki: z.record(slug, legacyWikiText) });
 const bucketSchema = header.extend({ records: z.record(z.string(), fileInfo) });
 const recordHeader = header.extend({
@@ -42,7 +43,9 @@ const recordHeader = header.extend({
 }).strict();
 const oldPages = z.strictObject({ zh: z.string(), en: z.string() });
 const oldRecord = recordHeader.extend({ pages: oldPages, wiki: legacyWikiText.optional() });
-const recordSchema = recordHeader.extend({ pages: oldPages.extend({ 'zh-tw': z.string() }), wiki: wikiText.optional() });
+const threePages = oldPages.extend({ 'zh-tw': z.string() });
+const threeRecord = recordHeader.extend({ pages: threePages, wiki: trilingualWikiText.optional() });
+const recordSchema = recordHeader.extend({ pages: threePages.extend({ ja: z.string() }), wiki: wikiText.optional() });
 
 // The caller supplies a trusted current revision. Never derive a filesystem path
 // from a link in the downloaded manifest, or fall back to an old snapshot.
@@ -73,6 +76,7 @@ export function openDataset(api: string, expected: number) {
   const languages = datasetLanguages(root);
   if (datasetLanguages(manifest) !== languages) throw Error('Mixed edition language formats');
   const legacy = languages === legacyLanguages;
+  const trilingual = languages === trilingualLanguages;
   if (groups.reduce((sum, group) => sum + manifest.counts[group], 0) !== manifest.total)
     throw new Error('Inconsistent edition total');
   function checked(path: string, info?: Info) {
@@ -86,10 +90,10 @@ export function openDataset(api: string, expected: number) {
     const path = bucketPath(key);
     if (!catalogs.has(path))
       catalogs.set(path, bucketSchema.parse(checked(path, manifest.files[path])).records);
-    const item = (legacy ? oldRecord : recordSchema).parse(
+    const item = (legacy ? oldRecord : trilingual ? threeRecord : recordSchema).parse(
       checked('records/' + key + '.json', catalogs.get(path)![key]),
     ) as z.infer<typeof recordSchema>;
-    const record = (legacy ? legacyArchiveSchema : archiveSchema).shape[group].element.parse(item.record);
+    const record = (legacy ? legacyArchiveSchema : trilingual ? trilingualArchiveSchema : archiveSchema).shape[group].element.parse(item.record);
     if (record.id !== id || item.group !== group || item.batch.revision > revision ||
         (group === 'entities') !== !!item.wiki ||
         digest([group, record, item.wiki ?? null]) !== item.contentHash ||
@@ -113,12 +117,12 @@ export function openDataset(api: string, expected: number) {
     if (!manifest.files[path]) throw new Error('Missing snapshot');
     // The public language list is validated before choosing a schema. Legacy
     // readers must never invent the missing third text or accept a mixed file.
-    const snapshot = (legacy ? oldArchive : archive).parse(read(path, manifest.files[path])) as z.infer<typeof archive>;
+    const snapshot = (legacy ? oldArchive : trilingual ? threeArchive : archive).parse(read(path, manifest.files[path])) as z.infer<typeof archive>;
     const { wiki, versions, totals, updatedAt, revision: number, ...rows } = snapshot;
     if (number !== revision || updatedAt !== manifest.updatedAt)
       throw new Error('Mixed edition snapshot');
-    const data = validateArchive(rows, legacy);
-    const entries = catalog({ data, wiki, legacy });
+    const data = validateArchive(rows, legacy, trilingual);
+    const entries = catalog({ data, wiki, legacy, trilingual });
     if (data.sources.some((s) => s.verification !== 'checked') ||
         groups.some((g) => data[g].length !== manifest.counts[g] || data[g].some(({ id }) =>
           !Object.hasOwn(versions, id) || versions[id].revision > revision)) ||

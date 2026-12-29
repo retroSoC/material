@@ -1,21 +1,24 @@
+import { localizedAliases } from '../i18n';
+import { normalizeJapanese } from '../japanese-query';
 import { foldChinese } from '../chinese-query';
 import type { Language, Milestone } from '../../../../schemas/archive';
 import type { Group } from '../record-keys';
 import type { Entry, Filters, Library } from './library';
 
-export const normalize = (value: string) => foldChinese(value).normalize('NFKC').toLowerCase()
+export const normalize = (value: string) => foldChinese(normalizeJapanese(value)).toLowerCase()
   .replace(/[^\p{L}\p{N}.]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const compact = (s: string) => normalize(s).replace(/[ .]/g, '');
 const parts = new Intl.Segmenter('zh', { granularity: 'word' });
+const japanese = new Intl.Segmenter('ja', { granularity:'word' });
 const ignore = new Set('when what was were is are did the a at on how much many does to do for of and in its from by have it first'.split(' '));
-const tokens = (q: string) => [...new Set([...parts.segment(normalize(q))]
+const tokens = (q: string) => [...new Set([...(/[ぁ-ヿ]/u.test(q) ? japanese : parts).segment(normalize(q))]
   .filter((s) => s.isWordLike && s.segment.length >= 2 && !ignore.has(s.segment))
   .map((s) => s.segment))];
 
 export function title({ row }: Entry, lang: Language) {
   if ('title' in row) return row.title[lang];
   if ('name' in row) return typeof row.name === 'string' ? row.name : row.name[lang];
-  return row.shuttle.toUpperCase() + (lang === 'zh-tw' ? ' 投稿件數' : lang === 'zh' ? ' 投稿项目数' : ' submitted projects');
+  return row.shuttle.toUpperCase() + (lang === 'ja' ? ' 応募件数' : lang === 'zh-tw' ? ' 投稿件數' : lang === 'zh' ? ' 投稿项目数' : ' submitted projects');
 }
 
 const intents: [RegExp, Milestone['kind']][] = [
@@ -28,7 +31,7 @@ const intents: [RegExp, Milestone['kind']][] = [
 export function makeIndex(db: Library) {
   const aliases = new Map<string, string[]>();
   for (const e of db.data.entities) {
-    aliases.set(e.id, [...new Set([e.id, ...Object.values(e.name), ...e.aliases].map(normalize))]);
+    aliases.set(e.id, [...new Set([e.id, ...Object.values(e.name), ...localizedAliases(e.aliases)].map(normalize))]);
   }
   const docs = [...db.entries.values()].map((entry) => {
     const { row } = entry;
@@ -59,7 +62,7 @@ export function makeIndex(db: Library) {
       if (version && !name.split(' ').some((word) => word.replace(/^v/, '') === version)) continue;
       if (q === normalize(row.id)) { score += 250; reasons.push('id'); }
       const label = labels.find((term) => term.length >= 2 &&
-        (/[\u3400-\u9fff]/.test(term) ? q.includes(term) : (' ' + q + ' ').includes(' ' + term + ' ')));
+        (/[ぁ-ヿ\u3400-\u9fff]/.test(term) ? q.includes(term) : (' ' + q + ' ').includes(' ' + term + ' ')));
       if (label) { score += 35; reasons.push('alias:' + label); }
       if (phrase && compact(name).includes(phrase)) { score += 55; reasons.push('title'); }
       for (const w of words) {

@@ -137,7 +137,7 @@ describe('review scope', () => {
   it('surfaces protected paths, review controls and bilingual layout work together', () => {
     const { steps } = plan('site/src/styles/global.css', '.github/workflows/check.yml', '.env.local');
     expect(steps[0]).toContain('Stop');
-    expect(steps.join(' ')).toMatch(/trusted base.*zh and en.*desktop and mobile.*pnpm check/);
+    expect(steps.join(' ')).toMatch(/trusted base.*zh, zh-tw, en and ja.*desktop and mobile.*pnpm check/);
     for (const path of ['info.md', 'LICENSE', 'dist/index.html', '.cache/workflow/a.json', 'data/library/.env']) {
       expect(plan(path).totals.has('protected or local')).toBe(true);
     }

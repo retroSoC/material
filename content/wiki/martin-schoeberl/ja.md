@@ -1,0 +1,1 @@
+Schoeberlは2023年、Chiselを使ってTiny Tapeoutのサンプル回路を動かした経験を紹介した。2025年2月にはLuca PezzarossaとともにDTUで4時間の実習形式のワークショップを開き、80人を超える参加者を集めた。

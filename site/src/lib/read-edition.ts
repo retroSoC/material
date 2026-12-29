@@ -3,8 +3,8 @@ import { readSubjects,type SubjectRows } from './subject-file';
 import { readKits, type Kit } from './kits';
 import type { Delta } from './trace';
 import type { Snapshot } from './knowledge/library';
-import { archiveSchema, legacyArchiveSchema, type Language } from '../../../schemas/archive';
-import { datasetLanguages, groups, legacyLanguages } from './record-keys';
+import { archiveSchema, legacyArchiveSchema, trilingualArchiveSchema, type Language } from '../../../schemas/archive';
+import { datasetLanguages, groups, legacyLanguages, trilingualLanguages } from './record-keys';
 import { base } from './i18n';
 
 type Info = {bytes:number;sha256:string};
@@ -62,8 +62,8 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
     advertised?file(kitsPath):undefined,withSubjects?file(subjectPath):undefined,
   ]);
   // Validate all localized fields, including nested roles and evidence notes.
-  // A fresh three-language edition cannot be read as an older bilingual one.
-  const schema = languages === legacyLanguages ? legacyArchiveSchema : archiveSchema;
+  // Require exactly the language set advertised by the approved manifest.
+  const schema = languages === legacyLanguages ? legacyArchiveSchema : languages === trilingualLanguages ? trilingualArchiveSchema : archiveSchema;
   for (const group of groups) schema.shape[group].parse(data[group]);
   const text = schema.shape.entities.element.shape.intro;
   if (Object.keys(data.wiki).length !== data.entities.length) throw Error('Incomplete wiki');

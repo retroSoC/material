@@ -3,7 +3,10 @@ import { matchLanguage } from '../site/src/lib/language-preference';
 
 describe('entry language', () => {
   it('uses the first supported browser language in preference order', () => {
-    expect(matchLanguage(['ja', 'zh-TW', 'en'])).toBe('zh-tw');
+    expect(matchLanguage(['ja', 'zh-TW', 'en'])).toBe('ja');
+    expect(matchLanguage(['fr', 'JA-jp', 'en'])).toBe('ja');
+    expect(matchLanguage(['en', 'ja'])).toBe('en');
+    expect(matchLanguage(['ja_', 'zh-TW', 'ja'])).toBe('zh-tw');
     expect(matchLanguage(['fr', 'en-GB', 'zh-CN'])).toBe('en');
     for (const tag of ['zh', 'ZH-hans', 'zh-CN', 'zh-SG', 'zh-MY', 'zh-Hans-HK', 'zh-Hans-TW']) {
       expect(matchLanguage([tag])).toBe('zh');

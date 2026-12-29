@@ -1,0 +1,3 @@
+Surelogはエラボレーション後の設計をUHDM形式で出力する。ほかのツールからも、UHDMのデータ形式と付属のライブラリを利用して設計構造を読み取れる。
+
+AntmicroはYosysのSystemVerilog対応を拡充する際にSurelogとUHDMを利用し、規模を縮小したOpenTitanの設計を使ってテストを進めた。

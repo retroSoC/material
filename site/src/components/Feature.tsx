@@ -37,7 +37,7 @@ export default function Feature({ projects, lang }: Props) {
   }
   const illustrated = index === 0;
   return (
-    <section className="feature" data-project={item.id} aria-label={lang === 'zh-tw' ? '精選檔案' : lang === 'zh' ? '精选档案' : 'Featured projects'}>
+    <section className="feature" data-project={item.id} aria-label={({ zh: '精选档案', 'zh-tw': '精選檔案', en: 'Featured projects', ja: '注目のプロジェクト' })[lang]}>
       <img className="cover-art" key={item.id}
         src={illustrated ? chip : base + '/illustrations/' + item.id + '.svg'}
         srcSet={illustrated ? small + ' 768w, ' + chip + ' 1536w' : undefined}
@@ -45,8 +45,8 @@ export default function Feature({ projects, lang }: Props) {
         width={illustrated ? 1536 : 640} height={illustrated ? 1024 : 422}
         fetchPriority={illustrated ? 'high' : 'auto'} loading={illustrated ? 'eager' : 'lazy'} alt="" />
       <div className="feature-label">
-        <b>{lang === 'zh-tw' ? '精選檔案' : lang === 'zh' ? '精选档案' : 'Featured archive'}</b>
-        <span>{illustrated ? (lang === 'zh-tw' ? 'AI 概念圖' : lang === 'zh' ? 'AI 概念图' : 'AI illustration') : (lang === 'zh-tw' ? '概念圖' : lang === 'zh' ? '概念图' : 'Illustration')}</span>
+        <b>{({ zh: '精选档案', 'zh-tw': '精選檔案', en: 'Featured archive', ja: '注目のプロジェクト' })[lang]}</b>
+        <span>{illustrated ? (({ zh: 'AI 概念图', 'zh-tw': 'AI 概念圖', en: 'AI illustration', ja: 'AI によるイメージ図' })[lang]) : (({ zh: '概念图', 'zh-tw': '概念圖', en: 'Illustration', ja: 'イメージ図' })[lang])}</span>
         {projects.length > 1 && (
           <details className="serial interactive"
             onBlur={e=>{ if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open=false; }}
@@ -56,7 +56,7 @@ export default function Feature({ projects, lang }: Props) {
                 e.currentTarget.querySelector('summary')?.focus();
               }
             }}>
-            <summary aria-label={lang === 'zh-tw' ? '選擇精選專案' : lang === 'zh' ? '选择精选项目' : 'Choose featured project'}>{digits(index + 1)} / {digits(projects.length)}</summary>
+            <summary aria-label={({ zh: '选择精选项目', 'zh-tw': '選擇精選專案', en: 'Choose featured project', ja: '注目のプロジェクトを選択' })[lang]}>{digits(index + 1)} / {digits(projects.length)}</summary>
             <div className="indicators">
               {projects.map((project,i)=>
                 <button key={project.id} type="button" aria-pressed={i===index} onClick={e=>{
@@ -76,10 +76,10 @@ export default function Feature({ projects, lang }: Props) {
       </div>
       <div className="feature-actions">
         <a className="primary" href={href(lang, 'wiki/' + item.id)}>
-          {lang === 'zh-tw' ? '閱讀檔案' : lang === 'zh' ? '阅读档案' : 'Read profile'} <Icon name="arrow" />
+          {({ zh: '阅读档案', 'zh-tw': '閱讀檔案', en: 'Read profile', ja: '詳細を読む' })[lang]} <Icon name="arrow" />
         </a>
         <a className="secondary" href={href(lang, 'timeline') + '?project=' + item.id}>
-          <Icon name="clock" size={16} /> {zh ? (lang === 'zh-tw' ? '專案歷程' : '项目历程') : <span><span className="long">Project </span>Timeline</span>}
+          <Icon name="clock" size={16} /> {lang === 'ja' ? '年表を見る' : zh ? (lang === 'zh-tw' ? '專案歷程' : '项目历程') : <span><span className="long">Project </span>Timeline</span>}
         </a>
       </div>
       {projects.length > 1 && (
@@ -89,10 +89,10 @@ export default function Feature({ projects, lang }: Props) {
             move(event.key === 'ArrowLeft' ? -1 : 1);
           }
         }}>
-          <button type="button" onClick={() => move(-1)} aria-label={lang === 'zh-tw' ? '上一個專案' : lang === 'zh' ? '上一个项目' : 'Previous project'}>
+          <button type="button" onClick={() => move(-1)} aria-label={({ zh: '上一个项目', 'zh-tw': '上一個專案', en: 'Previous project', ja: '前のプロジェクト' })[lang]}>
             <Icon name="prev" size={16} />
           </button>
-          <button type="button" onClick={() => move(1)} aria-label={lang === 'zh-tw' ? '下一個專案' : lang === 'zh' ? '下一个项目' : 'Next project'}>
+          <button type="button" onClick={() => move(1)} aria-label={({ zh: '下一个项目', 'zh-tw': '下一個專案', en: 'Next project', ja: '次のプロジェクト' })[lang]}>
             <Icon name="next" size={16} />
           </button>
         </div>

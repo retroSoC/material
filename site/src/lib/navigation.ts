@@ -48,9 +48,9 @@ function linkContext() {
       const full = ids.length >= 3;
       if (!included && !full) ids.push(id);
       target.searchParams.set('compare',ids.join(','));
-      add.textContent = included ? (lang === 'zh-tw' ? '檢視批次比較' : lang === 'zh' ? '查看批次对比' : 'View comparison') :
-        full ? (lang === 'zh-tw' ? '已選 3 個批次，前往調整' : lang === 'zh' ? '已选 3 个批次，前往调整' : 'Three selected · edit comparison') :
-        (lang === 'zh-tw' ? '加入批次比較' : lang === 'zh' ? '加入批次对比' : 'Add to comparison');
+      add.textContent = included ? (({ zh: '查看批次对比', 'zh-tw': '檢視批次比較', en: 'View comparison', ja: 'シャトルの比較を見る' })[lang]) :
+        full ? (({ zh: '已选 3 个批次，前往调整', 'zh-tw': '已選 3 個批次，前往調整', en: 'Three selected · edit comparison', ja: '3件選択済み・比較を編集' })[lang]) :
+        (({ zh: '加入批次对比', 'zh-tw': '加入批次比較', en: 'Add to comparison', ja: '比較に追加' })[lang]);
       add.href = target.href;
     }
     updateLanguageLinks((detail && original ? context : params).toString(), hash);
@@ -106,7 +106,7 @@ function linkContext() {
     }
     query.set('from', from);
     back.href = target.href;
-    back.querySelector('span')!.textContent = (zh ? '返回' : 'Back to ') + nav[from][lang];
+    back.querySelector('span')!.textContent = lang === 'ja' ? nav[from][lang]+'に戻る' : (zh ? '返回' : 'Back to ') + nav[from][lang];
   }
   const translated = new URLSearchParams(query);
   if (searchParams.has('feature')) translated.set('feature', searchParams.get('feature')!);
@@ -255,7 +255,7 @@ if (view && form) {
       selector.firstChild!.textContent=year.selectedOptions[0].text+' ';
       const total=Number(selected?.dataset.total ?? entries.length);
       const marked=Number(selected?.dataset.marked ?? bars.reduce((n,b)=>n+Number(b.dataset.marked),0));
-      view!.querySelector('[data-year-description]')!.textContent=zh?
+      view!.querySelector('[data-year-description]')!.textContent=lang === 'ja' ? total+'件の出来事 · 主な節目'+marked+'件' : zh?
         total+(lang === 'zh-tw' ? ' 筆事件 · ' : ' 条事件 · ')+marked+(lang === 'zh-tw' ? ' 個里程碑' : ' 个里程碑'):total+' events · '+marked+' milestones';
     }
     const oldest = params.get('order') === 'oldest';
@@ -299,7 +299,7 @@ if (view && form) {
     if (description) description.hidden=!grouped;
     empty.hidden = grouped ? !view!.querySelector<HTMLElement>('.coverage')!.hidden : !!count;
     results.hidden = grouped || !count;
-    form!.querySelector('[data-count]')!.textContent = summary ?? (zh
+    form!.querySelector('[data-count]')!.textContent = summary ?? (lang === 'ja' ? '全'+count+'件' : zh
       ? '共 ' + count + (lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录')
       : count + (count === 1 ? ' result' : ' results'));
     form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view' && key !== 'trail');
@@ -318,7 +318,7 @@ if (view && form) {
           ? input.selectedOptions[0].text
           : input.parentElement!.textContent!.trim();
       chip.textContent = text;
-      chip.setAttribute('aria-label', (lang === 'zh-tw' ? '移除篩選條件 ' : lang === 'zh' ? '移除筛选条件 ' : 'Remove filter ') + text);
+      chip.setAttribute('aria-label', (({ zh: '移除筛选条件 ', 'zh-tw': '移除篩選條件 ', en: 'Remove filter ', ja: '絞り込み条件を削除：' })[lang]) + text);
       chip.onclick = () => {
         if (input===picker) { entityMode=false; invalid=false; }
         if (input instanceof HTMLSelectElement) input.value = '';
@@ -371,7 +371,7 @@ if (view && form) {
       const value = params.get(el.name) ?? (el.name==='yearBasis'?'published':'');
       if(el instanceof HTMLSelectElement && ['placeRole','geo','region','year','topic','layer','access','purpose'].includes(el.name) &&
          value && ![...el.options].some(o=>o.value===value)) {
-        el.add(new Option((lang === 'zh-tw' ? '無符合的條件' : lang === 'zh' ? '无匹配条件' : 'Unavailable')+' · '+value,value));
+        el.add(new Option((({ zh: '无匹配条件', 'zh-tw': '無符合的條件', en: 'Unavailable', ja: '該当する条件なし' })[lang])+' · '+value,value));
       }
       if (el instanceof HTMLInputElement && ['radio', 'checkbox'].includes(el.type))
         el.checked = el.name === 'role' ? value.split(',').includes(el.value) : el.value === (el.name === 'view' && value !== alternate ? '' : value);
@@ -449,13 +449,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
     const address = url.href;
     try {
       await navigator.clipboard.writeText(address);
-      label.textContent = lang === 'zh-tw' ? '已複製' : lang === 'zh' ? '已复制' : 'Copied';
+      label.textContent = ({ zh: '已复制', 'zh-tw': '已複製', en: 'Copied', ja: 'コピーしました' })[lang];
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         label.textContent = original;
       }, 2000);
     } catch {
-      window.prompt(lang === 'zh-tw' ? '複製以下連結' : lang === 'zh' ? '复制以下链接' : 'Copy this link', address);
+      window.prompt(({ zh: '复制以下链接', 'zh-tw': '複製以下連結', en: 'Copy this link', ja: 'リンクをコピー' })[lang], address);
     }
   });
 });

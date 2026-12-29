@@ -1,15 +1,15 @@
 # GitHub Pages 发布与恢复
 
-> 三语包另含 `zh-tw/` 与 `zh-tw/feed.json` 两项，线上校验共 9 项。下述双语七项校验保留给历史包的手动恢复。详见[三语迁移与演练](trilingual.md)。
+> 四语包逐字节核对四份首页、四份 JSON Feed、公开清单、Pagefind 清单和全量档案，共 11 项。手动恢复时，v1–v97 双语包保留 7 项，v98–v105 三语包保留 9 项。自动部署仅接受四语正式包。见[四语发布](japanese.md)。
 
 项目站点使用 [中文首页](https://retrosoc.github.io/material/zh/) 和 [English](https://retrosoc.github.io/material/en/)。仓库 Pages 的发布源为 GitHub Actions，源站为 `https://retrosoc.github.io`，所有内容位于 `/material/`。更改域名前同时检查组织站点的域名继承和两个语言版本的规范链接。
 
 ## 从审核到上线
 
-1. 按[编辑指南](editorial.md)核对双语版本和来源。`pnpm check` 会分别构建草稿和公开版本。草稿目录 `dist/`、编辑历史、签核与验收记录都不能传到 Pages。
+1. 按[编辑指南](editorial.md)核对四语版本和来源。`pnpm check` 会分别构建草稿和公开版本。草稿目录 `dist/`、编辑历史、签核与验收记录都不能传到 Pages。
 2. [检查工作流](../.github/workflows/check.yml)对 PR 执行类型、数据、迁移、单元、构建、Pagefind 和浏览器检查。只有 `main` 的 push 能在通过检查后保存 `material-<提交 SHA>-<尝试次数>`，保留 30 天。包里包含通过浏览器验收的 `public/` 和构建凭据 `build.json`。
 3. [部署工作流](../.github/workflows/pages.yml)验证仓库、工作流 ID 和文件、事件、提交、尝试次数和成功步骤，校验下载摘要并复算完整目录的文件指纹。只将 `public/` 交给 Pages。发布任务只运行固定版本的官方部署动作。它不检出代码，也不执行仓库脚本。
-4. 在 [部署历史](https://github.com/retroSoC/material/actions/workflows/pages.yml) 中查看每次上线的来源提交、检查运行编号、内容版本、文件数量、指纹及 Pages 产物编号。最后一个任务逐字节核对两种语言的首页和 JSON Feed、Pagefind 清单、[版本清单](https://retrosoc.github.io/material/manifest.json)及完整 JSON 数据，共七项。上线后还应在浏览器中切换语言并尝试项目别名查询。
+4. 在 [部署历史](https://github.com/retroSoC/material/actions/workflows/pages.yml) 中查看每次上线的来源提交、检查运行编号、内容版本、文件数量、指纹及 Pages 产物编号。最后一个任务逐字节核对四种语言的首页和 JSON Feed、Pagefind 清单、[版本清单](https://retrosoc.github.io/material/manifest.json)及完整 JSON 数据，共十一项。上线后还应在浏览器中切换语言并尝试项目别名查询。
 
 PR 不上传站点。失败、跳过、手动触发的预览检查或已被更新取代的推送均不能自动上线。部署工作流的手动入口仅接收来自该仓库、已通过验证且仍有产物的 `main` 推送。
 
@@ -34,13 +34,13 @@ gh run list --repo retroSoC/material --workflow check.yml --branch main --event 
 gh workflow run pages.yml --repo retroSoC/material --ref main -f check_run=CHECK_RUN_ID -f commit=SOURCE_COMMIT_SHA
 ```
 
-在部署历史中核对 `prepare`、`deploy` 和 `online` 三个任务，打开两种语言，搜索 `TT01` 与 `香山`，比对清单的 `revision` 和 `api/v1/archive.json` 的数据版本。每次新的 `main` 推送通过检查后都会正常发布。需要持久修复时，通过新 PR 更正内容或代码并检查最新产物。
+在部署历史中核对 `prepare`、`deploy` 和 `online` 三个任务，打开该包内的全部语言，搜索 `TT01` 与 `香山`，比对清单的 `revision` 和 `api/v1/archive.json` 的数据版本。每次新的 `main` 推送通过检查后都会正常发布。需要持久修复时，通过新 PR 更正内容或代码并检查最新产物。
 
 若产物已过期，在独立分支恢复对应提交的可用实现并保留现有审核历史，按需补做编辑复核。通过 PR 重建并重新验证。撤稿或错误更正请优先使用[版本化撤回](editorial.md)，确保两个语言版本和所有渠道同时更新。
 
 ## 隔离演练
 
-运行 `pnpm release:rehearse`。脚本在临时目录中重放当前签核历史，构建 A，模拟撤回 IHP 来源得到 B，再恢复保存的 A。演练根据当前有效快照查找引用这条来源的全部批次，按稳定 ID 合并其余批次。每一步都核对发布清单的完整记录与页面集合、双语订阅和公开数据，并在浏览器中验证搜索与报道地址。记录位于 `.cache/release/rehearsal.json`，临时撤回不进入真实发布历史。
+运行 `pnpm release:rehearse`。脚本在临时目录中重放当前签核历史，构建 A，模拟撤回 IHP 来源得到 B，再恢复保存的 A。演练根据当前有效快照查找引用这条来源的全部批次，按稳定 ID 合并其余批次。每一步都核对发布清单的完整记录与页面集合、各语言订阅和公开数据，并在浏览器中验证搜索与报道地址。记录位于 `.cache/release/rehearsal.json`，临时撤回不进入真实发布历史。
 
 例如，内容版本 6 中的 `shuttles` 和 `open-processes` 都引用 `ihp-pilot-report`。在隔离副本里撤回这条来源，页面由 282 减为 240。恢复后回到 282 页，843 个文件的指纹全部与原包一致。页面增减量会随着批次引用关系变化。
 

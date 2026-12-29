@@ -1,17 +1,18 @@
 {
   "batch": "workshops-and-awards",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "4d467cd597bd0a452fb0aba9134fd06747fa56b81b2bcd172f727c9a2d80cb00",
     "zh": "1e68b5408b12fbef466a978d69c9efa3d3b7cf106acc6023903509c64dfcfca7",
     "en": "ddcb1ed09e6ec33c2ba12d4e9dca181093fa0ad49c14220c90f4c318ae9a3732",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "d8191b8c392b245550d2b97d41f2e9227d3426d299ae9a694c0cad55a3f3a826"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "d8191b8c392b245550d2b97d41f2e9227d3426d299ae9a694c0cad55a3f3a826",
+    "ja": "0a56957bdc598a9e939e1bd1a138f789c620762ba8a7affc57190ad1168237ea"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:27.562Z",
+  "reviewedAt": "2026-12-29T08:38:04.857Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -271,5 +273,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，workshops-and-awards 校样 51aff1b88f99，界面 508377640b39。核对本批次 1 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 41 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch. Proof b997c270a5ad, UI eac44ecda7f5. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and prior text unchanged. Retained v105 source and identity checks for 41 sources."
 }

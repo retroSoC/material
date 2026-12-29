@@ -14,7 +14,7 @@ import { extract, releaseTag } from './facts';
 import { renderProofs } from './proofs';
 
 const text = z.string().trim().min(1).max(1200);
-const copy = z.strictObject({ zh: text, 'zh-tw': text, en: text });
+const copy = z.strictObject({ zh: text, 'zh-tw': text, en: text, ja: text });
 const common = z.strictObject({
   facts: hash,
   proofs: hash,
@@ -184,17 +184,20 @@ export function proposal(dir: string, batch: string, context: Context) {
       : [...entity.sources, source.id, event.entity, event.id, news.id],
   };
   // A proposal may be compared to an immutable pre-migration baseline.
-  // Validate references in its original shape, but never omit the third
-  // language from the proposed draft or accept a bilingual decision.
-  const baselineText = ({ zh, en }: z.infer<typeof copy>) => ({ zh, en });
+  // Project new records only while checking references against a historical
+  // archive. The draft, the decision and the proposed files stay four-language.
+  const baselineText = (text: z.infer<typeof copy>) => {
+    const { zh, 'zh-tw': tw, en } = text;
+    return edition.legacy ? { zh, en } : edition.trilingual ? { zh, 'zh-tw': tw, en } : text;
+  };
   validateArchive({
     ...edition.data,
-    sources: [...edition.data.sources, edition.legacy ? { ...source, name: baselineText(source.name) } : source],
-    events: linked ? edition.data.events : [...edition.data.events, edition.legacy
-      ? { ...event, title: baselineText(event.title), summary: baselineText(event.summary) } : event],
-    news: [...edition.data.news, edition.legacy
-      ? { ...news, title: baselineText(news.title), summary: baselineText(news.summary) } : news],
-  }, edition.legacy);
+    sources: [...edition.data.sources, { ...source, name: baselineText(source.name) }],
+    events: linked ? edition.data.events : [...edition.data.events,
+      { ...event, title: baselineText(event.title), summary: baselineText(event.summary) }],
+    news: [...edition.data.news,
+      { ...news, title: baselineText(news.title), summary: baselineText(news.summary) }],
+  }, edition.legacy, edition.trilingual);
   const related = [...edition.active]
     .filter(
       ([, { snapshot }]) =>

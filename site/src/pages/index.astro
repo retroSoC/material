@@ -24,7 +24,7 @@ import { published, publicOrigin } from '../lib/edition';
     <main class="wrap language-entry">
       <header><img src={base+'/mark.svg'} width="34" height="34" alt=""/>Open Silicon</header>
       <small>■ OPEN SILICON　 /　 LANGUAGE</small>
-      <h1>选择语言 <span lang={languageTags['zh-tw']}>選擇語言</span><span lang="en">Choose a language</span></h1>
+      <h1>选择语言 <span lang={languageTags['zh-tw']}>選擇語言</span><span lang="en">Choose a language</span><span lang="ja">言語を選択</span></h1>
       <div>{languages.map(locale =>
         <a href={href(locale)} hreflang={languageTags[locale]} lang={languageTags[locale]}>{languageNames[locale]}</a>)}</div>
     </main>

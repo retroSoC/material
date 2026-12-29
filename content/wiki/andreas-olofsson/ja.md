@@ -1,0 +1,1 @@
+OlofssonはEfablessの近況に触れ、設計ツールの開発や相乗り試作プロジェクトに貢献した人々に謝意を表した。Tim Edwardsは返信でEfabless時代の仕事を振り返った。

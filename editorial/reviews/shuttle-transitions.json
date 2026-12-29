@@ -1,17 +1,18 @@
 {
   "batch": "shuttle-transitions",
-  "base": 104,
+  "base": 105,
   "versions": {
     "facts": "a61047f76f5bc4b353863352a1980c52b0f654edd4e2d5278286e87216dccccf",
     "zh": "6e4e50e1fe5b6dcebd30ceed46f56f18c0b582b93bef5b0514411759ca393e37",
     "en": "d9142e3a2fb9e5ed23306ce0d72f74d3116edee972b3cd4b5f022c47d5fb2961",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "227df4f66f6eb3d0d0236885b0780709484e54d8abd79c6e1fe225ec9172251b"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "227df4f66f6eb3d0d0236885b0780709484e54d8abd79c6e1fe225ec9172251b",
+    "ja": "a8301d2fd1aefc77741875fa14b7556842d9b3d3f938433900d9a71da8e07aa5"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:25.810Z",
+  "reviewedAt": "2026-12-29T08:37:24.681Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -211,5 +213,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，shuttle-transitions 校样 0e9963e2fa6b，界面 508377640b39。核对本批次 8 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 31 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for shuttle-transitions. Proof b18b48e6a533, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 31 sources."
 }

@@ -17,39 +17,39 @@ const zh=lang !== 'en';
 const items=landscape(archive,profiles.byEntity);
 const pdks = [...new Set(items.flatMap(item=>item.meta.pdks))];
 const categories = [
-  ['',lang === 'zh-tw' ? '全部專案' : lang === 'zh' ? '全部项目' : 'All projects'],
+  ['',({ zh: '全部项目', 'zh-tw': '全部專案', en: 'All projects', ja: 'すべてのプロジェクト' })[lang]],
   ...Object.entries(topicNames).map(([id,label])=>[id,label[lang]]),
-  ['unclassified',lang === 'zh-tw' ? '暫無主題' : lang === 'zh' ? '暂无主题' : 'Unclassified'],
+  ['unclassified',({ zh: '暂无主题', 'zh-tw': '暫無主題', en: 'Unclassified', ja: '分野未設定' })[lang]],
 ];
-const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'Not documented';
+const unknown=({ zh: '未记录', 'zh-tw': '未紀錄', en: 'Not documented', ja: '記録なし' })[lang];
 ---
 <div class="landscape">
   <header class="land-head">
     <div>
-      <div class="folio">{lang === 'zh-tw' ? '探索 / 專案' : lang === 'zh' ? '探索 / 项目' : 'Explore / Projects'}</div>
-      <h1>{lang === 'zh-tw' ? '專案全景' : lang === 'zh' ? '项目全景' : 'Project landscape'}</h1>
-      <p>{lang === 'zh-tw' ? '按同一事件和版本核對使用的工具、製程套件與指令集。' : lang === 'zh' ? '按同一事件和版本核对使用的工具、工艺套件与指令集。' : 'Explore the tools, process design kits and instruction sets used in a specific version of a design.'}</p>
+      <div class="folio">{({ zh: '探索 / 项目', 'zh-tw': '探索 / 專案', en: 'Explore / Projects', ja: '探す / プロジェクト' })[lang]}</div>
+      <h1>{({ zh: '项目全景', 'zh-tw': '專案全景', en: 'Project landscape', ja: 'プロジェクト一覧' })[lang]}</h1>
+      <p>{({ zh: '按同一事件和版本核对使用的工具、工艺套件与指令集。', 'zh-tw': '按同一事件和版本核對使用的工具、製程套件與指令集。', en: 'Explore the tools, process design kits and instruction sets used in a specific version of a design.', ja: '同じ出来事とバージョンについて、使用したツール、PDK、命令セットを確認できます。' })[lang]}</p>
     </div>
     {evidence.cases.length>0 && <div class="land-jump">
-      <a href="#technical-links">{lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Technology'}</a>
-      <a href="#directory">{lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}</a>
+      <a href="#technical-links">{({ zh: '技术关系', 'zh-tw': '技術關係', en: 'Technology', ja: '技術の関連' })[lang]}</a>
+      <a href="#directory">{({ zh: '项目目录', 'zh-tw': '專案目錄', en: 'Directory', ja: 'プロジェクト一覧' })[lang]}</a>
     </div>}
   </header>
   <TechnologyGraph {lang}/>
   <div class="section-heading" id="directory">
-    <h2>{lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Project directory'} · {items.length}</h2>
-    {evidence.cases.length>0 && <a class="more" href="#technical-links">{lang === 'zh-tw' ? '技術關係圖' : lang === 'zh' ? '技术关系图' : 'Technology map'} ↑</a>}
+    <h2>{({ zh: '项目目录', 'zh-tw': '專案目錄', en: 'Project directory', ja: 'プロジェクト一覧' })[lang]} · {items.length}</h2>
+    {evidence.cases.length>0 && <a class="more" href="#technical-links">{({ zh: '技术关系图', 'zh-tw': '技術關係圖', en: 'Technology map', ja: '技術の関連図' })[lang]} ↑</a>}
   </div>
     <dl class="directory-stats">
-      {[[lang === 'zh-tw' ? '專案' : lang === 'zh' ? '项目' : 'Projects',items.length],[lang === 'zh-tw' ? '有事件紀錄' : lang === 'zh' ? '有事件记录' : 'With events',items.filter(i=>i.events.length).length],
-      [lang === 'zh-tw' ? '有版本說明' : lang === 'zh' ? '有版本说明' : 'With access details',items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
+      {[[({ zh: '项目', 'zh-tw': '專案', en: 'Projects', ja: 'プロジェクト' })[lang],items.length],[({ zh: '有事件记录', 'zh-tw': '有事件紀錄', en: 'With events', ja: '出来事の記録あり' })[lang],items.filter(i=>i.events.length).length],
+      [({ zh: '有版本说明', 'zh-tw': '有版本說明', en: 'With access details', ja: 'バージョン情報あり' })[lang],items.filter(i=>i.project.disclosure).length]].map(([label,n])=>
         <div><dt>{label}</dt><dd>{n}</dd></div>)}
     </dl>
   <ProjectCompare {lang} section="landscape"/>
   <div class="land-body">
-    <form class="land-filters interactive" aria-label={lang === 'zh-tw' ? '篩選專案' : lang === 'zh' ? '筛选项目' : 'Filter projects'}>
+    <form class="land-filters interactive" aria-label={({ zh: '筛选项目', 'zh-tw': '篩選專案', en: 'Filter projects', ja: 'プロジェクトを絞り込む' })[lang]}>
       <fieldset class="land-topics">
-        <legend>{lang === 'zh-tw' ? '關聯主題' : lang === 'zh' ? '关联主题' : 'Event topics'}</legend>
+        <legend>{({ zh: '关联主题', 'zh-tw': '關聯主題', en: 'Event topics', ja: '関連分野' })[lang]}</legend>
         {categories.map(([key,label])=><label>
           <input type="radio" name="topic" value={key} checked={!key}/>
           <span>{label}</span>
@@ -58,44 +58,44 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
       </fieldset>
       <div class="land-actions">
         <fieldset class="land-roles">
-          <legend>{lang === 'zh-tw' ? '專案功能 · 同時符合全部所選項' : lang === 'zh' ? '项目功能 · 同时符合全部所选项' : 'Functions · match all'}</legend>
+          <legend>{({ zh: '项目功能 · 同时符合全部所选项', 'zh-tw': '專案功能 · 同時符合全部所選項', en: 'Functions · match all', ja: 'プロジェクトの機能（すべてに一致）' })[lang]}</legend>
           {roleKeys.map(k=><label><input type="checkbox" name="role" value={k}/><span>{roles[k][lang]}</span></label>)}
-          <label><input type="checkbox" name="role" value="unclassified"/><span>{lang === 'zh-tw' ? '尚未分類' : lang === 'zh' ? '尚未分类' : 'Unclassified'}</span></label>
+          <label><input type="checkbox" name="role" value="unclassified"/><span>{({ zh: '尚未分类', 'zh-tw': '尚未分類', en: 'Unclassified', ja: '未分類' })[lang]}</span></label>
         </fieldset>
         <div class="land-inputs">
           <label class="land-query"><Icon name="search" size={17}/>
-            <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={lang === 'zh-tw' ? '搜尋名稱、別名或簡介' : lang === 'zh' ? '搜索名称、别名或简介' : 'Search names, aliases or summaries'} placeholder={lang === 'zh-tw' ? '搜尋專案或別名' : lang === 'zh' ? '搜索项目或别名' : 'Find a project or alias'}/>
+            <input type="search" name="q" maxlength="120" autocomplete="off" aria-label={({ zh: '搜索名称、别名或简介', 'zh-tw': '搜尋名稱、別名或簡介', en: 'Search names, aliases or summaries', ja: '名称・別名・概要を検索' })[lang]} placeholder={({ zh: '搜索项目或别名', 'zh-tw': '搜尋專案或別名', en: 'Find a project or alias', ja: 'プロジェクト名・別名を検索' })[lang]}/>
           </label>
           <ProjectFilters {lang}/>
-          <label><span class="sr-only">{lang === 'zh-tw' ? '晶片驗證進展' : lang === 'zh' ? '硅验证进展' : 'Chip status'}</span>
-            <select name="stage"><option value="">{lang === 'zh-tw' ? '全部驗證階段' : lang === 'zh' ? '全部验证阶段' : 'All stages'}</option>
+          <label><span class="sr-only">{({ zh: '硅验证进展', 'zh-tw': '晶片驗證進展', en: 'Chip status', ja: 'チップの検証状況' })[lang]}</span>
+            <select name="stage"><option value="">{({ zh: '全部验证阶段', 'zh-tw': '全部驗證階段', en: 'All stages', ja: 'すべての検証段階' })[lang]}</option>
               {Object.entries(stageNames).map(([key,label])=><option value={key}>{label[lang]}</option>)}
               <option value="unknown">{unknown}</option>
             </select>
           </label>
-          <label><span class="sr-only">{lang === 'zh-tw' ? '有直接使用紀錄的製程套件' : lang === 'zh' ? '有直接使用记录的工艺套件' : 'PDK used by project'}</span>
+          <label><span class="sr-only">{({ zh: '有直接使用记录的工艺套件', 'zh-tw': '有直接使用紀錄的製程套件', en: 'PDK used by project', ja: '使用実績のある PDK' })[lang]}</span>
             <select name="pdk">
-              <option value="">{lang === 'zh-tw' ? '全部製程套件' : lang === 'zh' ? '全部工艺套件' : 'All PDKs'}</option>
+              <option value="">{({ zh: '全部工艺套件', 'zh-tw': '全部製程套件', en: 'All PDKs', ja: 'すべての PDK' })[lang]}</option>
               {pdks.map(id=><option value={id}>{archive.entities.find(e=>e.id===id)!.name[lang]}</option>)}
             </select>
           </label>
-          <button type="reset">{zh?'重置':'Reset'}</button>
+          <button type="reset">{({ zh: '重置', 'zh-tw': '重置', en: 'Reset', ja: 'リセット' })[lang]}</button>
         </div>
         <div class="land-bar">
           <span aria-live="polite" data-land-count>{items.length}</span>
-          <label><input type="checkbox" name="linked" value="1"/>{zh?'有共同事件':'Shared events'}</label>
+          <label><input type="checkbox" name="linked" value="1"/>{({ zh: '有共同事件', 'zh-tw': '有共同事件', en: 'Shared events', ja: '共通の出来事あり' })[lang]}</label>
           <fieldset class="land-switch">
-            <legend class="sr-only">{lang === 'zh-tw' ? '顯示方式' : lang === 'zh' ? '显示方式' : 'Display'}</legend>
-            <label><input type="radio" name="layout" value="" checked/>{zh?'卡片':'Cards'}</label>
-            <label><input type="radio" name="layout" value="list"/>{zh?'列表':'List'}</label>
+            <legend class="sr-only">{({ zh: '显示方式', 'zh-tw': '顯示方式', en: 'Display', ja: '表示形式' })[lang]}</legend>
+            <label><input type="radio" name="layout" value="" checked/>{({ zh: '卡片', 'zh-tw': '卡片', en: 'Cards', ja: 'カード' })[lang]}</label>
+            <label><input type="radio" name="layout" value="list"/>{({ zh: '列表', 'zh-tw': '列表', en: 'List', ja: '一覧' })[lang]}</label>
           </fieldset>
-          <button class="land-share" type="button" data-share><Icon name="source" size={15}/><span aria-live="polite">{lang === 'zh-tw' ? '複製連結' : lang === 'zh' ? '复制链接' : 'Copy link'}</span></button>
+          <button class="land-share" type="button" data-share><Icon name="source" size={15}/><span aria-live="polite">{({ zh: '复制链接', 'zh-tw': '複製連結', en: 'Copy link', ja: 'リンクをコピー' })[lang]}</span></button>
         </div>
       </div>
     </form>
-    <section class="land-results" aria-label={lang === 'zh-tw' ? '專案目錄' : lang === 'zh' ? '项目目录' : 'Directory'}>
-      <p class="land-note">{lang==='zh'?'用途仅覆盖已复核项目。技术层与开放状态按同一层匹配，结论限于所引版本。':lang==='zh-tw'?'用途僅列已複核專案。技術層與開放狀態須在同一層相符，結論限於所引版本。':'Only reviewed projects have a listed purpose. Access filters apply to the selected layer of the cited version.'} </p>
-      <p class="land-note">{lang === 'zh-tw' ? '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。' : lang === 'zh' ? '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。' : 'A project can span several topics. Two projects may appear in the same event without one depending on the other. Check the sources for technical links.'}</p>
+    <section class="land-results" aria-label={({ zh: '项目目录', 'zh-tw': '專案目錄', en: 'Directory', ja: 'プロジェクト一覧' })[lang]}>
+      <p class="land-note">{({ zh: '用途仅覆盖已复核项目。技术层与开放状态按同一层匹配，结论限于所引版本。', 'zh-tw': '用途僅列已複核專案。技術層與開放狀態須在同一層相符，結論限於所引版本。', en: 'Only reviewed projects have a listed purpose. Access filters apply to the selected layer of the cited version.', ja: '用途を表示するのは確認済みのプロジェクトのみです。公開状況は選択したレイヤーについて判定し、対象は出典に記載されたバージョンに限ります。' })[lang]} </p>
+      <p class="land-note">{({ zh: '同一项目可涉及多个主题。共同事件只表明项目同时出现在一条记录中，技术关系以原始资料为准。', 'zh-tw': '同一專案可涉及多個主題。共同事件只表明專案同時出現在一筆紀錄中，技術關係以原始資料為準。', en: 'A project can span several topics. Two projects may appear in the same event without one depending on the other. Check the sources for technical links.', ja: '1つのプロジェクトが複数の分野に含まれることがあります。複数のプロジェクトが同じ出来事に登場しても、技術的な関係があるとは限りません。出典をご確認ください。' })[lang]}</p>
       <div class="land-grid">
         {items.map(({project:p,events,topics,meta,relations})=>{
           const url=href(lang,'wiki/'+p.id);
@@ -113,39 +113,39 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
               <div class="function-labels">
                 {p.projectReview && <a class="purpose" data-land-link href={url+'#assessment'}>{purposeNames[p.projectReview.purpose][lang]} ↗</a>}
                 {profiles.byEntity.get(p.id)?.map(k=><span>{roles[k][lang]}</span>) ??
-                  <span class="untagged">{lang === 'zh-tw' ? '功能尚未分類' : lang === 'zh' ? '功能尚未分类' : 'Function not yet classified'}</span>}
+                  <span class="untagged">{({ zh: '功能尚未分类', 'zh-tw': '功能尚未分類', en: 'Function not yet classified', ja: '機能は未分類' })[lang]}</span>}
               </div>
             </div>
             <div class="land-meta">
               <div class="land-tags">
-                {topics.length?topics.map(t=><span data-tint={t}>{topicNames[t][lang]}</span>):<span>{lang === 'zh-tw' ? '暫無主題' : lang === 'zh' ? '暂无主题' : 'Unclassified'}</span>}
+                {topics.length?topics.map(t=><span data-tint={t}>{topicNames[t][lang]}</span>):<span>{({ zh: '暂无主题', 'zh-tw': '暫無主題', en: 'Unclassified', ja: '分野未設定' })[lang]}</span>}
               </div>
               {stage&&<a class="land-stage" data-land-link href={url+'#'+stage.source}>{stageNames[stage.stage][lang]} · {evidence?.version} ↗</a>}
               {events.length>0?<a href={href(lang,'timeline')+'?project='+p.id+'&view=tracks'} class="land-time">
-                <Icon name="clock" size={15}/>{events.length}{zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):events.length===1?' event':' events'}
-              </a>:<span>{lang === 'zh-tw' ? '暫無關聯事件' : lang === 'zh' ? '暂无关联事件' : 'No linked events'}</span>}
+                <Icon name="clock" size={15}/>{events.length}{lang === 'ja' ? '件' : zh?(lang === 'zh-tw' ? ' 個事件' : ' 个事件'):events.length===1?' event':' events'}
+              </a>:<span>{({ zh: '暂无关联事件', 'zh-tw': '暫無關聯事件', en: 'No linked events', ja: '関連する出来事はありません' })[lang]}</span>}
             </div>
             <details>
-              <summary>{lang === 'zh-tw' ? '證據與關聯' : lang === 'zh' ? '证据与关联' : 'Evidence & links'}{relations.length>0 && <span>{zh?relations.length+(lang === 'zh-tw' ? ' 個相關專案' : ' 个相关项目'):relations.length+' related'}</span>}</summary>
+              <summary>{({ zh: '证据与关联', 'zh-tw': '證據與關聯', en: 'Evidence & links', ja: '根拠資料と関連情報' })[lang]}{relations.length>0 && <span>{lang === 'ja' ? relations.length+'件の関連プロジェクト' : zh?relations.length+(lang === 'zh-tw' ? ' 個相關專案' : ' 个相关项目'):relations.length+' related'}</span>}</summary>
               <div class="land-proof">
                 {p.projectReview&&<p>{p.projectReview.scope[lang]}</p>}
-                <h3>{lang === 'zh-tw' ? '開放範圍' : lang === 'zh' ? '开放范围' : 'Layer access'}{evidence && ' · '+evidence.version}</h3>
+                <h3>{({ zh: '开放范围', 'zh-tw': '開放範圍', en: 'Layer access', ja: '公開範囲' })[lang]}{evidence && ' · '+evidence.version}</h3>
                 {evidence?.layers.length ? evidence.layers.map(l=>
                   <a href={url+'#'+l.source} data-land-link>{layerNames[l.layer][lang]} · {accessNames[l.access][lang]} ↗</a>
                 ):!p.projectReview?.notApplicable?.length&&<p>{unknown}</p>}
                 {p.projectReview?.notApplicable?.map(key=><a data-land-link href={url+'#assessment'}>{layerNames[key][lang]} · {accessOptions.na[lang]} ↗</a>)}
                 {runs.length>0 && <>
-                  <h3>{zh?'事件涉及批次':'Runs in linked events'}</h3>
+                  <h3>{({ zh: '事件涉及批次', 'zh-tw': '事件涉及批次', en: 'Runs in linked events', ja: '関連するシャトル' })[lang]}</h3>
                   {runs.map(r=><a href={href(lang,'tapeouts/'+r.id)}>{r.name} ↗</a>)}
                 </>}
                 {relations.length>0 && <>
-                  <h3>{zh?'共同事件':'Shared events'}</h3>
+                  <h3>{({ zh: '共同事件', 'zh-tw': '共同事件', en: 'Shared events', ja: '共通の出来事' })[lang]}</h3>
                   {relations.map(({peer,shared})=><div class="land-peer">
                     <a data-land-link href={href(lang,'wiki/'+peer.id)}>{peer.name[lang]} ↗</a>
                     {shared.map(e=><a data-land-link href={href(lang,'events/'+e.id)}>{e.on} · {e.title[lang]}</a>)}
                   </div>)}
                 </>}
-                <h3>{lang === 'zh-tw' ? '專案來源' : lang === 'zh' ? '项目来源' : 'Project sources'}</h3>
+                <h3>{({ zh: '项目来源', 'zh-tw': '專案來源', en: 'Project sources', ja: 'プロジェクトの出典' })[lang]}</h3>
                 {p.sources.map(id=><a href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).grade} · {source(id).name[lang]} ↗</a>)}
               </div>
             </details>
@@ -153,7 +153,7 @@ const unknown=lang === 'zh-tw' ? '未紀錄' : lang === 'zh' ? '未记录' : 'No
           </article>
         })}
       </div>
-      <p class="land-empty" hidden>{lang === 'zh-tw' ? '未找到符合條件的專案。' : lang === 'zh' ? '未找到符合条件的项目。' : 'No matching projects.'}<button type="button">{lang === 'zh-tw' ? '清除篩選' : lang === 'zh' ? '清除筛选' : 'Clear filters'}</button></p>
+      <p class="land-empty" hidden>{({ zh: '未找到符合条件的项目。', 'zh-tw': '未找到符合條件的專案。', en: 'No matching projects.', ja: '条件に合うプロジェクトがありません。' })[lang]}<button type="button">{({ zh: '清除筛选', 'zh-tw': '清除篩選', en: 'Clear filters', ja: '絞り込みを解除' })[lang]}</button></p>
     </section>
   </div>
 </div>

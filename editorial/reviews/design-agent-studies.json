@@ -1,17 +1,18 @@
 {
   "batch": "design-agent-studies",
-  "base": 103,
+  "base": 105,
   "versions": {
     "facts": "409b8da4306d0480662c488cdf341a7782a036988409d644a081822a93bf4695",
     "zh": "80cde3d7798419345e4bb027ec1bac5ecbff9e5fcf69022334439c8108bc8ea5",
     "en": "ff897645669a92e23d06b171b5ffaac5e1e53d710d9e0e877bfb2b44cf9fe890",
-    "glossary": "c5b875d3b24957ad7d04d96bc3038bcbd9bea976298a6ae765e7034d62224893",
-    "ui": "508377640b39151b78a0bb650fdfbc0f32b4ccf05cef032f766f14351166b81c",
-    "zh-tw": "4ec491e80a97209c1eea1811b1ac75ce0e12459f4dd50fa1b89d2af5a446ac70"
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "eac44ecda7f5693ce53c57fd0bff0ceb9434e502980ac602f11352d22c8c2382",
+    "zh-tw": "4ec491e80a97209c1eea1811b1ac75ce0e12459f4dd50fa1b89d2af5a446ac70",
+    "ja": "a92b89970c7f65bd961fd1ca9d265727a72ef7c3540f1a83dc1623f2d32e0ee2"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T04:45:26.164Z",
+  "reviewedAt": "2026-12-29T08:37:25.598Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -21,7 +22,8 @@
     "attributionAndUncertainty": true,
     "interfaceCopy": true,
     "captionsAndAltText": true,
-    "zh-tw": true
+    "zh-tw": true,
+    "ja": true
   },
   "evidence": [
     {
@@ -331,5 +333,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "经维护者授权复核英文修订，design-agent-studies 校样 5e99ae05342c，界面 508377640b39。核对本批次 7 处英文改稿、三语对照、日期和单位、术语、归因、进度限定、界面及图注。事实、两版中文和原始署名未改，沿用 v104 生效的 51 项来源核验及相应身份依据。"
+  "reason": "Authorized Japanese launch review for design-agent-studies. Proof fd97ca50e3f6, interface eac44ecda7f5. Checked all four languages, terms, scope, attribution, dates, units, captions and UI. Facts and earlier translations unchanged. Retained v105 verification and identity evidence for 51 sources."
 }

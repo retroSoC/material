@@ -44,8 +44,8 @@ export function verifySource(
 }
 
 // The online job is deliberately limited to a fixed set of same-origin files.
-export function productionSamples(inventory: Record<string, string>, legacy: boolean) {
-  const languages = legacy ? ['zh', 'en'] : ['zh', 'zh-tw', 'en'];
+export function productionSamples(inventory: Record<string, string>, legacy: boolean, trilingual = false) {
+  const languages = legacy ? ['zh', 'en'] : trilingual ? ['zh', 'zh-tw', 'en'] : ['zh', 'zh-tw', 'en', 'ja'];
   const checks = [
     'manifest.json',
     'api/v1/archive.json',
@@ -95,12 +95,13 @@ function run() {
     appendFileSync(env.GITHUB_OUTPUT!, 'attempt=' + attempt + '\n');
   } else {
     assert.equal(command, 'verify');
-    const { revision, artifact, files, legacy } = verifyBundle(
+    const { revision, artifact, files, legacy, trilingual } = verifyBundle(
       dir, sha, id, env.SOURCE_ATTEMPT!, env.GITHUB_EVENT_NAME === 'workflow_dispatch',
     );
     console.log('VERIFIED_PACKAGE', JSON.stringify({ sha, run: id, revision, artifact, files }));
     const inventory = fileMap(resolve(dir, 'public'));
-    const samples = productionSamples(inventory, legacy);
+    const samples = productionSamples(inventory, legacy, trilingual);
+    appendFileSync(env.GITHUB_OUTPUT!, 'trilingual=' + trilingual + '\n');
     appendFileSync(env.GITHUB_OUTPUT!, 'legacy=' + legacy + '\n');
     appendFileSync(env.GITHUB_OUTPUT!, 'samples=' + JSON.stringify(samples) + '\n');
     appendFileSync(

@@ -10,28 +10,28 @@ import '../styles/ask.css';
 const {lang}=Astro.props as {lang:Language};
 const examples=[
   {available:archive.tapeouts.some(t=>t.id==='tt02' && t.progress?.some(p=>p.stage==='submitted')) &&
-    archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:lang === 'zh-tw' ? '投稿與送交製造' : lang === 'zh' ? '投稿与送制' : 'Counting designs',
-    zh:'TT02 的 165 和 164 有何区别？', 'zh-tw':'TT02 的 165 和 164 有何差異？', en:'Why does TT02 list both 165 and 164?'},
-  {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:lang === 'zh-tw' ? '技術關係' : lang === 'zh' ? '技术关系' : 'Design tools',
-    zh:'哪些案例同时使用 Yosys 和 OpenROAD？', 'zh-tw':'哪些案例同時使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?'},
-  {available:profiles.kits.some(k=>k.tools.some(t=>t.id==='openlane')),title:lang === 'zh-tw' ? '製程設定' : lang === 'zh' ? '工艺配置' : 'PDK configurations',
-    zh:'OpenLane 支持哪些 PDK？', 'zh-tw':'OpenLane 支援哪些 PDK？',en:'Which PDKs does OpenLane support?'},
-  {available:archive.tapeouts.some(t=>t.id==='tt10' && t.status==='cancelled'),title:lang === 'zh-tw' ? '批次狀態' : lang === 'zh' ? '批次状态' : 'Shuttle status',
-    zh:'TT10 何时重开？', 'zh-tw':'TT10 何時重新開放？',en:'When will TT10 reopen?'},
+    archive.metrics.some(m=>m.id==='tt02-projects' && m.value===165),title:({ zh: '投稿与送制', 'zh-tw': '投稿與送交製造', en: 'Counting designs', ja: '応募数と製造に回した設計数' })[lang],
+    zh:'TT02 的 165 和 164 有何区别？', 'zh-tw':'TT02 的 165 和 164 有何差異？', en:'Why does TT02 list both 165 and 164?', ja: 'TT02 の 165 件と 164 件の違いは何ですか？'},
+  {available:archive.events.some(e=>['yosys','openroad'].every(id=>e.technologyLinks?.some(edge=>edge.target===id))),title:({ zh: '技术关系', 'zh-tw': '技術關係', en: 'Design tools', ja: 'ツールの組み合わせ' })[lang],
+    zh:'哪些案例同时使用 Yosys 和 OpenROAD？', 'zh-tw':'哪些案例同時使用 Yosys 和 OpenROAD？',en:'Which cases use both Yosys and OpenROAD?', ja: 'Yosys と OpenROAD の両方を使った設計例は？'},
+  {available:profiles.kits.some(k=>k.tools.some(t=>t.id==='openlane')),title:({ zh: '工艺配置', 'zh-tw': '製程設定', en: 'PDK configurations', ja: 'プロセス設定' })[lang],
+    zh:'OpenLane 支持哪些 PDK？', 'zh-tw':'OpenLane 支援哪些 PDK？',en:'Which PDKs does OpenLane support?', ja: 'OpenLane が対応する PDK は？'},
+  {available:archive.tapeouts.some(t=>t.id==='tt10' && t.status==='cancelled'),title:({ zh: '批次状态', 'zh-tw': '批次狀態', en: 'Shuttle status', ja: 'シャトルの状況' })[lang],
+    zh:'TT10 何时重开？', 'zh-tw':'TT10 何時重新開放？',en:'When will TT10 reopen?', ja: 'TT10 の募集はいつ再開しますか？'},
   {available:publicRevision>=102 && archive.entities.some(e=>e.disclosure?.layers.some(l=>l.layer==='rtl' && l.access==='partial')),
-    title:lang==='en'?'Project evidence':lang==='zh-tw'?'專案證據':'项目证据',
-    zh:'哪些项目只有部分 RTL 开放？','zh-tw':'哪些專案只有部分 RTL 開放？',en:'Which projects have partially open RTL?'},
+    title:({ zh: '项目证据', 'zh-tw': '專案證據', en: 'Project evidence', ja: 'プロジェクトの根拠資料' })[lang],
+    zh:'哪些项目只有部分 RTL 开放？','zh-tw':'哪些專案只有部分 RTL 開放？',en:'Which projects have partially open RTL?', ja: 'RTL の一部だけを公開しているプロジェクトは？'},
 ].filter(e=>e.available);
 ---
-<section id="ask-view" hidden data-query-revision={publicRevision} aria-label={lang === 'zh-tw' ? '向檔案提問' : lang === 'zh' ? '向档案提问' : 'Ask the archive'}>
+<section id="ask-view" hidden data-query-revision={publicRevision} aria-label={({ zh: '向档案提问', 'zh-tw': '向檔案提問', en: 'Ask the archive', ja: 'アーカイブに質問' })[lang]}>
   <form class="ask-form" autocomplete="off" method="dialog">
-    <label for="ask-query" class="sr-only">{lang === 'zh-tw' ? '輸入問題' : lang === 'zh' ? '输入问题' : 'Your question'}</label>
+    <label for="ask-query" class="sr-only">{({ zh: '输入问题', 'zh-tw': '輸入問題', en: 'Your question', ja: '質問を入力' })[lang]}</label>
     <div class="question-line"><Icon name="book" size={21}/>
     <textarea id="ask-query" rows="2" maxlength="240" spellcheck="false" required
-      placeholder={lang === 'zh-tw' ? '想了解哪個專案、事件或投片批次？' : lang === 'zh' ? '想了解哪个项目、事件或流片批次？' : 'Ask about a project, event or shuttle…'}></textarea></div>
+      placeholder={({ zh: '想了解哪个项目、事件或流片批次？', 'zh-tw': '想了解哪個專案、事件或投片批次？', en: 'Ask about a project, event or shuttle…', ja: 'プロジェクト、出来事、シャトルについて質問してください' })[lang]}></textarea></div>
     <div class="ask-actions">
-      <span>{lang === 'zh-tw' ? '問題僅在此瀏覽器中處理' : lang === 'zh' ? '问题仅在此浏览器中处理' : 'Your question stays in this browser'}</span>
-      <button type="submit" id="ask-submit">{lang === 'zh-tw' ? '查詢答案' : lang === 'zh' ? '查找答案' : 'Get an answer'}<Icon name="arrow" size={16}/></button>
+      <span>{({ zh: '问题仅在此浏览器中处理', 'zh-tw': '問題僅在此瀏覽器中處理', en: 'Your question stays in this browser', ja: '質問はこのブラウザー内でのみ処理されます' })[lang]}</span>
+      <button type="submit" id="ask-submit">{({ zh: '查找答案', 'zh-tw': '查詢答案', en: 'Get an answer', ja: '回答を見る' })[lang]}<Icon name="arrow" size={16}/></button>
     </div>
   </form>
   <div class="ask-scroll">
@@ -40,19 +40,19 @@ const examples=[
       <div class="answer-heading">
         <strong id="answer-status"></strong>
         <span id="answer-version"></span>
-        <select id="answer-language" aria-label={lang==='en'?'Answer language':lang==='zh-tw'?'回答語言':'回答语言'}>
+        <select id="answer-language" aria-label={({ zh: '回答语言', 'zh-tw': '回答語言', en: 'Answer language', ja: '回答言語' })[lang]}>
           {languages.map(key=><option value={key} lang={languageTags[key]}>{languageNames[key]}</option>)}
         </select>
       </div>
       <div id="answer-body"></div>
     </div>
     {examples.length>0 && <div class="ask-samples">
-      <h3>{lang === 'zh-tw' ? '試試這些問題' : lang === 'zh' ? '试试这些问题' : 'Try a question'}</h3>
+      <h3>{({ zh: '试试这些问题', 'zh-tw': '試試這些問題', en: 'Try a question', ja: '質問例' })[lang]}</h3>
       {examples.map(e=><button type="button" data-example={e[lang]}>
         <small>{e.title}</small><span>{e[lang]}</span><Icon name="arrow" size={15}/>
       </button>)}
     </div>}
-    <div class="ask-caption">{lang === 'zh-tw' ? '根據已審核的三語檔案和固定規則回答。請核對每項結論的原文。' : lang === 'zh' ? '根据已审核的三语档案和固定规则回答。请核对每项结论的原文。' : 'Answers are based on a set of rules and reviewed records. Follow the citations to check each claim.'}</div>
+    <div class="ask-caption">{({ zh: '根据已审核的四语档案和固定规则回答。请核对每项结论的原文。', 'zh-tw': '根據已審核的四語檔案和固定規則回答。請核對每項結論的原文。', en: 'Answers are based on a set of rules and reviewed records. Follow the citations to check each claim.', ja: '確認済みの4言語の資料と所定のルールに基づいて回答します。各回答の出典もご確認ください。' })[lang]}</div>
   </div>
 </section>
 

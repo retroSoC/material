@@ -1,7 +1,7 @@
 import { languages } from '../../schemas/archive';
 import { languageTags } from '../../site/src/lib/i18n';
 import { languageLink, switchLanguage } from './navigation';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const base = (process.env.SITE_BASE || '/').replace(/\/$/, '');
 const key = 'material:' + base + ':language:1';
@@ -135,36 +135,66 @@ test('explicit script or region determines Chinese only at the unprefixed entry'
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant-TW');
 });
 
-test('one native language menu supports keyboard, outside dismissal and all peer routes', async ({ page, baseURL }) => {
-  await page.goto('en/sources/?grade=S&state=checked#tt01-report');
-  const toggle = page.locator('.language-toggle');
-  const options = page.locator('.language-options');
-  await expect(toggle).toHaveCount(1);
-  await expect(options).toBeHidden();
-  await toggle.press('Enter');
-  await expect(options.locator('[aria-current]')).toHaveText('English');
-  await expect(options.locator('a.language')).toHaveText(['简体中文', '繁體中文', '日本語']);
-  await page.keyboard.press('ArrowDown');
-  await expect(languageLink(page, 'zh')).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(languageLink(page, 'zh-tw')).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(languageLink(page, 'ja')).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(options).toBeHidden();
-  await expect(toggle).toBeFocused();
-  await toggle.click();
-  await expect(options).toBeVisible();
-  // The expanded menu overlaps the heading on narrow screens. Tap the clear masthead margin.
-  await page.locator('.mast').click({ position: { x: 3, y: 5 } });
-  await expect(options).toBeHidden();
-  expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
-  for (const lang of ['zh-tw','zh','en','zh','zh-tw','en','ja','zh','ja','zh-tw','ja','en'] as const) {
-    await switchLanguage(page, lang);
-    await expect(page).toHaveURL(baseURL + lang + '/sources/?grade=S&state=checked#tt01-report');
-    await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
-    await expect(page.locator('#tt01-report')).toBeVisible();
-    expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe(lang);
+// Keep the original uninterrupted session, but give keyboard handling and
+// each short leg its own test deadline and a useful failure location.
+test.describe.serial('native language menu', () => {
+  const suffix = '/sources/?grade=S&state=checked#tt01-report';
+  const legs = [
+    ['en', 'zh-tw', 'zh', 'en'],
+    ['en', 'zh', 'zh-tw', 'en'],
+    ['en', 'ja', 'zh', 'ja'],
+    ['ja', 'zh-tw', 'ja', 'en'],
+  ] as const;
+  let page: Page;
+
+  test.beforeAll(async ({ browser, baseURL }, info) => {
+    const expected = languages.flatMap(from => languages.filter(to => to !== from).map(to => from + '/' + to));
+    const actual = legs.flatMap(leg => leg.slice(1).map((to, i) => leg[i] + '/' + to));
+    expect(actual.sort()).toEqual(expected.sort());
+    page = await browser.newPage({ baseURL });
+    expect(page.viewportSize()).toEqual(info.project.use.viewport);
+  });
+  test.afterAll(async () => { await page?.close(); });
+
+  test('keyboard, outside dismissal and a clean preference', async () => {
+    await page.goto('en' + suffix);
+    const toggle = page.locator('.language-toggle');
+    const options = page.locator('.language-options');
+    await expect(toggle).toHaveCount(1);
+    await expect(options).toBeHidden();
+    await toggle.press('Enter');
+    await expect(options.locator('[aria-current]')).toHaveText('English');
+    await expect(options.locator('a.language')).toHaveText(['简体中文', '繁體中文', '日本語']);
+    await page.keyboard.press('ArrowDown');
+    await expect(languageLink(page, 'zh')).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(languageLink(page, 'zh-tw')).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(languageLink(page, 'ja')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(options).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await expect(options).toBeVisible();
+    // The expanded menu overlaps the heading on narrow screens. Tap the clear masthead margin.
+    await page.locator('.mast').click({ position: { x: 3, y: 5 } });
+    await expect(options).toBeHidden();
+    expect(await page.evaluate(k => localStorage.getItem(k), key)).toBeNull();
+  });
+
+  for (const [start, ...targets] of legs) {
+    test([start, ...targets].join(' → '), async ({ baseURL }) => {
+      // A focused run of one leg starts from its own source page.
+      if (page.url() === 'about:blank') await page.goto(start + suffix);
+      await expect(page).toHaveURL(baseURL + start + suffix);
+      for (const lang of targets) {
+        await switchLanguage(page, lang);
+        await expect(page).toHaveURL(baseURL + lang + suffix);
+        await expect(page.locator('html')).toHaveAttribute('lang', languageTags[lang]);
+        await expect(page.locator('#tt01-report')).toBeVisible();
+        expect(await page.evaluate(k => localStorage.getItem(k), key)).toBe(lang);
+      }
+    });
   }
 });
 

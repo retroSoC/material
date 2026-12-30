@@ -8,6 +8,8 @@ const root = (process.env.SITE_BASE || '/').replace(/\/$/, '') + '/';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // Keep per-test timings on hosted runs, including successful menu legs.
+  reporter: 'list',
   retries: 0,
   workers: 2,
   use: {

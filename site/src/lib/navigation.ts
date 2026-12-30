@@ -7,7 +7,7 @@ import { comparisonAnchor, comparisonKey, retainProjectComparison } from './proj
 import { setupLandscape, landscapeLinks, landscapeParams } from './landscape-nav';
 import { runParams, setupRuns } from './run-filters';
 import { listParams, matches, sections, type FilterRow, type Section } from './browse';
-import { href, languageFromTag, nav } from './i18n';
+import { href, languageFromTag, nav, resultCount } from './i18n';
 import { rememberLanguage, updateLanguageLinks } from './language-preference';
 
 const lang = languageFromTag(document.documentElement.lang);
@@ -299,9 +299,7 @@ if (view && form) {
     if (description) description.hidden=!grouped;
     empty.hidden = grouped ? !view!.querySelector<HTMLElement>('.coverage')!.hidden : !!count;
     results.hidden = grouped || !count;
-    form!.querySelector('[data-count]')!.textContent = summary ?? (lang === 'ja' ? '全'+count+'件' : zh
-      ? '共 ' + count + (lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录')
-      : count + (count === 1 ? ' result' : ' results'));
+    form!.querySelector('[data-count]')!.textContent = summary ?? resultCount(count, lang);
     form!.querySelector<HTMLButtonElement>('.reset')!.hidden = ![...params.keys()].some(key => key !== 'view' && key !== 'trail');
     const chips = form!.querySelector<HTMLElement>('.active-filters')!;
     chips.replaceChildren();

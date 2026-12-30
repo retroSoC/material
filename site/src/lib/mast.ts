@@ -12,14 +12,6 @@ function close(restore = false) {
   explore.setAttribute('aria-expanded', 'false');
   if (restore) control().focus();
 }
-for (const button of [menu, explore]) {
-  button.addEventListener('click', () => {
-    picker.open = false;
-    const open = button.getAttribute('aria-expanded') === 'true';
-    close();
-    if (!open) button.setAttribute('aria-expanded', 'true');
-  });
-}
 picker.addEventListener('toggle', () => { if (picker.open) close(); });
 picker.addEventListener('keydown', event => {
   if (event.key === 'Escape' && picker.open) {
@@ -55,5 +47,6 @@ mobile.addEventListener('change', () => {
   if (picker.contains(active)) toggle.focus();
   close(active === menu || (active instanceof HTMLElement && nav.contains(active) && !active.offsetWidth));
 });
-window.addEventListener('pageshow', () => { picker.open = false; close(); });
-head.dataset.ready = '';
+window.addEventListener('pageshow', event => {
+  if (event.persisted) { picker.open = false; close(); }
+});

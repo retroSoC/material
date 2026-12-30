@@ -9,7 +9,7 @@ import type { Language } from '../../../schemas/archive';
 import { roles, roleKeys } from '../lib/profiles';
 import { archive,featured,events,insights,profiles,project,source,relatedEvents,forEntity } from '../lib/catalog';
 import EventDate from './EventDate.astro';
-import { href,base,grades,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
+import { resultCount,href,base,grades,nav,topicNames,entityKinds,regionRoles } from '../lib/i18n';
 import { listing,eventPlaces,hasPendingEvidence,metadata } from '../lib/records';
 import type { Section } from '../lib/browse';
 import Icon from './Icon';
@@ -202,7 +202,7 @@ const descriptions={
     </dialog>
     <div class="active-filters" aria-label={({ zh: '已选条件', 'zh-tw': '已選條件', en: 'Selected filters', ja: '選択中の条件' })[lang]}></div>
     <div class="results-status">
-      <span aria-live="polite" data-count></span>
+      <span aria-live="polite" data-count>{resultCount(items.length, lang)}</span>
       <button type="reset" class="reset" hidden><Icon name="close" size={13}/>{({ zh: '清空筛选', 'zh-tw': '清除篩選', en: 'Reset filters', ja: '絞り込みを解除' })[lang]}</button>
       {!wiki && <label class="order"><span class="sr-only">{({ zh: '排序', 'zh-tw': '排序', en: 'Sort by', ja: '並べ替え' })[lang]}</span>
         <select name="order"><option value="">{({ zh: '最新在前', 'zh-tw': '最新在前', en: 'Newest first', ja: '新しい順' })[lang]}</option><option value="oldest">{({ zh: '最早在前', 'zh-tw': '最早在前', en: 'Oldest first', ja: '古い順' })[lang]}</option></select>

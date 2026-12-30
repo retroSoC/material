@@ -48,6 +48,12 @@ export const grades = {
   C: { zh: '社区动态', 'zh-tw':'社群動態', en: 'Community post', ja: 'コミュニティの投稿' },
 } satisfies Record<Source['grade'], Record<Language, string>>;
 
+export function resultCount(count: number, lang: Language) {
+  if (lang === 'en') return count + (count === 1 ? ' result' : ' results');
+  if (lang === 'ja') return '全' + count + '件';
+  return '共 ' + count + (lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录');
+}
+
 export function formatDate(date: string | undefined, lang: Language): string {
   if (!date) return ({ zh: '未标明发布日期', 'zh-tw': '未標明發布日期', en: 'Publication date unknown', ja: '公開日不明' })[lang];
   const [year, month, day] = date.split('-');

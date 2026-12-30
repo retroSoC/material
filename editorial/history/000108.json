@@ -1,0 +1,407 @@
+{
+  "sequence": 108,
+  "previous": "5e5d9253ed7d3c27ea6b261c840b07ed392d7062252665defe28991ffb238bc7",
+  "createdAt": "2026-12-30T03:44:48.031Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "tt01",
+          "data": {
+            "sources": [
+              {
+                "id": "ev81-ef",
+                "name": {
+                  "zh": "chipIgnite 联合公告中的 Efabless 机构所在地",
+                  "en": "Efabless headquarters in the joint chipIgnite announcement",
+                  "zh-tw": "chipIgnite 聯合公告中的 Efabless 機構所在地",
+                  "ja": "chipIgniteの共同発表に記載されたEfablessの本社所在地"
+                },
+                "author": "Efabless and SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/wp-content/uploads/2021/05/Efabless-chipIgnite-Program_joint-PR_FINAL_5.20.21.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "tt01-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首批投稿报告",
+                  "en": "Tiny Tapeout’s first submission report",
+                  "zh-tw": "Tiny Tapeout 首批投稿報告",
+                  "ja": "Tiny Tapeoutの初回募集における応募状況の報告"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tt01-launch/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-09-04",
+                "lines": [
+                  "39",
+                  "113",
+                  "556-558"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register",
+                  "zh-tw": "Tiny Tapeout 歷次投片批次表",
+                  "ja": "Tiny Tapeoutの歴代シャトル一覧"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "40",
+                  "57",
+                  "60",
+                  "91",
+                  "143",
+                  "147",
+                  "148",
+                  "149",
+                  "150",
+                  "151",
+                  "152",
+                  "153",
+                  "154",
+                  "155",
+                  "156",
+                  "157",
+                  "158",
+                  "159",
+                  "160",
+                  "161",
+                  "162",
+                  "163",
+                  "164",
+                  "165",
+                  "166",
+                  "167",
+                  "168",
+                  "169",
+                  "170",
+                  "171",
+                  "172",
+                  "173",
+                  "174",
+                  "175",
+                  "176",
+                  "177",
+                  "178",
+                  "179"
+                ]
+              }
+            ],
+            "entities": [
+              {
+                "id": "tiny-tapeout",
+                "name": {
+                  "zh": "Tiny Tapeout 01",
+                  "en": "Tiny Tapeout 01",
+                  "zh-tw": "Tiny Tapeout 01",
+                  "ja": "Tiny Tapeout 01"
+                },
+                "intro": {
+                  "zh": "首批参与者在浏览器中搭建数字电路。Tiny Tapeout 将不同的设计拼进同一颗芯片，通过 Google MPW7 送交制造。",
+                  "en": "Tiny Tapeout’s first participants designed circuits in a browser. The team combined their designs on a single chip for the Google MPW7 shuttle.",
+                  "zh-tw": "首批參與者在瀏覽器中建構數位電路。Tiny Tapeout 將各自的設計整合至同一顆晶片，再透過 Google MPW7 送交製造。",
+                  "ja": "Tiny Tapeoutの初回参加者はブラウザー上で回路を設計した。チームは各設計を1個のチップにまとめ、Google MPW7での相乗り試作に参加した。"
+                },
+                "aliases": [
+                  "TT01",
+                  "Tiny Tapeout"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TT01 / MPW7",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "tt01-report"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "tt01-report"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "batch",
+                  "source": "tt01-report",
+                  "scope": {
+                    "zh": "TT01 是 Tiny Tapeout 的首个共享设计批次，152 份投稿合并后经 Google MPW7 提交。",
+                    "en": "Tiny Tapeout combined 152 submissions into a single design for TT01, its first shared run, and submitted it to Google MPW7.",
+                    "zh-tw": "TT01 是 Tiny Tapeout 的首個共乘批次，152 份投稿整合後透過 Google MPW7 提交。",
+                    "ja": "Tiny Tapeoutは初回の相乗り試作TT01で152件の応募を一つの設計に集約し、Google MPW7に提出した。"
+                  },
+                  "locator": {
+                    "zh": "首批报道正文开头列出 MPW7 和开放的 SkyWater 130 nm 工艺套件，投稿统计段列出 152 个项目。批次表的 TT01 行另列截止日。TT01 于 2022 年 8 月 17 日开放、9 月 1 日截止。9 月 4 日的报道确认整批已提交，未逐项确认制造。",
+                    "en": "The opening paragraphs of the first run report describe MPW7 and SkyWater’s open 130 nm process design kit. The section on submissions lists 152 projects. See the TT01 entry in the shuttle schedule for the deadline. TT01 opened on August 17, 2022 and closed on September 1. The September 4 report confirms that the team submitted the combined design. It does not confirm fabrication of each entry.",
+                    "zh-tw": "首批報導首段列出 MPW7 和開放的 SkyWater 130 nm 製程套件，投稿統計段列出 152 個專案。批次表的 TT01 列另列截止日。TT01 於 2022 年 8 月 17 日開放、9 月 1 日截止。9 月 4 日的報導確認整批已送件，未逐項確認製造。",
+                    "ja": "初回の試作報告では、冒頭でMPW7とSkyWaterの130 nmオープンPDKを紹介し、応募状況の節で152件のプロジェクトを挙げている。締切日はシャトル日程表のTT01欄を参照。TT01の応募期間は2022年8月17日から9月1日まで。9月4日の報告から統合設計の提出は確認できるが、個々の設計が製造されたかどうかは分からない。"
+                  },
+                  "runSources": [
+                    "tt01-report",
+                    "shuttle-list"
+                  ],
+                  "functions": []
+                },
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tt01-opens",
+                "title": {
+                  "zh": "Tiny Tapeout 首次开放项目提交",
+                  "en": "Tiny Tapeout opens its first call for designs",
+                  "zh-tw": "Tiny Tapeout 首次開放專案提交",
+                  "ja": "Tiny Tapeoutが初めて設計を募集"
+                },
+                "summary": {
+                  "zh": "参与者可以通过云端工具完成数字设计，无需先在本地安装整套芯片设计软件。",
+                  "en": "Participants could design digital circuits in the cloud without installing a full chip design toolchain on their computers.",
+                  "zh-tw": "參與者可以透過雲端工具完成數位設計，無需先在本機安裝整套晶片設計軟體。",
+                  "ja": "参加者はクラウド上のツールだけでデジタル回路を設計でき、手元の環境に設計ソフト一式をインストールする必要がなかった。"
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "milestone": true,
+                "on": "2022-08-17",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ],
+                "location": "geo-tt01-opens-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "首轮设计后来通过美国 Efabless 的 MPW7 班车提交。8 月 17 日为征集开始日。",
+                    "en": "Designs from the August 17 call later went through the MPW7 shuttle operated by US-based Efabless.",
+                    "zh-tw": "首輪設計後來透過美國 Efabless 的 MPW7 共乘批次提交。8 月 17 日為徵集開始日。",
+                    "ja": "初回の設計は後に米国のEfablessを通じてMPW7シャトルに提出された。8月17日は募集開始日を指す。"
+                  },
+                  "source": "tt01-report"
+                }
+              },
+              {
+                "id": "tt01-closes",
+                "title": {
+                  "zh": "Tiny Tapeout 01 截止投稿",
+                  "en": "Tiny Tapeout 01 closes for submissions",
+                  "zh-tw": "Tiny Tapeout 01 投稿截止",
+                  "ja": "Tiny Tapeout 01の応募締め切り"
+                },
+                "summary": {
+                  "zh": "首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。",
+                  "en": "After submissions closed, the team combined the designs and sent them to Efabless for the Google MPW7 shuttle.",
+                  "zh-tw": "首批投稿截止後，團隊整合收到的設計，交由 Efabless 參與 Google MPW7 共乘批次。",
+                  "ja": "初回の募集を締め切った。チームは寄せられた設計を統合し、Efablessを通じてGoogleのMPW7シャトルに参加した。"
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2022-09-01",
+                "entity": "tiny-tapeout",
+                "shuttle": "tt01",
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ],
+                "location": "geo-tt01-closes-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "TT01 经美国 Efabless 参加 MPW7。152 份投稿不按机构所在地拆分。",
+                    "en": "TT01 joined MPW7 through US-based Efabless. The sources do not break down the 152 submissions by the locations of the participating institutions.",
+                    "zh-tw": "TT01 經美國 Efabless 參加 MPW7。152 份投稿不按機構所在地拆分。",
+                    "ja": "TT01は米国のEfablessを通じてMPW7に参加した。応募152件は機関の所在地別に集計していない。"
+                  },
+                  "source": "tt01-report"
+                }
+              }
+            ],
+            "news": [
+              {
+                "id": "tt01-on-mpw7",
+                "title": {
+                  "zh": "Tiny Tapeout 首批设计提交至 MPW7",
+                  "en": "Tiny Tapeout sends its first designs to MPW7",
+                  "zh-tw": "Tiny Tapeout 首批設計提交至 MPW7",
+                  "ja": "Tiny Tapeout、初回の設計をMPW7に提出"
+                },
+                "summary": {
+                  "zh": "团队公布首批投稿结果。参与者使用 Wokwi、Verilog、Chisel 等工具设计电路，再把它们放到共享芯片的不同区域。",
+                  "en": "The team published the results of its first call for designs. Participants used Wokwi, Verilog and Chisel to design circuits that occupied separate tiles on a shared chip.",
+                  "zh-tw": "團隊公布首批投稿結果。參與者使用 Wokwi、Verilog、Chisel 等工具設計電路，再把它們放到共享晶片的不同區域。",
+                  "ja": "チームが初回の募集結果を公表した。参加者がWokwi、Verilog、Chiselなどで設計した回路は、共用チップ上の別々のタイルに配置された。"
+                },
+                "source": "tt01-report",
+                "events": [
+                  "tt01-opens",
+                  "tt01-closes"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "mpw7",
+                "name": "Google MPW7",
+                "status": "host",
+                "sources": [
+                  "tt01-report"
+                ]
+              },
+              {
+                "id": "tt01",
+                "name": "TT01",
+                "parent": "mpw7",
+                "status": "submitted",
+                "process": "SKY130",
+                "processSource": "tt01-report",
+                "progress": [
+                  {
+                    "stage": "submitted",
+                    "asOf": "2022-09-04",
+                    "source": "tt01-report",
+                    "note": {
+                      "zh": "团队报告已向 MPW7 提交设计。152 是投稿项目数。",
+                      "en": "The team reported submitting the design to MPW7. The figure of 152 counts project submissions.",
+                      "zh-tw": "團隊表示已向 MPW7 提交設計。152 指的是投稿專案數。",
+                      "ja": "チームはMPW7に設計を提出したと報告した。152件は応募のあったプロジェクトの数を示す。"
+                    }
+                  }
+                ],
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [
+              {
+                "id": "tt01-projects",
+                "shuttle": "tt01",
+                "measure": "submitted-projects",
+                "value": 152,
+                "sources": [
+                  "tt01-report",
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "geography": [
+              {
+                "id": "geo-tt01-opens-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt01-report",
+                  "ev81-ef"
+                ]
+              },
+              {
+                "id": "geo-tt01-closes-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt01-report",
+                  "ev81-ef"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "tiny-tapeout": {
+              "zh": "Tiny Tapeout 把一颗芯片划分为许多小块，每块容纳一项设计。第一次征集时，参与者既可以在浏览器中画出逻辑电路，也可以编写硬件描述语言。\n\n团队将各自独立的设计拼到同一块版图中，通过 Efabless 参加 Google 的多项目晶圆计划。一块共享芯片容纳了来自不同设计者的电路。",
+              "zh-tw": "Tiny Tapeout 將一顆晶片劃分為許多小區塊，每個區塊可容納一項設計。首次徵件時，參與者可以在瀏覽器中繪製邏輯電路，也可以使用硬體描述語言撰寫設計。\n\n團隊將各自獨立的設計整合在同一份佈局中，透過 Efabless 參與 Google 的多專案晶圓計畫。多位設計者的電路因此能共用一顆晶片。",
+              "en": "Tiny Tapeout divides a chip into small tiles, each holding a design. In the first run, participants could draw logic circuits in a browser or write a hardware description language.\n\nThe team combined the designs into one layout and joined Google’s multi-project wafer program through Efabless. Circuits by many designers shared a single chip.",
+              "ja": "Tiny Tapeoutではチップを小さなタイルに分割し、それぞれに回路を配置する。初回の募集では、ブラウザー上で論理回路を描く方法と、ハードウェア記述言語で設計する方法のどちらも選べた。\n\nチームは個別の設計を1つのレイアウトにまとめ、Efablessを通じてGoogleのマルチプロジェクトウェハ試作プログラムに参加した。こうして、多くの設計者が手がけた回路が1個のチップに収まった。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "11ece25cd085da9f76e6c9b5878f3f560ab839afe51b40dff3ca2b49b2f9c2ea"
+        },
+        "review": {
+          "batch": "tt01",
+          "base": 107,
+          "versions": {
+            "facts": "99d6cb5903b14e7d67553e6f1480188f57f19ac932e2c0c7aec31690a21a1ac1",
+            "zh": "70e51e0e23725a04e636e802ccc8fece28785f83afa1539d68f1211c4d57ca9b",
+            "en": "f7ecd35bab600bda67d8d763ab3ed77aee7a21c6e1d7f8ccf80a79e3575a36cb",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "11ece25cd085da9f76e6c9b5878f3f560ab839afe51b40dff3ca2b49b2f9c2ea",
+            "zh-tw": "3ce2513544de3545315646457e83b06c4edae065b71e22ebc7325035e5d1f0fa",
+            "ja": "46b7deadf6f760e27001c9cc17d4dc76c8d31d74880961d42df0b919892ad1ae"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-30T03:44:40.899Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "ev81-ef",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt01-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Authorized four-language interface review with unchanged TT01. Proof a7abdd56e009, UI 11ece25cd085. Checked first paint, font fallback, script-free navigation, captions and filtered counts on desktop and mobile. Retained v107 facts, translations and original source checks."
+        }
+      }
+    ],
+    "reason": "Stabilize the four-language header, typography and initial result counts on refresh."
+  },
+  "id": "2d5dab6754b5e55615325561b45eceb5733e271ef952654c7fe1a581b0b69145"
+}

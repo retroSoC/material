@@ -6,8 +6,12 @@ import Icon from './Icon';
 import { published, publicOrigin, publicRevision } from '../lib/edition';
 import { insights } from '../lib/catalog';
 import { formats } from '../lib/subscriptions';
-import '@fontsource-variable/manrope';
-import '@fontsource/ibm-plex-mono/latin-500.css';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+import wenkaiRegular from '../assets/fonts/wenkai-400-00.woff2?url';
+import wenkaiMedium from '../assets/fonts/wenkai-500-00.woff2?url';
+import kleeRegular from '../assets/fonts/klee-400-00.woff2?url';
+import kleeSemibold from '../assets/fonts/klee-600-00.woff2?url';
 import Search from './Search.astro';
 import '../styles/global.css';
 import '../styles/reader.css';
@@ -20,6 +24,8 @@ interface Props {
 }
 const { lang, path, title } = Astro.props;
 const zh = lang !== 'en';
+const localFonts = lang === 'ja' ? [kleeSemibold, kleeRegular]
+  : lang === 'en' ? [] : [wenkaiMedium, wenkaiRegular];
 const languageLabel = { zh: '选择语言', 'zh-tw': '選擇語言', en: 'Choose language', ja: '言語を選択' };
 const abbreviations = { zh: '简', 'zh-tw': '繁', en: 'EN', ja: '日' };
 const active = path.startsWith('events/') ? 'timeline' : path.split('/')[0] || 'home';
@@ -38,6 +44,33 @@ const explore = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[...localFonts, manrope, mono].map(url =>
+      <link rel="preload" as="font" type="font/woff2" href={url} crossorigin="anonymous" />
+    )}
+    <script is:inline>
+      // Let each CJK subset load before its first visible paint. If one stalls,
+      // drop only its rule in this document so it cannot swap in mid-read.
+      document.fonts?.addEventListener('loading', () => {
+        setTimeout(() => {
+          const pending = [...document.fonts].filter(face =>
+            face.status === 'loading' && ['LXGW WenKai', 'Klee One'].includes(face.family));
+          if (!pending.length) return;
+          for (const sheet of document.styleSheets) {
+            if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
+            const rules = sheet.cssRules;
+            for (let i = rules.length - 1; i >= 0; i--) {
+              if (!(rules[i] instanceof CSSFontFaceRule)) continue;
+              const style = rules[i].style;
+              const family = style.fontFamily.replace(/["']/g, '');
+              if (pending.some(face => face.family === family && face.weight === style.fontWeight &&
+                  face.unicodeRange === style.getPropertyValue('unicode-range'))) {
+                sheet.deleteRule(i);
+              }
+            }
+          }
+        }, 700);
+      }, { once: true });
+    </script>
     {published ? <>
       <link rel="canonical" href={publicOrigin+href(lang,path)}/>
 
@@ -52,6 +85,24 @@ const explore = [
     <a class="skip" href="#main">{({ zh: '跳到正文', 'zh-tw': '跳到正文', en: 'Skip to content', ja: '本文へ移動' })[lang]}</a>
     <header class="mast">
       <div class="wrap head">
+        <script is:inline>
+          // Install the basic toggle before the parser reaches either menu.
+          // Without scripting the unenhanced header exposes all links.
+          {
+            const head = document.currentScript.parentElement;
+            head.addEventListener('click', event => {
+              const button = event.target.closest('.menu-toggle, .explore-toggle');
+              if (!button) return;
+              const open = button.getAttribute('aria-expanded') === 'true';
+              const picker = head.querySelector('.language-picker');
+              if (picker) picker.open = false;
+              for (const control of head.querySelectorAll('.menu-toggle, .explore-toggle')) {
+                control.setAttribute('aria-expanded', String(control === button && !open));
+              }
+            });
+            head.dataset.ready = '';
+          }
+        </script>
         <a class="brand" href={href(lang)}><img src={base + '/mark.svg'} width="34" height="34" alt=""/>Open Silicon</a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={({ zh: '主菜单', 'zh-tw': '主選單', en: 'Main menu', ja: 'メインメニュー' })[lang]}>
           <Icon name="menu" size={21}/>

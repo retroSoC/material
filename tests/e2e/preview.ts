@@ -1,3 +1,4 @@
+import { cacheBuildAssets } from '../../tools/release/preview-assets';
 import { preview } from 'astro';
 import type { FullConfig } from '@playwright/test';
 
@@ -13,5 +14,9 @@ export default async function serveBuild(config: FullConfig) {
     await server.stop();
     throw new Error('Test port is already in use: ' + url.port);
   }
-  return () => server.stop();
+  const verifyAssets = cacheBuildAssets(server, 'dist', url.pathname);
+  return async () => {
+    await server.stop();
+    verifyAssets();
+  };
 }

@@ -1,18 +1,21 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { availableParallelism } from 'node:os';
+import { existsSync, realpathSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { preview } from 'astro';
 import { languages } from '../../schemas/archive';
 import { languageFromTag, languageTags } from '../../site/src/lib/i18n';
-import { digest, groups, interfaceRevision, read, profileCopy } from '../editorial/batch';
+import { groups, interfaceRevision, read, profileCopy } from '../editorial/batch';
 import { json, siteAddress, write } from '../editorial/distribution';
 import { history } from '../editorial/history';
 import { replayDataset } from '../dataset/replay';
 import { verifyDataset } from '../dataset/verify';
 import { readingCopy } from '../editorial/reading-copy';
 import { materialize } from '../editorial/output';
+import { cacheBuildAssets } from './preview-assets';
+import { planViews, verifyViews } from './views';
+import { fileMap, fingerprint } from './bundle';
 import { assertLaunch, inventory } from './audit';
 import { verifyLanguageEntry } from './language-entry';
 
@@ -55,6 +58,8 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   // fixture command can supply a previously materialized, fingerprinted copy.
   const build = fixture ? { ...fixture, out: join(root, '.cache/editorial/public') } : await materialize(root);
   const { out } = build;
+  const initialFiles = fileMap(out);
+  const before = fingerprint(initialFiles);
   const manifest = JSON.parse(read(join(out, 'manifest.json')));
   const paths: string[] = manifest.pages;
   assert.equal(manifest.format, 'quadrilingual');
@@ -98,9 +103,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
       destinations.add(item.url);
     }
   }
-  const known = new Set(
-    readdirSync(out, { recursive: true, encoding: 'utf8' }).map((s) => s.replaceAll('\\', '/')),
-  );
+  const known = new Set(Object.keys(initialFiles));
   const links = new Set<string>();
   const targets = new Set<string>();
   const errors = new Set<string>();
@@ -117,9 +120,12 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   ];
   let views = 0;
   const widths = [1320, 390];
+  const plan = planViews(paths, widths, availableParallelism());
+  const started = Date.now();
   try {
+    cacheBuildAssets(server, out, pagePrefix);
     if (options.port !== undefined) assert.equal(server.port, options.port, 'Requested preview port is busy');
-    console.log('BROWSER_CHECK', local, paths.length, 'pages at', widths.join(' and '));
+    console.log('BROWSER_CHECK', local, paths.length, 'pages at', widths.join(' and '), 'contexts', plan.length);
     const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
     try {
       // The root and recovery page are deliberately absent from manifest.pages.
@@ -136,8 +142,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
         assert.equal(await entry.locator('link[hreflang="' + tag + '"]').getAttribute('href'), site + lang + '/');
       }
       await entry.close();
-      // One isolated browser context per viewport. Both traverse the same immutable build.
-      const inventories = await Promise.all(widths.map(async (width) => {
+      const inventories = await Promise.all(plan.map(async ({ width, index, routes }) => {
         const anchors = new Map<string, string[]>();
         const page = await browser.newPage({
           viewport: { width, height: width === 390 ? 844 : 880 },
@@ -151,7 +156,8 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
           if (!response.ok() && response.status() >= 400) errors.add(response.status() + ' ' + response.url());
         });
         page.on('requestfailed', (request) => {
-          if (!request.failure()?.errorText.includes('ERR_ABORTED')) errors.add(request.url());
+          const reason = request.failure()?.errorText ?? 'Unknown network failure';
+          if (!reason.includes('ERR_ABORTED')) errors.add(reason + ' ' + request.url() + ' on ' + page.url());
         });
         await verifyLanguageEntry(page, local + pagePrefix, width === 390 ? 'ja' : 'en');
         for (const lang of languages) {
@@ -166,7 +172,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
             assert.equal(await link.getAttribute('href'), pagePrefix + peer + '/');
           }
         }
-        for (const url of paths) {
+        for (const url of routes) {
           const { lang, route } = localized(url);
           const response = await page.goto(local + url);
           assert(response?.ok(), url);
@@ -218,6 +224,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
           assert.deepEqual(Object.fromEntries(info.toggles), Object.fromEntries(
             others.map(peer => [languageTags[peer], local + pagePrefix + peer + route]),
           ), url);
+          assert(!anchors.has(url), 'Repeated page ' + url);
           anchors.set(url, info.ids);
           for (const href of info.links) {
             const target = new URL(href);
@@ -267,16 +274,11 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
           }
         }
         await page.close();
-        assert.equal(anchors.size, paths.length, 'Incomplete or duplicate pages at width ' + width);
+        assert.equal(anchors.size, routes.length, 'Incomplete shard at ' + width);
+        console.log('VIEW_SHARD', width, index, anchors.size, 'pages', Date.now() - started, 'ms');
         return { width, anchors };
       }));
-      // The last viewport must never overwrite missing anchors from the other one.
-      for (const target of targets) {
-        const [url, id] = target.split('#');
-        for (const { width, anchors } of inventories) {
-          assert(anchors.get(url)?.includes(decodeURIComponent(id)), 'Unknown fragment ' + target + ' at ' + width);
-        }
-      }
+      verifyViews(paths, widths, inventories, targets);
     } finally {
       await browser.close();
     }
@@ -285,23 +287,16 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   }
   assert.equal(views, widths.length * paths.length);
   assert.deepEqual([...errors], []);
-  const hashes = readdirSync(out, { recursive: true, withFileTypes: true })
-    .filter((f) => f.isFile())
-    .map((f) => {
-      const path = join(f.parentPath, f.name);
-      return [
-        relative(out, path).replaceAll('\\', '/'),
-        createHash('sha256').update(readFileSync(path)).digest('hex'),
-      ];
-    })
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const files = fileMap(out);
+  const artifact = fingerprint(files);
+  assert.equal(artifact, before, 'Release files changed during verification');
   const publicCheck = {
     ...(fixture ? { fixtureOnly: true } : {}),
     site,
     revision: build.revision,
     history: edition.last?.id,
-    artifact: digest(hashes),
-    files: hashes.length,
+    artifact,
+    files: known.size,
     ...manifest.totals,
     views,
     links: links.size,
@@ -313,7 +308,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
     write(join(audit, 'proofs', 'v' + report.revision, name + '.md'), readingCopy(snapshot, review));
   }
   write(join(audit, 'report.json'), json({ ...report, publicCheck }));
-  write(join(audit, 'files.json'), json(Object.fromEntries(hashes)));
+  write(join(audit, 'files.json'), json(files));
   console.log('RELEASE_CHECK', JSON.stringify(publicCheck));
   console.log(
     'INTAKE',

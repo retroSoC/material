@@ -150,7 +150,15 @@ export function setupDesignComparison(panel:HTMLDetailsElement) {
   };
   for(const event of ['pageshow','popstate','archivechange','hashchange'])window.addEventListener(event,sync);
   sync();
-  if(location.hash===anchor)requestAnimationFrame(()=>{
-    summary.focus({preventScroll:true});panel.scrollIntoView({block:'start'});
-  });
+  if(location.hash===anchor){
+    // Fragment navigation can clear focus after the first paint. Wait for the
+    // initial page show, then leave any reader-selected control alone.
+    const restore=()=>requestAnimationFrame(()=>{
+      if(location.hash!==anchor || !panel.open || document.activeElement!==document.body)return;
+      summary.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    });
+    if(document.readyState==='complete')restore();
+    else window.addEventListener('pageshow',restore,{once:true});
+  }
 }

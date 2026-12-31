@@ -109,3 +109,30 @@ test('adding a design from a run detail keeps run and design selections',async({
     expect(query(page).get('compareDesigns')).toBe(picks===pair?pair+','+kian:picks);
   }
 });
+
+test('a late resource cannot clear focus on return to the design comparison',async({page})=>{
+  // Hold load past the first paint, without a sleep or a network dependency.
+  let release!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve});
+  await page.route('**/late-comparison.svg',async route=>{
+    await gate;
+    await route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg"/>'});
+  });
+  await page.addInitScript(()=>{
+    document.addEventListener('DOMContentLoaded',()=>{
+      const img=document.createElement('img');
+      img.hidden=true;
+      img.src='late-comparison.svg';
+      document.body.append(img);
+    });
+  });
+  try{
+    await page.goto('ja/tapeouts/?compareDesigns='+pair+'#design-compare',{waitUntil:'domcontentloaded'});
+    await page.locator('[data-design-matrix]').waitFor();
+    await page.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+    expect(await page.evaluate(()=>document.readyState)).toBe('interactive');
+  }finally{release()}
+  await page.waitForLoadState('load');
+  await expect(page.locator('#design-compare > summary')).toBeFocused();
+  expect(query(page).get('compareDesigns')).toBe(pair);
+});

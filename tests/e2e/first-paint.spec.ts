@@ -64,7 +64,17 @@ for (const lang of languages) {
     });
     await page.goto(route);
     await expectStableHeader(page);
-    const top = await page.locator('main').evaluate(node => node.getBoundingClientRect().top);
+    // A fast response can put the heading in the very first recorded frame.
+    // Also measure the empty main box at exactly the same insertion point.
+    const [top,emptyTop] = await page.locator('main').evaluate(node => {
+      const populated=node.getBoundingClientRect().top;
+      const empty=node.cloneNode(false) as HTMLElement;
+      empty.removeAttribute('id');
+      node.before(empty);
+      try { return [populated,empty.getBoundingClientRect().top]; }
+      finally { empty.remove(); }
+    });
+    expect(Math.abs(top-emptyTop)).toBeLessThanOrEqual(1);
     const pending = holdRequests(page, /\/Frame\.[^/]+\.js$/);
     await pending.ready;
     try {

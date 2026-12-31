@@ -1,0 +1,2581 @@
+{
+  "sequence": 111,
+  "previous": "9316fc2545ab4981919b36478c8f4adecbf0dc43338bdbb56ef7badf3a91381d",
+  "createdAt": "2026-12-31T08:20:10.334Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "shuttle-expansion",
+          "data": {
+            "sources": [
+              {
+                "id": "p99-vga-cob",
+                "name": {
+                  "zh": "首轮板上芯片封装与 TTGF0p2 屏保演示",
+                  "en": "Run 1 chip-on-board packaging and the TTGF0p2 screensaver demo",
+                  "zh-tw": "首輪板上晶片封裝與 TTGF0p2 螢幕保護程式示範",
+                  "ja": "第1回試作のチップ・オン・ボード実装とTTGF0p2のスクリーンセーバーのデモ"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/chip-on-board-progress",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-06-03",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "p99-vga",
+                "name": {
+                  "zh": "TTGF0p2 第 33 项 wafer.space 标志屏保",
+                  "en": "wafer.space logo screensaver in TTGF0p2 slot 33",
+                  "zh-tw": "TTGF0p2 第 33 項 wafer.space 標誌螢幕保護程式",
+                  "ja": "TTGF0p2の登録番号33 · wafer.spaceのロゴを使ったスクリーンセーバー"
+                },
+                "author": "Uri Shaked · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf0p2/tt_um_waferspace_vga_screensaver",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "p99-vga-pin",
+                "name": {
+                  "zh": "TTGF0p2 第 033 项 VGA 的设计提交",
+                  "en": "VGA design revision for TTGF0p2 entry 033",
+                  "zh-tw": "TTGF0p2 第 033 項 VGA 的設計提交版本",
+                  "ja": "TTGF0p2の登録番号033 · VGAの設計リビジョン"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://github.com/TinyTapeout/tinytapeout-gf-0p2/blob/7416232bbc6b59ebd6b3665de3b2da161c1819d3/projects/tt_um_waferspace_vga_screensaver/commit_id.json",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "p99-vga-std",
+                "name": {
+                  "zh": "TTGF0p2 标准版第 033 项 VGA 屏保",
+                  "en": "VGA screensaver in TTGF0p2 standard die entry 033",
+                  "zh-tw": "TTGF0p2 標準版第 033 項 VGA 螢幕保護程式",
+                  "ja": "TTGF0p2の標準ダイの登録番号033 · VGAスクリーンセーバー"
+                },
+                "author": "wafer.space",
+                "url": "https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/033.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "p99-ihp-pilot",
+                "name": {
+                  "zh": "Tiny Tapeout IHP 0.1 试验芯片仓库",
+                  "en": "Tiny Tapeout IHP 0.1 experimental chip repository",
+                  "zh-tw": "Tiny Tapeout IHP 0.1 試驗晶片儲存庫",
+                  "ja": "Tiny Tapeout IHP 0.1の実験用チップのリポジトリ"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://github.com/TinyTapeout/tinytapeout-ihp-0p1/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "tt06-analog-note",
+                "name": {
+                  "zh": "Tiny Tapeout 的 TT06 模拟接口测试",
+                  "en": "Tiny Tapeout tests the TT06 analog infrastructure",
+                  "zh-tw": "Tiny Tapeout 的 TT06 類比介面測試",
+                  "ja": "Tiny TapeoutがTT06のアナログ回路向け基盤を試験"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/analog-infrastructure/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-11-06",
+                "lines": [
+                  "1069-1071"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "p99-dac",
+                "name": {
+                  "zh": "TT06 第 229 项八位 R-2R 数模转换器",
+                  "en": "Eight-bit R-2R DAC in TT06 slot 229",
+                  "zh-tw": "TT06 第 229 項八位元 R-2R 數位類比轉換器",
+                  "ja": "TT06の登録番号229 · 8ビットR-2R DAC"
+                },
+                "author": "Matt Venn · Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/tt06/tt_um_mattvenn_r2r_dac",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "ttgf0p2-directory",
+                "name": {
+                  "zh": "TTGF0p2 项目目录",
+                  "en": "TTGF0p2 design directory",
+                  "zh-tw": "TTGF0p2 專案目錄",
+                  "ja": "TTGF0p2の設計一覧"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/ttgf0p2/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "162"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "okamura-aist",
+                "name": {
+                  "zh": "产业技术综合研究所介绍 OpenSUSI 的负责人",
+                  "en": "AIST identifies the representative director of OpenSUSI",
+                  "zh-tw": "產業技術綜合研究所介紹 OpenSUSI 的負責人",
+                  "ja": "産業技術総合研究所（AIST）がOpenSUSIの代表理事を紹介"
+                },
+                "author": "AIST",
+                "url": "https://www.aist.go.jp/aist_j/information/research_bases/kyushu/news/announce/20250514OpenSUSI",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1973"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyqv-039-pin",
+                "name": {
+                  "zh": "TTGF0p2 收录的 TinyQV 提交",
+                  "en": "TinyQV revision recorded by TTGF0p2",
+                  "zh-tw": "TTGF0p2 收錄的 TinyQV 提交版本",
+                  "ja": "TTGF0p2に記録されたTinyQVのリビジョン"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://github.com/TinyTapeout/tinytapeout-gf-0p2/blob/7416232bbc6b59ebd6b3665de3b2da161c1819d3/projects/tt_um_MichaelBell_tinyQV/commit_id.json",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "tinyqv-039-rtl",
+                "name": {
+                  "zh": "TinyQV 第 039 项顶层 RTL",
+                  "en": "Top-level RTL for TinyQV entry 039",
+                  "zh-tw": "TinyQV 第 039 項頂層 RTL",
+                  "ja": "登録番号039のTinyQVのトップレベルRTL"
+                },
+                "author": "Michael Bell",
+                "url": "https://github.com/MichaelBell/ttgf0p2-tinyQV/blob/05c3ee5be9221ce617564e19ce953a90410641c7/src/project.v",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "tinyqv-039-license",
+                "name": {
+                  "zh": "TinyQV 收录版本的仓库许可",
+                  "en": "Repository license at the registered TinyQV revision",
+                  "zh-tw": "TinyQV 收錄版本的儲存庫授權",
+                  "ja": "TinyQVの登録済みリビジョンに適用されるリポジトリのライセンス"
+                },
+                "author": "Michael Bell",
+                "url": "https://github.com/MichaelBell/ttgf0p2-tinyQV/blob/05c3ee5be9221ce617564e19ce953a90410641c7/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-ll-package",
+                "name": {
+                  "zh": "LibreLane 3.1.0 版本、维护者及许可 · 0bd32f686e",
+                  "en": "LibreLane 3.1.0 version, maintainers and license · 0bd32f686e",
+                  "zh-tw": "LibreLane 3.1.0 版本、維護者與授權 · 0bd32f686e",
+                  "ja": "LibreLane 3.1.0のバージョン情報、メンテナー、ライセンス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-ll-flow",
+                "name": {
+                  "zh": "LibreLane 流程基类 · 0bd32f686e",
+                  "en": "LibreLane flow base class · 0bd32f686e",
+                  "zh-tw": "LibreLane 流程基底類別 · 0bd32f686e",
+                  "ja": "LibreLaneのフロー基底クラス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/librelane/flows/flow.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p10a-wafer-kit",
+                "name": {
+                  "zh": "wafer.space 的共享晶圆流程和 GF180MCU 工艺套件",
+                  "en": "wafer.space shared wafer process and GF180MCU kit",
+                  "zh-tw": "wafer.space 的晶圓共乘流程與 GF180MCU 製程套件",
+                  "ja": "wafer.spaceの相乗り試作の仕組みとGF180MCUキット"
+                },
+                "author": "wafer.space",
+                "url": "https://wafer.space/technology/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p10a-wafer-g801",
+                "name": {
+                  "zh": "wafer.space 首轮 G801 的公开与私有设计范围",
+                  "en": "Public and private designs on wafer.space Run 1 G801",
+                  "zh-tw": "wafer.space 首輪 G801 的公開與非公開設計範圍",
+                  "ja": "wafer.spaceの第1回試作G801における公開設計と非公開設計"
+                },
+                "author": "wafer.space",
+                "url": "https://github.com/wafer-space/ws-run1/blob/5660c84980915ea51f8eff9f7ecfe05168aa2467/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-cf",
+                "name": {
+                  "zh": "ChipFoundry 服务条款中的联系地址",
+                  "en": "ChipFoundry contact address in the service terms",
+                  "zh-tw": "ChipFoundry 服務條款中的聯絡地址",
+                  "ja": "ChipFoundryの利用規約に記載された連絡先住所"
+                },
+                "author": "ChipFoundry",
+                "url": "https://chipfoundry.io/terms-of-service",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-tillitis",
+                "name": {
+                  "zh": "Tillitis 的瑞典联系地址",
+                  "en": "Tillitis office in Sweden",
+                  "zh-tw": "Tillitis 的瑞典聯絡地址",
+                  "ja": "Tillitisのスウェーデン事務所"
+                },
+                "author": "Tillitis AB",
+                "url": "https://www.tillitis.se/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev80-ihp",
+                "name": {
+                  "zh": "IHP 的法兰克福（奥得河畔）地址",
+                  "en": "IHP address in Frankfurt (Oder)",
+                  "zh-tw": "IHP 的法蘭克福（奧得河畔）地址",
+                  "ja": "ドイツのフランクフルト（オーダー）にあるIHPの所在地"
+                },
+                "author": "IHP",
+                "url": "https://www.ihp-microelectronics.com/imprint",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "opensusi-call",
+                "name": {
+                  "zh": "OpenSUSI 首轮募集结果",
+                  "en": "OpenSUSI reports on its first call",
+                  "zh-tw": "OpenSUSI 首輪募集結果",
+                  "ja": "OpenSUSIが初回の募集結果を報告"
+                },
+                "author": "OpenSUSI · PR TIMES",
+                "url": "https://prtimes.jp/main/html/rd/p/000000014.000182004.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-10-16",
+                "lines": [
+                  "70",
+                  "81",
+                  "84",
+                  "116",
+                  "1491-1493"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "opensusi-service",
+                "name": {
+                  "zh": "OpenSUSI 多项目晶圆服务",
+                  "en": "OpenSUSI multi-project wafer service",
+                  "zh-tw": "OpenSUSI 多專案晶圓服務",
+                  "ja": "OpenSUSIのマルチプロジェクトウェハサービス"
+                },
+                "author": "OpenSUSI",
+                "url": "https://www.opensusi.org/mpw-application",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-origins",
+                "name": {
+                  "zh": "wafer.space 创办背景",
+                  "en": "Origins of wafer.space",
+                  "zh-tw": "wafer.space 創辦背景",
+                  "ja": "wafer.space設立の経緯"
+                },
+                "author": "wafer.space",
+                "url": "https://wafer.space/about",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "74",
+                  "1397-1399"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-first-return",
+                "name": {
+                  "zh": "首轮晶圆返回与切割安排",
+                  "en": "First-run wafer return and dicing",
+                  "zh-tw": "首輪晶圓送回與切割安排",
+                  "ja": "初回試作分のウェハ受領とダイシングの予定"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/run1-wafers-arrived",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-05-27",
+                "lines": [
+                  "80",
+                  "1942-1944"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-third-offer",
+                "name": {
+                  "zh": "wafer.space 第三轮名额和日程",
+                  "en": "wafer.space Run 3 slots and schedule",
+                  "zh-tw": "wafer.space 第三輪名額和日程",
+                  "ja": "wafer.spaceの第3回試作の募集枠と日程"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/run3-announcement",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-08-01",
+                "lines": [
+                  "83",
+                  "1558-1560"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-recap-2025",
+                "name": {
+                  "zh": "Tiny Tapeout 2025 年回顾",
+                  "en": "Tiny Tapeout 2025 year in review",
+                  "zh-tw": "Tiny Tapeout 2025 年回顧",
+                  "ja": "Tiny Tapeoutが振り返る2025年"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/2025-review/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-01-08",
+                "lines": [
+                  "123",
+                  "1703-1705"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-cc2509",
+                "name": {
+                  "zh": "Tiny Tapeout 确认 SkyWater 班车计划",
+                  "en": "Tiny Tapeout confirms a SkyWater shuttle plan",
+                  "zh-tw": "Tiny Tapeout 確認 SkyWater 共乘批次計畫",
+                  "ja": "Tiny TapeoutがSkyWaterシャトルの計画を確認"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/sky130-confirmed/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-06-26",
+                "lines": [
+                  "1206-1208"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-tillitis",
+                "name": {
+                  "zh": "Tillitis 资助移植 GF180MCU",
+                  "en": "Tillitis sponsors work on GF180MCU",
+                  "zh-tw": "Tillitis 資助移植 GF180MCU",
+                  "ja": "TillitisがGF180MCUへの移植を支援"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/tillitis-globalfoundries/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-08-01",
+                "lines": [
+                  "1209-1211"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-wafer-partners",
+                "name": {
+                  "zh": "Tiny Tapeout 介绍制造伙伴 wafer.space",
+                  "en": "Tiny Tapeout introduces wafer.space",
+                  "zh-tw": "Tiny Tapeout 介紹製造夥伴 wafer.space",
+                  "ja": "Tiny Tapeoutが製造パートナーのwafer.spaceを紹介"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/wafer-space-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-26",
+                "lines": [
+                  "1212-1214"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyqv-layout",
+                "name": {
+                  "zh": "TinyQV 在 GF 0.2 上的版图记录",
+                  "en": "TinyQV layout on GF 0.2",
+                  "zh-tw": "TinyQV 在 GF 0.2 上的佈局記錄",
+                  "ja": "GF 0.2でのTinyQVのレイアウト記録"
+                },
+                "author": "wafer.space · Michael Bell",
+                "url": "https://wafer.space/tinytapeouts/ttgf0p2/ws-run1-ttp2/projects/039.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1272-1274"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tt-wafer-vga",
+                "name": {
+                  "zh": "Tiny Tapeout 报告 GF180 功能测试",
+                  "en": "Tiny Tapeout reports a GF180 functional test",
+                  "zh-tw": "Tiny Tapeout 報告 GF180 功能測試",
+                  "ja": "Tiny TapeoutがGF180での機能試験を報告"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/wafer-space-gf180/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-04-30",
+                "lines": [
+                  "1736-1738"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-run-one",
+                "name": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务上线",
+                  "en": "wafer.space opens its first GF180MCU run",
+                  "zh-tw": "wafer.space 首輪 GF180MCU 服務上線",
+                  "ja": "wafer.spaceが初回のGF180MCU試作の受付を開始"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/gf180mcu-run1-live",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-02",
+                "lines": [
+                  "68",
+                  "1400-1402"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ihp-pilot-report",
+                "name": {
+                  "zh": "Tiny Tapeout 首次试用 IHP SG13G2 工艺",
+                  "en": "Tiny Tapeout’s first IHP SG13G2 pilot",
+                  "zh-tw": "Tiny Tapeout 首次試用 IHP SG13G2 製程",
+                  "ja": "Tiny TapeoutがIHP SG13G2プロセスを初めて試用"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/ihp-pdk-partnership/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-08-10",
+                "lines": [
+                  "55",
+                  "1029-1031"
+                ]
+              },
+              {
+                "id": "shuttle-list",
+                "name": {
+                  "zh": "Tiny Tapeout 历次流片批次表",
+                  "en": "Tiny Tapeout shuttle register",
+                  "zh-tw": "Tiny Tapeout 歷次投片批次表",
+                  "ja": "Tiny Tapeoutの歴代シャトル一覧"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/chips/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "40",
+                  "57",
+                  "60",
+                  "91",
+                  "143",
+                  "147",
+                  "148",
+                  "149",
+                  "150",
+                  "151",
+                  "152",
+                  "153",
+                  "154",
+                  "155",
+                  "156",
+                  "157",
+                  "158",
+                  "159",
+                  "160",
+                  "161",
+                  "162",
+                  "163",
+                  "164",
+                  "165",
+                  "166",
+                  "167",
+                  "168",
+                  "169",
+                  "170",
+                  "171",
+                  "172",
+                  "173",
+                  "174",
+                  "175",
+                  "176",
+                  "177",
+                  "178",
+                  "179"
+                ]
+              },
+              {
+                "id": "gf180-announcement",
+                "name": {
+                  "zh": "Google 与格芯公布开放工艺套件",
+                  "en": "Google and GlobalFoundries introduce the open process kit",
+                  "zh-tw": "Google 與格芯公布開放製程套件",
+                  "ja": "GoogleとGlobalFoundriesがオープンPDKを発表"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2022/08/GlobalFoundries-joins-Googles-open-source-silicon-initiative.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2022-08-03",
+                "lines": [
+                  "38",
+                  "112",
+                  "619-621"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "gf180-code",
+                "name": {
+                  "zh": "GF180MCU 开放工艺文件",
+                  "en": "GF180MCU process design files",
+                  "zh-tw": "GF180MCU 開放製程檔案",
+                  "ja": "GF180MCUのプロセス設計ファイル"
+                },
+                "author": "Google · GlobalFoundries",
+                "url": "https://github.com/google/gf180mcu-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-report-2023",
+                "name": {
+                  "zh": "Google 汇报开放多项目晶圆计划与治理安排",
+                  "en": "Open shuttle results and governance plans",
+                  "zh-tw": "Google 彙報開放多專案晶圓計畫與治理安排",
+                  "ja": "Googleが公募型の相乗り試作の成果と今後の運営方針を報告"
+                },
+                "author": "Google Open Source Blog",
+                "url": "https://opensource.googleblog.com/2023/11/open-source-pdks-joining-linux-foundation-chips-alliance.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2023-11-08",
+                "lines": [
+                  "48",
+                  "114",
+                  "825-827"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "chipfoundry-release",
+                "name": {
+                  "zh": "ChipFoundry 公告收购 Efabless 技术资产",
+                  "en": "ChipFoundry announces an acquisition of Efabless assets",
+                  "zh-tw": "ChipFoundry 公告收購 Efabless 技術資產",
+                  "ja": "ChipFoundryがEfablessの資産取得を発表"
+                },
+                "author": "ChipFoundry · GlobeNewswire",
+                "url": "https://www.globenewswire.com/news-release/2025/09/03/3143962/0/en/chipfoundry-acquires-efabless-assets-to-propel-custom-silicon-innovation.html",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-09-03",
+                "lines": [
+                  "66",
+                  "1355-1357"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tinyqv-layer",
+                "name": {
+                  "zh": "TTGF0p2 · TinyQV 项目顶层 RTL",
+                  "en": "TTGF0p2 · TinyQV top-level RTL",
+                  "zh-tw": "TTGF0p2 · TinyQV 專案頂層 RTL",
+                  "ja": "TTGF0p2 · TinyQVのトップレベルRTL"
+                },
+                "author": "MichaelBell",
+                "url": "https://github.com/MichaelBell/ttgf0p2-tinyQV/blob/82c1b8df96ec1c668742e5d74623431432bbd9cd/src/project.v",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-01",
+                "consulted": "2026-12-26"
+              },
+              {
+                "id": "librelane-history",
+                "name": {
+                  "zh": "LibreLane 发布与项目沿革",
+                  "en": "LibreLane release and project history",
+                  "zh-tw": "LibreLane 釋出與專案沿革",
+                  "ja": "LibreLaneの公開とプロジェクトの沿革"
+                },
+                "author": "Mohamed Gaber · FOSSi Foundation",
+                "url": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-17",
+                "lines": [
+                  "51",
+                  "65",
+                  "1280-1282"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-repo",
+                "name": {
+                  "zh": "LibreLane 实现流程库",
+                  "en": "LibreLane implementation infrastructure",
+                  "zh-tw": "LibreLane 實作流程庫",
+                  "ja": "LibreLaneの実装フロー基盤"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-followup",
+                "name": {
+                  "zh": "Mohamed Gaber 回顾 LibreLane 的发布",
+                  "en": "Mohamed Gaber on releasing LibreLane",
+                  "zh-tw": "Mohamed Gaber 回顧 LibreLane 的釋出",
+                  "ja": "Mohamed Gaberが語るLibreLaneの公開"
+                },
+                "author": "Mohamed Gaber",
+                "authorUrl": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "url": "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1283-1285"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openlane-april",
+                "name": {
+                  "zh": "Efabless 公布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2",
+                  "zh-tw": "Efabless 公布 OpenLane 2",
+                  "ja": "EfablessがOpenLane 2を発表"
+                },
+                "author": "Efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1781000542212493374",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "51",
+                  "1051-1053"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "tiny-platform-files-p8",
+                "name": {
+                  "zh": "TinyTapeout/tt-support-tools · 芯片集成工具 · 18d837117b",
+                  "en": "TinyTapeout/tt-support-tools · chip integration tool · 18d837117b",
+                  "zh-tw": "TinyTapeout/tt-support-tools · 晶片整合工具 · 18d837117b",
+                  "ja": "TinyTapeout/tt-support-tools · チップ統合ツール · 18d837117b"
+                },
+                "author": "TinyTapeout/tt-support-tools",
+                "url": "https://github.com/TinyTapeout/tt-support-tools/blob/18d837117bb87eb958fb0bd8702b498aed1652f7/tt_tool.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-27"
+              },
+              {
+                "id": "tiny-platform-license-p8",
+                "name": {
+                  "zh": "TinyTapeout/tt-support-tools · 仓库许可声明 · 18d837117b",
+                  "en": "TinyTapeout/tt-support-tools · repository licensing notice · 18d837117b",
+                  "zh-tw": "TinyTapeout/tt-support-tools · 儲存庫授權聲明 · 18d837117b",
+                  "ja": "TinyTapeout/tt-support-tools · リポジトリのライセンス表記 · 18d837117b"
+                },
+                "author": "TinyTapeout/tt-support-tools",
+                "url": "https://github.com/TinyTapeout/tt-support-tools/blob/18d837117bb87eb958fb0bd8702b498aed1652f7/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-27"
+              }
+            ],
+            "entities": [
+              {
+                "id": "junichi-okamura",
+                "name": {
+                  "zh": "岡村淳一",
+                  "en": "Jun-ichi Okamura",
+                  "zh-tw": "岡村淳一",
+                  "ja": "岡村淳一"
+                },
+                "intro": {
+                  "zh": "日本产业技术综合研究所的资料将岡村淳一列为 OpenSUSI 的代表理事。",
+                  "en": "Japan’s National Institute of Advanced Industrial Science and Technology identifies Jun-ichi Okamura as representative director of OpenSUSI.",
+                  "zh-tw": "日本產業技術綜合研究所的資料將岡村淳一列為 OpenSUSI 的代表理事。",
+                  "ja": "産業技術総合研究所の資料には、OpenSUSIの代表理事として岡村淳一の名前が記載されている。"
+                },
+                "aliases": [
+                  "Junichi Okamura",
+                  "Jun Okamura"
+                ],
+                "kind": "person",
+                "sources": [
+                  "okamura-aist"
+                ]
+              },
+              {
+                "id": "opensusi",
+                "name": {
+                  "zh": "OpenSUSI-MPW 共享流片",
+                  "en": "OpenSUSI-MPW shared wafer service",
+                  "zh-tw": "OpenSUSI-MPW 共享投片",
+                  "ja": "相乗り試作サービスOpenSUSI-MPW"
+                },
+                "intro": {
+                  "zh": "OpenSUSI 将不同参与者的芯片版图集中交给东海理化制造，首轮采用 1 µm CMOS 工艺。",
+                  "en": "OpenSUSI collects layouts from several participants for fabrication by Tokai Rika. The first run used a 1 µm CMOS process.",
+                  "zh-tw": "OpenSUSI 將不同參與者的晶片佈局集中交給東海理化製造，首輪採用 1 µm CMOS 製程。",
+                  "ja": "OpenSUSIは複数の参加者のレイアウトを取りまとめて東海理化に製造を委託する。初回は1 µm CMOSプロセスを使用した。"
+                },
+                "aliases": [
+                  "OpenSUSI",
+                  "OpenSUSI-MPW"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenSUSI-MPW #1 · TR-1µm",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "opensusi-call"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "opensusi-call"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "platform",
+                  "source": "opensusi-call",
+                  "scope": {
+                    "zh": "首轮使用东海理化 1 µm 开放 PDK。运营方已委托制造，尚不能确认回片或全部版图公开。",
+                    "en": "The first run used Tokai Rika’s open 1 µm PDK. The order for fabrication does not confirm that participants received chips or that all layouts were published.",
+                    "zh-tw": "首輪採用東海理化 1 µm 開放 PDK。營運方已委託製造，尚無法確認晶片交付或全部佈局公開。",
+                    "ja": "初回は東海理化の1 µmオープンPDKを使用した。製造の発注は確認できるが、参加者がチップを受け取ったかどうかや、全レイアウトが公開されたかどうかは分からない。"
+                  },
+                  "locator": {
+                    "zh": "首轮公告首段记录委托制造，背景及工艺表说明 PDK 和金属层。2026 年 10 月 16 日公告说明 9 月 18 日截止，共申请 49 个名额。汇总后已委托东海理化制造，公告未逐项确认交付。",
+                    "en": "See the opening announcement of the order, the PDK background and the process table. The 16 October 2026 release records applications for 49 slots by the 18 September deadline. It confirms a manufacturing order with Tokai Rika without reporting individual deliveries.",
+                    "zh-tw": "首輪公告首段記錄委託製造，背景與製程表說明 PDK 和金屬層。2026 年 10 月 16 日公告說明 9 月 18 日截止，共申請 49 個名額。彙整後已委託東海理化製造，公告未逐項確認交付。",
+                    "ja": "初回の発表の冒頭に製造委託の記載があり、背景説明とプロセス表ではPDKと金属配線層を紹介している。2026年10月16日付の発表によると、9月18日の締切までに49枠の申し込みがあった。東海理化への製造発注は確認できるが、個別の納入状況の記載はない。"
+                  },
+                  "runSources": [
+                    "opensusi-call"
+                  ],
+                  "functions": [
+                    {
+                      "role": "shuttle",
+                      "source": "opensusi-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "opensusi-call",
+                  "opensusi-service"
+                ]
+              },
+              {
+                "id": "tr-one",
+                "name": {
+                  "zh": "TR-1um 开放工艺套件",
+                  "en": "TR-1um open process kit",
+                  "zh-tw": "TR-1um 開放製程套件",
+                  "ja": "TR-1umオープンPDK"
+                },
+                "intro": {
+                  "zh": "OpenSUSI 与东海理化推动公开 1 µm CMOS 工艺设计资料。",
+                  "en": "OpenSUSI and Tokai Rika worked together to open design information for a 1 µm CMOS process.",
+                  "zh-tw": "OpenSUSI 與東海理化推動公開 1 µm CMOS 製程設計資料。",
+                  "ja": "OpenSUSIと東海理化は1 µm CMOSプロセスの設計情報の公開に共同で取り組んだ。"
+                },
+                "aliases": [
+                  "TR-1um",
+                  "TR-1µm",
+                  "东海理化",
+                  "Tokai Rika"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "TR-1um",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "opensusi-call"
+                    }
+                  ]
+                },
+                "sources": [
+                  "opensusi-call",
+                  "opensusi-service"
+                ]
+              },
+              {
+                "id": "tinyqv",
+                "name": {
+                  "zh": "TinyQV RISC-V 系统芯片",
+                  "en": "TinyQV RISC-V SoC",
+                  "zh-tw": "TinyQV RISC-V 系統單晶片",
+                  "ja": "TinyQV RISC-V SoC"
+                },
+                "intro": {
+                  "zh": "Michael Bell 的 TinyQV 在多个 Tiny Tapeout 批次中出现，版图大小和资源分配随批次变化。",
+                  "en": "Michael Bell’s TinyQV appears on several Tiny Tapeout runs. Layout dimensions and resource allocations vary by run.",
+                  "zh-tw": "Michael Bell 的 TinyQV 在多個 Tiny Tapeout 批次中出現，佈局大小和資源分配隨批次變化。",
+                  "ja": "Michael BellのTinyQVはTiny Tapeoutの複数のシャトルに採用されている。レイアウトの寸法やリソースの割り当てはシャトルごとに異なる。"
+                },
+                "aliases": [
+                  "TinyQV",
+                  "tt_um_MichaelBell_tinyQV"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TinyQV · TTGF0p2 #039 · 05c3ee5be9",
+                  "repository": {
+                    "name": "MichaelBell/ttgf0p2-tinyQV",
+                    "revision": "05c3ee5be9221ce617564e19ce953a90410641c7",
+                    "source": "tinyqv-039-rtl",
+                    "license": "Apache-2.0",
+                    "licenseSource": "tinyqv-039-license"
+                  },
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "tinyqv-039-rtl"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "tinyqv-layout",
+                  "scope": {
+                    "zh": "Michael Bell 的 TinyQV 将处理器核心和外设集成在同一系统中。RTL 记录限于 GF 0.2 第 039 项的顶层文件。",
+                    "en": "Michael Bell’s TinyQV integrates a processor core and peripherals. The RTL entry covers the top-level file for project 039 on GF 0.2.",
+                    "zh-tw": "Michael Bell 的 TinyQV 將處理器核心與周邊裝置整合在同一系統中。RTL 紀錄僅涵蓋 GF 0.2 第 039 項的頂層檔案。",
+                    "ja": "Michael BellのTinyQVはプロセッサコアと周辺回路を統合している。RTLの確認範囲はGF 0.2の登録番号039のトップレベルファイルのみ。"
+                  },
+                  "locator": {
+                    "zh": "TTGF0p2 的 commit_id.json 指向 05c3ee5be9。src/project.v 第 3 行标注 Apache-2.0，第 156、206 行连接核心和外设。后续 82c1b8df96 版仅确认该文件相同。",
+                    "en": "TTGF0p2 pins 05c3ee5be9 in commit_id.json. See src/project.v line 3 for Apache-2.0 and lines 156 and 206 for core and peripherals. Only this file was confirmed identical at 82c1b8df96.",
+                    "zh-tw": "TTGF0p2 的 commit_id.json 指向 05c3ee5be9。src/project.v 第 3 行標示 Apache-2.0，第 156、206 行連接核心與周邊裝置。後續 82c1b8df96 版僅確認此檔相同。",
+                    "ja": "TTGF0p2のcommit_id.jsonは05c3ee5be9を指定している。src/project.vの3行目にApache-2.0の表記があり、156行目と206行目でコアと周辺回路を接続している。後の82c1b8df96版と同一であることを確認したのはこのファイルだけだ。"
+                  },
+                  "functions": [
+                    {
+                      "role": "ip",
+                      "source": "tinyqv-039-rtl"
+                    },
+                    {
+                      "role": "soc",
+                      "source": "tinyqv-layout"
+                    }
+                  ]
+                },
+                "sources": [
+                  "tinyqv-layout",
+                  "tinyqv-layer",
+                  "tinyqv-039-pin",
+                  "tinyqv-039-rtl",
+                  "tinyqv-039-license"
+                ]
+              },
+              {
+                "id": "wafer-space",
+                "name": {
+                  "zh": "wafer.space",
+                  "en": "wafer.space",
+                  "zh-tw": "wafer.space",
+                  "ja": "wafer.space"
+                },
+                "intro": {
+                  "zh": "wafer.space 将晶圆面积分成可购买的设计名额，首轮选用 GF180MCU 工艺。",
+                  "en": "wafer.space offers design slots on shared wafers. Its first run used the GF180MCU process.",
+                  "zh-tw": "wafer.space 將晶圓面積分成可購買的設計名額，首輪選用 GF180MCU 製程。",
+                  "ja": "wafer.spaceはウェハ上の領域を区画に分け、設計枠として販売する。初回の試作にはGF180MCUプロセスを使用した。"
+                },
+                "aliases": [
+                  "Wafer Space",
+                  "wafer.space Run 1"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "wafer.space Run 1 · G801 / GF180MCU",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "p10a-wafer-kit"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "returned",
+                    "source": "wafer-first-return"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "platform",
+                  "source": "wafer-run-one",
+                  "scope": {
+                    "zh": "wafer.space 为多项设计提供共享晶圆服务，首轮采用开放的 GF180MCU 套件，私有设计的版图已遮蔽。",
+                    "en": "wafer.space pools designs on shared wafers. Run 1 used the open GF180MCU kit and masked private designs in the public layout.",
+                    "zh-tw": "wafer.space 為多個設計提供晶圓共乘服務，首輪採用開放的 GF180MCU 套件，非公開設計的佈局已遮蔽。",
+                    "ja": "wafer.spaceは複数の設計を同じウェハ上に集める。初回の試作ではオープンなGF180MCUキットを使用し、非公開の設計部分を覆い隠したレイアウトを一般に公開した。"
+                  },
+                  "locator": {
+                    "zh": "首轮公告列出 GF180MCU，技术页的 Design 步骤指向开放套件。G801 的 README 在 Public Projects 前说明遮蔽范围。回片报道只确认运营方收到了晶圆。G801 清单将 JKU1、KIAN 与 Tiny Tapeout 的 TTP2、TTPG 分列。运营方 2026 年 5 月 27 日确认已开始发货，未逐项确认签收。",
+                    "en": "The Run 1 announcement identifies GF180MCU. The Design step on the technology page links to the open PDK. The G801 README explains the redactions above Public Projects. The delivery report confirms only that the operator received the wafers. G801 lists JKU1 and KIAN separately from Tiny Tapeout’s TTP2 and TTPG. On May 27, 2026, the operator announced that shipping had begun. The announcement does not confirm delivery of each design.",
+                    "zh-tw": "首輪公告列出 GF180MCU，技術頁的 Design 步驟連到開放套件。G801 的 README 在 Public Projects 前說明遮蔽範圍。報導僅確認營運方收到晶圓。G801 清單將 JKU1、KIAN 與 Tiny Tapeout 的 TTP2、TTPG 分列。營運方於 2026 年 5 月 27 日確認已開始出貨，未逐項確認收件。",
+                    "ja": "初回試作の告知にはGF180MCUの記載があり、技術紹介ページの「Design」からオープンPDKにリンクしている。G801のREADMEの「Public Projects」の直前には、非公開とした部分の説明がある。受領報告から確認できるのは、運営者がウェハを受け取ったことまでだ。G801の一覧ではJKU1とKIANをTiny TapeoutのTTP2およびTTPGと分けて記載している。運営者は2026年5月27日に出荷開始を発表したが、設計ごとにチップが届いたかどうかは、この発表からは確認できない。"
+                  },
+                  "runSources": [
+                    "p10a-wafer-g801",
+                    "wafer-first-return"
+                  ],
+                  "functions": [
+                    {
+                      "role": "shuttle",
+                      "source": "wafer-run-one"
+                    }
+                  ]
+                },
+                "sources": [
+                  "wafer-run-one",
+                  "gf180-announcement",
+                  "p10a-wafer-kit",
+                  "p10a-wafer-g801",
+                  "wafer-first-return"
+                ]
+              },
+              {
+                "id": "tiny-platform",
+                "name": {
+                  "zh": "Tiny Tapeout",
+                  "en": "Tiny Tapeout",
+                  "zh-tw": "Tiny Tapeout",
+                  "ja": "Tiny Tapeout"
+                },
+                "intro": {
+                  "zh": "Tiny Tapeout 将社区设计集成到共享芯片上。不同批次可能采用不同的工艺，投稿日期和制造状态也分别记录。",
+                  "en": "Tiny Tapeout puts community designs on shared chips. Each run has its own process, submission window and manufacturing status.",
+                  "zh-tw": "Tiny Tapeout 將社群設計整合到共享晶片上。不同批次可能採用不同的製程，投稿日期和製造狀態也分別記錄。",
+                  "ja": "Tiny Tapeoutはコミュニティの設計を1個のチップに集積する。製造プロセス、応募期間、製造状況はシャトルごとに記録される。"
+                },
+                "aliases": [
+                  "TT",
+                  "Multi-project chip",
+                  "共享流片",
+                  "IHP"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IHP SG13G2 / 2024",
+                  "repository": {
+                    "name": "TinyTapeout/tt-support-tools",
+                    "revision": "18d837117bb87eb958fb0bd8702b498aed1652f7",
+                    "source": "tiny-platform-files-p8",
+                    "license": "Apache-2.0",
+                    "licenseSource": "tiny-platform-license-p8"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "tiny-platform-files-p8"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "ihp-pilot-report"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "platform",
+                  "source": "ihp-pilot-report",
+                  "scope": {
+                    "zh": "Tiny Tapeout 汇集多项设计共享芯片。提交记录仅指 2024 年 IHP 试验批次。开放工具记录另指 tt_tool.py。",
+                    "en": "Tiny Tapeout combines multiple designs on one chip. The submission record covers the 2024 IHP pilot. The separate tool record covers tt_tool.py.",
+                    "zh-tw": "Tiny Tapeout 讓多個設計共用一顆晶片。提交紀錄僅指 2024 年 IHP 試驗批次。開放工具紀錄另指 tt_tool.py。",
+                    "ja": "Tiny Tapeoutは複数の設計を1個のチップにまとめる。ここで扱う提出記録は2024年にIHPで実施した試験シャトルのものだ。ツールの公開状況については、別途tt_tool.pyを確認した。"
+                  },
+                  "locator": {
+                    "zh": "2024 年 8 月 10 日公告列出首批 SG13G2 芯片上的 24 项设计。18d837117b 版 tt_tool.py 第 174–176 行检查文档并读取项目，许可见 LICENSE。公告的试验芯片链接指向 IHP 0.1。另见 TT06 公告直链的第 229 项，锯齿波只验证 Matt Venn 的演示电路。",
+                    "en": "The August 10, 2024 announcement lists 24 designs on the first SG13G2 pilot chip. At 18d837117b, tt_tool.py lines 174–176 check documentation and load the project. See LICENSE. The pilot link points to IHP 0.1. The separate TT06 announcement links to entry 229. Its sawtooth trace covers only Matt Venn’s demonstration circuit.",
+                    "zh-tw": "2024 年 8 月 10 日公告列出首批 SG13G2 晶片上的 24 項設計。18d837117b 版 tt_tool.py 第 174–176 行檢查文件並讀取專案，授權見 LICENSE。公告的試驗晶片連到 IHP 0.1。另見 TT06 公告直接連結的第 229 項，鋸齒波只驗證 Matt Venn 的示範電路。",
+                    "ja": "2024年8月10日付の発表には、SG13G2を使った最初の試作チップに搭載した24件の設計が記載されている。18d837117b版のtt_tool.pyの174～176行目では、文書のチェックとプロジェクトの読み込みを行う。ライセンスはLICENSEを参照。発表にある試作チップのリンク先はIHP 0.1だ。これとは別に、TT06の発表には登録番号229への直接リンクがある。のこぎり波の記録が裏付けるのはMatt Vennのデモ回路の動作に限られる。"
+                  },
+                  "runSources": [
+                    "ihp-pilot-report",
+                    "p99-ihp-pilot",
+                    "tt06-analog-note"
+                  ],
+                  "functions": [
+                    {
+                      "role": "shuttle",
+                      "source": "ihp-pilot-report"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-pilot-report",
+                  "shuttle-list",
+                  "tiny-platform-files-p8",
+                  "tiny-platform-license-p8",
+                  "p99-ihp-pilot",
+                  "tt06-analog-note",
+                  "p99-dac"
+                ]
+              },
+              {
+                "id": "gf180mcu",
+                "name": {
+                  "zh": "GF180MCU 开放工艺套件",
+                  "en": "GF180MCU open process kit",
+                  "zh-tw": "GF180MCU 開放製程套件",
+                  "ja": "GF180MCUオープンPDK"
+                },
+                "intro": {
+                  "zh": "GF180MCU 为格芯的 180 nm 微控制器工艺提供开放设计资料。",
+                  "en": "GF180MCU supplies open design data for the GlobalFoundries 180 nm microcontroller process.",
+                  "zh-tw": "GF180MCU 為格芯的 180 nm 微控制器製程提供開放設計資料。",
+                  "ja": "GF180MCUは、GlobalFoundriesのマイコン向け180 nmプロセス用に公開された設計データを提供する。"
+                },
+                "aliases": [
+                  "GF180MCU",
+                  "GF180",
+                  "GlobalFoundries"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "GF180MCU / 2022",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "gf180-announcement"
+                    }
+                  ]
+                },
+                "sources": [
+                  "gf180-announcement",
+                  "gf180-code",
+                  "mpw-report-2023"
+                ]
+              },
+              {
+                "id": "chipfoundry",
+                "name": {
+                  "zh": "ChipFoundry",
+                  "en": "ChipFoundry",
+                  "zh-tw": "ChipFoundry",
+                  "ja": "ChipFoundry"
+                },
+                "intro": {
+                  "zh": "Umbralogic Technologies 以 ChipFoundry 的名称经营定制芯片服务。",
+                  "en": "Umbralogic Technologies operates a custom silicon business under the name ChipFoundry.",
+                  "zh-tw": "Umbralogic Technologies 以 ChipFoundry 的名稱經營客製化晶片服務。",
+                  "ja": "Umbralogic TechnologiesはChipFoundryの名称でカスタムチップ事業を展開している。"
+                },
+                "aliases": [
+                  "Umbralogic Technologies"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "chipfoundry-release"
+                ]
+              },
+              {
+                "id": "librelane",
+                "name": {
+                  "zh": "LibreLane",
+                  "en": "LibreLane",
+                  "zh-tw": "LibreLane",
+                  "ja": "LibreLane"
+                },
+                "intro": {
+                  "zh": "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。",
+                  "en": "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows.",
+                  "zh-tw": "LibreLane 是從 OpenLane 2 延續而來的開源 ASIC 實作框架，支援設計者組合、修改和共享設計流程。",
+                  "ja": "LibreLaneはOpenLane 2から派生したオープンソースのASIC実装フレームワークだ。設計者はフローを組み立て、変更し、共有できる。"
+                },
+                "aliases": [
+                  "OpenLane 2",
+                  "OpenLane2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LibreLane 3.1.0 · 0bd32f686e",
+                  "repository": {
+                    "name": "librelane/librelane",
+                    "revision": "0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4",
+                    "source": "p90a-ll-flow",
+                    "license": "Apache-2.0",
+                    "licenseSource": "p90a-ll-package"
+                  },
+                  "maintainers": {
+                    "names": [
+                      "Mohamed Gaber",
+                      "Leo Moser"
+                    ],
+                    "source": "p90a-ll-package"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-ll-flow"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "p90a-ll-package",
+                  "scope": {
+                    "zh": "LibreLane 把芯片实现步骤组织成可配置流程。3.1.0 版的维护与许可记录只针对框架本身。",
+                    "en": "LibreLane organizes chip implementation steps into configurable flows. The 3.1.0 maintainer and license records cover the framework itself.",
+                    "zh-tw": "LibreLane 將晶片實作步驟組成可設定的流程。3.1.0 版的維護與授權紀錄僅適用於框架本身。",
+                    "ja": "LibreLaneはチップ実装の各工程を組み替え可能なフローにまとめる。バージョン3.1.0の保守担当者とライセンスの記録はフレームワーク本体に限られる。"
+                  },
+                  "locator": {
+                    "zh": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、两名维护者和 Apache-2.0。librelane/flows/flow.py 第 216 行定义 Flow 基类。",
+                    "en": "At 0bd32f686e, pyproject.toml lines 3–10 identify the version, both maintainers and Apache-2.0. Line 216 of librelane/flows/flow.py defines the Flow base class.",
+                    "zh-tw": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、兩名維護者與 Apache-2.0。librelane/flows/flow.py 第 216 行定義 Flow 基底類別。",
+                    "ja": "0bd32f686e版のpyproject.tomlの3～10行目に、バージョン、2人のメンテナー、Apache-2.0の記載がある。librelane/flows/flow.pyの216行目で基底クラスFlowを定義している。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "librelane-repo"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "librelane-history",
+                  "librelane-repo",
+                  "librelane-followup",
+                  "openlane-april",
+                  "p90a-ll-package",
+                  "p90a-ll-flow"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "wafer-space-founding",
+                "title": {
+                  "zh": "Tim Ansell 创办 wafer.space",
+                  "en": "Tim Ansell founds wafer.space",
+                  "zh-tw": "Tim Ansell 創辦 wafer.space",
+                  "ja": "Tim Ansellがwafer.spaceを設立"
+                },
+                "summary": {
+                  "zh": "Efabless 关停后，Ansell 在新加坡筹建共享晶圆服务。现有资料只将创办时间定位到年。",
+                  "en": "After Efabless closed, Ansell set up a Singapore-based wafer sharing service. The available accounts establish the year of founding.",
+                  "zh-tw": "Efabless 停止營運後，Ansell 在新加坡籌建共享晶圓服務。現有資料只將創辦時間定位到年。",
+                  "ja": "Efablessの事業停止後、Ansellはシンガポールで相乗り試作サービスの立ち上げを進めた。設立時期は年までしか確認できない。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "fabrication",
+                  "community"
+                ],
+                "on": "2025",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-origins",
+                  "tt-wafer-partners"
+                ],
+                "location": "geo-wafer-space-founding-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "创办方资料和合作公告均指向新加坡的 wafer.space 机构。",
+                    "en": "The founding account and partner announcement place wafer.space in Singapore.",
+                    "zh-tw": "創辦方資料和合作公告均指向新加坡的 wafer.space 機構。",
+                    "ja": "創業者の資料と提携発表は、ともにwafer.spaceの所在地をシンガポールとしている。"
+                  },
+                  "source": "wafer-origins"
+                }
+              },
+              {
+                "id": "tt-cc2509-confirmed",
+                "title": {
+                  "zh": "Tiny Tapeout 确认 9 月 SKY130 班车计划",
+                  "en": "Tiny Tapeout confirms plans for a September SKY130 run",
+                  "zh-tw": "Tiny Tapeout 確認 9 月 SKY130 共乘批次計畫",
+                  "ja": "Tiny Tapeoutが9月のSKY130シャトル計画を確認"
+                },
+                "summary": {
+                  "zh": "ChipFoundry 获得了足够的项目承诺。Tiny Tapeout 同时公布了允许四格高设计的计划。",
+                  "en": "ChipFoundry had enough project commitments to proceed. Tiny Tapeout also announced plans to allow designs four tiles high.",
+                  "zh-tw": "ChipFoundry 獲得了足夠的專案承諾。Tiny Tapeout 同時公布了允許四格高設計的計畫。",
+                  "ja": "ChipFoundryは十分な数のプロジェクトから参加の確約を得た。Tiny Tapeoutは高さ4タイルの設計を認める計画も発表した。"
+                },
+                "kind": "plan",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "chipfoundry"
+                ],
+                "on": "2025-06-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-cc2509"
+                ],
+                "location": "geo-tt-cc2509-confirmed-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "美国 ChipFoundry 确认项目承诺，实际加工地没有由此确定。",
+                    "en": "US-based ChipFoundry confirmed project commitments without locating fabrication.",
+                    "zh-tw": "美國 ChipFoundry 確認專案承諾，無法據此確認實際製造地點。",
+                    "ja": "米国のChipFoundryがプロジェクトの参加表明を確認した。チップの製造地は特定できない。"
+                  },
+                  "source": "tt-cc2509"
+                }
+              },
+              {
+                "id": "tt-gf-port",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍移植 GF180MCU 的资助安排",
+                  "en": "Tiny Tapeout outlines funding for GF180MCU support",
+                  "zh-tw": "Tiny Tapeout 介紹移植 GF180MCU 的資助安排",
+                  "ja": "Tiny TapeoutがGF180MCU移植の資金支援について説明"
+                },
+                "summary": {
+                  "zh": "Tillitis 资助了四个工作包。公告发布时，前两个工作包已经启动。",
+                  "en": "Tillitis sponsored four work packages. The announcement reported the first two underway.",
+                  "zh-tw": "Tillitis 資助了四個工作包。公告發布時，前兩個工作包已經啟動。",
+                  "ja": "Tillitisは4つの作業項目に資金を提供した。発表時点ですでに最初の2項目には着手していた。"
+                },
+                "kind": "plan",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2025-08-01",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-tillitis"
+                ],
+                "location": "geo-tt-gf-port-se",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "提供资助的 Tillitis AB 位于瑞典哥德堡。四项工作的实施地点未公布。",
+                    "en": "Sponsor Tillitis AB is based in Gothenburg, Sweden. The sites of the four work packages were not specified.",
+                    "zh-tw": "提供資助的 Tillitis AB 位於瑞典哥德堡。四項工作的實施地點未公布。",
+                    "ja": "資金提供元のTillitis ABはスウェーデンのヨーテボリに所在する。4件の作業の実施場所は非公表。"
+                  },
+                  "source": "tt-tillitis"
+                }
+              },
+              {
+                "id": "tt-wafer-partnership",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍 wafer.space 合作计划",
+                  "en": "Tiny Tapeout outlines plans to work with wafer.space",
+                  "zh-tw": "Tiny Tapeout 介紹 wafer.space 合作計畫",
+                  "ja": "Tiny Tapeoutがwafer.spaceとの提携計画を紹介"
+                },
+                "summary": {
+                  "zh": "团队介绍了低数量制造的合作选项，以及移植 GF180MCU 的进展。",
+                  "en": "The team described a new route to low-volume fabrication and progress on its GF180MCU port.",
+                  "zh-tw": "團隊介紹了小量生產的合作選項，以及移植 GF180MCU 的進展。",
+                  "ja": "チームは少量生産に向けた提携の選択肢とGF180MCUへの移植状況を紹介した。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "wafer-space"
+                ],
+                "on": "2025-09-26",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-wafer-partners"
+                ],
+                "location": "geo-tt-wafer-partnership-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "合作方 wafer.space 在新加坡，设计移植未指明加工地点。",
+                    "en": "Partner wafer.space is based in Singapore. The design port provides no fabrication site.",
+                    "zh-tw": "合作方 wafer.space 在新加坡，設計移植未指明製造地點。",
+                    "ja": "提携先wafer.spaceはシンガポールに所在する。設計移植の説明に製造地の記載はない。"
+                  },
+                  "source": "tt-wafer-partners"
+                }
+              },
+              {
+                "id": "tr1-pdk",
+                "title": {
+                  "zh": "东海理化与 OpenSUSI 宣布开放工艺资料",
+                  "en": "Tokai Rika and OpenSUSI announce open process information",
+                  "zh-tw": "東海理化與 OpenSUSI 宣布開放製程資料",
+                  "ja": "東海理化とOpenSUSIがプロセス資料の公開を発表"
+                },
+                "summary": {
+                  "zh": "两家机构宣布开放 1 µm CMOS 工艺设计套件的相关信息。",
+                  "en": "The partners announced plans to open information for the 1 µm CMOS process design kit.",
+                  "zh-tw": "兩家機構宣布開放 1 µm CMOS 製程設計套件的相關資訊。",
+                  "ja": "両者は1 µm CMOSプロセスデザインキットに関する情報の公開を発表した。"
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk"
+                ],
+                "related": [
+                  "opensusi"
+                ],
+                "on": "2025-10",
+                "entity": "tr-one",
+                "sources": [
+                  "opensusi-call"
+                ],
+                "location": "geo-tr1-pdk-jp",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "OpenSUSI 将与东海理化的工艺开放合作置于日本国内项目中。资料公开本身不能确认制造厂址。",
+                    "en": "OpenSUSI described its work with Tokai Rika on opening up process data as part of a Japanese initiative. The announcement does not identify the fab.",
+                    "zh-tw": "OpenSUSI 將與東海理化的製程開放合作置於日本國內專案中。資料公開本身不能確認製造廠址。",
+                    "ja": "OpenSUSIは東海理化とのプロセス公開に向けた協力を日本国内の事業と位置づけている。資料公開だけでは工場所在地を確認できない。"
+                  },
+                  "source": "opensusi-call"
+                }
+              },
+              {
+                "id": "tinyqv-gf02",
+                "title": {
+                  "zh": "TinyQV 列入 Tiny Tapeout GF 0.2",
+                  "en": "TinyQV listed on Tiny Tapeout GF 0.2",
+                  "zh-tw": "TinyQV 列入 Tiny Tapeout GF 0.2",
+                  "ja": "TinyQVがTiny Tapeout GF 0.2に掲載"
+                },
+                "summary": {
+                  "zh": "wafer.space 的版图档案将这项设计列在 11 月，使用 12 个单元。",
+                  "en": "The wafer.space layout archive dates this 12-tile design entry to November.",
+                  "zh-tw": "wafer.space 的佈局檔案將這項設計列在 11 月，使用 12 個單元。",
+                  "ja": "wafer.spaceのレイアウト資料では、この設計は11月分で、使用面積は12タイル。"
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "related": [
+                  "tiny-platform",
+                  "wafer-space",
+                  "gf180mcu",
+                  "librelane"
+                ],
+                "designLinks": [
+                  {
+                    "id": "ttgf0p2-039-tinyqv",
+                    "project": "tinyqv",
+                    "run": "ttgf0p2",
+                    "role": "design",
+                    "stage": "listed",
+                    "entry": "039",
+                    "revision": "05c3ee5be9221ce617564e19ce953a90410641c7",
+                    "name": {
+                      "zh": "TinyQV RISC-V 系统芯片",
+                      "en": "TinyQV RISC-V SoC",
+                      "zh-tw": "TinyQV RISC-V 系統單晶片",
+                      "ja": "TinyQV RISC-V SoC"
+                    },
+                    "note": {
+                      "zh": "wafer.space 将占用 3 × 4 个单元的第 039 项列在 2025 年 11 月。该月指批次时间，代码版本另据收录清单核对。",
+                      "en": "The layout archive lists entry 039, which occupies 3 × 4 tiles, under November 2025. That is the month of the run. The shuttle manifest lists the code revision separately.",
+                      "zh-tw": "wafer.space 將占用 3 × 4 個單元的第 039 項列在 2025 年 11 月。該月指批次時間，程式碼版本另依收錄清單核對。",
+                      "ja": "wafer.spaceのレイアウト資料には、3 × 4タイルを使う設計番号039が2025年11月分として掲載されている。この年月はシャトルの実施時期を指す。ソースコードのリビジョンはシャトルの収録一覧に記載されている。"
+                    },
+                    "sources": [
+                      "tinyqv-layout",
+                      "ttgf0p2-directory",
+                      "tinyqv-039-pin"
+                    ]
+                  }
+                ],
+                "technologyLinks": [
+                  {
+                    "target": "gf180mcu",
+                    "relation": "uses-pdk",
+                    "version": "TTGF0p2 · TTP2 #039 · LibreLane 3.0.0.dev45",
+                    "source": "tinyqv-layout"
+                  },
+                  {
+                    "target": "librelane",
+                    "relation": "uses-tool",
+                    "version": "TTGF0p2 · TTP2 #039 · LibreLane 3.0.0.dev45",
+                    "source": "tinyqv-layout"
+                  }
+                ],
+                "on": "2025-11",
+                "entity": "tinyqv",
+                "sources": [
+                  "tinyqv-layout",
+                  "ttgf0p2-directory",
+                  "tinyqv-039-pin"
+                ],
+                "location": "geo-tinyqv-gf02-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "TinyQV 载于新加坡 wafer.space 的班车，项目档案不确定生产厂址。",
+                    "en": "TinyQV was part of a shuttle run operated by Singapore-based wafer.space. The project records do not identify the fabrication site.",
+                    "zh-tw": "TinyQV 載於新加坡 wafer.space 的共乘批次，專案檔案不確定生產廠址。",
+                    "ja": "TinyQVはシンガポールのwafer.spaceのシャトルに搭載された。資料から生産工場の所在地は特定できない。"
+                  },
+                  "source": "tinyqv-layout"
+                }
+              },
+              {
+                "id": "tt-review-2025",
+                "title": {
+                  "zh": "Tiny Tapeout 全年向三家晶圆厂提交 12 颗芯片",
+                  "en": "Tiny Tapeout sends 12 chips to three fabs in a year",
+                  "zh-tw": "Tiny Tapeout 全年向三家晶圓廠提交 12 顆晶片",
+                  "ja": "Tiny Tapeoutが年間で3社のファウンドリにチップ12個分の設計を提出"
+                },
+                "summary": {
+                  "zh": "团队在年度回顾中汇总了 2025 年的制造活动。这里的 12 颗指提交的芯片数量，每颗可以包含多个项目。",
+                  "en": "The team summarized its 2025 manufacturing activity in an annual review. The count of 12 refers to submitted chips, each of which can contain multiple projects.",
+                  "zh-tw": "團隊在年度回顧中彙總了 2025 年的製造活動。這裡的 12 顆指提交的晶片數量，每顆可以包含多個專案。",
+                  "ja": "チームは年次報告で2025年の製造活動を総括した。12個という数字は製造用データを提出したチップの数で、1個のチップに複数のプロジェクトを集約できる。"
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "on": "2025",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-recap-2025"
+                ],
+                "placeLinks": [
+                  {
+                    "place": "geo-tt-review-2025-de",
+                    "source": "tt-recap-2025",
+                    "status": "documented"
+                  },
+                  {
+                    "place": "geo-tt-review-2025-us",
+                    "source": "tt-recap-2025",
+                    "status": "documented"
+                  },
+                  {
+                    "place": "geo-tt-review-2025-sg",
+                    "source": "tt-recap-2025",
+                    "status": "documented"
+                  }
+                ],
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "年报列出的合作方包括德国 IHP、美国 ChipFoundry 和新加坡 wafer.space。机构所在国不等于三家工厂的位置。",
+                    "en": "The review names IHP in Germany, ChipFoundry in the US and wafer.space in Singapore as partners. These are organizational locations, not a map of the three fabs.",
+                    "zh-tw": "年報列出的合作方包括德國 IHP、美國 ChipFoundry 和新加坡 wafer.space。機構所在國不等於三家工廠的位置。",
+                    "ja": "年次報告にはドイツのIHP、米国のChipFoundry、シンガポールのwafer.spaceが協力先として掲載されている。機関の所在国は3工場の所在地を示すものではない。"
+                  },
+                  "source": "tt-recap-2025"
+                }
+              },
+              {
+                "id": "tt-wafer-test",
+                "title": {
+                  "zh": "Tiny Tapeout 展示 GF180 功能测试结果",
+                  "en": "Tiny Tapeout reports a working GF180 design",
+                  "zh-tw": "Tiny Tapeout 展示 GF180 功能測試結果",
+                  "ja": "Tiny TapeoutがGF180の機能試験結果を公開"
+                },
+                "summary": {
+                  "zh": "团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。",
+                  "en": "The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space.",
+                  "zh-tw": "團隊展示了執行中的 VGA 螢幕保護程式設計，作為與 wafer.space 合作的驗證案例。",
+                  "ja": "チームはwafer.spaceとの協力による検証事例として、VGAスクリーンセーバーの動作を実演した。"
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "wafer-space"
+                ],
+                "designLinks": [
+                  {
+                    "id": "ttgf0p2-033-vga",
+                    "project": "tiny-platform",
+                    "run": "ttgf0p2",
+                    "role": "demonstration",
+                    "stage": "tested",
+                    "entry": "033",
+                    "revision": "ef9a2f006336c53c4f857ffde2e27db73368d254",
+                    "name": {
+                      "zh": "Uri Shaked 的 wafer.space 标志屏保",
+                      "en": "Uri Shaked’s wafer.space logo screensaver",
+                      "zh-tw": "Uri Shaked 的 wafer.space 標誌螢幕保護程式",
+                      "ja": "Uri Shakedのwafer.spaceのロゴ入りスクリーンセーバー"
+                    },
+                    "note": {
+                      "zh": "Tiny Tapeout 于 2026 年 4 月 30 日展示 VGA 输出。wafer.space 6 月 3 日的封装记录补充了批次和源码。仅确认屏保运行，未区分两种裸片版本。",
+                      "en": "Tiny Tapeout showed VGA output on 30 April 2026. The 3 June packaging report identifies the run and links the code. The demo covers the screensaver only and does not distinguish the two die variants.",
+                      "zh-tw": "Tiny Tapeout 於 2026 年 4 月 30 日展示 VGA 輸出。wafer.space 6 月 3 日的封裝紀錄補充了批次與原始碼。僅確認螢幕保護程式運作，未區分兩種裸晶版本。",
+                      "ja": "Tiny Tapeoutは2026年4月30日にVGA出力を実演した。wafer.spaceが6月3日に公開したパッケージングの報告には、対象のシャトルとソースコードへのリンクが記載されている。実演で確認できたのはスクリーンセーバーの動作のみで、2種類のベアダイのどちらを使ったかは不明。"
+                    },
+                    "sources": [
+                      "tt-wafer-vga",
+                      "p99-vga-cob",
+                      "p99-vga",
+                      "p99-vga-pin",
+                      "p10a-wafer-g801",
+                      "p99-vga-std"
+                    ]
+                  }
+                ],
+                "on": "2026-04-30",
+                "entity": "tiny-platform",
+                "sources": [
+                  "tt-wafer-vga",
+                  "p99-vga-cob",
+                  "p99-vga",
+                  "p99-vga-pin",
+                  "p10a-wafer-g801",
+                  "p99-vga-std"
+                ],
+                "location": "geo-tt-wafer-test-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "合作机构 wafer.space 位于新加坡，VGA 实测场所未披露。",
+                    "en": "Partner wafer.space is based in Singapore. The VGA test site is unspecified.",
+                    "zh-tw": "合作機構 wafer.space 位於新加坡，VGA 實測場所未公開。",
+                    "ja": "提携先wafer.spaceはシンガポールに所在する。VGAの実測場所は非公表。"
+                  },
+                  "source": "tt-wafer-vga"
+                }
+              },
+              {
+                "id": "wafer-space-return",
+                "title": {
+                  "zh": "wafer.space 报告首轮晶圆返回",
+                  "en": "wafer.space receives its first wafers",
+                  "zh-tw": "wafer.space 報告首輪晶圓送回",
+                  "ja": "wafer.spaceが初回ウェハの受領を報告"
+                },
+                "summary": {
+                  "zh": "晶圆在格芯经过 12 周制造后返回。团队介绍了切割和分拣过程，并确认裸片和板上芯片组件已开始发货。",
+                  "en": "The wafers returned after 12 weeks at GlobalFoundries. The team described dicing and sorting and confirmed initial shipments of bare dies and chip-on-board parts.",
+                  "zh-tw": "晶圓由格芯製造，歷時 12 週後送回團隊。團隊介紹了晶圓切割與裸晶分選流程，並確認裸晶與板上晶片封裝元件均已開始出貨。",
+                  "ja": "GlobalFoundriesで12週間の製造工程を経たウェハが届いた。チームはダイシングと選別の手順を紹介し、ベアダイとチップオンボード実装品の出荷開始を確認した。"
+                },
+                "kind": "return",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2026-05-27",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-first-return"
+                ],
+                "location": "geo-wafer-space-return-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "报告回片的 wafer.space 位于新加坡。格芯名称未说明实际生产厂址。",
+                    "en": "Singapore-based wafer.space reported the return. Naming GlobalFoundries does not identify the fab.",
+                    "zh-tw": "公布晶片送回消息的 wafer.space 位於新加坡。僅憑格芯的名稱無法判斷實際生產廠址。",
+                    "ja": "ウェハの受領を報告したwafer.spaceはシンガポールに所在する。GlobalFoundriesの社名だけでは実際の製造工場は特定できない。"
+                  },
+                  "source": "wafer-first-return"
+                }
+              },
+              {
+                "id": "opensusi-first-open",
+                "title": {
+                  "zh": "OpenSUSI 启动首轮设计征集",
+                  "en": "OpenSUSI opens its first call for designs",
+                  "zh-tw": "OpenSUSI 啟動首輪設計徵集",
+                  "ja": "OpenSUSIが初の設計募集を開始"
+                },
+                "summary": {
+                  "zh": "首轮多项目晶圆服务开始接受企业、学校和个人的设计申请。",
+                  "en": "The first multi-project wafer call accepted applications from businesses, schools and individuals.",
+                  "zh-tw": "首輪多專案晶圓服務開始接受企業、學校和個人的設計申請。",
+                  "ja": "初回のマルチプロジェクトウェハサービスで、企業、学校、個人から設計の申し込みを受け付け始めた。"
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "related": [
+                  "tr-one"
+                ],
+                "on": "2026-06",
+                "entity": "opensusi",
+                "sources": [
+                  "opensusi-call"
+                ],
+                "location": "geo-opensusi-first-open-jp",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "首轮受理机构 OpenSUSI 的公告列出日本东京地址。",
+                    "en": "OpenSUSI, the first call’s organizer, lists an address in Tokyo, Japan.",
+                    "zh-tw": "首輪受理機構 OpenSUSI 的公告列出日本東京地址。",
+                    "ja": "初回の募集を担当したOpenSUSIの告知には、東京都内の住所が記載されている。"
+                  },
+                  "source": "opensusi-call"
+                }
+              },
+              {
+                "id": "wafer-space-third",
+                "title": {
+                  "zh": "wafer.space 第三轮推出四分之一名额",
+                  "en": "wafer.space introduces quarter slots for Run 3",
+                  "zh-tw": "wafer.space 第三輪推出四分之一名額",
+                  "ja": "wafer.spaceが第3回で4分の1枠を導入"
+                },
+                "summary": {
+                  "zh": "四分之一名额提供 4.9 mm² 面积，1,000 颗裸片的起价为 2,000 美元。",
+                  "en": "A quarter slot offered 4.9 mm² of space starting at US$2,000 for 1,000 bare dies.",
+                  "zh-tw": "四分之一名額提供 4.9 mm² 面積，1,000 顆裸晶的起價為 2,000 美元。",
+                  "ja": "4分の1枠の面積は4.9 mm²。ベアダイ1,000個の価格は2,000米ドルから。"
+                },
+                "kind": "opening",
+                "topics": [
+                  "fabrication"
+                ],
+                "related": [
+                  "gf180mcu"
+                ],
+                "on": "2026-08-01",
+                "entity": "wafer-space",
+                "sources": [
+                  "wafer-third-offer"
+                ],
+                "location": "geo-wafer-space-third-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "新加坡机构 wafer.space 开放第三轮认购，地点指运营机构。",
+                    "en": "Singapore-based wafer.space opened purchases for its third run. The location identifies the operator.",
+                    "zh-tw": "新加坡機構 wafer.space 開放第三輪認購，地點指營運機構。",
+                    "ja": "第3回の購入申し込みを受け付けたwafer.spaceはシンガポールにある。ここで示すのは運営機関の所在地。"
+                  },
+                  "source": "wafer-third-offer"
+                }
+              },
+              {
+                "id": "opensusi-first-close",
+                "title": {
+                  "zh": "OpenSUSI 首轮收到 49 个名额的申请",
+                  "en": "OpenSUSI closes its first call with 49 slots requested",
+                  "zh-tw": "OpenSUSI 首輪收到 49 個名額的申請",
+                  "ja": "OpenSUSIの初回募集に49枠分の申し込み"
+                },
+                "summary": {
+                  "zh": "申请者包括企业、高校、高中及个人。主办方后续确认已把汇总的设计数据交给东海理化。",
+                  "en": "Companies, universities, high schools and individuals applied. The organizers later confirmed that they sent the combined design data to Tokai Rika.",
+                  "zh-tw": "申請者包括企業、大專院校、高中及個人。主辦單位後續確認已把彙總的設計資料交給東海理化。",
+                  "ja": "応募者には企業、大学、高校、個人が含まれる。主催者は後に、取りまとめた設計データを東海理化に渡したと確認した。"
+                },
+                "kind": "deadline",
+                "topics": [
+                  "fabrication",
+                  "education"
+                ],
+                "related": [
+                  "tr-one",
+                  "junichi-okamura"
+                ],
+                "contributions": [
+                  {
+                    "actor": "junichi-okamura",
+                    "role": {
+                      "zh": "在首轮征集结果公告中，OpenSUSI 代表理事岡村淳一说明了让更多设计者获得投片机会的目标。",
+                      "en": "In the first-round results announcement, OpenSUSI representative director Jun-ichi Okamura explained the goal of expanding access to tapeouts.",
+                      "zh-tw": "在首輪徵件結果公告中，OpenSUSI 代表理事岡村淳一說明了讓更多設計者取得投片機會的目標。",
+                      "ja": "初回の募集結果の発表で、OpenSUSI代表理事の岡村淳一は、より多くの設計者に試作の機会を提供するという目標を説明した。"
+                    },
+                    "source": "opensusi-call"
+                  }
+                ],
+                "on": "2026-09-18",
+                "entity": "opensusi",
+                "sources": [
+                  "opensusi-call"
+                ],
+                "location": "geo-opensusi-first-close-jp",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "首轮征集由总部位于日本东京的 OpenSUSI 组织。制造委托另记。",
+                    "en": "Tokyo-based OpenSUSI organized the first Japanese call. The manufacturing contract is separate.",
+                    "zh-tw": "首輪徵集由總部位於日本東京的 OpenSUSI 組織。製造委託另記。",
+                    "ja": "初回の募集は東京に本部を置くOpenSUSIが主催。製造委託は別に記録した。"
+                  },
+                  "source": "opensusi-call"
+                }
+              }
+            ],
+            "news": [
+              {
+                "id": "tt-cc2509-announced",
+                "title": {
+                  "zh": "Tiny Tapeout 计划同时开放两轮班车",
+                  "en": "Tiny Tapeout plans two concurrent shuttles",
+                  "zh-tw": "Tiny Tapeout 計畫同時開放兩輪共乘批次",
+                  "ja": "Tiny Tapeout、2回分のシャトルで同時に設計を募集へ"
+                },
+                "summary": {
+                  "zh": "团队表示，首次同时开放两轮班车的条件已经具备，并公布了新的版图高度选项。",
+                  "en": "The team announced plans for its first pair of concurrent calls and an additional layout height option.",
+                  "zh-tw": "團隊表示，首次同時開放兩輪共乘批次的條件已經具備，並公布了新的佈局高度選項。",
+                  "ja": "チームは2回分の同時募集に向けた準備が整ったことを明らかにし、レイアウトの高さに関する新しい選択肢も発表した。"
+                },
+                "source": "tt-cc2509",
+                "events": [
+                  "tt-cc2509-confirmed"
+                ]
+              },
+              {
+                "id": "tt-gf-sponsor",
+                "title": {
+                  "zh": "Tillitis 资助 Tiny Tapeout 扩展工艺支持",
+                  "en": "Tillitis backs Tiny Tapeout process expansion",
+                  "zh-tw": "Tillitis 資助 Tiny Tapeout 擴充製程支援",
+                  "ja": "Tillitis、Tiny Tapeoutの対応プロセス拡大を資金面で支援"
+                },
+                "summary": {
+                  "zh": "计划先用小型测试设计走通提交环节，再验证只含数字逻辑的实现。",
+                  "en": "The plan called for testing the submission process with a small design before moving to a digital-only implementation.",
+                  "zh-tw": "計畫先用小型測試設計走通提交環節，再驗證只含數位邏輯的實作。",
+                  "ja": "まず小規模な設計で提出手順を試し、次にデジタル回路だけで構成した設計の実装を検証する計画だった。"
+                },
+                "source": "tt-tillitis",
+                "events": [
+                  "tt-gf-port"
+                ]
+              },
+              {
+                "id": "tt-wafer-news",
+                "title": {
+                  "zh": "Tiny Tapeout 公布新的制造伙伴",
+                  "en": "Tiny Tapeout announces a new fabrication partner",
+                  "zh-tw": "Tiny Tapeout 公布新的製造夥伴",
+                  "ja": "Tiny Tapeout、新たな製造パートナーを発表"
+                },
+                "summary": {
+                  "zh": "团队介绍了位于新加坡的 wafer.space，以及在低数量芯片制造上的合作方向。",
+                  "en": "The team introduced Singapore-based wafer.space and described plans to collaborate on low-volume chip production.",
+                  "zh-tw": "團隊介紹了位於新加坡的 wafer.space，以及在晶片小量生產上的合作方向。",
+                  "ja": "チームはシンガポールに拠点を置くwafer.spaceを紹介し、チップの少量生産に向けた協力計画を説明した。"
+                },
+                "source": "tt-wafer-partners",
+                "events": [
+                  "wafer-space-founding",
+                  "tt-wafer-partnership"
+                ]
+              },
+              {
+                "id": "tt-review-news",
+                "title": {
+                  "zh": "Tiny Tapeout 回顾 2025 年的制造和教学活动",
+                  "en": "Tiny Tapeout looks back on fabrication and teaching in 2025",
+                  "zh-tw": "Tiny Tapeout 回顧 2025 年的製造和教學活動",
+                  "ja": "Tiny Tapeout、2025年のチップ製造と教育活動を振り返る"
+                },
+                "summary": {
+                  "zh": "团队在 2026 年 1 月公布年度回顾，记录八场工作坊、500 名参与者，以及 TT06 随火箭进入近地轨道的经历。",
+                  "en": "The January 2026 review describes eight workshops for 500 participants and a rocket flight that carried TT06 into low Earth orbit.",
+                  "zh-tw": "團隊在 2026 年 1 月公布年度回顧，記錄八場工作坊、500 名參與者，以及 TT06 隨火箭進入近地軌道的經歷。",
+                  "ja": "2026年1月に公開した年間活動報告には、8回のワークショップに500人が参加したことや、TT06を搭載したロケットが地球低軌道に到達したことが記されている。"
+                },
+                "source": "tt-recap-2025",
+                "events": [
+                  "tt-review-2025"
+                ]
+              },
+              {
+                "id": "tt-wafer-vga-news",
+                "title": {
+                  "zh": "VGA 屏保在 GF180 芯片上运行",
+                  "en": "VGA screensaver runs on GF180 silicon",
+                  "zh-tw": "VGA 螢幕保護程式在 GF180 晶片上執行",
+                  "ja": "GF180チップでVGAスクリーンセーバーが動作"
+                },
+                "summary": {
+                  "zh": "Tiny Tapeout 把这次功能测试视为合作成果。测试结果针对演示的电路。",
+                  "en": "Tiny Tapeout presented this test as a result of the partnership. The result applies to the demonstrated circuit.",
+                  "zh-tw": "Tiny Tapeout 把這次功能測試視為合作成果。測試結果針對示範的電路。",
+                  "ja": "Tiny Tapeoutはこの動作試験を協業の成果として紹介した。試験結果が当てはまるのはデモに使った回路に限られる。"
+                },
+                "source": "tt-wafer-vga",
+                "events": [
+                  "tt-wafer-test"
+                ]
+              },
+              {
+                "id": "wafer-shipping",
+                "title": {
+                  "zh": "wafer.space 介绍首轮芯片的分拣和交付",
+                  "en": "wafer.space describes sorting and shipping the first run",
+                  "zh-tw": "wafer.space 介紹首輪晶片的分選和交付",
+                  "ja": "wafer.space、初回シャトルのチップ選別と出荷を解説"
+                },
+                "summary": {
+                  "zh": "团队表示，晶圆切成裸片后由机器人分拣，再按客户选择的交付方式包装。",
+                  "en": "The team described how robots sort individual dies after wafer dicing and how each customer’s delivery option determines the packaging.",
+                  "zh-tw": "團隊表示，晶圓切成裸晶後由機器人分選，再按客戶選擇的交付方式包裝。",
+                  "ja": "チームによると、ウェハを切り分けた後、ロボットが個々のダイを選別する。その後、顧客が選んだ納品形態に応じて梱包する。"
+                },
+                "source": "wafer-first-return",
+                "events": [
+                  "wafer-space-return"
+                ]
+              },
+              {
+                "id": "wafer-offer-news",
+                "title": {
+                  "zh": "第三轮班车公布购买和版图截止日",
+                  "en": "Run 3 lists separate order and layout deadlines",
+                  "zh-tw": "第三輪共乘批次公布購買和佈局截止日",
+                  "ja": "第3回シャトル、試作枠の購入期限とレイアウト提出期限を発表"
+                },
+                "summary": {
+                  "zh": "招募公告列出 12 月 9 日购买截止和 12 月 16 日 GDS 提交截止，发货目标为 2027 年第二季度。",
+                  "en": "The call set December 9 for purchases and December 16 for GDS submissions, targeting shipments in the second quarter of 2027.",
+                  "zh-tw": "招募公告列出 12 月 9 日購買截止和 12 月 16 日 GDS 提交截止，出貨目標為 2027 年第二季。",
+                  "ja": "募集案内では、購入の締め切りを12月9日、GDSの提出期限を12月16日に設定した。出荷目標は2027年第2四半期である。"
+                },
+                "source": "wafer-third-offer",
+                "events": [
+                  "wafer-space-third"
+                ]
+              },
+              {
+                "id": "opensusi-results",
+                "title": {
+                  "zh": "OpenSUSI 公布首轮设计征集结果",
+                  "en": "OpenSUSI reports on its first design call",
+                  "zh-tw": "OpenSUSI 公布首輪設計徵集結果",
+                  "ja": "OpenSUSI、初回の設計募集結果を公表"
+                },
+                "summary": {
+                  "zh": "主办方说明了工艺资料开放、设计征集和汇总交付的过程，并披露了预计的芯片交付时间。",
+                  "en": "The organizers described opening the process information, collecting designs and sending the combined data to the fab. They also gave an estimated delivery window.",
+                  "zh-tw": "主辦單位說明了製程資料開放、設計徵集和彙總交付的過程，並公開了預計的晶片交付時間。",
+                  "ja": "主催者は、プロセス情報を公開して設計を募集し、データを取りまとめてファウンドリに提出するまでの経緯を説明した。チップの納品予定時期も示した。"
+                },
+                "source": "opensusi-call",
+                "events": [
+                  "tr1-pdk",
+                  "opensusi-first-open",
+                  "opensusi-first-close"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ttgf0p2",
+                "name": "TTGF0p2",
+                "parent": "ws-2512",
+                "status": "submitted",
+                "process": "GF180MCU D",
+                "processSource": "ttgf0p2-directory",
+                "progress": [
+                  {
+                    "stage": "submitted",
+                    "asOf": "2026-12-27",
+                    "source": "ttgf0p2-directory",
+                    "note": {
+                      "zh": "TTGF0p2 的批次页确认已向 wafer.space 提交设计。日期为本次查阅日，具体提交日和回片情况未据此确定。",
+                      "en": "The TTGF0p2 page confirms submission to wafer.space. The date shown is when the page was checked. It gives no exact submission date and does not confirm that the team received chips.",
+                      "zh-tw": "TTGF0p2 的批次頁確認已向 wafer.space 提交設計。日期為本次查閱日，無法據此判斷實際提交日期或團隊是否已收到晶片。",
+                      "ja": "TTGF0p2のページでは、wafer.spaceに設計データを提出したことが確認できる。表示した日付はページの確認日。実際の提出日は不明で、チームがチップを受け取ったかどうかも確認できない。"
+                    }
+                  }
+                ],
+                "sources": [
+                  "shuttle-list",
+                  "ttgf0p2-directory"
+                ]
+              },
+              {
+                "id": "ws-2512",
+                "name": "WS-2512",
+                "status": "host",
+                "sources": [
+                  "shuttle-list"
+                ]
+              }
+            ],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "geo-wafer-space-founding-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "wafer-origins",
+                  "tt-wafer-partners"
+                ]
+              },
+              {
+                "id": "geo-tt-cc2509-confirmed-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt-cc2509",
+                  "ev81-cf"
+                ]
+              },
+              {
+                "id": "geo-tt-gf-port-se",
+                "name": {
+                  "zh": "瑞典",
+                  "en": "Sweden",
+                  "zh-tw": "瑞典",
+                  "ja": "スウェーデン"
+                },
+                "region": "se",
+                "role": "institution",
+                "sources": [
+                  "tt-tillitis",
+                  "ev81-tillitis"
+                ]
+              },
+              {
+                "id": "geo-tt-wafer-partnership-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "tt-wafer-partners",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-tr1-pdk-jp",
+                "name": {
+                  "zh": "日本",
+                  "en": "Japan",
+                  "zh-tw": "日本",
+                  "ja": "日本"
+                },
+                "region": "jp",
+                "role": "institution",
+                "sources": [
+                  "opensusi-call"
+                ]
+              },
+              {
+                "id": "geo-tinyqv-gf02-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "tinyqv-layout",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-tt-review-2025-de",
+                "name": {
+                  "zh": "德国",
+                  "en": "Germany",
+                  "zh-tw": "德國",
+                  "ja": "ドイツ"
+                },
+                "region": "de",
+                "role": "institution",
+                "sources": [
+                  "tt-recap-2025",
+                  "ev80-ihp"
+                ]
+              },
+              {
+                "id": "geo-tt-review-2025-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "tt-recap-2025",
+                  "ev81-cf"
+                ]
+              },
+              {
+                "id": "geo-tt-review-2025-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "tt-recap-2025",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-tt-wafer-test-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "tt-wafer-vga",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-wafer-space-return-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "wafer-first-return",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-opensusi-first-open-jp",
+                "name": {
+                  "zh": "日本",
+                  "en": "Japan",
+                  "zh-tw": "日本",
+                  "ja": "日本"
+                },
+                "region": "jp",
+                "role": "institution",
+                "sources": [
+                  "opensusi-call"
+                ]
+              },
+              {
+                "id": "geo-wafer-space-third-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "wafer-third-offer",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-opensusi-first-close-jp",
+                "name": {
+                  "zh": "日本",
+                  "en": "Japan",
+                  "zh-tw": "日本",
+                  "ja": "日本"
+                },
+                "region": "jp",
+                "role": "institution",
+                "sources": [
+                  "opensusi-call"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "junichi-okamura": {
+              "zh": "产业技术综合研究所刊载 OpenSUSI 的公开信时，介绍了岡村淳一在该组织的职责，以及他在 AIST Solutions 的工作。",
+              "zh-tw": "產業技術綜合研究所刊載 OpenSUSI 的公開信時，介紹了岡村淳一在該組織的職責，以及他在 AIST Solutions 的工作。",
+              "en": "When publishing an open letter from OpenSUSI, AIST described Okamura’s role in the organization and his work at AIST Solutions.",
+              "ja": "産業技術総合研究所はOpenSUSIの公開書簡を掲載した際、同団体で岡村淳一が担う役割とAIST Solutionsでの業務を紹介した。"
+            },
+            "opensusi": {
+              "zh": "首轮面向企业、学校和个人征集设计。主办方公布的 49 指申请名额，一个参与者可以申请多个名额。\n\n主办方预计在 2027 年 2 月左右交付芯片。这个日期来自首轮结束时的计划，实际回片时间需另行核对。",
+              "zh-tw": "首輪針對企業、學校和個人徵集設計。主辦單位公布的 49 指申請名額，一個參與者可以申請多個名額。\n\n主辦單位預計在 2027 年 2 月左右交付晶片。這個日期來自首輪結束時的計畫，實際收到晶片的時間需另行核對。",
+              "en": "The first call attracted companies, schools and individuals. The reported 49 slots count applications for space. A participant could apply for more than one slot.\n\nAt the end of the call, the organizers expected delivery around February 2027. Actual receipt requires separate confirmation.",
+              "ja": "初回の募集には企業、学校、個人から応募があった。主催者によると、申し込みは計49枠に上った。1人で複数の試作枠に申し込むこともできた。\n\n募集終了時点で主催者は2027年2月ごろのチップ納品を見込んでいた。実際の受領時期は別途確認する必要がある。"
+            },
+            "tr-one": {
+              "zh": "首轮班车使用两层金属的 CMOS 工艺。服务说明列出的单颗芯片尺寸为 2.5 mm × 2.5 mm。\n\n工艺资料开放和设计征集分属两个阶段。两家机构于 2025 年宣布开放工艺资料，随后在 2026 年启动首轮募集。",
+              "zh-tw": "首輪共乘批次使用兩層金屬的 CMOS 製程。服務說明列出的單顆晶片尺寸為 2.5 mm × 2.5 mm。\n\n製程資料開放和設計徵集分屬兩個階段。兩家機構於 2025 年宣布開放製程資料，隨後在 2026 年啟動首輪募集。",
+              "en": "The first shuttle used a CMOS process with two metal layers. The service lists a die size of 2.5 mm × 2.5 mm.\n\nThe organizations announced the opening of process information in 2025. The first call for designs followed in 2026.",
+              "ja": "初回のシャトルでは、金属配線が2層のCMOSプロセスを採用した。サービス案内にはダイの寸法が2.5 mm × 2.5 mmと記載されている。\n\n両団体は2025年にプロセス情報の公開を発表し、翌2026年に初めて設計を募集した。"
+            },
+            "tinyqv": {
+              "zh": "GF 0.2 的 039 号项目使用 3 × 4 个单元，版图尺寸为 1076 × 737 µm，面积约 0.793 mm²。项目页列出的时钟为 24 MHz，工具版本为 LibreLane 3.0.0.dev45。\n\n该页把 GF 0.2 上的设计列在 2025 年 11 月。它所在的 TTP2 芯片参加了 wafer.space 第一轮。项目页列出的 12 月独立名额另有记录。",
+              "zh-tw": "GF 0.2 的 039 號專案使用 3 × 4 個單元，佈局尺寸為 1076 × 737 µm，面積約 0.793 mm²。專案頁列出的時脈為 24 MHz，工具版本為 LibreLane 3.0.0.dev45。\n\n該頁把 GF 0.2 上的設計列在 2025 年 11 月。它所在的 TTP2 晶片參加了 wafer.space 第一輪。專案頁列出的 12 月獨立名額另有記錄。",
+              "en": "Project 039 on GF 0.2 occupies 3 × 4 tiles. The layout measures 1076 × 737 µm, or about 0.793 mm². The project page lists a 24 MHz clock and LibreLane 3.0.0.dev45.\n\nThe page dates the GF 0.2 entry to November 2025. The design was part of the TTP2 die on wafer.space Run 1. The December entries refer to separate slots.",
+              "ja": "GF 0.2のプロジェクト番号039は3 × 4タイルを占め、レイアウト寸法は1076 × 737 µm、面積は約0.793 mm²である。プロジェクトページにはクロック周波数が24 MHz、ツールのバージョンがLibreLane 3.0.0.dev45と記載されている。\n\n同ページではGF 0.2の設計を2025年11月の欄に掲載している。この設計を組み込んだTTP2ダイは、wafer.spaceのRun 1に参加した。12月の欄に記載された試作枠はこれとは別のものだ。"
+            },
+            "wafer-space": {
+              "zh": "首轮招募方案为一个完整名额提供约 20 mm² 的设计面积，报价为 7,000 美元，计划制造 1,000 颗裸片。\n\n购买名额和提交最终版图有两个截止日。招募时给出的交货日期是当时的目标，实际进度需要查看后续制造记录。",
+              "zh-tw": "首輪招募方案為一個完整名額提供約 20 mm² 的設計面積，報價為 7,000 美元，計畫製造 1,000 顆裸晶。\n\n購買名額和提交最終佈局有兩個截止日。招募時提供的交貨日期是當時的目標，實際進度需要檢視後續製造記錄。",
+              "en": "In the first campaign, a full slot cost US$7,000 for about 20 mm² of die area and a planned production run of 1,000 bare dies.\n\nThe deadlines for buying a slot and submitting the final layout were different. The original delivery date was an estimate. Later manufacturing reports document the actual progress.",
+              "ja": "初回の募集では、フルスロットの価格は7,000米ドルだった。ダイ面積は約20 mm²で、ベアダイ1,000個の製造が予定されていた。\n\n試作枠の購入と最終レイアウトの提出には、それぞれ別の締め切りが設けられた。募集時の納品予定日は当初の目標で、実際の進捗はその後の製造報告で確認できる。"
+            },
+            "tiny-platform": {
+              "zh": "设计者通过批次提交自己的电路。团队将多个设计合并到一颗芯片上，让参与者在自己的电路上验证设计。\n\n首次 IHP 试验使用 SG13G2 工艺。批次表按提交窗口列出各轮安排，实际截止时间和可用名额以官方页面为准。",
+              "zh-tw": "設計者透過批次提交自己的電路。團隊將多個設計合併到一顆晶片上，讓參與者在自己的電路上驗證設計。\n\n首次 IHP 試驗使用 SG13G2 製程。批次表按提交期間列出各輪安排，實際截止時間和可用名額以官方頁面為準。",
+              "en": "Designers submit their circuits to a shuttle run. The team combines many designs on one chip so that participants can test their own circuits in silicon.\n\nThe first IHP pilot used SG13G2. The shuttle schedule lists a submission window for each run. Check the official listing for current deadlines and availability.",
+              "ja": "設計者は参加するシャトルに自分の回路の設計データを提出する。チームは多数の設計を1個のチップに集積し、参加者が自分の回路を実チップ上でテストできるようにする。\n\nIHPでの最初の試験運用ではSG13G2を採用した。シャトル一覧には各回の応募期間が記載されている。最新の締め切りや空き状況は公式ページで確認できる。"
+            },
+            "gf180mcu": {
+              "zh": "2022 年，Google 和格芯以 Apache 2.0 许可发布工艺设计套件。项目还提供共享晶圆的机会，让开发者把针对这套工艺设计的电路送去制造。\n\nGoogle 在次年的进展报告中将 GF180MCU 的一次试运行和 SKY130 的八次班车分别列出。",
+              "zh-tw": "2022 年，Google 和格芯以 Apache 2.0 授權釋出製程設計套件。專案還提供共享晶圓的機會，讓開發者把針對這套製程設計的電路送去製造。\n\nGoogle 在次年的進展報告中將 GF180MCU 的一次試辦和 SKY130 的八次共乘批次分別列出。",
+              "en": "In 2022 Google and GlobalFoundries released the process kit under Apache 2.0. Shared wafer runs also offered developers a way to fabricate circuits designed for the process.\n\nA progress report the following year listed one GF180MCU trial separately from eight SKY130 shuttles.",
+              "ja": "2022年にGoogleとGlobalFoundriesは、プロセスデザインキットをApache 2.0ライセンスで公開した。開発者がこのプロセス向けに設計した回路を製造できるよう、相乗り試作の機会も設けた。\n\n翌年の進捗報告でGoogleは、GF180MCUの試験運用1回とSKY130のシャトル8回を分けて集計している。"
+            },
+            "chipfoundry": {
+              "zh": "ChipFoundry 的收购公告列出 15 项已授权专利和 3 项仍在申请的专利。两组数字对应不同法律状态，不能合并成已获授权的数量。",
+              "zh-tw": "ChipFoundry 的收購公告列出 15 項已授權專利和 3 項仍在申請的專利。兩組數字對應不同法律狀態，不能合併成已獲授權的數量。",
+              "en": "ChipFoundry listed 15 issued patents and three pending applications in its acquisition announcement. Only the first group counts as issued patents.",
+              "ja": "ChipFoundryは買収の発表で、登録済みの特許15件と出願中の3件を挙げた。両者は法的な扱いが異なるため、登録済みの特許件数には前者だけを数える。"
+            },
+            "librelane": {
+              "zh": "Mohamed Gaber 回忆，他和 Kareem Farid、Mohamed Shalan 于 2022 年在 Efabless 开始重写 OpenLane。团队希望保留已有配置文件的用法，同时让流程更容易扩展。\n\nEfabless 关停后，Gaber 加入 FOSSi 基金会并继续维护这套代码。团队以 LibreLane 的名字发布了后续版本。",
+              "zh-tw": "Mohamed Gaber 回憶，他和 Kareem Farid、Mohamed Shalan 於 2022 年在 Efabless 開始重寫 OpenLane。團隊希望保留已有配置檔案的用法，同時讓流程更容易擴充。\n\nEfabless 停止營運後，Gaber 加入 FOSSi 基金會並繼續維護這套程式碼。團隊以 LibreLane 的名字釋出了後續版本。",
+              "en": "Mohamed Gaber recalls starting a rewrite of OpenLane at Efabless in 2022 with Kareem Farid and Mohamed Shalan. They wanted to keep existing configuration files usable while making flows easier to extend.\n\nAfter Efabless closed, Gaber joined the FOSSi Foundation to continue maintaining the code. The team released the successor under the name LibreLane.",
+              "ja": "Mohamed Gaberの回顧によると、2022年にEfablessでKareem Farid、Mohamed ShalanとともにOpenLaneの書き直しに着手した。従来の設定ファイルとの互換性を保ちつつ、フローの拡張を容易にすることが狙いだった。\n\nEfablessの事業停止後、GaberはFOSSi財団に加わってコードの保守を続けた。チームは後継版をLibreLaneの名称で公開した。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "be47f0ca5a8a5ac44804c2cd8b0fdf95011d830d0666df97c7388f526ab6b503"
+        },
+        "review": {
+          "batch": "shuttle-expansion",
+          "base": 110,
+          "versions": {
+            "facts": "71218c87f83ade6235cb32a5ce845c8006f715d0b2035ade96abeb6f21ff8138",
+            "zh": "923c815db05dd39c4279fae1b67790842523f28e49a436c6fefe9e759a3a0336",
+            "en": "5939b03d6566fc3d9c875322cc2ef1df0cde1c93da5afd0e8e3e21ddee8917ab",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "be47f0ca5a8a5ac44804c2cd8b0fdf95011d830d0666df97c7388f526ab6b503",
+            "zh-tw": "4c2d7efe306df1e79883d7d3af5dc670954713e635e9c1a49abcb4c9e0b1ba71",
+            "ja": "ba3d283231ef96d0db7cad1f6bbf024b35ab5c0d0d3f379c1db772cd78ceedd3"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-31T08:20:03.979Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "p99-vga-cob",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p99-vga",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p99-vga-pin",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p99-vga-std",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p99-ihp-pilot",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt06-analog-note",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p99-dac",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ttgf0p2-directory",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "okamura-aist",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-039-pin",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-039-rtl",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-039-license",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-ll-package",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-ll-flow",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p10a-wafer-kit",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p10a-wafer-g801",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-cf",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-tillitis",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev80-ihp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensusi-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "opensusi-service",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-origins",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-first-return",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-third-offer",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-recap-2025",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-cc2509",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-tillitis",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-wafer-partners",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-layout",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tt-wafer-vga",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-run-one",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-pilot-report",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "shuttle-list",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-announcement",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "gf180-code",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-report-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "chipfoundry-release",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tinyqv-layer",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-followup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+            },
+            {
+              "id": "openlane-april",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            },
+            {
+              "id": "tiny-platform-files-p8",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tiny-platform-license-p8",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Delegated review of focus restoration in the four-language design comparison. The keyboard return and delayed load checks passed with unchanged visible copy, data and sources. Proof 9e76823255c4"
+        }
+      }
+    ],
+    "reason": "Restore keyboard focus after the design comparison page loads."
+  },
+  "id": "87b3048e60e06adde11ab69c0add16b88c46d027ea075da02b956bf1efe1b3ca"
+}

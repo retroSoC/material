@@ -37,6 +37,8 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   <label class="watch-type"><span class="sr-only">{({ zh: '关注方式', 'zh-tw': '追蹤方式', en: 'Follow by', ja: 'フォロー条件' })[lang]}</span>
     <select id="watch-mode">
       <option value="legacy">{({ zh: '项目与主题', 'zh-tw': '專案與主題', en: 'Project & topic', ja: 'プロジェクトと分野' })[lang]}</option>
+      {items.some(item=>item.design) && <option value="design">{tr('单个设计实例','單一設計實例','One design','個別の設計')}</option>}
+      {items.some(item=>item.shuttle) && <option value="run">{tr('流片批次','投片批次','Shuttle run','シャトル')}</option>}
       <option value="compareProjects">{tr('比较中的项目','比較中的專案','Compared projects', '比較中のプロジェクト')}</option>
       <option value="conditions">{tr('项目条件','專案條件','Project criteria', 'プロジェクトの条件')}</option>
       {regions.length>0 && <option value="region">{({ zh: '地区与地点类型', 'zh-tw': '地區與地點類型', en: 'Region and location role', ja: '地域と場所の種類' })[lang]}</option>}
@@ -44,6 +46,16 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
       {evidence.byTarget.size>0 && <option value="uses">{({ zh: '技术交集', 'zh-tw': '技術交集', en: 'Technology combination', ja: '技術の組み合わせ' })[lang]}</option>}
     </select>
   </label>
+    <label class="watch-instance" hidden><span class="sr-only">{tr('设计实例','設計實例','Design instance','設計インスタンス')}</span>
+      <select id="watch-design"><option value="">{tr('选择批次与设计','選擇批次與設計','Choose a design in a run','シャトルと設計を選択')}</option>
+        {items.filter(item=>item.design).map(item=><option value={item.id}>{item.title}</option>)}
+      </select>
+    </label>
+    <label class="watch-instance" hidden><span class="sr-only">{tr('流片批次','投片批次','Shuttle run','シャトル')}</span>
+      <select id="watch-run"><option value="">{tr('选择批次','選擇批次','Choose a run','シャトルを選択')}</option>
+        {items.filter(item=>item.shuttle).map(item=><option value={item.id}>{item.title}</option>)}
+      </select>
+    </label>
     <label><span class="sr-only">{({ zh: '项目', 'zh-tw': '專案', en: 'Project', ja: 'プロジェクト' })[lang]}</span>
       <select id="watch-project"><option value="">{({ zh: '所有项目', 'zh-tw': '所有專案', en: 'All projects', ja: 'すべてのプロジェクト' })[lang]}</option>
         {projects.map((e)=><option value={e.id}>{e.name[lang]}</option>)}
@@ -203,6 +215,10 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   form {display:grid;grid-template-columns:1fr 1.25fr 1fr auto;gap:12px;align-items:end}
   label {min-width:0;font-size:13px;font-weight:700}
   select {display:block;width:100%;border:1px solid var(--line);background:white;border-radius:8px;padding:9px;height:44px;margin-top:0;font-size:14px;text-overflow:ellipsis}
+  form:has(.watch-instance:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto}
+  @media(max-width:900px){
+    form:has(.watch-instance:not([hidden])) {grid-template-columns:minmax(0,1fr)}
+  }
   button, #watch-rules :global(button) {min-height:44px;font-size:13px;font-weight:700;color:var(--green);background:transparent;border:none;cursor:pointer;padding:6px 2px}
   button:hover {text-decoration:underline}
   button:disabled {opacity:.5;cursor:default}
@@ -227,7 +243,7 @@ const projects = archive.entities.filter((e) => e.kind === 'project').sort((a,b)
   .watch-stories:has(#watch-samples:empty),.watch-saved:has(#watch-rules:empty) { display:none; }
   .watch-saved { margin-top:28px; }
   .watch-stories h3 { margin-bottom:0; }
-  #watch-samples :global(a) { font-size:16px; display:grid; grid-template-columns:1fr auto; gap:6px 12px; color:var(--ink); padding:16px 0; font-weight:700; margin:0; border-bottom:1px solid var(--line); }
+  #watch-samples :global(a) { overflow-wrap:anywhere; font-size:16px; display:grid; grid-template-columns:1fr auto; gap:6px 12px; color:var(--ink); padding:16px 0; font-weight:700; margin:0; border-bottom:1px solid var(--line); }
   #watch-samples :global(a::after) { content:'↗'; grid-area:1/2/3/3; align-self:center; }
   #watch-samples :global(small) { grid-column:1; color:var(--mid); font:500 13px/1.5 var(--mono); }
   #watch-preview { margin-block:18px 0; }

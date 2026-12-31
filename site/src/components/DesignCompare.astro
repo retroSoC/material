@@ -1,0 +1,132 @@
+---
+import {designRoles,designStages,type Language} from '../../../schemas/archive';
+import {archive,project,source} from '../lib/catalog';
+import {href} from '../lib/i18n';
+import {designRecords} from '../lib/design-records';
+import {designLabels} from '../lib/design-labels';
+import '../styles/design-compare.css';
+interface Props {lang:Language}
+const {lang}=Astro.props;
+const t=(zh:string,tw:string,en:string,ja:string)=>({zh,'zh-tw':tw,en,ja})[lang];
+const {roles,stages,follow,correct}=designLabels(lang);
+const rows=designRecords(archive);
+const runs=new Map(archive.tapeouts.map(run=>[run.id,run]));
+const projects=[...new Set(rows.map(r=>r.project))].sort();
+const runIds=[...new Set(rows.map(r=>r.run))].sort();
+const fields=[
+  ['identity',t('设计与项目','設計與專案','Design and project','設計とプロジェクト')],
+  ['run',t('批次与工艺','批次與製程','Run and process','シャトルと製造プロセス')],
+  ['revision',t('设计提交版本','設計提交版本','Design revision','設計のリビジョン')],
+  ['claims',t('观察与原文','觀察與原文','Observations and sources','記録と出典')],
+  ['follow',t('关注','追蹤','Follow','フォロー')],
+];
+const unknown=t('资料未说明','資料未說明','Not documented','記載なし');
+const label=(row:typeof rows[number])=>runs.get(row.run)!.name+(row.entry?' #'+row.entry:'');
+---
+{rows.length>0 && <details class="interactive" id="design-compare" data-pagefind-ignore>
+  <summary>
+    <strong>{t('比较设计实例','比較設計實例','Compare designs','設計を比較')}</strong>
+    <span>{t('按批次、角色和阶段查找','依批次、角色與階段查詢','Browse by run, role and stage','シャトル・役割・段階で絞り込み')}</span>
+  </summary>
+  <p class="dc-intro">{t('选择 2–3 项。筛选条件须在同一条观察中同时满足。事件日期和测试结果仅适用于所述设计或样品。',
+    '選擇 2–3 項。篩選條件須在同一筆紀錄中同時符合。事件日期與測試結果僅適用於所述設計或樣品。',
+    'Choose two or three designs. Filters apply to one observation at a time. Each date and result covers only the design or sample named.',
+    '設計を2〜3件選んでください。すべての条件を満たす記録を表示します。日付と試験結果は記載された設計や試作チップに限ります。')}</p>
+  <div class="dc-filters">
+    <label>{t('项目','專案','Project','プロジェクト')}
+      <select name="designProject" autocomplete="off">
+        <option value="">{t('全部项目','全部專案','All projects','すべてのプロジェクト')}</option>
+        {projects.map(id=><option value={id}>{project(id).name[lang]}</option>)}
+      </select>
+    </label>
+    <label>{t('批次','批次','Run','シャトル')}
+      <select name="designRun" autocomplete="off">
+        <option value="">{t('全部批次','全部批次','All runs','すべてのシャトル')}</option>
+        {runIds.map(id=><option value={id}>{runs.get(id)!.name}</option>)}
+      </select>
+    </label>
+    <label>{t('角色','角色','Role','役割')}
+      <select name="designRole" autocomplete="off">
+        <option value="">{t('全部角色','全部角色','All roles','すべての役割')}</option>
+        {designRoles.map(role=><option value={role}>{roles[role]}</option>)}
+      </select>
+    </label>
+    <label>{t('证据阶段','證據階段','Stage','段階')}
+      <select name="designStage" autocomplete="off">
+        <option value="">{t('全部阶段','全部階段','All stages','すべての段階')}</option>
+        {designStages.map(stage=><option value={stage}>{stages[stage]}</option>)}
+      </select>
+    </label>
+  </div>
+  <p data-revision-filter hidden>{t('限定提交版本','指定提交版本','Revision filter','リビジョンの指定')} · <code></code></p>
+  <div class="dc-actions">
+    <span aria-live="polite">{t('匹配','符合','Matches','該当')} <b data-design-count>{rows.length}</b> · {t('已选','已選','Selected','選択中')} <b data-design-selected>0</b> / 3</span>
+    <button data-reset-designs type="button">{t('重置筛选','重設篩選','Reset filters','絞り込みを解除')}</button>
+    <button data-clear-designs type="button" hidden>{t('清空选择','清除選擇','Clear selection','選択を解除')}</button>
+    <button data-share data-share-designs type="button"><span>{t('复制设计链接','複製設計連結','Copy design link','設計のリンクをコピー')}</span></button>
+  </div>
+  <div data-design-invalid hidden role="alert">
+    {t('选择或筛选无效。请重置筛选或清空选择，再选最多三个不同的设计。','選擇或篩選無效。請重設篩選或清除選擇，再選最多三個不同的設計。','Invalid selection or filter. Reset filters or clear the selection and choose up to three distinct designs.','選択または条件が無効です。条件か選択を解除し、異なる設計を3件以内で選び直してください。')}
+  </div>
+  <div data-design-mismatch hidden role="alert">
+    {t('所选设计不全符合当前条件。请重置筛选或移除不匹配项。','所選設計未全部符合目前條件。請重設篩選或移除不符項目。','Some selections do not match. Reset filters or remove those designs.','条件に合わない設計があります。絞り込みを解除するか、該当する設計を外してください。')}
+  </div>
+  <div data-design-picks></div>
+  <dl data-design-matrix tabindex="-1" hidden>
+    {fields.map(([key,title])=><div data-instance-field={key}><dt>{title}</dt></div>)}
+  </dl>
+  <div class="dc-options">
+    {rows.map(row=><div data-design-choice={row.id} data-project={row.project} data-run={row.run} data-revision={row.revision}>
+      <label>
+        <input type="checkbox" data-compare-design={row.id} autocomplete="off"/>
+        <span><b>{label(row)}</b> · {row.claims[0].name[lang]}</span>
+      </label>
+      <div class="dc-notes">
+        {row.claims.map(c=><span data-observation={c.event} data-dc-stage={c.stage} data-dc-role={c.role}>{roles[c.role]} · {stages[c.stage]}</span>)}
+      </div>
+      <a data-design-context href={href(lang,'wiki/'+row.project)+'#design-'+row.id}>{project(row.project).name[lang]} ↗</a>
+    </div>)}
+  </div>
+  <p data-design-empty hidden>{t('没有符合条件的设计。','沒有符合條件的設計。','No designs match these filters.','該当する設計はありません。')}</p>
+  {rows.map(row=>{
+    const run=runs.get(row.run)!;
+    return <template data-design-template={row.id}>
+      <button type="button" data-remove-design={row.id} aria-label={t('移除 ','移除 ','Remove ','削除：')+label(row)}>{label(row)} ×</button>
+      <div data-cell="identity">
+        <b>{row.claims[0].name[lang]}</b>
+        <a data-design-context href={href(lang,'wiki/'+row.project)+'#design-'+row.id}>{project(row.project).name[lang]} ↗</a>
+        <code>{row.id}</code>
+      </div>
+      <div data-cell="run">
+        <a data-design-context href={href(lang,'tapeouts/'+row.run)+'#design-'+row.id}>{label(row)} ↗</a>
+        {run.status==='cancelled'&&<b>{t('批次已取消','批次已取消','Run cancelled','シャトル中止')}</b>}
+        {run.parent&&<span>{t('母批次','母批次','Host','親シャトル')} · {runs.get(run.parent)!.name}</span>}
+        {row.processSource?<a href={source(row.processSource).url} target="_blank" rel="noopener noreferrer">{row.process} ↗</a>:<span>{row.process??unknown}</span>}
+      </div>
+      <div data-cell="revision">
+        {row.revision?<code>{row.revision}</code>:unknown}
+      </div>
+      <div data-cell="claims">
+        {row.claims.map(c=><article data-dc-event={c.event}>
+          <strong>{roles[c.role]} · {stages[c.stage]}</strong>
+          <p>{c.note[lang]}</p>
+          <a data-design-context href={href(lang,'events/'+c.event)+'#design-'+row.id}>{c.on} · {t('查看事件','檢視事件','View event','出来事を見る')} ↗</a>
+          <details>
+            <summary>{t('核对原文','核對原文','Check sources','出典を確認')} · {c.sources.length}</summary>
+            {c.sources.map(id=><a data-dc-reference={id} href={source(id).url} target="_blank" rel="noopener noreferrer">{source(id).grade} · {source(id).name[lang]} ↗</a>)}
+          </details>
+          <a data-design-correction href={href(lang,'events/'+c.event)+'?design='+row.id+'#correction'}>{correct} ↗</a>
+        </article>)}
+      </div>
+      <div data-cell="follow">
+        <a data-design-follow href={href(lang,'resources')+'?design='+row.id+'#following'}>{follow} ↗</a>
+        <a data-run-follow href={href(lang,'resources')+'?run='+row.run+'#following'}>{t('关注该批次','追蹤此批次','Follow run','シャトルをフォロー')} ↗</a>
+      </div>
+    </template>
+  })}
+</details>}
+<script>
+  import {setupDesignComparison} from '../lib/design-compare-ui';
+  const panel=document.querySelector<HTMLDetailsElement>('#design-compare');
+  if(panel)setupDesignComparison(panel);
+</script>

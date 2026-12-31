@@ -1,8 +1,9 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { source } from '../lib/catalog';
+import { archive, source } from '../lib/catalog';
 import { published, publicRevision } from '../lib/edition';
 const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:string; group:string; refs:string[]; title:string };
+const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:undefined;
 ---
 <details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-edition={publicRevision}>
   <summary>{({ zh: '建议更正', 'zh-tw': '建議更正', en: 'Suggest a correction', ja: '訂正を提案' })[lang]}</summary>
@@ -13,6 +14,14 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
   <small class="correction-id">{id} · {published ? 'v' + publicRevision : ({ zh: '预览', 'zh-tw': '預覽', en: 'Preview', ja: 'プレビュー' })[lang]}</small>
   <h3>{title}</h3>
   <form>
+    {designs && <label class="interactive">{({zh:'更正范围','zh-tw':'更正範圍',en:'Correction scope',ja:'訂正の対象'})[lang]}
+      <select id="correct-design">
+        <option value="">{({zh:'整个事件','zh-tw':'整個事件',en:'Whole event',ja:'出来事全体'})[lang]}</option>
+        {designs.map(d=><option value={d.id} data-sources={d.sources.join(',')}>
+          {d.run}{d.entry?' #'+d.entry:''} · {d.name[lang]}
+        </option>)}
+      </select>
+    </label>}
     <label>{({ zh: '原出处', 'zh-tw': '原始出處', en: 'Original source', ja: '元の資料' })[lang]}
       <select id="correct-source" required>
         {refs.map(source).map((s)=><option value={s.url} data-ref={s.id}>{s.name[lang]}</option>)}
@@ -59,9 +68,41 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
   const lang = languageFromTag(document.documentElement.lang);
   let request = 0;
   const reset = () => { ++request; result.hidden = true; text.value = ''; status.textContent = ''; };
-  const selector = form.querySelector<HTMLSelectElement>('select')!;
+  const selector = form.querySelector<HTMLSelectElement>('#correct-source')!;
+  const design = form.querySelector<HTMLSelectElement>('#correct-design');
+  const choices = [...selector.options];
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const originalLink = form.querySelector<HTMLAnchorElement>('#correct-original')!;
   const syncSource = () => { originalLink.href = selector.value; };
+  function setScope(){
+    reset();
+    const ids=new URLSearchParams(location.search).getAll('design');
+    const selected=ids.length===1 && ids[0] ? [...design?.options??[]].find(o=>o.value===ids[0]):undefined;
+    const invalid=ids.length>0 && !selected;
+    if(design)design.selectedIndex=invalid?-1:selected?.index??0;
+    const allowed=selected?.dataset.sources?.split(',');
+    const options=invalid?[]:allowed?allowed.flatMap(ref=>choices.filter(o=>o.dataset.ref===ref)):choices;
+    selector.replaceChildren(...options);
+    const disabled=options.length===0;
+    selector.disabled=submit.disabled=originalLink.hidden=disabled;
+    if(disabled){
+      status.textContent=({zh:'本事件没有这项设计记录，请核对链接。','zh-tw':'這個事件沒有此設計紀錄，請核對連結。',en:'No such design in this event. Check the link.',ja:'この出来事に該当する設計はありません。リンクをご確認ください。'})[lang];
+      originalLink.removeAttribute('href');
+    }else{
+      selector.selectedIndex=0;
+      syncSource();
+    }
+  }
+  design?.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    if(design.value)url.searchParams.set('design',design.value);
+    else url.searchParams.delete('design');
+    history.replaceState(null,'',url);
+    setScope();
+    window.dispatchEvent(new Event('archivechange'));
+  });
+  setScope();
+  window.addEventListener('popstate',setScope);
   const dialog=box.querySelector('dialog')!;
   // Render inline within native details without scripts. Upgrade the same form in place.
   dialog.removeAttribute('open');
@@ -85,11 +126,12 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
   followAnchor();
   window.addEventListener('hashchange',followAnchor);
   selector.addEventListener('change', syncSource);
-  window.addEventListener('pageshow', syncSource);
+  window.addEventListener('pageshow',()=>{if(!selector.disabled)syncSource()});
   form.addEventListener('input', reset);
   window.addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
   form.onsubmit = async (ev) => {
     ev.preventDefault();
+    if(submit.disabled)return;
     reset();
     const token = request;
     const id = box.dataset.id!;
@@ -98,7 +140,7 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
     const preview = revision === 0;
     let valid = false;
     try {
-      const draft = parseCorrection({ id, revision: preview ? 1 : revision, source: source.value,
+      const draft = parseCorrection({ id, ...(design?.value?{design:design.value}:{}), revision: preview ? 1 : revision, source: source.value,
         suggestion: form.querySelector('textarea')!.value, evidence: form.querySelector('input')!.value });
       valid = true;
       if (preview) {
@@ -123,7 +165,10 @@ const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:stri
             original.group !== 'sources' || original.record.id !== ref ||
             item.revision !== live.revision || original.revision !== live.revision || item.record.id !== id ||
             item.group !== box.dataset.group || original.record.url !== draft.source ||
-            !item.sourceIds.includes(original.record.id)) throw new Error();
+            !item.sourceIds.includes(original.record.id) ||
+            (draft.design && (item.group!=='events'||!item.record.designLinks?.some(
+              (d:{id:string;sources:string[]})=>d.id===draft.design && d.sources.includes(original.record.id)))))
+          throw new Error();
         text.value = correctionDraft(draft);
         status.textContent = ({ zh: '草稿已生成，尚未发送。', 'zh-tw': '已產生草稿，尚未傳送。', en: 'Draft ready. Nothing has been sent.', ja: '下書きを作成しました。まだ送信されていません。' })[lang];
       }

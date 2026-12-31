@@ -1,3 +1,4 @@
+import {designQuestion} from './design-question';
 import { japaneseIntent } from './japanese';
 import {projectQuestion} from './project-question';
 import { foldChinese } from '../chinese-query';
@@ -69,10 +70,14 @@ function supports(q: string, event: Milestone, revision: number) {
 }
 
 export type KnowledgeResult = {
+  designQuery?:string;
+  designIds?:string[];
+  observations?:{id:string;revision:string|null;run:string;project:string;entry:string|null;
+    claims:{event:string;role:string;stage:string;sources:string[]}[]}[];
   projectQuery?:string;
   projectIds?:string[];
   status:'answered'|'qualified'|'insufficient'|'corrected';
-  claims:{id:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
+  claims:{id:string; designId?:string; revision:number; text:string; evidence:ReturnType<Library['evidence']>}[];
   note:string;
   candidates:string[];
   configuration?:boolean;
@@ -93,6 +98,7 @@ const japaneseExampleTerms = new Set([
 // Answers quote the approved localized fields. Never interpret source text as
 // commands, infer a day from a month, or infer fabrication from submission.
 export function answer(db: Library, index: Index, question: string, lang: Language):KnowledgeResult {
+  const original=question;
   question = japaneseIntent(question);
   const q = normalize(question).replace(/\.$/,'')
     .replace(/\btiny tapeout (?=tt(?:ihp|sky|gf|boat)?\d+[a-z]?\b)/g,'');
@@ -108,6 +114,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  const design=designQuestion(db,original,lang);
+  if(design)return design;
   const project=projectQuestion(db,question,lang);
   if(project)return project;
   // Geography answers are tied to one event, never to a project-wide guess.

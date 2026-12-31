@@ -37,6 +37,7 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   const data = reader.snapshot();
   if(revision>=95)reader.locations();
   if(revision>=102)reader.projectIndex();
+  if(revision>=109)reader.designs();
   const links = reader.relationshipIndex();
   const kits = reader.configurationIndex();
   const subjects=reader.subjects();

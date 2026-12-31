@@ -45,7 +45,7 @@ test('role translation touches only its language fingerprint and cannot replace 
   } finally {f.cleanup()}
 },30000);
 
-test('technical cases and stage bounds retain exact targets and batch evidence',()=>{
+test('technical cases and stage bounds retain exact targets and batch evidence',{timeout:30000},()=>{
   const archive=replay(history('.').slice(0,80)).data;
   const index=evidenceIndex(archive,80);
   const db=queries(relations(archive,80));

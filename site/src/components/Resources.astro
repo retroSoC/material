@@ -1,6 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
-import { archive } from '../lib/catalog';
+import {isReviewedProject} from '../lib/project-index';
+import { archive,designs } from '../lib/catalog';
 import { base,href } from '../lib/i18n';
 import { published,publicRevision } from '../lib/edition';
 import { channels,formats } from '../lib/subscriptions';
@@ -14,7 +15,8 @@ const datasets=[
   {name:'events',title:({ zh: '历史事件', 'zh-tw': '歷史事件', en: 'Events', ja: '歴史上の出来事' })[lang],count:archive.events.length,formats:['json','csv','jsonl']},
   {name:'news',title:({ zh: '新闻报道', 'zh-tw': '新聞報導', en: 'Reports', ja: 'ニュース記事' })[lang],count:archive.news.length,formats:['json']},
   {name:'sources',title:({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Sources', ja: '出典' })[lang],count:archive.sources.length,formats:['json']},
-  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤー別の公開範囲と出典' })[lang],count:archive.entities.filter(e=>e.kind==='project').length,formats:['json']}] : []),
+  ...(published && publicRevision>=109 ? [{name:'editions/'+publicRevision+'/designs',title:lang==='ja'?'設計と試作シャトルの根拠':lang==='en'?'Designs and shuttle evidence':lang==='zh-tw'?'設計與批次證據':'设计与批次证据',count:designs.rows.length,formats:['json']}] : []),
+  ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤー別の公開範囲と出典' })[lang],count:archive.entities.filter(isReviewedProject).length,formats:['json']}] : []),
   ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:({ zh: '事件地点与证据', 'zh-tw': '事件地點與證據', en: 'Event locations and evidence', ja: '所在地・開催地・製造地と出典' })[lang],count:archive.events.length,formats:['json']}] : []),
   {name:'archive',title:({ zh: '完整四语数据', 'zh-tw': '完整四語資料', en: 'Four-language archive', ja: '全データ（4言語）' })[lang],count:null,formats:['json']},
 ];

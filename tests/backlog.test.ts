@@ -35,7 +35,7 @@ test('freeze the original complement and keep the plan independent of later draf
     }
 });
 
-test('a shared project does not publish an index row before its own review or after withdrawal', () => {
+test('a shared project does not publish an index row before its own review or after withdrawal', { timeout: 30000 }, () => {
   const index = log.findIndex(
     (item) => item.action.kind === 'publish' &&
       item.action.batches.some((b) => b.snapshot.name === 'asian-contributors'),

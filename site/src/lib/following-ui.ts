@@ -17,6 +17,13 @@ export function startFollowing() {
   const projectLabel=tr('项目','專案','Project', 'プロジェクト');
   const key = 'material:' + base + ':following:1';
   const get = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>('#watch-' + name)!;
+  const design=get<HTMLSelectElement>('design');
+  const run=get<HTMLSelectElement>('run');
+  const designLabel=tr('设计实例','設計實例','Design','設計');
+  const runLabel=tr('流片批次','投片批次','Run','シャトル');
+  const itemUrl=(row:Item)=>row.design ? href(lang,'tapeouts/'+row.design.run)+'#design-'+row.id :
+    href(lang,row.path+'/'+row.id)+(row.profile?'#assessment':'');
+  const itemType=(row:Item)=>row.design?designLabel:row.shuttle?runLabel:row.profile?projectLabel:'';
   const project = get<HTMLSelectElement>('project');
   const topic = get<HTMLSelectElement>('topic');
   const region=get<HTMLSelectElement>('region');
@@ -37,16 +44,22 @@ export function startFollowing() {
   for(const option of project.options) {
     if(reviewed.has(option.value)) for (const pick of picks) pick.add(new Option(option.text,option.value));
   }
-  const available=(rule:Rule)=>isProjectRule(rule) ? matchingItems(items,[rule]).length>0 :
+  const available=(rule:Rule)=>'design' in rule ? values(design).includes(rule.design) :
+    'run' in rule ? values(run).includes(rule.run) :
+    isProjectRule(rule) ? matchingItems(items,[rule]).length>0 :
     'region' in rule ?
       values(region).includes(rule.region)&&items.some(item=>matches(item,[rule])) :
     'uses' in rule ?
       rule.uses.every(id=>targets.some(t=>t.value===id)) && caseCount(items,rule.uses)>0 :
     'entity' in rule ? values(entity).includes(rule.entity) :
       (!rule.project||values(project).includes(rule.project)) && (!rule.topic||values(topic).includes(rule.topic));
-  const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value),values(region));
+  const offer=followRequest(new URLSearchParams(location.search),values(project),values(topic),values(entity),targets.map(t=>t.value),values(region),values(design),values(run));
   let invalid=offer===null;
-  if (offer && 'compareProjects' in offer) {
+  if(offer && 'design' in offer) {
+    mode.value='design';design.value=offer.design;
+  } else if(offer && 'run' in offer) {
+    mode.value='run';run.value=offer.run;
+  } else if (offer && 'compareProjects' in offer) {
     mode.value='compareProjects';
     invalid=offer.compareProjects.some(id=>!reviewed.has(id));
     if(!invalid)offer.compareProjects.forEach((id,i)=>picks[i].value=id);
@@ -122,6 +135,8 @@ export function startFollowing() {
     return [...select.options].find((o) => o.value === value)?.text ?? value;
   }
   function selected():Rule|null {
+    if(mode.value==='design')return design.value?{design:design.value}:null;
+    if(mode.value==='run')return run.value?{run:run.value}:null;
     if(mode.value==='compareProjects'){
       const ids=picks.map(p=>p.value);
       const chosen=ids.filter(Boolean);
@@ -149,6 +164,8 @@ export function startFollowing() {
     return project.value||topic.value ? {project:project.value,topic:topic.value} : null;
   }
   function describe(rule:Rule) {
+    if('design' in rule)return designLabel+' · '+label(design,rule.design);
+    if('run' in rule)return runLabel+' · '+label(run,rule.run);
     if ('compareProjects' in rule)
       return tr('比较','比較','Comparison', '比較')+' · '+rule.compareProjects.map(id=>label(project,id)).join(' + ');
     if (isProjectRule(rule)) {
@@ -167,6 +184,9 @@ export function startFollowing() {
     for(const el of [region,placeRole]) el.parentElement!.hidden=mode.value!=='region';
     for(const el of [entity,scope]) el.parentElement!.hidden=mode.value!=='entity';
     get('uses').hidden=mode.value!=='uses';
+    design.parentElement!.hidden=mode.value!=='design';
+    run.parentElement!.hidden=mode.value!=='run';
+    const instance=mode.value==='design'||mode.value==='run';
     const comparing=mode.value==='compareProjects';
     const conditions=mode.value==='conditions';
     get('compare').hidden=!comparing;
@@ -189,32 +209,41 @@ export function startFollowing() {
       const count=rows.length;
       const cases='uses' in rule ? caseCount(items,rule.uses) : null;
       const scope=describe(rule)+(cases===null?'':' · '+cases+(lang === 'ja' ? '件の事例' : zh?(lang === 'zh-tw' ? ' 個案例' : ' 个案例'):cases===1?' case':' cases'));
-      for (const row of rows.slice(0,comparing?3:2)){
+      const examples='run' in rule ? [...rows].sort((a,b)=>Number(!!b.shuttle)-Number(!!a.shuttle)) : rows;
+      for (const row of examples.slice(0,comparing?3:2)){
         const example=document.createElement('a');
-        example.href=href(lang,row.path+'/'+row.id)+(row.profile?'#assessment':'');
+        example.href=itemUrl(row);
         const byline=document.createElement('small');
         const type=row.path==='news'?(({ zh: '报道', 'zh-tw': '報導', en: 'Report', ja: '記事' })[lang]):(({ zh: '事件', 'zh-tw': '事件', en: 'Event', ja: '出来事' })[lang]);
-        byline.textContent=row.profile?projectLabel:(row.date || (({ zh: '未标日期', 'zh-tw': '未標日期', en: 'Undated', ja: '日付不明' })[lang]))+'　/　'+type;
+        byline.textContent=itemType(row)||(row.date || (({ zh: '未标日期', 'zh-tw': '未標日期', en: 'Undated', ja: '日付不明' })[lang]))+'　/　'+type;
         example.append(byline,row.title);
         samples.append(example);
       }
       const saved=rules.some(r=>ruleKey(r)===ruleKey(rule));
-      if(isProjectRule(rule)){
+      if('design' in rule || 'run' in rule){
+        const tip='design' in rule ?
+          tr('仅跟踪这项设计的观察记录和出处。','只追蹤此設計的觀察紀錄與出處。','Track only this design’s observations and sources.','この設計の記録と出典のみを追跡します。'):
+          tr('跟踪批次记录及其中单独列出的设计。','追蹤批次紀錄及其中個別列出的設計。','Track the run and each individually documented design in it.','シャトルと、個別に記録された設計を追跡します。');
+        preview.textContent=scope+' · '+tip+' '+(saved?tr('已关注。','已追蹤。','Already following.','フォロー中です。'):
+          tr('点击“添加关注”后生效。','點選「新增追蹤」後生效。','Choose Follow to save.','「フォロー」を押すと設定が保存されます。'));
+      }else if(isProjectRule(rule)){
         preview.textContent=scope+' · '+count+tr(' 个项目。',' 個專案。',count===1?' project. ':' projects. ', '件のプロジェクトが該当します。')+
           (saved?tr('已关注。','已追蹤。','Already following.', 'フォロー中です。'):
           tr('点击“添加关注”后跟踪项目和证据变化。','點選「新增追蹤」後追蹤專案與證據變更。','Choose Follow to track changes to projects and sources.', '「フォロー」を押すと、プロジェクトや出典の変更を確認できます。'));
       } else preview.textContent=lang === 'ja' ? scope+' · '+count+'件の更新があります。'+(saved?'フォロー中です。':'「フォロー」を押すと設定が保存されます。') : zh ? scope+' · '+count+(lang === 'zh-tw' ? ' 則動態。' : ' 条动态。')+(saved?(lang === 'zh-tw' ? '已追蹤。' : '已关注。'):(lang === 'zh-tw' ? '點選「新增追蹤」後生效。' : '点击“添加关注”后生效。')) :
         scope+' · '+count+(count===1?' story. ':' stories. ')+(saved?'Already following.':'Choose Follow to save.');
     }
-    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || (!rule&&(comparing||conditions)) || !!rule && !available(rule);
+    root.querySelector<HTMLButtonElement>('button.save')!.disabled = !ready || invalid || (!rule&&(comparing||conditions||instance)) || !!rule && !available(rule);
   }
-  for (const input of [mode,entity,scope,...targets,project,topic,region,placeRole,...picks,purpose,layer,access,...roleInputs]) input.addEventListener('change',()=>{
+  for (const input of [mode,design,run,entity,scope,...targets,project,topic,region,placeRole,...picks,purpose,layer,access,...roleInputs]) input.addEventListener('change',()=>{
     invalid=false;
     showPreview();
     const url=new URL(location.href);
     url.search='';
     const rule=selected();
-    if(rule && 'compareProjects' in rule) url.searchParams.set('compareProjects',rule.compareProjects.join(','));
+    if(rule && 'design' in rule) url.searchParams.set('design',rule.design);
+    else if(rule && 'run' in rule) url.searchParams.set('run',rule.run);
+    else if(rule && 'compareProjects' in rule) url.searchParams.set('compareProjects',rule.compareProjects.join(','));
     else if(rule && isProjectRule(rule)){
       for(const [k,v] of Object.entries(rule))url.searchParams.set(k,v);
     }
@@ -260,11 +289,16 @@ export function startFollowing() {
     const rows = ready ? matchingItems(items,rules).filter((i) => !changesOnly || changes.has(i.id))
       .sort((a,b) => Number(changes.has(b.id)) - Number(changes.has(a.id))) : [];
     const projectCount=rows.filter(item=>item.profile).length;
-    const stories=rows.length-projectCount;
+    const designCount=rows.filter(item=>item.design).length;
+    const runCount=rows.filter(item=>item.shuttle).length;
+    const stories=rows.length-projectCount-designCount-runCount;
     const totals=[
       projectCount?projectCount+tr(' 个项目',' 個專案',projectCount===1?' project':' projects', '件のプロジェクト'):'',
-      stories||!rules.some(isProjectRule)?stories+tr(' 条动态',' 則動態',stories===1?' story':' stories', '件の更新'):'',
+      designCount?designCount+tr(' 项设计',' 項設計',designCount===1?' design':' designs','件の設計'):'',
+      runCount?runCount+tr(' 个批次',' 個批次',runCount===1?' run':' runs','件のシャトル'):'',
+      stories||!rules.some(r=>isProjectRule(r)||'design' in r||'run' in r)?stories+tr(' 条动态',' 則動態',stories===1?' story':' stories', '件の更新'):'',
     ].filter(Boolean);
+    if(!totals.length && rules.some(r=>'design' in r||'run' in r))totals.push(tr('无匹配记录','無符合紀錄','No matching records','該当する記録なし'));
     if(!totals.length)totals.push('0'+tr(' 个项目',' 個專案',' projects', '件のプロジェクト'));
     summary.textContent = !rules.length ? (({ zh: '尚未添加关注', 'zh-tw': '尚未新增追蹤', en: 'No subscriptions yet', ja: 'フォロー中の項目はありません' })[lang]) :
       !ready ? (({ zh: '暂不展示未核验的内容', 'zh-tw': '暫不展示未核驗的內容', en: 'Waiting for a verified edition', ja: '公開版を確認できるまで表示できません' })[lang]) :
@@ -287,13 +321,13 @@ export function startFollowing() {
     }
     for (const row of rows.slice(0, visible)) {
       const link = document.createElement('a');
-      link.href = href(lang, row.path + '/' + row.id)+(row.profile?'#assessment':'');
+      link.href = itemUrl(row);
       link.textContent = row.title;
-      const li = line(changes.get(row.id) ?? (row.profile?projectLabel:row.date));
+      const li = line(changes.get(row.id) ?? (itemType(row)||row.date));
       li.append(link);
       if (updates.corrected.includes(row.id)) {
         const check = document.createElement('a');
-        check.href = row.profile?href(lang,'wiki/'+row.id)+'#'+row.profile.source:link.href+'#correction';
+        check.href = row.design?link.href:row.profile?href(lang,'wiki/'+row.id)+'#'+row.profile.source:link.href+'#correction';
         check.textContent = ({ zh: '核对来源', 'zh-tw': '核對來源', en: 'Review source', ja: '出典を確認' })[lang];
         check.className = 'watch-review';
         li.append(check);

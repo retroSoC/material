@@ -48,6 +48,12 @@ const stages = stageNames(lang);
         {run.status==='submitted' && <div><dt>{({ zh: '投稿项目', 'zh-tw': '投稿專案', en: 'Submissions', ja: '応募件数' })[lang]}</dt><dd data-submissions={id}>{metric?.value ?? unknown}</dd></div>}
         {run.status==='host' && <div><dt>{({ zh: '已收录子批次', 'zh-tw': '已收錄子批次', en: 'Runs on this shuttle', ja: '関連する子シャトル' })[lang]}</dt><dd>{children.length}</dd></div>}
       </dl>
+      {run.status!=='host' && <a class="interactive run-follow" data-follow-run href={href(lang,'resources')+'?run='+id+'#following'}>
+        {({zh:'关注该批次','zh-tw':'追蹤此批次',en:'Follow run',ja:'シャトルをフォロー'})[lang]} ↗
+      </a>}
+      {designs.forRun(id).length>0 && <a class="interactive run-follow" data-run-designs href={href(lang,'tapeouts')+'?designRun='+id+'#design-compare'}>
+        {({zh:'比较本批次设计','zh-tw':'比較此批次的設計',en:'Compare designs in this run',ja:'このシャトルの設計を比較'})[lang]} ↗
+      </a>}
       <DesignEvidence {lang} context="tapeouts" rows={designs.forRun(id)}/>
       {events.length>0 && <Section icon="clock" title={({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Related events', ja: '関連する出来事' })[lang]}>
         <EventList {lang} items={events}/>

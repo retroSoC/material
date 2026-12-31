@@ -102,6 +102,12 @@ Edition 67 adds optional technology links on events and process citations and st
 从 `editions.json` 取得当前版本号并核对清单，以下文件均位于 `editions/{revision}/`。只读取清单列出的文件。旧版继续使用当时的公开契约，未提供项目索引的版本不能返回项目比较结果。
 
 - `projects.json` 的 `projects` 按 ID 排序。每行提供名称、用途、功能及来源、版本、仓库快照、范围说明、原文位置、六层状态与各自的来源 ID、硅片阶段和主体事件指向的批次。用 `sourceIds` 回查原文。筛选时在同一个层元素上同时检查 `layer` 与 `access`。只有 `open` 明确表示已开放。`na` 有范围依据，`unknown` 没有对应层的主张。
-- `questions.json` 是浏览器使用的无损 JSON 表示。对象首项索引对应 `shapes` 中的列名，数组以 null 开头。`batches` 将记录 ID 指向 `stamps` 中的版本与时间。浏览器先核对此文件，重建后再次按原始 `archive.json` 的字节数和 SHA-256 校验。普通关键字搜索不读取问答包。切换版本、数据损坏或撤回时不使用旧缓存。
+- `questions.json` 是 v102–108 浏览器使用的无损 JSON 表示。对象首项索引对应 `shapes` 中的列名，数组以 null 开头。`batches` 将记录 ID 指向 `stamps` 中的版本与时间。浏览器先核对此文件，重建后再次按原始 `archive.json` 的字节数和 SHA-256 校验。普通关键字搜索不读取问答包。切换版本、数据损坏或撤回时不使用旧缓存。
 
-For v102 and later, resolve `projects.json` through the pinned edition manifest. Match the access status and layer on the same cell. Each affirmative cell links to a source ID. An undocumented layer has no claim. Read `repository` and the silicon record independently. The browser verifies both the compact question payload and the reconstructed archive. External clients may keep using the full archive. See the [walkthrough](developer-guide.md) for queries.
+For v102 and later, resolve `projects.json` through the pinned edition manifest. Match the access status and layer on the same cell. Each affirmative cell links to a source ID. An undocumented layer has no claim. Read `repository` and the silicon record independently. In v102–108 the browser verifies both the compact question payload and the reconstructed archive. External clients may keep using the full archive. See the [walkthrough](developer-guide.md) for queries.
+
+## v109 · Design instances and browser answers
+
+- Read `editions/{revision}/designs.json` through the verified manifest. `designs[]` contains one row per stable ID with project and run IDs, entry, source revision, process and process source. A null value remains unknown. `byProject` and `byRun` contain ID arrays pointing to those rows. Join `claims[].event` and `claims[].sources` to the same edition. The date belongs to the event. The design revision denotes a source commit and the edition revision denotes an archive version.
+- From v109, the browser reads one `answers-{lang}.json` on demand. Its manifest entry pins the bytes. Its archive fingerprint and locale bind the projection to the requested snapshot. Verification regenerates all four projections from that snapshot. The full archive and lossless `questions.json` remain available. Reject a changed root, mixed versions or failed integrity checks.
+- v109 起可用 `pnpm dataset designs` 双向反查。按设计 ID 去重，角色与阶段必须出自同一条观察。旧版不提供本索引。查询旧数据需按原版本核对原文，不从名称或同篇报道推断批次。浏览器只读取当前语言的问答包，保留跨语言检索所需字段。

@@ -44,6 +44,14 @@ export const languageNames = { zh: '简体中文', 'zh-tw': '繁體中文', en: 
 
 // Only propagate context. Leave the path of each server-rendered link intact.
 export function updateLanguageLinks(search: string, hash: string) {
+  // A correction belongs to this event alone. Keep even repeated design
+  // parameters invalid across all entry paths without changing breadcrumbs.
+  if (document.querySelector('#correction[data-group="events"]')) {
+    const params=new URLSearchParams(search);
+    params.delete('design');
+    for(const value of new URLSearchParams(location.search).getAll('design'))params.append('design',value);
+    search=params.toString();
+  }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {
     const url = new URL(link.href);
     url.search = search;

@@ -2,6 +2,7 @@
 import type { Language } from '../../../schemas/archive';
 import { tapeoutSummary } from '../../../tools/tapeouts';
 import OpenRuns from './OpenRuns.astro';
+import DesignCompare from './DesignCompare.astro';
 import CompareRuns from './CompareRuns';
 import { shuttles, source } from '../lib/catalog';
 import { href } from '../lib/i18n';
@@ -45,6 +46,7 @@ const fields = [
     </div>
     <a href="#compare" class="interactive outline">{({ zh: '批次对比', 'zh-tw': '批次比較', en: 'Compare runs', ja: 'シャトルを比較' })[lang]} <Icon name="arrow"/></a>
   </header>
+  <DesignCompare {lang}/>
   <OpenRuns {lang} expanded/>
   <div class="run-tabs interactive">
     <button type="button" data-run-status="" aria-pressed="true">{({ zh: '全部批次', 'zh-tw': '全部批次', en: 'All runs', ja: 'シャトル一覧' })[lang]} <b>{rows.length}</b></button>

@@ -1,10 +1,11 @@
 ---
 import type { Language, Project } from '../../../schemas/archive';
+import { isReviewedProject } from '../lib/project-index';
 interface Props { lang: Language; project: Project }
 const { lang, project } = Astro.props;
 const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare', ja: '比較' }[lang];
 ---
-<div class="project-pick interactive" data-pagefind-ignore>
+{isReviewedProject(project) && <div class="project-pick interactive" data-pagefind-ignore>
   <label>
     <input type="checkbox" autocomplete="off" data-compare-project={project.id}
       aria-label={compare+' '+project.name[lang]} aria-controls="project-compare" disabled/>
@@ -13,4 +14,4 @@ const compare = { zh:'对比', 'zh-tw':'比較', en:'Compare', ja: '比較' }[la
   <a href="#project-compare" hidden>
     {({ zh: '查看已选项目', 'zh-tw': '查看已選專案', en: 'View selection', ja: '選択中のプロジェクトを見る' })[lang]} ↑
   </a>
-</div>
+</div>}

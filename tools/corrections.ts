@@ -16,8 +16,13 @@ for await (const value of createInterface({ input: process.stdin, crlfDelay: Inf
   db.check();
   try {
     const c = parseCorrection(JSON.parse(value));
-    const sources = db.evidence(c.id, 'en').map((s) => s.url);
-    console.log(JSON.stringify({ line, id: c.id, status: triage(c, db.revision, sources, seen) }));
+    const evidence = db.evidence(c.id, 'en');
+    const claims = db.events.get(c.id)?.designLinks?.map(link=>({
+      id: link.id, sources: evidence.filter(s=>link.sources.includes(s.id)).map(s=>s.url),
+    }));
+    db.check();
+    const status=triage(c, db.revision, evidence.map(s=>s.url), seen, claims);
+    console.log(JSON.stringify({ line, id: c.id, ...(c.design?{design:c.design}:{}), status }));
   } catch {
     console.log(JSON.stringify({ line, status: 'return-for-revision' }));
   }

@@ -1,0 +1,91 @@
+---
+import type {Language} from '../../../schemas/archive';
+import type {DesignTrail} from '../lib/design-trails';
+import {href} from '../lib/i18n';
+import Icon from './Icon';
+
+interface Props {guide:DesignTrail;lang:Language}
+const {guide,lang}=Astro.props;
+const t=(zh:string,tw:string,en:string,ja:string)=>({zh,'zh-tw':tw,en,ja})[lang];
+const compare=href(lang,'tapeouts')+'?compareDesigns='+guide.ids.join(',')+'#design-compare';
+const mark=(key:string)=>'entry-stop-'+guide.id+'-'+key;
+---
+<section class="study" aria-labelledby={'guide-'+guide.id}>
+  <p class="lead">{guide.lead}</p>
+  <ol>
+    {guide.stops.map((stop,index)=>
+      <li data-chapter={stop.event.id}>
+        <div class="when">
+          <span>{String(index+1).padStart(2,'0')}</span>
+          <time datetime={stop.event.on}>{stop.event.on}</time>
+        </div>
+        <div class="storyline">
+          <h3>{stop.question}</h3>
+          {!stop.designs.length && <p>{stop.event.summary[lang]}</p>}
+          {stop.designs.map(({id,run,project,link})=>
+            <div class="finding" data-guide-design={id}>
+              <div class="entry">
+                <a href={href(lang,'tapeouts/'+run.id)+'#design-'+id}>{run.name}{link.entry?' #'+link.entry:''} ↗</a>
+                <strong>{link.name[lang]}</strong>
+              </div>
+              <p>{link.note[lang]}</p>
+              <a class="design" id={mark(id)} data-stop={guide.id}
+                href={href(lang,'wiki/'+project.id)+'#design-'+id}>
+                {t('查看设计','查看設計','View design','設計を見る')} · {project.name[lang]} ↗
+              </a>
+            </div>
+          )}
+          <div class="guide-links">
+            <a data-stop={guide.id} id={mark(stop.event.id)} href={href(lang,'events/'+stop.event.id)}>
+              {t('事件','事件','Event','出来事')} · {stop.event.title[lang]} ↗
+            </a>
+            {stop.report && <a data-stop={guide.id} id={mark(stop.report.id)} href={href(lang,'news/'+stop.report.id)}>
+              {t('报道','報導','Report','記事')}{stop.source.published?' · '+stop.source.published:''} · {stop.report.title[lang]} ↗
+            </a>}
+            {!stop.designs.length && <a data-stop={guide.id} id={mark(stop.event.id+'-wiki')} href={href(lang,'wiki/'+stop.subject.id)}>
+              {t('百科','百科','Wiki','事典')} · {stop.subject.name[lang]} ↗
+            </a>}
+            {!stop.designs.length && stop.run && <a href={href(lang,'tapeouts/'+stop.run.id)}>
+              {t('批次','批次','Shuttle','シャトル')} · {stop.run.name} ↗
+            </a>}
+          </div>
+        </div>
+        <a class="reference" href={stop.source.url} target="_blank" rel="noopener noreferrer" data-guide-source={stop.source.id}>
+          <small><Icon name="book" size={15}/> {t('原始资料','原始資料','Original source','原典')} · {stop.source.grade}</small>
+          {stop.source.name[lang]} ↗
+        </a>
+      </li>
+    )}
+  </ol>
+  <a class="compare" data-guide-compare href={compare}>
+    {t('对比导读中的设计','比較導讀中的設計','Compare the designs in this guide','このガイドの設計を比較する')}
+    <Icon name="arrow"/>
+  </a>
+</section>
+
+<style>
+  .study { padding:0 0 24px; overflow-wrap:anywhere }
+  .lead { max-width:76ch; margin:6px 0 20px; font-size:16px; line-height:1.7; color:var(--mid) }
+  ol { margin:0 0 20px; padding:0; list-style:none }
+  li { display:grid; grid-template-columns:130px minmax(0,1fr) minmax(185px,24%); gap:26px; align-items:start; padding:24px 0; border-top:1px solid var(--line) }
+  .when { display:grid; gap:10px; font:500 14px var(--mono) }
+  .when span { font-size:25px; color:var(--action) }
+  h3 { font-size:21px; font-weight:750; line-height:1.4; margin:0 0 12px }
+  p { font-size:15px; line-height:1.75; margin:6px 0 }
+  .finding { padding:12px 16px; background:var(--panel); border-radius:6px; margin-bottom:8px }
+  .entry { display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap }
+  .entry a { font:500 14px var(--mono) }
+  a { color:var(--green); font-weight:650; font-size:14px; line-height:1.6; scroll-margin-top:90px }
+  a:hover { text-decoration:underline; text-underline-offset:3px }
+  .guide-links { display:grid; justify-items:start; gap:6px; margin-top:12px }
+  .reference { padding-left:16px; border-left:2px solid var(--line); color:var(--ink) }
+  .reference small { display:flex; align-items:center; gap:8px; color:var(--mid); font-size:13px; margin-bottom:6px }
+  .compare { display:inline-flex; align-items:center; gap:12px; color:white; background:var(--ink); padding:10px 16px; border-radius:6px }
+  @media(max-width:900px) {
+    li { grid-template-columns:1fr; gap:14px; padding:20px 0 }
+    .when { display:flex; align-items:baseline; gap:14px }
+    .when span { font-size:18px }
+    h3 { font-size:19px }
+    .reference { padding-left:12px }
+  }
+</style>

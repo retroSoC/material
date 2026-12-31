@@ -1,3 +1,4 @@
+import {designRoles,designStages} from '../../schemas/archive';
 import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/server';
 import { yearBases } from '../../site/src/lib/event-filter';
@@ -88,6 +89,16 @@ export function createTools(db: Library) {
   tool('trace_evidence', 'Trace current records, dated versions and citations. Only adjacent changes are available.',
     z.strictObject({ ...common, ids:z.array(slug.max(150)).min(1).max(3) }),
     ({ids,lang})=>db.trail(ids,lang));
+  tool('find_designs','Read design instances by project, run, designRevision (full source commit), role and stage. Both role and stage must match one observation.',
+    z.strictObject({...common,...paging,project:slug.optional(),run:slug.optional(),
+      designRevision:z.string().regex(/^[a-f0-9]{40}$/).optional(),role:z.enum(designRoles).optional(),stage:z.enum(designStages).optional()}),
+    ({project,run,designRevision,role,stage,limit,offset})=>{
+      const rows=db.designs({project,run,revision:designRevision,role,stage});
+      return {total:rows.length,items:rows.slice(offset,offset+limit)};
+    });
+  tool('compare_designs','Compare two or three distinct design IDs. Report each observation with its own scope, evidence and event date.',
+    z.strictObject({...common,ids:z.array(slug.max(150)).min(2).max(3)}),
+    ({ids})=>({items:db.designs({ids})}));
   tool('find_projects','Filter reviewed projects on a single layer and status. A missing claim is unknown, not closed. Use edition 102 or later.',
     z.strictObject({...common,...paging, purpose:z.enum(purposes).optional(),roles:filters.roles,
       layer:z.enum([...layers,'unknown']).optional(),

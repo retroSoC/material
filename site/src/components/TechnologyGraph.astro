@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import Trace from './Trace';
-import { evidence, project } from '../lib/catalog';
+import { designs, evidence, project } from '../lib/catalog';
 import { href } from '../lib/i18n';
 const { lang } = Astro.props as { lang:Language };
 const labels = {
@@ -64,6 +64,9 @@ const keys = cases.map(({event},i) => cases.findIndex(c=>c.event.id===event.id)=
       <a data-context class="context" href={href(lang,'events/'+e.id)}>{e.title[lang]} ↗</a>
       <p>{e.summary[lang]}</p>
       {e.shuttle && runs.has(e.shuttle) && <a data-context class="context" href={href(lang,'tapeouts/'+e.shuttle)}>{runs.get(e.shuttle)!.run.name} ↗</a>}
+      {designs.forEvent(e.id).map(item=><a data-context class="context" href={href(lang,'events/'+e.id)+'#design-'+item.id}>
+        {({zh:'事件所列设计','zh-tw':'事件所列設計',en:'Design in this event',ja:'この出来事に関連する設計'})[lang]} · {item.run.name}{item.entry?' #'+item.entry:''} ↗
+      </a>)}
       <div class="case-sources">
         {Array.from(new Map(edges.flatMap(link=>link.citations.map(c=>[c.id,c] as const))).values()).map(c=>
           <a href={c.url} target="_blank" rel="noopener noreferrer"><small>{({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Source', ja: '出典' })[lang]} / {c.grade}</small>{c.name[lang]} ↗</a>)}

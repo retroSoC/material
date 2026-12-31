@@ -1,3 +1,6 @@
+import {designDirectory} from '../../site/src/lib/design-records';
+import {answerPacket} from '../../site/src/lib/question-snapshot';
+import {languages as locales} from '../../schemas/archive';
 import {projectRows} from '../../site/src/lib/project-index';
 import {unpackQuestions} from '../../site/src/lib/question-snapshot';
 import { locationRows } from '../../site/src/lib/places';
@@ -160,6 +163,27 @@ export function openDataset(api: string, expected: number) {
     return Object.hasOwn(manifest.files,path)
       ? readSubjects(snapshot(),revision,checked(path,manifest.files[path])) : undefined;
   }
+  function designs(){
+    if(revision<109)return undefined;
+    const path=prefix+'designs.json';
+    const expected=designDirectory(snapshot());
+    if(digest(checked(path,manifest.files[path]))!==digest({schemaVersion,revision,...expected}))
+      throw Error('Inconsistent design evidence');
+    return expected;
+  }
+  function verifyAnswers(){
+    snapshot();
+    // Preserve the signed order of the source columns when reconstructing the packet.
+    const pathToArchive=prefix+'archive.json';
+    const data=read(pathToArchive,manifest.files[pathToArchive]) as z.infer<typeof archive>;
+    for(const lang of locales){
+      const path=prefix+'answers-'+lang+'.json';
+      const originalHash=manifest.files[prefix+'archive.json'].sha256;
+      const file=checked(path,manifest.files[path]);
+      if(digest(file)!==digest({schemaVersion,revision,lang,archive:originalHash,...answerPacket(data,lang)}))
+        throw Error('Inconsistent answer packet');
+    }
+  }
   function projectIndex() {
     if(revision<102)return undefined;
     const path=prefix+'projects.json';
@@ -184,5 +208,5 @@ export function openDataset(api: string, expected: number) {
     if(digest(value)!==digest({schemaVersion,revision,events:expected})) throw Error('Invalid location index');
     return expected;
   }
-  return { languages, manifest, get, events, locations, projectIndex, questions, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
+  return { languages, manifest, get, events, locations, designs, verifyAnswers, projectIndex, questions, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

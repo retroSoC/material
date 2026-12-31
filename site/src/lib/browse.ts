@@ -56,7 +56,7 @@ export function listParams(raw: URLSearchParams) {
       continue;
     }
     if (name==='trail') {
-      if (value && ['origins','community','china'].includes(value)) clean.set(name,value);
+      if (value && ['origins','community','china','tt-designs','ecos-designs'].includes(value)) clean.set(name,value);
       continue;
     }
     if (name==='yearBasis') {

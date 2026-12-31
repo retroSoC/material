@@ -21,6 +21,9 @@ const examples=[
   {available:publicRevision>=102 && archive.entities.some(e=>e.disclosure?.layers.some(l=>l.layer==='rtl' && l.access==='partial')),
     title:({ zh: '项目证据', 'zh-tw': '專案證據', en: 'Project evidence', ja: 'RTLの公開範囲' })[lang],
     zh:'哪些项目只有部分 RTL 开放？','zh-tw':'哪些專案只有部分 RTL 開放？',en:'Which projects have partially open RTL?', ja: 'RTLの一部だけを公開しているプロジェクトは？'},
+  {available:publicRevision>=109 && archive.events.some(e=>e.designLinks?.some(l=>l.project==='tinyqv')),
+    title:({zh:'设计与批次','zh-tw':'設計與批次',en:'Designs and runs',ja:'設計とシャトル'})[lang],
+    zh:'TinyQV 参加了哪个流片批次？','zh-tw':'TinyQV 參加了哪個投片批次？',en:'Which run included TinyQV?',ja:'TinyQV はどのシャトルに収録されましたか？'},
 ].filter(e=>e.available);
 ---
 <section id="ask-view" hidden data-query-revision={publicRevision} aria-label={({ zh: '向档案提问', 'zh-tw': '向檔案提問', en: 'Ask the archive', ja: 'アーカイブに質問' })[lang]}>

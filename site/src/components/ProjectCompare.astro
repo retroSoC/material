@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { layers } from '../../../schemas/archive';
-import { archive, project, source } from '../lib/catalog';
+import { archive, designs, project, source } from '../lib/catalog';
 import { href, layerNames, stageNames } from '../lib/i18n';
 import { accessOptions, purposeNames } from '../lib/project-facts';
 import { projectRows } from '../lib/project-index';
@@ -20,6 +20,7 @@ const fields = [
   ['scope',tr('证据范围','證據範圍','Evidence scope', '資料で確認できる範囲')],
   ...layers.map(layer=>[layer,layerNames[layer][lang]]),
   ['silicon',tr('硅验证进展','晶片驗證進展','Silicon stage', 'チップの検証状況')],
+  ['instances',tr('设计与批次证据','設計與批次證據','Design evidence','設計とシャトルの記録')],
   ['runs',tr('关联批次','關聯批次','Linked runs', '関連シャトル')],
 ];
 const unknown = accessOptions.unknown[lang];
@@ -73,6 +74,7 @@ const missingVersion = tr('版本未说明','版本未說明','Version not docum
   </div>
   {rows.map(row=>{
     const name=row.name[lang];
+    const entries=designs.forProject(row.id);
     const page=href(lang,'wiki/'+row.id);
     const repo=project(row.id).disclosure?.repository;
     const links=[...new Set(row.runs.map(r=>r.id))];
@@ -116,6 +118,11 @@ const missingVersion = tr('版本未说明','版本未說明','Version not docum
             {source(row.silicon.source).grade} · {source(row.silicon.source).name[lang]} ↗
           </a>
         </> : unknown}
+      </div>
+      <div data-piece="instances">
+        {entries.length===0 && <span>{unknown}</span>}
+        {entries.map(item=><a data-compare-context href={page+'#design-'+item.id}>{item.run.name}{item.entry?' #'+item.entry:''} · {item.claims[0].link.name[lang]} ↗</a>)}
+        {entries.length>0 && <a href={href(lang,'tapeouts')+'?designProject='+row.id+'#design-compare'}>{tr('筛选设计','篩選設計','Browse designs','設計を絞り込む')} ↗</a>}
       </div>
       <div data-piece="runs">
         {!links.length && <span>{tr('主体事件未关联批次','以此專案為主體的事件未關聯批次','No runs linked by events with this project as the main subject', 'このプロジェクトを主題とする出来事には、関連するシャトルの記録がありません。')}</span>}

@@ -1,6 +1,8 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import { archive, featured, source } from '../lib/catalog';
+import { designTrails } from '../lib/design-trails';
+import DesignTrail from './DesignTrail.astro';
 import { trails } from '../lib/trails';
 import cover from '../assets/chip-768.webp?url';
 import Icon from './Icon';
@@ -12,9 +14,10 @@ const paths=trails(archive.events,lang).map(path=>({
   chapters:path.stops.filter((stop,i,all)=>all.findIndex(e=>e.on.slice(0,4)===stop.on.slice(0,4))===i),
   project:featured.find(item=>path.stops.some(e=>e.entity===item.id)),
 }));
+const studies=designTrails(archive,lang);
 const number=(value:number)=>String(value).padStart(2,'0');
 ---
-{paths.length>0&&<div class="paths">
+{(paths.length>0||studies.length>0)&&<div class="paths">
   <h2><span>{({ zh: '时间线', 'zh-tw': '時間軸', en: 'Timeline', ja: '年表' })[lang]}　/　</span>{({ zh: '历史导读', 'zh-tw': '歷史導讀', en: 'History guides', ja: '歴史ガイド' })[lang]}</h2>
   {paths.map(path=><details data-trail={path.id}>
     <summary id={'guide-'+path.id} data-close={({ zh: '全部导读', 'zh-tw': '全部導讀', en: 'All guides', ja: 'ガイド一覧' })[lang]}>{path.title}</summary>
@@ -56,6 +59,10 @@ const number=(value:number)=>String(value).padStart(2,'0');
     </div>
     {path.id==='origins'&&paths.some(p=>p.id==='china')&&
       <a class="next-guide" href={href(lang,'timeline')+'?trail=china#guide-china'}>{({ zh: '继续阅读国内路径', 'zh-tw': '繼續閱讀國內路徑', en: 'Explore chip design in China', ja: '中国の取り組みを読む' })[lang]} →</a>}
+  </details>)}
+  {studies.map(guide=><details data-trail={guide.id}>
+    <summary id={'guide-'+guide.id} data-close={({zh:'全部导读','zh-tw':'全部導讀',en:'All guides',ja:'ガイド一覧'})[lang]}>{guide.title}</summary>
+    <DesignTrail {guide} {lang}/>
   </details>)}
 </div>}
 <style>

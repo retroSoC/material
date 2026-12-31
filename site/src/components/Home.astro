@@ -5,6 +5,7 @@ import { publicRevision } from '../lib/edition';
 import { designTrails } from '../lib/design-trails';
 import { trails } from '../lib/trails';
 import { href } from '../lib/i18n';
+import NewsRoundup from './NewsRoundup.astro';
 import Section from './Section.astro';
 import Feature from './Feature';
 import OpenRuns from './OpenRuns.astro';
@@ -63,6 +64,7 @@ const highlights=['project','organization','person','technology'].flatMap(kind=>
     <OpenRuns {lang}/>
   </Section>
 </div>
+<NewsRoundup {lang}/>
 {insights.length>0 && <a class="insight-launch" href={href(lang,'insights')}>
   <b>{({ zh: '专题精选', 'zh-tw': '專題精選', en: 'Insights', ja: '特集' })[lang]}</b>
   <span>{insights[0].title[lang]}</span>

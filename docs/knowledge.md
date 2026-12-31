@@ -161,3 +161,7 @@ The optional progress field `sample` narrows a stage to a named sample. Keep the
 Use a verified local snapshot at v109 or later. `Design ysyx-8-c2`, `designs project=kianv run=tt06 stage=tested`, `TTGF0p2 #039 revision` and `Compare designs ysyx-8-c2,ysyx-8-c3` work in the question panel. The question filter for a source commit is `revision=<full SHA>`. The MCP filter is `designRevision`. Responses provide matching design IDs and observations. At most five designs receive expanded citations in a single answer.
 
 [四语示例](developer-guide.md)中可查看具体用法。问答只按已审的项目或设计实例定位。投稿意向、名录收录、提交、制造、样片接收和测试分别陈述。不可从样品推断批量交付，也不可把收录提交当成整片测试证明。
+
+## v116 · Reading across reports
+
+Use `news_window`, `compare_reports` and `list_insights` on a verified edition. See [four-language prompts and command examples](phase12-services.md). One report can link to several events. A second report need not be an independent source.

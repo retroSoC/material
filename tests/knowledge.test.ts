@@ -101,7 +101,7 @@ test('real stdio client: pinned, read-only, paged, filtered and fails closed on 
     await client.connect(transport);
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
-      'ask', 'compare_designs', 'compare_editions', 'compare_projects', 'compare_tapeouts', 'find_cases', 'find_designs', 'find_kits', 'find_projects', 'get_evidence', 'get_record', 'list_events', 'search', 'trace_evidence',
+      'ask', 'compare_designs', 'compare_editions', 'compare_projects', 'compare_reports', 'compare_tapeouts', 'find_cases', 'find_designs', 'find_kits', 'find_projects', 'get_evidence', 'get_record', 'list_events', 'list_insights', 'news_window', 'search', 'trace_evidence',
     ]);
     expect(tools.every((t) => t.annotations?.readOnlyHint && !t.annotations.openWorldHint)).toBe(true);
     async function call(name: string, args: Record<string, unknown>) {
@@ -113,6 +113,9 @@ test('real stdio client: pinned, read-only, paged, filtered and fails closed on 
       const r = await client.callTool({ name, arguments: args }).catch(() => ({ isError: true }));
       expect(r.isError, JSON.stringify(args)).toBe(true);
     }
+    await rejects('news_window',{period:'day',until:'2022-09-04'});
+    await rejects('list_insights',{});
+    await rejects('compare_reports',{event:'tt01-closes'});
     const event = { id: 'tt01-opens' };
     expect(await call('get_record', event)).toMatchObject({ revision: 64, record: { on: '2022-08-17' } });
     expect(await call('get_evidence', event)).toMatchObject({ evidence: [{ id: 'tt01-report' }, { id: 'shuttle-list' }] });

@@ -195,3 +195,9 @@ pnpm knowledge ask ja 'TT06 に収録された設計は何ですか？'
 ```
 
 [验收与两条导读 · Acceptance and reading guides](phase11-acceptance.md)
+
+## 四语新闻回顾与 Blit · News reviews and Blit
+
+参阅[任务 112–114 使用指南](phase12-services.md)，核对精选订阅、手动选题、按期查询与逐篇纠错。
+
+See the [news services walkthrough](phase12-services.md) for the separate insight feeds, local editorial export, windowed queries and corrections.

@@ -24,6 +24,12 @@ const examples=[
   {available:publicRevision>=109 && archive.events.some(e=>e.designLinks?.some(l=>l.project==='tinyqv')),
     title:({zh:'设计与批次','zh-tw':'設計與批次',en:'Designs and runs',ja:'設計とシャトル'})[lang],
     zh:'TinyQV 参加了哪个流片批次？','zh-tw':'TinyQV 參加了哪個投片批次？',en:'Which run included TinyQV?',ja:'TinyQV はどのシャトルに収録されましたか？'},
+  {available:publicRevision>=116&&archive.news.length>0,
+    title:({zh:'七日回顾','zh-tw':'七日回顧',en:'News review',ja:'7日間の振り返り'})[lang],
+    zh:'最近七天有哪些报道？','zh-tw':'最近七天有哪些報導？',en:'Latest 7 days of news',ja:'最新記事までの7日間のニュース'},
+  {available:publicRevision>=116&&archive.news.filter(n=>n.events.includes('librelane-announcement')).length>1,
+    title:({zh:'对读报道','zh-tw':'比對報導',en:'Source comparison',ja:'記事比較'})[lang],
+    zh:'对读报道 librelane-announcement','zh-tw':'比對報導 librelane-announcement',en:'Compare reports librelane-announcement',ja:'記事比較 librelane-announcement'},
 ].filter(e=>e.available);
 ---
 <section id="ask-view" hidden data-query-revision={publicRevision} aria-label={({ zh: '向档案提问', 'zh-tw': '向檔案提問', en: 'Ask the archive', ja: 'アーカイブに質問' })[lang]}>

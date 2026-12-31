@@ -21,8 +21,9 @@ for await (const value of createInterface({ input: process.stdin, crlfDelay: Inf
       id: link.id, sources: evidence.filter(s=>link.sources.includes(s.id)).map(s=>s.url),
     }));
     db.check();
-    const status=triage(c, db.revision, evidence.map(s=>s.url), seen, claims);
-    console.log(JSON.stringify({ line, id: c.id, ...(c.design?{design:c.design}:{}), status }));
+    const eventIds=db.data.news.find(n=>n.id===c.id)?.events;
+    const status=triage(c, db.revision, evidence.map(s=>s.url), seen, claims,eventIds);
+    console.log(JSON.stringify({ line, id: c.id, ...(c.design?{design:c.design}:{}), ...(c.reportEvent?{reportEvent:c.reportEvent}:{}), status }));
   } catch {
     console.log(JSON.stringify({ line, status: 'return-for-revision' }));
   }

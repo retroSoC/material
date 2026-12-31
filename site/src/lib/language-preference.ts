@@ -46,10 +46,12 @@ export const languageNames = { zh: '简体中文', 'zh-tw': '繁體中文', en: 
 export function updateLanguageLinks(search: string, hash: string) {
   // A correction belongs to this event alone. Keep even repeated design
   // parameters invalid across all entry paths without changing breadcrumbs.
-  if (document.querySelector('#correction[data-group="events"]')) {
+  if (document.querySelector('#correction[data-group="events"],#correction[data-group="news"]')) {
     const params=new URLSearchParams(search);
-    params.delete('design');
-    for(const value of new URLSearchParams(location.search).getAll('design'))params.append('design',value);
+    for(const key of ['design','reportEvent']){
+      params.delete(key);
+      for(const value of new URLSearchParams(location.search).getAll(key))params.append(key,value);
+    }
     search=params.toString();
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {

@@ -3,6 +3,7 @@ import type { Language } from '../../../schemas/archive';
 import { archive, source } from '../lib/catalog';
 import { published, publicRevision } from '../lib/edition';
 const { lang, id, group, refs, title } = Astro.props as { lang:Language; id:string; group:string; refs:string[]; title:string };
+const report=group==='news'?archive.news.find(n=>n.id===id):undefined;
 const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:undefined;
 ---
 <details id="correction" data-pagefind-ignore data-id={id} data-group={group} data-edition={publicRevision}>
@@ -14,6 +15,12 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
   <small class="correction-id">{id} · {published ? 'v' + publicRevision : ({ zh: '预览', 'zh-tw': '預覽', en: 'Preview', ja: 'プレビュー' })[lang]}</small>
   <h3>{title}</h3>
   <form>
+    {report && <label class="interactive">{({zh:'报道中的事件','zh-tw':'報導中的事件',en:'Event in this report',ja:'記事内の出来事'})[lang]}
+      <select id="correct-report-event">
+        <option value="">{({zh:'整篇报道','zh-tw':'整篇報導',en:'Whole report',ja:'記事全体'})[lang]}</option>
+        {report.events.map(key=><option value={key}>{archive.events.find(e=>e.id===key)!.title[lang]}</option>)}
+      </select>
+    </label>}
     {designs && <label class="interactive">{({zh:'更正范围','zh-tw':'更正範圍',en:'Correction scope',ja:'訂正の対象'})[lang]}
       <select id="correct-design">
         <option value="">{({zh:'整个事件','zh-tw':'整個事件',en:'Whole event',ja:'出来事全体'})[lang]}</option>
@@ -70,6 +77,7 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
   const reset = () => { ++request; result.hidden = true; text.value = ''; status.textContent = ''; };
   const selector = form.querySelector<HTMLSelectElement>('#correct-source')!;
   const design = form.querySelector<HTMLSelectElement>('#correct-design');
+  const reportEvent=form.querySelector<HTMLSelectElement>('#correct-report-event');
   const choices = [...selector.options];
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const originalLink = form.querySelector<HTMLAnchorElement>('#correct-original')!;
@@ -78,7 +86,10 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
     reset();
     const ids=new URLSearchParams(location.search).getAll('design');
     const selected=ids.length===1 && ids[0] ? [...design?.options??[]].find(o=>o.value===ids[0]):undefined;
-    const invalid=ids.length>0 && !selected;
+    const eventIds=new URLSearchParams(location.search).getAll('reportEvent');
+    const edge=eventIds.length===1 && eventIds[0] ? [...reportEvent?.options??[]].find(o=>o.value===eventIds[0]):undefined;
+    const invalid=(ids.length>0 && !selected)||(eventIds.length>0 && !edge);
+    if(reportEvent)reportEvent.selectedIndex=invalid?-1:edge?.index??0;
     if(design)design.selectedIndex=invalid?-1:selected?.index??0;
     const allowed=selected?.dataset.sources?.split(',');
     const options=invalid?[]:allowed?allowed.flatMap(ref=>choices.filter(o=>o.dataset.ref===ref)):choices;
@@ -86,15 +97,25 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
     const disabled=options.length===0;
     selector.disabled=submit.disabled=originalLink.hidden=disabled;
     if(disabled){
-      status.textContent=({zh:'本事件没有这项设计记录，请核对链接。','zh-tw':'這個事件沒有此設計紀錄，請核對連結。',en:'No such design in this event. Check the link.',ja:'この出来事に該当する設計はありません。リンクをご確認ください。'})[lang];
+      status.textContent=eventIds.length?({zh:'此报道没有该事件，请重新选择。','zh-tw':'此報導沒有該事件，請重新選擇。',en:'Invalid event for this report. Choose a scope.',ja:'この記事の対象を選び直してください。'})[lang]:({zh:'本事件没有这项设计记录，请核对链接。','zh-tw':'這個事件沒有此設計紀錄，請核對連結。',en:'No such design in this event. Check the link.',ja:'この出来事に該当する設計はありません。リンクをご確認ください。'})[lang];
       originalLink.removeAttribute('href');
     }else{
       selector.selectedIndex=0;
       syncSource();
     }
   }
+  reportEvent?.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete('design');
+    if(reportEvent.value)url.searchParams.set('reportEvent',reportEvent.value);
+    else url.searchParams.delete('reportEvent');
+    history.replaceState(null,'',url);
+    setScope();
+    window.dispatchEvent(new Event('archivechange'));
+  });
   design?.addEventListener('change',()=>{
     const url=new URL(location.href);
+    url.searchParams.delete('reportEvent');
     if(design.value)url.searchParams.set('design',design.value);
     else url.searchParams.delete('design');
     history.replaceState(null,'',url);
@@ -140,7 +161,7 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
     const preview = revision === 0;
     let valid = false;
     try {
-      const draft = parseCorrection({ id, ...(design?.value?{design:design.value}:{}), revision: preview ? 1 : revision, source: source.value,
+      const draft = parseCorrection({ id, ...(design?.value?{design:design.value}:{}), ...(reportEvent?.value?{reportEvent:reportEvent.value}:{}), revision: preview ? 1 : revision, source: source.value,
         suggestion: form.querySelector('textarea')!.value, evidence: form.querySelector('input')!.value });
       valid = true;
       if (preview) {
@@ -166,6 +187,7 @@ const designs=group==='events'?archive.events.find(e=>e.id===id)?.designLinks:un
             item.revision !== live.revision || original.revision !== live.revision || item.record.id !== id ||
             item.group !== box.dataset.group || original.record.url !== draft.source ||
             !item.sourceIds.includes(original.record.id) ||
+            (draft.reportEvent && (item.group!=='news'||item.record.source!==ref||!item.record.events.includes(draft.reportEvent))) ||
             (draft.design && (item.group!=='events'||!item.record.designLinks?.some(
               (d:{id:string;sources:string[]})=>d.id===draft.design && d.sources.includes(original.record.id)))))
           throw new Error();

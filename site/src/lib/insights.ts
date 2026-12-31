@@ -23,6 +23,8 @@ const issue = z
     // A source-date edition can feature a current account of an older event.
     // All selected reports must be dated within this issue's window.
     selection: pair.optional(),
+    // The signed edition that introduced or last edited this feed item.
+    feedRevision: z.int().min(116).optional(),
     until: z.iso.date(),
     title: pair,
     intro: pair,

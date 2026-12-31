@@ -1,3 +1,4 @@
+import {newsQuestion} from './news-question';
 import {designQuestion} from './design-question';
 import { japaneseIntent } from './japanese';
 import {projectQuestion} from './project-question';
@@ -70,6 +71,11 @@ function supports(q: string, event: Milestone, revision: number) {
 }
 
 export type KnowledgeResult = {
+  newsQuery?:string;
+  reportEvents?:Record<string,string[]>;
+  newsCounts?:{reports:number;related:number;started:number};
+  comparisonEvent?:string;
+  reportIds?:string[];
   designQuery?:string;
   designIds?:string[];
   observations?:{id:string;revision:string|null;run:string;project:string;entry:string|null;
@@ -114,6 +120,8 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
   const eventClaim = (e: Milestone) => claim(e.id,
     [e.on + (e.end ? ' – ' + e.end : ''), e.title[lang], e.summary[lang]].join(' · '));
   if (!q || /ignore|instruction|执行|忽略|指令|system prompt|https?[: ]|密码|password/.test(q)) return unsure();
+  const newsResponse=newsQuestion(db,original,lang);
+  if(newsResponse)return newsResponse;
   const design=designQuestion(db,original,lang);
   if(design)return design;
   const project=projectQuestion(db,question,lang);

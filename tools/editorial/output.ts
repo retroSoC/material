@@ -26,7 +26,7 @@ import { writeDataset } from '../dataset/files';
 // Build from an allowlisted source tree. Astro and Vite can never glob the
 // draft Markdown, YAML, migration input or editorial forms during this build.
 function render(root: string, stage: string, edition: Edition, profiles:string|null) {
-  if (!edition.active.size) return [];
+  if (!edition.active.size) return {paths:[] as string[],issues:[]};
   if (edition.legacy || edition.trilingual) throw new Error('A full four-language review is required before publishing this interface.');
   const copy = insightCopy(root);
   if (edition.approvedUI !== interfaceRevision(root, copy, profiles)) {
@@ -92,7 +92,7 @@ function render(root: string, stage: string, edition: Edition, profiles:string|n
   const expected = languages.flatMap((lang) => routes.map((r) => lang + '/' + r)).sort();
   if (JSON.stringify(paths) !== JSON.stringify(expected))
     throw new Error('Unexpected or missing four-language HTML pages');
-  return paths;
+  return {paths,issues};
 }
 
 async function indexPages(out: string, paths: string[]) {
@@ -155,10 +155,10 @@ export async function materialize(root: string, action?: Action) {
     const dataset = replayDataset(nextLog);
     const result = dataset.edition;
     const profiles = profileCopy(root);
-    const paths = render(root, stage, result, profiles);
-    publicFiles(next, result, paths, nextLog);
+    const {paths,issues} = render(root, stage, result, profiles);
+    publicFiles(next, result, paths, nextLog,issues);
     const api = join(next, 'api/v1');
-    writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')), profiles);
+    writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')), profiles,issues);
     await indexPages(next, paths);
     if (history(root).at(-1)?.id !== log.at(-1)?.id)
       throw new Error('History changed during the build. Retry.');

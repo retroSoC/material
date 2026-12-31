@@ -1,4 +1,5 @@
 - id: from-pdk-to-silicon
+  feedRevision: 116
   period: month
   until: 2026-09-30
   title:
@@ -87,6 +88,7 @@
         en: "On September 22, ECOS reported board-level test results for its first 55 nm run. The team had packaged chips by mid-July. Tests revealed problems with UART1 and I²C on C2 and C3. A successful power-up does not mean every interface passed its tests."
   pin: 3565aaf66c74dff8c2500659f19833f4bc136275194cdfb711682f4f719a4e4c
 - id: verification-week
+  feedRevision: 116
   period: week
   until: 2026-12-21
   title:
@@ -143,6 +145,7 @@
         en: "The authors evaluated seven designs at two process nodes, 45 nm and 7 nm. That makes fourteen test cases, not fourteen independent designs."
   pin: be75986711f4d5ea00514b39f73f76b6e1dbee0bb20f41a2bc7db628e485e7a4
 - id: learning-in-2025
+  feedRevision: 116
   period: year
   until: 2025-12-31
   title:
@@ -198,6 +201,7 @@
         en: Tampere University described how its Chip Implementation course fits into Edu4Chip. Students build on their previous system design coursework by implementing their own designs.
   pin: 5f8b7bd7caeb8d31f4d85819f4a40d89c685f7aead3bf979a3d5f2312523b8e1
 - id: layout-after-checks
+  feedRevision: 116
   period: day
   until: 2026-12-22
   title:
@@ -247,6 +251,7 @@
         ja: BeyondDRC は30回路を評価した。基本検証に合格したエージェント作成のレイアウトのうち、94.5%が少なくとも一つのストレス試験で人手による参照設計を下回った。分母は基本検証の合格例に限られる。
   pin: "51bdd75e2361d25fdab8abeea23b8103041a5db7707c0bad6159b5479e0e86aa"
 - id: adc-evidence-week
+  feedRevision: 116
   period: week
   until: 2026-12-24
   title:
@@ -298,6 +303,7 @@
         ja: 設計者は12ビット逐次比較型 ADC の目標値を示し、MG ツールの利用に触れた。リポジトリからレイアウト生成法は分かるが、このチップのテープアウト日や実測速度は確認できない。
   pin: "4eaed9f0b4fb37ed2a62dae68c79ea68120993b6a96557740cccb73795457667"
 - id: open-flows-july
+  feedRevision: 116
   period: month
   until: 2025-07-31
   title:

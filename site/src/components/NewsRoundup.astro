@@ -1,0 +1,51 @@
+---
+import type {Language} from '../../../schemas/archive';
+import {archive,insights,reports,source} from '../lib/catalog';
+import {href} from '../lib/i18n';
+import {followUps,newsWindow,reportIndex} from '../lib/report-index';
+import {isDay} from '../lib/news-window';
+
+const {lang}=Astro.props as {lang:Language};
+const t=(zh:string,tw:string,en:string,ja:string)=>({zh,'zh-tw':tw,en,ja})[lang];
+const index=reportIndex(archive);
+const latest=reports.map(n=>source(n.source).published).find(d=>d&&isDay(d));
+const week=latest && newsWindow(index,'week',latest);
+const updates=followUps(index).slice(0,2);
+const selected=insights.filter(i=>i.selection).sort((a,b)=>b.until.localeCompare(a.until));
+---
+{(week||updates.length>0||selected.length>0)&&<section class="roundup" aria-label={t('新闻回顾','新聞回顧','News review','ニュースの振り返り')}>
+  {week&&<div>
+    <h2>{t('七日回顾','七日回顧','Seven-day review','7日間の振り返り')}</h2>
+    <a data-week-link href={href(lang,'news')+'?period=week&until='+week.until}>
+      <span>{week.since} – {week.until}</span>
+      <strong>{t(week.counts.reports+' 篇报道 · '+week.counts.related+' 个关联事件',week.counts.reports+' 篇報導 · '+week.counts.related+' 個關聯事件',
+        'Reports: '+week.counts.reports+' · Linked events: '+week.counts.related,'記事 '+week.counts.reports+' 件 · 関連する出来事 '+week.counts.related+' 件')} ↗</strong>
+    </a>
+    <small>{t('统计截至最近一篇有明确发布日期的原文。','統計截至最近一篇有確切發布日期的原文。','Through the latest original with a known publication day.','公開日が明確な最新記事までを集計。')}</small>
+  </div>}
+  {selected.length>0&&<div>
+    <h2>{t('编辑精选','編輯精選','Editor’s picks','編集部のおすすめ')}</h2>
+    {selected.map(i=><a data-pick={i.id} href={href(lang,'insights/'+i.id)}>
+      <span>{i.until}</span>{i.title[lang]} ↗
+    </a>)}
+    <a class="feed-link" href={href(lang,'resources')+'#insight-feeds'}>{t('订阅精选','訂閱精選','Subscribe to selections','特集を購読')} →</a>
+  </div>}
+  {updates.length>0&&<div>
+    <h2>{t('同一事件的后续报道','同一事件的後續報導','Follow-up reports','同じ出来事の続報')}</h2>
+    {updates.map(u=><a data-update={u.event} href={href(lang,'events/'+u.event)+'#reports-'+u.event}>
+      <span>{u.since} → {u.published}</span>{reports.find(n=>n.id===u.report)!.title[lang]} ↗
+    </a>)}
+    <small>{t('日期取自两篇原文，不表示站内修订时间。','日期取自兩篇原文，並非站內修訂時間。','Dates refer to the two originals.','日付はそれぞれの記事の公開日。')}</small>
+  </div>}
+</section>}
+<style>
+  .roundup {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px;margin-block:32px}
+  .roundup div {border-top:1px solid var(--ink);padding-top:14px;min-width:0}
+  h2 {font-size:19px;line-height:1.35}
+  a {display:block;margin-top:12px;font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+  a:hover,.feed-link {color:var(--action)}
+  a:hover {text-decoration:underline;text-underline-offset:3px}
+  span {display:block;font:500 13px/1.7 var(--mono);color:var(--mid)}
+  strong {display:block;margin-block:8px;font-size:21px;color:var(--action)}
+  small {display:block;margin-top:12px;color:var(--mid);font-size:13px}
+</style>

@@ -112,3 +112,21 @@ test('shared cutoff retains subject, topic, region and grouped count across a la
   await expect(page.locator('[data-coverage]')).toHaveCount(1);
   await expect(page.locator('[data-coverage=tt01-closes]')).toBeVisible();
 });
+
+test('clearing a date retains search by event title and clearing a year restores all dates',async({page})=>{
+  const all=page.locator('[data-news-period=""]');
+  await page.goto('en/news/?q=closes&period=day&until=2022-09-04');
+  const tt01=page.locator('#entry-tt01-on-mpw7');
+  await expect(tt01).toBeVisible();
+  await all.click();
+  await expect(tt01).toBeVisible();
+  expect(query(page).toString()).toBe('q=closes');
+  await page.goto('en/news/?year=2024');
+  await expect(all).toHaveAttribute('aria-pressed','false');
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed','true');
+  expect(query(page).has('year')).toBe(false);
+  await expect(rows(page)).toHaveCount(198);
+  await page.locator('[data-latest-week]').click();
+  await expect(page.locator('#entry-omitted-yanqihu-silicon')).toContainText('Undated · ');
+});

@@ -302,7 +302,7 @@ if (view && form) {
         total+(lang === 'zh-tw' ? ' 筆事件 · ' : ' 条事件 · ')+marked+(lang === 'zh-tw' ? ' 個里程碑' : ' 个里程碑'):total+' events · '+marked+' milestones';
     }
     const oldest = params.get('order') === 'oldest';
-    const selection=params.has('period')?coverage?.select(params):undefined;
+    const selection=coverage?.select(params);
     archiveWindow?.render(params,selection);
     let count = 0;
     for (const { node, meta } of entries) {

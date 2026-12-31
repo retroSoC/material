@@ -32,7 +32,7 @@ export function setupNewsWindow(form:HTMLFormElement,lang:Language,change:()=>vo
   }
   for(const button of periods)button.onclick=()=>{
     const period=button.dataset.newsPeriod as NewsPeriod|'';
-    if(!period){range=null;change();return}
+    if(!period){year.value='';range=null;change();return}
     choose(period,range?range.until:(eventBasis.checked?eventLatest:latest));
   };
   if(jump)jump.onclick=()=>{
@@ -50,7 +50,7 @@ export function setupNewsWindow(form:HTMLFormElement,lang:Language,change:()=>vo
     get('.window-info').hidden=!active;
     controls.hidden=!active;
     for(const button of periods)button.setAttribute('aria-pressed',String(
-      button.dataset.newsPeriod===(active?unit:'')));
+      !year.value && button.dataset.newsPeriod===(active?unit:'')));
     const span=get('[data-span]'),tally=get('[data-tally]'),all=get('[data-start-count]');
     const note=get('[data-window-note]'),extra=get<HTMLDetailsElement>('[data-omitted]');
     const list=get('ul');
@@ -97,7 +97,7 @@ export function setupNewsWindow(form:HTMLFormElement,lang:Language,change:()=>vo
         'Unknown or imprecise dates excluded','日付を特定できず集計対象外')+' · '+omitted.length;
       for(const item of omitted){
         const li=document.createElement('li'),a=document.createElement('a');
-        a.textContent=(item.date??t('未注明日期','未註明日期','Undated','日付不明'))+' · '+item.title;
+        a.textContent=(item.date||t('未注明日期','未註明日期','Undated','日付不明'))+' · '+item.title;
         a.href=href(lang,(item.event?'events/':'news/')+item.id);
         a.className='window-source';
         a.id='entry-omitted-'+item.id;

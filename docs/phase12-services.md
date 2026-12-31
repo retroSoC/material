@@ -46,7 +46,7 @@ pnpm --silent dataset news-index
 '{"lang":"ja","period":"month"}' | pnpm --silent knowledge list_insights -
 ```
 
-`news_window` 的 basis 可为 published 或 event，默认按原文日。报道去重、关联事件和全库同期开始事件分别计数。按事件日查询多事件报道时只显示命中事件的起始日、标题及相应出处。例如 `Reports day 2026-11-24 event` 只列里斯本，11 月 26 日才列波尔图。比较只在用户明确选择事件后展示同一事件的其他报道，可能包含窗口外的后续说明。MCP 请求可带 revision 限定当前版本，版本不符时拒绝返回数据。
+`news_window` 的 basis 可为 published 或 event，默认按原文日。报道去重、关联事件和全库同期开始事件分别计数。按事件日查询时，`news_window` 返回符合日期范围的事件 ID 及报道出处。用 `ask` 提问时，答案还会列出命中事件的起始日、标题和相应证据。例如 `Reports day 2026-11-24 event` 只列里斯本，11 月 26 日才列波尔图。比较只在用户明确选择事件后展示同一事件的其他报道，可能包含窗口外的后续说明。MCP 请求可带 revision 限定当前版本，版本不符时拒绝返回数据。
 
 ## 114　问答与纠错
 

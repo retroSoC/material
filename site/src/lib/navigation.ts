@@ -25,13 +25,46 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a.language')) {
 const details = document.querySelector<HTMLElement>('.detail');
 const allowed = (value: string | null): value is Section => sections.some((s) => s === value);
 
+function configureRunComparison(params:URLSearchParams) {
+  const add = document.querySelector<HTMLAnchorElement>('.run-detail [data-add-run]');
+  if (add) {
+    const {ids} = selection(params,'compare',new Set(add.dataset.runs!.split(',')),3);
+    const id = add.dataset.addRun!;
+    const target = new URL(add.href);
+    target.search = params.toString();
+    const included = ids.includes(id);
+    const full = ids.length >= 3;
+    if (!included && !full) ids.push(id);
+    target.searchParams.set('compare',ids.join(','));
+    add.textContent = included ? (({ zh: '查看批次对比', 'zh-tw': '檢視批次比較', en: 'View comparison', ja: 'シャトルの比較を見る' })[lang]) :
+      full ? (({ zh: '已选 3 个批次，前往调整', 'zh-tw': '已選 3 個批次，前往調整', en: 'Three selected · edit comparison', ja: '3件選択済み・比較を編集' })[lang]) :
+      (({ zh: '加入批次对比', 'zh-tw': '加入批次比較', en: 'Add to comparison', ja: '比較に追加' })[lang]);
+    add.href = target.href;
+  }
+  return add;
+}
+
 function linkContext() {
   if (document.querySelector('.source-filters')) return;
   if (atlasLinks(lang)) return;
   if (landscapeLinks(lang)) return;
   const { searchParams, hash } = new URL(location.href);
-  if(details && searchParams.get('from')==='designs'){
+  const fromDesigns=searchParams.get('from')==='designs';
+  if(details && (fromDesigns || details.matches('.run-detail') || details.querySelector('.run-detail'))){
+    // The breadcrumb always restores the exact selection. An explicit add
+    // can extend it, but must not replace a full list.
+    for(const link of details.querySelectorAll<HTMLAnchorElement>('[data-design-add]')){
+      const selected=runParams(searchParams);
+      const ids=selected.get(designKey)?.split(',')??[];
+      if(selected.getAll(designKey).length<=1 && ids.length<3 && !ids.includes(link.dataset.designAdd!))selected.set(designKey,[...ids,link.dataset.designAdd!].join(','));
+      const next=new URL(link.href);
+      next.search=selected.toString();
+      link.href=next.href;
+    }
+  }
+  if(details && fromDesigns){
     const params=runParams(searchParams);
+    configureRunComparison(params);
     const back=details.querySelector<HTMLAnchorElement>('.crumb')!;
     const target=new URL(href(lang,'tapeouts'),location.href);
     target.search=params.toString();
@@ -40,16 +73,6 @@ function linkContext() {
     back.querySelector('span')!.textContent=({zh:'返回设计对比','zh-tw':'返回設計比較',en:'Back to design comparison',ja:'設計の比較に戻る'})[lang];
     params.set('from','designs');
     updateLanguageLinks(params.toString(),hash);
-    // The breadcrumb always restores the exact selection. An explicit add
-    // can extend it, but must not replace a full list.
-    for(const link of details.querySelectorAll<HTMLAnchorElement>('[data-design-add]')){
-      const selected=runParams(searchParams);
-      const ids=selected.get(designKey)?.split(',')??[];
-      if(ids.length<3 && !ids.includes(link.dataset.designAdd!))selected.set(designKey,[...ids,link.dataset.designAdd!].join(','));
-      const next=new URL(link.href);
-      next.search=selected.toString();
-      link.href=next.href;
-    }
     for(const link of details.querySelectorAll<HTMLAnchorElement>('.designs :is([data-design-run],[data-design-project],[data-design-event])')){
       const context=new URL(link.href);
       context.search=params.toString();
@@ -66,21 +89,7 @@ function linkContext() {
     const anchor = original && /^[a-z0-9-]+$/.test(original) ? original : location.pathname.split('/').at(-2);
     const context = new URLSearchParams(params);
     if (detail && anchor && params.size) context.set('at', anchor);
-    const add = detail?.querySelector<HTMLAnchorElement>('[data-add-run]');
-    if (add) {
-      const {ids} = selection(params,'compare',new Set(add.dataset.runs!.split(',')),3);
-      const id = add.dataset.addRun!;
-      const target = new URL(add.href);
-      target.search = params.toString();
-      const included = ids.includes(id);
-      const full = ids.length >= 3;
-      if (!included && !full) ids.push(id);
-      target.searchParams.set('compare',ids.join(','));
-      add.textContent = included ? (({ zh: '查看批次对比', 'zh-tw': '檢視批次比較', en: 'View comparison', ja: 'シャトルの比較を見る' })[lang]) :
-        full ? (({ zh: '已选 3 个批次，前往调整', 'zh-tw': '已選 3 個批次，前往調整', en: 'Three selected · edit comparison', ja: '3件選択済み・比較を編集' })[lang]) :
-        (({ zh: '加入批次对比', 'zh-tw': '加入批次比較', en: 'Add to comparison', ja: '比較に追加' })[lang]);
-      add.href = target.href;
-    }
+    const add=configureRunComparison(params);
     updateLanguageLinks((detail && original ? context : params).toString(), hash);
     for (const link of document.querySelectorAll<HTMLAnchorElement>('.run-detail .crumb, .run-detail .run-link')) {
       const target = new URL(link.href);
@@ -138,7 +147,6 @@ function linkContext() {
   }
   const translated = new URLSearchParams(query);
   if (searchParams.has('feature')) translated.set('feature', searchParams.get('feature')!);
-  if(details)for(const value of searchParams.getAll('design'))translated.append('design',value);
   updateLanguageLinks(translated.toString(), hash);
   if (!view && !retain) return;
   const area = view ?? details!;

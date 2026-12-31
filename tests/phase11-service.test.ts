@@ -71,6 +71,9 @@ test('four-language design queries, manifests and first-question budgets agree',
       expect(bytes).toBeLessThanOrEqual(1500000);
       const engine=buildEngine(packet);
       if(lang==='en'){
+        const tested=engine.ask('designs stage=tested',lang);
+        expect(tested.total).toBe(11);
+        expect(tested.note).toContain('first 5 of 11');
         for(const [key,id] of [['SimProc','ttsky25b-642-simproc'],['TT06 ADC','tt-sdr-tt06-adc']]){
           const result=engine.ask('Which runs included '+key+'?',lang);
           expect(result.designIds).toEqual([id]);
@@ -110,6 +113,11 @@ test('four-language design queries, manifests and first-question budgets agree',
     damage='editions/109/answers-zh.json';
     await expect(session.ask(questions[0][0],'zh')).rejects.toThrow();
     const example=expected.designs.find(r=>r.id==='tt06-910-kianv')!;
+    const left={...example.claims[0],role:'design' as const,stage:'listed' as const};
+    const right={...example.claims[1],role:'component' as const,stage:'tested' as const};
+    const fixture=[{...example,claims:[left,right]}];
+    expect(selectDesigns(fixture,{role:'design',stage:'tested'})).toEqual([]);
+    expect(selectDesigns(fixture,{role:'component',stage:'tested'})[0].claims).toEqual([right]);
     for(const f of [{project:'kianv'},{run:'tt06',stage:'tested'},{role:'intent'},{revision:example.revision!}]){
       const {revision:designRevision,...args}=f;
       expect(call('find_designs',{...args,designRevision,limit:20}).items).toEqual(selectDesigns(expected.designs,f));

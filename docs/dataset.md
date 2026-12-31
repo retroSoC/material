@@ -104,7 +104,7 @@ Edition 67 adds optional technology links on events and process citations and st
 - `projects.json` 的 `projects` 按 ID 排序。每行提供名称、用途、功能及来源、版本、仓库快照、范围说明、原文位置、六层状态与各自的来源 ID、硅片阶段和主体事件指向的批次。用 `sourceIds` 回查原文。筛选时在同一个层元素上同时检查 `layer` 与 `access`。只有 `open` 明确表示已开放。`na` 有范围依据，`unknown` 没有对应层的主张。
 - `questions.json` 是 v102–108 浏览器使用的无损 JSON 表示。对象首项索引对应 `shapes` 中的列名，数组以 null 开头。`batches` 将记录 ID 指向 `stamps` 中的版本与时间。浏览器先核对此文件，重建后再次按原始 `archive.json` 的字节数和 SHA-256 校验。普通关键字搜索不读取问答包。切换版本、数据损坏或撤回时不使用旧缓存。
 
-For v102 and later, resolve `projects.json` through the pinned edition manifest. Match the access status and layer on the same cell. Each affirmative cell links to a source ID. An undocumented layer has no claim. Read `repository` and the silicon record independently. The browser verifies both the compact question payload and the reconstructed archive. External clients may keep using the full archive. See the [walkthrough](developer-guide.md) for queries.
+For v102 and later, resolve `projects.json` through the pinned edition manifest. Match the access status and layer on the same cell. Each affirmative cell links to a source ID. An undocumented layer has no claim. Read `repository` and the silicon record independently. In v102–108 the browser verifies both the compact question payload and the reconstructed archive. External clients may keep using the full archive. See the [walkthrough](developer-guide.md) for queries.
 
 ## v109 · Design instances and browser answers
 

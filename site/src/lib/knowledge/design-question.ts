@@ -97,8 +97,13 @@ export function designQuestion(db:Library,question:string,lang:Language):Knowled
     sample?t('单个样品无法证明整批交付。','單一樣品無法證明整批交付。','One sample does not establish delivery of the run.','個別の受領記録から全数納品は確認できません。'):
     t('仅限已核实的设计记录。事件日期不代表制造日。','僅限已核實的設計紀錄。事件日期不代表製造日。',
       'Only reviewed designs are shown. Event dates are not manufacturing dates.','確認済みの設計のみを表示します。出来事の日付は製造日を示すものではありません。');
+  const count=rows.length;
+  const scope=count>5?t(
+    '共 '+count+' 个设计，以下展开前 5 个。','共 '+count+' 個設計，以下展開前 5 個。',
+    'Showing the first 5 of '+count+' designs.',count+' 件中、最初の 5 件の設計を表示します。'
+  ):'';
   return {status:cancelled&&attempt?'corrected':uncertain||limited?'qualified':'answered',
-    total:rows.length,claims,candidates:claims.map(c=>c.id).slice(0,3),note,
+    total:rows.length,claims,candidates:claims.map(c=>c.id).slice(0,3),note:scope?scope+' '+note:note,
     designQuery:params.toString(),designIds:rows.map(r=>r.id),
     observations:rows.map(r=>({id:r.id,revision:r.revision,run:r.run,project:r.project,entry:r.entry,
       claims:r.claims.map(({event,role,stage,sources})=>({event,role,stage,sources}))}))};

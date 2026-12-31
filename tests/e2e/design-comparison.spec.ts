@@ -72,3 +72,40 @@ test('invalid design queries stay invalid across translations',async({page})=>{
   await page.locator('[data-reset-designs]').click();
   await expect(page.locator('[data-design-invalid]')).toBeHidden();
 });
+
+test('run comparison from a design keeps existing picks, filters and capacity',async({page})=>{
+  for (const picks of ['tt05,tt07','tt05,tt07,tt03']){
+    const ids=kian+','+tiny;
+    await page.goto('en/tapeouts/?compare='+picks+'&compareDesigns='+ids+'&designStage=listed#design-compare');
+    await cell(page,'run',kian).locator('a').first().click();
+    await page.locator('[data-add-run]').click();
+    expect(query(page).get('compare')).toBe(picks==='tt05,tt07'?picks+',tt06':picks);
+    expect(query(page).get('compareDesigns')).toBe(ids);
+    expect(query(page).get('designStage')).toBe('listed');
+  }
+});
+
+test('event translations preserve exact correction scope independently of breadcrumbs',async({page})=>{
+  for(const [from,ids] of [['designs',[kian]],['atlas',[kian,tiny]],['landscape',[kian]]] as const){
+    const params=new URLSearchParams({from});
+    for(const id of ids)params.append('design',id);
+    await page.goto('en/events/kianv-dual-boot/?'+params.toString()+'#correction');
+    await expect(page.locator('#correction dialog')).toBeVisible();
+    await page.locator('#correction dialog header button').click();
+    await switchLanguage(page,'ja');
+    expect(query(page).getAll('design')).toEqual(ids);
+    await expect(page.locator('.crumb')).not.toHaveAttribute('href',/[?&]design=/);
+    if(!await page.locator('#correction dialog').isVisible())await page.locator('#correction summary').click();
+    if(ids.length===1)await expect(page.locator('#correct-design')).toHaveValue(kian);
+    else await expect(page.locator('#correct-source')).toBeDisabled();
+  }
+});
+
+test('adding a design from a run detail keeps run and design selections',async({page})=>{
+  for(const picks of [pair,pair+',ysyx-8-c1']){
+    await page.goto('en/tapeouts/tt06/?compare=tt06,tt07&compareDesigns='+picks+'#design-'+kian);
+    await page.locator('[data-design-add="'+kian+'"]').click();
+    expect(query(page).get('compare')).toBe('tt06,tt07');
+    expect(query(page).get('compareDesigns')).toBe(picks===pair?pair+','+kian:picks);
+  }
+});

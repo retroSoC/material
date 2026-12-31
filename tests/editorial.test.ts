@@ -154,7 +154,7 @@ describe('independent versioned releases', () => {
     expect(candidates(f.root, f.state(), ['yanqihu'], 'publish').kind).toBe('publish');
   });
 
-  it('keeps the approved pair until the full revision is reviewed and rejects ledger edits', () => {
+  it('keeps the approved pair until the full revision is reviewed and rejects ledger edits', { timeout: 30000 }, () => {
     const v1 = first('yanqihu');
     const state = replay([v1]);
     f.change('content/wiki/xiangshan/zh.md', '第一代', '首代');

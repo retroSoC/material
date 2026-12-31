@@ -32,8 +32,12 @@ function row(entity:Project, data:Archive) {
 }
 export type ProjectRow=ReturnType<typeof row>;
 
+export function isReviewedProject(entity:Project) {
+  return entity.kind==='project' && !!entity.projectReview;
+}
+
 export function projectRows(data: Archive) {
-  return data.entities.filter(e=>e.kind==='project' && e.projectReview).map(e=>row(e,data))
+  return data.entities.filter(isReviewedProject).map(e=>row(e,data))
     .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
 }
 

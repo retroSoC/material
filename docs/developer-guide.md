@@ -173,3 +173,25 @@ pnpm knowledge ask en 'Compare projects opentitan and tropic01'
 ```
 
 使用本地经验证的版本运行命令。详见[数据读取与完整性](dataset.md)和[只读 MCP](knowledge.md)。
+
+## 设计与批次 · Design instances · v109
+
+从流片页选两到三个设计。按批次、项目、角色或阶段缩小范围。比较页将每条观察与其出处并列。先预览单个设计或整个批次，再选择是否保存。纠错草稿带版本、设计 ID 和当前事件的出处，需要你手动提交。
+
+從投片頁挑選兩至三個設計，核對目錄編號、程式碼版本及各次觀察的出處。可預覽追蹤單一設計或整批，確認後才儲存。更正草稿保留版本、設計 ID 與該事件的出處，需自行送出。
+
+Choose two or three designs on the tapeouts page. Compare the entry, pinned commit and evidence for each observation. Preview one design or a whole run before saving a follow. Review the edition, design ID and source in the correction draft before submitting it yourself.
+
+シャトル一覧から設計を 2～3 件選び、掲載番号、コミット、観測ごとの出典を比較します。設計単位またはシャトル単位のフォローは、プレビューを確認してから保存します。訂正案の版、設計 ID、当該イベントの出典を確認し、自分で送信してください。
+
+```powershell
+pnpm dataset designs
+'{"lang":"en","run":"tt06","stage":"tested"}' | pnpm --silent knowledge find_designs -
+'{"lang":"ja","ids":["ttgf0p2-039-tinyqv","ttgf0p2-033-vga"]}' | pnpm --silent knowledge compare_designs -
+pnpm knowledge ask zh 'TinyQV 参加了哪个流片批次？'
+pnpm knowledge ask zh-tw 'TTGF0p2 #039 的提交版本'
+pnpm knowledge ask en 'Does SimProc receipt mean the whole run was delivered?'
+pnpm knowledge ask ja 'TT06 に収録された設計は何ですか？'
+```
+
+[验收与两条导读 · Acceptance and reading guides](phase11-acceptance.md)

@@ -7,7 +7,7 @@ import { makeIndex, title } from './search';
 import { suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
-export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
+export function buildEngine({data,delta,kits,subjects,languages,answerLanguage}:Verified) {
   const db=knowledge(data,delta,undefined,kits,subjects);
   const index=makeIndex(db);
   function recordPath(id:string,lang:Language) {
@@ -19,12 +19,19 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
   }
   function ask(question:string,lang:Language) {
     if ((lang === 'zh-tw' || lang === 'ja') && !languages?.includes(lang)) throw Error('Translation unavailable in this edition');
+    if(answerLanguage && lang!==answerLanguage)throw Error('Answer language changed');
     const q=question.trim();
     if (!q || q.length>240) throw Error('Invalid question length');
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
     const event=result.claims[0] && db.events.get(result.claims[0].id);
-    if(result.projectQuery){
+    if(result.designQuery){
+      links.push({kind:'selection',path:href(lang,'tapeouts')+'?'+result.designQuery+'#design-compare',
+        label:({zh:'查看设计实例','zh-tw':'查看設計實例',en:'Explore designs',ja:'設計を確認'})[lang]+' · '+result.total});
+      const key=result.designIds?.length===1?'design='+result.designIds[0]:undefined;
+      if(key)links.push({kind:'preview',path:href(lang,'resources')+'?'+key+'#following',
+        label:({zh:'此设计','zh-tw':'此設計',en:'This design',ja:'この設計'})[lang]});
+    }else if(result.projectQuery){
       const compare=new URLSearchParams(result.projectQuery).has('compareProjects');
       const label=compare?(lang==='ja'?'プロジェクトを比較':lang==='en'?'Compare projects':lang==='zh-tw'?'比較專案':'对比项目'):
         (lang==='ja'?'該当するプロジェクト':lang==='en'?'Matching projects':lang==='zh-tw'?'符合的專案':'匹配的项目')+' · '+result.total;
@@ -57,7 +64,7 @@ export function buildEngine({data,delta,kits,subjects,languages}:Verified) {
         : 'events' in record ? c.evidence.find(ref=>ref.id===record.source)?.published : undefined;
       const name='measure' in record ? db.runs.get(record.shuttle)!.name+(lang === 'ja' ? ' · 応募件数' : lang === 'zh-tw' ? ' · 投稿指標' : lang === 'zh' ? ' · 投稿指标' : ' · Submissions'):
         title(entry,lang);
-      const path=result.projectIds && entry.group==='entities'?recordPath(c.id,lang)+'#assessment':entry.group==='geography' && event
+      const path=c.designId?recordPath(c.id,lang)+'#design-'+c.designId:result.projectIds && entry.group==='entities'?recordPath(c.id,lang)+'#assessment':entry.group==='geography' && event
         ? href(lang,'events/'+event.id)+'#'+c.evidence[0].id : recordPath(c.id,lang);
       return {...c,links:i===0?links:[],path,date,group:entry.group,name};
     })};
@@ -80,12 +87,17 @@ export function createSession(revision:number) {
     pending=undefined;
     ready=undefined;
   }
-  function prepare() {
+  let locale:Language|undefined;
+  function prepare(lang:Language) {
+    if(revision>=109 && locale!==lang){
+      clear();
+      locale=lang;
+    }
     if (pending) return pending;
     const ctrl=new AbortController();
     current=ctrl;
     const timer=setTimeout(()=>ctrl.abort(),15000);
-    pending=readEdition(revision,ctrl.signal,ready?.snapshot).then(snapshot=>{
+    pending=readEdition(revision,ctrl.signal,ready?.snapshot,locale).then(snapshot=>{
       if (ctrl.signal.aborted || current!==ctrl) throw Error('Cancelled');
       return ready ??= {snapshot,engine:buildEngine(snapshot)};
     }).catch(error=>{
@@ -98,7 +110,7 @@ export function createSession(revision:number) {
     return pending;
   }
   async function ask(question:string,lang:Language) {
-    const verified=await prepare();
+    const verified=await prepare(lang);
     if (ready!==verified) throw Error('Cancelled');
     return verified.engine.ask(question,lang);
   }

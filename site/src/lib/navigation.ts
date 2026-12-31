@@ -1,3 +1,4 @@
+import {designAnchor,designKey} from './design-params';
 import { bindFunctions } from './functions';
 import { setupCoverage } from './coverage';
 import { atlasLinks, setupAtlas } from './atlas-nav';
@@ -29,6 +30,33 @@ function linkContext() {
   if (atlasLinks(lang)) return;
   if (landscapeLinks(lang)) return;
   const { searchParams, hash } = new URL(location.href);
+  if(details && searchParams.get('from')==='designs'){
+    const params=runParams(searchParams);
+    const back=details.querySelector<HTMLAnchorElement>('.crumb')!;
+    const target=new URL(href(lang,'tapeouts'),location.href);
+    target.search=params.toString();
+    target.hash=designAnchor;
+    back.href=target.href;
+    back.querySelector('span')!.textContent=({zh:'返回设计对比','zh-tw':'返回設計比較',en:'Back to design comparison',ja:'設計の比較に戻る'})[lang];
+    params.set('from','designs');
+    updateLanguageLinks(params.toString(),hash);
+    // The breadcrumb always restores the exact selection. An explicit add
+    // can extend it, but must not replace a full list.
+    for(const link of details.querySelectorAll<HTMLAnchorElement>('[data-design-add]')){
+      const selected=runParams(searchParams);
+      const ids=selected.get(designKey)?.split(',')??[];
+      if(ids.length<3 && !ids.includes(link.dataset.designAdd!))selected.set(designKey,[...ids,link.dataset.designAdd!].join(','));
+      const next=new URL(link.href);
+      next.search=selected.toString();
+      link.href=next.href;
+    }
+    for(const link of details.querySelectorAll<HTMLAnchorElement>('.designs :is([data-design-run],[data-design-project],[data-design-event])')){
+      const context=new URL(link.href);
+      context.search=params.toString();
+      link.href=context.href;
+    }
+    return;
+  }
   const wikiComparison = searchParams.get('from') === 'wiki' &&
     searchParams.get('at') === comparisonAnchor && searchParams.has(comparisonKey);
   if (document.querySelector('.run-index, .run-detail') && !wikiComparison) {
@@ -67,7 +95,7 @@ function linkContext() {
   if (document.querySelector('#following') && searchParams.size) {
     // The follow preview validates the whole query, including repeated and
     // unsupported fields. Translating the page must not loosen its criteria.
-    if ([comparisonKey, 'purpose', 'layer', 'access', 'role'].some(key => searchParams.has(key))) {
+    if ([comparisonKey, 'purpose', 'layer', 'access', 'role','design','run'].some(key => searchParams.has(key))) {
       updateLanguageLinks(location.search, 'following');
       return;
     }
@@ -110,6 +138,7 @@ function linkContext() {
   }
   const translated = new URLSearchParams(query);
   if (searchParams.has('feature')) translated.set('feature', searchParams.get('feature')!);
+  if(details)for(const value of searchParams.getAll('design'))translated.append('design',value);
   updateLanguageLinks(translated.toString(), hash);
   if (!view && !retain) return;
   const area = view ?? details!;
@@ -423,7 +452,7 @@ function shareAddress() {
   const url = new URL(location.href);
   const landscape = document.querySelector('.landscape');
   const detail = document.querySelector<HTMLElement>('[data-runs]');
-  if (!landscape && !detail && !document.querySelector('.run-index')) return url.href;
+  if (url.searchParams.get('from')==='designs' || (!landscape && !detail && !document.querySelector('.run-index'))) return url.href;
   const params = landscape ? landscapeParams(url.searchParams) : runParams(url.searchParams);
   const key = landscape ? 'uses' : 'compare';
   const available = detail ? detail.dataset.runs!.split(',') : landscape
@@ -443,6 +472,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
   const original = label.textContent;
   button.addEventListener('click', async () => {
     const url = new URL(shareAddress());
+    if (button.hasAttribute('data-share-designs')) url.hash = designAnchor;
     if (button.hasAttribute('data-share-projects')) url.hash = comparisonAnchor;
     const address = url.href;
     try {

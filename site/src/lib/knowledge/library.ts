@@ -1,3 +1,4 @@
+import { designRecords,selectDesigns,type DesignFilter } from '../design-records';
 import {projectRows,findProjects,type ProjectFilter} from '../project-index';
 import {geography, eventRegions,documentedPlaces} from '../places';
 import type { SubjectRows } from '../subject-file';
@@ -107,12 +108,17 @@ export function knowledge(data:Snapshot, delta?:Delta, links=relations(data,data
         evidence:[...sources].flatMap(id=>evidence(id,lang))}];
     });
   }
+  const instances=revision>=109?designRecords(data):undefined;
+  function designs(filter:DesignFilter={}){
+    if(!instances)throw Error('No design index in this edition');
+    return selectDesigns(instances,filter);
+  }
   const projects=revision>=102?projectRows(data):undefined;
   function projectEvidence(filter:ProjectFilter) {
     if(!projects)throw Error('Project evidence index unavailable in this edition');
     return findProjects(projects,filter);
   }
   const trail = (ids:string[],lang:Language)=>trace(data,ids,lang,delta);
-  return { revision, data, projectEvidence, entries, events, runs, geo, regions, locations, record, evidence, compare, matches, trail, configurations, directory, ...query };
+  return { revision, data, designs, projectEvidence, entries, events, runs, geo, regions, locations, record, evidence, compare, matches, trail, configurations, directory, ...query };
 }
 export type Library = ReturnType<typeof knowledge>;

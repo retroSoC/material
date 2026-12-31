@@ -1,3 +1,4 @@
+import {retainDesignFilters} from './design-params';
 import type { Language } from '../../../schemas/archive';
 import { changeSelection, selection, retainSelection } from './selections';
 import { fold } from './browse';
@@ -12,6 +13,7 @@ export function runParams(search: URLSearchParams) {
     if (value) query.set(key, value.slice(0, 80));
   }
   retainSelection(query, 'compare', search);
+  retainDesignFilters(query,search);
   return query;
 }
 
@@ -55,6 +57,7 @@ export function setupRuns(lang: Language) {
     new FormData(form).forEach((v,k) => values.set(k,String(v)));
     const params = runParams(values);
     retainSelection(params,'compare');
+    retainDesignFilters(params,new URLSearchParams(location.search));
     const {ids}=selection(params,'compare',available,3);
     for(const input of choices){
       input.checked=ids.includes(input.dataset.compareRun!);

@@ -1,5 +1,6 @@
 import type { Archive, Language, Milestone } from '../../../schemas/archive';
 
+import { designIndex } from './designs';
 import { layerNames } from './i18n';
 import { roleMatch, roles, unclassified } from './functions';
 import { accessOptions, matchesProject, projectFacts, purposeNames, type ProjectFacts } from './project-facts';
@@ -10,10 +11,13 @@ import { bilingualContent, lastBilingualRevision, trilingualContent, lastTriling
 export type LegacyRule = { project:string; topic:string };
 export type ProjectConditions = {layer?:string; access?:string; purpose?:string; role?:string};
 export type ProjectRule = {compareProjects:string[]} | ProjectConditions;
-export type Rule = LegacyRule | ProjectRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
+export type InstanceRule = {design:string} | {run:string};
+export type Rule = InstanceRule | LegacyRule | ProjectRule | {entity:string;scope:Scope} | {uses:string[]} | {region:string;placeRole:string};
 export type CaseLink={event:string;version:string;targets:string[]};
 export type Item = {
   id: string; path: string; title: string; date: string; hash: string; legacyHash?:string; bilingualHash?:string; trilingualHash?:string;
+  design?: {run:string};
+  shuttle?: true;
   profile?: ProjectFacts & { roles:string[]; source:string };
   eventIds: string[]; conditions: { projects: string[]; topics: string[]; geography?:GeoInfo; cases?:CaseLink[] }[];
 };
@@ -78,11 +82,37 @@ export function feedItems(data: Archive, lang: Language, hash: (value: unknown) 
       profile:{ ...projectFacts(entity), roles:review.functions.map(f=>f.role), source:review.source },
     });
   }
+  // A run displays its own evidence and its individual designs. When both are
+  // followed, keep one design item regardless of the number of observations.
+  // Only the design's own claims enter its digest, never sibling observations.
+  const instances: Item[]=[];
+  for(const run of data.tapeouts){
+    if(run.status==='host')continue;
+    const metric=data.metrics.find(m=>m.shuttle===run.id);
+    const refs=[...new Set([...run.sources,...metric?.sources??[]])].map(id=>sources.get(id));
+    if(!refs.every(s=>s?.verification==='checked'))continue;
+    instances.push({
+      id:run.id,path:'tapeouts',title:run.name,date:'',shuttle:true,eventIds:[],conditions:[],
+      hash:hash([run,metric,refs]),
+    });
+  }
+  const availableRuns=new Set(instances.map(item=>item.id));
+  for(const row of designIndex(data).rows){
+    if(!availableRuns.has(row.run.id))continue;
+    const claims=row.claims.map(({event,link})=>({
+      event:event.id,on:event.on,end:event.end,link,refs:link.sources.map(id=>sources.get(id)),
+    }));
+    instances.push({
+      id:row.id,path:'tapeouts',design:{run:row.run.id},eventIds:[],conditions:[],date:'',
+      title:row.run.name+(row.entry?' #'+row.entry:'')+' · '+row.claims[0].link.name[lang],
+      hash:hash(claims),
+    });
+  }
   // A report and its related events are one notification, even across several rules.
   return [
     ...data.news.map((n) => make(n, n.events.map((id) => events.get(id)!))),
     ...data.events.filter((e) => !covered.has(e.id)).map((e) => make(e, [e])),
-    ...profiles,
+    ...profiles,...instances,
   ].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
@@ -93,6 +123,8 @@ export function isProjectRule(rule:Rule):rule is ProjectRule {
 
 export function matches(item: Item, rules: Rule[]) {
   return rules.some(r=>{
+    if('design' in r)return !!item.design && item.id===r.design;
+    if('run' in r)return (item.shuttle && item.id===r.run) || item.design?.run===r.run;
     if(isProjectRule(r)) {
       if(!item.profile) return false;
       if('compareProjects' in r) return r.compareProjects.includes(item.id);
@@ -115,7 +147,8 @@ export function matchingItems(items: Item[], rules: Rule[]) {
 }
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-export const ruleKey = (r:Rule) => 'compareProjects' in r ? 'compare:'+r.compareProjects.slice().sort().join(',') :
+export const ruleKey = (r:Rule) => 'design' in r ? 'design:'+r.design : 'run' in r ? 'run:'+r.run :
+  'compareProjects' in r ? 'compare:'+r.compareProjects.slice().sort().join(',') :
   isProjectRule(r) ? 'profile:'+fields.map(k=>k==='role'?r.role?.split(',').sort().join(','):r[k]).join('/') :
   'region' in r ? 'region:'+r.region+'/'+r.placeRole :
   'entity' in r ? 'entity:'+r.entity+'/'+r.scope :
@@ -134,6 +167,14 @@ export function parseRules(input: unknown): Rule[] {
   const rules = new Map<string, Rule>();
   for (const row of input) {
     if (!row || typeof row!=='object' || Array.isArray(row)) throw Error('Invalid rule');
+    if(Object.hasOwn(row,'design') || Object.hasOwn(row,'run')){
+      const isDesign=Object.hasOwn(row,'design');
+      const id=isDesign?row.design:row.run;
+      if(Object.keys(row).length!==1 || !validId(id))throw Error('Invalid instance rule');
+      const rule=isDesign?{design:id}:{run:id};
+      rules.set(ruleKey(rule),rule);
+      continue;
+    }
     if(Object.hasOwn(row,'compareProjects')){
       const ids=row.compareProjects;
       if(Object.keys(row).length!==1 || !Array.isArray(ids) || ids.length<2 || ids.length>3 ||
@@ -195,12 +236,12 @@ export function parseRules(input: unknown): Rule[] {
 }
 
 export function subscriptionVersion(rules:Rule[]) {
-  return rules.some(isProjectRule)?4:rules.some(r=>'region' in r)?3:rules.every(r=>'project' in r)?1:2;
+  return rules.some(r=>'design' in r || 'run' in r)?5:rules.some(isProjectRule)?4:rules.some(r=>'region' in r)?3:rules.every(r=>'project' in r)?1:2;
 }
 
 export function importedRules(data:unknown) {
   if(!data||typeof data!=='object'||!('rules' in data)||!('version' in data)||
-     typeof data.version!=='number'||![1,2,3,4].includes(data.version)) throw Error('Invalid subscription file');
+     typeof data.version!=='number'||![1,2,3,4,5].includes(data.version)) throw Error('Invalid subscription file');
   const rules=parseRules(data.rules);
   if(subscriptionVersion(rules)>data.version) throw Error('Unsupported selection');
   return rules;

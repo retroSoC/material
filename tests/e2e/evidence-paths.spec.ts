@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 test('follow curated reading paths and inspect dated technical links', async ({page}) => {
   await page.goto('zh/timeline/');
-  await expect(page.locator('.paths details')).toHaveCount(3);
-  await page.locator('.paths summary').last().click();
+  await expect(page.locator('.paths details[data-trail]')).toHaveCount(5);
+  await page.locator('#guide-china').click();
   await page.locator('.paths a[href*="/events/ieda-chip-002-tapeout/"]').click();
   await expect(page.locator('h1')).toContainText('iEDA');
   await page.goto('en/landscape/');

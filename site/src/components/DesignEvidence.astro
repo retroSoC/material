@@ -1,26 +1,14 @@
 ---
-import type { Language,DesignLink } from '../../../schemas/archive';
+import type { Language } from '../../../schemas/archive';
 import type {DesignEvidence} from '../lib/designs';
 import {source} from '../lib/catalog';
 import {href} from '../lib/i18n';
+import {designLabels} from '../lib/design-labels';
 import Icon from './Icon';
 interface Props {lang:Language; rows:DesignEvidence[]; context:'wiki'|'events'|'tapeouts'}
 const {lang,rows,context}=Astro.props;
 const t = (zh:string, tw:string, en:string, ja:string) => ({ zh, 'zh-tw':tw, en, ja })[lang];
-const roles:Record<DesignLink['role'],string>={
-  intent:t('投稿意向','投稿意向','Submission intent', '応募の意向'),
-  design:t('设计','設計','Design', '設計'),
-  component:t('电路模块','電路模組','Circuit block', '回路ブロック'),
-  demonstration:t('演示所用部件','示範所用元件','Demo component', '実演に使用した部品'),
-};
-const stages:Record<DesignLink['stage'],string>={
-  planned:t('计划','計畫','Planned', '計画'),
-  listed:t('目录收录','目錄收錄','Listed', '一覧に掲載'),
-  submitted:t('已提交','已送件','Submitted', '提出済み'),
-  fabricated:t('已制造','已製造','Fabricated', '製造済み'),
-  returned:t('收到样片','收到樣片','Sample received', '試作チップを受領'),
-  tested:t('有实测记录','有實測紀錄','Test reported', '実チップでの試験記録あり'),
-};
+const {roles,stages,compare,correct,follow}=designLabels(lang);
 ---
 {rows.length>0 && <section class="designs" id="designs">
   <div class="section-heading">
@@ -29,6 +17,9 @@ const stages:Record<DesignLink['stage'],string>={
   <p class="limit">{t('只列出有出处的关联。下方日期属于事件，进展仅适用于所列设计或样品。',
     '僅列有出處的關聯。下方日期屬於事件，進度僅適用於所列設計或樣品。',
     'Only documented links appear here. Dates refer to events. Each result applies only to the design or sample named.', '出典で確認できた関係のみを掲載しています。日付は出来事の日付です。進捗は個々の設計や試作チップについてのもので、シャトル全体には当てはまりません。')}</p>
+  {context==='wiki' && <a class="interactive project-designs" data-project-designs href={href(lang,'tapeouts')+'?designProject='+rows[0].project.id+'#design-compare'}>
+    {t('按项目筛选设计','依專案篩選設計','Browse designs for this project','このプロジェクトの設計を見る')} ↗
+  </a>}
   {rows.map(row=><article class="instance" id={'design-'+row.id} data-design-link={row.id}>
     <header>
       <div class="identity">
@@ -39,6 +30,10 @@ const stages:Record<DesignLink['stage'],string>={
       <h3>{row.claims[0].link.name[lang]}</h3>
       {context!=='wiki'&&<a data-design-project={row.project.id} href={href(lang,'wiki/'+row.project.id)+'#design-'+row.id}>{row.project.name[lang]} ↗</a>}
     </header>
+    <div class="design-actions">
+      <a class="interactive" data-design-add={row.id} href={href(lang,'tapeouts')+'?compareDesigns='+row.id+'#design-compare'}>{compare} ↗</a>
+      <a class="interactive" data-design-follow href={href(lang,'resources')+'?design='+row.id+'#following'}>{follow} ↗</a>
+    </div>
     {row.revision&&<details class="revision">
       <summary>{t('设计提交版本','設計提交版本','Design revision', '提出した設計のリビジョン')} · <code>{row.revision.slice(0,10)}</code></summary>
       <code>{row.revision}</code>
@@ -54,10 +49,15 @@ const stages:Record<DesignLink['stage'],string>={
         {link.sources.map(id=><a data-design-ref={id} href={source(id).url} target="_blank" rel="noopener noreferrer">
           <span>{source(id).grade}</span> {source(id).name[lang]} ↗</a>)}
       </details>
+      <a class="interactive" data-design-correction href={href(lang,'events/'+event.id)+'?design='+row.id+'#correction'}>{correct} ↗</a>
     </div>)}
   </article>)}
 </section>}
 <style>
+.project-designs{display:inline-block;color:var(--action);font-size:14px;padding-block:8px}
+.design-actions{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px}
+.design-actions a,.instance [data-design-correction]{padding-block:6px}
+.instance [data-design-correction]{display:inline-block;margin-top:4px}
 .designs{margin:28px 0;scroll-margin-top:100px}
 .limit,.instance .event,.revision{font-size:14px;color:var(--muted);line-height:1.6}
 .instance{border:1px solid var(--border);border-radius:10px;margin-top:16px;padding:18px 22px;background:#fffefa;scroll-margin-top:110px;overflow-wrap:anywhere}

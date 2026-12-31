@@ -58,8 +58,15 @@ export function readOffer(params:URLSearchParams, projects:string[], topics:stri
 }
 
 export function followRequest(params:URLSearchParams,projects:string[],topics:string[],
-  entities:string[],targets:string[],regions:string[]=[]):Rule|null|undefined {
+  entities:string[],targets:string[],regions:string[]=[],designs:string[]=[],runs:string[]=[]):Rule|null|undefined {
   try {
+    if(params.has('design')||params.has('run')){
+      if(params.size!==1)return null;
+      const isDesign=params.has('design');
+      const id=params.get(isDesign?'design':'run')!;
+      if(!(isDesign?designs:runs).includes(id))return null;
+      return parseRules([isDesign?{design:id}:{run:id}])[0];
+    }
     if(params.has('compareProjects')){
       if(params.size!==1) return null;
       const ids=params.get('compareProjects')!.split(',');

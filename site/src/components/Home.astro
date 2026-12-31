@@ -2,6 +2,7 @@
 import type { Language } from '../../../schemas/archive';
 import { archive,featured,events,reports,insights,source,runDetails } from '../lib/catalog';
 import { publicRevision } from '../lib/edition';
+import { designTrails } from '../lib/design-trails';
 import { trails } from '../lib/trails';
 import { href } from '../lib/i18n';
 import Section from './Section.astro';
@@ -14,8 +15,9 @@ import WikiCards from './WikiCards.astro';
 const {lang}=Astro.props as {lang:Language};
 const more=({ zh: '查看全部', 'zh-tw': '檢視全部', en: 'View all', ja: 'すべて表示' })[lang];
 const latest=reports.length ? source(reports[0].source).published : undefined;
-const paths=trails(archive.events,lang);
-const origins=paths.find(path=>path.id==='origins');
+const historic=trails(archive.events,lang);
+const paths=[...historic,...designTrails(archive,lang)];
+const origins=historic.find(path=>path.id==='origins');
 const candidates=[...(origins?.stops ?? []), ...events];
 const milestones=candidates.filter((e,i)=>e.milestone && e.sources.length &&
   candidates.findIndex(item=>item.milestone && item.on.slice(0,4)===e.on.slice(0,4))===i)

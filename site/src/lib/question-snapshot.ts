@@ -3,7 +3,7 @@ import type {Snapshot} from './knowledge/library';
 // A lossless JSON representation for the first browser question. Object
 // columns are named once per shape. Arrays start with a null discriminator.
 // The public archive and its digest remain the canonical representation.
-export function packQuestions({versions,...records}:Snapshot) {
+export function packQuestions({versions,...records}:Pick<Snapshot,'versions'> & Record<string,unknown>) {
   const shapes:string[][]=[];
   const keys=new Map<string,number>();
   function encode(value:unknown):unknown {
@@ -46,4 +46,23 @@ export function unpackQuestions(raw:unknown):Snapshot {
   }));
   if(Object.keys(versions).length!==batches.length)invalid();
   return {...decode(rows) as Omit<Snapshot,'versions'>,versions};
+}
+
+// For an interactive answer keep cross-language entity aliases and event
+// search text. Display-only fields travel in the requested language only.
+// This projection is never returned by the archive reader or the MCP service.
+export function answerPacket(data:Snapshot,lang:import('../../../schemas/archive').Language){
+  const single=(value:Record<string,string>)=>({[lang]:value[lang]});
+  const projected={
+    ...data,
+    wiki:Object.fromEntries(Object.entries(data.wiki).map(([k,v])=>[k,single(v)])),
+    sources:data.sources.map(s=>({...s,name:single(s.name)})),
+    geography:data.geography.map(g=>({...g,name:single(g.name)})),
+    news:data.news.map(n=>({...n,title:single(n.title),summary:single(n.summary)})),
+    entities:data.entities.map(e=>({...e,intro:single(e.intro),...(e.projectReview?{projectReview:{
+      ...e.projectReview,scope:single(e.projectReview.scope),locator:single(e.projectReview.locator),
+    }}:{})})),
+    events:data.events.map(e=>({...e,...(e.placeReview?{placeReview:{...e.placeReview,note:single(e.placeReview.note)}}:{})})),
+  };
+  return packQuestions(projected);
 }

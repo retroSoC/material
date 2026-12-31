@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import {unpackQuestions} from './question-snapshot';
 import { readSubjects,type SubjectRows } from './subject-file';
 import { readKits, type Kit } from './kits';
@@ -13,8 +14,8 @@ const digest=async (body:ArrayBuffer) => Array.from(new Uint8Array(await crypto.
 
 // Resolve only fixed paths on this origin. No persistent or offline fallback.
 // Only data whose manifest still matches the live root can be reused.
-export type Verified = { data:Snapshot; kits?:Kit[]; subjects?:SubjectRows; delta?:Delta; manifest:Info; languages:readonly Language[] };
-export async function readEdition(revision:number,signal:AbortSignal,cached?:Verified): Promise<Verified> {
+export type Verified = { answerLanguage?:Language; data:Snapshot; kits?:Kit[]; subjects?:SubjectRows; delta?:Delta; manifest:Info; languages:readonly Language[] };
+export async function readEdition(revision:number,signal:AbortSignal,cached?:Verified,answerLanguage?:Language): Promise<Verified> {
   if (!Number.isSafeInteger(revision) || revision<1) throw Error('Unpublished');
   const prefix='editions/'+revision+'/';
   async function get(path:string,info?:Info) {
@@ -35,9 +36,11 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
     return { manifest: item.manifest as Info, languages: datasetLanguages(item) };
   }
   const first=await root();
+  const locale=revision>=109?answerLanguage:undefined;
+  if(locale!==undefined && !first.languages.includes(locale))throw Error('Unsupported answer locale');
   const { languages, manifest: pin } = first;
   if (cached) {
-    if (cached.data.revision!==revision || cached.manifest.sha256!==pin.sha256 ||
+    if (cached.answerLanguage!==locale || cached.data.revision!==revision || cached.manifest.sha256!==pin.sha256 ||
         cached.manifest.bytes!==pin.bytes || cached.languages?.join()!==languages.join()) throw Error('Replaced');
     return cached;
   }
@@ -45,6 +48,14 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   if (datasetLanguages(manifest) !== languages) throw Error('Mixed edition language formats');
   const file=(path:string)=>get(path,manifest.files[path]);
   async function snapshot(){
+    if(locale){
+      const packet=await file(prefix+'answers-'+locale+'.json');
+      if(packet.lang!==locale || !packet.archive || packet.archive!==manifest.files[prefix+'archive.json']?.sha256)
+        throw Error('Mixed answer packet');
+      const snapshot=unpackQuestions(packet);
+      if(snapshot.revision!==revision)throw Error('Mixed answer revision');
+      return snapshot;
+    }
     if(revision<102)return file(prefix+'archive.json');
     const data=unpackQuestions(await file(prefix+'questions.json'));
     const expected=manifest.files[prefix+'archive.json'];
@@ -64,8 +75,21 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   // Validate all localized fields, including nested roles and evidence notes.
   // Require exactly the language set advertised by the approved manifest.
   const schema = languages === legacyLanguages ? legacyArchiveSchema : languages === trilingualLanguages ? trilingualArchiveSchema : archiveSchema;
-  for (const group of groups) schema.shape[group].parse(data[group]);
-  const text = schema.shape.entities.element.shape.intro;
+  // In a single-language view only presentation fields are projected.
+  // Entity names and event search text retain all four languages.
+  const text=locale?z.strictObject({[locale]:z.string().trim().min(1)}):schema.shape.entities.element.shape.intro;
+  if(locale){
+    const a=archiveSchema.shape;
+    a.sources.element.extend({name:text}).array().parse(data.sources);
+    a.geography.element.extend({name:text}).array().parse(data.geography);
+    a.news.element.extend({title:text,summary:text}).array().parse(data.news);
+    const review=a.entities.element.shape.projectReview.unwrap().extend({scope:text,locator:text});
+    a.entities.element.extend({intro:text,projectReview:review.optional()}).array().parse(data.entities);
+    const place=a.events.element.shape.placeReview.unwrap().extend({note:text});
+    a.events.element.extend({placeReview:place.optional()}).array().parse(data.events);
+    a.tapeouts.parse(data.tapeouts);
+    a.metrics.parse(data.metrics);
+  }else for(const group of groups)schema.shape[group].parse(data[group]);
   if (Object.keys(data.wiki).length !== data.entities.length) throw Error('Incomplete wiki');
   for (const { id } of data.entities) text.parse(data.wiki[id]);
   const kits=advertised ? readKits(data,revision,raw) : [];
@@ -75,5 +99,5 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   const final = await root();
   if(final.manifest.sha256!==pin.sha256 || final.manifest.bytes!==pin.bytes ||
      final.languages!==languages || signal.aborted) throw Error('Edition changed');
-  return {data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:pin,languages};
+  return {answerLanguage:locale,data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:pin,languages};
 }

@@ -1,3 +1,5 @@
+import {designDirectory} from '../../site/src/lib/design-records';
+import {answerPacket} from '../../site/src/lib/question-snapshot';
 import {projectRows} from '../../site/src/lib/project-index';
 import {packQuestions} from '../../site/src/lib/question-snapshot';
 import { eventRegions, locationRows, placeIndex } from '../../site/src/lib/places';
@@ -72,6 +74,14 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const snapshot = prefix + 'archive.json';
   write(join(api, snapshot), archive);
   files[snapshot] = fingerprint(archive);
+  if(revision>=109){
+    files[prefix+'designs.json']=save(prefix+'designs.json',designDirectory(data));
+    const parsed=JSON.parse(archive);
+    for(const lang of locales){
+      const path=prefix+'answers-'+lang+'.json';
+      files[path]=save(path,{lang,archive:files[snapshot].sha256,...answerPacket(parsed,lang)});
+    }
+  }
   if(revision>=102){
     files[prefix+'projects.json']=save(prefix+'projects.json',{projects:projectRows(data)});
     files[prefix+'questions.json']=save(prefix+'questions.json',packQuestions(JSON.parse(archive)));

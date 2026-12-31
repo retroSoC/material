@@ -490,6 +490,13 @@
           },
           "events": {
             "$ref": "#/$defs/__schema5"
+          },
+          "coverage": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema11"
+            }
           }
         },
         "required": [
@@ -565,7 +572,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema11"
+              "$ref": "#/$defs/__schema12"
             }
           },
           "sources": {
@@ -877,6 +884,39 @@
       "additionalProperties": false
     },
     "__schema11": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "announcement",
+            "retrospective",
+            "paper",
+            "followup",
+            "operator",
+            "press",
+            "context"
+          ]
+        },
+        "claim": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "limit": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "event",
+        "role",
+        "claim",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
       "type": "object",
       "properties": {
         "stage": {

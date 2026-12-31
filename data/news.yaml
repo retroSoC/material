@@ -239,6 +239,11 @@
     en: "The maintainers summarized the release and pointed readers to the NEWS file in the source package for additional changes."
 
 - id: openlane2-news
+  coverage:
+    - event: openlane2-preview
+      role: context
+      claim: {"zh":"Efabless 在 4 月介绍了可定制流程。","zh-tw":"Efabless 在 4 月介紹了可自訂的流程。","en":"In April Efabless described customizable flows.","ja":"Efabless は4月にフローのカスタマイズについて説明した。"}
+      limit: {"zh":"这条公告本身不能确定试用始于 2 月。","zh-tw":"這則公告本身無法確認試用始於 2 月。","en":"The announcement alone does not date the preview to February.","ja":"この告知だけでは試用開始が2月だったとは確認できない。"}
   source: "openlane-april"
   events: ["openlane2-preview", "openlane2-announcement"]
   title: {"zh":"OpenLane 2 允许用户定制设计流程","zh-tw":"OpenLane 2 允許使用者客製化設計流程", ja: "OpenLane 2、設計フローのカスタマイズに対応", "en":"OpenLane 2 lets users customize design flows"}
@@ -249,6 +254,11 @@
     en: "Efabless highlighted customizable flows in its public announcement. Limited use had begun in February."
 
 - id: basilisk-paper-news
+  coverage:
+    - event: basilisk-release
+      role: paper
+      claim: {"zh":"作者报告了流片及设计流程中的时序和面积改进。","zh-tw":"作者報告了投片及設計流程中的時序和面積改善。","en":"The authors report a tapeout and improvements in timing and area during design.","ja":"著者らはテープアウトと設計段階でのタイミングおよび面積の改善を報告した。"}
+      limit: {"zh":"6 月 21 日是论文提交日，设计数据不能替代实测结果。","zh-tw":"6 月 21 日是論文提交日，設計數據不能取代實測結果。","en":"June 21 dates the paper submission. Design figures do not establish measured silicon performance.","ja":"6月21日は論文の投稿日。設計値から実チップの性能は確定できない。"}
   source: "basilisk-preprint"
   events: ["basilisk-release"]
   title: {"zh":"Basilisk 团队报告综合和布局布线优化","zh-tw":"Basilisk 團隊報告合成和擺置與繞線最佳化", ja: "Basiliskチーム、論理合成と配置配線の最適化を報告", "en":"Basilisk team reports synthesis and layout improvements"}
@@ -259,6 +269,11 @@
     en: "The authors describe how they tuned Yosys and OpenROAD to improve timing and area. The reported figures come from the design flow."
 
 - id: basilisk-platform-news
+  coverage:
+    - event: basilisk-release
+      role: followup
+      claim: {"zh":"PULP 团队介绍了内核、存储控制器和接口。","zh-tw":"PULP 團隊介紹了核心、記憶體控制器和介面。","en":"The PULP team highlighted the core, memory controller and interfaces.","ja":"PULP チームはコア、メモリコントローラ、インターフェースを紹介した。"}
+      limit: {"zh":"团队对同一工作的介绍没有提供独立测量。","zh-tw":"團隊對同一工作的介紹未提供獨立量測。","en":"This account of the same work supplies no independent measurements.","ja":"同じ研究を紹介したもので、独立した測定結果は示していない。"}
   source: "basilisk-post"
   events: ["basilisk-release"]
   title: {"zh":"PULP 团队介绍 Basilisk 外设","zh-tw":"PULP 團隊介紹 Basilisk 周邊裝置", ja: "PULP、Basiliskの周辺回路を紹介", "en":"PULP introduces Basilisk peripherals"}
@@ -279,6 +294,15 @@
     en: "The designer explained how 128 registers work with a time-shared NAND gate and described implementing the seven-segment decoder."
 
 - id: librelane-news
+  coverage:
+    - event: openlane2-preview
+      role: retrospective
+      claim: {"zh":"Gaber 回忆，团队在 2024 年 2 月开始小范围试用。","zh-tw":"Gaber 回憶，團隊在 2024 年 2 月開始小規模試用。","en":"Gaber dates the limited rollout to February 2024.","ja":"Gaber は、2024年2月に試験提供を始めたと振り返る。"}
+      limit: {"zh":"当时还在等待芯片实测来检验时序分析。","zh-tw":"當時仍在等待晶片實測以檢驗時序分析。","en":"The team was still waiting for silicon to check timing analysis.","ja":"当時、タイミング解析を検証する実チップの測定結果はまだ出ていなかった。"}
+    - event: librelane-announcement
+      role: announcement
+      claim: {"zh":"Gaber 在 FOSSi 基金会文章中说明改名与后续维护。","zh-tw":"Gaber 在 FOSSi 基金會文章中說明更名與後續維護。","en":"Gaber explains the renaming and ongoing maintenance in the FOSSi article.","ja":"Gaber は FOSSi の記事で改称の経緯と保守の継続を説明した。"}
+      limit: {"zh":"网址中写着 8 月，发布日期按署名栏的 7 月 17 日记录。","zh-tw":"網址標示 8 月，發布日期依署名欄的 7 月 17 日記錄。","en":"The July 17 date follows the byline, despite the August date in the URL.","ja":"公開日は URL 内の8月の日付ではなく、署名欄の7月17日に従った。"}
   source: "librelane-history"
   events: ["openlane2-preview", "librelane-announcement"]
   title: {"zh":"从重写 OpenLane 到推出 LibreLane","zh-tw":"從重寫 OpenLane 到推出 LibreLane", ja: "OpenLaneの書き直しからLibreLaneの公開まで", "en":"From rewriting OpenLane to launching LibreLane"}
@@ -289,6 +313,11 @@
     en: "Gaber describes how the team retained familiar configuration conventions while allowing more flexible combinations of flow steps."
 
 - id: librelane-post-news
+  coverage:
+    - event: librelane-announcement
+      role: followup
+      claim: {"zh":"Gaber 在后续帖中回顾维护工作并向同事致谢。","zh-tw":"Gaber 在後續貼文中回顧維護工作並向同事致謝。","en":"In a later post Gaber describes the maintenance work and thanks colleagues.","ja":"Gaber は後日の投稿で保守作業を振り返り、同僚に謝意を示した。"}
+      limit: {"zh":"帖子指向作者本人的文章，不能算作独立印证。","zh-tw":"貼文指向作者本人的文章，不能算作獨立佐證。","en":"The post points to the author's own article and offers no independent confirmation.","ja":"本人の記事を紹介した投稿で、別の人による裏付けにはならない。"}
   source: "librelane-followup"
   events: ["librelane-announcement"]
   title: {"zh":"Gaber 回顾 LibreLane 社区的维护工作","zh-tw":"Gaber 回顧 LibreLane 社群的維護工作", ja: "Gaber、コミュニティによるLibreLaneの保守を振り返る", "en":"Gaber reflects on community maintenance of LibreLane"}
@@ -409,6 +438,11 @@
     en: "The paper describes a 34 mm² chip with 2.7 MGE (million gate equivalents) and gives measured clock frequencies at different core voltages."
 
 - id: pll-preprint-news
+  coverage:
+    - event: sg13-pll-submitted
+      role: paper
+      claim: {"zh":"论文介绍了 SG13G2 锁相环的设计和仿真。","zh-tw":"論文介紹了 SG13G2 鎖相迴路的設計和模擬。","en":"The paper describes the SG13G2 PLL design and simulations.","ja":"論文では SG13G2 の PLL 設計とシミュレーションを扱っている。"}
+      limit: {"zh":"7 月的论文不能证明团队后来已向项目提交设计。","zh-tw":"7 月的論文無法證明團隊後來已向計畫提交設計。","en":"The July paper does not establish the later program submission.","ja":"7月の論文からは、その後のプログラムへの設計提出は確認できない。"}
   source: "pll-paper"
   events: ["sg13-pll-submitted"]
   title: {"zh":"论文介绍基于开放工艺的射频锁相环","zh-tw":"論文介紹基於開放製程的射頻鎖相迴路", ja: "オープンな製造プロセスを使った高周波PLLの設計を論文で解説", "en":"Paper details a radio-frequency PLL in an open process"}
@@ -419,6 +453,11 @@
     en: "The authors used open tools to design an on-chip spiral inductor. The arXiv submission on July 9 UTC corresponds to July 10 in Singapore."
 
 - id: pll-team-news
+  coverage:
+    - event: sg13-pll-submitted
+      role: followup
+      claim: {"zh":"团队在 9 月披露已向 UNIC-CASS 提交设计。","zh-tw":"團隊在 9 月透露已向 UNIC-CASS 提交設計。","en":"In September the team reported submitting the design to UNIC-CASS.","ja":"チームは9月に UNIC-CASS への設計提出を報告した。"}
+      limit: {"zh":"9 月 27 日是披露日。这则帖子未证实芯片已经制造或交付。","zh-tw":"9 月 27 日是公布日。這則貼文未證實晶片已製造或交付。","en":"The September 27 report does not confirm fabrication or chip delivery.","ja":"9月27日の投稿からは、製造やチップの納品は確認できない。"}
   source: "pll-submission"
   events: ["sg13-pll-submitted"]
   title: {"zh":"团队向 UNIC-CASS 提交锁相环设计","zh-tw":"團隊向 UNIC-CASS 提交鎖相迴路設計", ja: "研究チーム、PLLの設計をUNIC-CASSに提出", "en":"Team submits PLL design to UNIC-CASS"}
@@ -459,6 +498,11 @@
     en: "The article looks back at organizing SkyWater process data and describes how the team used software development tools in chip verification."
 
 - id: closure-report
+  coverage:
+    - event: efabless-closure
+      role: operator
+      claim: {"zh":"运营方称 TT08 等待封装，TT09 在制造，TT10 暂停。","zh-tw":"營運方表示 TT08 等待封裝，TT09 製造中，TT10 暫停。","en":"The operator said TT08 awaited packaging, TT09 was in fabrication and TT10 was on hold.","ja":"運営元は TT08 がパッケージング待ち、TT09 が製造中、TT10 が一時停止中と報告した。"}
+      limit: {"zh":"这是 3 月 1 日的进度说明，最终交付情况另需核查。","zh-tw":"這是 3 月 1 日的進度說明，最終交付情況仍須另查。","en":"The March 1 update cannot settle the final delivery outcome.","ja":"3月1日時点の状況であり、最終的な納品結果は別途確認が必要。"}
   source: "efabless-tt-notice"
   events: ["efabless-closure"]
   title: {"zh":"Tiny Tapeout 说明 TT08、TT09 与 TT10 的进度","zh-tw":"Tiny Tapeout 說明 TT08、TT09 與 TT10 的進度", ja: "Tiny Tapeout、TT08・TT09・TT10の進捗を参加者に報告", "en":"Tiny Tapeout updates participants on TT08, TT09 and TT10"}
@@ -469,6 +513,11 @@
     en: "The team distinguished TT08 awaiting packaging, TT09 still at the fab and TT10 on hold. It also outlined refunds in case of non-delivery."
 
 - id: closure-coverage
+  coverage:
+    - event: efabless-closure
+      role: press
+      claim: {"zh":"媒体综合 Efabless 和 Tiny Tapeout 的说明，报道关停风险。","zh-tw":"媒體綜合 Efabless 和 Tiny Tapeout 的說明，報導停業風險。","en":"The article draws on statements by Efabless and Tiny Tapeout to describe risks from the closure.","ja":"報道は Efabless と Tiny Tapeout の説明を基に、事業停止によるリスクを伝えた。"}
+      limit: {"zh":"有关班车的判断仍来自运营方，未独立核实交付。","zh-tw":"有關共乘投片的判斷仍來自營運方，未獨立核實交付。","en":"Shuttle status still comes from the operator. Delivery was not independently verified.","ja":"シャトルの状況は運営元の説明に基づき、納品は独自に確認されていない。"}
   source: "closure-press"
   events: ["efabless-closure"]
   title: {"zh":"媒体追踪 Efabless 关停后的制造风险","zh-tw":"媒體追蹤 Efabless 停止營運後的製造風險", ja: "Efablessの事業停止に伴うチップ製造のリスクをメディアが報道", "en":"Press examines manufacturing risks after the Efabless closure"}
@@ -1109,6 +1158,11 @@
     en: "Matthew Venn outlined new mixed-signal support and power gating for every design on the run."
 
 - id: tt-usa-news
+  coverage:
+    - event: tt-usa-2024
+      role: operator
+      claim: {"zh":"主办方估计三站约有 250 人参加，帕萨迪纳一站有 40 人。","zh-tw":"主辦方估計三站約有 250 人參加，帕薩迪納一站有 40 人。","en":"The organizer estimates about 250 participants across three stops, including 40 in Pasadena.","ja":"主催者の推計では3会場で約250人が参加し、うち40人はパサデナ会場だった。"}
+      limit: {"zh":"超过 60 项投稿是帕萨迪纳一站的数据。","zh-tw":"超過 60 件投稿是帕薩迪納一站的數據。","en":"The figure of over 60 submissions applies to Pasadena alone.","ja":"60件を超える応募はパサデナ会場のみの数字。"}
   source: "tt-usa-report"
   events: ["tt-usa-2024"]
   title: {"zh":"三地工作坊让参与者亲手提交芯片设计","zh-tw":"三地工作坊讓參與者親手提交晶片設計", ja: "米国3か所のワークショップで参加者が自らチップ設計を提出", "en":"Workshops at three US venues let participants submit chip designs"}
@@ -1119,6 +1173,11 @@
     en: "The team estimated total attendance at about 250. In Pasadena alone, 40 attendees submitted over 60 designs."
 
 - id: tt09-design-news
+  coverage:
+    - event: tt-usa-2024
+      role: retrospective
+      claim: {"zh":"组织者在回顾 TT09 时称美国工作坊有超过 250 人参加。","zh-tw":"主辦單位回顧 TT09 時表示美國工作坊有超過 250 人參加。","en":"The organizers report over 250 US workshop participants in their TT09 recap.","ja":"運営側は TT09 の回顧記事で、米国のワークショップに250人超が参加したと述べた。"}
+      limit: {"zh":"人数仍为组织者口径。21 个国家、369 项设计是整批 TT09 的数据。","zh-tw":"人數仍由主辦單位提供。21 個國家、369 項設計是整批 TT09 的數據。","en":"Attendance is another organizer estimate. The 369 designs from 21 countries cover all of TT09.","ja":"参加者数は運営側の推計。21か国からの369件の設計は TT09 全体の集計。"}
   source: "tt09-report"
   events: ["tt09-closes", "tt-usa-2024"]
   title: {"zh":"TT09 的利用率达到 95%","zh-tw":"TT09 的利用率達到 95%", ja: "TT09の面積利用率が95%に到達", "en":"TT09 reaches 95% utilization"}

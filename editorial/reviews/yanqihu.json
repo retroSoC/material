@@ -1,18 +1,18 @@
 {
   "batch": "yanqihu",
-  "base": 106,
+  "base": 107,
   "versions": {
-    "facts": "3f360aab2a9fd6330c510577c9099d9cf2ea44e8790d20cc0808d5296e37a3b6",
-    "zh": "6fd05ad9380e7f46d07beb67a4e22097236e5e7e36e89138864453ece02b40a0",
-    "en": "f2d1ca2a917ba6dff261b0a3c8bab3b87c661edcbda7d41d051e961a79c76779",
+    "facts": "3c1263185f722e7c5521eb6a17840dd751bd3efba36b3d7088178bd795fb01d2",
+    "zh": "29f4aa831a102b3b4132325158a3e01f3dad32cc5f8fac615843c651a4b4612c",
+    "en": "078a5bd6a11ee152bfee67a0bcb2b7051a2ecc86180b2ef9260f19fab624c41b",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
-    "zh-tw": "4beda900bec029d74162c11049c452940ead075b32fe2d96123c81477cbf52a6",
-    "ja": "5e841832ae53b12e1d55461ba92d033a02117e6722ed455ce0be0928b929cdeb"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "0c48e09ac5d6f6b3351f50e246cb23208d84af0de9128405b9c3a4f532cc6895",
+    "ja": "cd4f6e87f6ee5b881be2a0ea6889895c1dea3183c5d6fb0a740c31499ce9b61d"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T14:11:54.492Z",
+  "reviewedAt": "2026-12-31T13:08:40.415Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,12 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "p12-yanqihu-design",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p90b-xiangshan-license",
       "original": true,
@@ -51,5 +57,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese revision. Proof 14abd814d014, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 4 sources."
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof d634a2bf6e71"
 }

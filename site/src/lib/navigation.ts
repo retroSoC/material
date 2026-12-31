@@ -164,7 +164,7 @@ function linkContext() {
     open.href=target.href;
   }
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
-    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop], .window-source',
+    '.record, .event-row, .report-list a, .evidence-pair .pair-subject, .evidence-pair h3 a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop], .window-source',
   )) {
     const target = new URL(link.href);
     const params = new URLSearchParams(query);

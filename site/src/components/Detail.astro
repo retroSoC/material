@@ -9,6 +9,7 @@ import EventDate from './EventDate.astro';
 import { getEntry, render } from 'astro:content';
 import type { Language } from '../../../schemas/archive';
 import { base, href, nav, eventLabel, formatDate, stageNames } from '../lib/i18n';
+import ReportEvidence from './ReportEvidence.astro';
 import { featured, profiles, archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Contributions from './Contributions.astro';
 import '../styles/details.css';
@@ -152,6 +153,7 @@ const Content = story && (await render(story)).Content;
           </Section>
         </div>;
       })}
+      {(report||event) && <ReportEvidence lang={lang} events={selected} current={report?.id}/>}
       {report && selected.length > 0 && <Section icon="clock" title={({ zh: '关联事件', 'zh-tw': '關聯事件', en: 'Related events', ja: '関連する出来事' })[lang]}>
         <EventList items={selected} lang={lang} expanded={!!report} />
       </Section>}

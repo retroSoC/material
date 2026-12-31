@@ -1,18 +1,18 @@
 {
   "batch": "shuttle-transitions",
-  "base": 106,
+  "base": 107,
   "versions": {
-    "facts": "a61047f76f5bc4b353863352a1980c52b0f654edd4e2d5278286e87216dccccf",
-    "zh": "6e4e50e1fe5b6dcebd30ceed46f56f18c0b582b93bef5b0514411759ca393e37",
-    "en": "d9142e3a2fb9e5ed23306ce0d72f74d3116edee972b3cd4b5f022c47d5fb2961",
+    "facts": "6b80640d65d8bfb310245ecbe85c145d25790603847ed8eab1a8ddbe3262a95c",
+    "zh": "3796b6ce2d01b8c84afce2ad207bdf61a690489faeb7ea806818ca59d7dfd060",
+    "en": "8e4faed9ae1850adcdd7c4772eb760e78c0db5a22e01b65dd4bb34e9485eb9bd",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
-    "zh-tw": "227df4f66f6eb3d0d0236885b0780709484e54d8abd79c6e1fe225ec9172251b",
-    "ja": "4b88171cabe9a8d66bc471c7b4abf3542cd50084095677ee3478da92cfa523cf"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "bee888975704cbf61dfb0ca74dcb4c95a91fb524268cd965c05b51513362e119",
+    "ja": "fd6c1c8e075a46d4b1eeab370486af44f68de56612b1ef16342c51d23ef383ac"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T14:11:57.140Z",
+  "reviewedAt": "2026-12-31T13:08:40.994Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -213,5 +213,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese revision. Proof b2b799e212e8, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 31 sources."
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof 632c7bb0aa72"
 }

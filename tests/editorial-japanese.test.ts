@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { parse, stringify } from 'yaml';
 import { writeFileSync } from 'node:fs';
-import { read, revisions } from '../tools/editorial/batch';
+import { groups, read, revisions } from '../tools/editorial/batch';
 import { history, issue, replay, checkDecision } from '../tools/editorial/history';
 import { candidates } from '../tools/editorial/review';
 import { applyTranslation, translation } from '../tools/editorial/translation';
@@ -11,7 +11,22 @@ import { fixture } from './editorial-fixture';
 it('replays the trilingual chain and permits only a complete, independently reviewed Japanese migration',()=>{
   const f=fixture({withHistory:true});
   try {
-    const prior=history(f.root).slice(0,105);
+    // Simulate the actual v105 -> v106 translation. The current drafts also
+    // contain later factual corrections, which cannot be part of this step.
+    // Only the disposable fixture receives the historical inputs.
+    const log=history(f.root);
+    const prior=log.slice(0,105);
+    const migration=replay(log.slice(0,106));
+    expect(migration.last?.sequence).toBe(106);
+    for(const group of groups)
+      writeFileSync(f.path('data/'+group+'.yaml'), JSON.stringify(migration.data[group]));
+    const members=[...migration.active.values()].map(({snapshot})=>({
+      name:snapshot.name,records:groups.flatMap(group=>snapshot.data[group].map(row=>row.id)),
+    }));
+    writeFileSync(f.path('editorial/batches.yaml'),JSON.stringify(members));
+    for(const [id,article] of Object.entries(migration.wiki))
+      for(const [lang,body] of Object.entries(article))
+        writeFileSync(f.path('content/wiki/'+id+'/'+lang+'.md'),String(body)+'\n');
     const state=replay(prior);
     expect(state.last?.id).toBe('5ee1d6e1fede375d548e6861094a97f848ca6bd1325be07c6a34dbf95b54ea13');
     expect(state.trilingual).toBe(true);

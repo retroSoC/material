@@ -26,18 +26,12 @@ for (const row of parseIssues(read('data/insights.yaml'))) {
     'Evidence: ' + pin,
     'Events: ' + counts.events + ' · News: ' + counts.news,
     '',
-    row.intro.zh,
-    '',
-    row.intro.en,
+    ...languages.flatMap(lang=>[row.title[lang],row.intro[lang],row.selection?.[lang]??'']),
   ];
   for (const part of row.sections) {
     proof.push(
       '',
-      '## ' + part.heading.zh + ' · ' + part.heading.en,
-      '',
-      part.body.zh,
-      '',
-      part.body.en,
+      ...languages.flatMap(lang=>['## '+part.heading[lang],part.body[lang]]),
       '',
       [part.event, part.news, part.run].filter(Boolean).join(' · '),
     );

@@ -5,7 +5,7 @@ test('the homepage leads to a bilingual archive and cited monthly feature', asyn
   await page.goto('zh/');
   await page.locator('.insight-launch').click();
   await expect(page).toHaveURL(/zh\/insights\/$/);
-  await expect(page.locator('[data-issue]')).toHaveCount(3);
+  await expect(page.locator('[data-issue]')).toHaveCount(6);
   await page.locator('[data-issue=from-pdk-to-silicon]').click();
   await expect(page.locator('h1')).toContainText('从开放 PDK');
   // Edition 73 adds the September UMSA sessions as one event and no news report.

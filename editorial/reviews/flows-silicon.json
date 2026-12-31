@@ -1,18 +1,18 @@
 {
   "batch": "flows-silicon",
-  "base": 106,
+  "base": 107,
   "versions": {
-    "facts": "13bb5589464d5e08413a7c1e669f477a5d4b51650a612c439b33e5d76cf9923b",
-    "zh": "b3e44212cfd0d5bf03ccfc2b11fcaf530e3418bf97f6d60dea22b8655b02b4b7",
-    "en": "8c1baef549ffac99217ad30b5e6114ec4005e948b733f999c0695649966ccaf9",
+    "facts": "ada35d4ff8aa9e6f6982c5aa62a2143736c875c454cd51de625adc563328ca55",
+    "zh": "841f79360420a676bceac5f372cfbddc90e3b31827cd709826a35460d84a10d0",
+    "en": "5dfa0e9495a9f21ac879c105d551456a07470e09c0c3e512ba1d0221808113b4",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
-    "zh-tw": "ede198783dc86f3c5deafa388b4c7444011a2cb2443ef47c7db9d8bb0c2d4582",
-    "ja": "0da16b541935b05833ff637d71acdeced47eab40890d788cc1079966e634c315"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "829c2053a068161f263bd99b6ebd7074b50c595f53930ccbbb90fa26d2baaada",
+    "ja": "d8ed6d733672df13f91a9e2417bb2856bf539fb3a8bd534290cb8f8c85f0ee44"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T14:11:56.335Z",
+  "reviewedAt": "2026-12-31T13:08:40.803Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -333,5 +333,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese revision. Proof c62dd8e7df51, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 51 sources."
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof efb890b86e11"
 }

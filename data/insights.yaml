@@ -85,7 +85,7 @@
         zh: 9 月 22 日，ECOS 披露首轮 55 nm 芯片的板级测试结果。团队在 7 月中旬已有封装芯片。C2 和 C3 上的 UART1 和 I²C 出现异常。记录这些例外，才能区分芯片点亮和每个接口都通过验证这两种结论。
         zh-tw: "9 月 22 日，ECOS 公布首輪 55 nm 晶片的板級測試結果。團隊在 7 月中旬已取得封裝完成的晶片。C2 和 C3 的 UART1 與 I²C 出現異常。晶片能啟動，並不代表所有介面都通過驗證。"
         en: "On September 22, ECOS reported board-level test results for its first 55 nm run. The team had packaged chips by mid-July. Tests revealed problems with UART1 and I²C on C2 and C3. A successful power-up does not mean every interface passed its tests."
-  pin: 784ca653a6622af000eee412ae55938abffc2b1501dc2662b18427ac17924d94
+  pin: 3565aaf66c74dff8c2500659f19833f4bc136275194cdfb711682f4f719a4e4c
 - id: verification-week
   period: week
   until: 2026-12-21
@@ -197,3 +197,165 @@
         zh-tw: "坦佩雷大學介紹了與 Edu4Chip 相關的晶片實作課程。校方讓學生在完成系統設計課程後，繼續學習如何實作自己的設計。"
         en: Tampere University described how its Chip Implementation course fits into Edu4Chip. Students build on their previous system design coursework by implementing their own designs.
   pin: 5f8b7bd7caeb8d31f4d85819f4a40d89c685f7aead3bf979a3d5f2312523b8e1
+- id: layout-after-checks
+  period: day
+  until: 2026-12-22
+  title:
+    zh: 版图通过检查后，还要验证什么？
+    zh-tw: 佈局通過檢查後，還要驗證什麼？
+    en: What remains after a layout passes its checks?
+    ja: レイアウトが検査に通った後、何を確かめるか
+  intro:
+    zh: 一份数字设计报告追踪到最后一处违规，另一项研究用应力测试重新检验模拟版图。
+    zh-tw: 一份數位設計報告追蹤到最後一處違規，另一項研究以壓力測試重新檢驗類比佈局。
+    en: One digital design team tracked violations down to zero. An analog layout study put passing designs through a second set of tests.
+    ja: デジタル設計で違反をゼロにした事例と、検査に合格したアナログレイアウトに追加の試験を課した研究を読む。
+  selection:
+    zh: 两篇报道都给出了通过检查的条件。把工艺变化与版图的五项应力测试分开看，就能判断结论在哪些条件下成立。
+    zh-tw: 兩篇報導都交代了通過檢查的條件。區分製程變異與佈局的五項壓力測試，才能判斷結論適用的範圍。
+    en: Both accounts specify what passed. Reading the variation analysis beside the stress tests reveals which results depend on test conditions.
+    ja: どちらも合格の条件を明示している。プロセスばらつきの解析と物理的なストレス試験を並べ、結果の適用範囲を確かめる。
+  sections:
+    - event: npu-layout-report
+      news: npu-array-news
+      sources:
+        - npu-conversation
+      heading:
+        zh: 从 553 处转换时间违规到零
+        zh-tw: 從 553 處轉換時間違規到零
+        en: From 553 transition violations to zero
+        ja: 遷移時間違反を553件からゼロへ
+      body:
+        zh: 作者报告，在标称条件下，最后两轮增量修复将违规数先降到 7，再降到零。加入片上变化后，顶层仍有保持时间问题，不能据此判定已经具备流片条件。
+        zh-tw: 作者指出，在標稱條件下，最後兩輪增量修正先將違規數降至 7，再降至零。加入晶片內變異後，頂層仍有保持時間問題，尚無法判定已可投片。
+        en: The author reports that the last two incremental fixes reduced violations to seven and then zero at nominal corners. With on-chip variation the top level still failed hold checks, leaving tapeout readiness unresolved.
+        ja: 著者によると、標準条件では最後の2回の修正で違反が7件、次いでゼロになった。チップ内ばらつきを考慮するとトップレベルでホールド違反が残り、テープアウトの可否は判断できない。
+    - event: beyonddrc-study
+      news: beyonddrc-study-news
+      sources:
+        - beyonddrc-study-post
+        - beyonddrc-paper
+      heading:
+        zh: 94.5% 的分母是什么？
+        zh-tw: 94.5% 的分母是什麼？
+        en: Which layouts make up the 94.5%?
+        ja: 94.5%の母集団は何か
+      body:
+        zh: BeyondDRC 团队评估了 30 个电路。在通过基础验证的智能体版图中，94.5% 在至少一项应力测试上不及人工参考版图。这个比例只适用于通过基础验证的那部分结果。
+        zh-tw: BeyondDRC 團隊評估了 30 個電路。在通過基本驗證的 AI 代理程式所產生的佈局中，94.5% 在至少一項壓力測試中落後人工參考佈局。這個比例只適用於通過基本驗證的結果。
+        en: BeyondDRC evaluated 30 circuits. Among agent layouts that passed basic verification, 94.5% trailed the human reference on at least one stress test. The denominator includes only those passing layouts.
+        ja: BeyondDRC は30回路を評価した。基本検証に合格したエージェント作成のレイアウトのうち、94.5%が少なくとも一つのストレス試験で人手による参照設計を下回った。分母は基本検証の合格例に限られる。
+  pin: "51bdd75e2361d25fdab8abeea23b8103041a5db7707c0bad6159b5479e0e86aa"
+- id: adc-evidence-week
+  period: week
+  until: 2026-12-24
+  title:
+    zh: 两款 ADC，两个数字分别说明什么？
+    zh-tw: 兩款 ADC，兩個數字各自代表什麼？
+    en: Two ADCs and the evidence behind their numbers
+    ja: 二つの ADC、数値が示すもの
+  intro:
+    zh: 一篇论文给出版图后仿真数据，另一位设计者公布目标采样率。读懂数字还要看它们来自哪个阶段。
+    zh-tw: 一篇論文提供佈局後模擬數據，另一位設計者公布目標取樣率。解讀數字還要看它們來自哪個階段。
+    en: One paper reports a post-layout simulation. Another designer gives a target sampling rate. Each figure belongs to a different stage of work.
+    ja: 一方はレイアウト後のシミュレーション結果、もう一方は設計者が示した目標サンプリング周波数。数値が得られた段階をたどる。
+  selection:
+    zh: 这两条消息容易被误读为芯片实测。对照论文、提交目录和工具仓库，可以逐项核查证据范围。
+    zh-tw: 這兩則消息容易被誤讀為晶片實測。對照論文、送件目錄與工具儲存庫，可逐一核對佐證範圍。
+    en: These figures can easily be mistaken for measurements. Check each against the paper, submission directory or tool repository that accompanies the report.
+    ja: 実測と混同しやすい数字を選び、論文、提出一覧、ツールのリポジトリでそれぞれ確認できる範囲を調べる。
+  sections:
+    - event: agent-adc-report
+      news: agent-adc-report-news
+      sources:
+        - agent-adc-report-post
+        - vco-adc-paper
+        - p89c-vco-entry
+      heading:
+        zh: 79.5 dB 来自仿真
+        zh-tw: 79.5 dB 來自模擬
+        en: 79.5 dB in simulation
+        ja: 79.5 dB はシミュレーション値
+      body:
+        zh: 作者称已通过 Tiny Tapeout 提交设计。目录列出该设计，论文图 5 的版图后仿真显示，输入为 14.65 kHz 和 9.77 kHz 时，信号与噪声失真比（SNDR）分别为 77.2 dB 和 79.5 dB。文中没有提供芯片实测值。
+        zh-tw: 作者表示已透過 Tiny Tapeout 送件。目錄列出這項設計，論文圖 5 的佈局後模擬顯示，輸入為 14.65 kHz 和 9.77 kHz 時，訊號雜訊失真比（SNDR）分別為 77.2 dB 和 79.5 dB。文中未提供晶片實測值。
+        en: The author reports a Tiny Tapeout submission and the directory lists the design. Figure 5 gives simulated post-layout signal-to-noise-and-distortion ratios of 77.2 dB at 14.65 kHz and 79.5 dB at 9.77 kHz. It reports no silicon measurements.
+        ja: 著者は Tiny Tapeout 経由で設計を提出したと述べており、一覧にも設計が載っている。論文の図5ではレイアウト後のシミュレーションによる信号対雑音・歪み比（SNDR）が、入力14.65 kHz で77.2 dB、9.77 kHz で79.5 dB だった。実チップの測定値は報告されていない。
+    - event: run-three-adc-report
+      news: run-three-adc-news
+      sources:
+        - run-three-adc-post
+        - mg-generator
+      heading:
+        zh: 5 MS/s 是设计目标
+        zh-tw: 5 MS/s 是設計目標
+        en: A design target of 5 MS/s
+        ja: 5 MS/s は設計目標
+      body:
+        zh: 设计者给出 12 位逐次逼近型 ADC 的采样率指标，并提到使用 MG 工具。工具仓库可帮助理解版图生成方法，不能独立确定这颗芯片的流片日或实测速度。
+        zh-tw: 設計者提出 12 位元逐次逼近型 ADC 的取樣率指標，並提到使用 MG 工具。工具儲存庫有助於瞭解佈局產生方法，無法單獨確認這顆晶片的投片日或實測速度。
+        en: The designer specifies the rate for a 12-bit successive-approximation ADC and mentions the MG tool. Its repository illustrates layout generation but cannot independently date this tapeout or confirm the chip’s measured speed.
+        ja: 設計者は12ビット逐次比較型 ADC の目標値を示し、MG ツールの利用に触れた。リポジトリからレイアウト生成法は分かるが、このチップのテープアウト日や実測速度は確認できない。
+  pin: "4eaed9f0b4fb37ed2a62dae68c79ea68120993b6a96557740cccb73795457667"
+- id: open-flows-july
+  period: month
+  until: 2025-07-31
+  title:
+    zh: 从 IHP 会议到 LibreLane 的更名
+    zh-tw: 從 IHP 研討會到 LibreLane 更名
+    en: From the IHP conference to the LibreLane name
+    ja: IHP の会議から LibreLane への改称まで
+  intro:
+    zh: 7 月的两篇报道给出两条时间线。一条记录当月的讨论，另一条从新名称回溯到上年的试用。
+    zh-tw: 7 月的兩篇報導呈現兩條時間軸。一篇記錄當月的討論，另一篇從新名稱追溯至前一年的試用。
+    en: Two July reports follow different timelines. One describes the month’s discussions. The other traces a new project name back to a preview the previous year.
+    ja: 7月の二つの記事を異なる時間軸で読む。一つは当月の議論を記録し、もう一つは新しい名称から前年の試験提供までを振り返る。
+  selection:
+    zh: 一篇回顾可关联两次事件。按原文日期选稿，既保留早期背景，也只把同一篇报道计入一次。
+    zh-tw: 一篇回顧可連結兩個事件。依原文日期選稿，既保留早期背景，同一篇報導也只計一次。
+    en: A retrospective can cover two events. Selecting by publication date keeps the earlier context visible while counting the report once.
+    ja: 回顧記事は複数の出来事を扱える。公開日で記事を選び、過去の背景を残しながら同じ記事は一度だけ数える。
+  sections:
+    - event: fsic-2025
+      news: fsic-ihp-news
+      sources:
+        - fsic-ihp
+      heading:
+        zh: 三天的工具与工艺讨论
+        zh-tw: 三天的工具與製程討論
+        en: Three days on tools and processes
+        ja: ツールとプロセスを議論した3日間
+      body:
+        zh: IHP 的会后总结把报告、讨论和工作坊合计为超过 30 场。议题从数字与模拟设计延伸到射频仿真和工艺设计套件。
+        zh-tw: IHP 的會後整理將演講、討論和工作坊合計為超過 30 場。議題從數位與類比設計延伸至射頻模擬和製程設計套件。
+        en: IHP counts more than 30 talks, discussions and workshops combined. Topics ranged from digital and analog design to RF simulation and process design kits.
+        ja: IHP の報告によると、講演、討論、ワークショップは合計30件を超えた。デジタル・アナログ設計から RF シミュレーションや PDK までを扱った。
+    - event: openlane2-preview
+      news: librelane-news
+      sources:
+        - librelane-history
+      heading:
+        zh: 回到 2024 年 2 月
+        zh-tw: 回到 2024 年 2 月
+        en: Back to February 2024
+        ja: 2024年2月を振り返る
+      body:
+        zh: Mohamed Gaber 在 7 月的文章中回顾了 OpenLane 2 的试用。当时团队仍在等待芯片实测数据。试用事件按 2024 年 2 月记录。
+        zh-tw: Mohamed Gaber 在 7 月的文章中回顧 OpenLane 2 的試用。當時團隊仍在等待晶片實測資料。試用事件記在 2024 年 2 月。
+        en: Mohamed Gaber’s July article recalls the OpenLane 2 preview, when the team was awaiting silicon results. The preview stays in February 2024 on the timeline.
+        ja: Mohamed Gaber は7月の記事で、実チップの測定結果を待っていた OpenLane 2 の試験提供を振り返った。年表では2024年2月の出来事に当たる。
+    - event: librelane-announcement
+      news: librelane-news
+      sources:
+        - librelane-history
+      heading:
+        zh: 同一篇文章里的新名称
+        zh-tw: 同一篇文章裡的新名稱
+        en: A new name in the same article
+        ja: 同じ記事で新名称を発表
+      body:
+        zh: Gaber 也解释了更名为 LibreLane 后如何继续维护流程。发布日期采用署名旁的 7 月 17 日，网址里的月份不同。
+        zh-tw: Gaber 也說明了更名為 LibreLane 後如何持續維護流程。發布日期採用署名旁的 7 月 17 日，網址中的月份不同。
+        en: Gaber also explains how the flow would be maintained as LibreLane. The byline dates the article to July 17, even though the URL carries a different month.
+        ja: Gaber は LibreLane への改称後もフローの保守を続ける経緯を説明した。公開日は URL の月と異なるため、署名欄の7月17日を採用した。
+  pin: "e85048b1c09076e6803b2f42cb1b1b1ed7bccda396a50f25a8acbff21c864917"

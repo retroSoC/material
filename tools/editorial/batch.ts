@@ -242,6 +242,13 @@ export function revisions(snapshot: PublishedSnapshot) {
         append(row.id,'projectReview.locator',locator);
         facts.projectReview=evidence;
       }
+      if ('coverage' in row && row.coverage) {
+        facts.coverage=row.coverage.map(({claim,limit,...edge})=>{
+          append(row.id,'coverage.'+edge.event+'.claim',claim);
+          append(row.id,'coverage.'+edge.event+'.limit',limit);
+          return edge;
+        });
+      }
       if ('designLinks' in row && row.designLinks) {
         facts.designLinks=row.designLinks.map(({name,note,...entry})=>{
           append(row.id,'design.'+entry.id+'.name',name);

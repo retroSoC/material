@@ -72,3 +72,9 @@
   .issue-archive h3 { font-size:19px; }
   .issue-layout article section { margin-bottom:20px; padding-bottom:20px; }
 }
+
+.insight .pick-reason {background:var(--panel);border-left:3px solid var(--action);padding:18px 22px;margin:0 0 24px}
+.insight .pick-reason h2 {font-size:19px;margin:0}
+.insight .pick-reason p {font-size:15px;margin:8px 0}
+.insight .pick-reason a {font-size:14px;color:var(--action);font-weight:650}
+.insight .pick-date {font:500 13px/1.6 var(--mono);color:var(--mid)}

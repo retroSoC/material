@@ -1,18 +1,18 @@
 {
   "batch": "tt01",
-  "base": 113,
+  "base": 114,
   "versions": {
-    "facts": "99d6cb5903b14e7d67553e6f1480188f57f19ac932e2c0c7aec31690a21a1ac1",
-    "zh": "70e51e0e23725a04e636e802ccc8fece28785f83afa1539d68f1211c4d57ca9b",
-    "en": "f7ecd35bab600bda67d8d763ab3ed77aee7a21c6e1d7f8ccf80a79e3575a36cb",
+    "facts": "6bb4b768f06b9285cd5b01844b5ec958ee3cf2614922a9f7ce8dd18daa9ef5d2",
+    "zh": "90bad66f38608596ab75542c61967cf713d266be8006e005c552d0e46ce6ccbf",
+    "en": "43f83ab57e325d5ac7e2f62c84de0a17a2c3fccc64db5ba0b6177364cce55440",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "35e2eaa60ea35f4843368916ed71fa4dde6617c16fbfcd29ecfca71e108ca8b0",
-    "zh-tw": "3ce2513544de3545315646457e83b06c4edae065b71e22ebc7325035e5d1f0fa",
-    "ja": "46b7deadf6f760e27001c9cc17d4dc76c8d31d74880961d42df0b919892ad1ae"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "3e8af751db1ee98edef94c1a0c2a14278d45efac4b6b2a333c7e466f36845c32",
+    "ja": "0567b59892c432f3bba682233a9d57483c5b87c303fc83a67e68cc0bbb7f6fe2"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-31T12:22:48.256Z",
+  "reviewedAt": "2026-12-31T13:08:40.345Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,12 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "p12-tt01-dates",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ev81-ef",
       "original": true,
@@ -45,5 +51,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Delegated four-language review of search by event title, clearing the year and labeling undated reports. Rechecked the unchanged facts and three source receipts. Proof 0ff1e76eed3e"
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof 501a63440a0d"
 }

@@ -8,6 +8,8 @@ export type YearBasis = typeof yearBases[number];
 export interface Facet {
   year: string;
   publishedYear?: string;
+  published?: string;
+  on?: string;
   projects: string[];
   topics: string[];
   // A report links to events by position. Keep one facet per occurrence,

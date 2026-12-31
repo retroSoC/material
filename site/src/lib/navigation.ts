@@ -1,5 +1,6 @@
 import {designAnchor,designKey} from './design-params';
 import { bindFunctions } from './functions';
+import { setupNewsWindow } from './news-window-ui';
 import { setupCoverage } from './coverage';
 import { atlasLinks, setupAtlas } from './atlas-nav';
 import { setupTracks } from './tracks';
@@ -163,11 +164,14 @@ function linkContext() {
     open.href=target.href;
   }
   for (const link of area.querySelectorAll<HTMLAnchorElement>(
-    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop]',
+    '.record, .event-row, .report-list a, .projects a, .source-list-link, .coverage a, .shared-event, .contributions div a, [data-stop], .window-source',
   )) {
     const target = new URL(link.href);
     const params = new URLSearchParams(query);
-    if (view && link.dataset.stop) {
+    if(view && link.classList.contains('window-source')){
+      params.set('from','news');
+      params.set('at',link.id.slice(6));
+    } else if (view && link.dataset.stop) {
       params.set('trail',link.dataset.stop);
       params.set('from','timeline');
       params.set('at',link.id.slice(6));
@@ -242,6 +246,7 @@ if (view && form) {
   let invalid=false;
   let entityMode=false;
   const coverage = setupCoverage(view,entries,lang);
+  const archiveWindow=setupNewsWindow(form,lang,()=>refresh(true,true));
   const guides = [...view.querySelectorAll<HTMLDetailsElement>('[data-trail]')];
   for (const guide of guides) guide.addEventListener('toggle',()=>{
     if (guide.open) for (const other of guides) if (guide!==other) other.open=false;
@@ -256,7 +261,7 @@ if (view && form) {
   });
   const tracks = setupTracks(form, entries.map(entry => entry.meta), () => refresh(true));
 
-  function refresh(update: boolean) {
+  function refresh(update: boolean, push=false) {
     const values = new URLSearchParams();
     new FormData(form!).forEach((value, key) => {
       // Unselected controls are absent. Empty values in shared URLs still fail closed.
@@ -282,6 +287,7 @@ if (view && form) {
       }
       if (!scope.value) values.delete('scope');
     }
+    archiveWindow?.append(values);
     const params = listParams(values);
     const trail=guides.find(g=>g.open)?.dataset.trail;
     if (trail) params.set('trail',trail);
@@ -296,9 +302,11 @@ if (view && form) {
         total+(lang === 'zh-tw' ? ' 筆事件 · ' : ' 条事件 · ')+marked+(lang === 'zh-tw' ? ' 個里程碑' : ' 个里程碑'):total+' events · '+marked+' milestones';
     }
     const oldest = params.get('order') === 'oldest';
+    const selection=params.has('period')?coverage?.select(params):undefined;
+    archiveWindow?.render(params,selection);
     let count = 0;
     for (const { node, meta } of entries) {
-      node.hidden = !matches(meta, params);
+      node.hidden = selection?!selection.ids.has(node.dataset.entry!):!matches(meta, params);
       if (!node.hidden) count++;
     }
     const byDate = (a: string, b: string) =>
@@ -329,7 +337,7 @@ if (view && form) {
           const link = view!.querySelector<HTMLElement>('[data-year="' + group.dataset.period + '"]')!;
           link.parentElement!.append(link);
         });
-    const summary=coverage?.(params);
+    const summary=coverage?.render(params,selection);
     const grouped=summary!==undefined;
     view!.querySelector<HTMLElement>('[data-list-summary]')!.hidden=grouped;
     const description=view!.querySelector<HTMLElement>('[data-group-summary]');
@@ -372,7 +380,8 @@ if (view && form) {
       if (view!.dataset.section === 'wiki') retainProjectComparison(params, url.searchParams);
       url.search = params.toString();
       url.hash = '';
-      history.replaceState(null, '', url);
+      if(push && url.href!==location.href)history.pushState(null,'',url);
+      else history.replaceState(null, '', url);
       if (view!.dataset.section === 'wiki') window.dispatchEvent(new Event('archivechange'));
     }
     linkContext();
@@ -415,8 +424,13 @@ if (view && form) {
         if (el instanceof HTMLSelectElement && el.selectedIndex < 0) el.selectedIndex = 0;
       }
     }
+    archiveWindow?.restore(params);
     refresh(false);
     const id = location.hash.slice(1);
+    if(id.startsWith('entry-omitted-')){
+      const extra=view!.querySelector<HTMLDetailsElement>('[data-omitted]');
+      if(extra)extra.open=true;
+    }
     if (id.startsWith('entry-') || id.startsWith('guide-') || id.startsWith('year-')) requestAnimationFrame(() => document.getElementById(id)?.focus());
   }
   form.addEventListener('input', event => {

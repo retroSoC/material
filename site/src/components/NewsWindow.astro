@@ -1,0 +1,84 @@
+---
+import type { Language } from '../../../schemas/archive';
+import {archive} from '../lib/catalog';
+import {isDay} from '../lib/news-window';
+const {lang,latest}=Astro.props as {lang:Language;latest?:string};
+const t=(zh:string,tw:string,en:string,ja:string)=>({zh,'zh-tw':tw,en,ja})[lang];
+const choices=[
+  ['',t('全部','全部','All dates','すべて')],
+  ['day',t('单日','單日','Day','日別')],
+  ['week',t('七天','七天','7 days','7日間')],
+  ['month',t('按月','按月','Month','月初から')],
+];
+const counts=new Map<string,number>();
+for(const event of archive.events)counts.set(event.on,(counts.get(event.on)??0)+1);
+---
+<section class="news-window interactive" data-news-window data-latest={latest}
+  data-starts={JSON.stringify([...counts])} data-pagefind-ignore
+  aria-label={t('新闻归档','新聞彙整','News archive','ニュースアーカイブ')}>
+  <div class="window-bar">
+    <strong>{t('按期回顾','按期回顧','News archive','期間で探す')}</strong>
+    <div class="window-choices" role="group" aria-label={t('选择时段','選擇期間','Time range','期間')}>
+      {choices.map(([value,name])=><button type="button" data-news-period={value} aria-pressed={value===''}>{name}</button>)}
+    </div>
+    <div class="window-controls" hidden>
+      <button type="button" data-earlier aria-label={t('上一个有记录的时段','上一個有紀錄的期間','Previous nonempty period','記録がある前の期間')}>←</button>
+      <label><span>{t('截至','截至','Through','終了日')}</span>
+        <input type="date" min="1000-01-01" max="9999-12-31" data-until/>
+      </label>
+      <button type="button" data-later aria-label={t('下一个有记录的时段','下一個有紀錄的期間','Next nonempty period','記録がある次の期間')}>→</button>
+    </div>
+    {latest && isDay(latest) && <button type="button" data-latest-week>
+      {t('最新七日回顾','最新七日回顧','7 days through latest report','最新記事までの7日間')} · {latest}
+    </button>}
+  </div>
+  <div class="window-info" hidden>
+    <div class="window-summary" aria-live="polite" aria-atomic="true">
+      <strong data-span></strong>
+      <span data-tally></span>
+      <span data-start-count></span>
+    </div>
+    <p data-window-note hidden></p>
+    <details data-omitted hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+  </div>
+</section>
+
+<style>
+  .news-window {margin:0 0 15px; color:var(--ink); font-size:14px;}
+  .window-bar,.window-summary,.window-controls,.window-choices,.window-controls label {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .window-bar {gap:8px 18px}
+  .window-choices {background:var(--panel);border-radius:8px;padding:3px;gap:2px}
+  .window-choices button {min-height:36px;padding:0 15px;border-radius:6px;font-weight:600;color:var(--mid)}
+  .window-choices button[aria-pressed=true] {background:var(--ink);color:var(--bg)}
+  .window-bar button:not(:disabled):hover {text-decoration:underline;text-underline-offset:4px}
+  .window-controls {gap:5px}
+  .window-controls label {gap:6px;color:var(--mid)}
+  .window-controls button {font-size:20px;min-width:44px;min-height:44px;color:var(--action)}
+  .window-controls button:disabled {opacity:.38;color:var(--mid);cursor:default}
+  .window-controls input {font:500 14px var(--mono);padding:6px 8px;min-height:40px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--ink)}
+  [data-latest-week] {margin-left:auto;font-size:13px;font-weight:600;color:var(--action);min-height:38px}
+  .window-info {margin-top:10px;padding:12px 16px;border-left:3px solid var(--action);background:var(--panel)}
+  .window-summary {gap:3px 20px}
+  .window-summary strong {font-size:14px}
+  [data-start-count],details {color:var(--mid);font-size:13px}
+  details {margin-top:6px}
+  details summary {cursor:pointer;width:fit-content}
+  ul {display:grid;gap:8px;padding:10px 0 0;list-style:none}
+  ul :global(a) {color:var(--action);overflow-wrap:anywhere}
+  [data-window-note] {margin-top:4px}
+  @media(max-width:720px) {
+    .window-bar {gap:6px 10px}
+    .window-bar > strong {font-size:13px}
+    .window-choices {width:100%;order:1}
+    .window-choices button {flex:1 1 auto;min-height:40px;padding:2px 5px;font-size:13px}
+    .window-controls {order:2;width:100%;justify-content:space-between}
+    [data-latest-week] {font-size:12px;min-height:36px}
+    .window-summary {display:grid}
+    .window-info {padding:10px 12px}
+    .window-controls label {flex:1;justify-content:center}
+    .window-controls input {min-width:0;max-width:180px}
+  }
+</style>

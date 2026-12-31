@@ -1,4 +1,5 @@
 ---
+import NewsWindow from './NewsWindow.astro';
 import ProjectFilters from './ProjectFilters.astro';
 import ProjectCompare from './ProjectCompare.astro';
 import ProjectPick from './ProjectPick.astro';
@@ -115,6 +116,7 @@ const descriptions={
       <div class="axis"><span>{start}</span><span>{Math.round((start+end)/2)}</span><span>{end}</span></div>
     </div>
   </section>}
+  {news && <NewsWindow {lang} latest={items.find(row=>row.date?.length===10)?.date}/>}
   <div class="filter-tools interactive">
     <button class="filter-toggle outline" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="filter-dialog"><Icon name="filters"/>{({ zh: '筛选', 'zh-tw': '篩選', en: 'Filters', ja: '絞り込み' })[lang]}<span></span></button>
     <div class="filter-fields">
@@ -125,9 +127,9 @@ const descriptions={
           <label><input type="radio" name="type" value={k} checked={!k}/>{label}<small>{items.filter(row=>!k||row.meta.kind===k).length}</small></label>)}
       </fieldset>}
     {news && <fieldset class="date-basis">
-      <legend class="sr-only">{({ zh: '年份依据', 'zh-tw': '年份依據', en: 'Filter years by', ja: '年の集計基準' })[lang]}</legend>
-      <label><input type="radio" name="yearBasis" value="published" checked/><span>{({ zh: '按报道年', 'zh-tw': '按報導年', en: 'Publication year', ja: '記事の公開年' })[lang]}</span></label>
-      <label><input type="radio" name="yearBasis" value="event"/><span>{({ zh: '按事件年', 'zh-tw': '按事件年', en: 'Event year', ja: '出来事の開始年' })[lang]}</span></label>
+      <legend class="sr-only">{({ zh: '日期依据', 'zh-tw': '日期依據', en: 'Filter dates by', ja: '日付の集計基準' })[lang]}</legend>
+      <label><input type="radio" name="yearBasis" value="published" checked/><span>{({ zh: '按报道日', 'zh-tw': '按報導日', en: 'Published', ja: '記事の公開日' })[lang]}</span></label>
+      <label><input type="radio" name="yearBasis" value="event"/><span>{({ zh: '按事件日', 'zh-tw': '按事件日', en: 'Event date', ja: '出来事の開始日' })[lang]}</span></label>
       </fieldset>
     }
     <div class="filter-row">

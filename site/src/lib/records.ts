@@ -33,7 +33,11 @@ export function metadata(item: Milestone | Report | Project, occurrence?: Milest
     const ref = source(item.source);
     if (occurrence) labels.push(...Object.values(occurrence.title));
     labels.push(ref.author, ...Object.values(ref.name));
-    for (const f of facets) f.publishedYear = ref.published?.slice(0, 4) ?? 'undated';
+    facets.forEach((f,i)=>{
+      f.publishedYear=ref.published?.slice(0,4)??'undated';
+      f.published=ref.published;
+      f.on=related[i].on;
+    });
   }
   if (!('name' in item)) {
     for (const id of new Set(related.flatMap(participants))) {

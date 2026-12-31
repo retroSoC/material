@@ -1,3 +1,4 @@
+import {readWindow,classify} from './news-window';
 import {matchesProject,retainProjectFilters,type ProjectFacts} from './project-facts';
 import { normalizeJapanese } from './japanese-query';
 import { foldChinese } from './chinese-query';
@@ -8,7 +9,7 @@ export type { Facet } from './event-filter';
 
 export const sections = ['news', 'timeline', 'wiki'] as const;
 export type Section = (typeof sections)[number];
-export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'geo', 'placeRole', 'milestone', 'type', 'layer','access','purpose','q', 'order', 'view', 'role', 'yearBasis', 'trail'] as const;
+export const filters = ['year', 'project', 'entity', 'scope', 'topic', 'region', 'geo', 'placeRole', 'milestone', 'type', 'layer','access','purpose','q', 'order', 'view', 'role', 'yearBasis', 'period', 'until', 'trail'] as const;
 export type Filter = (typeof filters)[number];
 
 export interface FilterRow {
@@ -42,8 +43,13 @@ export function matches(row: FilterRow, params: URLSearchParams) {
     entity:choice('entity'), scope:choice('scope'), year:choice('year'), project:choice('project'), topic:choice('topic'),
     region:choice('region'),geo:choice('geo'),placeRole:choice('placeRole'), milestone:choice('milestone')==='1',
   };
-  return row.facets.some(f => matchesEvent(f,
-    f.publishedYear !== undefined && choice('yearBasis')!=='event' ? 'published' : 'event', criteria));
+  const range=readWindow(params);
+  if(range===false)return false;
+  return row.facets.some(f => {
+    const basis=f.publishedYear!==undefined && choice('yearBasis')!=='event'?'published':'event';
+    return (!range || classify(basis==='published'?f.published:f.on,range)==='in') &&
+      matchesEvent(f,basis,criteria);
+  });
 }
 
 export function listParams(raw: URLSearchParams) {
@@ -53,6 +59,14 @@ export function listParams(raw: URLSearchParams) {
     if ((['geo','placeRole','region'].includes(name) || (raw.has('geo') && ['year','topic'].includes(name) && !!value)) && raw.has(name) &&
         (raw.getAll(name).length!==1 || !value || !/^[a-z0-9-]{1,40}$/.test(value))) {
       clean.set(name,'invalid');
+      continue;
+    }
+    if(name==='period' || name==='until'){
+      if(name==='period'){
+        const range=readWindow(raw);
+        if(range===false)clean.set('period','invalid');
+        else if(range){clean.set('period',range.period);clean.set('until',range.until)}
+      }
       continue;
     }
     if (name==='trail') {

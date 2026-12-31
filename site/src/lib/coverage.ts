@@ -1,3 +1,4 @@
+import { classify,readWindow } from './news-window';
 import { matches, type FilterRow } from './browse';
 import { href } from './i18n';
 import type { Language } from '../../../schemas/archive';
@@ -8,18 +9,35 @@ type Story = { id:string; title:string; author:string; date?:string; pending:boo
 export function byEvent(stories:Story[], params:URLSearchParams) {
   const groups = new Map<string,{event:Occurrence; stories:Map<string,Story>}>();
   const ids = new Set<string>();
+  const dates=new Set<string>();
+  const omitted=new Map<string,{id:string; title:string; date?:string; event:boolean}>();
+  const range=readWindow(params);
+  const events=params.get('yearBasis')==='event';
+  const filters=new URLSearchParams(params);
+  filters.delete('period');
+  filters.delete('until');
   for (const story of stories) {
     story.links.forEach((event,i) => {
       // One original report, one specific event and that event's own filters.
       const facet = story.meta.facets[i];
-      if (!facet || !matches({kind:'',text:event.text,facets:[facet]},params)) return;
+      if (!facet || range===false || !matches({kind:'',text:event.text,facets:[facet]},filters))return;
+      if(range){
+        const date=events?event.on:story.date;
+        if(date)dates.add(date);
+        const position=classify(date,range);
+        if(position==='uncertain'||position==='undated'){
+          const item=events?event:story;
+          omitted.set(item.id,{id:item.id,title:item.title,date,event:events});
+        }
+        if(position!=='in')return;
+      }
       if (!groups.has(event.id)) groups.set(event.id,{event,stories:new Map()});
       groups.get(event.id)!.stories.set(story.id,story);
       ids.add(story.id);
     });
   }
   const order = params.get('order')==='oldest' ? 1 : -1;
-  return { count:ids.size, groups:[...groups.values()].sort((a,b)=>
+  return {ids,dates,omitted,count:ids.size, groups:[...groups.values()].sort((a,b)=>
     order*a.event.on.localeCompare(b.event.on) || a.event.id.localeCompare(b.event.id)) };
 }
 
@@ -36,13 +54,13 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
     a.textContent = text;
     return a;
   }
-  return (params:URLSearchParams)=>{
+  const render=(params:URLSearchParams,selection?:ReturnType<typeof byEvent>)=>{
     const multi=root.querySelector<HTMLElement>('.group-count')!;
     multi.hidden=true;
     area.replaceChildren();
     area.hidden = true;
     if (params.get('view')!=='events') return;
-    const { count,groups } = byEvent(stories,params);
+    const { count,groups } = selection??byEvent(stories,params);
     for (const {event,stories:children} of groups) {
       const block = document.createElement('section');
       block.dataset.coverage = event.id;
@@ -71,4 +89,5 @@ export function setupCoverage(root:HTMLElement, entries:{node:HTMLElement;meta:F
     return lang === 'ja' ? groups.length+'件の出来事 · 記事'+count+'件（重複を除く）' : zh ? groups.length+(lang === 'zh-tw' ? ' 個事件 · ' : ' 个事件 · ')+count+(lang === 'zh-tw' ? ' 篇報導（去重）' : ' 篇报道（去重）') :
       groups.length+(groups.length===1?' event · ':' events · ')+count+(count===1?' distinct report':' distinct reports');
   };
+  return {render,select:(params:URLSearchParams)=>byEvent(stories,params)};
 }

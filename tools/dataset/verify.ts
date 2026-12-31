@@ -1,3 +1,4 @@
+import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
 import {designDirectory} from '../../site/src/lib/design-records';
 import {projectRows} from '../../site/src/lib/project-index';
 import { locationRows } from '../../site/src/lib/places';
@@ -9,14 +10,15 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { groups } from '../editorial/batch';
-import { stamps } from '../editorial/distribution';
+import {approvedIssues} from '../../site/src/lib/insights';
+import { siteAddress, stamps } from '../editorial/distribution';
 import type { Entry } from '../editorial/history';
 import { keyOf } from './contract';
 import { configurationRows, eventIndexes } from './files';
 import { openDataset } from './reader';
 import type { Replay } from './replay';
 
-export function verifyDataset(out: string, state: Replay, log: Entry[], pages: string[], profiles:string|null) {
+export function verifyDataset(out: string, state: Replay, log: Entry[], pages: string[], profiles:string|null, copy:string|null) {
   const { edition, reports, current } = state;
   const { revision, contentHash, counts, changes } = reports.at(-1)!;
   const api = join(out, 'api/v1');
@@ -35,6 +37,16 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   assert(reader.manifest.files['editions/'+revision+'/relations.json'], 'Missing relationship index');
   assert.deepEqual(reader.relationshipIndex(), relations(edition.data, revision));
   assert(reader.manifest.files['editions/'+revision+'/kits.json'], 'Missing configuration index');
+  if(revision>=firstNewsIndex){
+    const {issues,...rows}=reader.newsIndex()!;
+    assert.deepEqual(rows,reportIndex(edition.data));
+    assert.deepEqual(issues, approvedIssues(edition.data,copy??'[]'));
+    for(const lang of reader.languages){
+      const prefix=siteAddress().base+'/'+lang+'/insights/';
+      const expected=issues.map(i=>prefix+i.id+'/').sort();
+      assert.deepEqual([...paths].filter(p=>p.startsWith(prefix)&&p!==prefix).sort(),expected);
+    }
+  }
   if(revision>=109){
     assert.deepEqual(reader.designs(),designDirectory(edition.data));
     reader.verifyAnswers();

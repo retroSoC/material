@@ -1,3 +1,5 @@
+import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
+import type {Issue} from '../../site/src/lib/insights';
 import {designDirectory} from '../../site/src/lib/design-records';
 import {answerPacket} from '../../site/src/lib/question-snapshot';
 import {projectRows} from '../../site/src/lib/project-index';
@@ -53,7 +55,7 @@ export function eventIndexes(data: Archive) {
 }
 
 // Called only inside the fresh staging tree. No old edition bodies are copied.
-export function writeDataset(api: string, state: Replay, log: Entry[], base: string, archive: string, profiles:string|null=null) {
+export function writeDataset(api: string, state: Replay, log: Entry[], base: string, archive: string, profiles:string|null=null,issues:Issue[]=[]) {
   const { edition, reports, current } = state;
   const report = reports.at(-1);
   if (!report) return;
@@ -74,6 +76,10 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const snapshot = prefix + 'archive.json';
   write(join(api, snapshot), archive);
   files[snapshot] = fingerprint(archive);
+  if(revision>=firstNewsIndex){
+    const path=prefix+'news-index.json';
+    files[path]=save(path,{...reportIndex(data),issues});
+  }
   if(revision>=109){
     files[prefix+'designs.json']=save(prefix+'designs.json',designDirectory(data));
     const parsed=JSON.parse(archive);

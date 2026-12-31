@@ -31,7 +31,8 @@ test('a news report leads to an event, project and original evidence', async ({p
   await page.goto('en/news/');
   await page.getByText('Tiny Tapeout sends its first designs to MPW7').click();
   await expect(page.locator('.eyebrow')).toContainText('4 September 2022');
-  await page.getByText('Tiny Tapeout 01 closes for submissions').click();
+  // The correction form also lists the covered events as options.
+  await page.getByRole('link',{name:/Tiny Tapeout 01 closes for submissions/}).click();
   await expect(page.locator('time')).toHaveAttribute('datetime','2022-09-01');
   await page.locator('.projects a').click();
   await expect(page.locator('.source-link').first()).toHaveAttribute('href','https://tinytapeout.com/news/tt01-launch/');

@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import {isReviewedProject} from '../lib/project-index';
-import { archive,designs } from '../lib/catalog';
+import { archive,designs,insights } from '../lib/catalog';
 import { base,href } from '../lib/i18n';
 import { published,publicRevision } from '../lib/edition';
 import { channels,formats } from '../lib/subscriptions';
@@ -15,6 +15,7 @@ const datasets=[
   {name:'events',title:({ zh: '历史事件', 'zh-tw': '歷史事件', en: 'Events', ja: '歴史上の出来事' })[lang],count:archive.events.length,formats:['json','csv','jsonl']},
   {name:'news',title:({ zh: '新闻报道', 'zh-tw': '新聞報導', en: 'Reports', ja: 'ニュース記事' })[lang],count:archive.news.length,formats:['json']},
   {name:'sources',title:({ zh: '原始来源', 'zh-tw': '原始來源', en: 'Sources', ja: '出典' })[lang],count:archive.sources.length,formats:['json']},
+  ...(published && publicRevision>=116 ? [{name:'editions/'+publicRevision+'/news-index',title:({zh:'报道关联与精选','zh-tw':'報導關聯與精選',en:'Reporting and selections',ja:'記事の関連と特集'})[lang],count:archive.news.length,formats:['json']}] : []),
   ...(published && publicRevision>=109 ? [{name:'editions/'+publicRevision+'/designs',title:lang==='ja'?'設計と試作シャトルの根拠':lang==='en'?'Designs and shuttle evidence':lang==='zh-tw'?'設計與批次證據':'设计与批次证据',count:designs.rows.length,formats:['json']}] : []),
   ...(published && publicRevision>=102 ? [{name:'editions/'+publicRevision+'/projects',title:({ zh: '项目分层与证据', 'zh-tw': '專案分層與證據', en: 'Project layers and evidence', ja: '技術レイヤー別の公開範囲と出典' })[lang],count:archive.entities.filter(isReviewedProject).length,formats:['json']}] : []),
   ...(published && publicRevision>=95 ? [{name:'editions/'+publicRevision+'/locations',title:({ zh: '事件地点与证据', 'zh-tw': '事件地點與證據', en: 'Event locations and evidence', ja: '所在地・開催地・製造地と出典' })[lang],count:archive.events.length,formats:['json']}] : []),
@@ -46,6 +47,12 @@ const datasets=[
           <button class="outline" type="button">{({ zh: '复制地址', 'zh-tw': '複製網址', en: 'Copy URL', ja: 'URL をコピー' })[lang]}</button></> : <span>{({ zh: '待发布', 'zh-tw': '待發布', en: 'Not published', ja: '公開前' })[lang]}</span>}
         </li>)}
       </ul>
+      {insights.length>0 && <div id="insight-feeds">
+        <h2>{({zh:'订阅编辑精选','zh-tw':'訂閱編輯精選',en:'Subscribe to insights',ja:'特集を購読'})[lang]}</h2>
+        <p>{({zh:'每篇专题一条。新闻订阅仍只收录原有报道。','zh-tw':'每篇專題一則。新聞訂閱仍只收錄原有報導。',en:'One item per feature. The news feed stays separate.',ja:'特集ごとに1件を配信します。通常のニュースとは別のフィードです。'})[lang]}</p>
+        {published && publicRevision>=116 ? formats.map(f=><a class="outline" data-insight-feed={f.file} href={href(lang)+'feeds/insights/'+f.file}>{f.name} ↗</a>) :
+          <small>{({zh:'签核后开放','zh-tw':'簽核後開放',en:'Available after review',ja:'承認後に公開'})[lang]}</small>}
+      </div>}
     </section>
     <a class="watch-link" href="#following">
       <b>{({ zh: '我的关注', 'zh-tw': '我的追蹤', en: 'Following', ja: 'フォロー中' })[lang]}</b>
@@ -97,6 +104,9 @@ const datasets=[
   #feeds > div { min-width:0; display:block; }
   #feeds a { flex:none; }
   #feeds h1 { font-size:clamp(30px,3vw,40px); margin-bottom:8px; line-height:1.23; }
+  #insight-feeds {border-top:1px solid var(--line);margin-top:20px;padding-top:16px;scroll-margin-top:80px}
+  #insight-feeds p {font-size:14px;color:var(--mid)}
+  #insight-feeds .outline {margin:10px 8px 0 0;min-height:42px}
   #feeds p { font-size:16px; }
   .resources-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 32px; margin-top:30px; }
   section,.watch-link { min-width:0; border-radius:9px; padding:25px; background:#fffefa; border:1px solid var(--border); }

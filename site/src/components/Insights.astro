@@ -75,6 +75,9 @@ const version = published ? 'v' + publicRevision : ({ zh: '待审预览', 'zh-tw
             <a href={href(lang,'events/'+event.id)}>{({ zh: '事件', 'zh-tw': '事件', en: 'Event', ja: '出来事' })[lang]} · {event.id} ↗</a>
             {part.news && <a href={href(lang,'news/'+part.news)}>{({ zh: '报道', 'zh-tw': '報導', en: 'Report', ja: '記事' })[lang]} · {part.news} ↗</a>}
             {part.run && <a href={href(lang,'tapeouts/'+part.run)}>{({ zh: '批次', 'zh-tw': '批次', en: 'Run', ja: 'シャトル' })[lang]} · {part.run} ↗</a>}
+            {part.news && <a data-correct-report={part.news} href={href(lang,'news/'+part.news)+'?reportEvent='+part.event+'#correction'}>
+              {({zh:'更正这篇报道','zh-tw':'更正這篇報導',en:'Correct this report',ja:'この記事を訂正'})[lang]} ↗
+            </a>}
           </div>
           <ul>{part.sources.map((key)=>{
             const s=source(key);

@@ -38,11 +38,12 @@ export function library(api: string, pin: z.infer<typeof anchor>) {
   if(revision>=95)reader.locations();
   if(revision>=102)reader.projectIndex();
   if(revision>=109)reader.designs();
+  const newsIndex=reader.newsIndex();
   const links = reader.relationshipIndex();
   const kits = reader.configurationIndex();
   const subjects=reader.subjects();
   const delta = revision > 1 ? reader.changes() : undefined;
   check();
-  return { ...knowledge(data,delta,links,kits,subjects), languages:reader.languages, check };
+  return { ...knowledge(data,delta,links,kits,subjects), languages:reader.languages, ...(newsIndex?{newsIndex}:{}), check };
 }
 export type Library = ReturnType<typeof library>;

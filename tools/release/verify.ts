@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test';
 import { preview } from 'astro';
 import { languages } from '../../schemas/archive';
 import { languageFromTag, languageTags } from '../../site/src/lib/i18n';
-import { groups, interfaceRevision, read, profileCopy } from '../editorial/batch';
+import { groups, interfaceRevision, read, profileCopy, insightCopy } from '../editorial/batch';
 import { json, siteAddress, write } from '../editorial/distribution';
 import { history } from '../editorial/history';
 import { replayDataset } from '../dataset/replay';
@@ -87,7 +87,7 @@ export async function verifyRelease(root: string, options: Options = {}, fixture
   const published = JSON.parse(read(join(out, 'api/v1/archive.json')));
   for (const group of groups) assert.deepEqual(published[group], edition.data[group]);
   assert.deepEqual(published.wiki, edition.wiki);
-  const dataCheck = verifyDataset(out, dataset, log, paths, profileCopy(root));
+  const dataCheck = verifyDataset(out, dataset, log, paths, profileCopy(root), insightCopy(root));
   console.log('DATASET_CHECK', JSON.stringify(dataCheck));
   const index = JSON.parse(read(join(out, 'pagefind/pagefind-entry.json')));
   const indexLanguages = languages.map(lang => languageTags[lang].toLowerCase());

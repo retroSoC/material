@@ -111,3 +111,7 @@ For v102 and later, resolve `projects.json` through the pinned edition manifest.
 - Read `editions/{revision}/designs.json` through the verified manifest. `designs[]` contains one row per stable ID with project and run IDs, entry, source revision, process and process source. A null value remains unknown. `byProject` and `byRun` contain ID arrays pointing to those rows. Join `claims[].event` and `claims[].sources` to the same edition. The date belongs to the event. The design revision denotes a source commit and the edition revision denotes an archive version.
 - From v109, the browser reads one `answers-{lang}.json` on demand. Its manifest entry pins the bytes. Its archive fingerprint and locale bind the projection to the requested snapshot. Verification regenerates all four projections from that snapshot. The full archive and lossless `questions.json` remain available. Reject a changed root, mixed versions or failed integrity checks.
 - v109 起可用 `pnpm dataset designs` 双向反查。按设计 ID 去重，角色与阶段必须出自同一条观察。旧版不提供本索引。查询旧数据需按原版本核对原文，不从名称或同篇报道推断批次。浏览器只读取当前语言的问答包，保留跨语言检索所需字段。
+
+## v116 · News index
+
+The signed manifest lists `editions/{revision}/news-index.json`. Read the [field definitions and upgrade notes](phase12-services.md). Update strict pre-v115 clients before reading coverage-bearing news. News and insight feeds have independent IDs.

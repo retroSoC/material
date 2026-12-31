@@ -1,3 +1,5 @@
+import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
+import {approvedIssues} from '../../site/src/lib/insights';
 import {designDirectory} from '../../site/src/lib/design-records';
 import {answerPacket} from '../../site/src/lib/question-snapshot';
 import {languages as locales} from '../../schemas/archive';
@@ -163,6 +165,16 @@ export function openDataset(api: string, expected: number) {
     return Object.hasOwn(manifest.files,path)
       ? readSubjects(snapshot(),revision,checked(path,manifest.files[path])) : undefined;
   }
+  function newsIndex(){
+    if(revision<firstNewsIndex)return undefined;
+    const path=prefix+'news-index.json';
+    const packet=checked(path,manifest.files[path]);
+    const data=snapshot();
+    const {issues}=z.object({issues:z.array(z.unknown())}).parse(packet);
+    const verified={...reportIndex(data),issues:approvedIssues(data,JSON.stringify(issues))};
+    if(digest(packet)!==digest({schemaVersion,revision,...verified}))throw Error('Inconsistent news evidence');
+    return verified;
+  }
   function designs(){
     if(revision<109)return undefined;
     const path=prefix+'designs.json';
@@ -208,5 +220,5 @@ export function openDataset(api: string, expected: number) {
     if(digest(value)!==digest({schemaVersion,revision,events:expected})) throw Error('Invalid location index');
     return expected;
   }
-  return { languages, manifest, get, events, locations, designs, verifyAnswers, projectIndex, questions, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
+  return { languages, manifest, get, events, locations, designs, newsIndex, verifyAnswers, projectIndex, questions, snapshot, changes, reads, relationshipIndex, configurationIndex, subjects };
 }

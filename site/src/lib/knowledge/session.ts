@@ -4,7 +4,7 @@ import { readEdition, type Verified } from '../read-edition';
 import { knowledge } from './library';
 import { answer } from './answer';
 import { makeIndex, title } from './search';
-import { suggestions, type ReadingLink } from '../follow-links';
+import { offers,suggestions, type ReadingLink } from '../follow-links';
 import { href } from '../i18n';
 
 export function buildEngine({data,delta,kits,subjects,languages,answerLanguage}:Verified) {
@@ -25,7 +25,14 @@ export function buildEngine({data,delta,kits,subjects,languages,answerLanguage}:
     const result=answer(db,index,q,lang);
     const links:ReadingLink[]=[];
     const event=result.claims[0] && db.events.get(result.claims[0].id);
-    if(result.designQuery){
+    if(result.newsQuery||result.comparisonEvent){
+      const label=({zh:'查看新闻归档','zh-tw':'查看新聞彙整',en:'View news archive',ja:'記事一覧を見る'})[lang];
+      const comparison=result.comparisonEvent;
+      links.push({kind:'selection',label:comparison?
+        ({zh:'查看事件与报道','zh-tw':'檢視事件與報導',en:'View event and reports',ja:'出来事と記事を見る'})[lang]:label,
+        path:comparison?href(lang,'events/'+comparison)+'#reports-'+comparison:href(lang,'news')+'?'+result.newsQuery});
+      if(comparison)links.push(...offers(data.entities,[db.events.get(comparison)!],lang).slice(0,2));
+    }else if(result.designQuery){
       links.push({kind:'selection',path:href(lang,'tapeouts')+'?'+result.designQuery+'#design-compare',
         label:({zh:'查看设计实例','zh-tw':'查看設計實例',en:'Explore designs',ja:'設計を確認'})[lang]+' · '+result.total});
       const key=result.designIds?.length===1?'design='+result.designIds[0]:undefined;
@@ -53,7 +60,7 @@ export function buildEngine({data,delta,kits,subjects,languages,answerLanguage}:
     } else if (result.status!=='insufficient' && !result.comparison && !result.configuration) {
       links.push(...suggestions(data,result.claims.map(c=>c.id),lang));
     }
-    return {revision:db.revision,...result,claims:result.claims.map((c,i)=>{
+    return {revision:db.revision,...result,newsLinks:result.reportIds?links:undefined,claims:result.claims.map((c,i)=>{
       const entry=db.entries.get(c.id)!;
       const record=entry.row;
       // A technical edge can cite just a source file. Only attach a date
@@ -66,7 +73,14 @@ export function buildEngine({data,delta,kits,subjects,languages,answerLanguage}:
         title(entry,lang);
       const path=c.designId?recordPath(c.id,lang)+'#design-'+c.designId:result.projectIds && entry.group==='entities'?recordPath(c.id,lang)+'#assessment':entry.group==='geography' && event
         ? href(lang,'events/'+event.id)+'#'+c.evidence[0].id : recordPath(c.id,lang);
-      return {...c,links:i===0?links:[],path,date,group:entry.group,name};
+      const report='events' in record && result.reportIds?record:undefined;
+      const scope=result.reportEvents?.[c.id];
+      const compareEvents=report?scope?.flatMap(id=>
+        data.news.some(n=>n.id!==c.id&&n.events.includes(id))?
+          [{id,title:db.events.get(id)!.title[lang]}]:[]):undefined;
+      const selected=result.comparisonEvent??(scope?.length===1?scope[0]:undefined);
+      const correction=report?recordPath(c.id,lang)+(selected?'?reportEvent='+selected:'')+'#correction':undefined;
+      return {...c,links:i===0?links:[],path,date,group:entry.group,name,compareEvents,correction};
     })};
   }
   return {ask};

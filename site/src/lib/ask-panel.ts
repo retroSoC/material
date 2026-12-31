@@ -43,7 +43,7 @@ function render(result:Answer, lang:Language) {
     note.append(link(base+'/'+path,known+' / '+total));
     fragment.append(note);
   }
-  for (const option of result.claims[0]?.links ?? []) {
+  for (const option of result.newsLinks ?? result.claims[0]?.links ?? []) {
     const label=option.kind==='preview' ? (({ zh: '预览关注 · ', 'zh-tw': '預覽追蹤 · ', en: 'Preview subscription · ', ja: 'フォローのプレビュー · ' })[lang])+option.label : option.label;
     const action=link(option.path,label);
     action.className='answer-option';
@@ -94,6 +94,18 @@ function render(result:Answer, lang:Language) {
       refs.append(row);
     }
     article.append(refs);
+    for(const event of claim.compareEvents??[]){
+      const compare=element('button',({zh:'对读报道','zh-tw':'比對報導',en:'Compare reports',ja:'記事比較'})[lang]+' · '+event.title,'answer-option');
+      compare.type='button';
+      compare.dataset.compareReports=event.id;
+      article.append(compare);
+    }
+    if(claim.correction){
+      const correct=link(claim.correction,({zh:'更正这篇报道','zh-tw':'更正這篇報導',en:'Correct this report',ja:'この記事を訂正'})[lang]);
+      correct.className='answer-option';
+      correct.dataset.action='correct-report';
+      article.append(correct);
+    }
     fragment.append(article);
   }
   return fragment;
@@ -181,6 +193,12 @@ export function setupAsk(panel:HTMLDialogElement) {
   for(const button of view.querySelectorAll<HTMLButtonElement>('[data-example]')){
     button.onclick=()=>{input.value=button.dataset.example!;void submit()};
   }
+  body.addEventListener('click',event=>{
+    const id=(event.target as Element).closest<HTMLElement>('[data-compare-reports]')?.dataset.compareReports;
+    if(!id)return;
+    input.value=({zh:'对读报道','zh-tw':'比對報導',en:'Compare reports',ja:'記事比較'})[answerLanguage]+' '+id;
+    void submit(answerLanguage);
+  });
   translate.onchange=()=>void submit(languageFromTag(translate.value));
   // An old page must not keep a withdrawn answer visible after bfcache,
   // a background tab or a connectivity change.

@@ -1,0 +1,2852 @@
+{
+  "sequence": 117,
+  "previous": "3849537bd07d9cd9f010bb47bdbe9d2b360917e997a4bb0731fa3651374635c2",
+  "createdAt": "2026-12-31T15:34:54.764Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "flows-silicon",
+          "data": {
+            "sources": [
+              {
+                "id": "p100-basilisk-eth",
+                "name": {
+                  "zh": "苏黎世联邦理工学院的 Basilisk 芯片与封装记录",
+                  "en": "ETH Zurich chip and package record for Basilisk",
+                  "zh-tw": "蘇黎世聯邦理工學院的 Basilisk 晶片與封裝紀錄",
+                  "ja": "スイス連邦工科大学チューリッヒ校によるBasiliskのチップとパッケージの記録"
+                },
+                "author": "ETH Zurich · IIS",
+                "url": "https://asic.ethz.ch/2024/Basilisk.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "basilisk-measurements",
+                "name": {
+                  "zh": "Basilisk 芯片实测论文",
+                  "en": "Measurements on the fabricated Basilisk chip",
+                  "zh-tw": "Basilisk 晶片實測論文",
+                  "ja": "Basiliskの実チップでの測定結果をまとめた論文"
+                },
+                "author": "Philippe Sauter et al.",
+                "url": "https://arxiv.org/abs/2505.10060",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-05-15",
+                "lines": [
+                  "61",
+                  "122",
+                  "1235-1237"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "p90a-ll-package",
+                "name": {
+                  "zh": "LibreLane 3.1.0 版本、维护者及许可 · 0bd32f686e",
+                  "en": "LibreLane 3.1.0 version, maintainers and license · 0bd32f686e",
+                  "zh-tw": "LibreLane 3.1.0 版本、維護者與授權 · 0bd32f686e",
+                  "ja": "LibreLane 3.1.0のバージョン情報、メンテナー、ライセンス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-ll-flow",
+                "name": {
+                  "zh": "LibreLane 流程基类 · 0bd32f686e",
+                  "en": "LibreLane flow base class · 0bd32f686e",
+                  "zh-tw": "LibreLane 流程基底類別 · 0bd32f686e",
+                  "ja": "LibreLaneのフロー基底クラス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/librelane/flows/flow.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-basilisk-rtl",
+                "name": {
+                  "zh": "Basilisk 顶层 RTL 与文件许可 · 560f00f1c1",
+                  "en": "Basilisk top-level RTL and file license · 560f00f1c1",
+                  "zh-tw": "Basilisk 頂層 RTL 與檔案授權條款 · 560f00f1c1",
+                  "ja": "BasiliskのトップレベルRTLとファイルのライセンス · 560f00f1c1"
+                },
+                "author": "pulp-platform/cheshire-ihp130-o",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o/blob/560f00f1c14a7f2f22861df6bb4816eacf7f2e7e/hw/iguana_chip.sv",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-basilisk-readme",
+                "name": {
+                  "zh": "Basilisk 名称沿革与分项许可 · 560f00f1c1",
+                  "en": "Basilisk naming and license scope · 560f00f1c1",
+                  "zh-tw": "Basilisk 名稱沿革與分項授權 · 560f00f1c1",
+                  "ja": "Basiliskの名称の由来とライセンスの適用範囲 · 560f00f1c1"
+                },
+                "author": "pulp-platform/cheshire-ihp130-o",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o/blob/560f00f1c14a7f2f22861df6bb4816eacf7f2e7e/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-fabulous-cli",
+                "name": {
+                  "zh": "FABulous 命令行程序 · 245e1cab7a",
+                  "en": "FABulous command-line entry point · 245e1cab7a",
+                  "zh-tw": "FABulous 命令列程式 · 245e1cab7a",
+                  "ja": "FABulousのコマンドラインのエントリーポイント · 245e1cab7a"
+                },
+                "author": "FPGA-Research/FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous/blob/245e1cab7aec5387ad876543af8cbd48ab1d1ec9/fabulous/fabulous.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-fabulous-license",
+                "name": {
+                  "zh": "FABulous 仓库许可 · 245e1cab7a",
+                  "en": "FABulous repository license · 245e1cab7a",
+                  "zh-tw": "FABulous 儲存庫授權條款 · 245e1cab7a",
+                  "ja": "FABulousリポジトリのライセンス · 245e1cab7a"
+                },
+                "author": "FPGA-Research/FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous/blob/245e1cab7aec5387ad876543af8cbd48ab1d1ec9/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-iic-shell",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 容器启动脚本 · 50f397eb48",
+                  "en": "IIC-OSIC-TOOLS container launch script · 50f397eb48",
+                  "zh-tw": "IIC-OSIC-TOOLS 容器啟動指令碼 · 50f397eb48",
+                  "ja": "IIC-OSIC-TOOLSのコンテナ起動スクリプト · 50f397eb48"
+                },
+                "author": "iic-jku/IIC-OSIC-TOOLS",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/50f397eb4819278ac4127fbc5d689ad659401dbd/start_shell.sh",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90b-yosys",
+                "name": {
+                  "zh": "Yosys 0.72 综合框架与第三方许可说明",
+                  "en": "Yosys 0.72 synthesis framework and third-party terms",
+                  "zh-tw": "Yosys 0.72 邏輯合成框架與第三方授權說明",
+                  "ja": "Yosys 0.72の論理合成フレームワークと第三者のライセンス条件"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ/yosys/blob/fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "yosys-072-source",
+                "name": {
+                  "zh": "Yosys 0.72 官方发布说明",
+                  "en": "Yosys 0.72 release notes",
+                  "zh-tw": "Yosys 0.72 官方釋出說明",
+                  "ja": "Yosys 0.72のリリースノート"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.72",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "consulted": "2026-12-26"
+              },
+              {
+                "id": "p90b-openroad",
+                "name": {
+                  "zh": "OpenROAD 应用程序与许可 · 9680a565b9",
+                  "en": "OpenROAD application and license · 9680a565b9",
+                  "zh-tw": "OpenROAD 應用程式與授權 · 9680a565b9",
+                  "ja": "OpenROADのアプリケーションとライセンス · 9680a565b9"
+                },
+                "author": "The OpenROAD Project",
+                "url": "https://github.com/The-OpenROAD-Project/OpenROAD/blob/9680a565b9701d3933fc26b31707ecb0cf340242/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p10a-spade-compiler",
+                "name": {
+                  "zh": "Spade 0.15.0 编译器入口",
+                  "en": "Spade 0.15.0 compiler entry point",
+                  "zh-tw": "Spade 0.15.0 編譯器進入點",
+                  "ja": "Spade 0.15.0コンパイラのエントリーポイント"
+                },
+                "author": "Spade contributors",
+                "url": "https://github.com/spade-lang/spade/blob/5c588466bef5551acbf5b189c0acc95e71b20c73/spade-compiler/src/lib.rs",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p10a-spade-license",
+                "name": {
+                  "zh": "Spade 0.15.0 编译器和标准库各自的许可范围",
+                  "en": "Separate terms for the Spade 0.15.0 compiler and standard library",
+                  "zh-tw": "Spade 0.15.0 編譯器與標準函式庫各自的授權範圍",
+                  "ja": "Spade 0.15.0のコンパイラと標準ライブラリそれぞれのライセンス条件"
+                },
+                "author": "Spade contributors",
+                "url": "https://github.com/spade-lang/spade/blob/5c588466bef5551acbf5b189c0acc95e71b20c73/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "r83a-foundation",
+                "name": {
+                  "zh": "FOSSi 基金会的法律身份及通信地址",
+                  "en": "FOSSi Foundation legal identity and postal address",
+                  "zh-tw": "FOSSi 基金會的法律身分及通訊地址",
+                  "ja": "FOSSi財団の法人情報と郵送先"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/contact",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "r83a-fossi",
+                "name": {
+                  "zh": "FOSSi 基金会的英国注册信息",
+                  "en": "UK registration of the FOSSi Foundation",
+                  "zh-tw": "FOSSi 基金會的英國註冊資訊",
+                  "ja": "FOSSi財団の英国での登記情報"
+                },
+                "author": "Companies House",
+                "url": "https://find-and-update.company-information.service.gov.uk/company/09848956",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-ef",
+                "name": {
+                  "zh": "chipIgnite 联合公告中的 Efabless 机构所在地",
+                  "en": "Efabless headquarters in the joint chipIgnite announcement",
+                  "zh-tw": "chipIgnite 聯合公告中的 Efabless 機構所在地",
+                  "ja": "chipIgniteの共同発表に記載されたEfablessの本社所在地"
+                },
+                "author": "Efabless and SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/wp-content/uploads/2021/05/Efabless-chipIgnite-Program_joint-PR_FINAL_5.20.21.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-grey-team",
+                "name": {
+                  "zh": "格拉茨技术大学的 Greyhound 项目资料",
+                  "en": "Greyhound project at TU Graz",
+                  "zh-tw": "格拉茨技術大學的 Greyhound 專案資料",
+                  "ja": "グラーツ工科大学のGreyhoundプロジェクト"
+                },
+                "author": "TU Graz Institute of Technical Informatics",
+                "url": "https://www.tugraz.at/fileadmin/user_upload/Institute/ITI/Aktuelles_2025/Thesis/Greyhound_improvement.pdf",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-grey-thesis",
+                "name": {
+                  "zh": "格拉茨技术大学的 Greyhound 论文",
+                  "en": "Greyhound thesis at Graz University of Technology",
+                  "zh-tw": "格拉茨技術大學的 Greyhound 論文",
+                  "ja": "グラーツ工科大学のGreyhoundに関する学位論文"
+                },
+                "author": "Leo Moser · TU Graz",
+                "url": "https://repository.tugraz.at/publications/marc21/x1epy-e1w10/files/90087.pdf?download=1",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "ev81-jku",
+                "name": {
+                  "zh": "林茨开普勒大学的联系地址",
+                  "en": "Johannes Kepler University Linz contact details",
+                  "zh-tw": "林茨開普勒大學的聯絡地址",
+                  "ja": "ヨハネス・ケプラー大学リンツの連絡先"
+                },
+                "author": "Johannes Kepler University Linz",
+                "url": "https://www.jku.at/en/contact/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "basilisk-affiliations",
+                "name": {
+                  "zh": "Basilisk 论文第 1 页的机构署名",
+                  "en": "Basilisk author affiliations on page 1",
+                  "zh-tw": "Basilisk 論文第 1 頁的機構署名",
+                  "ja": "Basilisk論文1ページ目の著者所属"
+                },
+                "author": "Basilisk authors",
+                "url": "https://arxiv.org/pdf/2406.15107v1",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "openlane-april",
+                "name": {
+                  "zh": "Efabless 公布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2",
+                  "zh-tw": "Efabless 公布 OpenLane 2",
+                  "ja": "EfablessがOpenLane 2を発表"
+                },
+                "author": "Efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1781000542212493374",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "51",
+                  "1051-1053"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-history",
+                "name": {
+                  "zh": "LibreLane 发布与项目沿革",
+                  "en": "LibreLane release and project history",
+                  "zh-tw": "LibreLane 釋出與專案沿革",
+                  "ja": "LibreLaneの公開とプロジェクトの沿革"
+                },
+                "author": "Mohamed Gaber · FOSSi Foundation",
+                "url": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-17",
+                "lines": [
+                  "51",
+                  "65",
+                  "1280-1282"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-followup",
+                "name": {
+                  "zh": "Mohamed Gaber 回顾 LibreLane 的发布",
+                  "en": "Mohamed Gaber on releasing LibreLane",
+                  "zh-tw": "Mohamed Gaber 回顧 LibreLane 的釋出",
+                  "ja": "Mohamed Gaberが語るLibreLaneの公開"
+                },
+                "author": "Mohamed Gaber",
+                "authorUrl": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "url": "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1283-1285"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-repo",
+                "name": {
+                  "zh": "LibreLane 实现流程库",
+                  "en": "LibreLane implementation infrastructure",
+                  "zh-tw": "LibreLane 實作流程庫",
+                  "ja": "LibreLaneの実装フロー基盤"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-preprint",
+                "name": {
+                  "zh": "Basilisk 的全开源实现论文",
+                  "en": "The open implementation of Basilisk",
+                  "zh-tw": "Basilisk 的全開源實作論文",
+                  "ja": "オープンソース環境でのBasiliskの実装を扱った論文"
+                },
+                "author": "Paul Scheffler et al.",
+                "url": "https://arxiv.org/abs/2406.15107",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-06-21",
+                "lines": [
+                  "54",
+                  "953-955"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-post",
+                "name": {
+                  "zh": "PULP 团队介绍 Basilisk",
+                  "en": "PULP presents Basilisk",
+                  "zh-tw": "PULP 團隊介紹 Basilisk",
+                  "ja": "PULPチームによるBasiliskの紹介"
+                },
+                "author": "PULP Platform",
+                "authorUrl": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13",
+                "url": "https://x.com/pulp_platform/status/1805186297641701534",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-24",
+                "lines": [
+                  "54",
+                  "956-958"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "basilisk-repo",
+                "name": {
+                  "zh": "Basilisk 项目与 Iguana 名称沿革",
+                  "en": "Basilisk project and the Iguana name",
+                  "zh-tw": "Basilisk 專案與 Iguana 名稱沿革",
+                  "ja": "BasiliskプロジェクトとIguanaの名称の由来"
+                },
+                "author": "PULP Platform",
+                "url": "https://github.com/pulp-platform/cheshire-ihp130-o",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "greyhound-fsic",
+                "name": {
+                  "zh": "Leo Moser 在 FSiC 介绍 Greyhound",
+                  "en": "Leo Moser presents Greyhound at FSiC",
+                  "zh-tw": "Leo Moser 在 FSiC 介紹 Greyhound",
+                  "ja": "Leo MoserがFSiCでGreyhoundを紹介"
+                },
+                "author": "Leo Moser · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "62",
+                  "1297-1299"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "greyhound-post",
+                "name": {
+                  "zh": "Greyhound 设计者报告收到芯片",
+                  "en": "Greyhound designer reports receiving chips",
+                  "zh-tw": "Greyhound 設計者報告收到晶片",
+                  "ja": "Greyhoundの設計者がチップの受領を報告"
+                },
+                "author": "Leo Moser",
+                "authorUrl": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "url": "https://www.linkedin.com/posts/leo-moser_opensource-chip-asic-activity-7404459107300249600-kBQ7",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-10",
+                "lines": [
+                  "62",
+                  "1309-1311"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "spade-counter",
+                "name": {
+                  "zh": "设计者展示 Tiny Tapeout 4 计数器",
+                  "en": "Designer demonstrates a Tiny Tapeout 4 counter",
+                  "zh-tw": "設計者展示 Tiny Tapeout 4 計數器",
+                  "ja": "設計者がTiny Tapeout 4のカウンタを実演"
+                },
+                "author": "TheZoq2",
+                "authorUrl": "https://gitlab.com/thezoq2",
+                "url": "https://mastodon.social/@thezoq2/112688381333657936",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-06-27",
+                "lines": [
+                  "999-1001"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "spade-language",
+                "name": {
+                  "zh": "Spade 硬件描述语言文档",
+                  "en": "Spade hardware description language",
+                  "zh-tw": "Spade 硬體描述語言文件",
+                  "ja": "ハードウェア記述言語Spadeの文書"
+                },
+                "author": "Spade",
+                "url": "https://spade-lang.org/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-docs",
+                "name": {
+                  "zh": "FABulous 框架文档",
+                  "en": "FABulous framework documentation",
+                  "zh-tw": "FABulous 框架文件",
+                  "ja": "FABulousフレームワークの文書"
+                },
+                "author": "FABulous",
+                "url": "https://fabulous.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1263-1265"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-project",
+                "name": {
+                  "zh": "FABulous 阵列生成与用户设计流程",
+                  "en": "FABulous fabric generation and user design flow",
+                  "zh-tw": "FABulous 陣列生成與使用者設計流程",
+                  "ja": "FABulousによるFPGAファブリックの生成とユーザー設計フロー"
+                },
+                "author": "FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "vlsi-signoff",
+                "name": {
+                  "zh": "VLSI Korea 分析流片与量产签核",
+                  "en": "VLSI Korea examines tapeout and production sign-off",
+                  "zh-tw": "VLSI Korea 分析投片與量產簽核",
+                  "ja": "VLSI Koreaがテープアウトと量産時のサインオフの違いを解説"
+                },
+                "author": "VLSI Korea Research",
+                "url": "https://www.vlsi.kr/en/open-source-eda-signoff-gap-en/",
+                "grade": "B",
+                "verification": "checked",
+                "published": "2026-11-17",
+                "lines": [
+                  "1581-1583"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-december",
+                "name": {
+                  "zh": "IIC 工具镜像的工艺清单",
+                  "en": "Process kits in the IIC image",
+                  "zh-tw": "IIC 工具映像檔的製程清單",
+                  "ja": "IICのツールイメージに含まれるプロセスデザインキット"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/blob/50f397eb4819278ac4127fbc5d689ad659401dbd/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1801-1803"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "mpw-call",
+                "name": {
+                  "zh": "SkyWater 宣布开放多项目晶圆投稿",
+                  "en": "SkyWater opens submissions for multi-project wafers",
+                  "zh-tw": "SkyWater 宣布開放多專案晶圓投稿",
+                  "ja": "SkyWaterがマルチプロジェクトウェハへの応募受付を開始"
+                },
+                "author": "SkyWater Technology",
+                "url": "https://www.skywatertechnology.com/google-partners-with-skywater-and-efabless-to-enable-open-source-manufacturing-of-custom-asics/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-11-12",
+                "lines": [
+                  "33",
+                  "377-379"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-tag",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 的 2022.12 标签及说明",
+                  "en": "The 2022.12 tag and README for IIC-OSIC-TOOLS",
+                  "zh-tw": "IIC-OSIC-TOOLS 的 2022.12 標籤及說明",
+                  "ja": "IIC-OSIC-TOOLSの2022.12タグとREADME"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS/tree/2022.12",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "590-592"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "iic-tools-repo",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 项目与许可",
+                  "en": "IIC-OSIC-TOOLS project and license",
+                  "zh-tw": "IIC-OSIC-TOOLS 專案與授權",
+                  "ja": "IIC-OSIC-TOOLSのプロジェクト概要とライセンス"
+                },
+                "author": "IIC · Johannes Kepler University Linz",
+                "url": "https://github.com/iic-jku/IIC-OSIC-TOOLS",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "41",
+                  "1801-1803"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-guide",
+                "name": {
+                  "zh": "Yosys 综合框架文档",
+                  "en": "Yosys synthesis framework documentation",
+                  "zh-tw": "Yosys 合成框架文件",
+                  "ja": "Yosys論理合成フレームワークの文書"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-bibliography",
+                "name": {
+                  "zh": "Yosys 参考文献中的本科论文条目",
+                  "en": "The Yosys thesis in the project bibliography",
+                  "zh-tw": "Yosys 參考文獻中的學士論文條目",
+                  "ja": "Yosysの参考文献一覧に掲載された学部の卒業論文"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "19",
+                  "244-246"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-example",
+                "name": {
+                  "zh": "Yosys 综合实例与网表转换",
+                  "en": "Synthesis and netlist conversion in Yosys",
+                  "zh-tw": "Yosys 合成實例與網表轉換",
+                  "ja": "Yosysによる論理合成とネットリスト変換"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-guide",
+                "name": {
+                  "zh": "OpenROAD 数字芯片设计流程",
+                  "en": "OpenROAD digital design flow",
+                  "zh-tw": "OpenROAD 數位晶片設計流程",
+                  "ja": "OpenROADのデジタルチップ設計フロー"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-history",
+                "name": {
+                  "zh": "OpenROAD 项目时间线",
+                  "en": "OpenROAD project timeline",
+                  "zh-tw": "OpenROAD 專案時間軸",
+                  "ja": "OpenROADプロジェクトの年表"
+                },
+                "author": "OpenROAD",
+                "url": "https://openroad.org/about/timeline.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "23",
+                  "42",
+                  "273-275",
+                  "789-791"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openroad-grant",
+                "name": {
+                  "zh": "加州大学圣迭戈分校牵头开发开源设计自动化工具",
+                  "en": "UC San Diego selected to lead open design automation effort",
+                  "zh-tw": "加州大學聖地牙哥分校主導開發開源設計自動化工具",
+                  "ja": "オープンソースの設計自動化ツール開発をカリフォルニア大学サンディエゴ校が主導"
+                },
+                "author": "UC San Diego Jacobs School of Engineering",
+                "url": "https://jacobsschool.ucsd.edu/news/release/2605?id=2605",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2018-07-24",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "riscv-birthday",
+                "name": {
+                  "zh": "RISC-V 十四周年回顾",
+                  "en": "Fourteen years of RISC-V",
+                  "zh-tw": "RISC-V 十四週年回顧",
+                  "ja": "RISC-Vの14年を振り返る"
+                },
+                "author": "RISC-V International",
+                "url": "https://riscv.org/blog/14-years-of-risc-v-a-journey-of-innovation-and-firsts/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2024-05-14",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-repo",
+                "name": {
+                  "zh": "IHP 开放工艺与使用状态",
+                  "en": "IHP open process kits and release status",
+                  "zh-tw": "IHP 開放製程與使用狀態",
+                  "ja": "IHPのオープンPDKと公開状況"
+                },
+                "author": "IHP",
+                "url": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "43",
+                  "731-733"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ihp-discussion",
+                "name": {
+                  "zh": "Hacker News 上的 IHP 工艺讨论",
+                  "en": "IHP process discussion on Hacker News",
+                  "zh-tw": "Hacker News 上的 IHP 製程討論",
+                  "ja": "Hacker NewsでのIHPプロセスを巡る議論"
+                },
+                "author": "henrikf · Hacker News",
+                "url": "https://news.ycombinator.com/item?id=35107810",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2023-03-11",
+                "lines": [
+                  "734-736"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fossi-maintainers",
+                "name": {
+                  "zh": "FOSSi 核心团队介绍",
+                  "en": "FOSSi core team profiles",
+                  "zh-tw": "FOSSi 核心團隊介紹",
+                  "ja": "FOSSiのコアチーム紹介"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/about-us/core-team",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041",
+                  "2097",
+                  "2099"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab",
+                  "zh-tw": "開羅美國大學開源硬體實驗室專案與論文",
+                  "ja": "カイロ・アメリカン大学（AUC）オープンソースハードウェア研究室のプロジェクトと論文"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-authors",
+                "name": {
+                  "zh": "Ciel 软件包作者信息",
+                  "en": "Ciel package authorship",
+                  "zh-tw": "Ciel 軟體套件作者資訊",
+                  "ja": "Cielパッケージの作者情報"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://github.com/fossi-foundation/ciel/blob/main/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "librelane",
+                "name": {
+                  "zh": "LibreLane",
+                  "en": "LibreLane",
+                  "zh-tw": "LibreLane",
+                  "ja": "LibreLane"
+                },
+                "intro": {
+                  "zh": "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。",
+                  "en": "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows.",
+                  "zh-tw": "LibreLane 是從 OpenLane 2 延續而來的開源 ASIC 實作框架，支援設計者組合、修改和共享設計流程。",
+                  "ja": "LibreLaneはOpenLane 2から派生したオープンソースのASIC実装フレームワークだ。設計者はフローを組み立て、変更し、共有できる。"
+                },
+                "aliases": [
+                  "OpenLane 2",
+                  "OpenLane2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LibreLane 3.1.0 · 0bd32f686e",
+                  "repository": {
+                    "name": "librelane/librelane",
+                    "revision": "0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4",
+                    "source": "p90a-ll-flow",
+                    "license": "Apache-2.0",
+                    "licenseSource": "p90a-ll-package"
+                  },
+                  "maintainers": {
+                    "names": [
+                      "Mohamed Gaber",
+                      "Leo Moser"
+                    ],
+                    "source": "p90a-ll-package"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-ll-flow"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "p90a-ll-package",
+                  "scope": {
+                    "zh": "LibreLane 把芯片实现步骤组织成可配置流程。3.1.0 版的维护与许可记录只针对框架本身。",
+                    "en": "LibreLane organizes chip implementation steps into configurable flows. The 3.1.0 maintainer and license records cover the framework itself.",
+                    "zh-tw": "LibreLane 將晶片實作步驟組成可設定的流程。3.1.0 版的維護與授權紀錄僅適用於框架本身。",
+                    "ja": "LibreLaneはチップ実装の各工程を組み替え可能なフローにまとめる。バージョン3.1.0の保守担当者とライセンスの記録はフレームワーク本体に限られる。"
+                  },
+                  "locator": {
+                    "zh": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、两名维护者和 Apache-2.0。librelane/flows/flow.py 第 216 行定义 Flow 基类。",
+                    "en": "At 0bd32f686e, pyproject.toml lines 3–10 identify the version, both maintainers and Apache-2.0. Line 216 of librelane/flows/flow.py defines the Flow base class.",
+                    "zh-tw": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、兩名維護者與 Apache-2.0。librelane/flows/flow.py 第 216 行定義 Flow 基底類別。",
+                    "ja": "0bd32f686e版のpyproject.tomlの3～10行目に、バージョン、2人のメンテナー、Apache-2.0の記載がある。librelane/flows/flow.pyの216行目で基底クラスFlowを定義している。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "librelane-repo"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "librelane-history",
+                  "librelane-repo",
+                  "librelane-followup",
+                  "openlane-april",
+                  "p90a-ll-package",
+                  "p90a-ll-flow"
+                ]
+              },
+              {
+                "id": "basilisk",
+                "name": {
+                  "zh": "Basilisk 系统芯片",
+                  "en": "Basilisk SoC",
+                  "zh-tw": "Basilisk 系統單晶片",
+                  "ja": "Basilisk SoC"
+                },
+                "intro": {
+                  "zh": "Basilisk 是 PULP 团队面向 IHP 130 nm 工艺开发的 64 位 RISC-V 系统芯片，设计目标包括运行 Linux。",
+                  "en": "Basilisk is a 64-bit RISC-V SoC from the PULP team for IHP’s 130 nm process. Its design goals include running Linux.",
+                  "zh-tw": "Basilisk 是 PULP 團隊針對 IHP 130 nm 製程開發的 64 位元 RISC-V 系統單晶片，設計目標包括執行 Linux。",
+                  "ja": "BasiliskはPULPチームがIHPの130 nmプロセス向けに開発した64ビットRISC-V SoCで、Linuxの動作を設計目標の一つとする。"
+                },
+                "aliases": [
+                  "Basilisk",
+                  "Iguana"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Basilisk / 2024",
+                  "repository": {
+                    "name": "pulp-platform/cheshire-ihp130-o",
+                    "revision": "560f00f1c14a7f2f22861df6bb4816eacf7f2e7e",
+                    "source": "p90a-basilisk-rtl",
+                    "license": "SHL-0.51 (top-level RTL) / Apache-2.0 (software)",
+                    "licenseSource": "p90a-basilisk-readme"
+                  },
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "p90a-basilisk-rtl"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "basilisk-preprint"
+                    },
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "basilisk-repo"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "submitted",
+                    "source": "basilisk-preprint"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "basilisk-preprint",
+                  "scope": {
+                    "zh": "Basilisk 是面向 IHP 130 nm 工艺的 RISC-V 片上系统。顶层 RTL 采用 SHL-0.51，软件另用 Apache-2.0，投片阶段以 2024 年论文为准。",
+                    "en": "Basilisk is a RISC-V SoC targeting IHP 130 nm. The top-level RTL uses SHL-0.51 and the software uses Apache-2.0. The tapeout status follows the 2024 paper.",
+                    "zh-tw": "Basilisk 是採用 IHP 130 nm 製程的 RISC-V 系統單晶片。頂層 RTL 採 SHL-0.51，軟體另採 Apache-2.0，投片階段依 2024 年論文記錄。",
+                    "ja": "BasiliskはIHPの130 nmプロセス向けのRISC-V SoCだ。トップレベルRTLにはSHL-0.51、ソフトウェアにはApache-2.0が適用される。テープアウトの状況は2024年の論文に基づく。"
+                  },
+                  "locator": {
+                    "zh": "论文摘要列出工艺、工具和投片。560f00f1c1 版 README 第 3–5、15 行说明 Iguana 旧名和许可例外，hw/iguana_chip.sv 第 1–10 行注明顶层授权。苏黎世联邦理工学院的 2024 年芯片表列出 IHP 和 QFN88。2025 年论文报告 1.2 V 下实测 62 MHz，未将样片对应到上述源码版本或具体批次。",
+                    "en": "The abstract identifies the process, tools and tapeout. At 560f00f1c1, README lines 3–5 and 15 explain the Iguana name and license exceptions. See hw/iguana_chip.sv lines 1–10 for the top level. The 2024 ETH Zurich record lists IHP and QFN88. The 2025 paper reports 62 MHz at 1.2 V without identifying the sample’s exact source revision or shuttle run.",
+                    "zh-tw": "論文摘要列出製程、工具與投片。560f00f1c1 版 README 第 3–5、15 行說明 Iguana 舊名與授權例外，hw/iguana_chip.sv 第 1–10 行註明頂層授權。蘇黎世聯邦理工學院的 2024 年晶片表列出 IHP 與 QFN88。2025 年論文報告在 1.2 V 下實測 62 MHz，未將樣品對應至上述原始碼版本或特定批次。",
+                    "ja": "論文の要旨にプロセス、ツール、テープアウトの記載がある。560f00f1c1版のREADMEの3～5行目と15行目には旧称Iguanaとライセンスの例外に関する説明がある。トップレベルのライセンスはhw/iguana_chip.svの1～10行目を参照。スイス連邦工科大学チューリッヒ校の2024年の記録にはIHPとQFN88が挙がっている。2025年の論文は1.2 Vで62 MHzという実測値を報告しているが、試料に対応するソースコードのリビジョンやシャトルは特定していない。"
+                  },
+                  "runSources": [
+                    "p100-basilisk-eth",
+                    "basilisk-measurements",
+                    "p90a-basilisk-rtl"
+                  ],
+                  "functions": [
+                    {
+                      "role": "soc",
+                      "source": "basilisk-preprint"
+                    }
+                  ]
+                },
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-post",
+                  "basilisk-repo",
+                  "p90a-basilisk-rtl",
+                  "p90a-basilisk-readme",
+                  "p100-basilisk-eth",
+                  "basilisk-measurements"
+                ]
+              },
+              {
+                "id": "greyhound",
+                "name": {
+                  "zh": "Greyhound 系统芯片",
+                  "en": "Greyhound SoC",
+                  "zh-tw": "Greyhound 系統單晶片",
+                  "ja": "Greyhound SoC"
+                },
+                "intro": {
+                  "zh": "Greyhound 将 RISC-V 处理器与可重配置逻辑集成在同一块芯片上，采用 IHP SG13G2 工艺。",
+                  "en": "Greyhound combines a RISC-V processor and reconfigurable logic on one chip using the IHP SG13G2 process.",
+                  "zh-tw": "Greyhound 將 RISC-V 處理器與可重組邏輯整合在同一塊晶片上，採用 IHP SG13G2 製程。",
+                  "ja": "GreyhoundはIHP SG13G2プロセスを使い、RISC-Vプロセッサと再構成可能な論理回路を1個のチップに集積した。"
+                },
+                "aliases": [
+                  "Greyhound",
+                  "CV32E40X"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Greyhound / 2025",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "greyhound-fsic"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "greyhound-fsic"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "returned",
+                    "source": "greyhound-post"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "greyhound-fsic",
+                  "scope": {
+                    "zh": "Greyhound 将 RISC-V 处理器与嵌入式 FPGA 集成在同一芯片上。开放记录限于设计工具和 IHP SG13G2 工艺套件，收片消息未确认实测。",
+                    "en": "Greyhound integrates a RISC-V processor and an embedded FPGA on one chip. The openness assessment covers the design tools and IHP SG13G2 process design kit only. The delivery report does not confirm any test results.",
+                    "zh-tw": "Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。",
+                    "ja": "GreyhoundはRISC-Vプロセッサと組み込みFPGAを1個のチップに集積している。公開状況を確認したのは設計ツールとIHP SG13G2のPDKに限られる。チップ受領の報告には実測結果の記載がない。"
+                  },
+                  "locator": {
+                    "zh": "2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。摘要末段将 2025 年 4 月送制归入 IHP Free MPW。收片帖将焊接和首次上电列为后续工作。",
+                    "en": "The first two paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. At the start of his December update, Moser confirms that the chip had arrived. The abstract links the April 2025 submission to the IHP Free MPW program. In his post about receiving the chip, Moser lists soldering and initial bring-up as the next steps.",
+                    "zh-tw": "2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。摘要末段將 2025 年 4 月送製歸入 IHP Free MPW。收到晶片的貼文將焊接與首次上電列為後續工作。",
+                    "ja": "FSiC 2025の講演要旨の冒頭2段落にはプロセス、CV32E40X、FABulousの記載がある。要旨の末尾では2025年4月にIHP Free MPW向けに製造用データを提出したと述べている。Moserは12月の近況報告の冒頭でチップの到着を確認し、はんだ付けと初期動作確認を今後の作業に挙げた。"
+                  },
+                  "runSources": [
+                    "greyhound-fsic",
+                    "greyhound-post"
+                  ],
+                  "functions": [
+                    {
+                      "role": "soc",
+                      "source": "greyhound-fsic"
+                    }
+                  ]
+                },
+                "sources": [
+                  "greyhound-fsic",
+                  "greyhound-post"
+                ]
+              },
+              {
+                "id": "fabulous",
+                "name": {
+                  "zh": "FABulous 嵌入式 FPGA 框架",
+                  "en": "FABulous embedded FPGA framework",
+                  "zh-tw": "FABulous 嵌入式 FPGA 框架",
+                  "ja": "組み込みFPGA向けフレームワークFABulous"
+                },
+                "intro": {
+                  "zh": "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。",
+                  "en": "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it.",
+                  "zh-tw": "FABulous 根據架構描述生成可嵌入晶片的 FPGA 陣列，併為使用者設計提供配套工具。",
+                  "ja": "FABulousはアーキテクチャの記述からチップに組み込めるFPGAファブリックを生成し、その上で動かす回路の設計ツールも提供する。"
+                },
+                "aliases": [
+                  "FABulous",
+                  "eFPGA"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "FABulous · 245e1cab7a",
+                  "repository": {
+                    "name": "FPGA-Research/FABulous",
+                    "revision": "245e1cab7aec5387ad876543af8cbd48ab1d1ec9",
+                    "source": "p90a-fabulous-cli",
+                    "license": "Apache-2.0",
+                    "licenseSource": "p90a-fabulous-license"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-fabulous-cli"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "fabulous-project",
+                  "scope": {
+                    "zh": "FABulous 用于生成嵌入式 FPGA 阵列。工具层只核对框架入口，生成设计与外部工具的许可需另查。",
+                    "en": "FABulous generates embedded FPGA fabrics. The tools entry covers its command-line interface. Generated designs and external tools require separate checks.",
+                    "zh-tw": "FABulous 用來產生嵌入式 FPGA 陣列。工具層僅核對框架進入點，產出的設計與外部工具須另查授權。",
+                    "ja": "FABulousは組み込みFPGAのファブリックを生成する。ツールの確認はコマンドラインインターフェースに限られ、生成した設計や外部ツールのライセンスは別途確認が必要だ。"
+                  },
+                  "locator": {
+                    "zh": "README 的框架介绍列出 Yosys 与 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行说明入口，根目录 LICENSE 列出 Apache-2.0。",
+                    "en": "The framework overview names Yosys and nextpnr. At 245e1cab7a, fabulous/fabulous.py lines 1–5 describe the entry point. The root LICENSE specifies Apache-2.0.",
+                    "zh-tw": "README 的框架介紹列出 Yosys 與 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行說明進入點，根目錄 LICENSE 列出 Apache-2.0。",
+                    "ja": "READMEのフレームワークの概要にYosysとnextpnrの記載がある。245e1cab7a版のfabulous/fabulous.pyの1～5行目にエントリーポイントの説明があり、ルートディレクトリのLICENSEにはApache-2.0とある。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "fabulous-project"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa"
+                  ]
+                },
+                "sources": [
+                  "fabulous-docs",
+                  "fabulous-project",
+                  "greyhound-fsic",
+                  "p90a-fabulous-cli",
+                  "p90a-fabulous-license"
+                ]
+              },
+              {
+                "id": "spade",
+                "name": {
+                  "zh": "Spade 硬件描述语言",
+                  "en": "Spade hardware description language",
+                  "zh-tw": "Spade 硬體描述語言",
+                  "ja": "ハードウェア記述言語Spade"
+                },
+                "intro": {
+                  "zh": "Spade 把流水线延迟写进语言的类型系统，让设计者在硬件描述中直接表达流水级。",
+                  "en": "Spade represents pipeline latency in its type system so designers can express pipeline stages directly in hardware descriptions.",
+                  "zh-tw": "Spade 把管線延遲納入型別系統，讓設計者可在硬體描述中直接表達各管線階段。",
+                  "ja": "Spadeはパイプラインのレイテンシを型システムで表現するため、設計者はハードウェア記述の中でパイプラインの段を直接指定できる。"
+                },
+                "aliases": [
+                  "Spade",
+                  "Spade HDL"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Spade compiler v0.15.0 · 5c588466be",
+                  "repository": {
+                    "name": "spade-lang/spade",
+                    "revision": "5c588466bef5551acbf5b189c0acc95e71b20c73",
+                    "source": "p10a-spade-compiler",
+                    "license": "EUPL-1.2",
+                    "licenseSource": "p10a-spade-license"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p10a-spade-compiler"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "spade-language",
+                  "scope": {
+                    "zh": "Spade 用硬件描述语言表达流水线，工具层只记录 0.15.0 编译器，标准库另有许可。",
+                    "en": "Spade is a hardware description language for pipelined designs. The assessment covers version 0.15.0 of the compiler. The standard library has separate licensing terms.",
+                    "zh-tw": "Spade 以硬體描述語言表達管線，工具層只記錄 0.15.0 編譯器，標準函式庫另有授權。",
+                    "ja": "Spadeはパイプライン設計用のハードウェア記述言語だ。確認対象はコンパイラのバージョン0.15.0で、標準ライブラリには別のライセンスが適用される。"
+                  },
+                  "locator": {
+                    "zh": "版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 入口。README 第 40–44 行将编译器的 EUPL-1.2 与标准库的 MIT 和 Apache 条款分开。",
+                    "en": "At v0.15.0, compile starts on line 93 of spade-compiler/src/lib.rs. README lines 40–44 distinguish EUPL-1.2 for the compiler from the MIT and Apache terms for the standard library.",
+                    "zh-tw": "版本 v0.15.0 的 spade-compiler/src/lib.rs 第 93 行是 compile 進入點。README 第 40–44 行區分編譯器的 EUPL-1.2 與標準函式庫的 MIT 和 Apache 條款。",
+                    "ja": "v0.15.0ではspade-compiler/src/lib.rsの93行目からcompileの定義が始まる。READMEの40～44行目では、コンパイラのEUPL-1.2と標準ライブラリのMITおよびApacheのライセンスを区別している。"
+                  },
+                  "functions": [
+                    {
+                      "role": "hdl",
+                      "source": "spade-language"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "spade-language",
+                  "spade-counter",
+                  "p10a-spade-compiler",
+                  "p10a-spade-license"
+                ]
+              },
+              {
+                "id": "design-signoff",
+                "name": {
+                  "zh": "芯片设计签核",
+                  "en": "Chip design sign-off",
+                  "zh-tw": "晶片設計簽核",
+                  "ja": "チップ設計のサインオフ"
+                },
+                "intro": {
+                  "zh": "设计签核用于判断芯片设计是否满足投产前的验证要求。VLSI Korea 的分析讨论了工厂认可的检查流程和硅片实测之间的关系。",
+                  "en": "Design sign-off assesses whether a chip meets verification requirements before production. VLSI Korea examines the connection between foundry-qualified checks and measurements on silicon.",
+                  "zh-tw": "設計簽核用於判斷晶片設計是否符合投產前的驗證要求。VLSI Korea 的分析討論了晶圓廠認可的檢查流程與晶片實測之間的關係。",
+                  "ja": "設計のサインオフでは、チップが量産前の検証要件を満たすかどうかを判断する。VLSI Koreaは、ファウンドリが認めた検証手順と実チップでの測定の関係を分析している。"
+                },
+                "aliases": [
+                  "signoff",
+                  "sign-off",
+                  "量产签核"
+                ],
+                "kind": "technology",
+                "sources": [
+                  "vlsi-signoff"
+                ]
+              },
+              {
+                "id": "openlane",
+                "name": {
+                  "zh": "OpenLane",
+                  "en": "OpenLane",
+                  "zh-tw": "OpenLane",
+                  "ja": "OpenLane"
+                },
+                "intro": {
+                  "zh": "OpenLane 将数字设计从寄存器传输级描述转换为芯片版图。Efabless 在早期开放流片计划中提供了支持 SKY130 的版本。",
+                  "en": "OpenLane takes a digital design from register-transfer level (RTL) to a physical layout. Efabless provided a version with SKY130 support for early open shuttle runs.",
+                  "zh-tw": "OpenLane 將數位設計從暫存器傳輸層級描述轉換為晶片佈局。Efabless 在早期開放投片計畫中提供了支援 SKY130 的版本。",
+                  "ja": "OpenLaneはレジスタ転送レベル（RTL）で記述したデジタル回路からチップの物理レイアウトを生成する。初期の公開シャトル向けにEfablessがSKY130対応版を提供した。"
+                },
+                "aliases": [
+                  "openLANE"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenLane / 2020",
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "mpw-call"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "mpw-call",
+                  "scope": {
+                    "zh": "2020 年 Efabless 发布了支持 SKY130 的 OpenLane 数字设计流程。公告列出的 Apache-2.0 适用于当时的工具。",
+                    "en": "In 2020, Efabless released a version of the OpenLane digital design flow with SKY130 support. The announcement specifies Apache-2.0 for that release.",
+                    "zh-tw": "2020 年 Efabless 發布支援 SKY130 的 OpenLane 數位設計流程。公告列出的 Apache-2.0 適用於當時的工具。",
+                    "ja": "2020年、EfablessはSKY130に対応したデジタル設計フローOpenLaneを公開した。発表に記載されたApache-2.0は当時のリリースに適用される。"
+                  },
+                  "locator": {
+                    "zh": "查 SkyWater 2020 年 11 月 12 日征集公告中介绍 openLANE 的段落，列有 RTL 到 GDS 的流程与许可。",
+                    "en": "The openLANE paragraph in SkyWater’s November 12, 2020 call describes the RTL-to-GDS flow and its license.",
+                    "zh-tw": "見 SkyWater 2020 年 11 月 12 日徵件公告介紹 openLANE 的段落，列有 RTL 到 GDS 的流程與授權。",
+                    "ja": "SkyWaterの2020年11月12日付募集案内でopenLANEを扱った段落に、RTLからGDSまでのフローとライセンスの説明がある。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "mpw-call"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "mpw-call"
+                ]
+              },
+              {
+                "id": "iic-osic-tools",
+                "name": {
+                  "zh": "IIC-OSIC-TOOLS 设计环境",
+                  "en": "IIC-OSIC-TOOLS design environment",
+                  "zh-tw": "IIC-OSIC-TOOLS 設計環境",
+                  "ja": "設計環境IIC-OSIC-TOOLS"
+                },
+                "intro": {
+                  "zh": "林茨约翰内斯·开普勒大学集成电路研究所把模拟和数字芯片设计工具打包到 Docker 镜像中。",
+                  "en": "The Institute for Integrated Circuits at Johannes Kepler University Linz packages analog and digital chip design tools in a Docker image.",
+                  "zh-tw": "林茨約翰內斯·開普勒大學積體電路研究所把類比和數位晶片設計工具打包到 Docker 映像檔中。",
+                  "ja": "ヨハネス・ケプラー大学リンツの集積回路研究所は、アナログおよびデジタルチップの設計ツールをDockerイメージにまとめている。"
+                },
+                "aliases": [
+                  "IIC-OSIC-TOOLS",
+                  "JKU"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "IIC-OSIC-TOOLS · 50f397eb48",
+                  "repository": {
+                    "name": "iic-jku/IIC-OSIC-TOOLS",
+                    "revision": "50f397eb4819278ac4127fbc5d689ad659401dbd",
+                    "source": "p90a-iic-shell",
+                    "license": "Apache-2.0 (start_shell.sh)",
+                    "licenseSource": "p90a-iic-shell"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-iic-shell"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "iic-december",
+                  "scope": {
+                    "zh": "该容器为模拟与数字设计提供工具环境。启动脚本采用 Apache-2.0，预装工具和工艺套件需要逐项核对许可。",
+                    "en": "The container includes analog and digital design tools. The Apache-2.0 license covers the launch script. Check the license for each bundled tool and process design kit separately.",
+                    "zh-tw": "這套容器提供類比與數位設計工具環境。啟動指令碼採 Apache-2.0，預裝工具與製程套件須逐項核對授權。",
+                    "ja": "このコンテナにはアナログとデジタルの設計ツールが含まれる。起動スクリプトのライセンスはApache-2.0。収録ツールとPDKのライセンスは個別に確認する必要がある。"
+                  },
+                  "locator": {
+                    "zh": "50f397eb48 版 README 第 13 行说明用途，Installed PDKs 节列出预装工艺套件。start_shell.sh 第 3–12 行注明脚本职责和许可。",
+                    "en": "At 50f397eb48, README line 13 describes the design flows. Installed PDKs lists the included kits. See start_shell.sh lines 3–12 for the script’s role and license.",
+                    "zh-tw": "50f397eb48 版 README 第 13 行說明用途，Installed PDKs 一節列出預裝製程套件。start_shell.sh 第 3–12 行註明指令碼用途與授權。",
+                    "ja": "50f397eb48版のREADMEの13行目に設計フローの説明があり、「Installed PDKs」に収録キットの一覧がある。起動スクリプトの役割とライセンスはstart_shell.shの3～12行目を参照。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "iic-december"
+                    },
+                    {
+                      "role": "analog",
+                      "source": "iic-december"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa"
+                  ]
+                },
+                "sources": [
+                  "iic-tools-tag",
+                  "iic-tools-repo",
+                  "iic-december",
+                  "p90a-iic-shell"
+                ]
+              },
+              {
+                "id": "yosys",
+                "name": {
+                  "zh": "Yosys 逻辑综合框架",
+                  "en": "Yosys synthesis framework",
+                  "zh-tw": "Yosys 邏輯合成框架",
+                  "ja": "論理合成フレームワークYosys"
+                },
+                "intro": {
+                  "zh": "Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。",
+                  "en": "Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms.",
+                  "zh-tw": "Yosys 是一套開源的暫存器傳輸層級合成框架。它讓設計者把硬體描述轉換成邏輯網表，也讓研究者試驗不同的合成演算法。",
+                  "ja": "Yosysはレジスタ転送レベルの論理合成に使うオープンソースのフレームワークだ。設計者はハードウェア記述をネットリストに変換でき、研究者はさまざまな合成アルゴリズムを試せる。"
+                },
+                "aliases": [
+                  "Yosys",
+                  "Yosys Open Synthesis Suite"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Yosys 0.72",
+                  "repository": {
+                    "name": "YosysHQ/yosys",
+                    "revision": "fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026",
+                    "source": "p90b-yosys",
+                    "license": "ISC",
+                    "licenseSource": "p90b-yosys"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "yosys-guide"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "yosys-guide",
+                  "scope": {
+                    "zh": "Yosys 将 RTL 综合为网表。0.72 版框架采用 ISC 许可，abc 和 libs 目录中的第三方软件另有条款。",
+                    "en": "Yosys synthesizes RTL into netlists. The 0.72 framework uses the ISC license. Third-party software in abc and libs has separate terms.",
+                    "zh-tw": "Yosys 對 RTL 進行邏輯合成以產生網表。0.72 版框架採用 ISC 授權，abc 和 libs 目錄中的第三方軟體另有條款。",
+                    "ja": "YosysはRTLを論理合成してネットリストを生成する。0.72版のフレームワークにはISCライセンスが適用される。abcおよびlibsの第三者製ソフトウェアには別の条件がある。"
+                  },
+                  "locator": {
+                    "zh": "发布页将 v0.72 对应到 fef5737。该版 README 第 4–6 行介绍综合功能，第 16–22 行区分框架和第三方软件的许可。",
+                    "en": "The release page links v0.72 to fef5737. README lines 4–6 describe synthesis and lines 16–22 separate the framework license from third-party terms.",
+                    "zh-tw": "發布頁將 v0.72 對應到 fef5737。該版 README 第 4–6 行介紹邏輯合成功能，第 16–22 行區分框架與第三方軟體的授權。",
+                    "ja": "リリースページではv0.72がfef5737に対応する。この版のREADMEの4～6行目に論理合成の説明があり、16～22行目にはフレームワークと第三者製ソフトウェアのライセンスが分けて記載されている。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "yosys-guide"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "yosys-guide",
+                  "yosys-bibliography",
+                  "yosys-example",
+                  "p90b-yosys",
+                  "yosys-072-source"
+                ]
+              },
+              {
+                "id": "openroad",
+                "name": {
+                  "zh": "OpenROAD",
+                  "en": "OpenROAD",
+                  "zh-tw": "OpenROAD",
+                  "ja": "OpenROAD"
+                },
+                "intro": {
+                  "zh": "OpenROAD 开发开源数字芯片设计工具，目标是把寄存器传输级描述自动转换为 GDSII 版图。加州大学圣迭戈分校牵头组织了项目团队。",
+                  "en": "OpenROAD develops open tools to automate the path from a register-transfer level design to a GDSII layout. UC San Diego led the project team.",
+                  "zh-tw": "OpenROAD 開發開源數位晶片設計工具，目標是把暫存器傳輸層級描述自動轉換為 GDSII 佈局。加州大學聖地牙哥分校主導組織了專案團隊。",
+                  "ja": "OpenROADでは、レジスタ転送レベルの記述からGDSIIレイアウトを生成する工程を自動化するため、オープンソースのツールを開発している。カリフォルニア大学サンディエゴ校がプロジェクトチームを率いた。"
+                },
+                "aliases": [
+                  "OpenROAD Project",
+                  "OpenROAD 项目"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "OpenROAD",
+                  "repository": {
+                    "name": "The-OpenROAD-Project/OpenROAD",
+                    "revision": "9680a565b9701d3933fc26b31707ecb0cf340242",
+                    "source": "p90b-openroad",
+                    "license": "BSD-3-Clause",
+                    "licenseSource": "p90b-openroad"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "openroad-guide"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "openroad-guide",
+                  "scope": {
+                    "zh": "OpenROAD 为数字电路布局布线。BSD 三条款许可记录限于该应用，整套流程还调用其他工具。",
+                    "en": "OpenROAD places and routes digital circuits. The BSD 3-Clause record covers the application. The full flow invokes additional tools.",
+                    "zh-tw": "OpenROAD 負責數位電路的擺置與繞線。BSD 三條款授權紀錄限於該應用程式，完整流程還會呼叫其他工具。",
+                    "ja": "OpenROADはデジタル回路の配置配線を行う。3条項BSDライセンスの記録はアプリケーション本体に限られ、フロー全体ではほかのツールも呼び出す。"
+                  },
+                  "locator": {
+                    "zh": "文档首页分列 Application 和 Flow。9680a565b9 版 README 的 About OpenROAD 和 License 两节说明用途与许可。",
+                    "en": "The documentation lists Application and Flow separately. See About OpenROAD and License in the README at 9680a565b9.",
+                    "zh-tw": "文件首頁分列 Application 與 Flow。9680a565b9 版 README 的 About OpenROAD 與 License 兩節說明用途與授權。",
+                    "ja": "文書のトップページには「Application」と「Flow」が別々に記載されている。9680a565b9版のREADMEの「About OpenROAD」と「License」を参照。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "openroad-guide"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "openroad-guide",
+                  "openroad-history",
+                  "openroad-grant",
+                  "p90b-openroad"
+                ]
+              },
+              {
+                "id": "risc-v",
+                "name": {
+                  "zh": "RISC-V 指令集",
+                  "en": "RISC-V",
+                  "zh-tw": "RISC-V 指令集",
+                  "ja": "RISC-V命令セット"
+                },
+                "intro": {
+                  "zh": "RISC-V 是开放的指令集架构。实现同一套指令的处理器可以采用不同的微架构和许可方式。",
+                  "en": "RISC-V is an open instruction set architecture. Processors that implement it can differ in microarchitecture and licensing.",
+                  "zh-tw": "RISC-V 是開放的指令集架構。實作同一套指令的處理器可以採用不同的微架構和授權方式。",
+                  "ja": "RISC-Vはオープンな命令セットアーキテクチャだ。同じ命令セットを実装したプロセッサでも、マイクロアーキテクチャやライセンスは異なり得る。"
+                },
+                "aliases": [
+                  "RISC V",
+                  "RISCV",
+                  "ISA",
+                  "指令集架构",
+                  "Berkeley"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "RISC-V / ISA",
+                  "layers": [
+                    {
+                      "layer": "isa",
+                      "access": "open",
+                      "source": "riscv-birthday"
+                    }
+                  ]
+                },
+                "sources": [
+                  "riscv-birthday"
+                ]
+              },
+              {
+                "id": "sg13g2",
+                "name": {
+                  "zh": "IHP SG13G2 开放工艺套件",
+                  "en": "IHP SG13G2 open process kit",
+                  "zh-tw": "IHP SG13G2 開放製程套件",
+                  "ja": "IHP SG13G2オープンPDK"
+                },
+                "intro": {
+                  "zh": "IHP 的 SG13G2 设计套件面向 130 nm BiCMOS 工艺，支持模拟、混合信号和射频电路设计。",
+                  "en": "IHP’s SG13G2 kit targets a 130 nm BiCMOS process for analog, mixed-signal and radio-frequency designs.",
+                  "zh-tw": "IHP 的 SG13G2 設計套件針對 130 nm BiCMOS 製程，支援類比、混合訊號和射頻電路設計。",
+                  "ja": "IHPのSG13G2キットは130 nm BiCMOSプロセスを対象とし、アナログ、ミックスドシグナル、RF回路の設計に対応する。"
+                },
+                "aliases": [
+                  "IHP SG13G2",
+                  "SG13G2",
+                  "IHP-Open-PDK"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "SG13G2 / Early access",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ihp-repo"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ihp-repo",
+                  "ihp-discussion"
+                ]
+              },
+              {
+                "id": "mohamed-gaber",
+                "name": {
+                  "zh": "Mohamed Gaber",
+                  "en": "Mohamed Gaber",
+                  "zh-tw": "Mohamed Gaber",
+                  "ja": "Mohamed Gaber"
+                },
+                "intro": {
+                  "zh": "Mohamed Gaber 参与维护 OpenLane，也是后来演变为 LibreLane 的重写版本的主要作者。",
+                  "en": "Mohamed Gaber has maintained OpenLane and was the principal author of the rewrite that became LibreLane.",
+                  "zh-tw": "Mohamed Gaber 參與維護 OpenLane，也是後來演變為 LibreLane 的重寫版本的主要作者。",
+                  "ja": "Mohamed GaberはOpenLaneの保守に携わったほか、後にLibreLaneへと発展する全面改訂版の開発で中心的な役割を担った。"
+                },
+                "aliases": [
+                  "Donn",
+                  "LibreLane",
+                  "OpenLane"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fossi-maintainers",
+                  "auc-lab",
+                  "ciel-authors"
+                ]
+              },
+              {
+                "id": "vlsi-korea",
+                "name": {
+                  "zh": "VLSI Korea",
+                  "en": "VLSI Korea",
+                  "zh-tw": "VLSI Korea",
+                  "ja": "VLSI Korea"
+                },
+                "intro": {
+                  "zh": "VLSI Korea 的技术分析讨论了开源设计工具在流片和签核阶段分别能做什么。",
+                  "en": "VLSI Korea examined how open design tools are used for tapeout and sign-off.",
+                  "zh-tw": "VLSI Korea 的技術分析討論了開源設計工具在投片和簽核階段分別能做什麼。",
+                  "ja": "VLSI Koreaは、テープアウトとサインオフの各段階でオープンソース設計ツールがどのように使われるかを分析した。"
+                },
+                "aliases": [
+                  "VLSI Korea Research"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "vlsi-signoff"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "openlane2-preview",
+                "title": {
+                  "zh": "OpenLane 2 开始试用",
+                  "en": "OpenLane 2 enters early use",
+                  "zh-tw": "OpenLane 2 開始試用",
+                  "ja": "OpenLane 2の試用版を提供開始"
+                },
+                "summary": {
+                  "zh": "Mohamed Gaber 回忆，Efabless 在当月试推出重写的流程，团队还在等待芯片实测，以检查静态时序分析的质量。",
+                  "en": "Mohamed Gaber recalls that Efabless introduced the rewritten flow on a limited basis while the team awaited silicon to check static timing results.",
+                  "zh-tw": "Mohamed Gaber 回憶，Efabless 在當月試推出重寫的流程，團隊還在等待晶片實測，以檢查靜態時序分析的品質。",
+                  "ja": "Mohamed Gaberによると、Efablessはこの月に全面的に書き直した設計フローの試験提供を始めた。当時、チームは静的タイミング解析の結果を実測値と照合するため、試作チップの完成を待っていた。"
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "openlane"
+                ],
+                "on": "2024-02",
+                "entity": "librelane",
+                "sources": [
+                  "librelane-history"
+                ],
+                "location": "geo-openlane2-preview-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "试用由美国 Efabless 推出，未定位使用者。",
+                    "en": "US-based Efabless introduced the preview. User locations are unspecified.",
+                    "zh-tw": "試用由美國 Efabless 推出，未定位使用者。",
+                    "ja": "試用版の提供元は米国のEfabless。利用者の所在地は不明。"
+                  },
+                  "source": "librelane-history"
+                }
+              },
+              {
+                "id": "openlane2-announcement",
+                "title": {
+                  "zh": "Efabless 公开宣布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2",
+                  "zh-tw": "Efabless 公開宣布 OpenLane 2",
+                  "ja": "EfablessがOpenLane 2を正式発表"
+                },
+                "summary": {
+                  "zh": "公告强调用户可以自定义设计流程。原帖发布于协调世界时 4 月 18 日 16 时 43 分，按素材库的新加坡时区记为 4 月 19 日。",
+                  "en": "The announcement highlighted custom design flows. The post appeared at 16:43 UTC on April 18, which was April 19 in the archive’s Singapore time zone.",
+                  "zh-tw": "公告強呼叫戶可以自訂設計流程。原始貼文發布於世界協調時間 4 月 18 日 16 時 43 分，按素材庫的新加坡時區記為 4 月 19 日。",
+                  "ja": "発表では利用者が設計フローをカスタマイズできる点を強調した。元の投稿は協定世界時4月18日16時43分で、本資料ではシンガポール時間の4月19日とした。"
+                },
+                "kind": "release",
+                "topics": [
+                  "eda"
+                ],
+                "related": [
+                  "openlane"
+                ],
+                "on": "2024-04-19",
+                "entity": "librelane",
+                "sources": [
+                  "openlane-april"
+                ],
+                "location": "geo-openlane2-announcement-us",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "公告方 Efabless 位于美国。原帖的 UTC 时间按档案采用的新加坡时区归日。",
+                    "en": "Efabless was based in the US. The archive converts the post’s UTC timestamp to the calendar date in Singapore.",
+                    "zh-tw": "公告方 Efabless 位於美國。原始貼文的 UTC 時間按檔案採用的新加坡時區歸日。",
+                    "ja": "発表元のEfablessは米国に所在する。元の投稿のUTC時刻を本資料の基準であるシンガポール時間に換算した。"
+                  },
+                  "source": "openlane-april"
+                }
+              },
+              {
+                "id": "basilisk-release",
+                "title": {
+                  "zh": "Basilisk 论文报告 130 nm 设计流片",
+                  "en": "Basilisk paper reports a 130 nm tapeout",
+                  "zh-tw": "Basilisk 論文報告 130 nm 設計投片",
+                  "ja": "Basiliskの論文で130 nmプロセスでのテープアウトを報告"
+                },
+                "summary": {
+                  "zh": "论文作者称，这是首款在 IHP 开放 130 nm 工艺上以端到端开源流程流片且支持 Linux 的 RISC-V 系统芯片。日期取自论文提交记录。",
+                  "en": "The authors describe Basilisk as the first Linux-capable RISC-V SoC taped out with an end-to-end open flow on IHP’s open 130 nm process. The date marks the paper submission.",
+                  "zh-tw": "論文作者稱，這是首款在 IHP 開放 130 nm 製程上以端到端開源流程投片且支援 Linux 的 RISC-V 系統單晶片。日期取自論文提交記錄。",
+                  "ja": "論文の著者らによると、IHPのオープンな130 nmプロセスで、設計の全工程にオープンソースのツールを用いてテープアウトしたLinux対応RISC-V SoCはBasiliskが初めてだ。日付は論文の投稿日。"
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "fabrication",
+                  "eda"
+                ],
+                "milestone": true,
+                "related": [
+                  "yosys",
+                  "openroad",
+                  "risc-v"
+                ],
+                "technologyLinks": [
+                  {
+                    "target": "yosys",
+                    "relation": "uses-tool",
+                    "version": "Basilisk · arXiv 2406.15107",
+                    "source": "basilisk-preprint"
+                  },
+                  {
+                    "target": "openroad",
+                    "relation": "uses-tool",
+                    "version": "Basilisk · arXiv 2406.15107",
+                    "source": "basilisk-preprint"
+                  },
+                  {
+                    "target": "risc-v",
+                    "relation": "implements-isa",
+                    "version": "Basilisk · arXiv 2406.15107",
+                    "source": "basilisk-preprint"
+                  }
+                ],
+                "on": "2024-06-21",
+                "entity": "basilisk",
+                "sources": [
+                  "basilisk-preprint"
+                ],
+                "placeLinks": [
+                  {
+                    "place": "geo-basilisk-release-ch",
+                    "source": "basilisk-affiliations",
+                    "status": "documented"
+                  },
+                  {
+                    "place": "geo-basilisk-release-it",
+                    "source": "basilisk-affiliations",
+                    "status": "documented"
+                  }
+                ],
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "论文署名单位包括瑞士苏黎世联邦理工学院和意大利博洛尼亚大学。署名不能确定晶圆制造地。",
+                    "en": "The paper lists ETH Zurich in Switzerland and the University of Bologna in Italy. These affiliations do not establish the fabrication site.",
+                    "zh-tw": "論文署名單位包括瑞士蘇黎世聯邦理工學院和義大利博洛尼亞大學。署名不能確定晶圓製造地。",
+                    "ja": "著者の所属先にはスイス連邦工科大学チューリッヒ校とイタリアのボローニャ大学が含まれる。所属先からウェハの製造地は特定できない。"
+                  },
+                  "source": "basilisk-preprint"
+                }
+              },
+              {
+                "id": "spade-tt04-demo",
+                "title": {
+                  "zh": "设计者展示基于 Spade 的 Tiny Tapeout 4 计数器",
+                  "en": "Designer demonstrates a Spade counter on Tiny Tapeout 4",
+                  "zh-tw": "設計者展示基於 Spade 的 Tiny Tapeout 4 計數器",
+                  "ja": "設計者がSpadeで作成したTiny Tapeout 4のカウンタを実演"
+                },
+                "summary": {
+                  "zh": "作者报告投稿设计已运行，计数器背后的硬件通过分时复用一个与非门完成不同运算。",
+                  "en": "The author reported the design running on silicon. The counter reuses one NAND gate for different operations over time.",
+                  "zh-tw": "作者表示，投稿的設計已在晶片上運作。計數器以分時方式共用一個反及閘來完成不同運算。",
+                  "ja": "作者は応募した設計が動作したと報告した。カウンタの内部では1個のNANDゲートを時分割で共有し、異なる演算を行う。"
+                },
+                "kind": "results",
+                "topics": [
+                  "eda",
+                  "processor"
+                ],
+                "on": "2024-06-27",
+                "entity": "spade",
+                "sources": [
+                  "spade-counter"
+                ],
+                "placeReview": {
+                  "status": "insufficient",
+                  "note": {
+                    "zh": "计数器演示记录没有给出 TT04 测试地点。",
+                    "en": "The counter demonstration gives no TT04 test location.",
+                    "zh-tw": "計數器示範記錄未提供 TT04 測試地點。",
+                    "ja": "カウンタの実演記録にTT04の試験場所の記載はない。"
+                  },
+                  "source": "spade-counter"
+                }
+              },
+              {
+                "id": "greyhound-tapeout",
+                "title": {
+                  "zh": "Greyhound 通过 IHP 免费班车流片",
+                  "en": "Greyhound tapes out on an IHP free shuttle",
+                  "zh-tw": "Greyhound 透過 IHP 免費共乘批次投片",
+                  "ja": "GreyhoundがIHPの無料シャトルでテープアウト"
+                },
+                "summary": {
+                  "zh": "据 Leo Moser 的会议报告，Greyhound 采用 SG13G2 工艺，芯片中的可编程阵列由 FABulous 生成。",
+                  "en": "Leo Moser’s conference report describes an SG13G2 tapeout with an embedded programmable fabric generated by FABulous.",
+                  "zh-tw": "據 Leo Moser 的會議報告，Greyhound 採用 SG13G2 製程，晶片中的可程式化陣列由 FABulous 生成。",
+                  "ja": "Leo Moserの学会発表によれば、GreyhoundはSG13G2プロセスを採用し、内蔵プログラマブルアレイをFABulousで生成した。"
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "related": [
+                  "fabulous",
+                  "sg13g2"
+                ],
+                "technologyLinks": [
+                  {
+                    "target": "sg13g2",
+                    "relation": "uses-pdk",
+                    "version": "Greyhound · IHP Free MPW · 2025-04",
+                    "source": "greyhound-fsic"
+                  },
+                  {
+                    "target": "fabulous",
+                    "relation": "uses-tool",
+                    "version": "Greyhound · IHP Free MPW · 2025-04",
+                    "source": "greyhound-fsic"
+                  }
+                ],
+                "on": "2025-04",
+                "entity": "greyhound",
+                "sources": [
+                  "greyhound-fsic"
+                ],
+                "location": "geo-greyhound-tapeout-at",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "奥地利格拉茨技术大学记录了 Greyhound 项目。工艺名称无法确定生产厂址。",
+                    "en": "TU Graz in Austria documents the Greyhound project. The process name cannot identify the fab.",
+                    "zh-tw": "奧地利格拉茨技術大學記錄了 Greyhound 專案。製程名稱無法確定生產廠址。",
+                    "ja": "オーストリアのグラーツ工科大学がGreyhoundのプロジェクト資料を公開している。プロセス名から製造工場は特定できない。"
+                  },
+                  "source": "greyhound-fsic"
+                }
+              },
+              {
+                "id": "librelane-announcement",
+                "title": {
+                  "zh": "FOSSi 基金会刊登 LibreLane 发布公告",
+                  "en": "FOSSi publishes the LibreLane announcement",
+                  "zh-tw": "FOSSi 基金會刊登 LibreLane 釋出公告",
+                  "ja": "FOSSi財団がLibreLaneのリリースを告知"
+                },
+                "summary": {
+                  "zh": "Mohamed Gaber 介绍了 OpenLane 2 更名和继续维护的经过。这里采用基金会文章署名旁的日期。",
+                  "en": "Mohamed Gaber explained the renaming and continued maintenance of OpenLane 2. The date follows the byline of the foundation’s article.",
+                  "zh-tw": "Mohamed Gaber 介紹了 OpenLane 2 更名和繼續維護的經過。這裡採用基金會文章署名旁的日期。",
+                  "ja": "Mohamed GaberがOpenLane 2の改称と保守継続の経緯を紹介した。日付は財団の記事で著者名に添えられた掲載日。"
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "community"
+                ],
+                "milestone": true,
+                "related": [
+                  "openlane",
+                  "mohamed-gaber"
+                ],
+                "contributions": [
+                  {
+                    "actor": "mohamed-gaber",
+                    "role": {
+                      "zh": "Mohamed Gaber 撰写了基金会公告，介绍 OpenLane 2 更名为 LibreLane 的经过。",
+                      "en": "Mohamed Gaber wrote the foundation announcement explaining the renaming of OpenLane 2 to LibreLane.",
+                      "zh-tw": "Mohamed Gaber 撰寫了基金會公告，介紹 OpenLane 2 更名為 LibreLane 的經過。",
+                      "ja": "Mohamed Gaberが財団の告知を執筆し、OpenLane 2からLibreLaneへの改称の経緯を説明した。"
+                    },
+                    "source": "librelane-history"
+                  }
+                ],
+                "on": "2025-07-17",
+                "entity": "librelane",
+                "sources": [
+                  "librelane-history"
+                ],
+                "location": "geo-librelane-announcement-gb",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "Gaber 加入在英国注册的 FOSSi 基金会，继续维护后来更名为 LibreLane 的项目。",
+                    "en": "Gaber joined the UK-registered FOSSi Foundation to maintain the project that became LibreLane.",
+                    "zh-tw": "Gaber 加入在英國註冊的 FOSSi 基金會，繼續維護後來更名為 LibreLane 的專案。",
+                    "ja": "Gaberは英国で登記されたFOSSi財団に参加し、後にLibreLaneと改称したプロジェクトの保守を続けた。"
+                  },
+                  "source": "librelane-history"
+                }
+              },
+              {
+                "id": "greyhound-return",
+                "title": {
+                  "zh": "Greyhound 设计者收到芯片",
+                  "en": "Greyhound designer receives chips",
+                  "zh-tw": "Greyhound 設計者收到晶片",
+                  "ja": "Greyhoundの設計者がチップを受領"
+                },
+                "summary": {
+                  "zh": "Leo Moser 在 12 月 10 日的帖子中确认已经收到芯片。实际送达日未单独给出，回片日期保留到月。",
+                  "en": "In a December 10 post, Leo Moser confirmed that the chip had arrived. He did not give a delivery date, so the archive records only the month.",
+                  "zh-tw": "Leo Moser 在 12 月 10 日的貼文中確認已收到晶片。由於未說明實際送達日，收到晶片的時間只記到月份。",
+                  "ja": "Leo Moserは12月10日の投稿で、すでにチップを受け取ったと明かした。実際の到着日は記されていないため、受領時期は月単位で記録した。"
+                },
+                "kind": "return",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "related": [
+                  "fabulous",
+                  "librelane"
+                ],
+                "on": "2025-12",
+                "entity": "greyhound",
+                "sources": [
+                  "greyhound-post"
+                ],
+                "placeReview": {
+                  "status": "insufficient",
+                  "note": {
+                    "zh": "设计者确认收到 Greyhound，未公布收件地。",
+                    "en": "The designer confirmed receiving Greyhound without specifying a delivery location.",
+                    "zh-tw": "設計者確認收到 Greyhound，未公布收件地。",
+                    "ja": "設計者はGreyhoundの受領を確認したが、受け取り場所は非公表。"
+                  },
+                  "source": "greyhound-post"
+                }
+              },
+              {
+                "id": "signoff-analysis",
+                "title": {
+                  "zh": "VLSI Korea 分析开源流程的签核难点",
+                  "en": "VLSI Korea examines sign-off challenges in open flows",
+                  "zh-tw": "VLSI Korea 分析開源流程的簽核難點",
+                  "ja": "VLSI Koreaがオープンソース設計フローのサインオフの課題を分析"
+                },
+                "summary": {
+                  "zh": "文章讨论了开源工具完成流片之后，量产验证仍需满足哪些条件。结论体现该媒体的分析。",
+                  "en": "The article examines production verification requirements after tapeout with open tools. Its conclusions reflect the publication’s analysis.",
+                  "zh-tw": "文章討論了開源工具完成投片之後，量產驗證仍需滿足哪些條件。結論體現該媒體的分析。",
+                  "ja": "記事はオープンソースツールでのテープアウト後、量産に向けた検証にさらに必要な条件を論じた。結論は同メディアの分析に基づく。"
+                },
+                "kind": "release",
+                "topics": [
+                  "eda",
+                  "fabrication"
+                ],
+                "related": [
+                  "vlsi-korea"
+                ],
+                "contributions": [
+                  {
+                    "actor": "vlsi-korea",
+                    "role": {
+                      "zh": "VLSI Korea 刊载了对开源设计流程和签核要求的分析。",
+                      "en": "VLSI Korea published the analysis of open design flows and sign-off requirements.",
+                      "zh-tw": "VLSI Korea 刊載了對開源設計流程和簽核要求的分析。",
+                      "ja": "VLSI Koreaがオープンソース設計フローとサインオフ要件に関する分析を掲載した。"
+                    },
+                    "source": "vlsi-signoff"
+                  }
+                ],
+                "on": "2026-11-17",
+                "entity": "design-signoff",
+                "sources": [
+                  "vlsi-signoff"
+                ],
+                "placeReview": {
+                  "status": "insufficient",
+                  "note": {
+                    "zh": "VLSI Korea 是署名媒体，文章没有定位某一次量产签核活动。",
+                    "en": "VLSI Korea is the byline. The analysis identifies no site for a specific production signoff.",
+                    "zh-tw": "VLSI Korea 是署名媒體，文章沒有定位某一次量產簽核活動。",
+                    "ja": "記事の発信元はVLSI Korea。特定の量産サインオフ作業の場所を示した記事ではない。"
+                  },
+                  "source": "vlsi-signoff"
+                }
+              },
+              {
+                "id": "iic-process-list",
+                "title": {
+                  "zh": "IIC 镜像列出多种预装工艺设计套件",
+                  "en": "IIC image documents a range of bundled process kits",
+                  "zh-tw": "IIC 映像檔列出多種預裝製程設計套件",
+                  "ja": "IICのコンテナイメージに同梱された複数のPDKを一覧で紹介"
+                },
+                "summary": {
+                  "zh": "12 月的仓库快照列出 SKY130、GF180MCU、两种 IHP 工艺、数字设计用的 ICS55 和 TR-1um。用于教学研究的预测性 ASAP7 单独列示。",
+                  "en": "The December snapshot lists SKY130, GF180MCU, two IHP processes, digital-only ICS55 and TR-1um. The predictive ASAP7 kit for education and research is listed separately.",
+                  "zh-tw": "12 月的儲存庫快照列出 SKY130、GF180MCU、兩種 IHP 製程、數位設計用的 ICS55 和 TR-1um。用於教學研究的預測性 ASAP7 單獨列示。",
+                  "ja": "12月時点のリポジトリにはSKY130とGF180MCU、IHPの2種類のプロセス、デジタル設計用のICS55とTR-1umが挙げられている。教育・研究用の予測モデルASAP7は別に掲載されている。"
+                },
+                "kind": "results",
+                "topics": [
+                  "pdk",
+                  "eda"
+                ],
+                "on": "2026-12",
+                "entity": "iic-osic-tools",
+                "sources": [
+                  "iic-december"
+                ],
+                "location": "geo-iic-process-list-at",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "镜像来自奥地利林茨 JKU 团队。预装的工艺套件来自多家机构。",
+                    "en": "The image comes from JKU in Linz, Austria. It bundles process kits from several providers.",
+                    "zh-tw": "映像檔來自奧地利林茨 JKU 團隊。預裝的製程套件來自多家機構。",
+                    "ja": "イメージの提供元はオーストリア・リンツのJKUチーム。導入済みの設計キットは複数の機関が提供している。"
+                  },
+                  "source": "iic-december"
+                }
+              }
+            ],
+            "news": [
+              {
+                "id": "openlane2-news",
+                "title": {
+                  "zh": "OpenLane 2 允许用户定制设计流程",
+                  "en": "OpenLane 2 lets users customize design flows",
+                  "zh-tw": "OpenLane 2 允許使用者客製化設計流程",
+                  "ja": "OpenLane 2、設計フローのカスタマイズに対応"
+                },
+                "summary": {
+                  "zh": "Efabless 在公开公告中重点介绍了定制流程。团队此前已在 2 月开始试用。",
+                  "en": "Efabless highlighted customizable flows in its public announcement. Limited use had begun in February.",
+                  "zh-tw": "Efabless 在公開公告中重點介紹了客製化流程。團隊此前已在 2 月開始試用。",
+                  "ja": "Efablessは公式発表で、設計フローをカスタマイズできる点を強調した。2月にはすでに一部で試用が始まっていた。"
+                },
+                "source": "openlane-april",
+                "events": [
+                  "openlane2-preview",
+                  "openlane2-announcement"
+                ],
+                "coverage": [
+                  {
+                    "event": "openlane2-preview",
+                    "role": "context",
+                    "claim": {
+                      "zh": "Efabless 在 4 月介绍了可定制流程。",
+                      "en": "In April Efabless described customizable flows.",
+                      "zh-tw": "Efabless 在 4 月介紹了可自訂的流程。",
+                      "ja": "Efabless は4月にフローのカスタマイズについて説明した。"
+                    },
+                    "limit": {
+                      "zh": "这条公告本身不能确定试用始于 2 月。",
+                      "en": "The announcement alone does not date the preview to February.",
+                      "zh-tw": "這則公告本身無法確認試用始於 2 月。",
+                      "ja": "この告知だけでは試用開始が2月だったとは確認できない。"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "basilisk-paper-news",
+                "title": {
+                  "zh": "Basilisk 团队报告综合和布局布线优化",
+                  "en": "Basilisk team reports synthesis and layout improvements",
+                  "zh-tw": "Basilisk 團隊報告合成和擺置與繞線最佳化",
+                  "ja": "Basiliskチーム、論理合成と配置配線の最適化を報告"
+                },
+                "summary": {
+                  "zh": "论文作者介绍了如何调整 Yosys 和 OpenROAD，改善设计时序和面积。这些数据来自设计流程。",
+                  "en": "The authors describe how they tuned Yosys and OpenROAD to improve timing and area. The reported figures come from the design flow.",
+                  "zh-tw": "論文作者介紹了如何調整 Yosys 和 OpenROAD，改善設計時序和面積。這些資料來自設計流程。",
+                  "ja": "著者らは、タイミングの改善と回路面積の削減に向けてYosysとOpenROADをどう調整したかを説明した。公表された数値は設計フローで得たものだ。"
+                },
+                "source": "basilisk-preprint",
+                "events": [
+                  "basilisk-release"
+                ],
+                "coverage": [
+                  {
+                    "event": "basilisk-release",
+                    "role": "paper",
+                    "claim": {
+                      "zh": "作者报告了流片及设计流程中的时序和面积改进。",
+                      "en": "The authors report a tapeout and improvements in timing and area during design.",
+                      "zh-tw": "作者報告了投片及設計流程中的時序和面積改善。",
+                      "ja": "著者らはテープアウトと設計段階でのタイミングおよび面積の改善を報告した。"
+                    },
+                    "limit": {
+                      "zh": "6 月 21 日是论文提交日，设计数据不能替代实测结果。",
+                      "en": "June 21 dates the paper submission. Design figures do not establish measured silicon performance.",
+                      "zh-tw": "6 月 21 日是論文提交日，設計數據不能取代實測結果。",
+                      "ja": "6月21日は論文の投稿日。設計値から実チップの性能は確定できない。"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "basilisk-platform-news",
+                "title": {
+                  "zh": "PULP 团队介绍 Basilisk 外设",
+                  "en": "PULP introduces Basilisk peripherals",
+                  "zh-tw": "PULP 團隊介紹 Basilisk 周邊裝置",
+                  "ja": "PULP、Basiliskの周辺回路を紹介"
+                },
+                "summary": {
+                  "zh": "PULP 团队介绍了 64 位内核、数字 HyperRAM 控制器、USB 1.1 和 VGA 接口，并分享了项目论文。",
+                  "en": "The team highlighted the 64-bit core, digital HyperRAM controller, USB 1.1 and VGA interfaces and shared the project paper.",
+                  "zh-tw": "PULP 團隊介紹了 64 位元核心、數位 HyperRAM 控制器、USB 1.1 和 VGA 介面，並分享了專案論文。",
+                  "ja": "PULPチームは64ビットコア、デジタルHyperRAMコントローラ、USB 1.1とVGAのインターフェースを紹介し、プロジェクトの論文を共有した。"
+                },
+                "source": "basilisk-post",
+                "events": [
+                  "basilisk-release"
+                ],
+                "coverage": [
+                  {
+                    "event": "basilisk-release",
+                    "role": "followup",
+                    "claim": {
+                      "zh": "PULP 团队介绍了内核、存储控制器和接口。",
+                      "en": "The PULP team highlighted the core, memory controller and interfaces.",
+                      "zh-tw": "PULP 團隊介紹了核心、記憶體控制器和介面。",
+                      "ja": "PULP チームはコア、メモリコントローラ、インターフェースを紹介した。"
+                    },
+                    "limit": {
+                      "zh": "团队对同一工作的介绍没有提供独立测量。",
+                      "en": "This account of the same work supplies no independent measurements.",
+                      "zh-tw": "團隊對同一工作的介紹未提供獨立量測。",
+                      "ja": "同じ研究を紹介したもので、独立した測定結果は示していない。"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "spade-tt04-news",
+                "title": {
+                  "zh": "一个与非门怎样驱动计数器",
+                  "en": "How a single NAND gate drives a counter",
+                  "zh-tw": "一個反及閘怎樣驅動計數器",
+                  "ja": "1個のNANDゲートでカウンタを動かす仕組み"
+                },
+                "summary": {
+                  "zh": "设计者介绍了 128 个寄存器如何配合一个与非门分时执行逻辑，并分享了七段显示译码的实现方法。",
+                  "en": "The designer explained how 128 registers work with a time-shared NAND gate and described implementing the seven-segment decoder.",
+                  "zh-tw": "設計者介紹了 128 個暫存器如何配合一個反及閘分時執行邏輯，並分享了七段顯示譯碼的實作方法。",
+                  "ja": "設計者は128個のレジスタと1個のNANDゲートを組み合わせて論理演算を時分割で行う仕組みを解説し、7セグメント表示用デコーダの実装方法も紹介した。"
+                },
+                "source": "spade-counter",
+                "events": [
+                  "spade-tt04-demo"
+                ]
+              },
+              {
+                "id": "librelane-news",
+                "title": {
+                  "zh": "从重写 OpenLane 到推出 LibreLane",
+                  "en": "From rewriting OpenLane to launching LibreLane",
+                  "zh-tw": "從重寫 OpenLane 到推出 LibreLane",
+                  "ja": "OpenLaneの書き直しからLibreLaneの公開まで"
+                },
+                "summary": {
+                  "zh": "Gaber 回顾了团队如何在保留原有配置习惯的同时，支持更灵活的流程组合。",
+                  "en": "Gaber describes how the team retained familiar configuration conventions while allowing more flexible combinations of flow steps.",
+                  "zh-tw": "Gaber 回顧了團隊如何在保留原有配置習慣的同時，支援更靈活的流程組合。",
+                  "ja": "Gaberは、使い慣れた設定方法を残しながら、設計フローの各工程を柔軟に組み合わせられるようにした経緯を振り返った。"
+                },
+                "source": "librelane-history",
+                "events": [
+                  "openlane2-preview",
+                  "librelane-announcement"
+                ],
+                "coverage": [
+                  {
+                    "event": "openlane2-preview",
+                    "role": "retrospective",
+                    "claim": {
+                      "zh": "Gaber 回忆，团队在 2024 年 2 月开始小范围试用。",
+                      "en": "Gaber dates the limited rollout to February 2024.",
+                      "zh-tw": "Gaber 回憶，團隊在 2024 年 2 月開始小規模試用。",
+                      "ja": "Gaber は、2024年2月に試験提供を始めたと振り返る。"
+                    },
+                    "limit": {
+                      "zh": "当时还在等待芯片实测来检验时序分析。",
+                      "en": "The team was still waiting for silicon to check timing analysis.",
+                      "zh-tw": "當時仍在等待晶片實測以檢驗時序分析。",
+                      "ja": "当時、タイミング解析を検証する実チップの測定結果はまだ出ていなかった。"
+                    }
+                  },
+                  {
+                    "event": "librelane-announcement",
+                    "role": "announcement",
+                    "claim": {
+                      "zh": "Gaber 在 FOSSi 基金会文章中说明改名与后续维护。",
+                      "en": "Gaber explains the renaming and ongoing maintenance in the FOSSi article.",
+                      "zh-tw": "Gaber 在 FOSSi 基金會文章中說明更名與後續維護。",
+                      "ja": "Gaber は FOSSi の記事で改称の経緯と保守の継続を説明した。"
+                    },
+                    "limit": {
+                      "zh": "网址中写着 8 月，发布日期按署名栏的 7 月 17 日记录。",
+                      "en": "The July 17 date follows the byline, despite the August date in the URL.",
+                      "zh-tw": "網址標示 8 月，發布日期依署名欄的 7 月 17 日記錄。",
+                      "ja": "公開日は URL 内の8月の日付ではなく、署名欄の7月17日に従った。"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "librelane-post-news",
+                "title": {
+                  "zh": "Gaber 回顾 LibreLane 社区的维护工作",
+                  "en": "Gaber reflects on community maintenance of LibreLane",
+                  "zh-tw": "Gaber 回顧 LibreLane 社群的維護工作",
+                  "ja": "Gaber、コミュニティによるLibreLaneの保守を振り返る"
+                },
+                "summary": {
+                  "zh": "Gaber 在后续帖子中回顾了前雇主关停后的不确定时期，并向帮助维护项目的同事致谢。",
+                  "en": "In a later post, Gaber recalled the uncertainty after his former employer closed and thanked colleagues who helped maintain the project.",
+                  "zh-tw": "Gaber 在後續貼文中回顧了前僱主停止營運後的不確定時期，並向幫助維護專案的同事致謝。",
+                  "ja": "Gaberはその後の投稿で、以前の勤務先が事業を停止して先行きが見えなくなった当時を振り返り、プロジェクトの保守を支えた同僚に感謝を伝えた。"
+                },
+                "source": "librelane-followup",
+                "events": [
+                  "librelane-announcement"
+                ],
+                "coverage": [
+                  {
+                    "event": "librelane-announcement",
+                    "role": "followup",
+                    "claim": {
+                      "zh": "Gaber 在后续帖中回顾维护工作并向同事致谢。",
+                      "en": "In a later post Gaber describes the maintenance work and thanks colleagues.",
+                      "zh-tw": "Gaber 在後續貼文中回顧維護工作並向同事致謝。",
+                      "ja": "Gaber は後日の投稿で保守作業を振り返り、同僚に謝意を示した。"
+                    },
+                    "limit": {
+                      "zh": "帖子指向作者本人的文章，不能算作独立印证。",
+                      "en": "The post points to the author's own article and offers no independent confirmation.",
+                      "zh-tw": "貼文指向作者本人的文章，不能算作獨立佐證。",
+                      "ja": "本人の記事を紹介した投稿で、別の人による裏付けにはならない。"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "greyhound-arrival",
+                "title": {
+                  "zh": "Greyhound 回片，设计者分享芯片照片",
+                  "en": "Greyhound designer shares photos of the newly arrived chip",
+                  "zh-tw": "Greyhound 晶片送回，設計者分享晶片照片",
+                  "ja": "Greyhoundの設計者、届いたチップの写真を公開"
+                },
+                "summary": {
+                  "zh": "Leo Moser 介绍了芯片中的 CV32E40X 处理器和可编程阵列，并回顾了使用 LibreLane 实现设计的过程。",
+                  "en": "Leo Moser described the CV32E40X processor and programmable fabric and discussed implementing the design with LibreLane.",
+                  "zh-tw": "Leo Moser 介紹了晶片中的 CV32E40X 處理器和可程式化陣列，並回顧了使用 LibreLane 實作設計的過程。",
+                  "ja": "Leo Moserはチップ上のCV32E40Xプロセッサとプログラマブルロジックを紹介し、LibreLaneを使った実装の過程を振り返った。"
+                },
+                "source": "greyhound-post",
+                "events": [
+                  "greyhound-return"
+                ]
+              },
+              {
+                "id": "vlsi-signoff-news",
+                "title": {
+                  "zh": "量产签核还要哪些证据",
+                  "en": "What evidence does production sign-off require?",
+                  "zh-tw": "量產簽核還要哪些證據",
+                  "ja": "量産に向けたサインオフに必要な裏付けとは"
+                },
+                "summary": {
+                  "zh": "VLSI Korea 认为，流片案例能证明工具可以生成可制造的版图，而量产签核还涉及工厂的认证和责任划分。",
+                  "en": "VLSI Korea argues that tapeouts demonstrate manufacturable layouts, while production sign-off also involves foundry qualification and responsibility for failures.",
+                  "zh-tw": "VLSI Korea 認為，投片案例能證明工具可以生成可製造的佈局，而量產簽核還涉及工廠的認證和責任劃分。",
+                  "ja": "VLSI Koreaは、テープアウトの実績が示すのは製造可能なレイアウトを生成できることだと指摘した。量産に向けたサインオフには、ファウンドリによる認定や不具合発生時の責任分担も関わると論じた。"
+                },
+                "source": "vlsi-signoff",
+                "events": [
+                  "signoff-analysis"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "geo-librelane-announcement-gb",
+                "name": {
+                  "zh": "英国",
+                  "en": "United Kingdom",
+                  "zh-tw": "英國",
+                  "ja": "英国"
+                },
+                "region": "gb",
+                "role": "institution",
+                "sources": [
+                  "librelane-history",
+                  "r83a-foundation",
+                  "r83a-fossi"
+                ]
+              },
+              {
+                "id": "geo-openlane2-preview-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "librelane-history",
+                  "ev81-ef"
+                ]
+              },
+              {
+                "id": "geo-openlane2-announcement-us",
+                "name": {
+                  "zh": "美国",
+                  "en": "United States",
+                  "zh-tw": "美國",
+                  "ja": "米国"
+                },
+                "region": "us",
+                "role": "institution",
+                "sources": [
+                  "openlane-april",
+                  "ev81-ef"
+                ]
+              },
+              {
+                "id": "geo-greyhound-tapeout-at",
+                "name": {
+                  "zh": "奥地利",
+                  "en": "Austria",
+                  "zh-tw": "奧地利",
+                  "ja": "オーストリア"
+                },
+                "region": "at",
+                "role": "institution",
+                "sources": [
+                  "greyhound-fsic",
+                  "ev81-grey-team",
+                  "ev81-grey-thesis"
+                ]
+              },
+              {
+                "id": "geo-iic-process-list-at",
+                "name": {
+                  "zh": "奥地利",
+                  "en": "Austria",
+                  "zh-tw": "奧地利",
+                  "ja": "オーストリア"
+                },
+                "region": "at",
+                "role": "institution",
+                "sources": [
+                  "iic-december",
+                  "ev81-jku"
+                ]
+              },
+              {
+                "id": "geo-basilisk-release-ch",
+                "name": {
+                  "zh": "瑞士",
+                  "en": "Switzerland",
+                  "zh-tw": "瑞士",
+                  "ja": "スイス"
+                },
+                "region": "ch",
+                "role": "institution",
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-affiliations"
+                ]
+              },
+              {
+                "id": "geo-basilisk-release-it",
+                "name": {
+                  "zh": "意大利",
+                  "en": "Italy",
+                  "zh-tw": "義大利",
+                  "ja": "イタリア"
+                },
+                "region": "it",
+                "role": "institution",
+                "sources": [
+                  "basilisk-preprint",
+                  "basilisk-affiliations"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "librelane": {
+              "zh": "Mohamed Gaber 回忆，他和 Kareem Farid、Mohamed Shalan 于 2022 年在 Efabless 开始重写 OpenLane。团队希望保留已有配置文件的用法，同时让流程更容易扩展。\n\nEfabless 关停后，Gaber 加入 FOSSi 基金会并继续维护这套代码。团队以 LibreLane 的名字发布了后续版本。",
+              "zh-tw": "Mohamed Gaber 回憶，他和 Kareem Farid、Mohamed Shalan 於 2022 年在 Efabless 開始重寫 OpenLane。團隊希望保留已有配置檔案的用法，同時讓流程更容易擴充。\n\nEfabless 停止營運後，Gaber 加入 FOSSi 基金會並繼續維護這套程式碼。團隊以 LibreLane 的名字釋出了後續版本。",
+              "en": "Mohamed Gaber recalls starting a rewrite of OpenLane at Efabless in 2022 with Kareem Farid and Mohamed Shalan. They wanted to keep existing configuration files usable while making flows easier to extend.\n\nAfter Efabless closed, Gaber joined the FOSSi Foundation to continue maintaining the code. The team released the successor under the name LibreLane.",
+              "ja": "Mohamed Gaberの回顧によると、2022年にEfablessでKareem Farid、Mohamed ShalanとともにOpenLaneの書き直しに着手した。従来の設定ファイルとの互換性を保ちつつ、フローの拡張を容易にすることが狙いだった。\n\nEfablessの事業停止後、GaberはFOSSi財団に加わってコードの保守を続けた。チームは後継版をLibreLaneの名称で公開した。"
+            },
+            "basilisk": {
+              "zh": "芯片配备全数字 HyperRAM 控制器、USB 1.1 和 VGA 接口。论文介绍了把 SystemVerilog 转成 Verilog、用 Yosys 综合并用 OpenROAD 完成布局布线的方法。\n\n项目早期代号为 Iguana，仓库仍沿用 iguana_chip 作为顶层设计名。这里记录的是 2024 年的设计和流片报告。后续上电测试需单独核对。",
+              "zh-tw": "晶片配備全數位 HyperRAM 控制器、USB 1.1 和 VGA 介面。論文介紹了把 SystemVerilog 轉成 Verilog、用 Yosys 合成並用 OpenROAD 完成擺置與繞線的方法。\n\n專案早期代號為 Iguana，儲存庫仍沿用 iguana_chip 作為頂層設計名。這裡記錄的是 2024 年的設計和投片報告。後續通電測試需單獨核對。",
+              "en": "The chip includes an all-digital HyperRAM controller and USB 1.1 and VGA interfaces. The paper describes how the team converted SystemVerilog to Verilog, ran synthesis with Yosys and used OpenROAD for placement and routing.\n\nThe project’s early codename was Iguana. The repository still uses iguana_chip as the top-level design name. The 2024 report covers design and tapeout. Later power-on tests require separate evidence.",
+              "ja": "チップはフルデジタルのHyperRAMコントローラ、USB 1.1とVGAのインターフェースを備える。論文では、SystemVerilogをVerilogに変換し、Yosysで論理合成、OpenROADで配置配線を行う手順を説明している。\n\n開発初期のコードネームはIguanaで、リポジトリでは現在もトップモジュール名にiguana_chipを使っている。ここで扱うのは2024年の設計とテープアウトの報告であり、その後の電源投入試験については別途確認が必要だ。"
+            },
+            "greyhound": {
+              "zh": "Leo Moser 的设计把 CV32E40X 内核接到 FABulous 生成的嵌入式 FPGA。可编程逻辑可以扩展指令、充当外设，也可以作为有 32 个输入输出端口的独立 FPGA 工作。\n\n设计者分别报告了 2025 年 4 月流片和 12 月收到芯片。收到实物只确认了交付进度。",
+              "zh-tw": "Leo Moser 的設計把 CV32E40X 核心接到 FABulous 生成的嵌入式 FPGA。可程式化邏輯可以擴充指令、充當周邊裝置，也可以作為有 32 個輸入輸出埠的獨立 FPGA 工作。\n\n設計者分別報告了 2025 年 4 月投片和 12 月收到晶片。收到晶片只能確認交付進度。",
+              "en": "Leo Moser connected a CV32E40X core to an embedded FPGA generated by FABulous. The FPGA fabric can extend the instruction set, act as a peripheral or operate independently with 32 I/O pins.\n\nMoser reported tapeout in April 2025 and receipt of the chips in December. Delivery alone tells us nothing about test results.",
+              "ja": "Leo Moserは、FABulousで生成した組み込みFPGAをCV32E40Xコアに接続した。このFPGAは命令セットの拡張や周辺回路の実装に使えるほか、32本の入出力ピンを備えた独立したFPGAとしても動作する。\n\nMoserは2025年4月にテープアウトし、同年12月にチップを受け取ったと報告した。受領の報告だけではテスト結果までは分からない。"
+            },
+            "fabulous": {
+              "zh": "开发者在 fabric.csv 中定义阵列，再生成可编程硬件。使用该阵列的人可以通过 Yosys 和 nextpnr 把自己的电路映射到现有资源上。\n\n框架支持按帧局部重配置，可以在运行中修改特定区域。Greyhound 展示了这种阵列如何连接到处理器。",
+              "zh-tw": "開發者在 fabric.csv 中定義陣列，再生成可程式化硬體。使用該陣列的人可以透過 Yosys 和 nextpnr 把自己的電路映射到現有資源上。\n\n框架支援以訊框為單位進行局部重新配置，可以在執行中修改特定區域。Greyhound 展示了這種陣列如何連線到處理器。",
+              "en": "A developer defines the fabric in fabric.csv and generates the programmable hardware. Users can then map their circuits onto its resources with Yosys and nextpnr.\n\nFrame-based partial reconfiguration lets users update individual regions at runtime. Greyhound illustrates how a fabric can connect to a processor.",
+              "ja": "開発者はfabric.csvに回路の構成を記述し、プログラマブルロジックを生成する。利用者はYosysとnextpnrを使い、自分の回路をそのハードウェア資源に割り当てられる。\n\nフレーム単位の部分再構成に対応しているため、動作中に特定の領域だけを書き換えられる。Greyhoundは、こうしたプログラマブルロジックとプロセッサを接続した例である。"
+            },
+            "spade": {
+              "zh": "一项 Tiny Tapeout 4 设计用一个与非门和 128 个寄存器分时执行逻辑运算。设计者通过输入输出引脚提供两个读地址和一个写地址。\n\n据作者介绍，处理器和运行在其上的电路都用 Spade 编写。七段显示译码部分还用到了一个专门编写的 Yosys 后端。",
+              "zh-tw": "一項 Tiny Tapeout 4 設計用一個反及閘和 128 個暫存器分時執行邏輯運算。設計者透過輸入輸出接腳提供兩個讀取位址和一個寫入位址。\n\n據作者介紹，處理器和執行在其上的電路都用 Spade 編寫。七段顯示譯碼部分還用到了一個專門編寫的 Yosys 後端。",
+              "en": "A Tiny Tapeout 4 design shares a single NAND gate across operations and uses 128 registers. The designer feeds it two read addresses and one write address through the I/O pins.\n\nThe author reports using Spade for both the processor and the circuit running on it, with a small custom Yosys backend for the seven-segment decoder.",
+              "ja": "Tiny Tapeout 4に応募した設計の一つは、1個のNANDゲートと128個のレジスタを使い、論理演算を時分割で実行する。入出力ピンから読み出しアドレスを2つ、書き込みアドレスを1つ与える。\n\n作者によると、プロセッサもその上で動作する回路もSpadeで記述した。7セグメント表示用のデコーダには、独自に作成した小規模なYosysバックエンドも使った。"
+            },
+            "design-signoff": {
+              "zh": "VLSI Korea 区分了两个问题。一个是设计者能否用开源工具生成可制造的版图，另一个是代工厂是否认可检查结果并据此接受量产风险。\n\n文章将工厂认证、与实测数据的吻合程度和责任分配列为影响因素。这里保留媒体的分析范围，具体项目仍以代工厂的要求为准。",
+              "zh-tw": "VLSI Korea 區分了兩個問題。一個是設計者能否用開源工具生成可製造的佈局，另一個是代工廠是否認可檢查結果並據此接受量產風險。\n\n文章將工廠認證、與實測資料的吻合程度和責任分配列為影響因素。這裡保留媒體的分析範圍，具體專案仍以代工廠的要求為準。",
+              "en": "VLSI Korea asks two separate questions. Can open tools produce a manufacturable layout? Will a foundry accept the verification results and the associated production risk?\n\nThe article discusses tool qualification, how closely predictions match silicon measurements and who takes responsibility for failures. Each foundry sets its own requirements.",
+              "ja": "VLSI Koreaは2つの問いを分けて論じている。オープンソースのツールで製造可能なレイアウトを作れるか。ファウンドリがその検証結果を認め、量産に伴うリスクを引き受けるか。\n\n記事では、ツールの認定、予測値と実測値の一致の度合い、不具合が生じた場合の責任の所在を取り上げている。具体的な要件はファウンドリごとに異なる。"
+            },
+            "openlane": {
+              "zh": "设计者用寄存器传输级代码描述电路。OpenLane 把这套描述转为以 GDS 格式交付的版图，SKY130 则提供目标工艺的设计数据。\n\n2020 年 11 月的招募公告把这两项资源放在同一条流片流程中。公告确认当时已有工具可用。时间线采用班车开始收稿的日期，工具的首次发布日期另待考证。",
+              "zh-tw": "設計者用暫存器傳輸層級程式碼描述電路。OpenLane 把這套描述轉為以 GDS 格式交付的佈局，SKY130 則提供目標製程的設計資料。\n\n2020 年 11 月的招募公告把這兩項資源放在同一條投片流程中。公告確認當時已有工具可用。時間軸採用共乘批次開始收稿的日期，工具的首次發布日期另待考證。",
+              "en": "Designers describe a circuit at register-transfer level. OpenLane turns that description into layout data in GDS format. SKY130 supplies design data for the target process.\n\nThe November 2020 call for submissions describes both resources in the same shuttle flow. It confirms the tools were available by then. The timeline records the opening of submissions. The initial release date of the tools remains unconfirmed.",
+              "ja": "設計者はレジスタ転送レベルで回路を記述する。OpenLaneはその記述をGDS形式のレイアウトデータに変換し、SKY130は対象プロセスの設計データを提供する。\n\n2020年11月の募集案内では、同じシャトルの設計フローで両者を併用する方法が紹介されており、当時すでに両方を利用できたことが分かる。年表では応募受付の開始日を採用した。ツールの初回公開日は確認できていない。"
+            },
+            "iic-osic-tools": {
+              "zh": "2022.12 版说明列出了 SKY130 工艺和两种处理器架构。设计者可以在 x86-64 和 AArch64 主机上使用这个环境。\n\n项目后来扩充了工艺支持。核对早期设计时，应以相应版本的说明为准。",
+              "zh-tw": "2022.12 版說明列出了 SKY130 製程和兩種處理器架構。設計者可以在 x86-64 和 AArch64 主機上使用這個環境。\n\n專案後來擴充了製程支援。核對早期設計時，應以相應版本的說明為準。",
+              "en": "The 2022.12 documentation lists the SKY130 process and support for two host architectures, x86-64 and AArch64.\n\nThe project subsequently added process options. To reproduce an early design, consult the documentation for its specific version.",
+              "ja": "2022.12版の資料によると、この環境はSKY130プロセスに対応し、ホストのアーキテクチャにはx86-64とAArch64を選べる。\n\nその後、対応プロセスが追加された。初期の設計を再現するには、当時使用したバージョンの資料を参照する必要がある。"
+            },
+            "yosys": {
+              "zh": "硬件描述可以写成一段说明电路行为的代码。Yosys 教程展示了综合中的一步，运行 `proc` 命令，把过程中的逻辑转换成由多路选择器和寄存器等单元组成的网表。\n\n项目参考文献将 Yosys 的设计与实现追溯到 C. Wolf 在维也纳工业大学的本科论文。文献只给出 2013 年，未标明软件首次发布的日期。",
+              "zh-tw": "硬體描述可以寫成一段說明電路行為的程式碼。Yosys 教學文件展示了合成中的一步，執行 `proc` 命令，將程序中的邏輯轉換成由多工器、暫存器等元件組成的網表。\n\n專案參考文獻將 Yosys 的設計與實作追溯到 C. Wolf 在維也納工業大學的學士論文。文獻僅列出 2013 年，未標明軟體首次釋出的日期。",
+              "en": "Designers can describe how a circuit behaves in code. The Yosys tutorial illustrates one step in logic synthesis. The `proc` command converts procedural logic into a netlist of multiplexers, registers and other cells.\n\nThe project bibliography traces the design and implementation of Yosys to C. Wolf’s bachelor’s thesis at Vienna University of Technology. It dates the thesis to 2013 but does not give the date of the first software release.",
+              "ja": "回路の振る舞いはコードで記述できる。Yosysのチュートリアルでは、論理合成の一工程として、`proc`コマンドで手続き的に記述された論理をマルチプレクサやレジスタなどのセルからなるネットリストに変換する例を示している。\n\nプロジェクトの参考文献には、C. Wolfがウィーン工科大学でYosysの設計と実装について執筆した学士論文が挙げられている。論文の年は2013年と記載されているが、ソフトウェアの初回公開日は示されていない。"
+            },
+            "openroad": {
+              "zh": "OpenROAD 团队把自动生成数字芯片版图作为研究目标。项目文档区分了处理设计数据的工具和调度这些工具的流程脚本。脚本把 OpenROAD 和其他开源工具连接起来。\n\n项目时间线记录了 2018 年 6 月的启动和 7 月在 ERI 峰会上的公开宣布。加州大学圣迭戈分校于 7 月 24 日发布报道，提出 24 小时内自动生成版图的目标。该报道没有公布完成这一目标的实测结果。",
+              "zh-tw": "OpenROAD 團隊把自動產生數位晶片佈局作為研究目標。專案文件區分了處理設計資料的工具和排程這些工具的流程腳本。腳本把 OpenROAD 和其他開源工具連線起來。\n\n專案時間軸記錄了 2018 年 6 月的啟動和 7 月在 ERI 峰會上的公開宣布。加州大學聖地牙哥分校於 7 月 24 日釋出報導，提出 24 小時內自動產生佈局的目標。該報導沒有公布完成這一目標的實測結果。",
+              "en": "The OpenROAD team set out to automate digital chip layout. Its documentation distinguishes the tools that operate on a design from the scripts that coordinate them. Those scripts connect OpenROAD with other open tools.\n\nThe project records a June 2018 launch and a public announcement at the ERI Summit in July. On July 24, UC San Diego described the goal of producing a layout automatically within 24 hours. The announcement gave no measured result for that goal.",
+              "ja": "OpenROADチームはデジタルチップのレイアウト自動化を目指した。プロジェクトの資料では、設計データを処理するツールと、それらを呼び出して処理を進めるスクリプトを区別している。スクリプトがOpenROADとほかのオープンソースツールを連携させる。\n\nプロジェクトの年表によると、開発は2018年6月に始まり、7月のERIサミットで発表された。カリフォルニア大学サンディエゴ校は7月24日、24時間以内にレイアウトを自動生成するという目標を紹介した。この発表には、目標の達成を示す実測結果は掲載されていない。"
+            },
+            "risc-v": {
+              "zh": "指令集定义软件和处理器之间的接口。两颗芯片可以理解相同的指令，同时采用不同的流水线、缓存和制造工艺。\n\n判断一款 RISC-V 处理器的开放范围时，需要分别检查硬件描述、验证环境和制造资料。",
+              "zh-tw": "指令集定義軟體和處理器之間的介面。兩顆晶片可以理解相同的指令，同時採用不同的管線、快取和製程。\n\n判斷一款 RISC-V 處理器的開放範圍時，需要分別檢查硬體描述、驗證環境和製造資料。",
+              "en": "An instruction set defines the interface between software and a processor. Two chips can understand the same instructions while using different pipelines, caches and fabrication processes.\n\nFor a RISC-V implementation, the hardware description, verification environment and manufacturing files each need their own evidence of availability.",
+              "ja": "命令セットはソフトウェアとプロセッサの間のインターフェースを定める。同じ命令を実行するチップでも、パイプライン構成、キャッシュ、製造プロセスは異なる場合がある。\n\nRISC-Vプロセッサがどこまで公開されているかを判断するには、ハードウェア記述、検証環境、製造用ファイルのそれぞれについて公開状況を確認する必要がある。"
+            },
+            "sg13g2": {
+              "zh": "IHP 的仓库说明将 SG13G2 列为 2023 年 3 月时已支持的工艺。同期的社区讨论也留下了公众查阅这些资料的记录。\n\nIHP 将开放版套件标为早期访问。底层工艺已有制造经验，开放版设计文件是否适合量产仍须按发布方说明判断。",
+              "zh-tw": "IHP 的儲存庫說明將 SG13G2 列為 2023 年 3 月時已支援的製程。同期的社群討論也留下了公眾查閱這些資料的記錄。\n\nIHP 將開放版套件標為搶先體驗。底層製程已有製造經驗，開放版設計檔是否適合量產仍須按發布單位說明判斷。",
+              "en": "IHP documents support for SG13G2 as of March 2023. A community discussion that month also records public access to the design files.\n\nIHP classifies the open kit as early access. The underlying process has a manufacturing history, but the release notes caution against using the open kit for production.",
+              "ja": "IHPのリポジトリには、2023年3月時点でSG13G2に対応していたことが記されている。同月のコミュニティでの議論からも、設計ファイルが一般に公開されていたことが分かる。\n\nIHPは公開版のキットを早期アクセス版と位置付けている。製造プロセス自体には実績があるが、リリースノートでは公開版キットを量産に使うことについて注意を促している。"
+            },
+            "mohamed-gaber": {
+              "zh": "开罗美国大学开源硬件实验室把 CloudV、Fault 和 DFFRAM 列在 Gaber 的贡献中。FOSSi 基金会的团队介绍记录了他在芯片设计自动化工具方面的后续工作。Ciel 的软件包配置还将他列为作者之一。",
+              "zh-tw": "開羅美國大學開源硬體實驗室把 CloudV、Fault 和 DFFRAM 列在 Gaber 的貢獻中。FOSSi 基金會的團隊介紹記錄了他在晶片設計自動化工具方面的後續工作。Ciel 的軟體套件配置還將他列為作者之一。",
+              "en": "The AUC Open Source Hardware Lab credits Gaber with contributions to CloudV, Fault and DFFRAM. The FOSSi Foundation’s team profile documents his subsequent work on design automation tools. Ciel’s package metadata also lists him among its authors.",
+              "ja": "カイロ・アメリカン大学（AUC）のオープンソースハードウェア研究室は、Gaberが開発に貢献したプロジェクトとしてCloudV、Fault、DFFRAMを挙げている。FOSSi財団のメンバー紹介には、その後の半導体設計自動化ツールの開発実績も記載されている。Cielのパッケージ情報にも開発者の一人として名前がある。"
+            },
+            "vlsi-korea": {
+              "zh": "文章以 SKY130 和 GF180MCU 为例，分析开源流程的实践。作者认为，评估签核能力还需考虑晶圆厂认可、硅片实测结果的一致性与责任划分。",
+              "zh-tw": "文章以 SKY130 和 GF180MCU 為例，分析開源流程的實務應用。作者認為，評估簽核能力還需考慮晶圓廠認可、晶片實測結果的一致性與責任劃分。",
+              "en": "The article looks at open flows for SKY130 and GF180MCU. Its authors argue that assessing sign-off also requires considering foundry qualification, correlation with silicon measurements and responsibility for the results.",
+              "ja": "記事ではSKY130とGF180MCUを例に、オープンソースの設計フローを分析している。著者らは、サインオフに使えるかどうかを判断するには、ファウンドリの認定、チップの実測値と解析結果の相関、結果に対する責任分担も考慮する必要があると論じている。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "c2a032e5b0b3b873fd0420218ddb0f8df935ac387be543fdf39c8649c35bdb28"
+        },
+        "review": {
+          "batch": "flows-silicon",
+          "base": 116,
+          "versions": {
+            "facts": "ada35d4ff8aa9e6f6982c5aa62a2143736c875c454cd51de625adc563328ca55",
+            "zh": "841f79360420a676bceac5f372cfbddc90e3b31827cd709826a35460d84a10d0",
+            "en": "5dfa0e9495a9f21ac879c105d551456a07470e09c0c3e512ba1d0221808113b4",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "c2a032e5b0b3b873fd0420218ddb0f8df935ac387be543fdf39c8649c35bdb28",
+            "zh-tw": "829c2053a068161f263bd99b6ebd7074b50c595f53930ccbbb90fa26d2baaada",
+            "ja": "d8ed6d733672df13f91a9e2417bb2856bf539fb3a8bd534290cb8f8c85f0ee44"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2026-12-31T15:34:47.067Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "p100-basilisk-eth",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-measurements",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-ll-package",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-ll-flow",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-basilisk-rtl",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-basilisk-readme",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-fabulous-cli",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-fabulous-license",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-iic-shell",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90b-yosys",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-072-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90b-openroad",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p10a-spade-compiler",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p10a-spade-license",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "r83a-foundation",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "r83a-fossi",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-ef",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-grey-team",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-grey-thesis",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-jku",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-affiliations",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openlane-april",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            },
+            {
+              "id": "librelane-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-followup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+            },
+            {
+              "id": "librelane-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-preprint",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "basilisk-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://pulp-platform.org/docs/OpenHWTV_2021.pdf#page=13"
+            },
+            {
+              "id": "basilisk-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-fsic",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+            },
+            {
+              "id": "spade-counter",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://gitlab.com/thezoq2"
+            },
+            {
+              "id": "spade-language",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "vlsi-signoff",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-december",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "mpw-call",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-tag",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "iic-tools-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-bibliography",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-example",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "openroad-grant",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "riscv-birthday",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ihp-discussion",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fossi-maintainers",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Delegated four-language review of event-scoped answers and stable insight RSS timestamps. Verified the Lisbon and Porto date boundaries. Original facts, translations and evidence receipts are unchanged. Proof 5916af1708cd"
+        }
+      }
+    ],
+    "reason": "Show only matching events and their citations in dated answers and align insight timestamps across all three feed formats."
+  },
+  "id": "f55dc67378274b767590c66495920e808d9f2072e41707834acd43c6caccdc3d"
+}

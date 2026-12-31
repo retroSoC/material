@@ -1,3 +1,4 @@
+import {newsWindow,reportsForEvent} from '../../site/src/lib/report-index';
 import {designRoles,designStages} from '../../schemas/archive';
 import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/server';
@@ -89,6 +90,28 @@ export function createTools(db: Library) {
   tool('trace_evidence', 'Trace current records, dated versions and citations. Only adjacent changes are available.',
     z.strictObject({ ...common, ids:z.array(slug.max(150)).min(1).max(3) }),
     ({ids,lang})=>db.trail(ids,lang));
+  function news(){
+    if(!db.newsIndex)throw Error('News index unavailable in this edition');
+    return db.newsIndex;
+  }
+  tool('news_window','Find reports by publication or event start date. Week includes the cutoff and six previous days. Month starts at day one.',
+    z.strictObject({...common,period:z.enum(['day','week','month']),until:z.iso.date(),basis:z.enum(yearBases).default('published')}),
+    ({period,until,basis,lang})=>{
+      const window=newsWindow(news(),period,until,basis);
+      return {...window,reports:window.reports.map(r=>({...r,evidence:db.evidence(r.id,lang)}))};
+    });
+  tool('compare_reports','Compare cited claims and their limits for one event. The number of reports does not establish independence.',
+    z.strictObject({...common,event:slug.max(120)}),({lang,event})=>({
+      event,items:reportsForEvent(news(),event,lang).map(r=>({...r,evidence:db.evidence(r.id,lang)})),
+    }));
+  tool('list_insights','List active editorial features, selected report IDs, dates and evidence.',
+    z.strictObject({...common,period:z.enum(['day','week','month','year']).optional()}),({lang,period})=>({
+      items:news().issues.filter(i=>!period||i.period===period).map(i=>({
+        id:i.id,title:i.title[lang],period:i.period,until:i.until,selection:i.selection?.[lang]??null,
+        reports:[...new Set(i.sections.flatMap(s=>s.news?[s.news]:[]))],
+        sections:i.sections.map(s=>({event:s.event,report:s.news??null,sources:s.sources})),
+      })),
+    }));
   tool('find_designs','Read design instances by project, run, designRevision (full source commit), role and stage. Both role and stage must match one observation.',
     z.strictObject({...common,...paging,project:slug.optional(),run:slug.optional(),
       designRevision:z.string().regex(/^[a-f0-9]{40}$/).optional(),role:z.enum(designRoles).optional(),stage:z.enum(designStages).optional()}),

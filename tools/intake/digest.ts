@@ -102,6 +102,7 @@ export function renderDigest(s: Selection, lang: Language) {
   if (lang === 'ja' && !editionLanguages(s).includes(lang)) throw Error('No reviewed Japanese translation for this historical edition');
   const choose = <T>(zh: T, tw: T, en: T, ja: T) => lang === 'zh' ? zh : lang === 'zh-tw' ? tw : lang === 'ja' ? ja : en;
   const titles = {
+    day: choose('开源芯片单日回顾','開源晶片單日回顧','Open Silicon Daily','オープンシリコン日報'),
     week: choose('开源芯片周报', '開源晶片週報', 'Open Silicon Weekly', 'オープンシリコン週報'),
     month: choose('开源芯片月报', '開源晶片月報', 'Open Silicon Monthly', 'オープンシリコン月報'),
     year: choose('开源芯片年度回顾', '開源晶片年度回顧', 'Open Silicon Year in Review', 'オープンシリコン年次報告'),

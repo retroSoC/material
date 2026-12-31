@@ -29,7 +29,13 @@ function references(row: Row) {
     for (const link of row.placeLinks??[]) refs.push(keyOf('geography',link.place));
     if (row.location) refs.push(keyOf('geography', row.location));
   }
-  if ('events' in row) for (const id of row.events) refs.push(keyOf('events', id));
+  if ('events' in row) {
+    // Coverage cannot introduce another source or an unlinked event.
+    for(const id of row.events)refs.push(keyOf('events',id));
+    for(const edge of row.coverage??[]){
+      if(!row.events.includes(edge.event))throw Error('Unlinked coverage event '+edge.event);
+    }
+  }
   if ('shuttle' in row && row.shuttle) refs.push(keyOf('tapeouts', row.shuttle));
   if ('designLinks' in row) {
     for(const link of row.designLinks??[]){

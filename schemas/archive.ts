@@ -17,6 +17,7 @@ const date = z.union([
 export const layers = ['isa','rtl','verification','tools','pdk','gds'] as const;
 export const purposes = ['design','tool','platform','course','conference','model','batch','predictive-pdk','program','study','resource'] as const;
 export const topics = ['architecture','processor','eda','pdk','fabrication','education','community'] as const;
+export const coverageRoles = ['announcement','retrospective','paper','followup','operator','press','context'] as const;
 export const designRoles = ['design','component','demonstration','intent'] as const;
 export const designStages = ['planned','listed','submitted','fabricated','returned','tested'] as const;
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
@@ -120,6 +121,11 @@ function archiveWith<T extends typeof legacyText | typeof trilingualText | typeo
   const news = z.strictObject({
     id, title: localized, summary: localized,
     source: id, events: links,
+    // Each observation inherits this report's sole source. A multi-event
+    // report may have a different evidentiary role for each linked event.
+    coverage: z.array(z.strictObject({
+      event: id, role: z.enum(coverageRoles), claim: localized, limit: localized,
+    })).min(1).optional(),
   });
 
   // The source attests a stage by asOf. This need not be the date of fabrication.

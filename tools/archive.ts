@@ -188,6 +188,13 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
   data.news.forEach((item, i) => {
     checkRefs(at('news', i, 'source'), 'sources', [item.source]);
     checkRefs(at('news', i, 'events'), 'events', item.events);
+    if(item.coverage){
+      const path=at('news',i,'coverage');
+      checkRefs(path,'events',item.coverage.map(edge=>edge.event));
+      if(item.coverage.some(edge=>!item.events.includes(edge.event)))errors.push(path+': not a linked event');
+      if(data.sources.find(s=>s.id===item.source)?.verification!=='checked')
+        errors.push(path+': requires a checked source');
+    }
   });
   const shuttles = new Map(data.tapeouts.map(row => [row.id, row]));
   data.tapeouts.forEach((row, i) => {

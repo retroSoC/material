@@ -190,7 +190,7 @@ describe('independent versioned releases', () => {
     // Both Tiny Tapeout batches share one register. The core snapshot is
     // independent of the Yanqihu silicon report and must survive with it.
     expect(state.data.sources.map(s=>s.id).sort()).toEqual([
-      'ev81-ef','p90b-retrosoc','p90b-xiangshan-license','pcl-shenzhen','retrosoc-files-p8','retrosoc-license-p8',
+      'ev81-ef','p12-tt01-dates','p12-yanqihu-design','p90b-retrosoc','p90b-xiangshan-license','pcl-shenzhen','retrosoc-files-p8','retrosoc-license-p8',
       'shuttle-list','tt01-report','tt10-post','xiangshan-docs','xiangshan-layer',
     ]);
     f.change('data/sources.yaml', 'Tiny Tapeout shuttle register', 'Updated register');
@@ -205,7 +205,7 @@ describe('independent versioned releases', () => {
     });
     const after = replay([v1, withdrawal]);
     expect([...after.active.keys()]).toEqual(['yanqihu']);
-    expect(after.data.sources.map(s=>s.id).sort()).toEqual(['p90b-xiangshan-license','pcl-shenzhen','xiangshan-docs','xiangshan-layer']);
+    expect(after.data.sources.map(s=>s.id).sort()).toEqual(['p12-yanqihu-design','p90b-xiangshan-license','pcl-shenzhen','xiangshan-docs','xiangshan-layer']);
     expect(() => candidates(f.root, after, ['tt01'], 'reuse')).toThrow('stale review');
   });
 });

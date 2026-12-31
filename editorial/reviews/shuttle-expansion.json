@@ -1,18 +1,18 @@
 {
   "batch": "shuttle-expansion",
-  "base": 111,
+  "base": 112,
   "versions": {
-    "facts": "71218c87f83ade6235cb32a5ce845c8006f715d0b2035ade96abeb6f21ff8138",
-    "zh": "923c815db05dd39c4279fae1b67790842523f28e49a436c6fefe9e759a3a0336",
-    "en": "5939b03d6566fc3d9c875322cc2ef1df0cde1c93da5afd0e8e3e21ddee8917ab",
+    "facts": "3ba5b475b193cbfb2f3ac988e46f6a3095ab2bd282560058deb588c4c06e227c",
+    "zh": "ff582757d8142d124fd20fc63169ba0492084ddcd13c773601c8f9c37c440940",
+    "en": "ccc4a857c6650eeca6ee4357c8b199e5dfb6338806d48311bc85d76296bf8b21",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "7d82be09fa914c8344f89680e35dd47909ec0e8980f799849a210551ebf5226a",
-    "zh-tw": "4c2d7efe306df1e79883d7d3af5dc670954713e635e9c1a49abcb4c9e0b1ba71",
-    "ja": "ba3d283231ef96d0db7cad1f6bbf024b35ab5c0d0d3f379c1db772cd78ceedd3"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "cecbfb1ecfd079abf72e1252669aa7f02fc9298c8529e742bcb05847a8aa2f4e",
+    "ja": "67dc1a5dcd914cc713aceb17dc2d390544588f711eb9b3398a74eefef41efdf0"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-31T08:51:20.890Z",
+  "reviewedAt": "2026-12-31T13:08:41.146Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,12 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "p12-vga-listed",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p99-vga-cob",
       "original": true,
@@ -291,5 +297,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Delegated four-language review of heading spacing during incremental rendering. Verified desktop and mobile heading coordinates, unchanged text, facts and attribution. Proof 032c42c55fae"
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof aa7f0d565613"
 }

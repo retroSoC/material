@@ -69,6 +69,12 @@ export function readingCopy(snapshot: PublishedSnapshot, form: Pick<ReturnType<t
         copy.push(['projectReview.scope',scope],['projectReview.locator',locator]);
         facts.projectReview=evidence;
       }
+      if ('coverage' in row && row.coverage) {
+        facts.coverage=row.coverage.map(({claim,limit,...edge})=>{
+          copy.push(['coverage.'+edge.event+'.claim',claim],['coverage.'+edge.event+'.limit',limit]);
+          return edge;
+        });
+      }
       if ('designLinks' in row && row.designLinks) {
         facts.designLinks=row.designLinks.map(({name,note,...entry})=>{
           copy.push(['design.'+entry.id+'.name',name],['design.'+entry.id+'.note',note]);

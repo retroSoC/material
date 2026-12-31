@@ -35,6 +35,16 @@ function material(root: string, id: string, to: Language) {
     for(const field of ['scope','locator'] as const)
       fields.set('projectReview.'+field,{value:review[field],path:['projectReview',field]});
   }
+  if(group==='news' && row.coverage){
+    const edges=z.array(z.object({event:slug,claim:localized,limit:localized})).parse(row.coverage);
+    edges.forEach((edge,i)=>{
+      for(const field of ['claim','limit'] as const){
+        const key='coverage.'+edge.event+'.'+field;
+        if(fields.has(key))throw Error(id+': duplicate coverage');
+        fields.set(key,{value:edge[field],path:['coverage',i,field]});
+      }
+    });
+  }
   if (group === 'events') {
     const designs=z.array(z.object({id:slug,name:localized,note:localized})).default([]);
     designs.parse(row.designLinks).forEach((entry,i)=>{

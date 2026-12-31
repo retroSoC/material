@@ -7,12 +7,8 @@
   topics: [architecture, processor]
   milestone: true
   title: { zh: 第一代香山处理器雁栖湖交付流片, "zh-tw":"第一代香山處理器雁棲湖投片", "ja":"初代香山プロセッサ「雁栖湖」がテープアウト", en: "XiangShan team tapes out its first processor, Yanqihu" }
-  summary:
-    zh: 香山团队与微核芯、鹏城实验室合作，将第一代处理器设计交付制造。
-    zh-tw: "香山團隊與微核芯、鵬城實驗室合作，將第一代處理器設計交付製造。"
-    ja: "香山チームは微核芯、鵬城実験室と共同で初代プロセッサの設計データを製造用に提出した。"
-    en: The XiangShan team worked with VCORE and Peng Cheng Laboratory to submit the first-generation processor design for fabrication.
-  sources: [xiangshan-docs]
+  summary: {"zh":"香山团队与微核芯、鹏城实验室合作。团队论文第 478 页记录，雁栖湖于 2021 年 7 月首次采用 28 nm 工艺投片。","zh-tw":"香山團隊與微核芯、鵬城實驗室合作。團隊論文第 478 頁記載，雁棲湖於 2021 年 7 月首次採用 28 nm 製程投片。","en":"The XiangShan team worked with VCORE and Peng Cheng Laboratory. Page 478 of the team's paper dates Yanqihu’s first 28 nm tapeout to July 2021.","ja":"香山チームは微核芯、鵬城実験室と協力した。チームの論文478ページによると、雁栖湖で初めて28 nmプロセスを使ったテープアウトは2021年7月だった。"}
+  sources: [xiangshan-docs, p12-yanqihu-design]
 
 - id: yanqihu-return
   placeReview: {"status":"insufficient","note":{"zh":"记录确认回片月份，未说明谁在何处签收。","zh-tw":"記錄確認收到晶片的月份，未說明誰在何處簽收。", "ja":"チップを受領した月は確認できるが、誰がどこで受け取ったかは記載がない。", "en":"The report gives the month the chips arrived but does not say who received them or where."},"source":"xiangshan-docs"}
@@ -27,7 +23,7 @@
     zh-tw: "團隊收到首代處理器晶片。專案文件還記錄了晶片執行 Debian 的驗證結果。"
     ja: "チームは初代プロセッサのチップを受領した。プロジェクト資料には、チップ上でDebianの動作を確認した結果も記されている。"
     en: The team received the first-generation chips. The project documentation also reports that the processor booted Debian successfully.
-  sources: [xiangshan-docs]
+  sources: [xiangshan-docs, p12-yanqihu-design]
 
 - id: tt01-opens
   placeReview: {"status":"located","source":"tt01-report","note":{"zh":"首轮设计后来通过美国 Efabless 的 MPW7 班车提交。8 月 17 日为征集开始日。","zh-tw":"首輪設計後來透過美國 Efabless 的 MPW7 共乘批次提交。8 月 17 日為徵集開始日。", "ja":"初回の設計は後に米国のEfablessを通じてMPW7シャトルに提出された。8月17日は募集開始日を指す。", "en":"Designs from the August 17 call later went through the MPW7 shuttle operated by US-based Efabless."}}
@@ -55,12 +51,8 @@
   topics: [fabrication, pdk]
   shuttle: tt01
   title: { zh: Tiny Tapeout 01 截止投稿, "zh-tw":"Tiny Tapeout 01 投稿截止", "ja":"Tiny Tapeout 01の応募締め切り", en: Tiny Tapeout 01 closes for submissions }
-  summary:
-    zh: 首批投稿窗口关闭。团队将收集到的设计整合，交由 Efabless 参与 Google MPW7 班车。
-    zh-tw: "首批投稿截止後，團隊整合收到的設計，交由 Efabless 參與 Google MPW7 共乘批次。"
-    ja: "初回の募集を締め切った。チームは寄せられた設計を統合し、Efablessを通じてGoogleのMPW7シャトルに参加した。"
-    en: "After submissions closed, the team combined the designs and sent them to Efabless for the Google MPW7 shuttle."
-  sources: [tt01-report, shuttle-list]
+  summary: {"zh":"9 月 1 日截止，收到 152 项投稿。9 月 4 日公告已称递交 MPW7，批次页则列出 9 月 5 日。实际递交日待核。","zh-tw":"9 月 1 日截止，共收到 152 件投稿。9 月 4 日公告已稱送交 MPW7，批次頁則列出 9 月 5 日。實際送件日待查。","en":"Submissions closed on September 1 with 152 entries. The September 4 announcement already reports submission to MPW7, while the shuttle page lists September 5. The handoff date remains unresolved.","ja":"9月1日の締切までに152件の応募があった。9月4日の告知では MPW7 に提出済みとされ、シャトルのページには9月5日とある。実際の引き渡し日は未確認。"}
+  sources: [tt01-report, shuttle-list, p12-tt01-dates]
 
 - id: retrosoc-plan
   title:
@@ -238,11 +230,7 @@
     ja: "ECOS、初回の55 nmチップ試験結果を発表"
     en: ECOS publishes chip test results from its first 55 nm run
     zh-tw: ECOS 公布首輪 55 nm 晶片測試結果
-  summary:
-    zh: ECOS 介绍了 YSYX-8 系列芯片的板级测试。报告列出了已通过的测试，也披露了部分串口和 I²C 接口的异常。
-    ja: "ECOSはYSYX-8シリーズのチップを基板上で試験した結果を紹介した。報告には合格した項目に加え、一部のシリアルポートとI²Cインターフェースの異常も記されている。"
-    en: ECOS described board tests for the YSYX-8 series, reporting successful tests alongside issues with some UART and I²C interfaces.
-    zh-tw: ECOS 介紹了 YSYX-8 系列晶片的板級測試。報告列出已通過的測試項目，也說明部分串列埠與 I²C 介面的異常。
+  summary: {"zh":"ECOS 报告 YSYX-8-C2 和 YSYX-8-C3 的 UART1、I²C 测试出现异常。StarrySky-L4 手册说明了接口接线，无法据此确定故障原因。","zh-tw":"ECOS 報告 YSYX-8-C2 和 YSYX-8-C3 的 UART1、I²C 測試異常。StarrySky-L4 手冊說明介面接線，無法據此判定故障原因。","en":"ECOS reports UART1 and I²C test anomalies on YSYX-8-C2 and YSYX-8-C3. The StarrySky-L4 manual documents the connections but cannot establish the cause.","ja":"ECOS は YSYX-8-C2 と YSYX-8-C3 で UART1 と I²C の試験に異常があったと報告した。StarrySky-L4 のマニュアルには配線が記載されているが、原因は特定できない。"}
   kind: results
   topics:
     - processor
@@ -261,6 +249,7 @@
   shuttle: ecos-55-first
   sources:
     - ecos-results
+    - p12-ecos-board
   location: geo-ecos-first-results-cn
   placeReview:
     status: located
@@ -391,14 +380,11 @@
     zh-tw: "iEDA 團隊提交實體設計工具論文"
     ja: "iEDAチームが物理設計ツールの論文を投稿"
     en: The iEDA team submits its physical design paper
-  summary:
-    zh: 作者在预印本中报告，团队已用 iEDA 在 110 nm 和 28 nm 两种工艺上完成共三颗芯片的设计和流片提交。这里记录论文提交日。
-    zh-tw: "作者在預印本中報告，團隊已用 iEDA 在 110 nm 和 28 nm 兩種製程上完成共三顆晶片的設計和投片提交。這裡記錄論文提交日。"
-    ja: "著者らはプレプリントで、iEDAを使って110 nmと28 nmの両プロセスで計3個のチップを設計し、製造用データを提出したと報告した。日付はプレプリントの投稿日。"
-    en: The authors reported designing and taping out three chips in total across the 110 nm and 28 nm nodes. The date marks submission of the preprint.
+  summary: {"zh":"团队在预印本中报告了三次流片。此前的 iPL 讲义列出前两次采用 110 nm 工艺，第三次采用 28 nm 工艺。此处日期为论文提交日。","zh-tw":"團隊在預印本中報告了三次投片。先前的 iPL 講義列出前兩次採用 110 nm 製程，第三次採用 28 nm 製程。此處日期為論文提交日。","en":"The authors report three tapeouts. Earlier iPL slides list two on 110 nm followed by one on 28 nm. The date here is the preprint submission date.","ja":"著者らは3件のテープアウトを報告した。先行する iPL 講習資料では最初の2件が110 nm、3件目が28 nm。ここでの日付はプレプリントの投稿日を示す。"}
   sources:
     - ieda-preprint
     - ieda-author-list
+    - p12-ieda-ipl
   location: institution-ieda-paper
 
 - id: ics55-release
@@ -530,19 +516,13 @@
   topics:
     - eda
   milestone: true
-  title:
-    zh: DARPA 在 ERI 峰会公布 OpenROAD 所属计划
-    zh-tw: "DARPA 在 ERI 峰會公布 OpenROAD 所屬計畫"
-    ja: "DARPAがERIサミットでOpenROADを含む計画を発表"
-    en: DARPA announces the programs behind OpenROAD at the ERI Summit
-  summary:
-    zh: 项目时间线将启动记在 6 月，公开宣布记在 7 月。加州大学圣迭戈分校牵头，Andrew Kahng 担任项目负责人。
-    zh-tw: "專案時間軸將啟動記在 6 月，公開宣布記在 7 月。加州大學聖地牙哥分校主導，Andrew Kahng 擔任專案負責人。"
-    ja: "プロジェクトの年表によると、OpenROADは6月に始動し、7月に公表された。カリフォルニア大学サンディエゴ校がコンソーシアムを主導し、Andrew Kahngが研究代表者を務めた。"
-    en: The project timeline places the launch in June and the public announcement in July. UC San Diego led the consortium with Andrew Kahng as principal investigator.
+  title: {"zh":"DARPA 在 ERI 峰会公布 IDEA 入选团队，含 OpenROAD 牵头单位","zh-tw":"DARPA 在 ERI 峰會公布 IDEA 入選團隊，含 OpenROAD 主導單位","en":"DARPA names OpenROAD lead UC San Diego among the IDEA teams","ja":"ERI サミットで IDEA 採択チームを発表、OpenROAD を主導する UC San Diego も選出"}
+  summary: {"zh":"DARPA 于 2017 年 9 月首次公布 IDEA。2018 年 7 月的峰会公布了入选团队。加州大学圣迭戈分校牵头的 OpenROAD 已于 6 月启动，由 Andrew Kahng 负责。","zh-tw":"DARPA 於 2017 年 9 月首次公布 IDEA。2018 年 7 月的峰會公布了入選團隊。加州大學聖地牙哥分校主導的 OpenROAD 已於 6 月啟動，由 Andrew Kahng 負責。","en":"DARPA announced IDEA in September 2017 and named the selected teams at the July 2018 summit. OpenROAD had started in June, led by UC San Diego with Andrew Kahng as principal investigator.","ja":"DARPA は2017年9月に IDEA を公表し、2018年7月のサミットで採択チームを発表した。OpenROAD はカリフォルニア大学サンディエゴ校主導で6月に始動し、Andrew Kahng が研究代表者を務めた。"}
   sources:
     - openroad-history
     - openroad-grant
+    - p12-eri-selection
+    - p12-eri-poster
   location: institution-openroad-darpa
 
 - id: opensta-v2
@@ -1971,11 +1951,7 @@
     ja: "Tiny TapeoutがGF180の機能試験結果を公開"
     en: Tiny Tapeout reports a working GF180 design
     zh-tw: Tiny Tapeout 展示 GF180 功能測試結果
-  summary:
-    zh: 团队展示了运行中的 VGA 屏保设计，作为与 wafer.space 合作的验证案例。
-    ja: "チームはwafer.spaceとの協力による検証事例として、VGAスクリーンセーバーの動作を実演した。"
-    en: The team demonstrated a working VGA screensaver as a test of its partnership with wafer.space.
-    zh-tw: 團隊展示了執行中的 VGA 螢幕保護程式設計，作為與 wafer.space 合作的驗證案例。
+  summary: {"zh":"Tiny Tapeout 在 4 月 30 日报道了 VGA 屏保演示。社区实测表也列出 TTGF0p2 的这项设计。证据范围仅限演示电路，实际测试日期待核。","zh-tw":"Tiny Tapeout 在 4 月 30 日報導 VGA 螢幕保護程式展示。社群實測表也列出 TTGF0p2 的這項設計。佐證範圍僅限展示電路，實際測試日期待查。","en":"Tiny Tapeout reported a VGA screensaver demonstration on April 30. The community test list also names this TTGF0p2 design. The evidence covers the demonstrated circuit only. The test date is unconfirmed.","ja":"Tiny Tapeout は4月30日に VGA スクリーンセーバーの実演を報告した。コミュニティの実測一覧にもこの TTGF0p2 設計が載っている。確認範囲は実演した回路に限られ、試験日は未確認。"}
   kind: results
   topics:
     - fabrication
@@ -1990,6 +1966,7 @@
     - p99-vga-pin
     - p10a-wafer-g801
     - p99-vga-std
+    - p12-vga-listed
   location: geo-tt-wafer-test-sg
   placeReview:
     status: located

@@ -8,7 +8,7 @@ const log = history('.');
 const data = replay(log.slice(0, 68)).data;
 // The v92 reviews change event evidence for the week and the year.
 const current=read('data/insights.yaml');
-const v94=parseIssues(current);
+const v94=parseIssues(current).filter(i=>!i.selection);
 // The bilingual evidence pin predates the additional Taiwan translation.
 v94.find(i=>i.period==='year')!.pin='73364c288db15686001ce77fd64a6f4496b0c172d69ece72fe00c9c4d768b1b1';
 v94.find(i=>i.period==='month')!.pin='87c338d9ca67523665840215b84e01a088f9317bcf565281b4f7fcc71b69150f';
@@ -91,7 +91,9 @@ test('the full location review refreshes the monthly and weekly pins only',async
   expect(approvedIssues(replay(log.slice(0,93)).data,geoText).map(i=>i.period)).toEqual(['year']);
 },30000);
 
-test('the follow-up review keeps all three signed features available',async()=>{
+test('the original three features and the new publication selections remain available',async()=>{
   const {loadArchive}=await import('../tools/archive');
-  expect(approvedIssues(loadArchive(),current)).toHaveLength(3);
+  const all=approvedIssues(loadArchive(),current);
+  expect(all.filter(i=>!i.selection).map(i=>i.id)).toEqual(['from-pdk-to-silicon','verification-week','learning-in-2025']);
+  expect(all.filter(i=>i.selection)).toHaveLength(3);
 });

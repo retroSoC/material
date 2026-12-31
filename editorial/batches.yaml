@@ -1,6 +1,7 @@
 # Select every reference explicitly. An ID may be shared by complete batches.
 - name: tt01
   records:
+    - p12-tt01-dates
     - geo-tt01-opens-us
     - geo-tt01-closes-us
     - ev81-ef
@@ -16,6 +17,7 @@
 
 - name: yanqihu
   records:
+    - p12-yanqihu-design
     - p90b-xiangshan-license
     - geo-yanqihu-tapeout-cn
     - pcl-shenzhen
@@ -64,6 +66,7 @@
 
 - name: education
   records:
+    - p12-ecos-board
     - geo-ecos-first-results-cn
     - geo-ics55-release-cn
     - ysyx-intro
@@ -107,6 +110,7 @@
 
 - name: physical-design
   records:
+    - p12-ieda-ipl
     - ieda-chip-001
     - ieda-chip-002
     - p90a-ieda-v1
@@ -119,6 +123,8 @@
 
 - name: eda-history
   records:
+    - p12-eri-poster
+    - p12-eri-selection
     - p93-opensta-config
     - parallax-software
     - p90b-verilator
@@ -603,6 +609,7 @@
 
 - name: shuttle-expansion
   records:
+    - p12-vga-listed
     - p99-vga-cob
     - p99-vga
     - p99-vga-pin

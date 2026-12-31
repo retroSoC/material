@@ -1,18 +1,18 @@
 {
   "batch": "physical-design",
-  "base": 106,
+  "base": 107,
   "versions": {
-    "facts": "d584e8439d18cd206ff50d8d285f8f3f979ae1d8c663d81f3161579ebb2d6ace",
-    "zh": "ebbb74ec6d5751ee7efbee314e2b3604bd90bdac00dfbe67345eae1b5b25cd32",
-    "en": "045c222ac5e6d43ee6f557cdf73128d08d08a920c021f5b7ad0b796bc085a3ed",
+    "facts": "a074cf008242b524c2ac0594c08bbcba5a90cf4f35166c44da325e91d63b786f",
+    "zh": "af44beb490d863b23a0cb5942f3c06bbe471e1141b8b38ca3240f4ed31e22f6a",
+    "en": "d094b6dd54fe8d8d04de2bcd8996c8a9317206806caa269eacedd7c0d4227f64",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
-    "zh-tw": "772628379afd69054c0f2109d812e971ef8db6b1ed93aafacd75aeb4522c924f",
-    "ja": "eec2d73f81dc208406aa2848e8d9d963641ac65ceff495ee9c800756b92dc554"
+    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
+    "zh-tw": "35e00f0cba30d615f1c38c4c5e6ada5dff49f83c7d02f035ae99f12ed598ccf2",
+    "ja": "028b929ee751304c8f1d0956e2764aed6973fbdc2a95590766c2581fc7838ac6"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T14:11:55.645Z",
+  "reviewedAt": "2026-12-31T13:08:40.540Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,12 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "p12-ieda-ipl",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "ieda-chip-001",
       "original": true,
@@ -57,5 +63,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese revision. Proof 12de9d93e2db, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 5 sources."
+  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof e2486e0a5f87"
 }

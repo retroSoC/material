@@ -1,0 +1,60 @@
+---
+import type {Language,Milestone,Report} from '../../../schemas/archive';
+import {reports,source} from '../lib/catalog';
+import {href,formatDate,grades} from '../lib/i18n';
+
+const {lang,events,current}=Astro.props as {lang:Language;events:Milestone[];current?:string};
+const t=(zh:string,tw:string,en:string,ja:string)=>({zh,'zh-tw':tw,en,ja})[lang];
+type Role=NonNullable<Report['coverage']>[number]['role'];
+const labels:Record<Role,string>={
+  announcement:t('发布说明','發布說明','Announcement','公開告知'),
+  retrospective:t('回顾','回顧','Retrospective','回顧記事'),
+  paper:t('研究论文','研究論文','Research paper','研究論文'),
+  followup:t('团队跟进','團隊後續說明','Team follow-up','チームの続報'),
+  operator:t('主办方说明','主辦單位說明','Organizer update','運営元の説明'),
+  press:t('媒体转述','媒體轉述','Press coverage','報道'),
+  context:t('背景资料','背景資料','Background','背景資料'),
+};
+// Only pair reports directly linked to this event. The single source belongs
+// to the report, while the scope belongs to the individual edge.
+const groups=events.map(event=>({event,rows:reports.filter(r=>r.events.includes(event.id))
+  .map(report=>({report,ref:source(report.source),edge:report.coverage?.find(c=>c.event===event.id)}))
+  .sort((a,b)=>(a.ref.published??'9999').localeCompare(b.ref.published??'9999')||a.report.id.localeCompare(b.report.id))
+})).filter(g=>g.rows.length>1);
+---
+{groups.map(({event,rows})=><section class="evidence-pair" data-report-pair={event.id}>
+  <h2>{t('对读报道','比對報導','Compare reports','記事を読み比べる')}</h2>
+  <a class="pair-subject" href={href(lang,'events/'+event.id)}>{event.title[lang]} ↗</a>
+  <p class="scope-hint">{t('同一事件的多篇报道可能引用同一材料。等级标记针对原始出处。','同一事件的多篇報導可能引用同一份資料。等級標記針對原始出處。','Reports can share underlying evidence. Each grade describes the source it appears beside.','複数の記事が同じ資料を参照する場合があります。等級は個々の出典を示します。')}</p>
+  <ol>
+    {rows.map(({report,ref,edge})=><li data-report-edge={report.id}>
+      <div class="pair-byline">
+        <span>{edge?labels[edge.role]:t('关系待核','關係待查','Relationship unreviewed','関係は未確認')}</span>
+        <time datetime={ref.published}>{formatDate(ref.published,lang)}</time>
+      </div>
+      <h3>{current===report.id?report.title[lang]:<a href={href(lang,'news/'+report.id)}>{report.title[lang]} ↗</a>}</h3>
+      <a class="pair-origin" href={ref.url} target="_blank" rel="noopener noreferrer">
+        <b title={grades[ref.grade][lang]}>{ref.grade}</b>{ref.author} ↗
+      </a>
+      {edge&&<><p>{edge.claim[lang]}</p>
+        <p class="pair-limit">{edge.limit[lang]}</p></>}
+    </li>)}
+  </ol>
+</section>)}
+<style>
+  .evidence-pair {margin-block:30px; border-top:1px solid var(--ink); padding-top:16px;overflow-wrap:anywhere}
+  h2 {font-size:21px;margin:0 0 10px}
+  .pair-subject {font-weight:650}
+  a {color:var(--action)}
+  a:hover {text-decoration:underline}
+  .scope-hint,.pair-limit {color:var(--mid);font-size:14px}
+  ol {margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;list-style:none;padding:0}
+  li {background:var(--panel);padding:16px;border-radius:8px;min-width:0}
+  .pair-byline,.pair-origin {display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+  .pair-byline {justify-content:space-between;color:var(--mid)}
+  time {font-family:var(--mono)}
+  h3 {margin:10px 0;font-size:17px;line-height:1.45}
+  .pair-origin b {font:600 13px var(--mono);border:1px solid var(--border);padding:1px 5px;border-radius:4px}
+  p {margin:10px 0 0;line-height:1.65;font-size:15px}
+  .pair-limit {border-top:1px solid var(--line);padding-top:10px}
+</style>

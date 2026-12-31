@@ -19,13 +19,18 @@ const item = z.strictObject({
 const issue = z
   .strictObject({
     id: slug,
-    period: z.enum(['week', 'month', 'year']),
+    period: z.enum(['day', 'week', 'month', 'year']),
+    // A source-date edition can feature a current account of an older event.
+    // All selected reports must be dated within this issue's window.
+    selection: pair.optional(),
     until: z.iso.date(),
     title: pair,
     intro: pair,
     sections: z.array(item).min(1).max(12),
     pin: z.string().regex(/^[a-f0-9]{64}$/),
   })
+  .refine(v=>v.period==='day'?!!v.selection:v.period!=='year'||!v.selection,
+    'Publication selections support day, week and month only. Daily issues require selection criteria.')
   .refine((v) => unique(v.sections.map((s) => s.event)), 'Duplicate event');
 export type Issue = z.infer<typeof issue>;
 
@@ -54,7 +59,11 @@ export function evidencePin(data: Archive, article: Issue) {
       return null;
     const state = classify(event.on, range);
     if (state !== 'in' && state !== 'past') return null;
-    if (state === 'in') inPeriod++;
+    if (article.selection) {
+      const publication=data.sources.find(s=>s.id===news?.source)?.published;
+      if(!news || classify(publication,range)!=='in')return null;
+      inPeriod++;
+    } else if (state === 'in') inPeriod++;
     const allowed = new Set([...event.sources, ...(run?.sources ?? []), ...(news ? [news.source] : [])]);
     if (section.sources.some((id) => !allowed.has(id)) || (news && !section.sources.includes(news.source)))
       return null;
@@ -72,7 +81,8 @@ export function evidencePin(data: Archive, article: Issue) {
       return null;
     evidence.push({ event, news, run, refs });
   }
-  if (!inPeriod) return null;
+  if (!inPeriod || (article.period==='day' && !article.selection)) return null;
+  if(article.selection)evidence.push({period:article.period,until:article.until});
   return createHash('sha256')
     .update(
       JSON.stringify(evidence, (_, v) =>
@@ -105,6 +115,7 @@ export function stats(data: Archive, article: Issue) {
   const all = [...events, ...news];
   return {
     range,
+    selected:new Set(article.sections.flatMap(section=>section.news?[section.news]:[])).size,
     events: events.filter((d) => d === 'in').length,
     news: news.filter((d) => d === 'in').length,
     undated: all.filter((d) => d === 'undated').length,

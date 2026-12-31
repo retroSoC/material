@@ -131,7 +131,8 @@ ${entries.join('\n')}
           (item) => `<item><title>${xml(item.title)}</title><link>${xml(item.url)}</link>
 <guid isPermaLink="true">${xml(item.id)}</guid><description>${xml(item.content_text)}</description>
 <dc:creator>${xml(item.authors[0].name)}</dc:creator><dc:source>${xml(item.external_url)}</dc:source>
-${item._archive.sourceDate ? '<dc:date>' + item._archive.sourceDate + '</dc:date>' : ''}</item>`,
+${'feedRevision' in item._archive ? '<dc:date>' + item.date_modified + '</dc:date>' :
+  item._archive.sourceDate ? '<dc:date>' + item._archive.sourceDate + '</dc:date>' : ''}</item>`,
         );
         save(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>

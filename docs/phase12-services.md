@@ -4,7 +4,7 @@
 
 首页把最近原文、倒推七天的回顾、编辑选择和同一事件的后续报道分开。七天以最近有完整发布日期的原文为终点。后续报道需要同一事件下两个不同的原始来源，且能确定先后日期。两个日期不会被当成站内的更新记录，后续报道也不表示独立印证。
 
-每种语言的资源页新增 `resources/#insight-feeds`。在 `{lang}/feeds/insights/` 下提供 `feed.xml`、`atom.xml`、`feed.json`。一篇专题只有一个稳定的专题 URL，原有新闻订阅仍以报道 URL 为唯一标识。专题按截止日倒序展示，截止日仅描述内容范围。首次通过精选订阅发布或修订专题时，编辑在专题中填写对应签核版号 `feedRevision`，由该版本的签核时间生成更新时间。无关版本不得改变条目时间。订阅由读者主动选择，不会自动修改已有关注。
+每种语言的资源页新增 `resources/#insight-feeds`。在 `{lang}/feeds/insights/` 下提供 `feed.xml`、`atom.xml`、`feed.json`。一篇专题只有一个稳定的专题 URL，原有新闻订阅仍以报道 URL 为唯一标识。专题按截止日倒序展示，截止日仅描述内容范围。首次通过精选订阅发布或修订专题时，编辑在专题中填写对应签核版号 `feedRevision`，由该版本的签核时间生成更新时间。RSS 的 `dc:date`、Atom 的 `updated` 与 JSON Feed 的 `date_modified` 使用同一签核时间。无关版本不得改变条目时间。订阅由读者主动选择，不会自动修改已有关注。
 
 | 简中 | 台灣繁中 | English | 日本語 |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ pnpm --silent dataset news-index
 '{"lang":"ja","period":"month"}' | pnpm --silent knowledge list_insights -
 ```
 
-`news_window` 的 basis 可为 published 或 event，默认按原文日。报道去重、关联事件和全库同期开始事件分别计数。按事件日查询多事件报道时只返回合期的事件。比较只在用户明确选择事件后展示同一事件的其他报道，可能包含窗口外的后续说明。MCP 请求可带 revision 限定当前版本，版本不符时拒绝返回数据。
+`news_window` 的 basis 可为 published 或 event，默认按原文日。报道去重、关联事件和全库同期开始事件分别计数。按事件日查询多事件报道时只显示命中事件的起始日、标题及相应出处。例如 `Reports day 2026-11-24 event` 只列里斯本，11 月 26 日才列波尔图。比较只在用户明确选择事件后展示同一事件的其他报道，可能包含窗口外的后续说明。MCP 请求可带 revision 限定当前版本，版本不符时拒绝返回数据。
 
 ## 114　问答与纠错
 

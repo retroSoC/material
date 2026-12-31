@@ -105,6 +105,23 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
       });
       const engine=buildEngine(await readEdition(116,new AbortController().signal,undefined,lang));
       expect(bytes).toBeLessThanOrEqual(1500000);
+      for(const [date,match,other] of [
+        ['2026-11-24','lisbon-workshop','porto-workshop'],
+        ['2026-11-26','porto-workshop','lisbon-workshop'],
+      ]){
+        const query='Reports day '+date+' event';
+        const response=engine.ask(query,lang);
+        const hit=response.claims.find(c=>c.id==='portugal-news')!;
+        const event=data.events.find(e=>e.id===match)!;
+        expect(response.reportEvents?.[hit.id]).toEqual([match]);
+        expect(hit.text).toBe(date+' · '+event.title[lang]);
+        expect(hit.text).not.toContain(data.events.find(e=>e.id===other)!.title[lang]);
+        expect(hit.evidence.map(r=>r.id)).toEqual([...new Set(['portugal-tt',...event.sources])]);
+        expect(hit.correction).toContain('?reportEvent='+match);
+        expect(call('ask',{question:query,lang}).claims).toContainEqual({
+          id:hit.id,revision:116,text:hit.text,evidence:hit.evidence,
+        });
+      }
       const scoped=engine.ask('Reports day 2025-07-17 event',lang);
       const link=scoped.claims.find(r=>r.id==='librelane-news')!;
       expect(link.compareEvents?.map(e=>e.id)).toEqual(['librelane-announcement']);
@@ -143,6 +160,13 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
     publicFiles(tmp,after,[],withdrawn,retained);
     const restored=JSON.parse(readFileSync(join(tmp,'en/feeds/insights/feed.json'),'utf8')).items;
     expect(restored).toEqual(JSON.parse(readFileSync(join(dir,'en/feeds/insights/feed.json'),'utf8')).items);
+    for(const lang of languages){
+      const items=(root:string)=>readFileSync(join(root,lang,'feeds/insights/feed.xml'),'utf8').match(/<item>[\s\S]*?<\/item>/g);
+      const original=items(dir)!;
+      expect(original).toHaveLength(issues.length);
+      for(const item of original)expect(item).toContain('<dc:date>'+log[115].createdAt+'</dc:date>');
+      expect(items(tmp)).toEqual(original);
+    }
     const draft=structuredClone(issues[0]);
     draft.pin='0'.repeat(64);
     expect(()=>blitBrief(reader.snapshot(),draft,'en')).toThrow();

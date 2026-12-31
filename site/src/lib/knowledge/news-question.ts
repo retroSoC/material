@@ -59,7 +59,17 @@ export function newsQuestion(db:Library,input:string,lang:Language):KnowledgeRes
     (n>5?t('以下列出前 5 篇。','以下列出前 5 篇。',' Showing the first five.','最初の5件を表示します。'):n?'':t('仅限已收录且能确定归期的记录。','僅限已收錄且能確定期間的紀錄。',' Only dated records on file are counted.','対象期間を特定できる収録記事のみを集計しています。'));
   const claims=window.reports.slice(0,5).map(r=>{
     const item=db.data.news.find(n=>n.id===r.id)!;
-    return {id:r.id,revision,text:item.summary[lang],evidence:db.evidence(r.id,lang)};
+    const original=db.evidence(r.id,lang);
+    if(basis==='published')return {id:r.id,revision,text:item.summary[lang],evidence:original};
+    // A single report can span dates. Cite only the matching events, while
+    // keeping the report's source first for correction and publication dates.
+    const evidence=new Map(original.map(ref=>[ref.id,ref]));
+    const text=r.events.map(id=>{
+      const event=db.events.get(id)!;
+      for(const ref of db.evidence(id,lang))evidence.set(ref.id,ref);
+      return event.on+' · '+event.title[lang];
+    }).join(' / ');
+    return {id:r.id,revision,text,evidence:[...evidence.values()]};
   });
   return {status:n?'answered':'qualified',total:n,reportIds:window.reports.map(r=>r.id),
     reportEvents:Object.fromEntries(window.reports.map(r=>[r.id,r.events])),

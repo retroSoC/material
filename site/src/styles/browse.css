@@ -1,3 +1,6 @@
+/* Contain the heading margin even if the parser paints main before its children. */
+.browse { display:flow-root; }
+
 /* The same native controls move into the expanded filter dialog. */
 .browse .page-heading { display:flex; align-items:end; flex-wrap:wrap; gap:16px; margin:36px 0 31px; }
 .browse .page-heading > div { min-width:0; display:block; }

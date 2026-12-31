@@ -1,18 +1,18 @@
 {
   "batch": "shuttle-expansion",
-  "base": 110,
+  "base": 111,
   "versions": {
     "facts": "71218c87f83ade6235cb32a5ce845c8006f715d0b2035ade96abeb6f21ff8138",
     "zh": "923c815db05dd39c4279fae1b67790842523f28e49a436c6fefe9e759a3a0336",
     "en": "5939b03d6566fc3d9c875322cc2ef1df0cde1c93da5afd0e8e3e21ddee8917ab",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "be47f0ca5a8a5ac44804c2cd8b0fdf95011d830d0666df97c7388f526ab6b503",
+    "ui": "7d82be09fa914c8344f89680e35dd47909ec0e8980f799849a210551ebf5226a",
     "zh-tw": "4c2d7efe306df1e79883d7d3af5dc670954713e635e9c1a49abcb4c9e0b1ba71",
     "ja": "ba3d283231ef96d0db7cad1f6bbf024b35ab5c0d0d3f379c1db772cd78ceedd3"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-31T08:20:03.979Z",
+  "reviewedAt": "2026-12-31T08:51:20.890Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -291,5 +291,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Delegated review of focus restoration in the four-language design comparison. The keyboard return and delayed load checks passed with unchanged visible copy, data and sources. Proof 9e76823255c4"
+  "reason": "Delegated four-language review of heading spacing during incremental rendering. Verified desktop and mobile heading coordinates, unchanged text, facts and attribution. Proof 032c42c55fae"
 }

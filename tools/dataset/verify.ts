@@ -1,3 +1,5 @@
+import { firstTableEdition } from '../../site/src/lib/answer-table';
+import { statSync } from 'node:fs';
 import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
 import {designDirectory} from '../../site/src/lib/design-records';
 import {projectRows} from '../../site/src/lib/project-index';
@@ -24,6 +26,17 @@ export function verifyDataset(out: string, state: Replay, log: Entry[], pages: s
   const api = join(out, 'api/v1');
   const reader = openDataset(api, revision);
   assert.deepEqual(reader.languages, editionLanguages(edition));
+  if (revision >= firstTableEdition) {
+    // Wire sizes before transport compression, including both live marker reads.
+    const dir='editions/'+revision+'/';
+    const bytes=(path:string)=>statSync(join(api,path)).size;
+    const shared=2*bytes('editions.json')+bytes(dir+'manifest.json')+
+      bytes(dir+'kits.json')+bytes('changes/'+(revision-1)+'-'+revision+'.json');
+    for(const lang of reader.languages) {
+      const size=shared+bytes(dir+'answers-'+lang+'.json');
+      assert(size<=1_500_000,'First answer exceeds budget for '+lang+' ('+size+' bytes)');
+    }
+  }
   const paths = new Set(pages);
   const versions = stamps(edition, log);
   assert.equal(reader.manifest.total, current.size);

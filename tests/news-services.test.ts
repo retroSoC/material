@@ -13,7 +13,7 @@ import {library} from '../tools/knowledge/library';
 import {createTools} from '../tools/knowledge/tools';
 import {readEdition} from '../site/src/lib/read-edition';
 import {buildEngine} from '../site/src/lib/knowledge/session';
-import {approvedIssues} from '../site/src/lib/insights';
+import {approvedIssues,parseIssues} from '../site/src/lib/insights';
 import {followUps,newsWindow} from '../site/src/lib/report-index';
 import {blitBrief} from '../tools/dataset/blit';
 import {correctionDraft,parseCorrection,triage} from '../site/src/lib/correction';
@@ -57,9 +57,10 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
     const state=replayDataset(log);
     const data=state.edition.data;
     // Restore the original v116 evidence pin for this historical replay.
-    // The v118 parent event adds program details, while the article text is unchanged.
-    const copy=insightCopy('.')!.replace('5b86e10356e3fae7857c62f6b3cf09361dac4e588fab953ade9f1ea97b4ffffa',
-      'e85048b1c09076e6803b2f42cb1b1b1ed7bccda396a50f25a8acbff21c864917');
+    // Later editions add program details while the July article text remains unchanged.
+    const historical = parseIssues(insightCopy('.')!);
+    historical.find(i=>i.id==='open-flows-july')!.pin='e85048b1c09076e6803b2f42cb1b1b1ed7bccda396a50f25a8acbff21c864917';
+    const copy=JSON.stringify(historical);
     const issues=approvedIssues(data,copy);
     publicFiles(dir,state.edition,[],log,issues);
     const api=join(dir,'api/v1');

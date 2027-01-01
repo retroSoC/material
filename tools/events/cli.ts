@@ -13,8 +13,9 @@ if (name==='audit') {
   const archive = loadArchive();
   const result = auditPrograms(archive, programs);
   output('coverage',result);
-  console.table(result.map(({year,listed,nested,matched,todo,logistics})=>({
+  console.table(result.map(({year,listed,nested,matched,todo,logistics,credits,links,objects,missing})=>({
     year,listed,nested,logistics:logistics.length,details:matched.length,remaining:todo.length,
+    credits,links,objects,pending:missing.unresolved.length,recorded:matched.length-missing.video.length,
   })));
 } else if (name==='proof') {
   const proof = prepare('.',batches('.').find(row=>row.name==='fsic-2025-program')!);

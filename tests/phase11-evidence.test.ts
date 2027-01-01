@@ -63,9 +63,12 @@ it('keeps the A cohort, project-level stages, dates and quantities independent o
   for(const project of before.entities){
     expect(rows.get(project.id)?.disclosure,project.id).toEqual(project.disclosure);
   }
-  const previous=new Map(before.events.map(e=>[e.id,e]));
-  for(const {id,shuttle,on,end,entity} of data.events){
-    const event=previous.get(id)!;
+  const currentEvents=new Map(data.events.map(e=>[e.id,e]));
+  expect(data.events).toHaveLength(before.events.length+2);
+  expect(currentEvents.get('fsic-2019')).toMatchObject({entity:'fsic',on:'2019-03-14',end:'2019-03-16'});
+  expect(currentEvents.get('fsic-2024')).toMatchObject({entity:'fsic',on:'2024-06-19',end:'2024-06-21'});
+  for(const {id,shuttle,on,end,entity} of before.events){
+    const event=currentEvents.get(id)!;
     expect([entity,shuttle,on,end],id).toEqual([event.entity,event.shuttle,event.on,event.end]);
   }
   for(const run of before.tapeouts){

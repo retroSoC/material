@@ -188,11 +188,12 @@ export function openDataset(api: string, expected: number) {
     // Preserve the signed order of the source columns when reconstructing the packet.
     const pathToArchive=prefix+'archive.json';
     const data=read(pathToArchive,manifest.files[pathToArchive]) as z.infer<typeof archive>;
+    const subjectData=subjects();
     for(const lang of locales){
       const path=prefix+'answers-'+lang+'.json';
       const originalHash=manifest.files[prefix+'archive.json'].sha256;
       const file=checked(path,manifest.files[path]);
-      if(digest(file)!==digest({schemaVersion,revision,lang,archive:originalHash,...parentAnswers(data,lang)}))
+      if(digest(file)!==digest({schemaVersion,revision,lang,archive:originalHash,...parentAnswers(data,lang,subjectData)}))
         throw Error('Inconsistent answer packet');
     }
   }

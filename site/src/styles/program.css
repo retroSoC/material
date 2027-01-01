@@ -1,3 +1,10 @@
+.program-years {display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.program-years a {display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:6px;padding:8px 12px;font:600 15px var(--mono)}
+.program-years span {color:var(--action);font-size:12px}
+.program-years a:hover {background:var(--soft)}
+.program-recording {padding:0 0 14px}
+.program-recording a {color:var(--action)}
+.program-group h3 a {color:var(--action)}
 .program-page {margin:38px auto 86px;max-width:1160px;overflow-wrap:anywhere}
 .program-bar,.program-kicker,.program-out,.program-links header,.program-more,.program-credits li,
 .program-status,.program-pager,.program-bar a {display:flex;align-items:center;gap:10px}

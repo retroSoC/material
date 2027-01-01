@@ -1,6 +1,7 @@
 import {bilingualContent} from '../site/src/lib/record-keys';
 import {describe,it,expect} from 'vitest';
-import {loadArchive} from '../tools/archive';
+import {loadArchive,readWiki} from '../tools/archive';
+import { languages } from '../schemas/archive';
 import {history,replay} from '../tools/editorial/history';
 import {digest} from '../tools/editorial/batch';
 import {eventIndexes} from '../tools/dataset/files';
@@ -18,7 +19,11 @@ const index=placeIndex(data);
 const rows=locationRows(data);
 const get=(id:string)=>data.events.find(e=>e.id===id)!;
 const pick=(id:string)=>rows.find(e=>e.id===id)!;
-const db=knowledge({...data,revision:95,updatedAt:'2026-12-28T00:00:00Z',versions:{},wiki:replay(history('.').slice(0,94)).wiki},
+// Pair the current test archive with its own four-language articles.
+const articles=readWiki(data);
+const wiki=Object.fromEntries(data.entities.map(({id})=>[id,Object.fromEntries(
+  languages.map(lang=>[lang,articles[id+'/'+lang+'.md']]))])) as ReturnType<typeof replay>['wiki'];
+const db=knowledge({...data,revision:95,updatedAt:'2026-12-28T00:00:00Z',versions:{},wiki},
   {from:94,revision:95,added:[],modified:[],removed:[],invalidated:[]});
 const search=makeIndex(db);
 
@@ -46,14 +51,22 @@ describe('second geography pass and role-specific queries',()=>{
     };
     const locations=(input:typeof data)=>new Map(locationRows(input).map(({review,...row})=>
       [row.id,{...row,review:locationFacts(review)}]));
-    expect(locations(data)).toEqual(locations(reviewed));
-    for(const event of data.events){
+    const originalRows=data.events.filter(e=>byId.has(e.id));
+    const additions=data.events.filter(e=>!byId.has(e.id));
+    expect(additions.map(e=>e.id).sort()).toEqual(['fsic-2019','fsic-2024']);
+    for(const e of additions) {
+      expect(pick(e.id)).toMatchObject({geo:'located'});
+      expect(pick(e.id).pairs).toContain('fr/venue');
+      expect(e.location).toBe('place-'+e.id);
+    }
+    expect(locations({...data,events:originalRows})).toEqual(locations(reviewed));
+    for(const event of originalRows){
       const prior=byId.get(event.id)!;
       expect([event.entity,event.kind,event.on,event.end,event.location,event.placeLinks,locationFacts(event.placeReview)])
         .toEqual([prior.entity,prior.kind,prior.on,prior.end,prior.location,prior.placeLinks,locationFacts(prior.placeReview)]);
     }
     const get=(id:string)=>byId.get(id)!;
-    expect(new Set(rows.map(row=>row.id))).toEqual(new Set(prev.events.map(e=>e.id)));
+    expect(new Set(rows.map(row=>row.id))).toEqual(new Set([...prev.events.map(e=>e.id),'fsic-2019','fsic-2024']));
     const old=placeIndex(prev);
     for(const e of prev.events){
       if(geography(e,old).geo==='located') expect(bilingualContent(get(e.id))).toEqual(e);
@@ -63,7 +76,7 @@ describe('second geography pass and role-specific queries',()=>{
         expect(get(e.id).placeReview?.note.en).toBeTruthy();
       }
     }
-    expect(rows.filter(r=>r.geo==='located')).toHaveLength(341);
+    expect(rows.filter(r=>r.geo==='located')).toHaveLength(341+2);
     expect(rows.filter(r=>r.geo==='online')).toHaveLength(21);
     expect(rows.filter(r=>r.geo==='planned')).toHaveLength(15);
     expect(rows.filter(r=>r.geo==='insufficient')).toHaveLength(130);

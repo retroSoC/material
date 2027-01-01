@@ -12,6 +12,7 @@ import { base, href, nav, eventLabel, formatDate, stageNames } from '../lib/i18n
 import ReportEvidence from './ReportEvidence.astro';
 import { featured, profiles, archive, events, reports, source, relatedReports, relatedEvents, runDetails, participants, forEntity } from '../lib/catalog';
 import Contributions from './Contributions.astro';
+import ProgramLinks from './ProgramLinks.astro';
 import '../styles/details.css';
 import DesignEvidence from './DesignEvidence.astro';
 import {designs} from '../lib/catalog';
@@ -117,6 +118,7 @@ const Content = story && (await render(story)).Content;
         {({ zh: '待复核 · 本地样例引用素材库摘记，尚未核实原帖。', 'zh-tw': '待複核 · 本機範例引用素材庫摘記，尚未核實原貼文。', en: 'Pending review · This preview draws on archive notes. The original post has not been verified.', ja: '要確認 · このプレビューは収集資料の抜粋に基づいています。元の投稿は未確認です。' })[lang]}
       </div>}
       <p class="lead">{(entity?.intro ?? event?.summary ?? report!.summary)[lang]}</p>
+      {(event || entity) && <ProgramLinks {lang} {id}/>}
       {event && sequence && <div class="sequence">
         {[sequence,event].map(step=><a class="record" href={href(lang,'events/'+step.id)}><b>{step.on.replaceAll('-','.')}</b>{eventLabel(step,lang)}</a>)}
       </div>}

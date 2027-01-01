@@ -1,0 +1,59 @@
+---
+import type {Language} from '../../../schemas/archive';
+import {program, programChunks} from '../lib/program-catalog';
+import {labels, materials,countText} from '../lib/program-labels';
+import {facetKeys, pageSize} from '../lib/program-search';
+import {href} from '../lib/i18n';
+import {published} from '../lib/edition';
+import Icon from './Icon';
+import '../styles/program.css';
+const {lang}=Astro.props as {lang:Language};
+const chunks=programChunks(lang);
+const manifest=chunks.map(({rows,...descriptor})=>descriptor);
+const rows=chunks.flatMap(c=>c.rows);
+const choices=facetKeys.map(key=>{
+  const options=Array.from(new Set(rows.flatMap(r=>r.facets[key]))).sort().map(value=>{
+    const event=program.byEvent.get(value)?.[0]?.event;
+    const label=key==='resource'?materials[value as keyof typeof materials][lang]:
+      key==='edition'&&event?program.entities.get(event.entity)!.name[lang]+' · '+event.on.slice(0,4)+' · '+event.title[lang]:
+      program.entities.get(value)?.name[lang]??value;
+    return {value,label};
+  });
+  return {key,options};
+});
+---
+<div class="program-page program-directory" data-program-directory data-chunks={JSON.stringify(manifest)}>
+  <div class="program-kicker">{countText(rows.length,lang)}{!published && <span>{labels.draft[lang]}</span>}</div>
+  <h1>{labels.directory[lang]}</h1>
+  <div class="program-browser">
+    <form class="program-filters interactive" role="search" aria-label={labels.directory[lang]}>
+      <label class="program-query"><Icon name="search" size={18}/><input type="search" name="q" maxlength="120" placeholder={labels.query[lang]} aria-label={labels.query[lang]} /></label>
+      {choices.map(({key,options})=><label>{labels[key][lang]}
+        <select name={key}>
+          <option value="">{labels.all[lang]}</option>
+          {options.map(({value,label})=><option {value}>{label}</option>)}
+        </select>
+      </label>)}
+      <label>{labels.topic[lang]}<input type="search" name="topic" maxlength="120" placeholder="FABulous, RISC-V…"/></label>
+      <button class="outline" type="reset">{labels.clear[lang]}</button>
+    </form>
+    <section class="program-results" data-pagefind-ignore>
+      <div class="program-status"><span role="status" aria-live="polite">{countText(rows.length,lang)}</span>
+        <button class="outline" hidden type="button" data-retry-program>{labels.retry[lang]}</button></div>
+      <div data-results>{rows.slice(0,pageSize).map(row=>
+        <a class="program-out" href={href(lang,'details/'+row.id)}>
+          <span><small>{row.kind} · {row.caption}</small>{row.title}</span> ↗
+        </a>)}</div>
+      <nav class="program-pager" hidden aria-label={labels.directory[lang]}>
+        <button type="button" class="outline">{labels.previous[lang]}</button><span></span>
+        <button type="button" class="outline">{labels.next[lang]}</button>
+      </nav>
+      <noscript>{rows.slice(pageSize).map(row=><a class="program-out" href={href(lang,'details/'+row.id)}>{row.title} ↗</a>)}</noscript>
+    </section>
+  </div>
+</div>
+<script>
+  import { setupDirectory } from '../lib/program-directory';
+  const root=document.querySelector<HTMLElement>('[data-program-directory]');
+  if(root) setupDirectory(root);
+</script>

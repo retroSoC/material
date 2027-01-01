@@ -15,6 +15,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
 import { createIndex, close } from 'pagefind';
 import { languages } from '../../schemas/archive';
+import { programIndex } from '../../site/src/lib/programs';
 import { digest, groups, interfaceRevision, insightCopy, profileCopy, read } from './batch';
 import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
@@ -84,6 +85,7 @@ function render(root: string, stage: string, edition: Edition, profiles:string|n
     'landscape/',
     'tapeouts/',
     ...insightPaths(issues),
+    ...programIndex(edition.data).paths,
     ...edition.data.tapeouts.map(r => 'tapeouts/' + r.id + '/'),
     ...edition.data.entities.map((r) => 'wiki/' + r.id + '/'),
     ...edition.data.events.map((r) => 'events/' + r.id + '/'),

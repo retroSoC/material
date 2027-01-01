@@ -119,3 +119,38 @@ it('accepts a localized recovery page and only search entries that target emitte
   files.set('zh/search.json',index('/material/zh/news/missing/'));
   expect(()=>summarizePreview(files,'/material/')).toThrow();
 });
+
+it('binds program shards to the matching locale, event, target and content hash', async () => {
+  const {programIndex,programRows,shards}=await import('../site/src/lib/programs');
+  const {pilot}=await import('./program-fixture');
+  const files=preview();
+  const index=programIndex(pilot.data);
+  for (const lang of languages) {
+    const [part]=shards(programRows(index,lang),lang,0);
+    const url='/'+lang+'/program-index/'+part.key+'.json';
+    files.set(url.slice(1),Buffer.from(JSON.stringify({key:part.key,rows:part.rows})));
+    const entries=part.rows.map(row=>{
+      const path='details/'+row.id+'/';
+      const page=files.get(lang+'/index.html')!.toString().replace(/href="\/([a-z-]+)\/"/g,'href="/$1/'+path+'"');
+      files.set(lang+'/'+path+'index.html',Buffer.from(page));
+      return {name:row.title,kind:row.kind,info:'',url:'/'+lang+'/'+path,terms:'',aliases:[],
+        program:{key:part.key,id:row.id,year:part.year,event:part.event,url}};
+    });
+    files.set(lang+'/search.json',Buffer.from(JSON.stringify(entries)));
+  }
+  expect(summarizePreview(files,'/').en).toBe(4);
+  const hits=JSON.parse(files.get('en/search.json')!.toString());
+  const path=hits[0].program.url.slice(1);
+  const broken=new Map(files);
+  broken.delete(path);
+  expect(()=>summarizePreview(broken,'/')).toThrow();
+  const raw=JSON.parse(files.get(path)!.toString());
+  raw.rows[0].title='wrong';
+  expect(()=>summarizePreview(new Map(files).set(path,Buffer.from(JSON.stringify(raw))),'/')).toThrow();
+  expect(()=>summarizePreview(new Map(files).set('en/program-index/'+'f'.repeat(24)+'.json',files.get(path)!),'/')).toThrow();
+  for(const change of [{url:'/ja/'+path.slice(3)},{event:'unrelated'},{year:'2019'},{key:'a'.repeat(24)}]) {
+    const changed=structuredClone(hits);
+    Object.assign(changed[0].program,change);
+    expect(()=>summarizePreview(new Map(files).set('en/search.json',Buffer.from(JSON.stringify(changed))),'/')).toThrow();
+  }
+});

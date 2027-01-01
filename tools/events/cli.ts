@@ -1,5 +1,4 @@
-import { existsSync } from 'node:fs';
-import { pilotFile, pilotDraft, pilotProof } from './pilot';
+import { batches, prepare } from '../editorial/batch';
 import { reviewForm } from '../editorial/history';
 import { readingCopy } from '../editorial/reading-copy';
 import { loadArchive } from '../archive';
@@ -12,16 +11,13 @@ const programs = readPrograms();
 const output = (file:string,value:unknown) => save('.cache/event-catalog/'+file+'.json', JSON.stringify(value,null,2)+'\n');
 if (name==='audit') {
   const archive = loadArchive();
-  const local = existsSync(pilotFile);
-  console.log(local ? 'Including local pilot' : 'Archive only');
-  const result = auditPrograms(local ? pilotDraft(archive).archive : archive, programs);
+  const result = auditPrograms(archive, programs);
   output('coverage',result);
   console.table(result.map(({year,listed,nested,matched,todo,logistics})=>({
     year,listed,nested,logistics:logistics.length,details:matched.length,remaining:todo.length,
   })));
 } else if (name==='proof') {
-  if (!existsSync(pilotFile)) throw Error('No local review input at ' + pilotFile);
-  const proof = pilotProof(loadArchive());
+  const proof = prepare('.',batches('.').find(row=>row.name==='fsic-2025-program')!);
   auditPrograms(proof.data,programs);
   const file = '.cache/event-catalog/fsic-2025-program.md';
   save(file, readingCopy(proof,reviewForm(proof,0)));

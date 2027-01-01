@@ -1,0 +1,78 @@
+---
+import type {Language,EventDetail} from '../../../schemas/archive';
+import {program} from '../lib/program-catalog';
+import {anchor,nameKey} from '../lib/programs';
+import {labels,kinds,materials,relations,roles,statuses} from '../lib/program-labels';
+import {formatDate,href} from '../lib/i18n';
+import {published} from '../lib/edition';
+import Icon from './Icon';
+import '../styles/program.css';
+const {lang,id}=Astro.props as {lang:Language;id:string};
+const {event,detail:d}=program.items.get(id)!;
+const series=program.entities.get(event.entity)!;
+const proofs=[d.evidence,d.summaryEvidence,d.technicalEvidence,
+  ...(d.credits??[]).flatMap(c=>[c.evidence,c.identityEvidence]),
+  ...(d.links??[]).map(l=>l.evidence),...(d.resources??[]).map(r=>r.evidence)]
+  .filter((v):v is EventDetail['evidence']=>!!v);
+const refs=[...new Map(proofs.map(p=>[p.source,p])).keys()];
+const marker = (p:EventDetail['evidence'])=>'['+(refs.indexOf(p.source)+1)+']';
+const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
+---
+<article class="program-page" data-program-detail={id}>
+  <div class="program-bar">
+    <a href={crumb}><Icon name="back" size={17}/>{labels.back[lang]}</a>
+    <a class="program-more" href={href(lang,'program')}>{labels.directory[lang]}</a>
+    <button data-share type="button" class="outline interactive"><Icon name="source" size={16}/><span aria-live="polite">{labels.copy[lang]}</span></button>
+  </div>
+  <div class="program-columns">
+    <div>
+      <div class="program-kicker"><a href={href(lang,'wiki/'+event.entity)}>{series.name[lang]}</a>
+        <span>{kinds[d.kind][lang]}</span><time datetime={d.on}>{formatDate(d.on,lang)} {d.start}</time></div>
+      <h1>{d.title[lang]}</h1>
+      {d.originalTitle!==d.title[lang] && <p class="original-title">{d.originalTitle}</p>}
+      <div class="program-meta">{statuses[d.status][lang]} <a href={'#ref-'+d.evidence.source}>{marker(d.evidence)}</a>
+        {!published && ' · '+labels.draft[lang]}</div>
+      <ul class="program-credits">{d.credits?.map(c=><li>
+        <small>{roles[c.role][lang]}</small>
+        {c.actor?<a href={href(lang,'wiki/'+c.actor)}>{c.name}</a>:
+          <a href={href(lang,'names/'+nameKey(c.name))}>{c.name} · {labels.pending[lang]}</a>}
+        {c.affiliation && <span>{c.affiliation}</span>}
+        <a class="cite" href={'#ref-'+c.evidence.source}>{marker(c.evidence)}</a>
+        {c.identityEvidence && c.identityEvidence.source!==c.evidence.source &&
+          <a class="cite" href={'#ref-'+c.identityEvidence.source}>{marker(c.identityEvidence)}</a>}
+      </li>)}</ul>
+      {d.summary && <p class="program-abstract">{d.summary[lang]}&nbsp;<a class="cite" href={'#ref-'+d.summaryEvidence!.source}>{marker(d.summaryEvidence!)}</a></p>}
+      {d.technical && <section><h2>{labels.technical[lang]}</h2><p>{d.technical[lang]}&nbsp;<a class="cite" href={'#ref-'+d.technicalEvidence!.source}>{marker(d.technicalEvidence!)}</a></p></section>}
+      {(d.limitations || d.status==='listed') && <p class="program-note">{d.limitations?.[lang]??labels.notes[lang]}</p>}
+      <section class="program-evidence"><h2>{labels.evidence[lang]}</h2>
+        <ol>{refs.map((key,i)=>{
+          const source=program.sources.get(key)!;
+          return <li id={'ref-'+key}>
+            <span>[{i+1}]</span>
+            <div><a href={source.url}>{source.name[lang]} ↗</a>
+              <small>{source.author}</small>
+              <small>{[...new Set(proofs.filter(p=>p.source===key).map(p=>p.locator))].join(' · ')}</small>
+            </div>
+          </li>;
+        })}</ol>
+      </section>
+    </div>
+    <aside>
+      <section class="program-parent">
+        <span class="program-meta">{labels.edition[lang]}</span>
+        <a href={crumb}>{event.title[lang]} <Icon name="arrow" size={17}/></a>
+        {d.section && <p>{d.section}</p>}
+      </section>
+      <section><h2>{labels.resources[lang]}</h2>
+        {d.resources?.length ? d.resources.map(r=>
+          <a class="program-out" href={r.url}><span>{materials[r.kind][lang]} <small>{new URL(r.url).hostname}</small></span><Icon name="external" size={17}/></a>
+        ) : <p>{labels.gap[lang]}</p>}
+      </section>
+      {!!d.links?.length && <section><h2>{labels.detail[lang]}</h2>
+        {d.links.map(l=><a class="program-out" href={href(lang,'wiki/'+l.target)}>
+          <span>{program.entities.get(l.target)!.name[lang]} <small>{relations[l.relation][lang]} {marker(l.evidence)}</small></span>
+          <Icon name="arrow" size={16}/></a>)}
+      </section>}
+    </aside>
+  </div>
+</article>

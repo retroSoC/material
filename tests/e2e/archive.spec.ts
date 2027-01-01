@@ -3,6 +3,7 @@ import { languageTags } from '../../site/src/lib/i18n';
 import { switchLanguage } from './navigation';
 import { test, expect } from '@playwright/test';
 import { loadArchive } from '../../tools/archive';
+import { programIndex } from '../../site/src/lib/programs';
 
 test('bilingual preview and keyboard-accessible project switcher', async ({page}) => {
   await page.addInitScript(() => {
@@ -63,11 +64,17 @@ test('month precision and cancellation are preserved in both languages', async (
 });
 
 test('all linked preview pages are reachable, fit the viewport and have language peers', async ({ page, baseURL }) => {
-  const { entities, events, news, tapeouts } = loadArchive();
+  const archive = loadArchive();
+  const { entities, events, news, tapeouts } = archive;
+  // Derive the new destinations from the input, independently of the rendered links.
+  const data = archive;
+  const details = data.events.flatMap(event => event.details ?? []);
+  const programPaths = details.length ? ['program/', ...details.map(d=>'details/'+d.id+'/'),
+    ...[...programIndex(data).names.keys()].map(key=>'names/'+key+'/')] : [];
   const { parseIssues } = await import('../../site/src/lib/insights');
   const { readFileSync } = await import('node:fs');
   const issues = parseIssues(readFileSync('data/insights.yaml','utf8'));
-  const expected = languages.length * (11 + issues.length + entities.length + events.length + news.length + tapeouts.length);
+  const expected = languages.length * (11 + issues.length + entities.length + events.length + news.length + tapeouts.length + programPaths.length);
   // Budget for every route on each device as the collection grows.
   test.setTimeout(Math.max(120_000, expected * 250));
   const visited = new Set<string>();
@@ -106,6 +113,7 @@ test('all linked preview pages are reachable, fit the viewport and have language
   expect(visited.size).toBe(expected);
   for (const lang of languages) {
     expect(visited.has(new URL(lang + '/insights/',baseURL).href)).toBe(true);
+    for (const path of programPaths) expect(visited.has(new URL(lang+'/'+path,baseURL).href),path).toBe(true);
     for (const [section, rows] of [['insights',issues],['wiki', entities], ['events', events], ['news', news], ['tapeouts', tapeouts]] as const) {
       for (const row of rows) expect(visited.has(new URL(lang+'/'+section+'/'+row.id+'/',baseURL).href), row.id).toBe(true);
     }

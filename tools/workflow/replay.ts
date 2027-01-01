@@ -52,6 +52,13 @@ export function summarizePreview(files: Map<string, Buffer>, base: string) {
     [lang + '/index.html', lang + '/search.json'])]) {
     if (!files.has(path)) throw bad();
   }
+  const partKey = z.string().regex(/^[a-f0-9]{24}$/);
+  const slug = z.string().regex(/^[a-z][a-z0-9-]*$/);
+  const descriptor = z.strictObject({
+    id: slug, key: partKey, event: slug, year: z.string().regex(/^\d{4}$/), url: z.string(),
+  });
+  const requiredParts = new Map<string, Map<string, z.infer<typeof descriptor>>>();
+  const filesByPart = new Set<string>();
   const entries = names.map(path => {
     const bytes = files.get(path)!;
     if (!bytes.length) throw bad();
@@ -78,15 +85,48 @@ export function summarizePreview(files: Map<string, Buffer>, base: string) {
       const prefix = base + path.slice(0, -'search.json'.length);
       const rows = z.array(z.strictObject({
         name: z.string(), kind: z.string(), info: z.string(), url: z.string(),
-        terms: z.string(), aliases: z.array(z.string()),
+        terms: z.string(), aliases: z.array(z.string()), program: descriptor.optional(),
       })).safeParse(JSON.parse(bytes.toString('utf8')));
       if (!rows.success || !rows.data.length || rows.data.some(item => !item.url.startsWith(prefix) ||
         !files.has(item.url.slice(base.length) + 'index.html'))) throw bad();
+      for (const {program, url} of rows.data) {
+        if (!program) {
+          if (url.startsWith(prefix+'details/')) throw bad();
+          continue;
+        }
+        if (url!==prefix+'details/'+program.id+'/' || program.url!==prefix+'program-index/'+program.key+'.json') throw bad();
+        const target=program.url.slice(base.length);
+        const ids=requiredParts.get(target) ?? new Map();
+        if (ids.has(program.id)) throw bad();
+        ids.set(program.id,program);
+        requiredParts.set(target,ids);
+      }
+    } else if (/^(?:zh|zh-tw|en|ja)\/program-index\/[a-f0-9]{24}\.json$/.test(path)) {
+      filesByPart.add(path);
     } else if (!/^(mark\.svg|illustrations\/[\w-]+\.svg|licenses\/[\w-]+\.txt|_astro\/[\w.-]+\.(js|css|woff2?|webp))$/.test(path)) {
       throw new ReplayError('Unexpected file in preview output.');
     }
     return [path, hash(bytes)];
   });
+  const text=z.string(), list=z.array(text);
+  const partSchema=z.strictObject({key:partKey,rows:z.array(z.strictObject({
+    id:slug,event:slug,title:text,kind:text,on:text,time:text,caption:text,
+    fields:z.strictObject({title:text,person:text,edition:text,org:text,project:text,technical:text,summary:text,resource:text}),
+    facets:z.strictObject({edition:list,year:list,person:list,org:list,project:list,resource:list}),
+  })).min(1).max(48)});
+  if (requiredParts.size!==filesByPart.size) throw bad();
+  for (const [path,ids] of requiredParts) {
+    if (!filesByPart.has(path)) throw bad();
+    const raw=JSON.parse(files.get(path)!.toString('utf8'));
+    const parsed=partSchema.safeParse(raw);
+    if (!parsed.success || raw.key!==hash(JSON.stringify([path.split('/')[0],0,raw.rows])).slice(0,24)) throw bad();
+    for (const row of parsed.data.rows) {
+      const ref=ids.get(row.id);
+      if (!ref || ref.key!==parsed.data.key || ref.event!==row.event || ref.year!==row.on.slice(0,4)) throw bad();
+      ids.delete(row.id);
+    }
+    if (ids.size) throw bad();
+  }
   return { files: names.length, ...pages, pathsSha256: hash(JSON.stringify(names)), sha256: hash(JSON.stringify(entries)) };
 }
 

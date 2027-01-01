@@ -46,6 +46,10 @@ function configureRunComparison(params:URLSearchParams) {
 }
 
 function linkContext() {
+  if (document.querySelector('[data-program-directory]')) {
+    updateLanguageLinks(location.search,location.hash);
+    return;
+  }
   if (document.querySelector('.source-filters')) return;
   if (atlasLinks(lang)) return;
   if (landscapeLinks(lang)) return;

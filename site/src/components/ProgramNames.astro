@@ -1,0 +1,21 @@
+---
+import type {Language} from '../../../schemas/archive';
+import {program} from '../lib/program-catalog';
+import {labels} from '../lib/program-labels';
+import {href} from '../lib/i18n';
+import '../styles/program.css';
+const {lang,id}=Astro.props as {lang:Language;id:string};
+const row=program.names.get(id)!;
+---
+<article class="program-page">
+  <a class="program-more" href={href(lang,'program')}>← {labels.directory[lang]}</a>
+  <h1>{row.name}</h1><p class="program-meta">{labels.names[lang]}</p>
+  {!!row.actors.size && <section><h2>{labels.confirmed[lang]}</h2>
+    {[...row.actors].map(actor=><a class="program-out" href={href(lang,'wiki/'+actor)}>
+      <span>{program.entities.get(actor)!.name[lang]}<small>{program.entities.get(actor)!.intro[lang]}</small></span> ↗</a>)}
+  </section>}
+  {!!row.pending.length && <section><h2>{labels.pending[lang]}</h2><p>{labels.unlinked[lang]}</p>
+    {row.pending.map(({detail:d,event})=><a class="program-out" href={href(lang,'details/'+d.id)}>
+      <span>{d.title[lang]}<small>{d.on} · {event.title[lang]}</small></span> ↗</a>)}
+  </section>}
+</article>

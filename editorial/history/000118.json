@@ -1,0 +1,2892 @@
+{
+  "sequence": 118,
+  "previous": "f55dc67378274b767590c66495920e808d9f2072e41707834acd43c6caccdc3d",
+  "createdAt": "2027-01-01T05:30:47.369Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "silicon-in-use",
+          "data": {
+            "sources": [
+              {
+                "id": "p100-tropic-scope",
+                "name": {
+                  "zh": "TROPIC01 公开 RTL 的行为模型与验证范围 · 740953d080",
+                  "en": "Behavioral models and verification limits in the TROPIC01 RTL release · 740953d080",
+                  "zh-tw": "TROPIC01 公開 RTL 的行為模型與驗證範圍 · 740953d080",
+                  "ja": "TROPIC01の公開RTLに含まれるビヘイビアモデルと検証範囲 · 740953d080"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01-rtl/blob/740953d080f6d06b59f0632262ab7590bf226e30/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-29"
+              },
+              {
+                "id": "fsic-paris-2023",
+                "name": {
+                  "zh": "巴黎自由硅会议 2023 年议程",
+                  "en": "Paris Free Silicon Conference program for 2023",
+                  "zh-tw": "巴黎自由矽會議 2023 年議程",
+                  "ja": "パリでのFree Silicon Conference 2023のプログラム"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php/FSiC2023",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "718-720",
+                  "721-723"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-run-one",
+                "name": {
+                  "zh": "wafer.space 首轮 GF180MCU 服务上线",
+                  "en": "wafer.space opens its first GF180MCU run",
+                  "zh-tw": "wafer.space 首輪 GF180MCU 服務上線",
+                  "ja": "wafer.spaceが初回のGF180MCU試作の受付を開始"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/gf180mcu-run1-live",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-02",
+                "lines": [
+                  "68",
+                  "1400-1402"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "wafer-origins",
+                "name": {
+                  "zh": "wafer.space 创办背景",
+                  "en": "Origins of wafer.space",
+                  "zh-tw": "wafer.space 創辦背景",
+                  "ja": "wafer.space設立の経緯"
+                },
+                "author": "wafer.space",
+                "url": "https://wafer.space/about",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "74",
+                  "1397-1399"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "ev81-tropic",
+                "name": {
+                  "zh": "Tropic Square 机构资料与地址",
+                  "en": "Tropic Square company profile and address",
+                  "zh-tw": "Tropic Square 機構資料與地址",
+                  "ja": "Tropic Squareの会社概要と所在地"
+                },
+                "author": "Tropic Square",
+                "url": "https://www.tropicsquare.com/about-us",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "hunity-interview",
+                "name": {
+                  "zh": "HUNITY 卫星的芯片实验平台",
+                  "en": "A chip experiment platform for HUNITY",
+                  "zh-tw": "HUNITY 衛星的晶片實驗平台",
+                  "ja": "HUNITY衛星のチップ実験プラットフォーム"
+                },
+                "author": "Tiny Tapeout",
+                "url": "https://tinytapeout.com/news/interview-hunity/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-05-02",
+                "lines": [
+                  "1317-1319"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-ihp",
+                "name": {
+                  "zh": "IHP 回顾第五届自由硅会议",
+                  "en": "IHP looks back on the fifth Free Silicon Conference",
+                  "zh-tw": "IHP 回顧第五屆自由矽會議",
+                  "ja": "IHPが第5回Free Silicon Conferenceを振り返る"
+                },
+                "author": "IHP",
+                "url": "https://www.ihp-microelectronics.com/news/detail/the-future-of-open-source-silicon-was-widely-debated-at-ihp-summary-of-the-fsic-2025-conference",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-07",
+                "lines": [
+                  "64"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-shipping",
+                "name": {
+                  "zh": "Tropic Square 宣布 TROPIC01 量产",
+                  "en": "Tropic Square announces full production of TROPIC01",
+                  "zh-tw": "Tropic Square 宣布 TROPIC01 量產",
+                  "ja": "Tropic SquareがTROPIC01の量産を発表"
+                },
+                "author": "Tropic Square",
+                "url": "https://tropicsquare.com/news-and-events/tropic01-the-future-proof-secure-element-now-in-full-production-and-available-worldwide",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-10-06",
+                "lines": [
+                  "71",
+                  "1330-1332"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-guide",
+                "name": {
+                  "zh": "TROPIC01 主仓库与资料索引",
+                  "en": "TROPIC01 main repository and resources",
+                  "zh-tw": "TROPIC01 主儲存庫與資料索引",
+                  "ja": "TROPIC01のメインリポジトリと資料一覧"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "71",
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-hw",
+                "name": {
+                  "zh": "TROPIC01 可审计的 RTL 与模型",
+                  "en": "Auditable RTL and models for TROPIC01",
+                  "zh-tw": "TROPIC01 可審計的 RTL 與模型",
+                  "ja": "監査可能なTROPIC01のRTLとモデル"
+                },
+                "author": "Tropic Square",
+                "url": "https://github.com/tropicsquare/tropic01-rtl",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-main-date",
+                "name": {
+                  "zh": "TROPIC01 主仓库创建时间",
+                  "en": "Creation date of the TROPIC01 main repository",
+                  "zh-tw": "TROPIC01 主儲存庫建立時間",
+                  "ja": "TROPIC01メインリポジトリの作成日"
+                },
+                "author": "GitHub",
+                "url": "https://api.github.com/repos/tropicsquare/tropic01",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "tropic-hw-date",
+                "name": {
+                  "zh": "TROPIC01 RTL 仓库创建时间",
+                  "en": "Creation date of the TROPIC01 RTL repository",
+                  "zh-tw": "TROPIC01 RTL 儲存庫建立時間",
+                  "ja": "TROPIC01 RTLリポジトリの作成日"
+                },
+                "author": "GitHub",
+                "url": "https://api.github.com/repos/tropicsquare/tropic01-rtl",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1333-1335"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "as2650-feature",
+                "name": {
+                  "zh": "Tholin 用开放工具重做经典处理器",
+                  "en": "Tholin revisits a vintage processor with open tools",
+                  "zh-tw": "Tholin 用開放工具重做經典處理器",
+                  "ja": "Tholinがオープンなツールで往年のプロセッサを再実装"
+                },
+                "author": "Tim Ansell · wafer.space",
+                "url": "https://wafer.space/news/tholin-feature",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-11-14",
+                "lines": [
+                  "1403-1405"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "underflow-schedule",
+                "name": {
+                  "zh": "首届 Down Underflow 日程",
+                  "en": "Schedule for the inaugural Down Underflow",
+                  "zh-tw": "首屆 Down Underflow 日程",
+                  "ja": "第1回Down Underflowの日程"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/downunderflow/2026",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1934-1936"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "waterloo-meeting",
+                "name": {
+                  "zh": "滑铁卢大学的 Latch-Up 会议信息",
+                  "en": "University of Waterloo event listing for Latch-Up",
+                  "zh-tw": "滑鐵盧大學的 Latch-Up 會議資訊",
+                  "ja": "ウォータールー大学が掲載したLatch-Upの開催案内"
+                },
+                "author": "University of Waterloo",
+                "url": "https://uwaterloo.ca/electrical-computer-engineering/events/latch-2026-conference-free-and-open-source-silicon",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "77",
+                  "1916-1918"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "latchup-program",
+                "name": {
+                  "zh": "加拿大 Latch-Up 会议回顾",
+                  "en": "Latch-Up in Canada",
+                  "zh-tw": "加拿大 Latch-Up 會議回顧",
+                  "ja": "カナダでのLatch-Upを振り返る"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/latch-up/2026",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "77",
+                  "1916-1918"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "latchup-arrival",
+                "name": {
+                  "zh": "与会者在开幕日抵达滑铁卢",
+                  "en": "An attendee arrives in Waterloo on opening day",
+                  "zh-tw": "與會者在開幕日抵達滑鐵盧",
+                  "ja": "参加者が開幕日にウォータールーに到着"
+                },
+                "author": "@PsychogenicTech",
+                "authorUrl": "https://x.com/PsychogenicTech",
+                "url": "https://x.com/PsychogenicTech/status/2050183682602807600",
+                "grade": "C",
+                "verification": "checked",
+                "published": "2026-05-01",
+                "lines": [
+                  "1913-1915"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-ljubljana",
+                "name": {
+                  "zh": "卢布尔雅那大学回顾自由硅会议",
+                  "en": "University of Ljubljana reports on the Free Silicon Conference",
+                  "zh-tw": "盧布林雅那大學回顧自由矽會議",
+                  "ja": "リュブリャナ大学がFree Silicon Conferenceの開催を報告"
+                },
+                "author": "University of Ljubljana",
+                "url": "https://fe.uni-lj.si/en/news-en/faculty-of-electrical-engineering-hosts-the-international-free-silicon-conference-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-09",
+                "lines": [
+                  "82"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-2022-program",
+                "name": {
+                  "zh": "巴黎自由硅会议议程",
+                  "en": "Paris Free Silicon Conference program",
+                  "zh-tw": "巴黎自由矽會議議程",
+                  "ja": "パリでのFree Silicon Conferenceのプログラム"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2022",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "37",
+                  "572-574"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "sky130-talk",
+                "name": {
+                  "zh": "FOSSi Dial-Up 的开放工艺公告",
+                  "en": "SkyWater PDK announcement at FOSSi Dial-Up",
+                  "zh-tw": "FOSSi Dial-Up 的開放製程公告",
+                  "ja": "FOSSi Dial-UpでのSkyWater PDKの発表"
+                },
+                "author": "Philipp Wagner · FOSSi Foundation",
+                "url": "https://fossi-foundation.org/blog/2020-06-30-skywater-pdk",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-06-30",
+                "lines": [
+                  "31",
+                  "371-373"
+                ]
+              },
+              {
+                "id": "australia-tt",
+                "name": {
+                  "zh": "澳大利亚 Tiny Tapeout 工作坊",
+                  "en": "Australian Tiny Tapeout workshop",
+                  "zh-tw": "澳洲 Tiny Tapeout 工作坊",
+                  "ja": "オーストラリアでのTiny Tapeoutワークショップ"
+                },
+                "author": "IQonIC Works",
+                "url": "https://iqonicworks.com/from-ideas-to-chips-iqonic-works-backs-tiny-tapeout-workshop-debut-in-australia/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1937-1939"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fossi-venues",
+                "name": {
+                  "zh": "历届会议地点与日程",
+                  "en": "Past conference venues and dates",
+                  "zh-tw": "歷屆會議地點與日程",
+                  "ja": "過去の会議の開催地と日程"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/events/archive",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-26"
+              },
+              {
+                "id": "as2650-files-p8",
+                "name": {
+                  "zh": "AvalonSemiconductors/AS2650 · GPIO 模块 RTL · 24ec9dd956",
+                  "en": "AvalonSemiconductors/AS2650 · GPIO module RTL · 24ec9dd956",
+                  "zh-tw": "AvalonSemiconductors/AS2650 · GPIO 模組 RTL · 24ec9dd956",
+                  "ja": "AvalonSemiconductors/AS2650 · GPIOモジュールのRTL · 24ec9dd956"
+                },
+                "author": "AvalonSemiconductors/AS2650",
+                "url": "https://github.com/AvalonSemiconductors/AS2650/blob/24ec9dd95697673f914f2aa230d992afeb634d65/verilog/rtl/IO_Block/gpios.v",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-27"
+              },
+              {
+                "id": "as2650-license-p8",
+                "name": {
+                  "zh": "AvalonSemiconductors/AS2650 · 仓库许可声明 · 24ec9dd956",
+                  "en": "AvalonSemiconductors/AS2650 · repository licensing notice · 24ec9dd956",
+                  "zh-tw": "AvalonSemiconductors/AS2650 · 儲存庫授權聲明 · 24ec9dd956",
+                  "ja": "AvalonSemiconductors/AS2650 · リポジトリのライセンス表記 · 24ec9dd956"
+                },
+                "author": "AvalonSemiconductors/AS2650",
+                "url": "https://github.com/AvalonSemiconductors/AS2650/blob/24ec9dd95697673f914f2aa230d992afeb634d65/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-27"
+              }
+            ],
+            "entities": [
+              {
+                "id": "hunity",
+                "name": {
+                  "zh": "HUNITY 卫星",
+                  "en": "HUNITY satellite",
+                  "zh-tw": "HUNITY 衛星",
+                  "ja": "HUNITY衛星"
+                },
+                "intro": {
+                  "zh": "布达佩斯技术与经济大学建造的三单元 PocketQube 卫星，载荷包括 Tiny Tapeout 芯片实验平台。",
+                  "en": "A three-unit PocketQube satellite built at Budapest University of Technology and Economics, with a Tiny Tapeout experiment platform among its payloads.",
+                  "zh-tw": "布達佩斯技術與經濟大學建造的三單元 PocketQube 衛星，載荷包括 Tiny Tapeout 晶片實驗平台。",
+                  "ja": "ブダペスト工科経済大学が製作した3ユニットのPocketQube衛星で、搭載機器の一つにTiny Tapeoutのチップ実験プラットフォームがある。"
+                },
+                "aliases": [
+                  "HUNITY",
+                  "Hungarian University and Unity",
+                  "PocketQube"
+                ],
+                "kind": "project",
+                "projectReview": {
+                  "purpose": "platform",
+                  "source": "hunity-interview",
+                  "scope": {
+                    "zh": "HUNITY 卫星搭载芯片实验板，飞行平台与板上各项设计的开放范围分别核对。",
+                    "en": "HUNITY carries a chip experiment board. The spacecraft and the designs on the board require separate evidence.",
+                    "zh-tw": "HUNITY 衛星搭載晶片實驗板，衛星平台與板上各項設計的開放範圍分別核對。",
+                    "ja": "HUNITYはチップ実験用の基板を搭載している。衛星本体と基板上の各設計については、公開範囲を個別に確認する必要がある。"
+                  },
+                  "locator": {
+                    "zh": "Tiny Tapeout 访谈的任务介绍和 RP2040 段说明载荷控制方式。该访谈未报告在轨实测。",
+                    "en": "The mission overview and RP2040 discussion in the Tiny Tapeout interview explain payload control. The interview gives no in-orbit test results.",
+                    "zh-tw": "Tiny Tapeout 訪談的任務介紹和 RP2040 段落說明酬載控制方式。該訪談未報告在軌實測。",
+                    "ja": "Tiny Tapeoutのインタビューのミッション概要とRP2040の説明に、搭載機器の制御方法が記載されている。このインタビューでは軌道上の試験結果は報告されていない。"
+                  },
+                  "functions": [],
+                  "notApplicable": [
+                    "isa",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "hunity-interview"
+                ]
+              },
+              {
+                "id": "tropic01",
+                "name": {
+                  "zh": "TROPIC01",
+                  "en": "TROPIC01",
+                  "zh-tw": "TROPIC01",
+                  "ja": "TROPIC01"
+                },
+                "intro": {
+                  "zh": "Tropic Square 的安全芯片集成 RISC-V 内核和 SPECT 协处理器。厂商公开了部分设计供审查。",
+                  "en": "Tropic Square’s secure element combines a RISC-V core with a SPECT coprocessor. The company has made parts of the design available for review.",
+                  "zh-tw": "Tropic Square 的安全晶片整合 RISC-V 核心和 SPECT 協處理器。廠商公開了部分設計供審查。",
+                  "ja": "Tropic SquareのセキュアエレメントはRISC-VコアとSPECTコプロセッサを組み合わせている。第三者が検証できるよう、同社は設計の一部を公開している。"
+                },
+                "aliases": [
+                  "Tropic Square",
+                  "SPECT"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "TROPIC01",
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "partial",
+                      "source": "tropic-hw"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "fabricated",
+                    "source": "tropic-shipping"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "tropic-guide",
+                  "scope": {
+                    "zh": "TROPIC01 集成 RISC-V 内核与 SPECT 协处理器。厂商只公开了可供审查的部分 RTL。",
+                    "en": "TROPIC01 combines a RISC-V core and SPECT coprocessor. The vendor publishes a subset of the RTL for audit.",
+                    "zh-tw": "TROPIC01 整合 RISC-V 核心與 SPECT 協同處理器。廠商僅公開可供審查的部分 RTL。",
+                    "ja": "TROPIC01はRISC-VコアとSPECTコプロセッサを組み合わせている。メーカーは監査用にRTLの一部を公開している。"
+                  },
+                  "locator": {
+                    "zh": "总览仓库首段说明架构，RTL 仓库开头限定审查范围。厂商于 2025 年 10 月 6 日宣布量产出货。740953d080 版 README 的 Design Data 节说明专有模块的替代方式，无法据此定位量产批次或认定量产版源码。",
+                    "en": "Compare the architecture in the main README with the opening scope statement in the RTL repository. The vendor announced volume shipments on October 6, 2025. Design Data in README at 740953d080 describes replacements for proprietary blocks. It does not identify a production run or establish the exact production RTL.",
+                    "zh-tw": "總覽儲存庫首段說明架構，RTL 儲存庫開頭限定審查範圍。廠商於 2025 年 10 月 6 日宣布量產出貨。740953d080 版 README 的 Design Data 一節說明專有模組的替代方式，無法據此判定量產批次或量產版本的原始碼。",
+                    "ja": "メインリポジトリのREADMEのアーキテクチャ説明と、RTLリポジトリ冒頭の対象範囲の記述を参照。メーカーは2025年10月6日に量産出荷を発表した。740953d080版のREADMEの「Design Data」節には非公開ブロックの代替方法が説明されている。ここからは製造ロットも、量産時のRTLの正確な版も特定できない。"
+                  },
+                  "runSources": [
+                    "p100-tropic-scope",
+                    "tropic-shipping"
+                  ],
+                  "functions": [
+                    {
+                      "role": "soc",
+                      "source": "tropic-guide"
+                    }
+                  ]
+                },
+                "sources": [
+                  "tropic-guide",
+                  "tropic-hw",
+                  "tropic-shipping",
+                  "p100-tropic-scope"
+                ]
+              },
+              {
+                "id": "as2650",
+                "name": {
+                  "zh": "AS2650 系列",
+                  "en": "AS2650 family",
+                  "zh-tw": "AS2650 系列",
+                  "ja": "AS2650シリーズ"
+                },
+                "intro": {
+                  "zh": "Tholin 以 Signetics 2650 为原型，用开源 EDA 工具重新设计并扩展这款微处理器。",
+                  "en": "Tholin used open EDA tools to reimplement and extend the Signetics 2650 microprocessor.",
+                  "zh-tw": "Tholin 以 Signetics 2650 為原型，用開源 EDA 工具重新設計並擴充這款微處理器。",
+                  "ja": "TholinはオープンソースのEDAツールでSignetics 2650マイクロプロセッサを再実装し、機能を拡張した。"
+                },
+                "aliases": [
+                  "AS2650",
+                  "AS2650-2",
+                  "Signetics 2650",
+                  "Avalon Semiconductors"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "AvalonSemiconductors/AS2650 · 24ec9dd956",
+                  "repository": {
+                    "name": "AvalonSemiconductors/AS2650",
+                    "revision": "24ec9dd95697673f914f2aa230d992afeb634d65",
+                    "source": "as2650-files-p8",
+                    "license": "Apache-2.0",
+                    "licenseSource": "as2650-license-p8"
+                  },
+                  "layers": [
+                    {
+                      "layer": "rtl",
+                      "access": "open",
+                      "source": "as2650-files-p8"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "as2650-feature",
+                  "scope": {
+                    "zh": "AS2650 系列扩展了 2650 处理器架构。这里只核对原仓库的 GPIO 模块，后续型号需分别查证。",
+                    "en": "The AS2650 family extends the 2650 processor architecture. The RTL evidence covers the original repository’s GPIO module only. Later variants require separate evidence.",
+                    "zh-tw": "AS2650 系列擴充了 2650 處理器架構。此處僅核對原始儲存庫的 GPIO 模組，後續型號需分別查證。",
+                    "ja": "AS2650シリーズは2650プロセッサのアーキテクチャを拡張したものだ。RTLの確認範囲は元のリポジトリのGPIOモジュールに限られる。後続機種については別の根拠が必要だ。"
+                  },
+                  "locator": {
+                    "zh": "wafer.space 报道分别介绍 AS2650 和后续型号。24ec9dd956 版 verilog/rtl/IO_Block/gpios.v 第 3 行定义 gpios 模块，根目录 LICENSE 列出 Apache-2.0。",
+                    "en": "The wafer.space profile distinguishes the AS2650 variants. At 24ec9dd956, verilog/rtl/IO_Block/gpios.v line 3 declares gpios. The root LICENSE specifies Apache-2.0.",
+                    "zh-tw": "wafer.space 報導分別介紹 AS2650 與後續型號。24ec9dd956 版 verilog/rtl/IO_Block/gpios.v 第 3 行定義 gpios 模組，根目錄 LICENSE 列出 Apache-2.0。",
+                    "ja": "wafer.spaceの紹介記事ではAS2650とその後続機種を区別している。24ec9dd956版のverilog/rtl/IO_Block/gpios.vの3行目でgpiosモジュールを宣言している。ルートディレクトリのLICENSEにはApache-2.0とある。"
+                  },
+                  "functions": [
+                    {
+                      "role": "ip",
+                      "source": "as2650-feature"
+                    }
+                  ]
+                },
+                "sources": [
+                  "as2650-feature",
+                  "as2650-files-p8",
+                  "as2650-license-p8"
+                ]
+              },
+              {
+                "id": "fsic",
+                "name": {
+                  "zh": "自由硅会议",
+                  "en": "Free Silicon Conference",
+                  "zh-tw": "自由矽會議",
+                  "ja": "Free Silicon Conference"
+                },
+                "intro": {
+                  "zh": "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。",
+                  "en": "FSiC brings together researchers, developers and users of free and open integrated circuit design tools.",
+                  "zh-tw": "FSiC 彙集自由與開源積體電路設計工具的研究者、開發者和使用者。",
+                  "ja": "FSiCは、自由に利用できるオープンソースの集積回路設計ツールの研究者、開発者、利用者が集う会議だ。"
+                },
+                "aliases": [
+                  "FSiC",
+                  "Free Silicon"
+                ],
+                "kind": "project",
+                "projectReview": {
+                  "purpose": "conference",
+                  "source": "fsic-2022-program",
+                  "scope": {
+                    "zh": "FSiC 讨论开源集成电路设计工具，会议议程无法确定各报告所涉项目的许可。",
+                    "en": "FSiC discusses open-source IC design tools without specifying a shared license for the projects presented.",
+                    "zh-tw": "FSiC 討論開源積體電路設計工具，會議議程無法確定各場報告所涉專案的授權條款。",
+                    "ja": "FSiCはオープンソースの集積回路設計ツールを扱う。会議のプログラムには、発表された各プロジェクトに共通するライセンスの記載はない。"
+                  },
+                  "locator": {
+                    "zh": "2022 和 2023 年巴黎会议议程开篇说明会议范围。2025 年 IHP 与 2026 年卢布尔雅那大学的会后报道记录了后续场次。",
+                    "en": "The opening paragraphs of the 2022 and 2023 Paris programs describe the scope. IHP and the University of Ljubljana report on the 2025 and 2026 editions respectively.",
+                    "zh-tw": "2022 與 2023 年巴黎會議議程開篇說明會議範圍。2025 年 IHP 與 2026 年盧布爾雅那大學的會後報導記錄了後續場次。",
+                    "ja": "2022年と2023年のパリ開催分はプログラムの冒頭で対象分野を説明している。2025年の開催報告はIHP、2026年の開催報告はリュブリャナ大学が公開した。"
+                  },
+                  "functions": [],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "verification",
+                    "tools",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "fsic-2022-program",
+                  "fsic-paris-2023",
+                  "fsic-ihp",
+                  "fsic-ljubljana"
+                ]
+              },
+              {
+                "id": "fossi",
+                "name": {
+                  "zh": "FOSSi 基金会",
+                  "en": "FOSSi Foundation",
+                  "zh-tw": "FOSSi 基金會",
+                  "ja": "FOSSi財団"
+                },
+                "intro": {
+                  "zh": "FOSSi 基金会通过技术演讲和报道记录开源芯片社区的发展。2020 年 6 月的 Dial-Up 介绍了开放工艺和共享流片的进展。",
+                  "en": "The FOSSi Foundation documents the open silicon community through talks and news coverage. Its June 2020 Dial-Up session covered advances in open processes and shared wafer runs.",
+                  "zh-tw": "FOSSi 基金會透過技術演講和報導記錄開源晶片社群的發展。2020 年 6 月的 Dial-Up 介紹了開放製程和共享投片的進展。",
+                  "ja": "FOSSi財団は講演や報道を通じてオープンソースチップのコミュニティの歩みを記録している。2020年6月のDial-Upではオープンな製造プロセスと相乗り試作の進展を取り上げた。"
+                },
+                "aliases": [
+                  "Free and Open Source Silicon",
+                  "FOSSi Dial-Up",
+                  "FOSSi Foundation"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "sky130-talk"
+                ]
+              },
+              {
+                "id": "down-underflow-conference",
+                "name": {
+                  "zh": "Down Underflow 会议",
+                  "en": "Down Underflow conference",
+                  "zh-tw": "Down Underflow 會議",
+                  "ja": "Down Underflow会議"
+                },
+                "intro": {
+                  "zh": "Down Underflow 是 FOSSi 基金会在南半球组织的开源芯片会议。",
+                  "en": "Down Underflow is an open silicon conference organized by the FOSSi Foundation in the Southern Hemisphere.",
+                  "zh-tw": "Down Underflow 是 FOSSi 基金會在南半球組織的開源晶片會議。",
+                  "ja": "Down UnderflowはFOSSi財団が南半球で開催するオープンソースチップの会議だ。"
+                },
+                "aliases": [
+                  "Down Underflow",
+                  "FOSSi Sydney"
+                ],
+                "kind": "project",
+                "projectReview": {
+                  "purpose": "conference",
+                  "source": "underflow-schedule",
+                  "scope": {
+                    "zh": "悉尼首届 Down Underflow 将技术报告与设计工作坊分两天举行，会议本身不对应单一芯片。",
+                    "en": "The first Down Underflow conference in Sydney held talks and a design workshop on separate days. The conference was not tied to any one chip.",
+                    "zh-tw": "雪梨首屆 Down Underflow 分兩天舉辦技術報告與設計工作坊，會議本身不對應單一晶片。",
+                    "ja": "シドニーでの第1回Down Underflowでは、技術講演と設計ワークショップを別の日に開いた。会議自体は特定のチップを対象としたものではない。"
+                  },
+                  "locator": {
+                    "zh": "FOSSi 的 2026 年议程将 2 月 28 日列为会议日，3 月 1 日安排 Tiny Tapeout 工作坊。",
+                    "en": "The 2026 FOSSi program lists the conference on February 28 and the Tiny Tapeout workshop on March 1.",
+                    "zh-tw": "FOSSi 的 2026 年議程將 2 月 28 日列為會議日，3 月 1 日安排 Tiny Tapeout 工作坊。",
+                    "ja": "FOSSiの2026年のプログラムには、2月28日に会議、3月1日にTiny Tapeoutワークショップを開催すると記載されている。"
+                  },
+                  "functions": [],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "verification",
+                    "tools",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "underflow-schedule",
+                  "australia-tt"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "tropic-main-repo",
+                "title": {
+                  "zh": "Tropic Square 创建 TROPIC01 主仓库",
+                  "en": "Tropic Square creates the main TROPIC01 repository",
+                  "zh-tw": "Tropic Square 建立 TROPIC01 主儲存庫",
+                  "ja": "Tropic SquareがTROPIC01のメインリポジトリを作成"
+                },
+                "summary": {
+                  "zh": "日期来自 GitHub 的仓库记录。今天这个仓库汇集了产品文档和设计资料。",
+                  "en": "GitHub records this date for repository creation. The repository now brings together product documentation and design resources.",
+                  "zh-tw": "日期來自 GitHub 的儲存庫記錄。今天這個儲存庫彙集了產品文件和設計資料。",
+                  "ja": "日付はGitHubのリポジトリ記録による。現在は製品ドキュメントと設計資料が集約されている。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "architecture"
+                ],
+                "on": "2020-10-27",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-main-date",
+                  "tropic-guide"
+                ],
+                "location": "geo-tropic-main-repo-cz",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "维护 TROPIC01 主仓库的 Tropic Square 公示捷克布拉格地址。",
+                    "en": "Tropic Square, which maintains the main TROPIC01 repository, lists an address in Prague, Czechia.",
+                    "zh-tw": "維護 TROPIC01 主儲存庫的 Tropic Square 公示捷克布拉格地址。",
+                    "ja": "TROPIC01のメインリポジトリを保守するTropic Squareの公開住所はチェコのプラハ。"
+                  },
+                  "source": "tropic-guide"
+                }
+              },
+              {
+                "id": "hunity-payload",
+                "title": {
+                  "zh": "Tiny Tapeout 介绍 HUNITY 的卫星实验板",
+                  "en": "Tiny Tapeout presents the HUNITY payload board",
+                  "zh-tw": "Tiny Tapeout 介紹 HUNITY 的衛星實驗板",
+                  "ja": "Tiny TapeoutがHUNITYの衛星搭載実験ボードを紹介"
+                },
+                "summary": {
+                  "zh": "团队在访谈中介绍了如何通过星载计算机控制 ASIC 实验，未报告在轨实验结果。",
+                  "en": "In an interview the team explained how the onboard computer would control ASIC experiments. It gave no results from orbit.",
+                  "zh-tw": "團隊在訪談中介紹了如何透過衛星上的電腦控制 ASIC 實驗，未報告在軌實驗結果。",
+                  "ja": "チームはインタビューで衛星搭載コンピュータによるASICを使った実験の制御方法を紹介した。軌道上での実験結果は報告していない。"
+                },
+                "kind": "release",
+                "topics": [
+                  "education",
+                  "community"
+                ],
+                "on": "2025-05-02",
+                "entity": "hunity",
+                "sources": [
+                  "hunity-interview"
+                ],
+                "location": "geo-hunity-payload-hu",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "访谈明确 HUNITY 卫星由匈牙利布达佩斯技术与经济大学团队研制。",
+                    "en": "The interview credits the Budapest University of Technology and Economics in Hungary with developing HUNITY.",
+                    "zh-tw": "訪談明確 HUNITY 衛星由匈牙利布達佩斯技術與經濟大學團隊研製。",
+                    "ja": "インタビューではHUNITY衛星の開発元をハンガリーのブダペスト工科経済大学のチームと明記している。"
+                  },
+                  "source": "hunity-interview"
+                }
+              },
+              {
+                "id": "tropic-production",
+                "title": {
+                  "zh": "Tropic Square 宣布 TROPIC01 进入全面量产",
+                  "en": "Tropic Square announces full production of TROPIC01",
+                  "zh-tw": "Tropic Square 宣布 TROPIC01 進入全面量產",
+                  "ja": "Tropic SquareがTROPIC01の本格量産を発表"
+                },
+                "summary": {
+                  "zh": "厂商表示这款安全芯片已从工程样片进入批量出货阶段，可通过分销商在全球订购。",
+                  "en": "The company said the secure element had moved from engineering samples to volume shipments and was available worldwide through distributors.",
+                  "zh-tw": "廠商表示這款安全晶片已從工程樣品進入批次出貨階段，可透過分銷商在全球訂購。",
+                  "ja": "メーカーによれば、このセキュリティチップはエンジニアリングサンプルから量産出荷に移行し、世界各地で販売代理店から注文できる。"
+                },
+                "kind": "results",
+                "topics": [
+                  "fabrication"
+                ],
+                "milestone": true,
+                "on": "2025-10-06",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-shipping"
+                ],
+                "location": "geo-tropic-production-cz",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "公告列出 Tropic Square 在捷克布拉格的地址。生产地点未核实。",
+                    "en": "Tropic Square lists a Prague address. Its production site is unverified.",
+                    "zh-tw": "公告列出 Tropic Square 在捷克布拉格的地址。生產地點未核實。",
+                    "ja": "発表に記載されたTropic Squareの住所はチェコのプラハ。生産地は未確認。"
+                  },
+                  "source": "tropic-shipping"
+                }
+              },
+              {
+                "id": "tropic-rtl-repo",
+                "title": {
+                  "zh": "Tropic Square 创建独立的 TROPIC01 RTL 仓库",
+                  "en": "Tropic Square creates a separate TROPIC01 RTL repository",
+                  "zh-tw": "Tropic Square 建立獨立的 TROPIC01 RTL 儲存庫",
+                  "ja": "Tropic SquareがTROPIC01のRTL専用リポジトリを作成"
+                },
+                "summary": {
+                  "zh": "GitHub 为硬件仓库记录了独立的创建时间。该仓库提供可审查的设计部分和仿真用模型。",
+                  "en": "GitHub gives the hardware repository its own creation date. The repository contains auditable portions of the design and models for simulation.",
+                  "zh-tw": "GitHub 為硬體儲存庫記錄了獨立的建立時間。該儲存庫提供可審查的設計部分和模擬用模型。",
+                  "ja": "GitHubには、ハードウェア専用に設けたリポジトリの作成日時が記録されている。リポジトリでは設計のうちレビュー可能な部分とシミュレーション用モデルを提供している。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "architecture"
+                ],
+                "on": "2025-10-17",
+                "entity": "tropic01",
+                "sources": [
+                  "tropic-hw-date",
+                  "tropic-hw"
+                ],
+                "location": "geo-tropic-rtl-repo-cz",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "RTL 仓库属于捷克 Tropic Square，代码托管地点未作研发地。",
+                    "en": "The RTL repository belongs to Tropic Square, a Czech company. That alone does not show where development took place.",
+                    "zh-tw": "RTL 儲存庫屬於捷克 Tropic Square，原始碼託管地點未作研發地。",
+                    "ja": "RTLリポジトリはチェコのTropic Squareに属する。コードのホスト先は開発地に含めていない。"
+                  },
+                  "source": "tropic-hw"
+                }
+              },
+              {
+                "id": "as2650-profile",
+                "title": {
+                  "zh": "wafer.space 回顾 AS2650 系列的开发和测试",
+                  "en": "wafer.space profiles development and testing of the AS2650 family",
+                  "zh-tw": "wafer.space 回顧 AS2650 系列的開發和測試",
+                  "ja": "wafer.spaceがAS2650シリーズの開発と試験を回顧"
+                },
+                "summary": {
+                  "zh": "文章介绍了早期芯片的流片与上板测试，并单独介绍了 Tholin 为当轮班车准备的提交。",
+                  "en": "The article describes fabrication and board tests for earlier chips and separately covers Tholin’s submission for the current shuttle.",
+                  "zh-tw": "文章介紹了早期晶片的投片與上板測試，並單獨介紹了 Tholin 為當次共乘批次準備的提交。",
+                  "ja": "記事は初期チップのテープアウトと基板上の試験を紹介し、当該シャトルに向けてTholinが準備した設計を別に取り上げた。"
+                },
+                "kind": "release",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "on": "2025-11-14",
+                "entity": "as2650",
+                "sources": [
+                  "as2650-feature"
+                ],
+                "location": "geo-as2650-profile-sg",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "新加坡 wafer.space 介绍了 AS2650v2 对其模板的适配。此前的测试地点未披露。",
+                    "en": "Singapore-based wafer.space described the AS2650v2 port to its template. The earlier test site is unspecified.",
+                    "zh-tw": "新加坡 wafer.space 說明如何將 AS2650v2 移植到自家範本。此前的測試地點未公開。",
+                    "ja": "シンガポールのwafer.spaceがAS2650v2を同社のテンプレートに移植する取り組みを紹介した。過去の試験場所は非公表。"
+                  },
+                  "source": "as2650-feature"
+                }
+              },
+              {
+                "id": "down-underflow-sydney",
+                "title": {
+                  "zh": "首届 Down Underflow 在悉尼举行",
+                  "en": "Sydney hosts the inaugural Down Underflow",
+                  "zh-tw": "首屆 Down Underflow 在雪梨舉行",
+                  "ja": "第1回Down Underflowをシドニーで開催"
+                },
+                "summary": {
+                  "zh": "FOSSi 基金会将技术报告和交流活动安排在周六。IQonIC Works 确认周日举办了 Tiny Tapeout 工作坊。",
+                  "en": "The FOSSi Foundation scheduled talks and a social event for Saturday. IQonIC Works confirmed it held a Tiny Tapeout workshop on Sunday.",
+                  "zh-tw": "FOSSi 基金會將技術報告和交流活動安排在週六。IQonIC Works 確認週日舉辦了 Tiny Tapeout 工作坊。",
+                  "ja": "FOSSi財団は土曜日に技術発表と交流会を企画した。IQonIC Worksは日曜日にTiny Tapeoutワークショップを開催したことを確認した。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "education"
+                ],
+                "related": [
+                  "down-underflow-conference"
+                ],
+                "on": "2026-02-28",
+                "end": "2026-03-01",
+                "entity": "fossi",
+                "sources": [
+                  "underflow-schedule",
+                  "australia-tt"
+                ],
+                "location": "place-down-underflow-sydney"
+              },
+              {
+                "id": "latchup-2026",
+                "title": {
+                  "zh": "Latch-Up 在加拿大滑铁卢举行",
+                  "en": "Latch-Up comes to Waterloo, Canada",
+                  "zh-tw": "Latch-Up 在加拿大滑鐵盧舉行",
+                  "ja": "カナダのウォータールーでLatch-Upを開催"
+                },
+                "summary": {
+                  "zh": "FOSSi 基金会举办为期三天的开源芯片会议。与会者 @PsychogenicTech 在开幕日发帖记录抵达滑铁卢。",
+                  "en": "The FOSSi Foundation held a three-day gathering for the open silicon community. On opening day, attendee @PsychogenicTech posted about arriving in Waterloo.",
+                  "zh-tw": "FOSSi 基金會舉辦為期三天的開源晶片會議。與會者 @PsychogenicTech 在開幕日發文記錄抵達滑鐵盧。",
+                  "ja": "FOSSi財団が3日間のオープンソースチップ会議を開催した。参加者の@PsychogenicTechは初日、ウォータールーに到着したと投稿した。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "community"
+                ],
+                "milestone": true,
+                "on": "2026-05-01",
+                "end": "2026-05-03",
+                "entity": "fossi",
+                "sources": [
+                  "waterloo-meeting",
+                  "latchup-program",
+                  "latchup-arrival",
+                  "fossi-venues"
+                ],
+                "location": "place-latchup-2026"
+              },
+              {
+                "id": "fsic-2026",
+                "title": {
+                  "zh": "卢布尔雅那大学承办自由硅会议",
+                  "en": "University of Ljubljana hosts the Free Silicon Conference",
+                  "zh-tw": "盧布林雅那大學承辦自由矽會議",
+                  "ja": "リュブリャナ大学がFree Silicon Conferenceを開催"
+                },
+                "summary": {
+                  "zh": "据校方统计，超过 120 名专家参加了这届会议。这是斯洛文尼亚首次承办该会议。",
+                  "en": "The university reported more than 120 experts at the meeting, the first edition held in Slovenia.",
+                  "zh-tw": "據校方統計，超過 120 名專家參加了這屆會議。這是斯洛維尼亞首次承辦該會議。",
+                  "ja": "大学の集計によると120人を超える専門家が参加した。スロベニアでの開催は初めて。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "milestone": true,
+                "on": "2026-07-06",
+                "end": "2026-07-08",
+                "entity": "fsic",
+                "sources": [
+                  "fsic-ljubljana"
+                ],
+                "location": "place-fsic-2026"
+              }
+            ],
+            "news": [
+              {
+                "id": "hunity-news",
+                "title": {
+                  "zh": "如何让用户给卫星上的芯片提交实验",
+                  "en": "How users could send experiments to a satellite chip",
+                  "zh-tw": "如何讓使用者給衛星上的晶片提交實驗",
+                  "ja": "衛星搭載チップに利用者が実験プログラムを送る仕組み"
+                },
+                "summary": {
+                  "zh": "Tibor Herman 和 Pat Deegan 介绍了卫星载荷设计。实验板把用户的 MicroPython 程序与芯片上的设计连接起来。",
+                  "en": "Tibor Herman and Pat Deegan described the satellite payload. Its experiment board connects users’ MicroPython programs to designs on the chip.",
+                  "zh-tw": "Tibor Herman 和 Pat Deegan 介紹了衛星載荷設計。實驗板讓使用者的 MicroPython 程式能與晶片上的電路互動。",
+                  "ja": "Tibor HermanとPat Deeganは衛星搭載用のペイロードを紹介した。実験用の基板を介して、利用者が作成したMicroPythonプログラムからチップ上の回路を利用できる。"
+                },
+                "source": "hunity-interview",
+                "events": [
+                  "hunity-payload"
+                ]
+              },
+              {
+                "id": "tropic-shipping-news",
+                "title": {
+                  "zh": "TROPIC01 开始批量出货",
+                  "en": "TROPIC01 begins shipping in volume",
+                  "zh-tw": "TROPIC01 開始批次出貨",
+                  "ja": "TROPIC01の量産出荷を開始"
+                },
+                "summary": {
+                  "zh": "据 Tropic Square 介绍，从工程样片到批量出货经历了六个月，公司也推出了配套开发板。",
+                  "en": "Tropic Square said it took six months to move from engineering samples to volume shipments. It also offered development boards.",
+                  "zh-tw": "據 Tropic Square 介紹，從工程樣品到批次出貨經歷了六個月，公司也推出了配套開發板。",
+                  "ja": "Tropic Squareによると、エンジニアリングサンプルから量産出荷に移るまでに6か月を要した。同社は開発ボードの提供も始めた。"
+                },
+                "source": "tropic-shipping",
+                "events": [
+                  "tropic-production"
+                ]
+              },
+              {
+                "id": "as2650-news",
+                "title": {
+                  "zh": "用开源工具把经典处理器带回测试台",
+                  "en": "Bringing a vintage processor back to the test bench with open tools",
+                  "zh-tw": "用開源工具把經典處理器帶回測試平台",
+                  "ja": "オープンソースツールで往年のプロセッサを再現し実機でテスト"
+                },
+                "summary": {
+                  "zh": "Tholin 用自制板卡和固件运行重新设计的处理器，并为 AS2650-2 定制了 GF180MCU 单元库。",
+                  "en": "Tholin ran the redesigned processors on custom boards with dedicated firmware and used a custom GF180MCU cell library for AS2650-2.",
+                  "zh-tw": "Tholin 用自製電路板和韌體執行重新設計的處理器，併為 AS2650-2 客製化了 GF180MCU 元件庫。",
+                  "ja": "Tholinは再設計したプロセッサを自作基板と専用ファームウェアで動かした。AS2650-2には独自に用意したGF180MCU用のセルライブラリを採用した。"
+                },
+                "source": "as2650-feature",
+                "events": [
+                  "as2650-profile"
+                ]
+              },
+              {
+                "id": "fsic-ljubljana-news",
+                "title": {
+                  "zh": "斯洛文尼亚首次承办自由硅会议",
+                  "en": "Slovenia hosts its first Free Silicon Conference",
+                  "zh-tw": "斯洛維尼亞首次承辦自由矽會議",
+                  "ja": "Free Silicon Conference、スロベニアで初開催"
+                },
+                "summary": {
+                  "zh": "卢布尔雅那大学电气工程学院介绍了研究人员、设计工具开发者和产业代表围绕开源集成电路的交流。",
+                  "en": "The University of Ljubljana’s Faculty of Electrical Engineering described how researchers, design tool developers and industry representatives came together to discuss open IC design.",
+                  "zh-tw": "盧布林雅那大學電氣工程學院介紹了研究人員、設計工具開發者和產業代表圍繞開源積體電路的交流。",
+                  "ja": "リュブリャナ大学電気工学部は、研究者や設計ツール開発者、産業界の関係者がオープンソースの集積回路設計をめぐり意見を交わした様子を紹介した。"
+                },
+                "source": "fsic-ljubljana",
+                "events": [
+                  "fsic-2026"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "geo-as2650-profile-sg",
+                "name": {
+                  "zh": "新加坡",
+                  "en": "Singapore",
+                  "zh-tw": "新加坡",
+                  "ja": "シンガポール"
+                },
+                "region": "sg",
+                "role": "institution",
+                "sources": [
+                  "as2650-feature",
+                  "wafer-run-one",
+                  "wafer-origins"
+                ]
+              },
+              {
+                "id": "geo-tropic-main-repo-cz",
+                "name": {
+                  "zh": "捷克",
+                  "en": "Czechia",
+                  "zh-tw": "捷克",
+                  "ja": "チェコ"
+                },
+                "region": "cz",
+                "role": "institution",
+                "sources": [
+                  "tropic-guide",
+                  "ev81-tropic"
+                ]
+              },
+              {
+                "id": "geo-hunity-payload-hu",
+                "name": {
+                  "zh": "匈牙利",
+                  "en": "Hungary",
+                  "zh-tw": "匈牙利",
+                  "ja": "ハンガリー"
+                },
+                "region": "hu",
+                "role": "institution",
+                "sources": [
+                  "hunity-interview"
+                ]
+              },
+              {
+                "id": "geo-tropic-production-cz",
+                "name": {
+                  "zh": "捷克",
+                  "en": "Czechia",
+                  "zh-tw": "捷克",
+                  "ja": "チェコ"
+                },
+                "region": "cz",
+                "role": "institution",
+                "sources": [
+                  "tropic-shipping"
+                ]
+              },
+              {
+                "id": "geo-tropic-rtl-repo-cz",
+                "name": {
+                  "zh": "捷克",
+                  "en": "Czechia",
+                  "zh-tw": "捷克",
+                  "ja": "チェコ"
+                },
+                "region": "cz",
+                "role": "institution",
+                "sources": [
+                  "tropic-hw",
+                  "ev81-tropic"
+                ]
+              },
+              {
+                "id": "place-fsic-2026",
+                "name": {
+                  "zh": "斯洛文尼亚",
+                  "en": "Slovenia",
+                  "zh-tw": "斯洛維尼亞",
+                  "ja": "スロベニア"
+                },
+                "region": "si",
+                "role": "venue",
+                "sources": [
+                  "fsic-ljubljana"
+                ]
+              },
+              {
+                "id": "place-down-underflow-sydney",
+                "name": {
+                  "zh": "澳大利亚",
+                  "en": "Australia",
+                  "zh-tw": "澳洲",
+                  "ja": "オーストラリア"
+                },
+                "region": "au",
+                "role": "venue",
+                "sources": [
+                  "underflow-schedule"
+                ]
+              },
+              {
+                "id": "place-latchup-2026",
+                "name": {
+                  "zh": "加拿大",
+                  "en": "Canada",
+                  "zh-tw": "加拿大",
+                  "ja": "カナダ"
+                },
+                "region": "ca",
+                "role": "venue",
+                "sources": [
+                  "fossi-venues"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "hunity": {
+              "zh": "Pat Deegan 为实验载荷设计了电路板，板上的 RP2040 负责选择芯片设计，通过 I²C 与星载计算机通信。团队介绍的方案允许用户提交 MicroPython 实验，并通过无线电接收结果。",
+              "zh-tw": "Pat Deegan 為實驗載荷設計了電路板，板上的 RP2040 負責選擇晶片設計，透過 I²C 與衛星上的電腦通訊。團隊介紹的方案允許使用者提交 MicroPython 實驗，並透過無線電接收結果。",
+              "en": "Pat Deegan designed the payload board. An RP2040 selects a design on the chip and communicates with the satellite computer over I²C. The team described a way to submit experiments in MicroPython and receive the results by radio.",
+              "ja": "Pat Deeganが実験用ペイロードの基板を設計した。基板上のRP2040はチップ上で使用する回路を選択し、衛星の搭載コンピュータとI²Cで通信する。チームは、利用者がMicroPythonで記述した実験プログラムを送り、結果を無線で受け取る仕組みを紹介した。"
+            },
+            "tropic01": {
+              "zh": "主仓库索引了硬件设计、固件和安全架构资料，并注明引导程序暂未公开。单独的 RTL 仓库提供可审查部分的 SystemVerilog 源码，以行为模型代替若干专有模块。",
+              "zh-tw": "主儲存庫索引了硬體設計、韌體和安全架構資料，並註明開機載入程式尚未公開。單獨的 RTL 儲存庫提供可審查部分的 SystemVerilog 原始碼，以行為模型代替若干專有模組。",
+              "en": "The main repository catalogs hardware, firmware and security architecture resources. It says the bootloader remains unpublished. A separate RTL repository provides SystemVerilog for the auditable portion and uses behavioral models for several proprietary blocks.",
+              "ja": "メインリポジトリには、ハードウェア設計、ファームウェア、セキュリティアーキテクチャに関する資料がまとめられている。ブートローダは未公開と明記されている。別のRTLリポジトリには、監査可能な部分のSystemVerilogソースコードがあり、一部の非公開ブロックは動作モデルに置き換えられている。"
+            },
+            "as2650": {
+              "zh": "据 wafer.space 介绍，Tholin 为流片后的处理器制作了测试板和固件。AS2650-2 扩展了外设，改进了总线控制和调试功能，并采用面向 GF180MCU 的定制单元库。",
+              "zh-tw": "據 wafer.space 介紹，Tholin 為投片後的處理器製作了測試板和韌體。AS2650-2 擴充了周邊裝置，改進了匯流排控制和除錯功能，並採用針對 GF180MCU 的客製化元件庫。",
+              "en": "According to wafer.space, Tholin built test boards and firmware to run the fabricated processors. AS2650-2 adds peripherals, improves bus control and debugging, and uses a custom cell library for GF180MCU.",
+              "ja": "wafer.spaceによると、Tholinは製造されたプロセッサを動かすためにテスト基板とファームウェアを作成した。AS2650-2では周辺機能を追加し、バス制御とデバッグ機能を改良した。セルライブラリにはGF180MCU向けに独自開発したものを使っている。"
+            },
+            "fsic": {
+              "zh": "巴黎的 2022 年会议延续了 2019 年的活动。议程从系统架构延伸到版图和验证，同时覆盖模拟与数字电路设计。",
+              "zh-tw": "巴黎的 2022 年會議延續了 2019 年的活動。議程從系統架構延伸到佈局和驗證，同時涵蓋類比與數位電路設計。",
+              "en": "The 2022 Paris conference built on the 2019 edition. Its program ranged from system architecture to layout and verification for both analog and digital designs.",
+              "ja": "2022年にパリで開かれた会議は2019年の会議に続くもので、アナログとデジタルの両分野を対象に、システムアーキテクチャからレイアウト、検証までを取り上げた。"
+            },
+            "fossi": {
+              "zh": "FOSSi 是 Free and Open Source Silicon 的缩写。基金会的 Dial-Up 系列让设计者直接介绍技术进展。其官网报道也为后续读者保留了当时的背景和链接。",
+              "zh-tw": "FOSSi 是 Free and Open Source Silicon 的縮寫。基金會的 Dial-Up 系列讓設計者直接介紹技術進展。其官網報導也為後續讀者保留了當時的背景和連結。",
+              "en": "FOSSi stands for Free and Open Source Silicon. The foundation’s Dial-Up series gives designers a place to present their work. Its reporting preserves context and links for later readers.",
+              "ja": "FOSSiはFree and Open Source Siliconの略称である。財団が主催するDial-Upシリーズは、設計者自身が技術の進展を紹介する場となっている。公式サイトの記事には、後から経緯をたどれるよう当時の背景や関連リンクも掲載されている。"
+            },
+            "down-underflow-conference": {
+              "zh": "首届会议选址澳大利亚悉尼，周六安排技术报告和交流，周日开展 Tiny Tapeout 工作坊。工作坊承办方 IQonIC Works 记录了学员从电路设计到投稿的实践。",
+              "zh-tw": "首屆會議選址澳洲雪梨，週六安排技術報告和交流，週日進行 Tiny Tapeout 工作坊。工作坊承辦方 IQonIC Works 記錄了學員從電路設計到投稿的實作。",
+              "en": "The inaugural Sydney program paired Saturday talks and networking with a Sunday Tiny Tapeout workshop. Workshop host IQonIC Works documented participants’ progress from circuit design to submission.",
+              "ja": "初回の会議はオーストラリアのシドニーで開催された。土曜日は技術発表と交流会、日曜日はTiny Tapeoutのワークショップが行われた。ワークショップを主催したIQonIC Worksは、参加者が回路設計から応募まで進めた過程を記録している。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "0a5b3240b6816e7600e58bda0b5452216f2964b32b4fb884019367b8c8360cda"
+        },
+        "review": {
+          "batch": "silicon-in-use",
+          "base": 107,
+          "versions": {
+            "facts": "47ae687e720e2c712b60fec46ec4b32e040d8f1641710f70352017d74d8b426d",
+            "zh": "a4c97d2f51884408c62d8a59ae9e94e010cde5722e842a4b79447e2203841ea7",
+            "en": "8f76b92265816813b204e11b77f4ef652f40d0616c4138568599578bc7cf35a6",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "0a5b3240b6816e7600e58bda0b5452216f2964b32b4fb884019367b8c8360cda",
+            "zh-tw": "1c1bc6971d0ab1af3e43f370ae3c552c4633551724b9f4285229e6b86fea8ee6",
+            "ja": "7a77d5a1ad6467d222d68341804f1a40d2f08c42a6b48eeb9b93cebc05bf29a3"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2027-01-01T05:30:27.469Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "p100-tropic-scope",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-paris-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-run-one",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "wafer-origins",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ev81-tropic",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "hunity-interview",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-ihp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-shipping",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-hw",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-main-date",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "tropic-hw-date",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "as2650-feature",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "underflow-schedule",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "waterloo-meeting",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "latchup-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "latchup-arrival",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/PsychogenicTech"
+            },
+            {
+              "id": "fsic-ljubljana",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-2022-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "sky130-talk",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "australia-tt",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fossi-venues",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "as2650-files-p8",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "as2650-license-p8",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Delegated review of the four-language event reader. Moved the FSiC 2025 event, report and location into a dedicated batch. Verified unchanged retained facts, translations and original evidence receipts. Proof 7d87106cb5862453"
+        }
+      },
+      {
+        "snapshot": {
+          "name": "fsic-2025-program",
+          "data": {
+            "sources": [
+              {
+                "id": "fsic-ihp",
+                "name": {
+                  "zh": "IHP 回顾第五届自由硅会议",
+                  "en": "IHP looks back on the fifth Free Silicon Conference",
+                  "zh-tw": "IHP 回顧第五屆自由矽會議",
+                  "ja": "IHPが第5回Free Silicon Conferenceを振り返る"
+                },
+                "author": "IHP",
+                "url": "https://www.ihp-microelectronics.com/news/detail/the-future-of-open-source-silicon-was-widely-debated-at-ihp-summary-of-the-fsic-2025-conference",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-07",
+                "lines": [
+                  "64"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-germany-program",
+                "name": {
+                  "zh": "2025 年自由硅会议日程",
+                  "en": "Free Silicon Conference 2025 program",
+                  "zh-tw": "2025 年自由矽會議日程",
+                  "ja": "Free Silicon Conference 2025のプログラム"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2025",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1967"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "greyhound-fsic",
+                "name": {
+                  "zh": "Leo Moser 在 FSiC 介绍 Greyhound",
+                  "en": "Leo Moser presents Greyhound at FSiC",
+                  "zh-tw": "Leo Moser 在 FSiC 介紹 Greyhound",
+                  "ja": "Leo MoserがFSiCでGreyhoundを紹介"
+                },
+                "author": "Leo Moser · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "62",
+                  "1297-1299"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fsic-cace-update",
+                "name": {
+                  "zh": "FSiC 2025 的 CACE 报告",
+                  "en": "CACE at FSiC 2025",
+                  "zh-tw": "FSiC 2025 的 CACE 報告",
+                  "ja": "FSiC 2025 の CACE 講演"
+                },
+                "author": "Leo Moser · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=Update_on_CACE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2027-01-01"
+              },
+              {
+                "id": "fsic-librelane-future",
+                "name": {
+                  "zh": "FSiC 2025 的 LibreLane 报告",
+                  "en": "LibreLane at FSiC 2025",
+                  "zh-tw": "FSiC 2025 的 LibreLane 報告",
+                  "ja": "FSiC 2025 の LibreLane 講演"
+                },
+                "author": "Leo Moser, Mohamed Gaber · FSiC",
+                "url": "https://wiki.f-si.org/index.php?title=LibreLane:_Looking_to_the_future",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2027-01-01"
+              },
+              {
+                "id": "yosys-guide",
+                "name": {
+                  "zh": "Yosys 综合框架文档",
+                  "en": "Yosys synthesis framework documentation",
+                  "zh-tw": "Yosys 合成框架文件",
+                  "ja": "Yosys論理合成フレームワークの文書"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-bibliography",
+                "name": {
+                  "zh": "Yosys 参考文献中的本科论文条目",
+                  "en": "The Yosys thesis in the project bibliography",
+                  "zh-tw": "Yosys 參考文獻中的學士論文條目",
+                  "ja": "Yosysの参考文献一覧に掲載された学部の卒業論文"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "19",
+                  "244-246"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "yosys-example",
+                "name": {
+                  "zh": "Yosys 综合实例与网表转换",
+                  "en": "Synthesis and netlist conversion in Yosys",
+                  "zh-tw": "Yosys 合成實例與網表轉換",
+                  "ja": "Yosysによる論理合成とネットリスト変換"
+                },
+                "author": "YosysHQ",
+                "url": "https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/example_synth.html",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "p90b-yosys",
+                "name": {
+                  "zh": "Yosys 0.72 综合框架与第三方许可说明",
+                  "en": "Yosys 0.72 synthesis framework and third-party terms",
+                  "zh-tw": "Yosys 0.72 邏輯合成框架與第三方授權說明",
+                  "ja": "Yosys 0.72の論理合成フレームワークと第三者のライセンス条件"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ/yosys/blob/fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026/README.md",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "yosys-072-source",
+                "name": {
+                  "zh": "Yosys 0.72 官方发布说明",
+                  "en": "Yosys 0.72 release notes",
+                  "zh-tw": "Yosys 0.72 官方釋出說明",
+                  "ja": "Yosys 0.72のリリースノート"
+                },
+                "author": "YosysHQ",
+                "url": "https://github.com/YosysHQ/yosys/releases/tag/v0.72",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-12-15",
+                "consulted": "2026-12-26"
+              },
+              {
+                "id": "librelane-history",
+                "name": {
+                  "zh": "LibreLane 发布与项目沿革",
+                  "en": "LibreLane release and project history",
+                  "zh-tw": "LibreLane 釋出與專案沿革",
+                  "ja": "LibreLaneの公開とプロジェクトの沿革"
+                },
+                "author": "Mohamed Gaber · FOSSi Foundation",
+                "url": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2025-07-17",
+                "lines": [
+                  "51",
+                  "65",
+                  "1280-1282"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-repo",
+                "name": {
+                  "zh": "LibreLane 实现流程库",
+                  "en": "LibreLane implementation infrastructure",
+                  "zh-tw": "LibreLane 實作流程庫",
+                  "ja": "LibreLaneの実装フロー基盤"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "librelane-followup",
+                "name": {
+                  "zh": "Mohamed Gaber 回顾 LibreLane 的发布",
+                  "en": "Mohamed Gaber on releasing LibreLane",
+                  "zh-tw": "Mohamed Gaber 回顧 LibreLane 的釋出",
+                  "ja": "Mohamed Gaberが語るLibreLaneの公開"
+                },
+                "author": "Mohamed Gaber",
+                "authorUrl": "https://fossi.foundation/blog/2025-08-17-librelane",
+                "url": "https://www.linkedin.com/posts/nnod_announcing-the-release-of-librelane-activity-7363191001219317761-nwK2",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-08-18",
+                "lines": [
+                  "1283-1285"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "openlane-april",
+                "name": {
+                  "zh": "Efabless 公布 OpenLane 2",
+                  "en": "Efabless announces OpenLane 2",
+                  "zh-tw": "Efabless 公布 OpenLane 2",
+                  "ja": "EfablessがOpenLane 2を発表"
+                },
+                "author": "Efabless",
+                "authorUrl": "https://github.com/efabless",
+                "url": "https://x.com/efabless/status/1781000542212493374",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2024-04-19",
+                "lines": [
+                  "51",
+                  "1051-1053"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "p90a-ll-package",
+                "name": {
+                  "zh": "LibreLane 3.1.0 版本、维护者及许可 · 0bd32f686e",
+                  "en": "LibreLane 3.1.0 version, maintainers and license · 0bd32f686e",
+                  "zh-tw": "LibreLane 3.1.0 版本、維護者與授權 · 0bd32f686e",
+                  "ja": "LibreLane 3.1.0のバージョン情報、メンテナー、ライセンス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-ll-flow",
+                "name": {
+                  "zh": "LibreLane 流程基类 · 0bd32f686e",
+                  "en": "LibreLane flow base class · 0bd32f686e",
+                  "zh-tw": "LibreLane 流程基底類別 · 0bd32f686e",
+                  "ja": "LibreLaneのフロー基底クラス · 0bd32f686e"
+                },
+                "author": "librelane/librelane",
+                "url": "https://github.com/librelane/librelane/blob/0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4/librelane/flows/flow.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "greyhound-post",
+                "name": {
+                  "zh": "Greyhound 设计者报告收到芯片",
+                  "en": "Greyhound designer reports receiving chips",
+                  "zh-tw": "Greyhound 設計者報告收到晶片",
+                  "ja": "Greyhoundの設計者がチップの受領を報告"
+                },
+                "author": "Leo Moser",
+                "authorUrl": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2",
+                "url": "https://www.linkedin.com/posts/leo-moser_opensource-chip-asic-activity-7404459107300249600-kBQ7",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2025-12-10",
+                "lines": [
+                  "62",
+                  "1309-1311"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-docs",
+                "name": {
+                  "zh": "FABulous 框架文档",
+                  "en": "FABulous framework documentation",
+                  "zh-tw": "FABulous 框架文件",
+                  "ja": "FABulousフレームワークの文書"
+                },
+                "author": "FABulous",
+                "url": "https://fabulous.readthedocs.io/en/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "1263-1265"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "fabulous-project",
+                "name": {
+                  "zh": "FABulous 阵列生成与用户设计流程",
+                  "en": "FABulous fabric generation and user design flow",
+                  "zh-tw": "FABulous 陣列生成與使用者設計流程",
+                  "ja": "FABulousによるFPGAファブリックの生成とユーザー設計フロー"
+                },
+                "author": "FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "p90a-fabulous-cli",
+                "name": {
+                  "zh": "FABulous 命令行程序 · 245e1cab7a",
+                  "en": "FABulous command-line entry point · 245e1cab7a",
+                  "zh-tw": "FABulous 命令列程式 · 245e1cab7a",
+                  "ja": "FABulousのコマンドラインのエントリーポイント · 245e1cab7a"
+                },
+                "author": "FPGA-Research/FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous/blob/245e1cab7aec5387ad876543af8cbd48ab1d1ec9/fabulous/fabulous.py",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "p90a-fabulous-license",
+                "name": {
+                  "zh": "FABulous 仓库许可 · 245e1cab7a",
+                  "en": "FABulous repository license · 245e1cab7a",
+                  "zh-tw": "FABulous 儲存庫授權條款 · 245e1cab7a",
+                  "ja": "FABulousリポジトリのライセンス · 245e1cab7a"
+                },
+                "author": "FPGA-Research/FABulous",
+                "url": "https://github.com/FPGA-Research/FABulous/blob/245e1cab7aec5387ad876543af8cbd48ab1d1ec9/LICENSE",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-28"
+              },
+              {
+                "id": "fsic-2022-program",
+                "name": {
+                  "zh": "巴黎自由硅会议议程",
+                  "en": "Paris Free Silicon Conference program",
+                  "zh-tw": "巴黎自由矽會議議程",
+                  "ja": "パリでのFree Silicon Conferenceのプログラム"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php?title=FSiC2022",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "37",
+                  "572-574"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-paris-2023",
+                "name": {
+                  "zh": "巴黎自由硅会议 2023 年议程",
+                  "en": "Paris Free Silicon Conference program for 2023",
+                  "zh-tw": "巴黎自由矽會議 2023 年議程",
+                  "ja": "パリでのFree Silicon Conference 2023のプログラム"
+                },
+                "author": "F-Si",
+                "url": "https://wiki.f-si.org/index.php/FSiC2023",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "718-720",
+                  "721-723"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fsic-ljubljana",
+                "name": {
+                  "zh": "卢布尔雅那大学回顾自由硅会议",
+                  "en": "University of Ljubljana reports on the Free Silicon Conference",
+                  "zh-tw": "盧布林雅那大學回顧自由矽會議",
+                  "ja": "リュブリャナ大学がFree Silicon Conferenceの開催を報告"
+                },
+                "author": "University of Ljubljana",
+                "url": "https://fe.uni-lj.si/en/news-en/faculty-of-electrical-engineering-hosts-the-international-free-silicon-conference-2026/",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-07-09",
+                "lines": [
+                  "82"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "librelane-maintainers",
+                "name": {
+                  "zh": "LibreLane 的项目维护者",
+                  "en": "Project maintainers of LibreLane",
+                  "zh-tw": "LibreLane 的專案維護者",
+                  "ja": "LibreLaneのメンテナー"
+                },
+                "author": "LibreLane",
+                "url": "https://github.com/librelane/librelane/blob/main/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2022"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "fossi-maintainers",
+                "name": {
+                  "zh": "FOSSi 核心团队介绍",
+                  "en": "FOSSi core team profiles",
+                  "zh-tw": "FOSSi 核心團隊介紹",
+                  "ja": "FOSSiのコアチーム紹介"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://fossi-foundation.org/about-us/core-team",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041",
+                  "2097",
+                  "2099"
+                ],
+                "consulted": "2026-12-25"
+              },
+              {
+                "id": "auc-lab",
+                "name": {
+                  "zh": "开罗美国大学开源硬件实验室项目与论文",
+                  "en": "Projects and papers at the AUC Open Source Hardware Lab",
+                  "zh-tw": "開羅美國大學開源硬體實驗室專案與論文",
+                  "ja": "カイロ・アメリカン大学（AUC）オープンソースハードウェア研究室のプロジェクトと論文"
+                },
+                "author": "Mohamed Shalan · AUC",
+                "url": "https://www1.aucegypt.edu/faculty/cse/mshalan/auc_oshw_lab.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "400-402"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ciel-authors",
+                "name": {
+                  "zh": "Ciel 软件包作者信息",
+                  "en": "Ciel package authorship",
+                  "zh-tw": "Ciel 軟體套件作者資訊",
+                  "ja": "Cielパッケージの作者情報"
+                },
+                "author": "FOSSi Foundation",
+                "url": "https://github.com/fossi-foundation/ciel/blob/main/pyproject.toml",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "2041"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "yosys",
+                "name": {
+                  "zh": "Yosys 逻辑综合框架",
+                  "en": "Yosys synthesis framework",
+                  "zh-tw": "Yosys 邏輯合成框架",
+                  "ja": "論理合成フレームワークYosys"
+                },
+                "intro": {
+                  "zh": "Yosys 是一套开源的寄存器传输级综合框架。它让设计者把硬件描述转换成逻辑网表，也让研究者试验不同的综合算法。",
+                  "en": "Yosys is an open framework for register-transfer level synthesis. Designers use it to turn hardware descriptions into netlists, and researchers can try different synthesis algorithms.",
+                  "zh-tw": "Yosys 是一套開源的暫存器傳輸層級合成框架。它讓設計者把硬體描述轉換成邏輯網表，也讓研究者試驗不同的合成演算法。",
+                  "ja": "Yosysはレジスタ転送レベルの論理合成に使うオープンソースのフレームワークだ。設計者はハードウェア記述をネットリストに変換でき、研究者はさまざまな合成アルゴリズムを試せる。"
+                },
+                "aliases": [
+                  "Yosys",
+                  "Yosys Open Synthesis Suite"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Yosys 0.72",
+                  "repository": {
+                    "name": "YosysHQ/yosys",
+                    "revision": "fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026",
+                    "source": "p90b-yosys",
+                    "license": "ISC",
+                    "licenseSource": "p90b-yosys"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "yosys-guide"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "yosys-guide",
+                  "scope": {
+                    "zh": "Yosys 将 RTL 综合为网表。0.72 版框架采用 ISC 许可，abc 和 libs 目录中的第三方软件另有条款。",
+                    "en": "Yosys synthesizes RTL into netlists. The 0.72 framework uses the ISC license. Third-party software in abc and libs has separate terms.",
+                    "zh-tw": "Yosys 對 RTL 進行邏輯合成以產生網表。0.72 版框架採用 ISC 授權，abc 和 libs 目錄中的第三方軟體另有條款。",
+                    "ja": "YosysはRTLを論理合成してネットリストを生成する。0.72版のフレームワークにはISCライセンスが適用される。abcおよびlibsの第三者製ソフトウェアには別の条件がある。"
+                  },
+                  "locator": {
+                    "zh": "发布页将 v0.72 对应到 fef5737。该版 README 第 4–6 行介绍综合功能，第 16–22 行区分框架和第三方软件的许可。",
+                    "en": "The release page links v0.72 to fef5737. README lines 4–6 describe synthesis and lines 16–22 separate the framework license from third-party terms.",
+                    "zh-tw": "發布頁將 v0.72 對應到 fef5737。該版 README 第 4–6 行介紹邏輯合成功能，第 16–22 行區分框架與第三方軟體的授權。",
+                    "ja": "リリースページではv0.72がfef5737に対応する。この版のREADMEの4～6行目に論理合成の説明があり、16～22行目にはフレームワークと第三者製ソフトウェアのライセンスが分けて記載されている。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "yosys-guide"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "yosys-guide",
+                  "yosys-bibliography",
+                  "yosys-example",
+                  "p90b-yosys",
+                  "yosys-072-source"
+                ]
+              },
+              {
+                "id": "librelane",
+                "name": {
+                  "zh": "LibreLane",
+                  "en": "LibreLane",
+                  "zh-tw": "LibreLane",
+                  "ja": "LibreLane"
+                },
+                "intro": {
+                  "zh": "LibreLane 是从 OpenLane 2 延续而来的开源 ASIC 实现框架，支持设计者组合、修改和共享设计流程。",
+                  "en": "LibreLane is an open ASIC implementation framework derived from OpenLane 2. Designers can assemble, customize and share flows.",
+                  "zh-tw": "LibreLane 是從 OpenLane 2 延續而來的開源 ASIC 實作框架，支援設計者組合、修改和共享設計流程。",
+                  "ja": "LibreLaneはOpenLane 2から派生したオープンソースのASIC実装フレームワークだ。設計者はフローを組み立て、変更し、共有できる。"
+                },
+                "aliases": [
+                  "OpenLane 2",
+                  "OpenLane2"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "LibreLane 3.1.0 · 0bd32f686e",
+                  "repository": {
+                    "name": "librelane/librelane",
+                    "revision": "0bd32f686e5b46dbf5b80d3be45d05bbf2d0a4f4",
+                    "source": "p90a-ll-flow",
+                    "license": "Apache-2.0",
+                    "licenseSource": "p90a-ll-package"
+                  },
+                  "maintainers": {
+                    "names": [
+                      "Mohamed Gaber",
+                      "Leo Moser"
+                    ],
+                    "source": "p90a-ll-package"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-ll-flow"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "p90a-ll-package",
+                  "scope": {
+                    "zh": "LibreLane 把芯片实现步骤组织成可配置流程。3.1.0 版的维护与许可记录只针对框架本身。",
+                    "en": "LibreLane organizes chip implementation steps into configurable flows. The 3.1.0 maintainer and license records cover the framework itself.",
+                    "zh-tw": "LibreLane 將晶片實作步驟組成可設定的流程。3.1.0 版的維護與授權紀錄僅適用於框架本身。",
+                    "ja": "LibreLaneはチップ実装の各工程を組み替え可能なフローにまとめる。バージョン3.1.0の保守担当者とライセンスの記録はフレームワーク本体に限られる。"
+                  },
+                  "locator": {
+                    "zh": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、两名维护者和 Apache-2.0。librelane/flows/flow.py 第 216 行定义 Flow 基类。",
+                    "en": "At 0bd32f686e, pyproject.toml lines 3–10 identify the version, both maintainers and Apache-2.0. Line 216 of librelane/flows/flow.py defines the Flow base class.",
+                    "zh-tw": "0bd32f686e 版 pyproject.toml 第 3–10 行列出版本、兩名維護者與 Apache-2.0。librelane/flows/flow.py 第 216 行定義 Flow 基底類別。",
+                    "ja": "0bd32f686e版のpyproject.tomlの3～10行目に、バージョン、2人のメンテナー、Apache-2.0の記載がある。librelane/flows/flow.pyの216行目で基底クラスFlowを定義している。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "librelane-repo"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "librelane-history",
+                  "librelane-repo",
+                  "librelane-followup",
+                  "openlane-april",
+                  "p90a-ll-package",
+                  "p90a-ll-flow"
+                ]
+              },
+              {
+                "id": "greyhound",
+                "name": {
+                  "zh": "Greyhound 系统芯片",
+                  "en": "Greyhound SoC",
+                  "zh-tw": "Greyhound 系統單晶片",
+                  "ja": "Greyhound SoC"
+                },
+                "intro": {
+                  "zh": "Greyhound 将 RISC-V 处理器与可重配置逻辑集成在同一块芯片上，采用 IHP SG13G2 工艺。",
+                  "en": "Greyhound combines a RISC-V processor and reconfigurable logic on one chip using the IHP SG13G2 process.",
+                  "zh-tw": "Greyhound 將 RISC-V 處理器與可重組邏輯整合在同一塊晶片上，採用 IHP SG13G2 製程。",
+                  "ja": "GreyhoundはIHP SG13G2プロセスを使い、RISC-Vプロセッサと再構成可能な論理回路を1個のチップに集積した。"
+                },
+                "aliases": [
+                  "Greyhound",
+                  "CV32E40X"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "Greyhound / 2025",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "greyhound-fsic"
+                    },
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "greyhound-fsic"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "returned",
+                    "source": "greyhound-post"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "design",
+                  "source": "greyhound-fsic",
+                  "scope": {
+                    "zh": "Greyhound 将 RISC-V 处理器与嵌入式 FPGA 集成在同一芯片上。开放记录限于设计工具和 IHP SG13G2 工艺套件，收片消息未确认实测。",
+                    "en": "Greyhound integrates a RISC-V processor and an embedded FPGA on one chip. The openness assessment covers the design tools and IHP SG13G2 process design kit only. The delivery report does not confirm any test results.",
+                    "zh-tw": "Greyhound 將 RISC-V 處理器與嵌入式 FPGA 整合於同一晶片。開放紀錄僅涵蓋設計工具與 IHP SG13G2 製程套件，收到晶片的消息未確認實測。",
+                    "ja": "GreyhoundはRISC-Vプロセッサと組み込みFPGAを1個のチップに集積している。公開状況を確認したのは設計ツールとIHP SG13G2のPDKに限られる。チップ受領の報告には実測結果の記載がない。"
+                  },
+                  "locator": {
+                    "zh": "2025 年 FSiC 报告摘要前两段列出工艺、CV32E40X 和 FABulous。Moser 的 12 月回顾在开头确认已收到芯片。摘要末段将 2025 年 4 月送制归入 IHP Free MPW。收片帖将焊接和首次上电列为后续工作。",
+                    "en": "The first two paragraphs of the 2025 FSiC abstract identify the process, CV32E40X and FABulous. At the start of his December update, Moser confirms that the chip had arrived. The abstract links the April 2025 submission to the IHP Free MPW program. In his post about receiving the chip, Moser lists soldering and initial bring-up as the next steps.",
+                    "zh-tw": "2025 年 FSiC 報告摘要前兩段列出製程、CV32E40X 與 FABulous。Moser 的 12 月回顧在開頭確認已收到晶片。摘要末段將 2025 年 4 月送製歸入 IHP Free MPW。收到晶片的貼文將焊接與首次上電列為後續工作。",
+                    "ja": "FSiC 2025の講演要旨の冒頭2段落にはプロセス、CV32E40X、FABulousの記載がある。要旨の末尾では2025年4月にIHP Free MPW向けに製造用データを提出したと述べている。Moserは12月の近況報告の冒頭でチップの到着を確認し、はんだ付けと初期動作確認を今後の作業に挙げた。"
+                  },
+                  "runSources": [
+                    "greyhound-fsic",
+                    "greyhound-post"
+                  ],
+                  "functions": [
+                    {
+                      "role": "soc",
+                      "source": "greyhound-fsic"
+                    }
+                  ]
+                },
+                "sources": [
+                  "greyhound-fsic",
+                  "greyhound-post"
+                ]
+              },
+              {
+                "id": "fabulous",
+                "name": {
+                  "zh": "FABulous 嵌入式 FPGA 框架",
+                  "en": "FABulous embedded FPGA framework",
+                  "zh-tw": "FABulous 嵌入式 FPGA 框架",
+                  "ja": "組み込みFPGA向けフレームワークFABulous"
+                },
+                "intro": {
+                  "zh": "FABulous 根据架构描述生成可嵌入芯片的 FPGA 阵列，并为用户设计提供配套工具。",
+                  "en": "FABulous generates an FPGA fabric from an architecture description and provides tools for designs that run on it.",
+                  "zh-tw": "FABulous 根據架構描述生成可嵌入晶片的 FPGA 陣列，併為使用者設計提供配套工具。",
+                  "ja": "FABulousはアーキテクチャの記述からチップに組み込めるFPGAファブリックを生成し、その上で動かす回路の設計ツールも提供する。"
+                },
+                "aliases": [
+                  "FABulous",
+                  "eFPGA"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "FABulous · 245e1cab7a",
+                  "repository": {
+                    "name": "FPGA-Research/FABulous",
+                    "revision": "245e1cab7aec5387ad876543af8cbd48ab1d1ec9",
+                    "source": "p90a-fabulous-cli",
+                    "license": "Apache-2.0",
+                    "licenseSource": "p90a-fabulous-license"
+                  },
+                  "layers": [
+                    {
+                      "layer": "tools",
+                      "access": "open",
+                      "source": "p90a-fabulous-cli"
+                    }
+                  ]
+                },
+                "projectReview": {
+                  "purpose": "tool",
+                  "source": "fabulous-project",
+                  "scope": {
+                    "zh": "FABulous 用于生成嵌入式 FPGA 阵列。工具层只核对框架入口，生成设计与外部工具的许可需另查。",
+                    "en": "FABulous generates embedded FPGA fabrics. The tools entry covers its command-line interface. Generated designs and external tools require separate checks.",
+                    "zh-tw": "FABulous 用來產生嵌入式 FPGA 陣列。工具層僅核對框架進入點，產出的設計與外部工具須另查授權。",
+                    "ja": "FABulousは組み込みFPGAのファブリックを生成する。ツールの確認はコマンドラインインターフェースに限られ、生成した設計や外部ツールのライセンスは別途確認が必要だ。"
+                  },
+                  "locator": {
+                    "zh": "README 的框架介绍列出 Yosys 与 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行说明入口，根目录 LICENSE 列出 Apache-2.0。",
+                    "en": "The framework overview names Yosys and nextpnr. At 245e1cab7a, fabulous/fabulous.py lines 1–5 describe the entry point. The root LICENSE specifies Apache-2.0.",
+                    "zh-tw": "README 的框架介紹列出 Yosys 與 nextpnr。245e1cab7a 版 fabulous/fabulous.py 第 1–5 行說明進入點，根目錄 LICENSE 列出 Apache-2.0。",
+                    "ja": "READMEのフレームワークの概要にYosysとnextpnrの記載がある。245e1cab7a版のfabulous/fabulous.pyの1～5行目にエントリーポイントの説明があり、ルートディレクトリのLICENSEにはApache-2.0とある。"
+                  },
+                  "functions": [
+                    {
+                      "role": "eda",
+                      "source": "fabulous-project"
+                    }
+                  ],
+                  "notApplicable": [
+                    "isa"
+                  ]
+                },
+                "sources": [
+                  "fabulous-docs",
+                  "fabulous-project",
+                  "greyhound-fsic",
+                  "p90a-fabulous-cli",
+                  "p90a-fabulous-license"
+                ]
+              },
+              {
+                "id": "fsic",
+                "name": {
+                  "zh": "自由硅会议",
+                  "en": "Free Silicon Conference",
+                  "zh-tw": "自由矽會議",
+                  "ja": "Free Silicon Conference"
+                },
+                "intro": {
+                  "zh": "FSiC 汇集自由与开源集成电路设计工具的研究者、开发者和使用者。",
+                  "en": "FSiC brings together researchers, developers and users of free and open integrated circuit design tools.",
+                  "zh-tw": "FSiC 彙集自由與開源積體電路設計工具的研究者、開發者和使用者。",
+                  "ja": "FSiCは、自由に利用できるオープンソースの集積回路設計ツールの研究者、開発者、利用者が集う会議だ。"
+                },
+                "aliases": [
+                  "FSiC",
+                  "Free Silicon"
+                ],
+                "kind": "project",
+                "projectReview": {
+                  "purpose": "conference",
+                  "source": "fsic-2022-program",
+                  "scope": {
+                    "zh": "FSiC 讨论开源集成电路设计工具，会议议程无法确定各报告所涉项目的许可。",
+                    "en": "FSiC discusses open-source IC design tools without specifying a shared license for the projects presented.",
+                    "zh-tw": "FSiC 討論開源積體電路設計工具，會議議程無法確定各場報告所涉專案的授權條款。",
+                    "ja": "FSiCはオープンソースの集積回路設計ツールを扱う。会議のプログラムには、発表された各プロジェクトに共通するライセンスの記載はない。"
+                  },
+                  "locator": {
+                    "zh": "2022 和 2023 年巴黎会议议程开篇说明会议范围。2025 年 IHP 与 2026 年卢布尔雅那大学的会后报道记录了后续场次。",
+                    "en": "The opening paragraphs of the 2022 and 2023 Paris programs describe the scope. IHP and the University of Ljubljana report on the 2025 and 2026 editions respectively.",
+                    "zh-tw": "2022 與 2023 年巴黎會議議程開篇說明會議範圍。2025 年 IHP 與 2026 年盧布爾雅那大學的會後報導記錄了後續場次。",
+                    "ja": "2022年と2023年のパリ開催分はプログラムの冒頭で対象分野を説明している。2025年の開催報告はIHP、2026年の開催報告はリュブリャナ大学が公開した。"
+                  },
+                  "functions": [],
+                  "notApplicable": [
+                    "isa",
+                    "rtl",
+                    "verification",
+                    "tools",
+                    "pdk",
+                    "gds"
+                  ]
+                },
+                "sources": [
+                  "fsic-2022-program",
+                  "fsic-paris-2023",
+                  "fsic-ihp",
+                  "fsic-ljubljana"
+                ]
+              },
+              {
+                "id": "leo-moser",
+                "name": {
+                  "zh": "Leo Moser",
+                  "en": "Leo Moser",
+                  "zh-tw": "Leo Moser",
+                  "ja": "Leo Moser"
+                },
+                "intro": {
+                  "zh": "Leo Moser 维护 LibreLane，也在自由硅会议上介绍了 Greyhound 芯片。",
+                  "en": "Leo Moser maintains LibreLane and presented the Greyhound chip at the Free Silicon Conference.",
+                  "zh-tw": "Leo Moser 維護 LibreLane，也在自由矽會議上介紹了 Greyhound 晶片。",
+                  "ja": "Leo MoserはLibreLaneを保守しており、Free Silicon ConferenceではGreyhoundチップを紹介した。"
+                },
+                "aliases": [
+                  "Greyhound",
+                  "LibreLane maintainer"
+                ],
+                "kind": "person",
+                "sources": [
+                  "librelane-maintainers",
+                  "greyhound-fsic"
+                ]
+              },
+              {
+                "id": "mohamed-gaber",
+                "name": {
+                  "zh": "Mohamed Gaber",
+                  "en": "Mohamed Gaber",
+                  "zh-tw": "Mohamed Gaber",
+                  "ja": "Mohamed Gaber"
+                },
+                "intro": {
+                  "zh": "Mohamed Gaber 参与维护 OpenLane，也是后来演变为 LibreLane 的重写版本的主要作者。",
+                  "en": "Mohamed Gaber has maintained OpenLane and was the principal author of the rewrite that became LibreLane.",
+                  "zh-tw": "Mohamed Gaber 參與維護 OpenLane，也是後來演變為 LibreLane 的重寫版本的主要作者。",
+                  "ja": "Mohamed GaberはOpenLaneの保守に携わったほか、後にLibreLaneへと発展する全面改訂版の開発で中心的な役割を担った。"
+                },
+                "aliases": [
+                  "Donn",
+                  "LibreLane",
+                  "OpenLane"
+                ],
+                "kind": "person",
+                "sources": [
+                  "fossi-maintainers",
+                  "auc-lab",
+                  "ciel-authors"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "fsic-2025",
+                "title": {
+                  "zh": "第五届自由硅会议在德国 IHP 举行",
+                  "en": "IHP hosts the fifth Free Silicon Conference in Germany",
+                  "zh-tw": "第五屆自由矽會議在德國 IHP 舉行",
+                  "ja": "第5回Free Silicon ConferenceをドイツのIHPで開催"
+                },
+                "summary": {
+                  "zh": "会议在奥得河畔法兰克福举行，议题包括数字和模拟电路设计、射频仿真和工艺设计套件。",
+                  "en": "The meeting in Frankfurt (Oder) covered digital and analog design, RF simulation and process design kits.",
+                  "zh-tw": "會議在奧得河畔法蘭克福舉行，議題包括數位和類比電路設計、射頻模擬和製程設計套件。",
+                  "ja": "フランクフルト・アン・デア・オーダーで開催され、デジタル・アナログ回路設計、RFシミュレーション、プロセスデザインキットなどが議題となった。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "community",
+                  "eda"
+                ],
+                "milestone": true,
+                "details": [
+                  {
+                    "id": "fsic-2025-s014",
+                    "kind": "talk",
+                    "title": {
+                      "zh": "Greyhound：紧耦合 eFPGA 的 IHP SG13G2 RISC-V SoC",
+                      "en": "Greyhound: A RISC-V SoC with tightly coupled eFPGA on IHP SG13G2",
+                      "zh-tw": "Greyhound：緊密耦合 eFPGA 的 IHP SG13G2 RISC-V SoC",
+                      "ja": "Greyhound：eFPGA を密結合した IHP SG13G2 の RISC-V SoC"
+                    },
+                    "originalTitle": "Greyhound: A RISC-V SoC with tightly coupled eFPGA on IHP SG13G2",
+                    "on": "2025-07-02",
+                    "start": "13:30",
+                    "section": "On-going FOS silicon projects",
+                    "status": "listed",
+                    "evidence": {
+                      "source": "fsic-germany-program",
+                      "locator": "FSiC2025 rev. 4310 · 2025-07-02 13:30 · On-going FOS silicon projects"
+                    },
+                    "summary": {
+                      "zh": "Greyhound 将 RISC-V 处理器核与嵌入式 FPGA 集成在一颗芯片中，采用 IHP SG13G2 工艺。",
+                      "en": "Greyhound pairs a RISC-V core with an embedded FPGA on a single IHP SG13G2 chip.",
+                      "zh-tw": "Greyhound 採用 IHP SG13G2 製程，在同一顆晶片上整合 RISC-V 處理器核心與嵌入式 FPGA。",
+                      "ja": "Greyhound は IHP SG13G2 プロセスで RISC-V コアと組み込み FPGA を一つのチップに集積する。"
+                    },
+                    "summaryEvidence": {
+                      "source": "greyhound-fsic",
+                      "locator": "Abstract"
+                    },
+                    "technical": {
+                      "zh": "FABulous 生成的 eFPGA 可以扩展 CV32E40X 的指令、充当外设或独立运行。比特流生成使用 Yosys 和 nextpnr。",
+                      "en": "The FABulous fabric can extend the CV32E40X instruction set, act as a peripheral or operate independently. The bitstream flow uses Yosys and nextpnr.",
+                      "zh-tw": "FABulous 產生的 eFPGA 可擴充 CV32E40X 指令、作為周邊或獨立運作。位元流由 Yosys 和 nextpnr 產生。",
+                      "ja": "FABulous で生成した eFPGA は CV32E40X の命令拡張、周辺回路、単独動作に対応する。ビットストリームの生成には Yosys と nextpnr を使う。"
+                    },
+                    "technicalEvidence": {
+                      "source": "greyhound-fsic",
+                      "locator": "Abstract"
+                    },
+                    "credits": [
+                      {
+                        "name": "Leo Moser",
+                        "affiliation": "formerly Efabless",
+                        "role": "speaker",
+                        "actor": "leo-moser",
+                        "evidence": {
+                          "source": "fsic-germany-program",
+                          "locator": "FSiC2025 rev. 4310 · 2025-07-02 13:30 · On-going FOS silicon projects"
+                        },
+                        "identityEvidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Speaker(s)"
+                        }
+                      }
+                    ],
+                    "links": [
+                      {
+                        "target": "greyhound",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Abstract"
+                        }
+                      },
+                      {
+                        "target": "fabulous",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Abstract"
+                        }
+                      },
+                      {
+                        "target": "yosys",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Abstract"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "slides",
+                        "url": "https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_Greyhound.pdf",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Downloads · Slides"
+                        }
+                      },
+                      {
+                        "kind": "video",
+                        "url": "https://peertube6.f-si.org/w/1FpEYtLLRYDpinypSRFsri",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Downloads · Video recording"
+                        }
+                      },
+                      {
+                        "kind": "code",
+                        "url": "https://github.com/mole99/greyhound-ihp",
+                        "evidence": {
+                          "source": "greyhound-fsic",
+                          "locator": "Software · Repository"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fsic-2025-s037",
+                    "kind": "lightning",
+                    "title": {
+                      "zh": "CACE 进展",
+                      "en": "Update on CACE",
+                      "zh-tw": "CACE 進展",
+                      "ja": "CACE の最新動向"
+                    },
+                    "originalTitle": "Update on CACE",
+                    "on": "2025-07-03",
+                    "start": "14:10",
+                    "section": "Analog flow, transistor modelling and circuit simulation",
+                    "status": "listed",
+                    "evidence": {
+                      "source": "fsic-germany-program",
+                      "locator": "FSiC2025 rev. 4310 · 2025-07-03 14:10 · Analog flow, transistor modelling and circuit simulation"
+                    },
+                    "summary": {
+                      "zh": "这场闪电报告介绍 CACE 移交 FOSSi Foundation 的情况以及后续计划。",
+                      "en": "Leo Moser’s lightning talk covers the move of CACE to the FOSSi Foundation and plans for further development.",
+                      "zh-tw": "這場閃電演講介紹 CACE 移交 FOSSi Foundation 的情況與後續規劃。",
+                      "ja": "CACE の FOSSi Foundation への移管と今後の開発計画を紹介するライトニングトーク。"
+                    },
+                    "summaryEvidence": {
+                      "source": "fsic-cace-update",
+                      "locator": "Abstract"
+                    },
+                    "technical": {
+                      "zh": "CACE 可在不同工艺角和工作条件下表征模拟 IP，执行设计规则检查、版图与原理图比对以及仿真。",
+                      "en": "CACE characterizes analog IP under varying conditions and process corners. It supports design rule checks, layout versus schematic comparisons and simulation.",
+                      "zh-tw": "CACE 可在不同製程角與操作條件下分析類比 IP 的特性，執行設計規則檢查、佈局與電路圖比對及模擬。",
+                      "ja": "CACE はプロセスコーナーや動作条件を変えてアナログ IP の特性を評価し、設計規則の確認、レイアウトと回路図の照合、シミュレーションを行う。"
+                    },
+                    "technicalEvidence": {
+                      "source": "fsic-cace-update",
+                      "locator": "Abstract"
+                    },
+                    "credits": [
+                      {
+                        "name": "Leo Moser",
+                        "affiliation": "formerly Efabless",
+                        "role": "speaker",
+                        "actor": "leo-moser",
+                        "evidence": {
+                          "source": "fsic-germany-program",
+                          "locator": "FSiC2025 rev. 4310 · 2025-07-03 14:10 · Analog flow, transistor modelling and circuit simulation"
+                        },
+                        "identityEvidence": {
+                          "source": "fsic-cace-update",
+                          "locator": "Speaker(s)"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "slides",
+                        "url": "https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_CACE.pdf",
+                        "evidence": {
+                          "source": "fsic-cace-update",
+                          "locator": "Downloads · Slides"
+                        }
+                      },
+                      {
+                        "kind": "video",
+                        "url": "https://peertube6.f-si.org/w/fVvZwbhQmc4BBgeNsp7gvG",
+                        "evidence": {
+                          "source": "fsic-cace-update",
+                          "locator": "Downloads · Video recording"
+                        }
+                      },
+                      {
+                        "kind": "code",
+                        "url": "https://github.com/fossi-foundation/cace",
+                        "evidence": {
+                          "source": "fsic-cace-update",
+                          "locator": "Software · Repository"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fsic-2025-s057",
+                    "kind": "talk",
+                    "title": {
+                      "zh": "LibreLane 的未来展望",
+                      "en": "LibreLane: Looking to the future",
+                      "zh-tw": "LibreLane 的未來展望",
+                      "ja": "LibreLane の今後の展望"
+                    },
+                    "originalTitle": "LibreLane: Looking to the future",
+                    "on": "2025-07-04",
+                    "start": "10:30",
+                    "section": "Back-end design tools",
+                    "status": "listed",
+                    "evidence": {
+                      "source": "fsic-germany-program",
+                      "locator": "FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools"
+                    },
+                    "summary": {
+                      "zh": "议程列出 Leo Moser 与 Mohamed Gaber 的联合报告，内容涵盖开发 LibreLane 的动机、当时的功能和后续计划。",
+                      "en": "Leo Moser and Mohamed Gaber outline why they developed LibreLane, its capabilities at the time and their plans.",
+                      "zh-tw": "議程列出 Leo Moser 與 Mohamed Gaber 的聯合報告，內容涵蓋開發 LibreLane 的動機、當時的功能與後續規劃。",
+                      "ja": "Leo Moser と Mohamed Gaber による共同講演。開発の動機、当時の機能、今後の計画を取り上げる。"
+                    },
+                    "summaryEvidence": {
+                      "source": "fsic-librelane-future",
+                      "locator": "Abstract"
+                    },
+                    "technical": {
+                      "zh": "LibreLane 延续 OpenLane 易于安装和配置的思路，将 ASIC 设计流程拆成可以组合和扩展的模块。",
+                      "en": "LibreLane builds on OpenLane’s approach to installation and configuration while letting users combine and extend modules for custom ASIC flows.",
+                      "zh-tw": "LibreLane 延續 OpenLane 易於安裝與設定的設計，將 ASIC 設計流程拆成可組合、擴充的模組。",
+                      "ja": "LibreLane は OpenLane の導入と設定の手軽さを引き継ぎ、モジュールを組み替えて ASIC 設計フローを拡張できるようにする。"
+                    },
+                    "technicalEvidence": {
+                      "source": "fsic-librelane-future",
+                      "locator": "Abstract"
+                    },
+                    "credits": [
+                      {
+                        "name": "Leo Moser",
+                        "role": "speaker",
+                        "actor": "leo-moser",
+                        "evidence": {
+                          "source": "fsic-germany-program",
+                          "locator": "FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools"
+                        },
+                        "identityEvidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Speaker(s)"
+                        }
+                      },
+                      {
+                        "name": "Mohamed Gaber",
+                        "role": "speaker",
+                        "actor": "mohamed-gaber",
+                        "evidence": {
+                          "source": "fsic-germany-program",
+                          "locator": "FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools"
+                        },
+                        "identityEvidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Speaker(s)"
+                        }
+                      }
+                    ],
+                    "links": [
+                      {
+                        "target": "librelane",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Abstract"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "slides",
+                        "url": "https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_LibreLane.pdf",
+                        "evidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Downloads · Slides"
+                        }
+                      },
+                      {
+                        "kind": "video",
+                        "url": "https://peertube6.f-si.org/w/2x2KmmSuANP7eLzWHMAFmd",
+                        "evidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Downloads · Video recording"
+                        }
+                      },
+                      {
+                        "kind": "code",
+                        "url": "https://github.com/librelane/librelane",
+                        "evidence": {
+                          "source": "fsic-librelane-future",
+                          "locator": "Software · Repository"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "on": "2025-07-02",
+                "end": "2025-07-04",
+                "entity": "fsic",
+                "sources": [
+                  "fsic-ihp",
+                  "fsic-germany-program",
+                  "greyhound-fsic",
+                  "fsic-cace-update",
+                  "fsic-librelane-future"
+                ],
+                "location": "place-fsic-2025"
+              }
+            ],
+            "news": [
+              {
+                "id": "fsic-ihp-news",
+                "title": {
+                  "zh": "IHP 回顾三天的开放芯片设计交流",
+                  "en": "IHP looks back on three days of open chip design",
+                  "zh-tw": "IHP 回顧三天的開放晶片設計交流",
+                  "ja": "IHP、オープンなチップ設計をめぐる3日間の交流を振り返る"
+                },
+                "summary": {
+                  "zh": "据 IHP 统计，技术报告、讨论和工作坊合计超过 30 场，内容从电路设计工具延伸到工艺资料。",
+                  "en": "IHP counted more than 30 technical presentations, panels and workshops in total, ranging from circuit design tools to process resources.",
+                  "zh-tw": "據 IHP 統計，技術報告、討論和工作坊合計超過 30 場，內容從電路設計工具延伸到製程資料。",
+                  "ja": "IHPによると、技術発表やパネル討論、ワークショップは合わせて30件を超えた。テーマは回路設計ツールから製造プロセスの資料まで多岐にわたった。"
+                },
+                "source": "fsic-ihp",
+                "events": [
+                  "fsic-2025"
+                ]
+              }
+            ],
+            "tapeouts": [],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "place-fsic-2025",
+                "name": {
+                  "zh": "德国",
+                  "en": "Germany",
+                  "zh-tw": "德國",
+                  "ja": "ドイツ"
+                },
+                "region": "de",
+                "role": "venue",
+                "sources": [
+                  "fsic-ihp"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "yosys": {
+              "zh": "硬件描述可以写成一段说明电路行为的代码。Yosys 教程展示了综合中的一步，运行 `proc` 命令，把过程中的逻辑转换成由多路选择器和寄存器等单元组成的网表。\n\n项目参考文献将 Yosys 的设计与实现追溯到 C. Wolf 在维也纳工业大学的本科论文。文献只给出 2013 年，未标明软件首次发布的日期。",
+              "zh-tw": "硬體描述可以寫成一段說明電路行為的程式碼。Yosys 教學文件展示了合成中的一步，執行 `proc` 命令，將程序中的邏輯轉換成由多工器、暫存器等元件組成的網表。\n\n專案參考文獻將 Yosys 的設計與實作追溯到 C. Wolf 在維也納工業大學的學士論文。文獻僅列出 2013 年，未標明軟體首次釋出的日期。",
+              "en": "Designers can describe how a circuit behaves in code. The Yosys tutorial illustrates one step in logic synthesis. The `proc` command converts procedural logic into a netlist of multiplexers, registers and other cells.\n\nThe project bibliography traces the design and implementation of Yosys to C. Wolf’s bachelor’s thesis at Vienna University of Technology. It dates the thesis to 2013 but does not give the date of the first software release.",
+              "ja": "回路の振る舞いはコードで記述できる。Yosysのチュートリアルでは、論理合成の一工程として、`proc`コマンドで手続き的に記述された論理をマルチプレクサやレジスタなどのセルからなるネットリストに変換する例を示している。\n\nプロジェクトの参考文献には、C. Wolfがウィーン工科大学でYosysの設計と実装について執筆した学士論文が挙げられている。論文の年は2013年と記載されているが、ソフトウェアの初回公開日は示されていない。"
+            },
+            "librelane": {
+              "zh": "Mohamed Gaber 回忆，他和 Kareem Farid、Mohamed Shalan 于 2022 年在 Efabless 开始重写 OpenLane。团队希望保留已有配置文件的用法，同时让流程更容易扩展。\n\nEfabless 关停后，Gaber 加入 FOSSi 基金会并继续维护这套代码。团队以 LibreLane 的名字发布了后续版本。",
+              "zh-tw": "Mohamed Gaber 回憶，他和 Kareem Farid、Mohamed Shalan 於 2022 年在 Efabless 開始重寫 OpenLane。團隊希望保留已有配置檔案的用法，同時讓流程更容易擴充。\n\nEfabless 停止營運後，Gaber 加入 FOSSi 基金會並繼續維護這套程式碼。團隊以 LibreLane 的名字釋出了後續版本。",
+              "en": "Mohamed Gaber recalls starting a rewrite of OpenLane at Efabless in 2022 with Kareem Farid and Mohamed Shalan. They wanted to keep existing configuration files usable while making flows easier to extend.\n\nAfter Efabless closed, Gaber joined the FOSSi Foundation to continue maintaining the code. The team released the successor under the name LibreLane.",
+              "ja": "Mohamed Gaberの回顧によると、2022年にEfablessでKareem Farid、Mohamed ShalanとともにOpenLaneの書き直しに着手した。従来の設定ファイルとの互換性を保ちつつ、フローの拡張を容易にすることが狙いだった。\n\nEfablessの事業停止後、GaberはFOSSi財団に加わってコードの保守を続けた。チームは後継版をLibreLaneの名称で公開した。"
+            },
+            "greyhound": {
+              "zh": "Leo Moser 的设计把 CV32E40X 内核接到 FABulous 生成的嵌入式 FPGA。可编程逻辑可以扩展指令、充当外设，也可以作为有 32 个输入输出端口的独立 FPGA 工作。\n\n设计者分别报告了 2025 年 4 月流片和 12 月收到芯片。收到实物只确认了交付进度。",
+              "zh-tw": "Leo Moser 的設計把 CV32E40X 核心接到 FABulous 生成的嵌入式 FPGA。可程式化邏輯可以擴充指令、充當周邊裝置，也可以作為有 32 個輸入輸出埠的獨立 FPGA 工作。\n\n設計者分別報告了 2025 年 4 月投片和 12 月收到晶片。收到晶片只能確認交付進度。",
+              "en": "Leo Moser connected a CV32E40X core to an embedded FPGA generated by FABulous. The FPGA fabric can extend the instruction set, act as a peripheral or operate independently with 32 I/O pins.\n\nMoser reported tapeout in April 2025 and receipt of the chips in December. Delivery alone tells us nothing about test results.",
+              "ja": "Leo Moserは、FABulousで生成した組み込みFPGAをCV32E40Xコアに接続した。このFPGAは命令セットの拡張や周辺回路の実装に使えるほか、32本の入出力ピンを備えた独立したFPGAとしても動作する。\n\nMoserは2025年4月にテープアウトし、同年12月にチップを受け取ったと報告した。受領の報告だけではテスト結果までは分からない。"
+            },
+            "fabulous": {
+              "zh": "开发者在 fabric.csv 中定义阵列，再生成可编程硬件。使用该阵列的人可以通过 Yosys 和 nextpnr 把自己的电路映射到现有资源上。\n\n框架支持按帧局部重配置，可以在运行中修改特定区域。Greyhound 展示了这种阵列如何连接到处理器。",
+              "zh-tw": "開發者在 fabric.csv 中定義陣列，再生成可程式化硬體。使用該陣列的人可以透過 Yosys 和 nextpnr 把自己的電路映射到現有資源上。\n\n框架支援以訊框為單位進行局部重新配置，可以在執行中修改特定區域。Greyhound 展示了這種陣列如何連線到處理器。",
+              "en": "A developer defines the fabric in fabric.csv and generates the programmable hardware. Users can then map their circuits onto its resources with Yosys and nextpnr.\n\nFrame-based partial reconfiguration lets users update individual regions at runtime. Greyhound illustrates how a fabric can connect to a processor.",
+              "ja": "開発者はfabric.csvに回路の構成を記述し、プログラマブルロジックを生成する。利用者はYosysとnextpnrを使い、自分の回路をそのハードウェア資源に割り当てられる。\n\nフレーム単位の部分再構成に対応しているため、動作中に特定の領域だけを書き換えられる。Greyhoundは、こうしたプログラマブルロジックとプロセッサを接続した例である。"
+            },
+            "fsic": {
+              "zh": "巴黎的 2022 年会议延续了 2019 年的活动。议程从系统架构延伸到版图和验证，同时覆盖模拟与数字电路设计。",
+              "zh-tw": "巴黎的 2022 年會議延續了 2019 年的活動。議程從系統架構延伸到佈局和驗證，同時涵蓋類比與數位電路設計。",
+              "en": "The 2022 Paris conference built on the 2019 edition. Its program ranged from system architecture to layout and verification for both analog and digital designs.",
+              "ja": "2022年にパリで開かれた会議は2019年の会議に続くもので、アナログとデジタルの両分野を対象に、システムアーキテクチャからレイアウト、検証までを取り上げた。"
+            },
+            "leo-moser": {
+              "zh": "LibreLane 的项目配置把 Moser 和 Mohamed Gaber 列为维护者。Moser 的 Greyhound 报告介绍如何把 RISC-V 系统芯片与嵌入式 FPGA 紧密结合。",
+              "zh-tw": "LibreLane 的專案設定將 Moser 和 Mohamed Gaber 列為維護者。Moser 的 Greyhound 報告介紹如何把 RISC-V 系統單晶片與嵌入式 FPGA 緊密結合。",
+              "en": "LibreLane’s package metadata lists Moser and Mohamed Gaber as maintainers. Moser’s Greyhound talk described closely coupling a RISC-V system on chip with an embedded FPGA.",
+              "ja": "LibreLaneのパッケージ情報には、MoserとMohamed Gaberがメンテナーとして記載されている。MoserはGreyhoundの発表で、RISC-VのSoCと組み込みFPGAを密結合する方法を説明した。"
+            },
+            "mohamed-gaber": {
+              "zh": "开罗美国大学开源硬件实验室把 CloudV、Fault 和 DFFRAM 列在 Gaber 的贡献中。FOSSi 基金会的团队介绍记录了他在芯片设计自动化工具方面的后续工作。Ciel 的软件包配置还将他列为作者之一。",
+              "zh-tw": "開羅美國大學開源硬體實驗室把 CloudV、Fault 和 DFFRAM 列在 Gaber 的貢獻中。FOSSi 基金會的團隊介紹記錄了他在晶片設計自動化工具方面的後續工作。Ciel 的軟體套件配置還將他列為作者之一。",
+              "en": "The AUC Open Source Hardware Lab credits Gaber with contributions to CloudV, Fault and DFFRAM. The FOSSi Foundation’s team profile documents his subsequent work on design automation tools. Ciel’s package metadata also lists him among its authors.",
+              "ja": "カイロ・アメリカン大学（AUC）のオープンソースハードウェア研究室は、Gaberが開発に貢献したプロジェクトとしてCloudV、Fault、DFFRAMを挙げている。FOSSi財団のメンバー紹介には、その後の半導体設計自動化ツールの開発実績も記載されている。Cielのパッケージ情報にも開発者の一人として名前がある。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "0a5b3240b6816e7600e58bda0b5452216f2964b32b4fb884019367b8c8360cda"
+        },
+        "review": {
+          "batch": "fsic-2025-program",
+          "base": 0,
+          "versions": {
+            "facts": "3b1d7363d96cd9ea1cb9fe8659d4eccd708a0952642862c2c688c63ad6e1d1cd",
+            "zh": "249f628cfdef315346bb8a2552a59cd7f514d36bff31b9068aacd1da108cce8c",
+            "en": "12fe312a3530aedb4065a1546e00ff72c289473ada49adc93199336a4810d3fd",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "0a5b3240b6816e7600e58bda0b5452216f2964b32b4fb884019367b8c8360cda",
+            "zh-tw": "864661605ed92cd83ead5a52d7e34227d2ac1b9c472501b999a20fff8cb263e0",
+            "ja": "74adb73fb2bbf85960b2d913fd589b40148087f8cdbeb6068c4e10aee0942eac"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2027-01-01T05:30:27.578Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "fsic-ihp",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-germany-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-fsic",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-cace-update",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-librelane-future",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-guide",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-bibliography",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-example",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90b-yosys",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "yosys-072-source",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-history",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-repo",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-followup",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+            },
+            {
+              "id": "openlane-april",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://github.com/efabless"
+            },
+            {
+              "id": "p90a-ll-package",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-ll-flow",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "greyhound-post",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+            },
+            {
+              "id": "fabulous-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fabulous-project",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-fabulous-cli",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "p90a-fabulous-license",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-2022-program",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-paris-2023",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fsic-ljubljana",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "librelane-maintainers",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "fossi-maintainers",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "auc-lab",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ciel-authors",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            }
+          ],
+          "reason": "Delegated four-language review of the event reader, schedule, three FSiC abstracts, credits, resource links and uncertainty. Rechecked the July selection and retained original receipts for unchanged sources. Proof e1ecdfba7fc45169"
+        }
+      }
+    ],
+    "reason": "Publish the reviewed four-language event reader and three FSiC 2025 records with a rechecked July feature."
+  },
+  "id": "57528b9cc9f3870fe85dd20f8623f8fdcb91dacbbddc6335c5d602104c07a164"
+}

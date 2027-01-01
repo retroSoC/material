@@ -8,6 +8,7 @@ import { history, replay } from '../editorial/history';
 import { materialize } from '../editorial/output';
 import { approvedIssues, insightPaths } from '../../site/src/lib/insights';
 import { archiveSchema, languages } from '../../schemas/archive';
+import { programIndex } from '../../site/src/lib/programs';
 import { languageTags } from '../../site/src/lib/i18n';
 import { read, digest, groups } from '../editorial/batch';
 import { openDataset } from '../dataset/reader';
@@ -37,6 +38,7 @@ function expectedOutput(snapshots: typeof signed) {
   ])));
   const paths = [
     ...insightPaths(approvedIssues(data, read('data/insights.yaml'))),
+    ...programIndex(data).paths,
     '',
     'news/',
     'timeline/',

@@ -1,5 +1,5 @@
 import { languages, type Language } from '../../schemas/archive';
-import { groups, legacySnapshot, trilingualSnapshot, localizedFields, revisions, type PublishedSnapshot } from './batch';
+import { detailFacts, groups, legacySnapshot, trilingualSnapshot, localizedFields, revisions, type PublishedSnapshot } from './batch';
 import { type reviewForm } from './history';
 
 function plain(value: string) {
@@ -60,6 +60,8 @@ export function readingCopy(snapshot: PublishedSnapshot, form: Pick<ReturnType<t
       rows.push('', '## ' + row.id, '');
       const facts: Record<string, unknown> = { ...row };
       const copy: [string, Partial<Record<Language, string>>][] = [];
+      if ('details' in row && row.details)
+        facts.details = detailFacts(row.details, (key, value) => copy.push([key, value]));
       for (const field of localizedFields[group]) {
         copy.push([field, facts[field] as Record<Language, string>]);
         delete facts[field];

@@ -1,7 +1,7 @@
 import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
 import {approvedIssues} from '../../site/src/lib/insights';
 import {designDirectory} from '../../site/src/lib/design-records';
-import {answerPacket} from '../../site/src/lib/question-snapshot';
+import {parentAnswers} from './contract';
 import {languages as locales} from '../../schemas/archive';
 import {projectRows} from '../../site/src/lib/project-index';
 import {unpackQuestions} from '../../site/src/lib/question-snapshot';
@@ -192,7 +192,7 @@ export function openDataset(api: string, expected: number) {
       const path=prefix+'answers-'+lang+'.json';
       const originalHash=manifest.files[prefix+'archive.json'].sha256;
       const file=checked(path,manifest.files[path]);
-      if(digest(file)!==digest({schemaVersion,revision,lang,archive:originalHash,...answerPacket(data,lang)}))
+      if(digest(file)!==digest({schemaVersion,revision,lang,archive:originalHash,...parentAnswers(data,lang)}))
         throw Error('Inconsistent answer packet');
     }
   }

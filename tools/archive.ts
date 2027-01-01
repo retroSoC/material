@@ -91,9 +91,53 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
     if(place.region && !/^[a-z]{2}$/.test(place.region)) errors.push(at('geography',i,'region')+': invalid region code');
   });
   const designs=new Map<string,DesignLink>();
+  const detailIds = new Set<string>();
+  const sourceStatus = new Map(data.sources.map(s => [s.id, s.verification]));
+  const entityKinds = new Map(data.entities.map(e => [e.id, e.kind]));
   const slots=new Map<string,string>();
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
+    for (const [j, detail] of (event.details ?? []).entries()) {
+      const path = at('events', i, 'details.' + j);
+      if (legacy || trilingual || ids.has(detail.id) || detailIds.has(detail.id))
+        errors.push(path + ': expected a unique four-language detail ID');
+      detailIds.add(detail.id);
+      if (detail.start && detail.on.length !== 10) errors.push(path + ': a time requires a complete date');
+      if (detail.on.slice(0, event.on.length) < event.on.slice(0, detail.on.length) ||
+          (event.end && detail.on.slice(0, event.end.length) > event.end.slice(0, detail.on.length)))
+        errors.push(path + ': date outside parent event');
+      const cite = ({source}: typeof detail.evidence) => {
+        if (!event.sources.includes(source) || sourceStatus.get(source) !== 'checked')
+          errors.push(path + ': expected checked event evidence ' + source);
+      };
+      cite(detail.evidence);
+      for (const field of ['summary', 'technical'] as const) {
+        const proof = detail[(field + 'Evidence') as 'summaryEvidence' | 'technicalEvidence'];
+        if (!!detail[field] !== !!proof) errors.push(path + ': missing or orphaned ' + field + ' evidence');
+        if (proof) cite(proof);
+      }
+      if (!detail.summary && !detail.limitations)
+        errors.push(path + ': explain missing content');
+      const actors = new Set<string>();
+      for (const credit of detail.credits ?? []) {
+        cite(credit.evidence);
+        if (!!credit.actor !== !!credit.identityEvidence) errors.push(path + ': identity needs separate evidence');
+        if (credit.identityEvidence) cite(credit.identityEvidence);
+        if (!credit.actor) continue;
+        const key = credit.actor + '/' + credit.role;
+        if (actors.has(key) || !['person', 'organization'].includes(entityKinds.get(credit.actor) ?? ''))
+          errors.push(path + ': duplicate or unknown credited actor ' + credit.actor);
+        actors.add(key);
+      }
+      const links = new Set<string>();
+      for (const link of detail.links ?? []) {
+        cite(link.evidence);
+        const key = link.relation + '/' + link.target;
+        if (links.has(key) || !entityKinds.has(link.target)) errors.push(path + ': duplicate or unknown link ' + key);
+        links.add(key);
+      }
+      for (const resource of detail.resources ?? []) cite(resource.evidence);
+    }
     const edges = new Set<string>();
     const claims=new Set<string>();
     for(const [j,link] of (event.designLinks??[]).entries()){
@@ -262,6 +306,7 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
       errors.push(`${path}: only submitted sample runs contribute to submission counts`);
     }
   });
+  for (const id of detailIds) if (designs.has(id)) errors.push(id + ': detail collides with a design ID');
   if (errors.length) throw new Error(errors.join('\n'));
   return data;
 }

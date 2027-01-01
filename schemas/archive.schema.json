@@ -397,6 +397,13 @@
               "$ref": "#/$defs/__schema9"
             }
           },
+          "details": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema10"
+            }
+          },
           "on": {
             "$ref": "#/$defs/__schema3"
           },
@@ -419,7 +426,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema10"
+              "$ref": "#/$defs/__schema12"
             }
           },
           "placeReview": {
@@ -495,7 +502,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema11"
+              "$ref": "#/$defs/__schema13"
             }
           }
         },
@@ -572,7 +579,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema12"
+              "$ref": "#/$defs/__schema14"
             }
           },
           "sources": {
@@ -856,6 +863,209 @@
     "__schema10": {
       "type": "object",
       "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "talk",
+            "lightning",
+            "keynote",
+            "panel",
+            "tutorial",
+            "workshop",
+            "opening",
+            "discussion",
+            "closing",
+            "design",
+            "entry",
+            "release",
+            "lesson",
+            "publication"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "originalTitle": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "on": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "section": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "tentative",
+            "listed",
+            "confirmed",
+            "cancelled",
+            "absent"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "summary": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "summaryEvidence": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "technical": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "technicalEvidence": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "limitations": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "affiliation": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "speaker",
+                  "moderator",
+                  "author",
+                  "designer",
+                  "teacher",
+                  "organizer"
+                ]
+              },
+              "actor": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "evidence": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "identityEvidence": {
+                "$ref": "#/$defs/__schema11"
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "about",
+                  "uses",
+                  "implements",
+                  "hosted-by",
+                  "affiliated-with"
+                ]
+              },
+              "evidence": {
+                "$ref": "#/$defs/__schema11"
+              }
+            },
+            "required": [
+              "target",
+              "relation",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "slides",
+                  "video",
+                  "paper",
+                  "code",
+                  "documentation"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "evidence": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "checkedOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              }
+            },
+            "required": [
+              "kind",
+              "url",
+              "evidence"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "originalTitle",
+        "on",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "locator": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "source",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
         "place": {
           "$ref": "#/$defs/__schema0"
         },
@@ -883,7 +1093,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema11": {
+    "__schema13": {
       "type": "object",
       "properties": {
         "event": {
@@ -916,7 +1126,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema12": {
+    "__schema14": {
       "type": "object",
       "properties": {
         "stage": {

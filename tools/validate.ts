@@ -3,8 +3,10 @@ import { profilesFor } from '../site/src/lib/profiles';
 import { profileCopy } from './editorial/batch';
 import { schemaText } from '../schemas/archive';
 import { loadArchive, readWiki, reviewKey } from './archive';
+import { auditPrograms, readPrograms } from './events/audit';
 
 const data = loadArchive();
+auditPrograms(data, readPrograms());
 profilesFor(data, profileCopy('.'), true);
 const articles = readWiki(data);
 if (readFileSync('schemas/archive.schema.json', 'utf8').replaceAll('\r\n', '\n') !== schemaText()) {

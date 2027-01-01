@@ -1,7 +1,7 @@
 import {firstNewsIndex,reportIndex} from '../../site/src/lib/report-index';
 import type {Issue} from '../../site/src/lib/insights';
 import {designDirectory} from '../../site/src/lib/design-records';
-import {answerPacket} from '../../site/src/lib/question-snapshot';
+import {parentAnswers} from './contract';
 import {projectRows} from '../../site/src/lib/project-index';
 import {packQuestions} from '../../site/src/lib/question-snapshot';
 import { eventRegions, locationRows, placeIndex } from '../../site/src/lib/places';
@@ -85,7 +85,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
     const parsed=JSON.parse(archive);
     for(const lang of locales){
       const path=prefix+'answers-'+lang+'.json';
-      files[path]=save(path,{lang,archive:files[snapshot].sha256,...answerPacket(parsed,lang)});
+      files[path]=save(path,{lang,archive:files[snapshot].sha256,...parentAnswers(parsed,lang)});
     }
   }
   if(revision>=102){

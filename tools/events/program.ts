@@ -74,7 +74,7 @@ function classify(section: string, body: string): Item['kind'] {
   if (/^conclusions/i.test(body)) return 'closing';
   if (/^(?:final |open |technical )?discussions?/i.test(body)) return 'discussion';
   if (/welcome/i.test(body)) return 'opening';
-  if (/^tutorial/i.test(section) || /hands-on/i.test(body)) return 'tutorial';
+  if (/^tutorial/i.test(section) || /hands-on|\(tutorial\)/i.test(body)) return 'tutorial';
   return 'talk';
 }
 
@@ -123,7 +123,7 @@ export function parseAgenda(lines: Line[], year: number) {
     if (at<0) throw Error('Missing title ' + title);
     let credit = body.slice(0,at).replace(/,\s*$/,'').trim();
     if (credit==='Welcome from the (LIP6)') credit='LIP6';
-    if (year===2019) credit += body.slice(at+title.length);
+    if (year===2019) credit += body.slice(at+title.length).replace(/,\s*\(Tutorial\)$/i,'');
     const moderator = body.split('Moderator: ')[1];
     const href = link && title===link[0] && !link[1].includes('redlink=1') ? new URL(link[1],'https://wiki.f-si.org').href : undefined;
     items.push(slot.parse({on,time,kind,title,...(section?{section}:{}),...(credit?{credit}:{}),

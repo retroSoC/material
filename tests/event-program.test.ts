@@ -75,6 +75,21 @@ describe('program evidence', () => {
     expect(()=>extract(html.replace('Final program','Missing'),2025)).toThrow(/boundaries/);
   });
 
+  it('reads the trailing tutorial marker separately from the 2019 byline', () => {
+    const html = '<script>var x={"wgRevisionId":3109}</script><div class="mw-parser-output">' +
+      '<h2>Conference program</h2><h3>March 16, Saturday</h3><h4>Back-end design</h4>' +
+      '<ul><li>13:30-14:30, Jean-Paul Chaput, <a href="/index.php?title=Demo">Demo</a>, ' +
+      '<a href="https://example.com">LIP6</a>, (Tutorial)</li></ul><h2>Practical information</h2></div>';
+    expect(extract(html,2019).items[0]).toMatchObject({title:'Demo',kind:'tutorial',credit:'Jean-Paul Chaput, LIP6'});
+    expect(editions[0].items.find(s=>s.id==='fsic-2019-s054')?.kind).toBe('tutorial');
+  });
+
+  it('rejects unrecognized detail IDs even if the series prefix is misspelled', () => {
+    const data = structuredClone(pilot.data);
+    data.events[0].details![0].id = 'fsci-2025-s014';
+    expect(()=>auditPrograms(data,editions)).toThrow(/Unmatched FSiC details: fsci-2025-s014/);
+  });
+
   it('rejects schedule drift and a detail in the wrong edition', () => {
     const data=structuredClone(pilot.data);
     data.events[0].details![0].start='13:40';

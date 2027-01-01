@@ -29,8 +29,9 @@ export function readSessions(editions: Program[]) {
 
 // Only join explicitly curated IDs. A matching title, URL or time is not proof.
 export function auditPrograms(data: Pick<Archive,'events'>, editions: Program[], nested = readSessions(editions)) {
+  const parents = new Set(editions.map(edition => 'fsic-' + edition.year));
   const remaining = new Set(data.events.flatMap(event =>
-    event.details?.filter(d => d.id.startsWith('fsic-')).map(d => d.id) ?? []));
+    event.details?.filter(d => parents.has(event.id) || d.id.startsWith('fsic-')).map(d => d.id) ?? []));
   const reports = editions.map(edition => {
     const event = data.events.find(e => e.id === 'fsic-' + edition.year);
     const details = new Map(event?.details?.map(entry => [entry.id,entry]));

@@ -283,15 +283,25 @@ export function replay(
 }
 export type Edition = ReturnType<typeof replay>;
 
-export function history(root: string) {
+function readEntries(root: string, through?: number) {
   const directory = join(root, 'editorial/history');
-  if (!existsSync(directory)) return [];
-  return readdirSync(directory)
-    .sort()
-    .map((file, i) => {
-      if (file !== historyFile(i + 1)) throw new Error('Missing or unexpected history file: ' + file);
-      return entry.parse(JSON.parse(read(join(directory, file))));
-    });
+  const files = existsSync(directory) ? readdirSync(directory).sort() : [];
+  for (const [i,file] of files.entries()) {
+    if (file !== historyFile(i + 1)) throw new Error('Missing or unexpected history file: ' + file);
+  }
+  if (through !== undefined && (!Number.isSafeInteger(through) || through < 1 || through > files.length))
+    throw new Error('Unavailable historical revision');
+  return files.slice(0,through).map(file=>entry.parse(JSON.parse(read(join(directory,file)))));
+}
+
+// Live reads always parse every entry. Historical comparisons only need
+// the contiguous prefix up to their pinned revision, including all receipts.
+export function history(root: string) {
+  return readEntries(root);
+}
+
+export function historicalEdition(root: string, through: number) {
+  return replay(readEntries(root,through));
 }
 export const historyFile = (sequence: number) => String(sequence).padStart(6, '0') + '.json';
 

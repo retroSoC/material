@@ -80,12 +80,13 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
     const path=prefix+'news-index.json';
     files[path]=save(path,{...reportIndex(data),issues});
   }
+  const subjectsData=subjectRows(data,revision,profilesFor(data,profiles).byEntity);
   if(revision>=109){
     files[prefix+'designs.json']=save(prefix+'designs.json',designDirectory(data));
     const parsed=JSON.parse(archive);
     for(const lang of locales){
       const path=prefix+'answers-'+lang+'.json';
-      files[path]=save(path,{lang,archive:files[snapshot].sha256,...parentAnswers(parsed,lang)});
+      files[path]=save(path,{lang,archive:files[snapshot].sha256,...parentAnswers(parsed,lang,subjectsData)});
     }
   }
   if(revision>=102){
@@ -98,7 +99,7 @@ export function writeDataset(api: string, state: Replay, log: Entry[], base: str
   const configs = prefix+'kits.json';
   files[configs] = save(configs,{kits:configurationRows(edition,profiles)});
   const subjects=prefix+'subjects.json';
-  files[subjects]=save(subjects,{subjects:subjectRows(data,revision,profilesFor(data,profiles).byEntity)});
+  files[subjects]=save(subjects,{subjects:subjectsData});
   for (const group of groups) {
     for (const row of data[group]) {
       const key = keyOf(group, row.id);

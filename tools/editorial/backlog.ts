@@ -3,11 +3,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadPlan, planSchema } from './plan';
 import { history, replay } from './history';
-import { inventory } from '../release/audit';
+import { historicalScope, inventory } from '../release/audit';
 
 export { loadPlan };
 
-export function backlog(input: ReturnType<typeof loadPlan>, report: ReturnType<typeof inventory>) {
+export function backlog(input: ReturnType<typeof loadPlan>, report: ReturnType<typeof historicalScope>) {
   const plan = planSchema.parse(input);
   assert.equal(report.source.commit, plan.source, 'Migration base changed');
   const launch = new Set(plan.launch);

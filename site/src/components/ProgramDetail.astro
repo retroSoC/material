@@ -10,7 +10,9 @@ import '../styles/program.css';
 const {lang,id}=Astro.props as {lang:Language;id:string};
 const {event,detail:d}=program.items.get(id)!;
 const series=program.entities.get(event.entity)!;
-const proofs=[d.evidence,d.summaryEvidence,d.technicalEvidence,
+const slot=d.partOf?program.items.get(d.partOf)?.detail:undefined;
+const nested=program.children.get(id);
+const proofs=[d.evidence,d.summaryEvidence,d.technicalEvidence,...(d.relatedEvents??[]).map(r=>r.evidence),
   ...(d.credits??[]).flatMap(c=>[c.evidence,c.identityEvidence]),
   ...(d.links??[]).map(l=>l.evidence),...(d.resources??[]).map(r=>r.evidence)]
   .filter((v):v is EventDetail['evidence']=>!!v);
@@ -44,6 +46,14 @@ const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
       {d.summary && <p class="program-abstract">{d.summary[lang]}&nbsp;<a class="cite" href={'#ref-'+d.summaryEvidence!.source}>{marker(d.summaryEvidence!)}</a></p>}
       {d.technical && <section><h2>{labels.technical[lang]}</h2><p>{d.technical[lang]}&nbsp;<a class="cite" href={'#ref-'+d.technicalEvidence!.source}>{marker(d.technicalEvidence!)}</a></p></section>}
       {(d.limitations || d.status==='listed') && <p class="program-note">{d.limitations?.[lang]??labels.notes[lang]}</p>}
+      {nested && <section><h2>{labels.inside[lang]}</h2>
+        {nested.map(({detail:child})=><a class="program-out" href={href(lang,'details/'+child.id)}>
+          <span>{child.start} · {child.title[lang]}</span><Icon name="arrow" size={16}/></a>)}
+      </section>}
+      {d.relatedEvents && <section><h2>{labels.context[lang]}</h2>{d.relatedEvents.map(link=>{
+        const other=program.events.get(link.event)!;
+        return <a class="program-out" href={href(lang,'events/'+link.event)}>{other.on} · {other.title[lang]} ↗</a>;
+      })}</section>}
       <section class="program-evidence"><h2>{labels.evidence[lang]}</h2>
         <ol>{refs.map((key,i)=>{
           const source=program.sources.get(key)!;
@@ -62,15 +72,20 @@ const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
         <span class="program-meta">{labels.edition[lang]}</span>
         <a href={crumb}>{event.title[lang]} <Icon name="arrow" size={17}/></a>
         {d.section && <p>{d.section}</p>}
+        {slot && <a href={href(lang,'details/'+slot.id)}>{slot.title[lang]} ↗</a>}
       </section>
       <section><h2>{labels.resources[lang]}</h2>
         {d.resources?.length ? d.resources.map(r=>
-          <a class="program-out" href={r.url}><span>{materials[r.kind][lang]} <small>{new URL(r.url).hostname}</small></span><Icon name="external" size={17}/></a>
+          <div><a class="program-out" href={r.url}><span>{materials[r.kind][lang]} {marker(r.evidence)}
+            {r.recording && ' · '+Math.floor(r.recording.durationSeconds/60)+':'+String(r.recording.durationSeconds%60).padStart(2,'0')}
+            <small>{new URL(r.url).hostname}</small>
+            <small>{labels[r.availability??'listedOnly'][lang]} {r.checkedOn}</small></span><Icon name="external" size={17}/></a>
+            {r.recording && <small class="program-recording"><a href={r.recording.url}>{labels.catalogue[lang]} ↗</a> · {labels.noPlayback[lang]}</small>}</div>
         ) : <p>{labels.gap[lang]}</p>}
       </section>
       {!!d.links?.length && <section><h2>{labels.detail[lang]}</h2>
         {d.links.map(l=><a class="program-out" href={href(lang,'wiki/'+l.target)}>
-          <span>{program.entities.get(l.target)!.name[lang]} <small>{relations[l.relation][lang]} {marker(l.evidence)}</small></span>
+          <span>{program.entities.get(l.target)!.name[lang]} <small>{l.subject && program.entities.get(l.subject)!.name[lang]+' · '}{relations[l.relation][lang]} {marker(l.evidence)}</small></span>
           <Icon name="arrow" size={16}/></a>)}
       </section>}
     </aside>

@@ -295,7 +295,11 @@ export function answer(db: Library, index: Index, question: string, lang: Langua
     const matches = db.data.entities.filter((e) => [e.id, ...Object.values(e.name), ...localizedAliases(e.aliases,true)]
       .some((term) => normalize(term).replace(/\s/g, '') === name));
     const exact = matches.find((e) => normalize(e.id).replace(/\s/g, '') === name);
-    const entity = exact ?? (matches.length === 1 ? matches[0] : undefined);
+    // A generic topic page is not a concrete example of that category.
+    // Keep exact ID lookup intact and never choose between multiple examples.
+    const examples = ja && japaneseExampleTerms.has(name)
+      ? matches.filter(e=>!['fsic-pdk','fsic-iso','fsic-tapeout'].includes(e.id)) : matches;
+    const entity = exact ?? (examples.length === 1 ? examples[0] : undefined);
     if (!entity) return unsure();
     const entry = claim(entity.id, entity.name[lang] + ' · ' + entity.intro[lang]);
     // A category used to locate an example is not a synonym for the project.

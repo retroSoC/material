@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { loadArchive } from '../tools/archive';
 import { profileCopy } from '../tools/editorial/batch';
-import { replay, history } from '../tools/editorial/history';
+import { historicalEdition } from '../tools/editorial/history';
 import { profilesFor } from '../site/src/lib/profiles';
 import { matches } from '../site/src/lib/browse';
 import { tapeoutIndex, tapeoutSummary } from '../tools/tapeouts';
@@ -39,7 +39,9 @@ it('keeps exact process names and removes unavailable evidence in a partial rele
 });
 
 it('extends the signed baseline without deriving deliveries or rewriting metrics',()=>{
-  const before=replay(history('.').slice(0,72)).data;
+  const baseline=historicalEdition('.',72);
+  expect(baseline.last?.sequence).toBe(72);
+  const before=baseline.data;
   const projects=(d:typeof before)=>d.entities.filter(p=>p.kind==='project' && p.disclosure?.layers.length);
   expect(projects(data).length-projects(before).length).toBeGreaterThanOrEqual(8);
   const stages=(d:typeof before)=>d.tapeouts.filter(t=>t.progress?.length);

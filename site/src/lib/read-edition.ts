@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {unpackQuestions} from './question-snapshot';
-import { readSubjects,type SubjectRows } from './subject-file';
+import { readSubjects,subjectRows,type SubjectRows } from './subject-file';
+import { firstTableEdition,readAnswerTable } from './answer-table';
+import { roleKeys } from './functions';
 import { readKits, type Kit } from './kits';
 import type { Delta } from './trace';
 import type { Snapshot } from './knowledge/library';
@@ -47,12 +49,15 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   const manifest=await get(prefix+'manifest.json',pin);
   if (datasetLanguages(manifest) !== languages) throw Error('Mixed edition language formats');
   const file=(path:string)=>get(path,manifest.files[path]);
+  const compact=!!locale && revision>=firstTableEdition;
+  let roleRows:unknown;
   async function snapshot(){
     if(locale){
       const packet=await file(prefix+'answers-'+locale+'.json');
       if(packet.lang!==locale || !packet.archive || packet.archive!==manifest.files[prefix+'archive.json']?.sha256)
         throw Error('Mixed answer packet');
-      const snapshot=unpackQuestions(packet);
+      const snapshot=compact ? readAnswerTable(packet) : unpackQuestions(packet);
+      if(compact) roleRows=packet.roles;
       if(snapshot.revision!==revision)throw Error('Mixed answer revision');
       return snapshot;
     }
@@ -70,7 +75,7 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   const withSubjects=Object.hasOwn(manifest.files,subjectPath);
   const [data,delta,raw,rows]:[Snapshot,Delta|undefined,unknown,unknown]=await Promise.all([
     snapshot(), revision>1?file('changes/'+(revision-1)+'-'+revision+'.json'):undefined,
-    advertised?file(kitsPath):undefined,withSubjects?file(subjectPath):undefined,
+    advertised?file(kitsPath):undefined,withSubjects&&!compact?file(subjectPath):undefined,
   ]);
   // Validate all localized fields, including nested roles and evidence notes.
   // Require exactly the language set advertised by the approved manifest.
@@ -96,8 +101,22 @@ export async function readEdition(revision:number,signal:AbortSignal,cached?:Ver
   if (data.updatedAt!==manifest.updatedAt || groups.some(g=>data[g].length!==manifest.counts[g]) ||
       data.sources.some(s=>s.verification!=='checked' || !s.url.startsWith('https://')) ||
       (revision>1 && delta?.from!==revision-1)) throw Error('Invalid edition');
+  let verifiedSubjects=rows;
+  if(compact) {
+    // Recompute the redundant joins, then verify the exact signed subject
+    // file (including order and roles) just as for the standalone download.
+    const pairs=z.array(z.tuple([z.string(),z.array(z.enum(roleKeys)).min(1)])).parse(roleRows);
+    const roles=new Map(pairs);
+    const proof=manifest.files[subjectPath];
+    if(!withSubjects || roles.size!==pairs.length || !proof)throw Error('Invalid role index');
+    const subjects=subjectRows(data,revision,roles);
+    if(subjects.filter(s=>s.roles.length).length!==roles.size)throw Error('Unknown role subject');
+    verifiedSubjects={schemaVersion:1,revision,subjects};
+    const bytes=new TextEncoder().encode(JSON.stringify(verifiedSubjects)+'\n');
+    if(bytes.length!==proof.bytes || await digest(bytes.buffer)!==proof.sha256)throw Error('Inconsistent subject index');
+  }
   const final = await root();
   if(final.manifest.sha256!==pin.sha256 || final.manifest.bytes!==pin.bytes ||
      final.languages!==languages || signal.aborted) throw Error('Edition changed');
-  return {answerLanguage:locale,data,delta,kits,subjects:withSubjects?readSubjects(data,revision,rows):undefined,manifest:pin,languages};
+  return {answerLanguage:locale,data,delta,kits,subjects:withSubjects?readSubjects(data,revision,verifiedSubjects):undefined,manifest:pin,languages};
 }

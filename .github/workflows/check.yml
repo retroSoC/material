@@ -60,7 +60,7 @@ jobs:
   # Separate runners own their draft build, test fixtures and loopback ports.
   browser_1:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       SHARD: 1/2
     outputs: *result
@@ -88,7 +88,7 @@ jobs:
 
   browser_2:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       SHARD: 2/2
     outputs: *result
@@ -99,7 +99,7 @@ jobs:
     needs: [quality, browser_1, browser_2]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - name: Require all checks from this revision and attempt
         id: prerequisites

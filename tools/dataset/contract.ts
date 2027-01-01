@@ -1,5 +1,7 @@
 import { bilingualContent, trilingualContent, sourceIds } from '../../site/src/lib/record-keys';
 import { answerPacket } from '../../site/src/lib/question-snapshot';
+import { answerTable, firstTableEdition } from '../../site/src/lib/answer-table';
+import type { SubjectRows } from '../../site/src/lib/subject-file';
 import { z } from 'zod';
 import { archiveSchema, type Archive } from '../../schemas/archive';
 import { digest, groups, slug, snapshotSchema, trilingualSnapshotSchema, legacySnapshotSchema } from '../editorial/batch';
@@ -9,9 +11,14 @@ export const schemaVersion = 1;
 
 // The complete edition retains every detail. The existing question client
 // only consumes parent events and should not download four copies of each talk.
-export function parentAnswers(...[snapshot, lang]: Parameters<typeof answerPacket>) {
+export function parentAnswers(snapshot:Parameters<typeof answerPacket>[0],lang:Parameters<typeof answerPacket>[1],subjects?:SubjectRows) {
   const events = snapshot.events.map(({details: _details, ...event}) => event);
-  return answerPacket({...snapshot, events}, lang);
+  const compact=snapshot.revision>=firstTableEdition;
+  const packet=answerPacket({...snapshot, events}, lang, compact);
+  if(!compact) return packet;
+  if(!subjects) throw Error('Missing approved roles for the answer table');
+  const roles=subjects.filter(s=>s.roles.length).map(s=>[s.id,s.roles]);
+  return {...answerTable(packet,snapshot),roles};
 }
 export const groupSchema = archiveSchema.keyof();
 export type Group = keyof Archive;
@@ -34,6 +41,10 @@ function references(row: Row) {
     for (const id of sourceIds(row)) refs.push(keyOf('sources', id));
   if ('entity' in row) {
     for (const id of [row.entity, ...(row.related ?? [])]) refs.push(keyOf('entities', id));
+    for (const link of [...row.programContext??[],...(row.details??[]).flatMap(d=>d.relatedEvents??[])]) {
+      const ref=keyOf('events',link.event);
+      if(!refs.includes(ref))refs.push(ref);
+    }
     for (const detail of row.details ?? []) {
       const ids = [...(detail.links ?? []).map(link => link.target),
         ...(detail.credits ?? []).flatMap(credit => credit.actor ? [credit.actor] : [])];

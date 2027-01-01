@@ -2,18 +2,27 @@
 import type {Language} from '../../../schemas/archive';
 import {program} from '../lib/program-catalog';
 import {anchor,nameKey} from '../lib/programs';
-import {labels,kinds,countText} from '../lib/program-labels';
+import {labels,kinds,statuses,countText} from '../lib/program-labels';
 import {formatDate,href} from '../lib/i18n';
 import {published} from '../lib/edition';
 import Icon from './Icon';
 import '../styles/program.css';
 const {lang,id}=Astro.props as {lang:Language;id:string};
 const agenda=program.byEvent.get(id);
+const context=[...program.context.get(id)??[]].map(k=>program.events.get(k)!);
 const rows=agenda??program.related.get(id)??[];
 const groups=Map.groupBy(rows,({detail:d})=>agenda?d.on:d.on.slice(0,4));
 const entity=program.entities.get(id);
+const series=[...program.byEvent.values()].map(list=>list[0].event).filter(e=>e.entity===id)
+  .sort((a,b)=>b.on.localeCompare(a.on));
 const names=entity?[...new Set(Object.values(entity.name).map(nameKey))].filter(k=>program.names.has(k)):[];
 ---
+{series.length>0 && <nav class="program-years" aria-label={labels.edition[lang]}>
+  {series.map(e=><a href={href(lang,'events/'+e.id)+'#program'}>{e.on.slice(0,4)} <span>{program.byEvent.get(e.id)!.length}</span></a>)}
+</nav>}
+{context.length>0 && <section class="program-links"><h2>{labels.context[lang]}</h2>
+  {context.map(e=><a class="program-out" href={href(lang,'events/'+e.id)}>{e.on} · {e.title[lang]} ↗</a>)}
+</section>}
 {names.map(k=><a class="program-more" href={href(lang,'names/'+k)}>{labels.names[lang]} · {program.names.get(k)!.name} ↗</a>)}
 {rows.length>0 && <section class="program-links" data-pagefind-ignore id="program">
   <header><h2>{agenda?labels.agenda[lang]:labels.records[lang]}</h2>
@@ -22,13 +31,13 @@ const names=entity?[...new Set(Object.values(entity.name).map(nameKey))].filter(
   <div class="program-meta">{countText(rows.length,lang)}{!published && ' · '+labels.draft[lang]}</div>
   {[...groups].sort(([a],[b])=>agenda?a.localeCompare(b):b.localeCompare(a)).map(([date,items])=>
     <div class="program-group">
-      <h3>{formatDate(date,lang)}</h3>
+      <h3>{series.length && !agenda?<a href={href(lang,'events/'+items[0].event.id)+'#program'}>{formatDate(date,lang)} ↗</a>:formatDate(date,lang)}</h3>
       {items.map(({detail:d,event},i)=>
         <>
           {agenda && d.section && d.section!==items[i-1]?.detail.section && <h4>{d.section}</h4>}
           <a id={anchor(d.id)} class="program-link" href={href(lang,'details/'+d.id)}>
             <time datetime={d.on}>{agenda?d.start??'—':d.on}</time>
-            <span><small>{!agenda && program.entities.get(event.entity)!.name[lang]+' · '}{kinds[d.kind][lang]}</small>
+            <span><small>{!agenda && program.entities.get(event.entity)!.name[lang]+' · '}{kinds[d.kind][lang]} · {statuses[d.status][lang]}</small>
               <strong>{d.title[lang]}</strong>
               {d.credits?.length && <span>{d.credits.map(c=>c.name).join(' · ')}</span>}
             </span>

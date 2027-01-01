@@ -51,11 +51,12 @@ export function unpackQuestions(raw:unknown):Snapshot {
 // For an interactive answer keep cross-language entity aliases and event
 // search text. Display-only fields travel in the requested language only.
 // This projection is never returned by the archive reader or the MCP service.
-export function answerPacket(data:Snapshot,lang:import('../../../schemas/archive').Language){
+export function answerPacket(data:Snapshot,lang:import('../../../schemas/archive').Language,orderedWiki=false){
   const single=(value:Record<string,string>)=>({[lang]:value[lang]});
   const projected={
     ...data,
-    wiki:Object.fromEntries(Object.entries(data.wiki).map(([k,v])=>[k,single(v)])),
+    wiki:orderedWiki?data.entities.map(e=>single(data.wiki[e.id])):
+      Object.fromEntries(Object.entries(data.wiki).map(([k,v])=>[k,single(v)])),
     sources:data.sources.map(s=>({...s,name:single(s.name)})),
     geography:data.geography.map(g=>({...g,name:single(g.name)})),
     news:data.news.map(n=>({...n,title:single(n.title),summary:single(n.summary)})),

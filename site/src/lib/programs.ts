@@ -15,6 +15,15 @@ export function programIndex(data:Archive) {
   const items = new Map<string,Session>();
   const byEvent = new Map<string,Session[]>();
   const related = new Map<string,Session[]>();
+  const children = new Map<string,Session[]>();
+  const events = new Map(data.events.map(event=>[event.id,event]));
+  const context = new Map<string,Set<string>>();
+  for(const event of data.events)for(const link of event.programContext??[]) {
+    for(const [from,to] of [[event.id,link.event],[link.event,event.id]]) {
+      const set=context.get(from)??new Set<string>();
+      set.add(to); context.set(from,set);
+    }
+  }
   const entities = new Map(data.entities.map(row=>[row.id,row]));
   const sources = new Map(data.sources.map(row=>[row.id,row]));
   const names = new Map<string,Identity>();
@@ -31,6 +40,8 @@ export function programIndex(data:Archive) {
     if (items.has(detail.id)) throw Error('Duplicate detail '+detail.id);
     items.set(detail.id,item);
     add(byEvent,event.id,item);
+    if(detail.partOf)add(children,detail.partOf,item);
+    for(const link of detail.relatedEvents??[])add(related,link.event,item);
     const targets = new Set([event.entity,...(detail.links??[]).map(link=>link.target)]);
     for (const credit of detail.credits??[]) {
       const key=nameKey(credit.name);
@@ -56,7 +67,7 @@ export function programIndex(data:Archive) {
   const paths = [...items.keys()].map(id=>'details/'+id+'/');
   for (const key of names.keys()) paths.push('names/'+key+'/');
   if (items.size) paths.push('program/');
-  return {items,byEvent,related,names,entities,sources,paths};
+  return {items,byEvent,related,names,entities,sources,paths,events,context,children};
 }
 export type ProgramIndex = ReturnType<typeof programIndex>;
 

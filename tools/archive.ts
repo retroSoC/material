@@ -97,13 +97,30 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
   const slots=new Map<string,string>();
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
+    const programStart=event.programStart??event.on;
+    if (event.programStart && (event.on.length!==10 || programStart>=event.on ||
+        !event.details?.some(d=>d.on===programStart && d.kind==='workshop')))
+      errors.push(event.id+': invalid pre-conference workshop date');
+    function checkContext(rows: NonNullable<typeof event.programContext>) {
+      checkRefs(at('events',i,'programContext'),'events',rows.map(r=>r.event));
+      for (const row of rows) {
+        const other=data.events.find(e=>e.id===row.event);
+        if (row.event===event.id || !other?.sources.includes(row.evidence.source) ||
+            !event.sources.includes(row.evidence.source) || sourceStatus.get(row.evidence.source)!=='checked')
+          errors.push(event.id+': related event needs shared evidence');
+      }
+    }
+    checkContext(event.programContext??[]);
     for (const [j, detail] of (event.details ?? []).entries()) {
       const path = at('events', i, 'details.' + j);
       if (legacy || trilingual || ids.has(detail.id) || detailIds.has(detail.id))
         errors.push(path + ': expected a unique four-language detail ID');
       detailIds.add(detail.id);
       if (detail.start && detail.on.length !== 10) errors.push(path + ': a time requires a complete date');
-      if (detail.on.slice(0, event.on.length) < event.on.slice(0, detail.on.length) ||
+      checkContext(detail.relatedEvents??[]);
+      if(detail.partOf && !event.details?.some(d=>d.id===detail.partOf && d.on===detail.on && !d.partOf && d.kind==='workshop'))
+        errors.push(path+': invalid parent session');
+      if (detail.on.slice(0, programStart.length) < programStart.slice(0, detail.on.length) ||
           (event.end && detail.on.slice(0, event.end.length) > event.end.slice(0, detail.on.length)))
         errors.push(path + ': date outside parent event');
       const cite = ({source}: typeof detail.evidence) => {
@@ -132,11 +149,21 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
       const links = new Set<string>();
       for (const link of detail.links ?? []) {
         cite(link.evidence);
+        if ((link.relation==='integrates')!==!!link.subject ||
+            (link.subject && (link.subject===link.target || !detail.links?.some(e=>e.relation==='about' && e.target===link.subject))))
+          errors.push(path+': invalid component subject');
         const key = link.relation + '/' + link.target;
         if (links.has(key) || !entityKinds.has(link.target)) errors.push(path + ': duplicate or unknown link ' + key);
         links.add(key);
       }
-      for (const resource of detail.resources ?? []) cite(resource.evidence);
+      for (const resource of detail.resources ?? []) {
+        cite(resource.evidence);
+        if ((resource.availability || resource.recording) && !resource.checkedOn)
+          errors.push(path+': resource check needs a date');
+        if (resource.recording && (resource.kind!=='video' ||
+            !resource.recording.url.endsWith('/api/v1/videos/'+new URL(resource.url).pathname.split('/').at(-1))))
+          errors.push(path+': recording metadata must identify this video');
+      }
     }
     const edges = new Set<string>();
     const claims=new Set<string>();

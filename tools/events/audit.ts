@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { firstTableEdition } from '../../site/src/lib/answer-table';
 import { languages, type Archive } from '../../schemas/archive';
 import { digest, groups } from '../editorial/batch';
 import { programs, sessions, type Program } from './program';
@@ -30,6 +31,7 @@ export function readSessions(editions: Program[]) {
 // Only join explicitly curated IDs. A matching title, URL or time is not proof.
 export function auditPrograms(data: Pick<Archive,'events'>, editions: Program[], nested = readSessions(editions)) {
   const parents = new Set(editions.map(edition => 'fsic-' + edition.year));
+  const seenRecordings=new Map<string,string>();
   const remaining = new Set(data.events.flatMap(event =>
     event.details?.filter(d => parents.has(event.id) || d.id.startsWith('fsic-')).map(d => d.id) ?? []));
   const reports = editions.map(edition => {
@@ -37,6 +39,12 @@ export function auditPrograms(data: Pick<Archive,'events'>, editions: Program[],
     const details = new Map(event?.details?.map(entry => [entry.id,entry]));
     const todo: string[] = [], matched: string[] = [], logistics: string[] = [];
     const children = nested.filter(g=>edition.items.some(i=>i.id===g.parent)).flatMap(g=>g.items);
+    const parentOf=new Map(nested.flatMap(g=>g.items.map(i=>[i.id,g.parent] as const)));
+    const occurrences = new Map<string, string[]>();
+    const missing = { technical:[] as string[], video:[] as string[], slides:[] as string[], unresolved:[] as string[] };
+    const days: Record<string,Record<string,number>>={};
+    const objects=new Set<string>();
+    let credits=0, links=0;
     const all = [...edition.items,...children];
     for (const item of all) {
       if (item.kind === 'logistics') { logistics.push(item.id); continue; }
@@ -45,13 +53,37 @@ export function auditPrograms(data: Pick<Archive,'events'>, editions: Program[],
       const start = item.time?.split('-')[0].padStart(5,'0');
       if (detail.on !== item.on || detail.start !== start || detail.originalTitle !== item.title ||
           detail.kind !== item.kind || detail.section !== item.section ||
-          (item.absent && detail.status === 'confirmed'))
+          detail.partOf!==parentOf.get(item.id) || (item.absent && detail.status!=='absent'))
         throw Error('Reconcile changed agenda entry ' + item.id);
+      const day=days[item.on]??={};
+      day[item.kind]=(day[item.kind]??0)+1;
+      if(!detail.technical)missing.technical.push(detail.id);
+      const assets=detail.resources??[];
+      if(!assets.some(r=>r.kind==='slides'))missing.slides.push(detail.id);
+      if(!assets.some(r=>r.recording))missing.video.push(detail.id);
+      for (const file of assets) {
+        if (!file.recording)continue;
+        const video=file.recording.url;
+        if (seenRecordings.has(video)) throw Error('Duplicate FSiC recording '+detail.id+' and '+seenRecordings.get(video));
+        seenRecordings.set(video,detail.id);
+      }
+      for(const credit of detail.credits??[]) {
+        credits++;
+        if(credit.actor)objects.add(credit.actor);
+        else missing.unresolved.push(detail.id+' · '+credit.name);
+      }
+      for(const link of detail.links??[]) {links++; objects.add(link.target);}
+      const key=detail.on+' '+(detail.start??'');
+      const sameTime=occurrences.get(key)??[];
+      sameTime.push(detail.id);
+      occurrences.set(key,sameTime);
       remaining.delete(item.id);
       matched.push(item.id);
     }
     return {year:edition.year, revision:edition.revision, status:edition.status,
-      parent:event?.id ?? null, listed:edition.items.length, nested:children.length, matched, todo, logistics};
+      parent:event?.id ?? null, listed:edition.items.length, nested:children.length, matched, todo, logistics,
+      days, credits, links, objects:objects.size, missing,
+      overlaps:Object.fromEntries([...occurrences].filter(([,ids])=>ids.length>1))};
   });
   if (remaining.size) throw Error('Unmatched FSiC details: ' + [...remaining].join(', '));
   return reports;
@@ -75,7 +107,7 @@ export function baseline(root: string) {
     const name = lang+'/search.json';
     const list: {url:string; terms:string}[] = json(name);
     const paths = [dir+'answers-'+lang+'.json', 'changes/'+(revision-1)+'-'+revision+'.json',
-      ...['kits','subjects'].map(s=>dir+s+'.json').filter(s=>Object.hasOwn(files,s))];
+      ...(revision>=firstTableEdition?['kits']:['kits','subjects']).map(s=>dir+s+'.json').filter(s=>Object.hasOwn(files,s))];
     const bytes = (path:string) => statSync(file(path)).size;
     const estimate = 2*bytes(marker)+bytes(manifest)+paths.reduce((sum,path)=>{
       if (bytes(api+path)!==files[path].bytes) throw Error('Size mismatch: ' + path);

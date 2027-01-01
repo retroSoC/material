@@ -17,6 +17,14 @@ export const labels = {
   names: words('同名与署名','同名與署名','Names & credits','同名と表記の確認'),
   unlinked: words('以下署名按原文列出，身份待核。','以下依原文列出署名，身分待查。','These original credits have no confirmed identity yet.','以下は本人の特定に至っていない原文の表記です。'),
   confirmed: words('已确认身份','已確認身分','Confirmed identities','確認済みの人物・団体'),
+  context: words('相关事件','相關事件','Related events','関連する出来事'),
+  inside: words('专场议程','專場議程','Session program','セッション内の発表'),
+  catalogue: words('录像目录','錄影目錄','Recording metadata','録画情報'),
+  listedOnly: words('已列出 · 未核验','已列出 · 未查核','Listed · Not checked','掲載・未確認'),
+  reachable: words('页面可访问','頁面可連線','Page reachable','ページ応答あり'),
+  unavailable: words('链接失效','連結失效','Link unavailable','リンク切れ'),
+  unknown: words('访问状态未确认','存取狀態未確認','Access unconfirmed','接続未確認'),
+  noPlayback: words('已核对录像目录，未验证播放。','已查核錄影目錄，未確認播放。','Catalog metadata checked. Playback not tested.','録画目録を照合済み。再生は未確認。'),
   gap: words('资料待补','資料待補','Materials pending','資料未確認'),
   notes: words('据议程记录，实际举办情况待核。','依議程收錄，實際舉辦情形待查。','Listed in the program. Delivery has not been verified.','プログラム掲載。実施の有無は未確認です。'),
   year: words('年份','年份','Year','年'),
@@ -59,6 +67,7 @@ export const roles = {
   designer:words('设计者','設計者','Designer','設計者'),organizer:words('组织者','主辦人','Organizer','主催者'),
 };
 export const relations = {
+  mentions:words('提及','提及','Mentioned','言及'), integrates:words('采用','採用','Integrates','搭載'),
   about:words('主题','主題','Subject','主題'), uses:words('使用','使用','Uses','使用'),
   implements:words('实现','實作','Implements','実装'), 'hosted-by':words('主办','主辦','Host','主催'),
   'affiliated-with':labels.org,

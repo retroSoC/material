@@ -27,6 +27,23 @@ export const launchIds = [
 ];
 
 export function inventory(root: string, edition: Edition, requireCurrent = false) {
+  const states = batchStatuses(root, edition, batches(root));
+  return {
+    ...scopeInventory(root, edition, requireCurrent),
+    pending: states.filter((b) => b.status !== 'published').length,
+    incomplete: states.filter((b) => b.status === 'incomplete').map((b) => b.name),
+    outdated: states.filter((b) => b.status === 'outdated').map((b) => b.name),
+    states,
+  };
+}
+
+// Historical attribution depends on the signed edition and the intake map.
+// It cannot answer release readiness, which also requires current drafts.
+export function historicalScope(root: string, edition: Edition) {
+  return {...scopeInventory(root, edition, false), states: batches(root).map(({name})=>({name}))};
+}
+
+function scopeInventory(root: string, edition: Edition, requireCurrent: boolean) {
   const file = (name: string) => read(join(root, 'data/library', name));
   const input = JSON.parse(file('manifest.json'));
   const entries: IntakeEntry[] = file('entries.jsonl')
@@ -35,7 +52,6 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
     .map((line) => JSON.parse(line));
   const issues: Issue[] = JSON.parse(file('review.json')).issues;
   const active = new Set(groups.flatMap((group) => edition.data[group].map((row) => row.id)));
-  const states = batchStatuses(root, edition, batches(root));
   const live = [...edition.active].map(([name, { snapshot, review }]) => {
     if (requireCurrent)
       assert.equal(
@@ -106,10 +122,6 @@ export function inventory(root: string, edition: Edition, requireCurrent = false
     },
     revision: edition.last?.sequence ?? 0,
     published: live.length,
-    pending: states.filter((b) => b.status !== 'published').length,
-    incomplete: states.filter((b) => b.status === 'incomplete').map((b) => b.name),
-    outdated: states.filter((b) => b.status === 'outdated').map((b) => b.name),
-    states,
     live,
     issues,
     destinations,

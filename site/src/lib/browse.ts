@@ -32,13 +32,13 @@ export function matches(row: FilterRow, params: URLSearchParams) {
   if (choice('type') && row.kind !== choice('type')) return false;
   if (!roleMatch(row.roles??[],choice('role'))) return false;
   if(!matchesProject(row.evidence,params))return false;
-  const text = fold(row.text);
-  if (
-    !fold(choice('q'))
-      .split(/\s+/)
-      .every((word) => text.includes(word))
-  )
-    return false;
+  // Most catalog interactions only change facets. Avoid normalizing every
+  // localized body when the reader has not supplied any text.
+  const query = choice('q');
+  if (query) {
+    const text = fold(row.text);
+    if (!fold(query).split(/\s+/).every(word=>text.includes(word))) return false;
+  }
   const criteria = {
     entity:choice('entity'), scope:choice('scope'), year:choice('year'), project:choice('project'), topic:choice('topic'),
     region:choice('region'),geo:choice('geo'),placeRole:choice('placeRole'), milestone:choice('milestone')==='1',

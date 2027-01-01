@@ -1,0 +1,5 @@
+**2025-07-03** · Tobias Kaiser — 以文本驱动模拟芯片设计的 ORDeC
+
+**2026-07-07** · Tobias Kaiser · Dominik Schwimmbeck — ORDeC 从原理图到版图的文本化模拟设计
+
+相关议题包括 Analog design、HDL、PDK、GDSII、SPICE、IC layout。

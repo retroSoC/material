@@ -1,0 +1,3 @@
+**2026-07-07** · David Lanzendörfer — 用视觉 ReAct 智能体和 LibrePDK 设计模拟版图
+
+相关议题包括 IC layout、SRAM、LLM、Artificial intelligence、ReAct。

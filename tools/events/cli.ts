@@ -1,7 +1,8 @@
 import {parseArgs} from 'node:util';
 import {resumeTrace} from './trace';
 import { batches, prepare } from '../editorial/batch';
-import { reviewForm } from '../editorial/history';
+import {acceptance} from './acceptance';
+import { historicalEdition, reviewForm } from '../editorial/history';
 import { readingCopy } from '../editorial/reading-copy';
 import { loadArchive } from '../archive';
 import { save } from '../editorial/translation';
@@ -11,7 +12,15 @@ import { extract, reconcile } from './program';
 const name = process.argv[2] ?? 'audit';
 const programs = readPrograms();
 const output = (file:string,value:unknown) => save('.cache/event-catalog/'+file+'.json', JSON.stringify(value,null,2)+'\n');
-if (name==='audit') {
+if (name==='acceptance') {
+  const revision=121;
+  const {data,wiki,last}=historicalEdition('.',revision);
+  const report=acceptance(data,wiki);
+  output('acceptance-'+revision,{revision,history:last!.id,...report});
+  console.table(report.editions.map(({year,expected,entries,abstracts,withTechnical,recorded,objects,pending})=>
+    ({year,expected,entries,abstracts,withTechnical,recorded,objects,pending})));
+  console.log('Samples',report.samples.entries,'paths',report.paths.length,'pending nodes',report.trace.pending.length);
+} else if (name==='audit') {
   const archive = loadArchive();
   const result = auditPrograms(archive, programs);
   output('coverage',result);
@@ -53,4 +62,4 @@ if (name==='audit') {
       'unmatched incoming',diff.unmatched.length,'unmatched previous');
     if (revised || diff.review.length || diff.unmatched.length) process.exitCode=1;
   }
-} else throw Error('Expected audit, trace, baseline, proof or compare');
+} else throw Error('Expected acceptance, audit, trace, baseline, proof or compare');

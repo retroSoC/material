@@ -112,6 +112,19 @@ try {
           assert((await page.goto(home))?.ok());
           assert.equal(await page.locator('html').getAttribute('lang'), languageTags[lang]);
           await page.locator('.launch-search').click();
+          // This source occurs in the FSiC 2025 batch too. A copy of the
+          // project can survive withdrawal, but its withdrawn talk must not.
+          const talk='details/fsic-2025-s014/';
+          const present=expected.pages.includes('/material/'+lang+'/'+talk);
+          const quick=await (await page.request.get(home+'search.json')).json();
+          for (const [path,visible] of [[talk,present],['news/ihp-news/',revision===active]] as const) {
+            assert.equal(quick.some((r:{url:string})=>r.url==='/material/'+lang+'/'+path),visible);
+            assert.equal((await page.request.get(home+path)).status(),visible?200:404);
+          }
+          if (active===121) assert.equal(present,revision===active);
+          await page.locator('#lookup-query').fill('Greyhound');
+          await page.locator('#lookup [data-engine=pagefind]').waitFor({timeout:8000});
+          assert.equal(await page.locator('#lookup li a[href$="/'+talk+'"]').count(),present?1:0);
           await page.locator('#lookup-query').fill('TT01');
           await page.locator('#lookup [data-engine=pagefind]').waitFor({ timeout: 8000 });
           await page.locator('#lookup a[href$="/wiki/tiny-tapeout/"]').click();

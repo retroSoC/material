@@ -1,0 +1,34 @@
+import {expect,test} from '@playwright/test';
+import {languages} from '../../schemas/archive';
+import {labels,statuses} from '../../site/src/lib/program-labels';
+import {switchLanguage} from './navigation';
+
+for(const [i,lang] of languages.entries())test(lang+' · keyboard, gaps, unresolved credits and old links',async({page})=>{
+  const peer=languages[(i+1)%languages.length];
+  const requests:string[]=[];
+  page.on('request',r=>{if(r.url().includes('/api/v1/'))requests.push(r.url());});
+  await page.goto(lang+'/wiki/fsic/');
+  await page.locator('.program-years a[href*="/fsic-2024/"]').press('Enter');
+  await page.locator('#session-fsic-2024-s042-b').press('Enter');
+  await expect(page.locator('.program-meta').first()).toContainText(statuses.tentative[lang]);
+  await expect(page.locator('aside')).toContainText(labels.gap[lang]);
+  await page.locator('.program-credits a[href*="/names/"]').press('Enter');
+  await switchLanguage(page,peer);
+  await page.reload();
+  await page.locator('a[href$="/details/fsic-2024-s042-b/"]').press('Enter');
+  await expect(page).toHaveURL(new RegExp('/'+peer+'/details/fsic-2024-s042-b/$'));
+  await page.locator('.program-bar a').first().press('Enter');
+  await expect(page.locator('#session-fsic-2024-s042-b')).toBeInViewport();
+  await page.goto(lang+'/details/fsic-2026-s069/');
+  await expect(page.locator('aside')).toContainText(labels.unavailable[lang]);
+  await expect(page.locator('aside')).toContainText(labels.listedOnly[lang]);
+  await page.locator('.program-bar a[href$="/program/"]').press('Enter');
+  await page.locator('[name=q]').fill('Greyhound');
+  await page.locator('[name=year]').selectOption('2025');
+  const report=page.locator('[data-results] a[href$="/details/fsic-2025-s014/"]');
+  await expect(report).toBeVisible();
+  await report.press('Enter');
+  await page.locator('.evidence-trail a[href$="/wiki/greyhound/"]').press('Enter');
+  await expect(page.locator('a.program-link[href$="/details/fsic-2025-s014/"]')).toBeVisible();
+  expect(requests).toEqual([]);
+});

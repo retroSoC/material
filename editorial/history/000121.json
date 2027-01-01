@@ -1,0 +1,1175 @@
+{
+  "sequence": 121,
+  "previous": "318cad1e7e2c96e816dc6399aead7b2ca05bcc3581b2d73c130cb192a256d329",
+  "createdAt": "2027-01-01T13:37:06.424Z",
+  "action": {
+    "kind": "publish",
+    "batches": [
+      {
+        "snapshot": {
+          "name": "education",
+          "data": {
+            "sources": [
+              {
+                "id": "p12-ecos-board",
+                "name": {
+                  "zh": "StarrySky-L4 v4.0 硬件架构与串行接口",
+                  "en": "StarrySky-L4 v4.0 hardware and serial interfaces",
+                  "zh-tw": "StarrySky-L4 v4.0 硬體架構與串列介面",
+                  "ja": "StarrySky-L4 v4.0 のハードウェア構成とシリアルインターフェース"
+                },
+                "author": "ECOS Embedded",
+                "url": "https://embedded.openecos.com/en/latest/page/brd/starry-sky-l/v4.0/",
+                "grade": "S",
+                "verification": "checked",
+                "consulted": "2026-12-31"
+              },
+              {
+                "id": "ysyx-intro",
+                "name": {
+                  "zh": "一生一芯项目概述",
+                  "en": "The origins of the YSYX program",
+                  "zh-tw": "一生一芯專案概述",
+                  "ja": "一生一芯（YSYX）の成り立ち"
+                },
+                "author": "一生一芯 · YSYX",
+                "url": "https://ysyx.oscc.cc/project/intro.html",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "25",
+                  "218-220"
+                ]
+              },
+              {
+                "id": "ucas-linux",
+                "name": {
+                  "zh": "包云岗回顾一生一芯首期实践",
+                  "en": "Yungang Bao on the first YSYX cohort",
+                  "zh-tw": "包雲崗回顧一生一芯首期實作課程",
+                  "ja": "包雲崗（Yungang Bao）が振り返る一生一芯の第1期"
+                },
+                "author": "UCAS",
+                "url": "https://news.ucas.ac.cn/kyrw/aecc101ef2054a1d849a1d10f479e5e0.htm",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2020-07-28",
+                "lines": [
+                  "30",
+                  "32",
+                  "221-223"
+                ]
+              },
+              {
+                "id": "ecos-results",
+                "name": {
+                  "zh": "ECOS 首轮 55 nm 流片测试结果",
+                  "en": "ECOS reports results from its first 55 nm run",
+                  "zh-tw": "ECOS 首輪 55 nm 投片測試結果",
+                  "ja": "ECOSが55 nmプロセスで初めて試作したチップの試験結果を報告"
+                },
+                "author": "ECOS Open Silicon",
+                "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                "grade": "S",
+                "verification": "checked",
+                "published": "2026-09-22",
+                "lines": [
+                  "1448-1450"
+                ]
+              },
+              {
+                "id": "ics55-docs",
+                "name": {
+                  "zh": "浙江创芯 55 nm 开源 PDK 文档",
+                  "en": "ICsprout 55 nm open PDK documentation",
+                  "zh-tw": "浙江創芯 55 nm 開源 PDK 文件",
+                  "ja": "浙江創芯（ICsprout）の55 nmオープンPDK文書"
+                },
+                "author": "ECOS",
+                "url": "https://icsproutpdk.openecos.com/zh-cn/latest/",
+                "grade": "S",
+                "verification": "checked",
+                "lines": [
+                  "69",
+                  "1134-1136"
+                ],
+                "consulted": "2026-12-24"
+              },
+              {
+                "id": "ecos-first-recap",
+                "name": {
+                  "zh": "ECOS 回顾首批征集与版图提交",
+                  "en": "ECOS recalls its first call and layout submission",
+                  "zh-tw": "ECOS 回顧首批徵集與佈局提交",
+                  "ja": "ECOSが初回の募集とレイアウト提出を振り返る"
+                },
+                "author": "@openecos",
+                "authorUrl": "https://x.com/openecos",
+                "url": "https://x.com/openecos/status/2059598128500920524",
+                "grade": "A",
+                "verification": "checked",
+                "published": "2026-05-27",
+                "lines": [
+                  "67",
+                  "75",
+                  "119",
+                  "1421-1423"
+                ],
+                "consulted": "2026-12-25"
+              }
+            ],
+            "entities": [
+              {
+                "id": "ysyx",
+                "name": {
+                  "zh": "一生一芯",
+                  "en": "One Student One Chip",
+                  "zh-tw": "一生一芯",
+                  "ja": "一生一芯（YSYX）"
+                },
+                "intro": {
+                  "zh": "一生一芯把处理器设计、验证和流片带进计算机系统教学。学生既写程序，也动手设计运行这些程序的芯片。",
+                  "en": "One Student One Chip brings processor design, verification and fabrication into computer systems education. Students build both software and the hardware that runs it.",
+                  "zh-tw": "一生一芯把處理器設計、驗證和投片帶進電腦系統教學。學生既寫程式，也動手設計執行這些程式的晶片。",
+                  "ja": "一生一芯では、コンピュータシステム教育にプロセッサの設計、検証、製造を取り入れている。学生はプログラムを書き、それを実行するチップも自分たちで設計する。"
+                },
+                "aliases": [
+                  "一生一芯",
+                  "YSYX",
+                  "OSOC",
+                  "UCAS",
+                  "国科大"
+                ],
+                "kind": "project",
+                "disclosure": {
+                  "version": "YSYX / 2020",
+                  "layers": [
+                    {
+                      "layer": "isa",
+                      "access": "open",
+                      "source": "ucas-linux"
+                    }
+                  ],
+                  "silicon": {
+                    "stage": "validated",
+                    "source": "ucas-linux"
+                  }
+                },
+                "projectReview": {
+                  "purpose": "program",
+                  "source": "ysyx-intro",
+                  "scope": {
+                    "zh": "一生一芯培养学生设计处理器。开放指令集和运行 Linux 的实测记录仅指 2020 年公布的首期 64 位 RISC-V 芯片。",
+                    "en": "One Student One Chip teaches processor design. The open ISA and Linux test records cover the first cohort’s 64-bit RISC-V chip reported in 2020.",
+                    "zh-tw": "一生一芯培養學生設計處理器。開放指令集與執行 Linux 的實測紀錄僅指 2020 年公布的首期 64 位元 RISC-V 晶片。",
+                    "ja": "一生一芯は学生にプロセッサ設計を教えるプログラムだ。オープンISAの採用とLinuxの実機動作の記録は、2020年に発表された第1期の64ビットRISC-Vチップを対象とする。"
+                  },
+                  "locator": {
+                    "zh": "项目简介说明处理器教学目标。国科大报道首段列出首期芯片和操作系统，回顾 2019 年 5 月的段落说明 RISC-V 指令集开放。",
+                    "en": "The program introduction describes processor training. The UCAS report opens with the first chip and operating systems. The passage about May 2019 identifies the open RISC-V ISA.",
+                    "zh-tw": "計畫簡介說明處理器教學目標。國科大報導首段列出首期晶片與作業系統，回顧 2019 年 5 月的段落說明 RISC-V 指令集開放。",
+                    "ja": "プログラムの概要にプロセッサ教育の目標が示されている。中国科学院大学（UCAS）の記事の冒頭に第1期のチップとOSの記載があり、2019年5月を振り返る段落ではRISC-V命令セットがオープンであることに触れている。"
+                  },
+                  "functions": [
+                    {
+                      "role": "ip",
+                      "source": "ysyx-intro"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ysyx-intro",
+                  "ucas-linux"
+                ]
+              },
+              {
+                "id": "ecos",
+                "name": {
+                  "zh": "ECOS 开源芯片社区",
+                  "en": "ECOS Open Silicon",
+                  "zh-tw": "ECOS 開源晶片社群",
+                  "ja": "ECOSオープンソースチップコミュニティ"
+                },
+                "intro": {
+                  "zh": "ECOS 组织了基于 ICsprout 55 nm 工艺的社区流片。其首轮结果记录了处理器、存储与接口电路的实测情况。",
+                  "en": "ECOS organized a community shuttle on the ICsprout 55 nm process. Its first results document processor, memory and interface tests.",
+                  "zh-tw": "ECOS 採用 ICsprout 55 nm 製程，舉辦社群共乘投片。首輪成果記錄了處理器、記憶體與介面電路的實測結果。",
+                  "ja": "ECOSはICsproutの55 nmプロセスを使ったコミュニティ向け相乗り試作を実施した。初回の成果報告には、プロセッサ、メモリ、インターフェース回路の実機試験の結果が収録されている。"
+                },
+                "aliases": [
+                  "ECOS",
+                  "ECOS Open Silicon"
+                ],
+                "kind": "organization",
+                "sources": [
+                  "ecos-results"
+                ]
+              },
+              {
+                "id": "ics55",
+                "name": {
+                  "zh": "浙江创芯 55 nm 工艺设计套件",
+                  "en": "ICsprout 55 nm process design kit",
+                  "zh-tw": "浙江創芯 55 nm 製程設計套件",
+                  "ja": "ICsprout 55 nm プロセスデザインキット"
+                },
+                "intro": {
+                  "zh": "浙江创芯和浙江大学集成电路学院共同研发 ICS55，ECOS 团队负责维护与发布。该套件提供设计规则、器件模型和标准单元库。",
+                  "en": "ICsprout and Zhejiang University’s School of Integrated Circuits developed ICS55. ECOS maintains and releases the kit, which provides design rules, device models and standard cells.",
+                  "zh-tw": "浙江創芯和浙江大學積體電路學院共同研發 ICS55，ECOS 團隊負責維護與釋出。該套件提供設計規則、元件模型和標準元件庫。",
+                  "ja": "ICS55は浙江創芯（ICsprout）と浙江大学集成電路学院が共同開発したプロセスデザインキットで、ECOSが保守と公開を担う。設計ルール、デバイスモデル、標準セルライブラリを提供する。"
+                },
+                "aliases": [
+                  "ICS55",
+                  "ICsprout",
+                  "浙江创芯"
+                ],
+                "kind": "technology",
+                "disclosure": {
+                  "version": "ICS55 / 2025-10",
+                  "layers": [
+                    {
+                      "layer": "pdk",
+                      "access": "open",
+                      "source": "ics55-docs"
+                    }
+                  ]
+                },
+                "sources": [
+                  "ics55-docs"
+                ]
+              }
+            ],
+            "events": [
+              {
+                "id": "ecos-first-gds",
+                "title": {
+                  "zh": "ECOS 向 ICsprout 提交首批 GDSII 版图",
+                  "en": "ECOS submits first GDSII layouts to ICsprout",
+                  "zh-tw": "ECOS 向 ICsprout 提交首批 GDSII 佈局",
+                  "ja": "ECOSがICsproutに初回分のGDSIIレイアウトを提出"
+                },
+                "summary": {
+                  "zh": "团队称这一批包括四款数字芯片、两款模拟芯片和若干锁相环与存储器测试芯片。提交回顾和后续测试报告的处理器核统计口径不同，独立设计总数尚未确认。",
+                  "en": "The team reported four digital chips, two analog chips and several PLL and memory test chips. The submission recap and later test report count processor cores differently. The number of distinct core designs remains unresolved.",
+                  "zh-tw": "團隊稱這一批包括四款數位晶片、兩款類比晶片和若干鎖相迴路與記憶體測試晶片。提交回顧和後續測試報告的處理器核心統計口徑不同，獨立設計總數尚未確認。",
+                  "ja": "チームによれば今回の提出にはデジタルチップ4種、アナログチップ2種、複数のPLLとメモリのテストチップが含まれる。提出内容を振り返った記事と後の試験報告でプロセッサコアの集計方法が異なり、独立したコア設計の総数は未確認。"
+                },
+                "kind": "tapeout",
+                "topics": [
+                  "fabrication",
+                  "pdk"
+                ],
+                "on": "2026-01",
+                "entity": "ecos",
+                "shuttle": "ecos-55-first",
+                "sources": [
+                  "ecos-first-recap",
+                  "ecos-results"
+                ],
+                "location": "geo-ecos-first-gds-cn",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "首批版图由中国的 ECOS 团队组织提交。交付文件不确定生产厂址。",
+                    "en": "The ECOS team in China coordinated the first layout submission. The file transfer does not identify the fabrication site.",
+                    "zh-tw": "首批佈局由中國的 ECOS 團隊組織提交。交付檔案不確定生產廠址。",
+                    "ja": "中国のECOSチームが初回レイアウトの提出を取りまとめた。提出ファイルから工場所在地は特定できない。"
+                  },
+                  "source": "ecos-results"
+                }
+              },
+              {
+                "id": "ysyx-start",
+                "title": {
+                  "zh": "一生一芯教学计划启动",
+                  "en": "One Student One Chip teaching program begins",
+                  "zh-tw": "一生一芯教學計畫啟動",
+                  "ja": "「一生一芯」教育プログラムが始動"
+                },
+                "summary": {
+                  "zh": "中国科学院大学与中科院计算所联合启动教学流片实践，把课堂教学和芯片设计项目联系起来。",
+                  "en": "The University of Chinese Academy of Sciences and the Institute of Computing Technology began a teaching program linking coursework to chip design.",
+                  "zh-tw": "中國科學院大學與中科院計算所聯合啟動教學投片實作，將課堂教學與晶片設計專案結合。",
+                  "ja": "中国科学院大学と中国科学院計算技術研究所は、授業とチップ設計プロジェクトを結びつけるテープアウト実習を共同で始めた。"
+                },
+                "kind": "launch",
+                "topics": [
+                  "education",
+                  "processor"
+                ],
+                "milestone": true,
+                "on": "2019-08",
+                "entity": "ysyx",
+                "sources": [
+                  "ysyx-intro"
+                ],
+                "location": "ucas-cn"
+              },
+              {
+                "id": "ysyx-linux",
+                "title": {
+                  "zh": "国科大公布一生一芯首期成果",
+                  "en": "UCAS presents the first cohort’s working chip",
+                  "zh-tw": "中國科學院大學公布一生一芯首期成果",
+                  "ja": "中国科学院大学が「一生一芯」第1期の成果を発表"
+                },
+                "summary": {
+                  "zh": "五位本科生主导设计的 64 位 RISC-V SoC 成功运行 Linux 和教学操作系统 UCAS-Core。",
+                  "en": "The 64-bit RISC-V SoC designed by a team of five undergraduates ran both Linux and UCAS-Core, a teaching operating system.",
+                  "zh-tw": "五位大學生主導設計的 64 位元 RISC-V SoC 成功執行 Linux 和教學作業系統 UCAS-Core。",
+                  "ja": "学部生5人が中心となって設計した64ビットRISC-V SoCでLinuxと教育用OSのUCAS-Coreが動作した。"
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "education"
+                ],
+                "on": "2020-07-25",
+                "entity": "ysyx",
+                "sources": [
+                  "ucas-linux"
+                ],
+                "location": "ucas-cn"
+              },
+              {
+                "id": "ecos-first-results",
+                "title": {
+                  "zh": "ECOS 公布首轮 55 nm 芯片测试结果",
+                  "en": "ECOS publishes chip test results from its first 55 nm run",
+                  "zh-tw": "ECOS 公布首輪 55 nm 晶片測試結果",
+                  "ja": "ECOS、初回の55 nmチップ試験結果を発表"
+                },
+                "summary": {
+                  "zh": "ECOS 报告 YSYX-8-C2 和 YSYX-8-C3 的 UART1、I²C 测试出现异常。StarrySky-L4 手册说明了接口接线，无法据此确定故障原因。",
+                  "en": "ECOS reports UART1 and I²C test anomalies on YSYX-8-C2 and YSYX-8-C3. The StarrySky-L4 manual documents the connections but cannot establish the cause.",
+                  "zh-tw": "ECOS 報告 YSYX-8-C2 和 YSYX-8-C3 的 UART1、I²C 測試異常。StarrySky-L4 手冊說明介面接線，無法據此判定故障原因。",
+                  "ja": "ECOS は YSYX-8-C2 と YSYX-8-C3 で UART1 と I²C の試験に異常があったと報告した。StarrySky-L4 のマニュアルには配線が記載されているが、原因は特定できない。"
+                },
+                "kind": "results",
+                "topics": [
+                  "processor",
+                  "fabrication"
+                ],
+                "milestone": true,
+                "related": [
+                  "ecos",
+                  "ics55"
+                ],
+                "designLinks": [
+                  {
+                    "id": "ysyx-8-c1",
+                    "project": "ysyx",
+                    "run": "ecos-55-first",
+                    "role": "design",
+                    "stage": "tested",
+                    "entry": "SoC3",
+                    "name": {
+                      "zh": "YSYX-8-C1 处理器芯片",
+                      "en": "YSYX-8-C1 processor chip",
+                      "zh-tw": "YSYX-8-C1 處理器晶片",
+                      "ja": "YSYX-8-C1 プロセッサチップ"
+                    },
+                    "note": {
+                      "zh": "ECOS 2026 年 9 月 22 日的首轮报告将 C1 对应到 SoC3。C1 通过了报告列出的板级测试，测试日期未单列。",
+                      "en": "The ECOS report of September 22, 2026 identifies C1 as SoC3. The chip passed the board-level tests listed in the report. The report gives no test date.",
+                      "zh-tw": "ECOS 2026 年 9 月 22 日的首輪報告將 C1 對應至 SoC3。C1 通過報告列出的板級測試，未另列測試日期。",
+                      "ja": "ECOSが2026年9月22日に公開した初回報告ではC1はSoC3に対応する。C1は報告にある基板上での試験に合格した。試験日の記載はない。"
+                    },
+                    "sources": [
+                      "ecos-results"
+                    ]
+                  },
+                  {
+                    "id": "ysyx-8-c2",
+                    "project": "ysyx",
+                    "run": "ecos-55-first",
+                    "role": "design",
+                    "stage": "tested",
+                    "entry": "SoC1",
+                    "name": {
+                      "zh": "YSYX-8-C2 处理器芯片",
+                      "en": "YSYX-8-C2 processor chip",
+                      "zh-tw": "YSYX-8-C2 處理器晶片",
+                      "ja": "YSYX-8-C2 プロセッサチップ"
+                    },
+                    "note": {
+                      "zh": "2026 年 9 月 22 日发布的首轮报告将 C2 对应到 SoC1。板级测试发现 UART1 和 I²C 异常，其余所列项目通过。",
+                      "en": "The September 22, 2026 report identifies C2 as SoC1. Board-level tests revealed anomalies on UART1 and I²C. The chip passed the other tests listed.",
+                      "zh-tw": "2026 年 9 月 22 日發布的首輪報告將 C2 對應至 SoC1。板級測試發現 UART1 與 I²C 異常，其餘列出的項目均通過。",
+                      "ja": "2026年9月22日公表の初回報告ではC2はSoC1に対応する。基板上の試験でUART1とI²Cに異常が見つかったが、記載されたほかの項目には合格した。"
+                    },
+                    "sources": [
+                      "ecos-results"
+                    ]
+                  },
+                  {
+                    "id": "ysyx-8-c3",
+                    "project": "ysyx",
+                    "run": "ecos-55-first",
+                    "role": "design",
+                    "stage": "tested",
+                    "entry": "SoC2",
+                    "name": {
+                      "zh": "YSYX-8-C3 处理器芯片",
+                      "en": "YSYX-8-C3 processor chip",
+                      "zh-tw": "YSYX-8-C3 處理器晶片",
+                      "ja": "YSYX-8-C3 プロセッサチップ"
+                    },
+                    "note": {
+                      "zh": "2026 年 9 月 22 日的报告记录了 YSYX-8-C3（SoC2）的 UART1 和 I²C 异常。同一报告另列社区设计 ECOS C3（SoC4）。",
+                      "en": "The September 22, 2026 report notes UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately.",
+                      "zh-tw": "2026 年 9 月 22 日的報告記載 YSYX-8-C3（SoC2）的 UART1 與 I²C 異常。同一報告另列社群設計 ECOS C3（SoC4）。",
+                      "ja": "2026年9月22日の報告にはYSYX-8-C3（SoC2）のUART1とI²Cの異常が記されている。同じ報告にはコミュニティ設計のECOS C3（SoC4）が別に掲載されている。"
+                    },
+                    "sources": [
+                      "ecos-results"
+                    ]
+                  }
+                ],
+                "technologyLinks": [
+                  {
+                    "target": "ics55",
+                    "relation": "uses-pdk",
+                    "version": "YSYX-8-C1 / C2 / C3",
+                    "source": "ecos-results"
+                  }
+                ],
+                "details": [
+                  {
+                    "id": "first-run-ysyx-8-c1",
+                    "kind": "design",
+                    "title": {
+                      "zh": "YSYX-8-C1（SoC3）板级测试",
+                      "en": "YSYX-8-C1 · SoC3 board tests",
+                      "zh-tw": "YSYX-8-C1（SoC3）板級測試",
+                      "ja": "YSYX-8-C1（SoC3）の基板試験"
+                    },
+                    "originalTitle": "YSYX-8-C1 chip (tapeout ID: SoC3)",
+                    "on": "2026-09-22",
+                    "status": "confirmed",
+                    "relatedEvents": [
+                      {
+                        "event": "ecos-first-gds",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · first ICS 55nm shuttle / §02 · SoC3"
+                        }
+                      }
+                    ],
+                    "evidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C1 (SoC3)"
+                    },
+                    "summary": {
+                      "zh": "ECOS 2026 年 9 月 22 日的首轮报告将 C1 对应到 SoC3。C1 通过了报告列出的板级测试，测试日期未单列。",
+                      "en": "The ECOS report of September 22, 2026 identifies C1 as SoC3. The chip passed the board-level tests listed in the report. The report gives no test date.",
+                      "zh-tw": "ECOS 2026 年 9 月 22 日的首輪報告將 C1 對應至 SoC3。C1 通過報告列出的板級測試，未另列測試日期。",
+                      "ja": "ECOSが2026年9月22日に公開した初回報告ではC1はSoC3に対応する。C1は報告にある基板上での試験に合格した。試験日の記載はない。"
+                    },
+                    "summaryEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C1 (SoC3)"
+                    },
+                    "technical": {
+                      "zh": "4 个处理器核共享一个 SoC，后端采用扁平化流程。测试覆盖 PSRAM 读写、GPIO、PWM、计时器和 QSPI 等模块。",
+                      "en": "Four cores share a SoC implemented with a flat backend flow. Checks included PSRAM reads and writes, GPIO, PWM, the timer and QSPI.",
+                      "zh-tw": "4 個處理器核心共用一個 SoC，後端採用扁平化流程。測試涵蓋 PSRAM 讀寫、GPIO、PWM、計時器與 QSPI 等模組。",
+                      "ja": "4コアが1つのSoCを共有し、バックエンドはフラットに実装した。PSRAMの読み書きやGPIO、PWM、タイマー、QSPIなどを試験した。"
+                    },
+                    "technicalEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C1 (SoC3)"
+                    },
+                    "limitations": {
+                      "zh": "日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。",
+                      "en": "The date is the publication date. The batch submission does not date the individual handoff or test.",
+                      "zh-tw": "日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。",
+                      "ja": "日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"
+                    },
+                    "links": [
+                      {
+                        "target": "ysyx",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C1 (SoC3)"
+                        }
+                      },
+                      {
+                        "target": "ics55",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · ICsprout 55nm"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "documentation",
+                        "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C1 (SoC3)"
+                        },
+                        "checkedOn": "2027-01-01",
+                        "availability": "reachable"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "first-run-ysyx-8-c2",
+                    "kind": "design",
+                    "title": {
+                      "zh": "YSYX-8-C2（SoC1）板级测试",
+                      "en": "YSYX-8-C2 · SoC1 board tests",
+                      "zh-tw": "YSYX-8-C2（SoC1）板級測試",
+                      "ja": "YSYX-8-C2（SoC1）の基板試験"
+                    },
+                    "originalTitle": "YSYX-8-C2 chip (tapeout ID: SoC1)",
+                    "on": "2026-09-22",
+                    "status": "confirmed",
+                    "relatedEvents": [
+                      {
+                        "event": "ecos-first-gds",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · first ICS 55nm shuttle / §02 · SoC1"
+                        }
+                      }
+                    ],
+                    "evidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C2 (SoC1)"
+                    },
+                    "summary": {
+                      "zh": "2026 年 9 月 22 日发布的首轮报告将 C2 对应到 SoC1。板级测试发现 UART1 和 I²C 异常，其余所列项目通过。",
+                      "en": "The September 22, 2026 report identifies C2 as SoC1. Board-level tests revealed anomalies on UART1 and I²C. The chip passed the other tests listed.",
+                      "zh-tw": "2026 年 9 月 22 日發布的首輪報告將 C2 對應至 SoC1。板級測試發現 UART1 與 I²C 異常，其餘列出的項目均通過。",
+                      "ja": "2026年9月22日公表の初回報告ではC2はSoC1に対応する。基板上の試験でUART1とI²Cに異常が見つかったが、記載されたほかの項目には合格した。"
+                    },
+                    "summaryEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C2 (SoC1)"
+                    },
+                    "technical": {
+                      "zh": "13 个处理器核共享一个 SoC。报告还展示了 C2 分别在测试板和 StarrySky L4 上驱动 QSPI 彩屏。",
+                      "en": "Thirteen cores share one SoC. The report shows C2 driving a QSPI display on both a test board and StarrySky L4.",
+                      "zh-tw": "13 個處理器核心共用一個 SoC。報告也展示 C2 分別在測試板和 StarrySky L4 上驅動 QSPI 彩色螢幕。",
+                      "ja": "13コアが1つのSoCを共有する。試験基板とStarrySky L4のそれぞれでC2がQSPIカラー画面を駆動する例がある。"
+                    },
+                    "technicalEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C2 (SoC1)"
+                    },
+                    "limitations": {
+                      "zh": "日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。",
+                      "en": "The date is the publication date. The batch submission does not date the individual handoff or test.",
+                      "zh-tw": "日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。",
+                      "ja": "日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"
+                    },
+                    "links": [
+                      {
+                        "target": "ysyx",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C2 (SoC1)"
+                        }
+                      },
+                      {
+                        "target": "ics55",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · ICsprout 55nm"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "documentation",
+                        "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C2 (SoC1)"
+                        },
+                        "checkedOn": "2027-01-01",
+                        "availability": "reachable"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "first-run-ysyx-8-c3",
+                    "kind": "design",
+                    "title": {
+                      "zh": "YSYX-8-C3（SoC2）板级测试",
+                      "en": "YSYX-8-C3 · SoC2 board tests",
+                      "zh-tw": "YSYX-8-C3（SoC2）板級測試",
+                      "ja": "YSYX-8-C3（SoC2）の基板試験"
+                    },
+                    "originalTitle": "YSYX-8-C3 chip (tapeout ID: SoC2)",
+                    "on": "2026-09-22",
+                    "status": "confirmed",
+                    "relatedEvents": [
+                      {
+                        "event": "ecos-first-gds",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · first ICS 55nm shuttle / §02 · SoC2"
+                        }
+                      }
+                    ],
+                    "evidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C3 (SoC2)"
+                    },
+                    "summary": {
+                      "zh": "2026 年 9 月 22 日的报告记录了 YSYX-8-C3（SoC2）的 UART1 和 I²C 异常。同一报告另列社区设计 ECOS C3（SoC4）。",
+                      "en": "The September 22, 2026 report notes UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately.",
+                      "zh-tw": "2026 年 9 月 22 日的報告記載 YSYX-8-C3（SoC2）的 UART1 與 I²C 異常。同一報告另列社群設計 ECOS C3（SoC4）。",
+                      "ja": "2026年9月22日の報告にはYSYX-8-C3（SoC2）のUART1とI²Cの異常が記されている。同じ報告にはコミュニティ設計のECOS C3（SoC4）が別に掲載されている。"
+                    },
+                    "summaryEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C3 (SoC2)"
+                    },
+                    "technical": {
+                      "zh": "13 个处理器核共享一个 SoC。除报告指出的两项异常外，PSRAM、GPIO、PWM、TIMER、RNG、CRC 和 QSPI 均通过所列测试。",
+                      "en": "Thirteen cores share one SoC. PSRAM, GPIO, PWM, TIMER, RNG, CRC and QSPI passed the reported checks alongside the two interface anomalies.",
+                      "zh-tw": "13 個處理器核心共用一個 SoC。除報告列出的兩項異常外，PSRAM、GPIO、PWM、TIMER、RNG、CRC 與 QSPI 均通過所列測試。",
+                      "ja": "13コアが1つのSoCを共有する。2件の異常のほかに、PSRAM、GPIO、PWM、TIMER、RNG、CRC、QSPIの試験合格が報告された。"
+                    },
+                    "technicalEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · YSYX-8-C3 (SoC2)"
+                    },
+                    "limitations": {
+                      "zh": "日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。",
+                      "en": "The date is the publication date. The batch submission does not date the individual handoff or test.",
+                      "zh-tw": "日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。",
+                      "ja": "日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"
+                    },
+                    "links": [
+                      {
+                        "target": "ysyx",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C3 (SoC2)"
+                        }
+                      },
+                      {
+                        "target": "ics55",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · ICsprout 55nm"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "documentation",
+                        "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · YSYX-8-C3 (SoC2)"
+                        },
+                        "checkedOn": "2027-01-01",
+                        "availability": "reachable"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "first-run-ecos-t1",
+                    "kind": "design",
+                    "title": {
+                      "zh": "ECOS T1（SoC6）板级测试",
+                      "en": "ECOS T1 · SoC6 board tests",
+                      "zh-tw": "ECOS T1（SoC6）板級測試",
+                      "ja": "ECOS T1（SoC6）の基板試験"
+                    },
+                    "originalTitle": "ECOS T1 chip (tapeout ID: SoC6)",
+                    "on": "2026-09-22",
+                    "status": "confirmed",
+                    "relatedEvents": [
+                      {
+                        "event": "ecos-first-gds",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · first ICS 55nm shuttle / §02 · SoC6"
+                        }
+                      }
+                    ],
+                    "evidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T1 (SoC6)"
+                    },
+                    "summary": {
+                      "zh": "T1 把 CL1 处理器核与定制 SoC 集成在一起。团队验证了锁相环和 JTAG 基本在线调试功能。",
+                      "en": "T1 combines the CL1 processor with a custom SoC. Tests covered the PLL and demonstrated basic live debugging over JTAG.",
+                      "zh-tw": "T1 整合 CL1 處理器核心與客製化 SoC。團隊驗證了鎖相迴路和 JTAG 基本線上除錯功能。",
+                      "ja": "T1はCL1プロセッサと独自のSoCを集積する。PLLを検証し、JTAGで基本的なオンラインデバッグを確認した。"
+                    },
+                    "summaryEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T1 (SoC6)"
+                    },
+                    "technical": {
+                      "zh": "PLL 分频输出为 100 MHz 和 50 MHz。T1 还测试了 ISRAM、I²C EEPROM、QSPI PSRAM、GPIO 和中断等功能。",
+                      "en": "The divided PLL outputs measured 100 MHz and 50 MHz. Additional checks included ISRAM, I²C EEPROM, QSPI PSRAM, GPIO and interrupts.",
+                      "zh-tw": "PLL 除頻輸出為 100 MHz 和 50 MHz。T1 另測試了 ISRAM、I²C EEPROM、QSPI PSRAM、GPIO 與中斷等功能。",
+                      "ja": "PLLの分周出力は100 MHzと50 MHz。ISRAM、I²C EEPROM、QSPI PSRAM、GPIO、割り込みなども試験した。"
+                    },
+                    "technicalEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T1 (SoC6)"
+                    },
+                    "limitations": {
+                      "zh": "日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。",
+                      "en": "The date is the publication date. The batch submission does not date the individual handoff or test.",
+                      "zh-tw": "日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。",
+                      "ja": "日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"
+                    },
+                    "links": [
+                      {
+                        "target": "ecos",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · ECOS T1 (SoC6)"
+                        }
+                      },
+                      {
+                        "target": "ics55",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · ICsprout 55nm"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "documentation",
+                        "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · ECOS T1 (SoC6)"
+                        },
+                        "checkedOn": "2027-01-01",
+                        "availability": "reachable"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "first-run-ecos-t2",
+                    "kind": "design",
+                    "title": {
+                      "zh": "ECOS T2（Ana1）板级测试",
+                      "en": "ECOS T2 · Ana1 board tests",
+                      "zh-tw": "ECOS T2（Ana1）板級測試",
+                      "ja": "ECOS T2（Ana1）の基板試験"
+                    },
+                    "originalTitle": "ECOS T2 chip (tapeout ID: Ana1)",
+                    "on": "2026-09-22",
+                    "status": "confirmed",
+                    "relatedEvents": [
+                      {
+                        "event": "ecos-first-gds",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · first ICS 55nm shuttle / §02 · Ana1"
+                        }
+                      }
+                    ],
+                    "evidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T2 (Ana1)"
+                    },
+                    "summary": {
+                      "zh": "T2 是对照芯片。团队只测试了独立锁相环，所测波形符合预期。",
+                      "en": "T2 was the control chip. The team tested only the standalone PLL and observed the expected waveforms.",
+                      "zh-tw": "T2 是對照晶片。團隊僅測試獨立鎖相迴路，量測波形符合預期。",
+                      "ja": "比較用チップT2では独立したPLLのみを試験し、想定した波形を確認した。"
+                    },
+                    "summaryEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T2 (Ana1)"
+                    },
+                    "technical": {
+                      "zh": "报告给出八分频后的 100 MHz 和 50 MHz 输出。T1 的处理器和外设测试不属于 T2。",
+                      "en": "The report shows 100 MHz and 50 MHz outputs after division by eight. Processor and peripheral checks on T1 do not apply to T2.",
+                      "zh-tw": "報告列出八除頻後的 100 MHz 和 50 MHz 輸出。T1 的處理器和周邊測試不適用於 T2。",
+                      "ja": "8分周後の100 MHzと50 MHzの出力を確認した。T1のプロセッサと周辺回路の試験結果はT2には適用できない。"
+                    },
+                    "technicalEvidence": {
+                      "source": "ecos-results",
+                      "locator": "§02 · ECOS T2 (Ana1)"
+                    },
+                    "limitations": {
+                      "zh": "日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。",
+                      "en": "The date is the publication date. The batch submission does not date the individual handoff or test.",
+                      "zh-tw": "日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。",
+                      "ja": "日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"
+                    },
+                    "links": [
+                      {
+                        "target": "ecos",
+                        "relation": "about",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · ECOS T2 (Ana1)"
+                        }
+                      },
+                      {
+                        "target": "ics55",
+                        "relation": "uses",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§01 · ICsprout 55nm"
+                        }
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "kind": "documentation",
+                        "url": "https://openecos.com/en/news/20260922_1st_55nm_tapeout_results",
+                        "evidence": {
+                          "source": "ecos-results",
+                          "locator": "§02 · ECOS T2 (Ana1)"
+                        },
+                        "checkedOn": "2027-01-01",
+                        "availability": "reachable"
+                      }
+                    ]
+                  }
+                ],
+                "on": "2026-09-22",
+                "entity": "ysyx",
+                "shuttle": "ecos-55-first",
+                "sources": [
+                  "ecos-results",
+                  "p12-ecos-board"
+                ],
+                "location": "geo-ecos-first-results-cn",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "按参与测试的中科院计算所 ECOS 团队定位，测试地点未披露。",
+                    "en": "The ECOS team at ICT, CAS participated. The test site is unspecified.",
+                    "zh-tw": "按參與測試的中科院計算所 ECOS 團隊定位，測試地點未公開。",
+                    "ja": "試験に参加した中国科学院計算技術研究所のECOSチームの所在地を採用した。試験場所は非公表。"
+                  },
+                  "source": "ecos-results"
+                }
+              },
+              {
+                "id": "ics55-release",
+                "title": {
+                  "zh": "ECOS 发布 ICS55 开源工艺设计套件",
+                  "en": "ECOS releases the open ICS55 process design kit",
+                  "zh-tw": "ECOS 釋出 ICS55 開源製程設計套件",
+                  "ja": "ECOSがオープンなプロセスデザインキットICS55を公開"
+                },
+                "summary": {
+                  "zh": "ECOS 文档将套件的首次发布记为 2025 年 10 月。文档限定其用于教学和科研等小批量测试场景。",
+                  "en": "ECOS dates the kit’s initial release to October 2025. Its documentation limits use to small test runs for purposes such as education and research.",
+                  "zh-tw": "ECOS 文件將套件的首次釋出記為 2025 年 10 月。文件限定其用於教學和科研等小批次測試場景。",
+                  "ja": "ECOSの資料によると、初公開は2025年10月。教育や研究などを目的とする小規模な試作にのみ利用できる。"
+                },
+                "kind": "release",
+                "topics": [
+                  "pdk"
+                ],
+                "milestone": true,
+                "related": [
+                  "ecos"
+                ],
+                "on": "2025-10",
+                "entity": "ics55",
+                "sources": [
+                  "ics55-docs"
+                ],
+                "location": "geo-ics55-release-cn",
+                "placeReview": {
+                  "status": "located",
+                  "note": {
+                    "zh": "套件由浙江创芯和浙江大学联合开发，中科院计算所团队维护发布。",
+                    "en": "ICsprout and Zhejiang University developed the kit. The ECOS team at ICT, CAS maintains and publishes it.",
+                    "zh-tw": "套件由浙江創芯與浙江大學共同開發，由中科院計算所團隊負責維護與發布。",
+                    "ja": "浙江創芯と浙江大学が共同開発し、中国科学院計算技術研究所のチームが保守と公開を担当。"
+                  },
+                  "source": "ics55-docs"
+                }
+              }
+            ],
+            "news": [
+              {
+                "id": "ysyx-news",
+                "title": {
+                  "zh": "五名本科生让自己设计的芯片跑起 Linux",
+                  "en": "Five undergraduates boot Linux on their own chip",
+                  "zh-tw": "五名大學生讓自己設計的晶片跑起 Linux",
+                  "ja": "学部生5人が自ら設計したチップでLinuxを起動"
+                },
+                "summary": {
+                  "zh": "包云岗回顾一生一芯首期实践，讲述学生如何从学习处理器原理走到实物芯片验证。学校在报道刊出前三天公布了成果。",
+                  "en": "Yungang Bao describes how the first cohort moved from studying processors to testing silicon. The university presented the results three days before this article appeared.",
+                  "zh-tw": "包雲崗回顧一生一芯首期實作課程，講述學生如何從學習處理器原理走到實體晶片驗證。學校在報導刊出前三天公布了成果。",
+                  "ja": "包雲崗が「一生一芯」第1期の活動を振り返り、学生がプロセッサの仕組みを学び、実チップで動作を検証するまでの過程を紹介した。大学は記事公開の3日前に成果を発表していた。"
+                },
+                "source": "ucas-linux",
+                "events": [
+                  "ysyx-start",
+                  "ysyx-linux"
+                ]
+              },
+              {
+                "id": "ecos-news",
+                "title": {
+                  "zh": "从回片到板级测试，ECOS 披露首轮 55 nm 实测进展",
+                  "en": "From silicon to board tests on the first ECOS 55 nm run",
+                  "zh-tw": "從收到晶片到板級測試，ECOS 公布首輪 55 nm 晶片實測進度",
+                  "ja": "ECOSの初回55 nm試作、チップ受領から基板上のテストまで"
+                },
+                "summary": {
+                  "zh": "首轮社区流片涵盖处理器、存储器、接口和加速器。ECOS 公开了多颗测试芯片的上电情况与验证结果。",
+                  "en": "The community run included processors, memory, interfaces and accelerators. ECOS reported what worked when the chips were powered up and tested.",
+                  "zh-tw": "首輪社群投片涵蓋處理器、記憶體、介面和加速器。ECOS 公開了多顆測試晶片的通電情況與驗證結果。",
+                  "ja": "コミュニティ向けに初めて実施した相乗り試作には、プロセッサ、メモリ、インターフェース、アクセラレータが含まれていた。ECOSは複数のテストチップについて、電源投入時の挙動と検証結果を公表した。"
+                },
+                "source": "ecos-results",
+                "events": [
+                  "ecos-first-results"
+                ]
+              },
+              {
+                "id": "ics55-news",
+                "title": {
+                  "zh": "ICS55 文档列出设计资源和使用限制",
+                  "en": "ICS55 documentation details design resources and limits",
+                  "zh-tw": "ICS55 文件列出設計資源和使用限制",
+                  "ja": "ICS55の技術資料、設計に使えるデータと利用制限を明記"
+                },
+                "summary": {
+                  "zh": "技术文档介绍了工艺数据和标准单元库，并明确说明该套件尚未通过完整的可靠性认证，禁止用于商业量产。",
+                  "en": "The documentation describes process data and standard cells. It states that reliability qualification remains incomplete and prohibits commercial mass production.",
+                  "zh-tw": "技術文件介紹了製程資料和標準元件庫，並明確說明該套件尚未通過完整的可靠性認證，禁止用於商業量產。",
+                  "ja": "技術資料はプロセスデータや標準セルライブラリを紹介している。信頼性認定が完了しておらず、商用量産には使用できないことも明記している。"
+                },
+                "source": "ics55-docs",
+                "events": [
+                  "ics55-release"
+                ]
+              }
+            ],
+            "tapeouts": [
+              {
+                "id": "ecos-55-first",
+                "name": "ECOS · ICsprout 55 nm (1)",
+                "status": "submitted",
+                "process": "ICsprout 55 nm",
+                "processSource": "ecos-results",
+                "progress": [
+                  {
+                    "stage": "submitted",
+                    "asOf": "2026-01",
+                    "source": "ecos-first-recap",
+                    "note": {
+                      "zh": "ECOS 回顾首轮 GDSII 交付，日期精确到月。",
+                      "en": "ECOS reported submitting the first GDSII layout in January. The report gives no specific day.",
+                      "zh-tw": "ECOS 回顧首輪 GDSII 交付情形，日期只記到月份。",
+                      "ja": "ECOSによると、初回のGDSIIレイアウト提出は1月だった。報告に具体的な日付の記載はない。"
+                    }
+                  },
+                  {
+                    "stage": "fabricated",
+                    "asOf": "2026-07",
+                    "source": "ecos-results",
+                    "note": {
+                      "zh": "团队报告 7 月中旬已有封装后的芯片。具体制造日未公布。",
+                      "en": "The team reported having packaged chips by mid-July. It did not specify when the chips were fabricated.",
+                      "zh-tw": "團隊表示，7 月中旬已有封裝完成的晶片，實際製造日尚未公布。",
+                      "ja": "チームは7月中旬までにパッケージ済みのチップを入手していたと報告した。実際の製造日は公表されていない。"
+                    }
+                  },
+                  {
+                    "stage": "tested",
+                    "asOf": "2026-09-22",
+                    "source": "ecos-results",
+                    "note": {
+                      "zh": "板级测试中，C2 和 C3 的 UART1 与 I2C 出现异常。",
+                      "en": "Board-level tests revealed anomalies on the UART1 and I2C interfaces of C2 and C3.",
+                      "zh-tw": "板級測試中，C2 和 C3 的 UART1 與 I2C 出現異常。",
+                      "ja": "基板上での試験により、C2とC3のUART1およびI2Cインターフェースに異常が見つかった。"
+                    }
+                  }
+                ],
+                "sources": [
+                  "ecos-results",
+                  "ecos-first-recap"
+                ]
+              }
+            ],
+            "metrics": [],
+            "geography": [
+              {
+                "id": "geo-ecos-first-gds-cn",
+                "name": {
+                  "zh": "中国",
+                  "en": "China",
+                  "zh-tw": "中國",
+                  "ja": "中国"
+                },
+                "region": "cn",
+                "role": "institution",
+                "sources": [
+                  "ecos-results",
+                  "ics55-docs"
+                ]
+              },
+              {
+                "id": "geo-ecos-first-results-cn",
+                "name": {
+                  "zh": "中国",
+                  "en": "China",
+                  "zh-tw": "中國",
+                  "ja": "中国"
+                },
+                "region": "cn",
+                "role": "institution",
+                "sources": [
+                  "ecos-results",
+                  "ics55-docs"
+                ]
+              },
+              {
+                "id": "geo-ics55-release-cn",
+                "name": {
+                  "zh": "中国",
+                  "en": "China",
+                  "zh-tw": "中國",
+                  "ja": "中国"
+                },
+                "region": "cn",
+                "role": "institution",
+                "sources": [
+                  "ics55-docs"
+                ]
+              },
+              {
+                "id": "ucas-cn",
+                "name": {
+                  "zh": "中国",
+                  "en": "China",
+                  "zh-tw": "中國",
+                  "ja": "中国"
+                },
+                "region": "cn",
+                "role": "institution",
+                "sources": [
+                  "ysyx-intro",
+                  "ucas-linux"
+                ]
+              }
+            ]
+          },
+          "wiki": {
+            "ysyx": {
+              "zh": "一生一芯由中国科学院大学和中科院计算所联合发起。学生可以从实现处理器开始，在自己设计的硬件上运行软件，沿着这一过程学习计算机系统。\n\n第一期成果包括一颗能运行 Linux 的 64 位处理器 SoC。后续的 YSYX-8 系列还出现在 ECOS 的社区流片测试中。",
+              "zh-tw": "一生一芯由中國科學院大學和中科院計算所聯合發起。學生可以從實作處理器開始，在自己設計的硬體上執行軟體，沿著這一過程學習電腦系統。\n\n第一期成果包括一顆能執行 Linux 的 64 位元處理器 SoC。後續的 YSYX-8 系列還出現在 ECOS 的社群投片測試中。",
+              "en": "The University of Chinese Academy of Sciences and the Institute of Computing Technology launched the program together. Students learn how computer systems work by implementing processors and running software on their own hardware.\n\nThe first cohort produced a 64-bit SoC that ran Linux. The later YSYX-8 series appears in the ECOS community shuttle test report.",
+              "ja": "「一生一芯」は、中国科学院大学と中国科学院計算技術研究所が共同で立ち上げた教育プログラムだ。学生はプロセッサを実装し、自分で設計したハードウェア上でソフトウェアを動かしながら、コンピュータシステムの仕組みを学ぶ。\n\n第1期の成果には、Linuxが動作する64ビットのプロセッサを搭載したSoCがある。後続のYSYX-8シリーズは、ECOSのコミュニティ向け相乗り試作のテスト報告にも登場する。"
+            },
+            "ecos": {
+              "zh": "在首轮社区流片中，ECOS 除了组织芯片设计和制造，还进行了封装后的测试与交付。报告对处理器、存储器和不同接口分别给出了实测情况。\n\n板级测试可以发现仿真阶段未暴露的问题。报告中披露的 UART 和 I²C 异常也保留在事件记录中。",
+              "zh-tw": "在首輪社群投片中，ECOS 除了組織晶片設計和製造，還進行了封裝後的測試與交付。報告對處理器、記憶體和不同介面分別列出實測情況。\n\n板級測試可以發現模擬階段未暴露的問題。報告中公開的 UART 和 I²C 異常也保留在事件記錄中。",
+              "en": "ECOS coordinated chip design and fabrication, then tested and distributed devices after packaging. Its first report describes separate results for processors, memory and interfaces.\n\nBoard testing can reveal issues that simulation misses. The event record preserves the UART and I²C issues noted in the report.",
+              "ja": "ECOSは初回の相乗り試作でチップの設計と製造を取りまとめ、パッケージング後のテストと配布も行った。報告書ではプロセッサ、メモリ、インターフェースごとに実測結果を示している。\n\n基板上で試験すると、シミュレーションでは見つからなかった問題が明らかになることがある。報告書が指摘したUARTとI²Cの異常も、関連する出来事の記録に残している。"
+            },
+            "ics55": {
+              "zh": "ICS55 的器件模型描述电路元件的行为，标准单元库为数字设计提供可复用的逻辑单元。设计规则文件用于检查版图是否符合工艺约束。\n\nECOS 文档把套件首次发布记到月份，并提醒读者区分测试流片与量产资格。这里的日期指套件公开，具体芯片的投片、回片和板级测试需要分别查证。",
+              "zh-tw": "ICS55 的元件模型描述電路元件的行為，標準元件庫為數位設計提供可重複使用的邏輯元件。設計規則檔案用於檢查佈局是否符合製程限制。\n\nECOS 文件把套件首次釋出記到月份，並提醒讀者區分測試投片與量產資格。這裡的日期指套件公開，具體晶片投片、送回與板級測試需要分別查證。",
+              "en": "The device models in ICS55 describe how circuit components behave. Its standard cell library provides reusable logic cells for digital designs. Design rule files let designers check layouts against process constraints.\n\nECOS gives the month of the kit’s first release and distinguishes test runs from qualification for volume production. The date refers to the public release of the kit. Tapeout, chip delivery and board-level testing each require separate evidence.",
+              "ja": "ICS55のデバイスモデルは回路素子の振る舞いを表し、標準セルライブラリはデジタル設計で再利用できる論理セルを提供する。設計ルールファイルを使うと、レイアウトがプロセスの制約を満たしているかを確認できる。\n\nECOSの資料ではキットの初回公開時期を年月で示し、テストチップの試作と量産に向けた認定を区別している。ここでの日付はキットの公開時期を指す。個々のチップのテープアウト、受領、基板上での試験にはそれぞれ別の裏付けが必要だ。"
+            }
+          },
+          "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+          "ui": "90a04a60df003ee4c62da223fb36b3f96fb70c7e028485d0000b08b94412b5d0"
+        },
+        "review": {
+          "batch": "education",
+          "base": 120,
+          "versions": {
+            "facts": "3edb1996569cbfe36baf96cad93eda692e6a90a23edcfff0829031cc0b4b2d35",
+            "zh": "788d76b56a6b6ee758194ad1ac4d604b21b82af45e3df188a5c721ac25f64b41",
+            "en": "cd2165288d0bed09a77b60cd566fe14878e46d05daf7da88995fe24a049d4104",
+            "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+            "ui": "90a04a60df003ee4c62da223fb36b3f96fb70c7e028485d0000b08b94412b5d0",
+            "zh-tw": "23abc5df818491b1842f37618a7aa0f4db58e964a6feaa2b78f115db89080f85",
+            "ja": "d9b60b031d68ff55a5043b4c92fbc822a5ce914adaff7798292847d31f1111ec"
+          },
+          "decision": "approve",
+          "editor": "Codex (delegated)",
+          "reviewedAt": "2027-01-01T13:36:58.798Z",
+          "checks": {
+            "facts": true,
+            "zh": true,
+            "en": true,
+            "terminology": true,
+            "numbersAndUnits": true,
+            "attributionAndUncertainty": true,
+            "interfaceCopy": true,
+            "captionsAndAltText": true,
+            "zh-tw": true,
+            "ja": true
+          },
+          "evidence": [
+            {
+              "id": "p12-ecos-board",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ysyx-intro",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ucas-linux",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-results",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ics55-docs",
+              "original": true,
+              "identity": false,
+              "identityEvidence": ""
+            },
+            {
+              "id": "ecos-first-recap",
+              "original": true,
+              "identity": true,
+              "identityEvidence": "https://x.com/openecos"
+            }
+          ],
+          "reason": "Delegated four-language interface review after removing trailing blank lines. Verified identical visible content and evidence against the signed event entries. Retained prior receipts for unchanged evidence. Proof d38466302cad5095"
+        }
+      }
+    ],
+    "reason": "Align the reviewed interface fingerprint with the final source formatting. All event facts and translations remain unchanged."
+  },
+  "id": "55c45fc6dd906d40eefbf96d2987690e59cad7ef5c36b66b5840e599f9949795"
+}

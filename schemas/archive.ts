@@ -26,12 +26,15 @@ export const progressStages = ['planned', 'submitted', 'fabricated', 'returned',
 const citation = z.strictObject({ source: id, locator: text });
 export const detailFields = ['title', 'summary', 'technical', 'limitations'] as const;
 export const detailKinds = ['talk', 'lightning', 'keynote', 'panel', 'tutorial', 'workshop',
-  'opening', 'discussion', 'closing', 'design', 'entry', 'release', 'lesson', 'publication'] as const;
+  'opening', 'discussion', 'closing', 'design', 'entry', 'release', 'lesson', 'publication', 'statistics', 'experiment'] as const;
 const eventDetail = z.strictObject({
   id, kind: z.enum(detailKinds), title: localized, originalTitle: text,
   on: date, start: z.iso.time({precision: -1}).optional(), section: text.optional(),
-  status: z.enum(['tentative', 'listed', 'confirmed', 'cancelled', 'absent']),
+  status: z.enum(['tentative', 'listed', 'confirmed', 'cancelled', 'absent', 'catalogued']),
   partOf: id.optional(),
+  counts: z.array(z.strictObject({
+    unit: z.enum(['submissions','teams','seats']), value: z.int().nonnegative(), evidence: citation,
+  })).min(1).optional(),
   relatedEvents: z.array(z.strictObject({event:id, evidence:citation})).min(1).optional(),
   evidence: citation,
   // Agenda evidence alone is sufficient for a searchable record.
@@ -43,7 +46,7 @@ const eventDetail = z.strictObject({
     actor: id.optional(), evidence: citation, identityEvidence: citation.optional(),
   })).optional(),
   links: z.array(z.strictObject({
-    target: id, relation: z.enum(['about','uses','implements','hosted-by','affiliated-with','mentions','integrates']),
+    target: id, relation: z.enum(['about','uses','implements','hosted-by','affiliated-with','mentions','integrates','supports']),
     subject: id.optional(),
     evidence: citation,
   })).optional(),
@@ -138,7 +141,7 @@ function archiveWith<T extends typeof legacyText | typeof trilingualText | typeo
       actor:id, role:localized, source:id,
     })).min(1).optional(),
     details: z.array(eventDetail).min(1).optional(),
-    programStart: z.iso.date().optional(),
+    programStart: date.optional(),
     programContext: z.array(z.strictObject({event:id, evidence:citation})).min(1).optional(),
     on: date, end: date.optional(),
     entity: id, shuttle: id.optional(), sources: links,

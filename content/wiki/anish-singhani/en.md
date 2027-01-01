@@ -1,0 +1,1 @@
+The department profiled Singhani as a senior in electrical and computer engineering while teaching the course. The course repository credits Bill Nace as adviser and preserves demonstrations of synthesis, simulation and physical design.

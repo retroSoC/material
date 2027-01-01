@@ -59,6 +59,7 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
     // Restore the original v116 evidence pin for this historical replay.
     // Later editions add program details while the July article text remains unchanged.
     const historical = parseIssues(insightCopy('.')!);
+    historical.find(i=>i.id==='from-pdk-to-silicon')!.pin='3565aaf66c74dff8c2500659f19833f4bc136275194cdfb711682f4f719a4e4c';
     historical.find(i=>i.id==='open-flows-july')!.pin='e85048b1c09076e6803b2f42cb1b1b1ed7bccda396a50f25a8acbff21c864917';
     const copy=JSON.stringify(historical);
     const issues=approvedIssues(data,copy);

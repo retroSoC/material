@@ -1,18 +1,18 @@
 {
   "batch": "open-ic-education",
-  "base": 107,
+  "base": 119,
   "versions": {
-    "facts": "21784213f556beb0c3471aab0cb90023bb0ec52bd60273cd6082d6c7038894b2",
-    "zh": "6f61e00ddb41ed48a1ae6a7b5d06d75f0c27bac5391fcff341b87dec147177ae",
-    "en": "f5cfa8c4c89845b398a9482c606566e699e3728b67b4ea363f25ae41062bae7e",
+    "facts": "9d466658f27d7fcd2f5e98ad81d200c3c6a3d61865934e986b82341ef97852f2",
+    "zh": "35a49feac5f543031b7163def39b7cf534213e1c188ebf751253f22f1e0b3ee5",
+    "en": "9852bd77b9d645687a20a69194a7fbdb4686251b1ab2662cd0a6992e26559552",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "9470812e674d117cb28028a683d8bf3835ee91c9fc85c5aee9ccb654509dfa0b",
-    "zh-tw": "2ab1bf7d16defacb1fce03d8ddb41ae789b788ef9d1f1a01e4c9674d2a23bdaf",
-    "ja": "8afbcba654386e5c01fc4b2a79f46b9fe084f7da1658bb072607b2ec4fbd8d6e"
+    "ui": "31afa6ed829381fe44cc3a02b305b314f8fa7250303d6d2a4ec0282fa929c9a1",
+    "zh-tw": "0b7db8b694c2db82206cfe928915e94f82940cdd3494ada945250a3d7f425084",
+    "ja": "4153c496adb43981a20a787ccb9b001cf15a629df4e42c9d574d1c733ef0c35f"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2027-01-01T07:53:34.673Z",
+  "reviewedAt": "2027-01-01T13:34:04.054Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,96 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "chipathon-projects-2022",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-bibliography",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-example",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilator-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "verilator-origins",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-verilator",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "cocotb-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "cocotb-ten",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "cocotb-maintainers",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-cocotb-module",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-call",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "proppy-xls",
       "original": true,
@@ -1839,5 +1929,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Delegated four-language FSiC and interface review. Checked agenda coverage, credits, source scope, dated relationships, recording metadata and unresolved names. Retained prior receipts for unchanged evidence. Proof 6745c8ea9fc8998c"
+  "reason": "Delegated review of the four-language interface and event entries. Checked design-specific evidence, dates, distinct contest units, course terms, authorship, version scope and trace links. Retained prior receipts for unchanged evidence. Proof 4a16ba8cdfc1258f"
 }

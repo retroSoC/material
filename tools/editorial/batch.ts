@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { archiveSchema, legacyArchiveSchema, trilingualArchiveSchema, languages, type Archive, type Language } from '../../schemas/archive';
+import { archiveSchema, legacyArchiveSchema, trilingualArchiveSchema, languages, detailFields, type EventDetail, type Archive, type Language } from '../../schemas/archive';
 import { validateArchive } from '../archive';
 
 export const slug = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
@@ -170,7 +170,7 @@ export function draftInspector(root: string, requireChecked = false) {
   };
 }
 
-function selectDraft(
+export function selectDraft(
   root: string,
   selection: Batch,
   requireChecked: boolean,
@@ -215,6 +215,18 @@ export const localizedFields = {
   metrics: [],
 } as const;
 
+export function detailFacts(details: EventDetail[], append: (key: string, value: EventDetail['title']) => void) {
+  return details.map(detail => {
+    const facts: Partial<EventDetail> = { ...detail };
+    for (const field of detailFields) {
+      const value = detail[field];
+      if (value) append('detail.' + detail.id + '.' + field, value);
+      delete facts[field];
+    }
+    return facts;
+  });
+}
+
 // Store independent fingerprints so an editor can see which side changed.
 // Shared references and metadata are part of the fact revision.
 export function revisions(snapshot: PublishedSnapshot) {
@@ -231,6 +243,8 @@ export function revisions(snapshot: PublishedSnapshot) {
   for (const group of groups)
     for (const row of snapshot.data[group]) {
       const facts: Record<string, unknown> = { ...row };
+      if ('details' in row && row.details)
+        facts.details = detailFacts(row.details, (key, value) => append(row.id, key, value));
       for (const field of localizedFields[group]) {
         const pair = facts[field] as Record<Language, string>;
         append(row.id, field, pair);

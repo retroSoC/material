@@ -22,6 +22,35 @@ export const designRoles = ['design','component','demonstration','intent'] as co
 export const designStages = ['planned','listed','submitted','fabricated','returned','tested'] as const;
 export const progressStages = ['planned', 'submitted', 'fabricated', 'returned', 'tested', 'shipped', 'cancelled'] as const;
 
+// A citation locates an assertion within a source, not just a conference URL.
+const citation = z.strictObject({ source: id, locator: text });
+export const detailFields = ['title', 'summary', 'technical', 'limitations'] as const;
+export const detailKinds = ['talk', 'lightning', 'keynote', 'panel', 'tutorial', 'workshop',
+  'opening', 'discussion', 'closing', 'design', 'entry', 'release', 'lesson', 'publication'] as const;
+const eventDetail = z.strictObject({
+  id, kind: z.enum(detailKinds), title: localized, originalTitle: text,
+  on: date, start: z.iso.time({precision: -1}).optional(), section: text.optional(),
+  status: z.enum(['tentative', 'listed', 'confirmed', 'cancelled', 'absent']),
+  evidence: citation,
+  // Agenda evidence alone is sufficient for a searchable record.
+  summary: localized.optional(), summaryEvidence: citation.optional(),
+  technical: localized.optional(), technicalEvidence: citation.optional(),
+  limitations: localized.optional(),
+  credits: z.array(z.strictObject({
+    name: text, affiliation: text.optional(), role: z.enum(['speaker','moderator','author','designer','teacher','organizer']),
+    actor: id.optional(), evidence: citation, identityEvidence: citation.optional(),
+  })).optional(),
+  links: z.array(z.strictObject({
+    target: id, relation: z.enum(['about','uses','implements','hosted-by','affiliated-with']),
+    evidence: citation,
+  })).optional(),
+  resources: z.array(z.strictObject({
+    kind: z.enum(['slides','video','paper','code','documentation']), url: z.url({protocol:/^https$/}),
+    evidence: citation, checkedOn: z.iso.date().optional(),
+  })).optional(),
+});
+export type EventDetail = z.infer<typeof eventDetail>;
+
 // The legacy validator is reserved for replaying immutable bilingual snapshots.
 function archiveWith<T extends typeof legacyText | typeof trilingualText | typeof localized>(localized: T) {
   const source = z.strictObject({
@@ -102,6 +131,7 @@ function archiveWith<T extends typeof legacyText | typeof trilingualText | typeo
     contributions: z.array(z.strictObject({
       actor:id, role:localized, source:id,
     })).min(1).optional(),
+    details: z.array(eventDetail).min(1).optional(),
     on: date, end: date.optional(),
     entity: id, shuttle: id.optional(), sources: links,
     // A legacy location is one documented place. Never project a multi-place

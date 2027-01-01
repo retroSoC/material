@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { parse, parseDocument, stringify } from 'yaml';
 import { z } from 'zod';
-import { archiveSchema, languages, progressStages, type Language } from '../../schemas/archive';
+import { archiveSchema, detailFields, languages, progressStages, type Language } from '../../schemas/archive';
 import { article, digest, drafts, glossary, localizedFields, read, slug } from './batch';
 
 export function save(file: string, text: string) {
@@ -46,6 +46,19 @@ function material(root: string, id: string, to: Language) {
     });
   }
   if (group === 'events') {
+    const details = z.array(z.object({
+      id: slug, title: localized, summary: localized.optional(),
+      technical: localized.optional(), limitations: localized.optional(),
+    })).default([]);
+    details.parse(row.details).forEach((entry, i) => {
+      for (const field of detailFields) {
+        const value = entry[field];
+        if (!value) continue;
+        const key = 'detail.' + entry.id + '.' + field;
+        if (fields.has(key)) throw Error(id + ': duplicate detail ID');
+        fields.set(key, { value, path: ['details', i, field] });
+      }
+    });
     const designs=z.array(z.object({id:slug,name:localized,note:localized})).default([]);
     designs.parse(row.designLinks).forEach((entry,i)=>{
       for(const field of ['name','note'] as const){

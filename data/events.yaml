@@ -315,6 +315,82 @@
       sources:
         - ecos-results
 
+  details:
+    - id: "first-run-ysyx-8-c1"
+      kind: "design"
+      on: "2026-09-22"
+      originalTitle: "YSYX-8-C1 chip (tapeout ID: SoC3)"
+      title: {"zh":"YSYX-8-C1（SoC3）板级测试","zh-tw":"YSYX-8-C1（SoC3）板級測試","en":"YSYX-8-C1 · SoC3 board tests","ja":"YSYX-8-C1（SoC3）の基板試験"}
+      status: "confirmed"
+      evidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C1 (SoC3)"}
+      summary: {"zh":"ECOS 2026 年 9 月 22 日的首轮报告将 C1 对应到 SoC3。C1 通过了报告列出的板级测试，测试日期未单列。","zh-tw":"ECOS 2026 年 9 月 22 日的首輪報告將 C1 對應至 SoC3。C1 通過報告列出的板級測試，未另列測試日期。","ja":"ECOSが2026年9月22日に公開した初回報告ではC1はSoC3に対応する。C1は報告にある基板上での試験に合格した。試験日の記載はない。","en":"The ECOS report of September 22, 2026 identifies C1 as SoC3. The chip passed the board-level tests listed in the report. The report gives no test date."}
+      summaryEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C1 (SoC3)"}
+      technical: {"zh":"4 个处理器核共享一个 SoC，后端采用扁平化流程。测试覆盖 PSRAM 读写、GPIO、PWM、计时器和 QSPI 等模块。","zh-tw":"4 個處理器核心共用一個 SoC，後端採用扁平化流程。測試涵蓋 PSRAM 讀寫、GPIO、PWM、計時器與 QSPI 等模組。","en":"Four cores share a SoC implemented with a flat backend flow. Checks included PSRAM reads and writes, GPIO, PWM, the timer and QSPI.","ja":"4コアが1つのSoCを共有し、バックエンドはフラットに実装した。PSRAMの読み書きやGPIO、PWM、タイマー、QSPIなどを試験した。"}
+      technicalEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C1 (SoC3)"}
+      limitations: {"zh":"日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。","zh-tw":"日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。","en":"The date is the publication date. The batch submission does not date the individual handoff or test.","ja":"日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"}
+      resources: [{"kind":"documentation","url":"https://openecos.com/en/news/20260922_1st_55nm_tapeout_results","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C1 (SoC3)"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"ecos-first-gds","evidence":{"source":"ecos-results","locator":"§01 · first ICS 55nm shuttle / §02 · SoC3"}}]
+      links: [{"target":"ysyx","relation":"about","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C1 (SoC3)"}},{"target":"ics55","relation":"uses","evidence":{"source":"ecos-results","locator":"§01 · ICsprout 55nm"}}]
+    - id: "first-run-ysyx-8-c2"
+      kind: "design"
+      on: "2026-09-22"
+      originalTitle: "YSYX-8-C2 chip (tapeout ID: SoC1)"
+      title: {"zh":"YSYX-8-C2（SoC1）板级测试","zh-tw":"YSYX-8-C2（SoC1）板級測試","en":"YSYX-8-C2 · SoC1 board tests","ja":"YSYX-8-C2（SoC1）の基板試験"}
+      status: "confirmed"
+      evidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C2 (SoC1)"}
+      summary: {"zh":"2026 年 9 月 22 日发布的首轮报告将 C2 对应到 SoC1。板级测试发现 UART1 和 I²C 异常，其余所列项目通过。","zh-tw":"2026 年 9 月 22 日發布的首輪報告將 C2 對應至 SoC1。板級測試發現 UART1 與 I²C 異常，其餘列出的項目均通過。","ja":"2026年9月22日公表の初回報告ではC2はSoC1に対応する。基板上の試験でUART1とI²Cに異常が見つかったが、記載されたほかの項目には合格した。","en":"The September 22, 2026 report identifies C2 as SoC1. Board-level tests revealed anomalies on UART1 and I²C. The chip passed the other tests listed."}
+      summaryEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C2 (SoC1)"}
+      technical: {"zh":"13 个处理器核共享一个 SoC。报告还展示了 C2 分别在测试板和 StarrySky L4 上驱动 QSPI 彩屏。","zh-tw":"13 個處理器核心共用一個 SoC。報告也展示 C2 分別在測試板和 StarrySky L4 上驅動 QSPI 彩色螢幕。","en":"Thirteen cores share one SoC. The report shows C2 driving a QSPI display on both a test board and StarrySky L4.","ja":"13コアが1つのSoCを共有する。試験基板とStarrySky L4のそれぞれでC2がQSPIカラー画面を駆動する例がある。"}
+      technicalEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C2 (SoC1)"}
+      limitations: {"zh":"日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。","zh-tw":"日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。","en":"The date is the publication date. The batch submission does not date the individual handoff or test.","ja":"日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"}
+      resources: [{"kind":"documentation","url":"https://openecos.com/en/news/20260922_1st_55nm_tapeout_results","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C2 (SoC1)"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"ecos-first-gds","evidence":{"source":"ecos-results","locator":"§01 · first ICS 55nm shuttle / §02 · SoC1"}}]
+      links: [{"target":"ysyx","relation":"about","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C2 (SoC1)"}},{"target":"ics55","relation":"uses","evidence":{"source":"ecos-results","locator":"§01 · ICsprout 55nm"}}]
+    - id: "first-run-ysyx-8-c3"
+      kind: "design"
+      on: "2026-09-22"
+      originalTitle: "YSYX-8-C3 chip (tapeout ID: SoC2)"
+      title: {"zh":"YSYX-8-C3（SoC2）板级测试","zh-tw":"YSYX-8-C3（SoC2）板級測試","en":"YSYX-8-C3 · SoC2 board tests","ja":"YSYX-8-C3（SoC2）の基板試験"}
+      status: "confirmed"
+      evidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C3 (SoC2)"}
+      summary: {"zh":"2026 年 9 月 22 日的报告记录了 YSYX-8-C3（SoC2）的 UART1 和 I²C 异常。同一报告另列社区设计 ECOS C3（SoC4）。","zh-tw":"2026 年 9 月 22 日的報告記載 YSYX-8-C3（SoC2）的 UART1 與 I²C 異常。同一報告另列社群設計 ECOS C3（SoC4）。","ja":"2026年9月22日の報告にはYSYX-8-C3（SoC2）のUART1とI²Cの異常が記されている。同じ報告にはコミュニティ設計のECOS C3（SoC4）が別に掲載されている。","en":"The September 22, 2026 report notes UART1 and I²C anomalies on YSYX-8-C3 (SoC2). It lists the community design ECOS C3 (SoC4) separately."}
+      summaryEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C3 (SoC2)"}
+      technical: {"zh":"13 个处理器核共享一个 SoC。除报告指出的两项异常外，PSRAM、GPIO、PWM、TIMER、RNG、CRC 和 QSPI 均通过所列测试。","zh-tw":"13 個處理器核心共用一個 SoC。除報告列出的兩項異常外，PSRAM、GPIO、PWM、TIMER、RNG、CRC 與 QSPI 均通過所列測試。","en":"Thirteen cores share one SoC. PSRAM, GPIO, PWM, TIMER, RNG, CRC and QSPI passed the reported checks alongside the two interface anomalies.","ja":"13コアが1つのSoCを共有する。2件の異常のほかに、PSRAM、GPIO、PWM、TIMER、RNG、CRC、QSPIの試験合格が報告された。"}
+      technicalEvidence: {"source":"ecos-results","locator":"§02 · YSYX-8-C3 (SoC2)"}
+      limitations: {"zh":"日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。","zh-tw":"日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。","en":"The date is the publication date. The batch submission does not date the individual handoff or test.","ja":"日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"}
+      resources: [{"kind":"documentation","url":"https://openecos.com/en/news/20260922_1st_55nm_tapeout_results","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C3 (SoC2)"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"ecos-first-gds","evidence":{"source":"ecos-results","locator":"§01 · first ICS 55nm shuttle / §02 · SoC2"}}]
+      links: [{"target":"ysyx","relation":"about","evidence":{"source":"ecos-results","locator":"§02 · YSYX-8-C3 (SoC2)"}},{"target":"ics55","relation":"uses","evidence":{"source":"ecos-results","locator":"§01 · ICsprout 55nm"}}]
+    - id: "first-run-ecos-t1"
+      kind: "design"
+      on: "2026-09-22"
+      originalTitle: "ECOS T1 chip (tapeout ID: SoC6)"
+      title: {"zh":"ECOS T1（SoC6）板级测试","zh-tw":"ECOS T1（SoC6）板級測試","en":"ECOS T1 · SoC6 board tests","ja":"ECOS T1（SoC6）の基板試験"}
+      status: "confirmed"
+      evidence: {"source":"ecos-results","locator":"§02 · ECOS T1 (SoC6)"}
+      summary: {"zh":"T1 把 CL1 处理器核与定制 SoC 集成在一起。团队验证了锁相环和 JTAG 基本在线调试功能。","zh-tw":"T1 整合 CL1 處理器核心與客製化 SoC。團隊驗證了鎖相迴路和 JTAG 基本線上除錯功能。","en":"T1 combines the CL1 processor with a custom SoC. Tests covered the PLL and demonstrated basic live debugging over JTAG.","ja":"T1はCL1プロセッサと独自のSoCを集積する。PLLを検証し、JTAGで基本的なオンラインデバッグを確認した。"}
+      summaryEvidence: {"source":"ecos-results","locator":"§02 · ECOS T1 (SoC6)"}
+      technical: {"zh":"PLL 分频输出为 100 MHz 和 50 MHz。T1 还测试了 ISRAM、I²C EEPROM、QSPI PSRAM、GPIO 和中断等功能。","zh-tw":"PLL 除頻輸出為 100 MHz 和 50 MHz。T1 另測試了 ISRAM、I²C EEPROM、QSPI PSRAM、GPIO 與中斷等功能。","en":"The divided PLL outputs measured 100 MHz and 50 MHz. Additional checks included ISRAM, I²C EEPROM, QSPI PSRAM, GPIO and interrupts.","ja":"PLLの分周出力は100 MHzと50 MHz。ISRAM、I²C EEPROM、QSPI PSRAM、GPIO、割り込みなども試験した。"}
+      technicalEvidence: {"source":"ecos-results","locator":"§02 · ECOS T1 (SoC6)"}
+      limitations: {"zh":"日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。","zh-tw":"日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。","en":"The date is the publication date. The batch submission does not date the individual handoff or test.","ja":"日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"}
+      resources: [{"kind":"documentation","url":"https://openecos.com/en/news/20260922_1st_55nm_tapeout_results","evidence":{"source":"ecos-results","locator":"§02 · ECOS T1 (SoC6)"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"ecos-first-gds","evidence":{"source":"ecos-results","locator":"§01 · first ICS 55nm shuttle / §02 · SoC6"}}]
+      links: [{"target":"ecos","relation":"about","evidence":{"source":"ecos-results","locator":"§02 · ECOS T1 (SoC6)"}},{"target":"ics55","relation":"uses","evidence":{"source":"ecos-results","locator":"§01 · ICsprout 55nm"}}]
+    - id: "first-run-ecos-t2"
+      kind: "design"
+      on: "2026-09-22"
+      originalTitle: "ECOS T2 chip (tapeout ID: Ana1)"
+      title: {"zh":"ECOS T2（Ana1）板级测试","zh-tw":"ECOS T2（Ana1）板級測試","en":"ECOS T2 · Ana1 board tests","ja":"ECOS T2（Ana1）の基板試験"}
+      status: "confirmed"
+      evidence: {"source":"ecos-results","locator":"§02 · ECOS T2 (Ana1)"}
+      summary: {"zh":"T2 是对照芯片。团队只测试了独立锁相环，所测波形符合预期。","zh-tw":"T2 是對照晶片。團隊僅測試獨立鎖相迴路，量測波形符合預期。","en":"T2 was the control chip. The team tested only the standalone PLL and observed the expected waveforms.","ja":"比較用チップT2では独立したPLLのみを試験し、想定した波形を確認した。"}
+      summaryEvidence: {"source":"ecos-results","locator":"§02 · ECOS T2 (Ana1)"}
+      technical: {"zh":"报告给出八分频后的 100 MHz 和 50 MHz 输出。T1 的处理器和外设测试不属于 T2。","zh-tw":"報告列出八除頻後的 100 MHz 和 50 MHz 輸出。T1 的處理器和周邊測試不適用於 T2。","en":"The report shows 100 MHz and 50 MHz outputs after division by eight. Processor and peripheral checks on T1 do not apply to T2.","ja":"8分周後の100 MHzと50 MHzの出力を確認した。T1のプロセッサと周辺回路の試験結果はT2には適用できない。"}
+      technicalEvidence: {"source":"ecos-results","locator":"§02 · ECOS T2 (Ana1)"}
+      limitations: {"zh":"日期为报告发布日期。送件记录只列整批，缺少逐片交接日期和实测日期。","zh-tw":"日期為報告發布日。送件紀錄僅列整批，缺少各晶片的交件日及實測日。","en":"The date is the publication date. The batch submission does not date the individual handoff or test.","ja":"日付は報告の公開日。初回分の提出記録からは個別の引き渡し日や試験日を特定できない。"}
+      resources: [{"kind":"documentation","url":"https://openecos.com/en/news/20260922_1st_55nm_tapeout_results","evidence":{"source":"ecos-results","locator":"§02 · ECOS T2 (Ana1)"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"ecos-first-gds","evidence":{"source":"ecos-results","locator":"§01 · first ICS 55nm shuttle / §02 · Ana1"}}]
+      links: [{"target":"ecos","relation":"about","evidence":{"source":"ecos-results","locator":"§02 · ECOS T2 (Ana1)"}},{"target":"ics55","relation":"uses","evidence":{"source":"ecos-results","locator":"§01 · ICsprout 55nm"}}]
 - id: ttihp-call
   placeReview: {"status":"located","note":{"zh":"征集表列出德国 IHP 的 2703 班车，未据此确认已提交。","zh-tw":"徵集表列出德國 IHP 的 2703 共乘批次，無法據此確認已提交。", "ja":"募集表にはドイツのIHPの2703シャトルが掲載されているが、設計の提出までは確認できない。", "en":"The call lists shuttle 2703 from Germany’s IHP. Submission is unconfirmed."},"source":"shuttle-list"}
   location: "geo-ttihp-call-de"
@@ -465,6 +541,20 @@
     en: The Yosys bibliography lists C. Wolf’s thesis on the open synthesis suite at Vienna University of Technology. It gives the year without a month or day.
   sources: [yosys-bibliography]
 
+  details:
+    - id: "yosys-bachelor-2013"
+      kind: "publication"
+      on: "2013"
+      originalTitle: "Design and implementation of the yosys open synthesis suite"
+      title: {"zh":"Yosys 开源综合套件的设计与实现","zh-tw":"Yosys 開源合成套件的設計與實作","en":"Design and implementation of the Yosys open synthesis suite","ja":"オープンソース論理合成ツールYosysの設計と実装"}
+      status: "confirmed"
+      evidence: {"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"}
+      summary: {"zh":"Yosys 的参考文献将 C. Wolf 介绍这套开源综合工具的论文列在维也纳工业大学名下，日期只精确到年。","zh-tw":"Yosys 的參考文獻將 C. Wolf 介紹這套開源合成工具的論文列在維也納工業大學名下，日期只精確到年。","ja":"Yosysの参考文献一覧には、このオープンソースの論理合成ツールを紹介したC. Wolfのウィーン工科大学での卒業論文が挙げられている。日付の記載は年のみ。","en":"The Yosys bibliography lists C. Wolf’s thesis on the open synthesis suite at Vienna University of Technology. It gives the year without a month or day."}
+      summaryEvidence: {"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"}
+      limitations: {"zh":"按书目保留作者缩写。书目未列答辩日期、软件版本或全文链接。","zh-tw":"依書目保留作者縮寫。書目未列口試日期、軟體版本或全文連結。","en":"The original initials are retained. The citation gives no defense date, software version or full-text link.","ja":"著者名は書誌のイニシャルのままとした。審査日、ソフトウェアの版、本文へのリンクは記載されていない。"}
+      resources: [{"kind":"documentation","url":"https://yosyshq.readthedocs.io/projects/yosys/en/latest/bib.html","evidence":{"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      credits: [{"role":"author","name":"C. Wolf","affiliation":"Vienna University of Technology","evidence":{"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"}}]
+      links: [{"target":"yosys","relation":"about","evidence":{"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"}},{"target":"fsic-org-tu-wien","relation":"affiliated-with","evidence":{"source":"yosys-bibliography","locator":"Literature references · C. Wolf · Bachelor Thesis, 2013"}}]
 - id: qflow-v1
   placeReview: {"status":"insufficient","note":{"zh":"qflow 版本表只给出发布日期。","zh-tw":"qflow 版本表僅列出發布日期。", "ja":"qflowのバージョン一覧には公開日のみ記載されている。", "en":"The qflow log dates the release without a location."},"source":"qflow-versions"}
   on: '2013-04'
@@ -2185,11 +2275,7 @@
     zh-tw: "據 SSCS 年表，評委從 54 份投稿中選出 10 個國家的 22 支隊伍。後續使用 8 個製造名額。"
     ja: "SSCSの年表によると、審査員は応募54件から10か国の22チームを選出した。その後、選出されたチームは8つの製造枠を共有した。"
     en: According to the SSCS timeline, judges selected 22 teams in ten countries from 54 submissions. The teams later shared eight fabrication slots.
-  sources:
-    - pico-timeline
-    - pico-slides
-    - pico-2022-column
-    - cubesat-slides
+  sources: ["pico-timeline","pico-slides","pico-2022-column","cubesat-slides","chipathon-projects-2022"]
   related:
     - cubesat-team
   contributions:
@@ -2201,6 +2287,276 @@
         ja: "チリ、ウルグアイ、アルゼンチンのチームが参加し、キューブサット向けの3レベル・フライングキャパシタコンバータを設計した。"
         en: The Chilean, Uruguayan and Argentine team participated in this edition with a three-level flying-capacitor converter for CubeSats.
 
+  details:
+    - id: "chipathon-2022-counts"
+      kind: "statistics"
+      on: "2022"
+      originalTitle: "Second open-source Chipathon"
+      title: {"zh":"第二届 Chipathon 的投稿、入选团队与流片名额","zh-tw":"第二屆 Chipathon 的投稿、入選團隊與投片名額","en":"Second Chipathon submissions, selections and shuttle seats","ja":"第2回Chipathonの応募・選出・試作枠"}
+      status: "confirmed"
+      evidence: {"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"}
+      summary: {"zh":"评委从 54 份投稿中选出来自 10 个国家的 22 支团队。团队合并设计，共用 2022 年 12 月的 8 个资助名额。","zh-tw":"評審從 54 份投稿中選出來自 10 個國家的 22 支團隊。各隊整合設計，共用 2022 年 12 月的 8 個補助名額。","en":"From 54 submissions the jury selected 22 teams across ten countries. They combined designs to share eight sponsored shuttle seats in December 2022.","ja":"54件の応募から10か国の22チームを選出した。複数の設計をまとめ、2022年12月の助成枠8件を共有した。"}
+      summaryEvidence: {"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"}
+      limitations: {"zh":"这些数字不能确定每份投稿的身份、所属团队或名额分配。","zh-tw":"這些數字無法確定各件投稿的身分、所屬團隊或名額分配。","en":"These totals do not identify individual proposals, their teams or their seat assignments.","ja":"集計から個々の応募作品やチーム、枠の割り当ては特定できない。"}
+      resources: [{"kind":"documentation","url":"https://sscs.ieee.org/technical-committees/tc-ose/sscs-pico-program/","evidence":{"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      counts: [{"unit":"submissions","value":54,"evidence":{"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"}},{"unit":"teams","value":22,"evidence":{"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"}},{"unit":"seats","value":8,"evidence":{"source":"pico-timeline","locator":"March 2022 · second open-source Chipathon"}}]
+    - id: "chipathon-cubesat-converter"
+      kind: "entry"
+      on: "2022-12"
+      originalTitle: "Integrated 3LFCC for CubeSats"
+      title: {"zh":"立方星供电用三级飞跨电容变换器","zh-tw":"立方衛星供電用三級飛跨電容轉換器","en":"Three-level flying-capacitor converter for CubeSats","ja":"CubeSat向け3レベル・フライングキャパシタコンバータ"}
+      status: "confirmed"
+      evidence: {"source":"cubesat-slides","locator":"pp. 7–9 · IEEE SSCS Chipathon 2022 · 3LFCC"}
+      summary: {"zh":"智利、乌拉圭和阿根廷的团队参加了这届活动，设计面向立方星的三级飞跨电容变换器。","zh-tw":"智利、烏拉圭和阿根廷的團隊參加了這屆活動，設計針對立方衛星的三級飛跨電容變換器。","ja":"チリ、ウルグアイ、アルゼンチンのチームが参加し、キューブサット向けの3レベル・フライングキャパシタコンバータを設計した。","en":"The Chilean, Uruguayan and Argentine team participated in this edition with a three-level flying-capacitor converter for CubeSats."}
+      summaryEvidence: {"source":"cubesat-slides","locator":"pp. 7–9 · IEEE SSCS Chipathon 2022 · 3LFCC"}
+      technical: {"zh":"团队报告 2022 年 12 月送件、2023 年 11 月交付芯片。","zh-tw":"團隊報告 2022 年 12 月送件、2023 年 11 月交付晶片。","en":"The team reports tapeout in December 2022 and chip delivery in November 2023.","ja":"チームの報告では2022年12月にテープアウトし、2023年11月にチップが届いた。"}
+      technicalEvidence: {"source":"cubesat-slides","locator":"pp. 7–9 · IEEE SSCS Chipathon 2022 · 3LFCC"}
+      limitations: {"zh":"报告未给出 Efabless 项目编号，与目录 881 的对应关系待核。","zh-tw":"報告未提供 Efabless 專案編號，與目錄 881 的對應關係待查。","en":"The slides give no Efabless ID. A match with listing 881 remains unconfirmed.","ja":"資料にはEfablessの番号がなく、目録881との対応は未確認。"}
+      resources: [{"kind":"slides","url":"https://wiki.f-si.org/images/4/4f/Marin_Rojas.pdf","evidence":{"source":"cubesat-slides","locator":"pp. 7–9 · IEEE SSCS Chipathon 2022 · 3LFCC"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      links: [{"target":"cubesat-team","relation":"about","evidence":{"source":"cubesat-slides","locator":"pp. 7–9 · IEEE SSCS Chipathon 2022 · 3LFCC"}}]
+    - id: "chipathon-2022-851"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Low power 130nm CMOS 10 Bit SAR ADC"
+      title: {"zh":"851 · 低功耗 130 nm CMOS 10 位 SAR ADC","zh-tw":"851 · 低功耗 130 nm CMOS 10 位元 SAR ADC","en":"851 · Low power 130nm CMOS 10 Bit SAR ADC","ja":"851 · 低消費電力130 nm CMOS 10ビットSAR ADC"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/851"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 851。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 851。","en":"The Efabless 2022 Chipathon directory lists this design as project 851.","ja":"Efablessの2022年Chipathon目録にプロジェクト851として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/851"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/851"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-855"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Analog Baseband Circuitry For 60GHz Receivers"
+      title: {"zh":"855 · 60 GHz 接收机模拟基带电路","zh-tw":"855 · 60 GHz 接收器類比基頻電路","en":"855 · Analog Baseband Circuitry For 60GHz Receivers","ja":"855 · 60 GHz受信機用アナログベースバンド回路"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/855"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 855。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 855。","en":"The Efabless 2022 Chipathon directory lists this design as project 855.","ja":"Efablessの2022年Chipathon目録にプロジェクト855として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/855"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/855"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-872"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "SPATIAL SD ADC"
+      title: {"zh":"872 · 空间 SD ADC","zh-tw":"872 · 空間 SD ADC","en":"872 · SPATIAL SD ADC","ja":"872 · 空間SD ADC"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/872"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 872。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 872。","en":"The Efabless 2022 Chipathon directory lists this design as project 872.","ja":"Efablessの2022年Chipathon目録にプロジェクト872として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/872"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/872"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-873"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "ENCRYPTED LSB STEGANOGRAPHY WITH AES ACCELERATOR"
+      title: {"zh":"873 · 配有 AES 加速器的 LSB 隐写设计","zh-tw":"873 · 搭配 AES 加速器的 LSB 隱寫設計","en":"873 · ENCRYPTED LSB STEGANOGRAPHY WITH AES ACCELERATOR","ja":"873 · AESアクセラレータ搭載LSBステガノグラフィ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/873"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 873。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 873。","en":"The Efabless 2022 Chipathon directory lists this design as project 873.","ja":"Efablessの2022年Chipathon目録にプロジェクト873として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/873"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/873"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-874"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "CMOS Bandgap Voltage Reference Design"
+      title: {"zh":"874 · CMOS 带隙基准电压设计","zh-tw":"874 · CMOS 能隙參考電壓設計","en":"874 · CMOS Bandgap Voltage Reference Design","ja":"874 · CMOSバンドギャップ基準電圧の設計"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/874"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 874。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 874。","en":"The Efabless 2022 Chipathon directory lists this design as project 874.","ja":"Efablessの2022年Chipathon目録にプロジェクト874として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/874"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/874"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-879"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "On Chip DC-DC Converter with Fast Transient Response"
+      title: {"zh":"879 · 快速瞬态响应片上 DC-DC 变换器","zh-tw":"879 · 快速暫態響應晶片內 DC-DC 轉換器","en":"879 · On Chip DC-DC Converter with Fast Transient Response","ja":"879 · 高速過渡応答のオンチップDC-DCコンバータ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/879"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 879。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 879。","en":"The Efabless 2022 Chipathon directory lists this design as project 879.","ja":"Efablessの2022年Chipathon目録にプロジェクト879として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/879"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/879"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-881"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "DC-DC Buck Converter for efficient CubeSat EPS"
+      title: {"zh":"881 · 立方星供电系统用 DC-DC 降压变换器","zh-tw":"881 · 立方衛星供電系統用 DC-DC 降壓轉換器","en":"881 · DC-DC Buck Converter for efficient CubeSat EPS","ja":"881 · CubeSat電源用降圧DC-DCコンバータ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/881"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 881。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 881。","en":"The Efabless 2022 Chipathon directory lists this design as project 881.","ja":"Efablessの2022年Chipathon目録にプロジェクト881として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/881"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/881"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-882"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "CMOS Power Oscillator Test Chip"
+      title: {"zh":"882 · CMOS 功率振荡器测试芯片","zh-tw":"882 · CMOS 功率振盪器測試晶片","en":"882 · CMOS Power Oscillator Test Chip","ja":"882 · CMOS電力発振器の試験チップ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/882"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 882。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 882。","en":"The Efabless 2022 Chipathon directory lists this design as project 882.","ja":"Efablessの2022年Chipathon目録にプロジェクト882として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/882"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/882"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      relatedEvents: [{"event":"chipathon-oscillator-listing","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/882"}}]
+    - id: "chipathon-2022-883"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Subthreshold SRAM"
+      title: {"zh":"883 · 亚阈值 SRAM","zh-tw":"883 · 次臨界 SRAM","en":"883 · Subthreshold SRAM","ja":"883 · サブスレッショルドSRAM"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/883"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 883。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 883。","en":"The Efabless 2022 Chipathon directory lists this design as project 883.","ja":"Efablessの2022年Chipathon目録にプロジェクト883として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/883"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/883"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-888"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Self-Interference Cancellation Low Noise Amplifier"
+      title: {"zh":"888 · 自干扰消除低噪声放大器","zh-tw":"888 · 自我干擾消除低雜訊放大器","en":"888 · Self-Interference Cancellation Low Noise Amplifier","ja":"888 · 自己干渉キャンセル低雑音増幅器"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/888"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 888。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 888。","en":"The Efabless 2022 Chipathon directory lists this design as project 888.","ja":"Efablessの2022年Chipathon目録にプロジェクト888として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/888"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/888"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-889"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "MATRIX MULTIPLIER FOR AI ON EDGE APPLICATIONS"
+      title: {"zh":"889 · 边缘 AI 矩阵乘法器","zh-tw":"889 · 邊緣 AI 矩陣乘法器","en":"889 · MATRIX MULTIPLIER FOR AI ON EDGE APPLICATIONS","ja":"889 · エッジAI用行列乗算器"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/889"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 889。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 889。","en":"The Efabless 2022 Chipathon directory lists this design as project 889.","ja":"Efablessの2022年Chipathon目録にプロジェクト889として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/889"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/889"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-904"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "ReRAM based DNN accelerator"
+      title: {"zh":"904 · 基于 ReRAM 的 DNN 加速器","zh-tw":"904 · 以 ReRAM 為基礎的 DNN 加速器","en":"904 · ReRAM based DNN accelerator","ja":"904 · ReRAMを使ったDNNアクセラレータ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/904"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 904。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 904。","en":"The Efabless 2022 Chipathon directory lists this design as project 904.","ja":"Efablessの2022年Chipathon目録にプロジェクト904として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/904"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/904"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-916"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Mix-Pix - A mixed signal circuit for smart imaging"
+      title: {"zh":"916 · Mix-Pix 智能成像混合信号电路","zh-tw":"916 · Mix-Pix 智慧成像混合訊號電路","en":"916 · Mix-Pix - A mixed signal circuit for smart imaging","ja":"916 · Mix-Pix スマート撮像用ミックスドシグナル回路"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/916"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 916。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 916。","en":"The Efabless 2022 Chipathon directory lists this design as project 916.","ja":"Efablessの2022年Chipathon目録にプロジェクト916として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/916"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/916"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-920"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "60 GHz demonstrator chip"
+      title: {"zh":"920 · 60 GHz 演示芯片","zh-tw":"920 · 60 GHz 示範晶片","en":"920 · 60 GHz demonstrator chip","ja":"920 · 60 GHz実証チップ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/920"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 920。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 920。","en":"The Efabless 2022 Chipathon directory lists this design as project 920.","ja":"Efablessの2022年Chipathon目録にプロジェクト920として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/920"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/920"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-922"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "A compact batteryless low-startup boost converter"
+      title: {"zh":"922 · 紧凑型无电池低启动升压变换器","zh-tw":"922 · 小型無電池低啟動升壓轉換器","en":"922 · A compact batteryless low-startup boost converter","ja":"922 · 小型の電池不要低起動昇圧コンバータ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/922"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 922。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 922。","en":"The Efabless 2022 Chipathon directory lists this design as project 922.","ja":"Efablessの2022年Chipathon目録にプロジェクト922として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/922"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/922"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-923"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Sub-Sampling PLL targeting SerDes Applications"
+      title: {"zh":"923 · 面向 SerDes 的亚采样 PLL","zh-tw":"923 · 適用於 SerDes 的次取樣 PLL","en":"923 · Sub-Sampling PLL targeting SerDes Applications","ja":"923 · SerDes用サブサンプリングPLL"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/923"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 923。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 923。","en":"The Efabless 2022 Chipathon directory lists this design as project 923.","ja":"Efablessの2022年Chipathon目録にプロジェクト923として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/923"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/923"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-928"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Radiation-Hardened-By-Construction Microcontroller"
+      title: {"zh":"928 · 结构抗辐射加固微控制器","zh-tw":"928 · 結構抗輻射強化微控制器","en":"928 · Radiation-Hardened-By-Construction Microcontroller","ja":"928 · 構造による耐放射線強化マイクロコントローラ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/928"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 928。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 928。","en":"The Efabless 2022 Chipathon directory lists this design as project 928.","ja":"Efablessの2022年Chipathon目録にプロジェクト928として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/928"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/928"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-933"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Mixed-Signal SoC for Nanopore-Based DNA Sequencing"
+      title: {"zh":"933 · 纳米孔 DNA 测序混合信号 SoC","zh-tw":"933 · 奈米孔 DNA 定序混合訊號 SoC","en":"933 · Mixed-Signal SoC for Nanopore-Based DNA Sequencing","ja":"933 · ナノポアDNAシーケンシング用ミックスドシグナルSoC"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/933"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 933。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 933。","en":"The Efabless 2022 Chipathon directory lists this design as project 933.","ja":"Efablessの2022年Chipathon目録にプロジェクト933として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/933"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/933"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-935"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Digitally Enhanced PLL"
+      title: {"zh":"935 · 数字增强 PLL","zh-tw":"935 · 數位強化 PLL","en":"935 · Digitally Enhanced PLL","ja":"935 · デジタル補助PLL"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/935"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 935。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 935。","en":"The Efabless 2022 Chipathon directory lists this design as project 935.","ja":"Efablessの2022年Chipathon目録にプロジェクト935として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/935"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/935"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-939"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Novel boost converter for battery-powered IoT uses"
+      title: {"zh":"939 · 电池供电物联网设备用升压变换器","zh-tw":"939 · 電池供電物聯網裝置用升壓轉換器","en":"939 · Novel boost converter for battery-powered IoT uses","ja":"939 · 電池駆動IoT用昇圧コンバータ"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/939"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 939。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 939。","en":"The Efabless 2022 Chipathon directory lists this design as project 939.","ja":"Efablessの2022年Chipathon目録にプロジェクト939として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/939"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/939"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-945"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "System on Chip for the Next Pandemic"
+      title: {"zh":"945 · 面向下一次大流行的片上系统","zh-tw":"945 · 因應下次大流行的系統單晶片","en":"945 · System on Chip for the Next Pandemic","ja":"945 · 次のパンデミックに向けたSoC"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/945"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 945。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 945。","en":"The Efabless 2022 Chipathon directory lists this design as project 945.","ja":"Efablessの2022年Chipathon目録にプロジェクト945として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/945"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/945"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "chipathon-2022-951"
+      kind: "entry"
+      on: "2022"
+      originalTitle: "Electrochemical Water Quality Monitoring"
+      title: {"zh":"951 · 电化学水质监测","zh-tw":"951 · 電化學水質監測","en":"951 · Electrochemical Water Quality Monitoring","ja":"951 · 電気化学式水質モニタリング"}
+      status: "catalogued"
+      evidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/951"}
+      summary: {"zh":"Efabless 在 2022 年 Chipathon 目录中将这项设计列为项目 951。","zh-tw":"Efabless 在 2022 年 Chipathon 目錄中將這項設計列為專案 951。","en":"The Efabless 2022 Chipathon directory lists this design as project 951.","ja":"Efablessの2022年Chipathon目録にプロジェクト951として掲載されている。"}
+      summaryEvidence: {"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/951"}
+      limitations: {"zh":"目录未列团队、流片名额或测试结果。仅确认收录，题名中的指标不代表实测。","zh-tw":"目錄未列團隊、投片名額或測試結果。僅確認收錄，標題中的指標不代表實測。","en":"The listing gives no roster, shuttle allocation or test results. Figures in the title are not measurements.","ja":"目録にチーム、試作枠、試験結果の記載はない。題名中の数値は実測値を示さない。"}
+      resources: [{"kind":"slides","url":"https://riscv.or.jp/wp-content/uploads/efabless_riscv-japan-spring-2022_c-36-71.pdf#page=32","evidence":{"source":"chipathon-projects-2022","locator":"p. 32 · Open Source Chipathon 2022 · projects/951"},"checkedOn":"2027-01-01","availability":"reachable"}]
 - id: fsic-2022
   title:
     zh: 巴黎索邦大学举办自由硅会议
@@ -2837,6 +3193,67 @@
   location: "place-cmu-course"
   sources: ["cmu-ece-story", "cmu-labs"]
 
+  programStart: "2022"
+  details:
+    - id: "cmu-fall-workshop"
+      kind: "workshop"
+      on: "2022"
+      originalTitle: "Experimental workshop · Fall 2022"
+      title: {"zh":"2022 年秋季试验工作坊","zh-tw":"2022 年秋季試辦工作坊","en":"Experimental workshop in fall 2022","ja":"2022年秋の試行ワークショップ"}
+      status: "confirmed"
+      evidence: {"source":"cmu-labs","locator":"Student projects · Fall 2022 / Spring 2023"}
+      summary: {"zh":"课程仓库将秋季工作坊作品和次年春季 18-224 课程作品合列。","zh-tw":"課程儲存庫將秋季工作坊作品與隔年春季 18-224 課程作品合併列出。","en":"The repository lists projects from the fall workshop alongside those of the following spring course.","ja":"教材リポジトリでは秋のワークショップと翌春の18-224の作品をまとめて掲載している。"}
+      summaryEvidence: {"source":"cmu-labs","locator":"Student projects · Fall 2022 / Spring 2023"}
+      limitations: {"zh":"合并清单没有逐项标明学期，不能由项目总数推算工作坊人数。","zh-tw":"合併清單未逐項標明學期，無法從專案總數推算工作坊人數。","en":"The combined project list does not assign each project to a term or establish workshop enrollment.","ja":"各作品の学期は明記されておらず、作品の総数から参加人数は分からない。"}
+      resources: [{"kind":"documentation","url":"https://github.com/asinghani/open-eda-course","evidence":{"source":"cmu-labs","locator":"Student projects · Fall 2022 / Spring 2023"},"checkedOn":"2027-01-01","availability":"reachable"}]
+    - id: "cmu-spring-course"
+      kind: "lesson"
+      on: "2023"
+      originalTitle: "18-224 Intro to Open Source Chip Design"
+      title: {"zh":"18-224 开源芯片设计导论 · 2023 年春季","zh-tw":"18-224 開源晶片設計導論 · 2023 年春季","en":"18-224 Intro to Open Source Chip Design · Spring 2023","ja":"18-224 オープンソースチップ設計入門・2023年春"}
+      status: "confirmed"
+      evidence: {"source":"cmu-labs","locator":"Spring 2023 · 18-224"}
+      summary: {"zh":"首期正式课程有 27 名学生，从本科一年级到博士阶段均有参加。","zh-tw":"首期正式課程有 27 名學生，從大一到博士班均有人參加。","en":"The first course enrolled 27 students, ranging from first-year undergraduates to doctoral students.","ja":"初回の授業には学部1年生から博士課程まで27人が参加した。"}
+      summaryEvidence: {"source":"cmu-ece-story","locator":"First offering · 27 students"}
+      resources: [{"kind":"documentation","url":"https://www.ece.cmu.edu/news-and-events/story/2023/08/introducing-students-to-open-source-chip-design.html","evidence":{"source":"cmu-ece-story","locator":"First offering · 27 students"},"checkedOn":"2027-01-01","availability":"reachable"},{"kind":"code","url":"https://github.com/asinghani/open-eda-course","evidence":{"source":"cmu-labs","locator":"Student projects · Fall 2022 / Spring 2023"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      credits: [{"name":"Anish Singhani","role":"teacher","actor":"anish-singhani","identityEvidence":{"source":"cmu-ece-story","locator":"Anish Singhani · instructor"},"evidence":{"source":"cmu-labs","locator":"Spring 2023 · instructor"}}]
+      links: [{"target":"carnegie-mellon","relation":"hosted-by","evidence":{"source":"cmu-labs","locator":"Spring 2023 · CMU Electrical & Computer Engineering"}},{"target":"openlane","relation":"uses","evidence":{"source":"cmu-labs","locator":"First iteration · physical layout"}}]
+    - id: "cmu-lab-2"
+      kind: "experiment"
+      on: "2023"
+      originalTitle: "Digital Logic Synthesis & Yosys"
+      title: {"zh":"第 2 讲 · Yosys 综合演示","zh-tw":"第 2 講 · Yosys 合成示範","en":"Lecture 2 · Synthesis with Yosys","ja":"第2回・Yosysによる論理合成"}
+      status: "confirmed"
+      evidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 2 · Digital Logic Synthesis & Yosys"}
+      summary: {"zh":"配套教程展示 Yosys 的综合和优化步骤。","zh-tw":"配套教學示範 Yosys 的合成與最佳化步驟。","en":"The tutorial demonstrates synthesis and optimization passes in Yosys.","ja":"付属の教材でYosysの論理合成と最適化のパスを実演する。"}
+      summaryEvidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 2 · Digital Logic Synthesis & Yosys"}
+      limitations: {"zh":"按春季课程教材收录，未单列实验日期或个人完成记录。","zh-tw":"依春季課程教材收錄，未另列實驗日期或個人完成紀錄。","en":"The spring course materials do not date this exercise or record individual completion.","ja":"春学期の教材に基づく。個別の実施日や各学生の完了記録はない。"}
+      resources: [{"kind":"code","url":"https://github.com/asinghani/open-eda-course","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 2 · Digital Logic Synthesis & Yosys"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      links: [{"target":"yosys","relation":"mentions","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 2 · Digital Logic Synthesis & Yosys"}}]
+    - id: "cmu-lab-5"
+      kind: "experiment"
+      on: "2023"
+      originalTitle: "Simulation & Testbenching"
+      title: {"zh":"第 5 讲 · 软硬件协同仿真","zh-tw":"第 5 講 · 軟硬體共同模擬","en":"Lecture 5 · Hardware and software cosimulation","ja":"第5回・ハードウェアとソフトウェアの協調シミュレーション"}
+      status: "confirmed"
+      evidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 5 · Simulation & Testbenching"}
+      summary: {"zh":"演示使用 Verilator 和 cocotb，讲解如何组织测试平台。","zh-tw":"示範使用 Verilator 與 cocotb，說明如何建構測試平台。","en":"Demos with Verilator and cocotb accompany the discussion of testbench structure.","ja":"テストベンチの構成を学び、Verilatorとcocotbの実演を参照する。"}
+      summaryEvidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 5 · Simulation & Testbenching"}
+      limitations: {"zh":"按春季课程教材收录，未单列实验日期或个人完成记录。","zh-tw":"依春季課程教材收錄，未另列實驗日期或個人完成紀錄。","en":"The spring course materials do not date this exercise or record individual completion.","ja":"春学期の教材に基づく。個別の実施日や各学生の完了記録はない。"}
+      resources: [{"kind":"code","url":"https://github.com/asinghani/open-eda-course","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 5 · Simulation & Testbenching"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      links: [{"target":"verilator","relation":"mentions","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 5 · Simulation & Testbenching"}},{"target":"cocotb","relation":"mentions","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 5 · Simulation & Testbenching"}}]
+    - id: "cmu-lab-6"
+      kind: "experiment"
+      on: "2023"
+      originalTitle: "ASIC Layout Flows"
+      title: {"zh":"第 6 讲 · SKY130 版图练习","zh-tw":"第 6 講 · SKY130 佈局練習","en":"Lecture 6 · SKY130 layout exercise","ja":"第6回・SKY130レイアウト演習"}
+      status: "confirmed"
+      evidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 6 · ASIC Layout Flows"}
+      summary: {"zh":"练习沿 RTL 到 GDS 的流程串联标准单元和设计表示格式，附 OpenLane 示例。","zh-tw":"練習沿 RTL 到 GDS 的流程串聯標準元件和設計表示格式，附 OpenLane 範例。","en":"An interactive RTL-to-GDS exercise connects standard cells and design formats. An OpenLane demo is included.","ja":"標準セルと設計形式をRTLからGDSまでの演習で学ぶ。OpenLaneのデモもある。"}
+      summaryEvidence: {"source":"cmu-labs","locator":"Course Lectures · Lecture 6 · ASIC Layout Flows"}
+      limitations: {"zh":"按春季课程教材收录，未单列实验日期或个人完成记录。","zh-tw":"依春季課程教材收錄，未另列實驗日期或個人完成紀錄。","en":"The spring course materials do not date this exercise or record individual completion.","ja":"春学期の教材に基づく。個別の実施日や各学生の完了記録はない。"}
+      resources: [{"kind":"code","url":"https://github.com/asinghani/open-eda-course","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 6 · ASIC Layout Flows"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      links: [{"target":"sky130","relation":"mentions","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 6 · ASIC Layout Flows"}},{"target":"openlane","relation":"mentions","evidence":{"source":"cmu-labs","locator":"Course Lectures · Lecture 6 · ASIC Layout Flows"}}]
 - id: cornell-chip-project
   on: "2024-05-06"
   kind: "results"
@@ -4407,7 +4824,7 @@
       status: "confirmed"
       evidence: {"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}
       credits: [{"name":"Leo Moser","affiliation":"formerly Efabless","role":"speaker","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"},"actor":"leo-moser","identityEvidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Speaker(s) · matching attribution across editions"}}]
-      links: [{"target":"greyhound","relation":"about","evidence":{"source":"greyhound-fsic","locator":"Abstract"}},{"target":"fabulous","relation":"uses","evidence":{"source":"greyhound-fsic","locator":"Abstract"}},{"target":"yosys","relation":"uses","evidence":{"source":"greyhound-fsic","locator":"Abstract"}},{"target":"efabless","relation":"mentions","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-cv32e40x","relation":"integrates","subject":"greyhound","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · CV32E40X"}},{"target":"fsic-fmd-qnc","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · FMD-QNC"}},{"target":"risc-v","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-soc","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-efpga","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"sg13g2","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-org-ihp","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-nextpnr","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-fpga","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · FPGA"}},{"target":"fsic-eda","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · EDA"}},{"target":"fsic-pdk","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · PDK"}},{"target":"fsic-tapeout","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · MPW"}},{"target":"fsic-bicmos","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · BiCMOS"}},{"target":"fsic-sram","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · SRAM"}},{"target":"ihp-free-mpw","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · IHP OpenMPW"}},{"target":"fsic-openhw","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · OpenHW Group"}},{"target":"fsic-peripherals","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · Peripherals"}}]
+      links: [{"target":"greyhound","relation":"about","evidence":{"source":"greyhound-fsic","locator":"Abstract"}},{"target":"fabulous","relation":"uses","evidence":{"source":"greyhound-fsic","locator":"Abstract"}},{"target":"yosys","relation":"uses","subject":"greyhound","evidence":{"source":"greyhound-fsic","locator":"Abstract · FABulous user bitstream"}},{"target":"efabless","relation":"mentions","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-cv32e40x","relation":"integrates","subject":"greyhound","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · CV32E40X"}},{"target":"fsic-fmd-qnc","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · FMD-QNC"}},{"target":"risc-v","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-soc","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-efpga","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"sg13g2","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-org-ihp","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-nextpnr","relation":"about","evidence":{"source":"fsic-germany-program","locator":"FSiC 2025 · rev. 4310 · 2025-07-02 · 13:30"}},{"target":"fsic-fpga","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · FPGA"}},{"target":"fsic-eda","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · EDA"}},{"target":"fsic-pdk","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · PDK"}},{"target":"fsic-tapeout","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · MPW"}},{"target":"fsic-bicmos","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · BiCMOS"}},{"target":"fsic-sram","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · SRAM"}},{"target":"ihp-free-mpw","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · IHP OpenMPW"}},{"target":"fsic-openhw","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · OpenHW Group"}},{"target":"fsic-peripherals","relation":"mentions","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Abstract · Peripherals"}}]
       resources: [{"kind":"video","url":"https://peertube6.f-si.org/w/1FpEYtLLRYDpinypSRFsri","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Video recording"},"checkedOn":"2027-01-01","availability":"reachable","recording":{"url":"https://peertube.f-si.org/api/v1/videos/1FpEYtLLRYDpinypSRFsri","durationSeconds":1253,"title":"Greyhound: A RISC-V SoC with tightly coupled eFPGA on IHP SG13G2, Leo Moser, Efabless"}},{"kind":"slides","url":"https://wiki.f-si.org/index.php?title=File:FSiC2025_-_Greyhound.pdf","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · File:FSiC2025 - Greyhound.pdf"},"checkedOn":"2027-01-01","availability":"reachable"},{"kind":"code","url":"https://github.com/mole99/greyhound-ihp","evidence":{"source":"greyhound-fsic","locator":"rev. 4263 · Link · github.com"}}]
       summary: {"zh":"Greyhound 将 RISC-V 处理器核与嵌入式 FPGA 集成在一颗芯片中，采用 IHP SG13G2 工艺。","en":"Greyhound pairs a RISC-V core with an embedded FPGA on a single IHP SG13G2 chip.","zh-tw":"Greyhound 採用 IHP SG13G2 製程，在同一顆晶片上整合 RISC-V 處理器核心與嵌入式 FPGA。","ja":"Greyhound は IHP SG13G2 プロセスで RISC-V コアと組み込み FPGA を一つのチップに集積する。"}
       summaryEvidence: {"source":"greyhound-fsic","locator":"Abstract"}
@@ -7714,6 +8131,21 @@
       source: ll-classic-300
       relation: uses-tool
 
+  details:
+    - id: "librelane-30-chip"
+      kind: "release"
+      on: "2026-03-25"
+      originalTitle: "LibreLane 3.0 · The Chip Flow"
+      title: {"zh":"LibreLane 3.0 的 Chip 流程与工艺支持","zh-tw":"LibreLane 3.0 的 Chip 流程與製程支援","en":"LibreLane 3.0 Chip flow and supported processes","ja":"LibreLane 3.0のChipフローと対応プロセス"}
+      status: "confirmed"
+      evidence: {"source":"librelane-3-blog","locator":"LibreLane 3.0 · The Chip Flow"}
+      summary: {"zh":"Classic 用于宏单元实现，新增的 Chip 流程面向顶层芯片。OpenROAD 生成焊盘环，KLayout 可针对适用的 PDK 检查密度并生成密封环。","zh-tw":"Classic 用於巨集單元實作，新增的 Chip 流程適用於頂層晶片。OpenROAD 產生焊墊環，KLayout 可針對支援的 PDK 檢查密度並產生密封環。","en":"Classic hardens macros. The new Chip flow targets full chips. OpenROAD builds a pad ring and KLayout checks density and generates a seal ring for supported PDKs.","ja":"Classicはマクロを実装し、新しいChipフローはチップ全体を対象とする。OpenROADでパッドリングを生成し、対応PDKではKLayoutで密度検査とシールリング生成を行う。"}
+      summaryEvidence: {"source":"librelane-3-blog","locator":"LibreLane 3.0 · The Chip Flow"}
+      technical: {"zh":"IHP 分别提供 ihp-sg13g2 和 ihp-sg13cmos5l 模板。wafer.space 的模板使用 GF180MCU。","zh-tw":"IHP 分別提供 ihp-sg13g2 和 ihp-sg13cmos5l 範本。wafer.space 的範本使用 GF180MCU。","en":"IHP lists templates for ihp-sg13g2 and ihp-sg13cmos5l. The wafer.space template targets GF180MCU.","ja":"IHPにはihp-sg13g2とihp-sg13cmos5l用のテンプレートがある。wafer.spaceのテンプレートはGF180MCU向け。"}
+      technicalEvidence: {"source":"librelane-3-blog","locator":"LibreLane 3.0 · The Chip Flow"}
+      limitations: {"zh":"适用范围以 3.0 发布公告为准，不能据此推断早期报告时已经支持这些工艺或已有芯片完成流片。","zh-tw":"適用範圍依 3.0 釋出公告，無法據此推斷早期報告時已支援這些製程或已有晶片完成投片。","en":"This scope applies to the 3.0 announcement. It establishes neither availability at an earlier talk nor a completed tapeout.","ja":"対応範囲は3.0の発表時点のもの。以前の講演時点での対応や試作完了を示すものではない。"}
+      resources: [{"kind":"documentation","url":"https://fossi-foundation.org/librelane/blog/2026-03-25-website_release_3-0","evidence":{"source":"librelane-3-blog","locator":"LibreLane 3.0 · The Chip Flow"},"checkedOn":"2027-01-01","availability":"reachable"}]
+      links: [{"target":"librelane","relation":"about","evidence":{"source":"librelane-3-blog","locator":"LibreLane 3.0 · The Chip Flow"}},{"target":"sg13g2","relation":"supports","evidence":{"source":"librelane-3-blog","locator":"The Chip Flow · IHP Shuttles · sg13g2"}},{"target":"sg13cmos5l","relation":"supports","evidence":{"source":"librelane-3-blog","locator":"The Chip Flow · IHP Shuttles · sg13cmos5l"}},{"target":"gf180mcu","relation":"supports","evidence":{"source":"librelane-3-blog","locator":"The Chip Flow · wafer.space · gf180mcu"}}]
 - id: uart-gds
   placeReview: {"status":"insufficient","note":{"zh":"UART 报告的单元数量和时序裕量是版图指标，未指定验证实验室。","zh-tw":"UART 報告的單元數量和時序餘裕是佈局指標，未指定驗證實驗室。", "ja":"UARTのセル数とタイミングスラックはレイアウトの指標。検証を担当した研究室は不明。", "en":"The UART cell count and timing slack are layout metrics without an identified verification lab."},"source":"uart-sky-post"}
   on: "2026-04-03"

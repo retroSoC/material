@@ -10850,3 +10850,57 @@
   aliases: ["Z80"]
   intro: {"zh":"Z80 在 2026 年的 FSiC 资料中可查到 1 项关联记录。","zh-tw":"Z80 在 2026 年的 FSiC 資料中可查到 1 項關聯記錄。","en":"1 FSiC entry links to Z80 in 2026.","ja":"2026 年の FSiC に Z80 に関する記録が 1 件ある。"}
   sources: ["src-fsic-2026-s022","fsic-2026-program"]
+
+- id: sg13cmos5l
+  kind: technology
+  name:
+    zh: IHP SG13CMOS5L 开放工艺设计套件
+    zh-tw: IHP SG13CMOS5L 開放製程設計套件
+    en: IHP SG13CMOS5L open process kit
+    ja: IHP SG13CMOS5LオープンPDK
+  aliases:
+    - SG13CMOS5L
+    - ihp-sg13cmos5l
+  intro:
+    zh: IHP 为 SG13CMOS5L 提供 LibreLane 全芯片设计模板。
+    zh-tw: IHP 為 SG13CMOS5L 提供 LibreLane 全晶片設計範本。
+    en: IHP provides a LibreLane template for full-chip designs using SG13CMOS5L.
+    ja: IHPはSG13CMOS5Lでチップ全体を設計するためのLibreLaneテンプレートを提供する。
+  sources:
+    - librelane-3-blog
+
+- id: anish-singhani
+  kind: person
+  name:
+    zh: Anish Singhani
+    zh-tw: Anish Singhani
+    en: Anish Singhani
+    ja: Anish Singhani
+  aliases:
+    - Anish Singhani
+  intro:
+    zh: Anish Singhani 设计并讲授了卡内基梅隆大学 2023 年春季的 18-224 课程。
+    zh-tw: Anish Singhani 設計並教授卡內基梅隆大學 2023 年春季的 18-224 課程。
+    en: Anish Singhani developed and taught 18-224 at Carnegie Mellon in spring 2023.
+    ja: Anish Singhaniは2023年春にカーネギーメロン大学で18-224を設計し、講師を務めた。
+  sources:
+    - cmu-ece-story
+    - cmu-labs
+- id: carnegie-mellon
+  kind: organization
+  name:
+    zh: 卡内基梅隆大学
+    zh-tw: 卡內基梅隆大學
+    en: Carnegie Mellon University
+    ja: カーネギーメロン大学
+  aliases:
+    - CMU
+    - Carnegie Mellon University
+  intro:
+    zh: 卡内基梅隆大学电气与计算机工程系面向不同专业的学生开设开源芯片设计课。
+    zh-tw: 卡內基梅隆大學電機與電腦工程學系為不同科系的學生開設開源晶片設計課程。
+    en: Carnegie Mellon’s electrical and computer engineering department offered an open chip design course across majors.
+    ja: カーネギーメロン大学の電気・コンピュータ工学科は専攻を問わず受講できるオープンチップ設計の授業を開講した。
+  sources:
+    - cmu-ece-story
+    - cmu-labs

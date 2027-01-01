@@ -1,3 +1,5 @@
+import {parseArgs} from 'node:util';
+import {resumeTrace} from './trace';
 import { batches, prepare } from '../editorial/batch';
 import { reviewForm } from '../editorial/history';
 import { readingCopy } from '../editorial/reading-copy';
@@ -17,6 +19,16 @@ if (name==='audit') {
     year,listed,nested,logistics:logistics.length,details:matched.length,remaining:todo.length,
     credits,links,objects,pending:missing.unresolved.length,recorded:matched.length-missing.video.length,
   })));
+} else if (name==='trace') {
+  const {values}=parseArgs({args:process.argv.slice(3),options:{
+    root:{type:'string',multiple:true},depth:{type:'string'},limit:{type:'string'},
+  }});
+  const file='.cache/event-catalog/trace.json';
+  const {report,expanded,reopened}=resumeTrace(loadArchive(),{
+    roots:values.root,depth:values.depth===undefined?undefined:Number(values.depth),limit:Number(values.limit??Infinity),
+  },file);
+  console.log(file,{records:report.records.length,edges:report.edges.length,pending:report.pending.length,
+    expanded:expanded.length,reopened:reopened.length,questions:report.records.filter(r=>r.questions.length).length});
 } else if (name==='proof') {
   const proof = prepare('.',batches('.').find(row=>row.name==='fsic-2025-program')!);
   auditPrograms(proof.data,programs);
@@ -41,4 +53,4 @@ if (name==='audit') {
       'unmatched incoming',diff.unmatched.length,'unmatched previous');
     if (revised || diff.review.length || diff.unmatched.length) process.exitCode=1;
   }
-} else throw Error('Expected audit, baseline, proof or compare');
+} else throw Error('Expected audit, trace, baseline, proof or compare');

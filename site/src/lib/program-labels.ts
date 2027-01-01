@@ -2,11 +2,11 @@ import type { Language, EventDetail } from '../../../schemas/archive';
 
 const words = (zh:string, tw:string, en:string, ja:string) => ({zh,'zh-tw':tw,en,ja});
 export const labels = {
-  directory: words('报告与活动','報告與活動','Talks & sessions','講演・セッション'),
+  directory: words('事件条目','事件條目','Event entries','イベントの項目'),
   agenda: words('会议议程','會議議程','Program','プログラム'),
-  back: words('返回议程','返回議程','Back to program','プログラムに戻る'),
+  back: words('返回所属事件','返回所屬事件','Back to event','イベントに戻る'),
   detail: words('相关条目','相關條目','Related entries','関連項目'),
-  records: words('相关报告与活动','相關報告與活動','Related talks & sessions','関連する講演・セッション'),
+  records: words('相关事件条目','相關事件條目','Related event entries','関連するイベントの項目'),
   copy: words('复制链接','複製連結','Copy link','リンクをコピー'),
   technical: words('技术要点','技術重點','Technical notes','技術の要点'),
   resources: words('原始资料','原始資料','Materials','資料'),
@@ -53,13 +53,20 @@ export const kinds = {
   tutorial:words('教程','教學','Tutorial','チュートリアル'),workshop:words('工作坊','工作坊','Workshop','ワークショップ'),
   opening:words('开场','開場','Opening','開会'),discussion:words('讨论','討論','Discussion','討論'),
   closing:words('闭幕','閉幕','Closing','閉会'),design:words('设计','設計','Design','設計'),
+  statistics:words('统计','統計','Statistics','統計'),experiment:words('实验','實驗','Lab','実習'),
   entry:words('参赛作品','參賽作品','Submission','応募作品'),release:words('版本','版本','Release','リリース'),
   lesson:words('课程','課程','Lesson','授業'),publication:words('论文','論文','Publication','論文'),
 } satisfies Record<EventDetail['kind'],Record<Language,string>>;
 export const statuses = {
+  catalogued:words('仅见于目录','僅見於目錄','Catalog entry only','目録掲載のみ'),
   listed:words('列入议程','列入議程','Scheduled','掲載済み'), tentative:words('暂定','暫定','Tentative','暫定'),
   absent:words('缺席','缺席','Absent','欠席'), cancelled:words('已取消','已取消','Cancelled','中止'),
   confirmed:words('已确认','已確認','Confirmed','確認済み'),
+};
+export const units = {
+  submissions:words('投稿数','投稿數','Submissions','応募件数'),
+  teams:words('入选团队','入選團隊','Selected teams','選出チーム数'),
+  seats:words('流片名额','投片名額','Shuttle seats','試作枠'),
 };
 export const roles = {
   speaker:words('讲者','講者','Speaker','登壇者'), moderator:words('主持人','主持人','Moderator','司会'),
@@ -67,6 +74,7 @@ export const roles = {
   designer:words('设计者','設計者','Designer','設計者'),organizer:words('组织者','主辦人','Organizer','主催者'),
 };
 export const relations = {
+  supports:words('版本支持','版本支援','Supported in this release','この版で対応'),
   mentions:words('提及','提及','Mentioned','言及'), integrates:words('采用','採用','Integrates','搭載'),
   about:words('主题','主題','Subject','主題'), uses:words('使用','使用','Uses','使用'),
   implements:words('实现','實作','Implements','実装'), 'hosted-by':words('主办','主辦','Host','主催'),

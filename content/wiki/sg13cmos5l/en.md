@@ -1,0 +1,1 @@
+The LibreLane 3.0 announcement lists separate templates for ihp-sg13cmos5l and ihp-sg13g2. Match the PDK to its template when reproducing a full-chip flow. A template alone cannot establish that a design was submitted.

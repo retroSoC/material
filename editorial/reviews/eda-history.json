@@ -1,18 +1,18 @@
 {
   "batch": "eda-history",
-  "base": 107,
+  "base": 115,
   "versions": {
-    "facts": "267c65cad0d2ba80e908a790e15b7442cb84b6056a62e0cd8e65926ddd5510ed",
-    "zh": "d7d82c91f3fa988617079c0be28fe60e72c82664c95fa2b9469cc70f6384b773",
-    "en": "fb1f27e2be8a271ad01318110b793bb5460c9dec2c296bb3f6317c6f91fd0e2a",
+    "facts": "dc109f289fe76450e0c4dfcb43b0e6cd8faeff1393b404f475b864de84993e56",
+    "zh": "6640c7926fa19a10348d411a4b06b3be2201d9f596d17dc188c1477b4306a731",
+    "en": "171a143e935fad2f198bfd3ac476d428342035b873a1e8eeb8e96aa48166cf48",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
-    "zh-tw": "3dfc5369c2d104a70bc901b3f8a7d1f89e633e85e2e02e624b835548e464d1ac",
-    "ja": "5372330f9261b5396e0311a890b80cfa0ed05a928f945e5d345bfaca23b315c7"
+    "ui": "31afa6ed829381fe44cc3a02b305b314f8fa7250303d6d2a4ec0282fa929c9a1",
+    "zh-tw": "09ec810596a5e43fd3787e379f5ca27e4db0c985755f597bd6c77eaebb1ee47e",
+    "ja": "31c228b0d8a8f622f365d868f10a8010a94dc75724511aad92a501be538115f9"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-31T13:08:40.691Z",
+  "reviewedAt": "2027-01-01T13:34:03.310Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,42 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "fsic-2022-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "src-fsic-2022-s016",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-germany-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "src-fsic-2025-s008",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-2026-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "src-fsic-2026-s007",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p12-eri-poster",
       "original": true,
@@ -219,5 +255,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof ddfab493635c"
+  "reason": "Delegated review of the four-language interface and event entries. Checked design-specific evidence, dates, distinct contest units, course terms, authorship, version scope and trace links. Retained prior receipts for unchanged evidence. Proof aa0617e1a0810d8c"
 }

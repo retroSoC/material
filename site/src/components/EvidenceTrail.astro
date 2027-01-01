@@ -1,0 +1,58 @@
+---
+import type {Language} from '../../../schemas/archive';
+import {program,readings} from '../lib/program-catalog';
+import {href} from '../lib/i18n';
+import {kinds,relations} from '../lib/program-labels';
+const {lang,id}=Astro.props as {lang:Language;id:string};
+const paths=readings.filter(r=>r.path.some(e=>e.from===id || e.to===id));
+function entry(key:string) {
+  const detail=program.items.get(key)?.detail;
+  return {url:href(lang,(detail?'details/':'wiki/')+key),
+    title:detail?detail.on+' · '+detail.title[lang]:program.entities.get(key)!.name[lang]};
+}
+const title={zh:'逐步查证','zh-tw':'逐步查證',en:'Follow the evidence',ja:'出典をたどる'};
+const note={zh:'每一步都有独立的依据。日期、贡献和版本支持范围以各自的来源为准。',
+  'zh-tw':'每一步都有獨立的依據。日期、貢獻與版本支援範圍依各自的來源判定。',
+  en:'Each step has its own source. Dates, contributions and version support apply only to that step.',
+  ja:'各段階に出典があります。日付、貢献、対応する版はそれぞれの出典で確認してください。'};
+const bitstream={zh:'生成比特流','zh-tw':'產生位元流',en:'Bitstream generation',ja:'ビットストリーム生成'};
+// Follow topic edges back to the publication or release and group sibling PDKs.
+function steps({root,path}:typeof readings[number]) {
+  return [...Map.groupBy(path,e=>e.relation==='supports'?e.from:e).values()].map(group=>{
+    const edge=group[0];
+    const inverse=edge.relation==='about' && edge.record!==root;
+    const label=inverse?kinds[program.items.get(edge.record)!.detail.kind]:
+      edge.relation==='supports'?relations.supports:edge.relation==='uses'?bitstream:relations.about;
+    return {label,targets:group.map(e=>({key:inverse?e.from:e.to,evidence:e.evidence}))};
+  });
+}
+---
+{paths.map(({root,path})=><section class="evidence-trail" data-trail-root={root} data-pagefind-ignore>
+  <h2>{title[lang]}</h2><p>{note[lang]}</p>
+  <div><span>{kinds.talk[lang]}</span>
+    {id===root?<strong aria-current="page">{entry(root).title}</strong>:<a href={entry(root).url}>{entry(root).title}</a>}
+  </div>
+  <ol>{steps({root,path}).map(({label,targets})=><li>
+    <span>{label[lang]}</span>
+    {targets.map(({key,evidence})=>{
+      const source=program.sources.get(evidence.source)!;
+      return <div>
+        {key===id?<strong aria-current="page">{entry(key).title}</strong>:<a href={entry(key).url}>{entry(key).title}</a>}
+        <a class="trail-source" href={source.url}>{source.name[lang]} · {evidence.locator} ↗</a>
+      </div>;
+    })}
+  </li>)}</ol>
+</section>)}
+<style>
+  .evidence-trail {margin:32px 0;overflow-wrap:anywhere;border-top:1px solid var(--border);padding-top:18px}
+  .evidence-trail h2 {margin:0;font-size:21px}
+  .evidence-trail p {font-size:15px;line-height:1.65;margin:8px 0 16px}
+  .evidence-trail ol {margin:12px 0 0;padding-left:1.6rem}
+  .evidence-trail li {padding:10px 0;line-height:1.6;border-top:1px solid var(--border)}
+  .evidence-trail li::marker {font:13px var(--mono)}
+  .evidence-trail a {color:var(--action)}
+  .evidence-trail span {display:inline-block;font-size:13px;padding:1px 8px;margin:0 8px 5px 0;border-radius:4px;background:var(--soft)}
+  .evidence-trail li div+div {margin-top:10px}
+  .evidence-trail .trail-source {display:block;font-size:13px;color:inherit;margin-top:3px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border)}
+  .evidence-trail .trail-source:hover {color:var(--action)}
+</style>

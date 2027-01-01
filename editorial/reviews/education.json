@@ -1,18 +1,18 @@
 {
   "batch": "education",
-  "base": 110,
+  "base": 120,
   "versions": {
-    "facts": "a20ec3aa0bda94f835ee945c37dacd73957157a25dfddb0e2a8c929a37d7c7ad",
-    "zh": "665f418d2c64105005d3a606f1ce6faa4d25dda2b6ef7e2190869ed0b64246c9",
-    "en": "c9e5805175575d88adbb73cffed7f52904157f0e588c60372d1a0bebc167e44f",
+    "facts": "3edb1996569cbfe36baf96cad93eda692e6a90a23edcfff0829031cc0b4b2d35",
+    "zh": "788d76b56a6b6ee758194ad1ac4d604b21b82af45e3df188a5c721ac25f64b41",
+    "en": "cd2165288d0bed09a77b60cd566fe14878e46d05daf7da88995fe24a049d4104",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "2bb7528c9ae8df81e3dc1c01b7cc17cbc5beee540f890a9590a2aaf27d136f8e",
-    "zh-tw": "e2a27bc60c16c5c23054abf10106f1f75f9d66fd7fe4442d46d64d6b581b39ab",
-    "ja": "f50a89993ae9b68b8a63d2db0d13cfa6f3ea2ae7f6060c9010cb646992dc60d1"
+    "ui": "90a04a60df003ee4c62da223fb36b3f96fb70c7e028485d0000b08b94412b5d0",
+    "zh-tw": "23abc5df818491b1842f37618a7aa0f4db58e964a6feaa2b78f115db89080f85",
+    "ja": "d9b60b031d68ff55a5043b4c92fbc822a5ce914adaff7798292847d31f1111ec"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-31T13:08:40.481Z",
+  "reviewedAt": "2027-01-01T13:36:58.798Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -63,5 +63,5 @@
       "identityEvidence": "https://x.com/openecos"
     }
   ],
-  "reason": "Delegated review of source scope, date precision, four-language copy and interface, including the news selections. Retained matching original checks for unchanged sources, including attributed social posts unavailable for a fresh read. Proof 094384786db6"
+  "reason": "Delegated four-language interface review after removing trailing blank lines. Verified identical visible content and evidence against the signed event entries. Retained prior receipts for unchanged evidence. Proof d38466302cad5095"
 }

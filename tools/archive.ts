@@ -98,9 +98,9 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
   data.events.forEach((event, i) => {
     checkRefs(at('events', i, 'entity'), 'entities', [event.entity, ...(event.related ?? [])]);
     const programStart=event.programStart??event.on;
-    if (event.programStart && (event.on.length!==10 || programStart>=event.on ||
+    if (event.programStart && (event.on.length!==programStart.length || programStart>=event.on ||
         !event.details?.some(d=>d.on===programStart && d.kind==='workshop')))
-      errors.push(event.id+': invalid pre-conference workshop date');
+      errors.push(event.id+': invalid preparatory workshop date');
     function checkContext(rows: NonNullable<typeof event.programContext>) {
       checkRefs(at('events',i,'programContext'),'events',rows.map(r=>r.event));
       for (const row of rows) {
@@ -128,6 +128,12 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
           errors.push(path + ': expected checked event evidence ' + source);
       };
       cite(detail.evidence);
+      if (detail.status==='catalogued' && !detail.limitations)
+        errors.push(path+': explain the scope of catalogue evidence');
+      if ((detail.kind==='statistics')!==!!detail.counts ||
+          new Set(detail.counts?.map(c=>c.unit)).size!==(detail.counts?.length??0))
+        errors.push(path+': expected distinct units on statistics only');
+      for (const count of detail.counts??[]) cite(count.evidence);
       for (const field of ['summary', 'technical'] as const) {
         const proof = detail[(field + 'Evidence') as 'summaryEvidence' | 'technicalEvidence'];
         if (!!detail[field] !== !!proof) errors.push(path + ': missing or orphaned ' + field + ' evidence');
@@ -149,7 +155,9 @@ export function validateArchive(input: unknown, legacy = false, trilingual = fal
       const links = new Set<string>();
       for (const link of detail.links ?? []) {
         cite(link.evidence);
-        if ((link.relation==='integrates')!==!!link.subject ||
+        if ((link.relation==='integrates' && !link.subject) ||
+            (link.subject && !['integrates','uses'].includes(link.relation)) ||
+            (link.relation==='supports' && (detail.kind!=='release' || entityKinds.get(link.target)!=='technology')) ||
             (link.subject && (link.subject===link.target || !detail.links?.some(e=>e.relation==='about' && e.target===link.subject))))
           errors.push(path+': invalid component subject');
         const key = link.relation + '/' + link.target;

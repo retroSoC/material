@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import type { Archive, EventDetail, Language, Milestone } from '../../../schemas/archive';
 import { href } from './i18n';
 import { fold } from './browse';
-import { kinds, materials } from './program-labels';
+import { kinds, materials, units } from './program-labels';
 import type { ProgramRow } from './program-search';
 
 export type Session = { event:Milestone; detail:EventDetail };
@@ -11,6 +11,11 @@ const digest = (s:string) => createHash('sha256').update(s).digest('hex').slice(
 const keyOf = (name:string) => name.trim().replace(/\s+/g,' ').normalize('NFC').toLowerCase();
 export const nameKey = (name:string) => digest(keyOf(name));
 export const anchor = (id:string) => 'session-'+id;
+// A shared results event can describe designs from different projects.
+export function primaryProject({event,detail}:Session) {
+  if (detail.kind==='design') return detail.links?.find(l=>l.relation==='about')?.target??event.entity;
+  return event.entity;
+}
 export function programIndex(data:Archive) {
   const items = new Map<string,Session>();
   const byEvent = new Map<string,Session[]>();
@@ -42,7 +47,7 @@ export function programIndex(data:Archive) {
     add(byEvent,event.id,item);
     if(detail.partOf)add(children,detail.partOf,item);
     for(const link of detail.relatedEvents??[])add(related,link.event,item);
-    const targets = new Set([event.entity,...(detail.links??[]).map(link=>link.target)]);
+    const targets = new Set([primaryProject(item),...(detail.links??[]).map(link=>link.target)]);
     for (const credit of detail.credits??[]) {
       const key=nameKey(credit.name);
       const entry:Identity = names.get(key) ?? {name:credit.name,actors:new Set(),pending:[]};
@@ -81,7 +86,8 @@ export function programRows(index:ProgramIndex, lang:Language) {
   }
   return [...index.items.values()].sort((a,b)=>b.detail.on.localeCompare(a.detail.on) || (a.detail.start??'').localeCompare(b.detail.start??'')).map(({event,detail:d}):ProgramRow=>{
     const credits=d.credits??[],links=d.links??[],resources=d.resources??[];
-    const series=index.entities.get(event.entity)!;
+    const primary=primaryProject({event,detail:d});
+    const series=index.entities.get(primary)!;
     const people=links.filter(l=>index.entities.get(l.target)!.kind==='person');
     const project=links.filter(l=>!['organization','person'].includes(index.entities.get(l.target)!.kind));
     const org=links.filter(l=>index.entities.get(l.target)!.kind==='organization');
@@ -95,11 +101,11 @@ export function programRows(index:ProgramIndex, lang:Language) {
       fields:{
         title:terms([d.id,d.originalTitle,...Object.values(d.title),...Object.values(kinds[d.kind])]),
         person:terms([...names,...people.flatMap(l=>entityTerms(l.target)),...credits.flatMap(c=>c.actor?entityTerms(c.actor):[])]),
-        edition:terms([event.id,d.on,d.on.slice(0,4),...Object.values(event.title),...entityTerms(event.entity)]),
+        edition:terms([event.id,d.on,d.on.slice(0,4),...Object.values(event.title),...entityTerms(primary)]),
         org:terms([...affiliations,...org.flatMap(l=>entityTerms(l.target))]),
         project:terms(project.flatMap(l=>entityTerms(l.target))),
         technical:terms([d.section??'',...Object.values(d.technical??{})]),
-        summary:terms(Object.values(d.summary??{})),
+        summary:terms([...Object.values(d.summary??{}),...(d.counts??[]).flatMap(c=>[String(c.value),...Object.values(units[c.unit])])]),
         resource:terms(resources.flatMap(r=>[r.kind,...Object.values(materials[r.kind])])),
       }};
   });

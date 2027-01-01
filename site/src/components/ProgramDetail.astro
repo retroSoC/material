@@ -1,18 +1,19 @@
 ---
 import type {Language,EventDetail} from '../../../schemas/archive';
 import {program} from '../lib/program-catalog';
-import {anchor,nameKey} from '../lib/programs';
-import {labels,kinds,materials,relations,roles,statuses} from '../lib/program-labels';
+import {anchor,nameKey,primaryProject} from '../lib/programs';
+import {labels,kinds,materials,relations,roles,statuses,units} from '../lib/program-labels';
 import {formatDate,href} from '../lib/i18n';
 import {published} from '../lib/edition';
+import EvidenceTrail from './EvidenceTrail.astro';
 import Icon from './Icon';
 import '../styles/program.css';
 const {lang,id}=Astro.props as {lang:Language;id:string};
 const {event,detail:d}=program.items.get(id)!;
-const series=program.entities.get(event.entity)!;
+const series=program.entities.get(primaryProject({event,detail:d}))!;
 const slot=d.partOf?program.items.get(d.partOf)?.detail:undefined;
 const nested=program.children.get(id);
-const proofs=[d.evidence,d.summaryEvidence,d.technicalEvidence,...(d.relatedEvents??[]).map(r=>r.evidence),
+const proofs=[d.evidence,...(d.counts??[]).map(c=>c.evidence),d.summaryEvidence,d.technicalEvidence,...(d.relatedEvents??[]).map(r=>r.evidence),
   ...(d.credits??[]).flatMap(c=>[c.evidence,c.identityEvidence]),
   ...(d.links??[]).map(l=>l.evidence),...(d.resources??[]).map(r=>r.evidence)]
   .filter((v):v is EventDetail['evidence']=>!!v);
@@ -28,7 +29,7 @@ const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
   </div>
   <div class="program-columns">
     <div>
-      <div class="program-kicker"><a href={href(lang,'wiki/'+event.entity)}>{series.name[lang]}</a>
+      <div class="program-kicker"><a href={href(lang,'wiki/'+series.id)}>{series.name[lang]}</a>
         <span>{kinds[d.kind][lang]}</span><time datetime={d.on}>{formatDate(d.on,lang)} {d.start}</time></div>
       <h1>{d.title[lang]}</h1>
       {d.originalTitle!==d.title[lang] && <p class="original-title">{d.originalTitle}</p>}
@@ -44,6 +45,8 @@ const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
           <a class="cite" href={'#ref-'+c.identityEvidence.source}>{marker(c.identityEvidence)}</a>}
       </li>)}</ul>
       {d.summary && <p class="program-abstract">{d.summary[lang]}&nbsp;<a class="cite" href={'#ref-'+d.summaryEvidence!.source}>{marker(d.summaryEvidence!)}</a></p>}
+      {d.counts && <ul class="program-credits">{d.counts.map(c=>
+        <li><strong>{c.value}</strong> {units[c.unit][lang]} <a class="cite" href={'#ref-'+c.evidence.source}>{marker(c.evidence)}</a></li>)}</ul>}
       {d.technical && <section><h2>{labels.technical[lang]}</h2><p>{d.technical[lang]}&nbsp;<a class="cite" href={'#ref-'+d.technicalEvidence!.source}>{marker(d.technicalEvidence!)}</a></p></section>}
       {(d.limitations || d.status==='listed') && <p class="program-note">{d.limitations?.[lang]??labels.notes[lang]}</p>}
       {nested && <section><h2>{labels.inside[lang]}</h2>
@@ -54,6 +57,7 @@ const crumb=href(lang,'events/'+event.id)+'#'+anchor(id);
         const other=program.events.get(link.event)!;
         return <a class="program-out" href={href(lang,'events/'+link.event)}>{other.on} · {other.title[lang]} ↗</a>;
       })}</section>}
+      <EvidenceTrail {lang} {id}/>
       <section class="program-evidence"><h2>{labels.evidence[lang]}</h2>
         <ol>{refs.map((key,i)=>{
           const source=program.sources.get(key)!;

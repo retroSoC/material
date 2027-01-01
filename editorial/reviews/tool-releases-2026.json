@@ -1,18 +1,18 @@
 {
   "batch": "tool-releases-2026",
-  "base": 106,
+  "base": 107,
   "versions": {
-    "facts": "add3731b987a7d1d956d10ed5311ad8ed257943b59349bea6aaa8b9754beb80f",
-    "zh": "994ec4a9112cc520eaa9d5ef6b44a6c4e0867ebf434971cf7a5a940bbf821e3f",
-    "en": "f0b91456341c128dbb207345ab9a9740b86be8b64c231345b82c31b58c217151",
+    "facts": "a07a889f1d3d57fa6792a0cd0f8ef3c12909f157a695dd381b7478a00f1b4bb4",
+    "zh": "86d078bc4573042944ac309aef4e57304d2c1bc2a11088d50282dde0f5f0ba50",
+    "en": "c7470f80fe88860d2659c5415eb1d0a35a71e42e5c519d2826ec1694f66ad249",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "da1d52ebef3e5c9e00749f75372d4101831d571d6303fc71847bfbc76a3c93c2",
-    "zh-tw": "58ae3d8c964eaecccd693a4a5c1641adb465b460a75629a1acd7b92f8dd6e600",
-    "ja": "d98f6fa422e67e1242b9566828167a5ecafa1412d291400edce7c966070e017f"
+    "ui": "31afa6ed829381fe44cc3a02b305b314f8fa7250303d6d2a4ec0282fa929c9a1",
+    "zh-tw": "f1dc1351c9322d08b1d9b0f78633e4c81e508ff73e4218e7447177b1045794db",
+    "ja": "b32a845a36c19ab8b85a8c16bae0ead1f631020ffe441da631a28cc2438a59d5"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2026-12-29T14:12:03.314Z",
+  "reviewedAt": "2027-01-01T13:34:04.356Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -26,6 +26,36 @@
     "ja": true
   },
   "evidence": [
+    {
+      "id": "ihp-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ihp-discussion",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "gf180-announcement",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "gf180-code",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "mpw-report-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
     {
       "id": "p100-basilisk-eth",
       "original": true,
@@ -543,5 +573,5 @@
       "identityEvidence": ""
     }
   ],
-  "reason": "Authorized Japanese revision. Proof 0fcfbec74ff6, UI da1d52ebef3e. Reviewed four languages, terms, scope, dates, units, attribution, captions and UI. Facts and other languages unchanged. Retained v106 source and identity checks for 86 sources."
+  "reason": "Delegated review of the four-language interface and event entries. Checked design-specific evidence, dates, distinct contest units, course terms, authorship, version scope and trace links. Retained prior receipts for unchanged evidence. Proof 5af3f9d73e915985"
 }

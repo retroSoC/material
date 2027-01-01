@@ -405,15 +405,13 @@
             }
           },
           "programStart": {
-            "type": "string",
-            "format": "date",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            "$ref": "#/$defs/__schema3"
           },
           "programContext": {
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema13"
+              "$ref": "#/$defs/__schema14"
             }
           },
           "on": {
@@ -438,7 +436,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema14"
+              "$ref": "#/$defs/__schema15"
             }
           },
           "placeReview": {
@@ -514,7 +512,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema15"
+              "$ref": "#/$defs/__schema16"
             }
           }
         },
@@ -591,7 +589,7 @@
             "minItems": 1,
             "type": "array",
             "items": {
-              "$ref": "#/$defs/__schema16"
+              "$ref": "#/$defs/__schema17"
             }
           },
           "sources": {
@@ -894,7 +892,9 @@
             "entry",
             "release",
             "lesson",
-            "publication"
+            "publication",
+            "statistics",
+            "experiment"
           ]
         },
         "title": {
@@ -920,17 +920,25 @@
             "listed",
             "confirmed",
             "cancelled",
-            "absent"
+            "absent",
+            "catalogued"
           ]
         },
         "partOf": {
           "$ref": "#/$defs/__schema0"
         },
-        "relatedEvents": {
+        "counts": {
           "minItems": 1,
           "type": "array",
           "items": {
             "$ref": "#/$defs/__schema11"
+          }
+        },
+        "relatedEvents": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema13"
           }
         },
         "evidence": {
@@ -1008,7 +1016,8 @@
                   "hosted-by",
                   "affiliated-with",
                   "mentions",
-                  "integrates"
+                  "integrates",
+                  "supports"
                 ]
               },
               "subject": {
@@ -1108,15 +1117,26 @@
     "__schema11": {
       "type": "object",
       "properties": {
-        "event": {
-          "$ref": "#/$defs/__schema0"
+        "unit": {
+          "type": "string",
+          "enum": [
+            "submissions",
+            "teams",
+            "seats"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         },
         "evidence": {
           "$ref": "#/$defs/__schema12"
         }
       },
       "required": [
-        "event",
+        "unit",
+        "value",
         "evidence"
       ],
       "additionalProperties": false
@@ -1156,6 +1176,22 @@
     "__schema14": {
       "type": "object",
       "properties": {
+        "event": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "evidence": {
+          "$ref": "#/$defs/__schema12"
+        }
+      },
+      "required": [
+        "event",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
         "place": {
           "$ref": "#/$defs/__schema0"
         },
@@ -1183,7 +1219,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema15": {
+    "__schema16": {
       "type": "object",
       "properties": {
         "event": {
@@ -1216,7 +1252,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema16": {
+    "__schema17": {
       "type": "object",
       "properties": {
         "stage": {

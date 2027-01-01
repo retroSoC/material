@@ -62,6 +62,7 @@ jobs:
             /tools/workflow/shadow-review.ts
             /tools/workflow/merge-gate.ts
             /tools/workflow/maintenance.ts
+            /tools/workflow/pagination.ts
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version

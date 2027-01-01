@@ -1,6 +1,7 @@
 // A single pre-authorized, non-executable target. No untrusted issue text,
 // model output or candidate code can supply a branch, path or command.
 import { passedPreview } from './preview-jobs.ts';
+import { pullPages, runPages, type Reader } from './pagination.ts';
 import { appendFileSync } from 'node:fs';
 import { fullSha, operator, positive, read, repo, requireState, verifyOperator, verifyLive,
   onlyMaterial, createTaskRef, commitRepair, requireTaskRules, openInventory, readyInventory } from './authority.ts';
@@ -43,17 +44,28 @@ type Pull = {
   user: {id: number}; head: {ref: string; sha: string; repo: {full_name: string}};
   base: {ref: string; sha: string};
 };
-function queue() {
-  const page: Pull[] = read('pulls?base=main&state=open&per_page=100');
-  requireState(page.length < 100, 'Ambiguous queue');
-  return page.filter(p => p.head.repo?.full_name === repo && p.head.ref.startsWith('dev/agent-'));
+export function queue(get: Reader = read) {
+  const scan = () => pullPages<Pull>('base=main&state=open', 0, get);
+  const open = scan();
+  // A closed PR can shift an unread entry onto the preceding page without
+  // producing a duplicate. Require a stable list across multi-page reads.
+  if (open.length >= 100) {
+    const again = scan();
+    requireState(open.length === again.length && open.every((p, i) =>
+      p.number === again[i].number && p.head.sha === again[i].head.sha &&
+      p.base.sha === again[i].base.sha && p.head.ref === again[i].head.ref &&
+      p.head.repo?.full_name === again[i].head.repo?.full_name), 'Queue changed during pagination');
+  }
+  requireState(open.every(p => p.state === 'open' && p.base.ref === 'main' &&
+    typeof p.head.ref === 'string' && (!p.head.ref.startsWith('dev/agent-') ||
+      !!p.head.repo?.full_name)), 'Invalid queue');
+  return open.filter(p => p.head.repo?.full_name === repo && p.head.ref.startsWith('dev/agent-'));
 }
 
-function recentCount() {
-  const page: Pull[] = read('pulls?state=all&sort=created&direction=desc&per_page=100');
-  const since = Date.now() - 7 * 86400000;
-  requireState(page.length < 100 || Date.parse(page[99].created_at) < since, 'Incomplete history');
-  return page.filter(p => p.user.id === bot && Date.parse(p.created_at) >= since).length;
+export function recentCount(now = Date.now(), get: Reader = read) {
+  const recent = pullPages<Pull>('state=all', now - week, get);
+  requireState(recent.every(p => positive(p.user?.id)), 'Missing PR author');
+  return recent.filter(p => p.user.id === bot).length;
 }
 
 function branch(base: string) { return 'dev/agent-inventory-' + base.slice(0, 12); }
@@ -63,33 +75,40 @@ export function consumedWrite(jobs: Job[]) {
     job.steps.some(s => s.name === 'Reserve a unique branch and publish verified inventory' && s.conclusion !== 'skipped'));
 }
 
-function attempts(id: number): Job[] {
+function attempts(id: number, get: Reader = read): Job[] {
   requireState(positive(id), 'Invalid attempt');
-  const page = read('actions/runs/' + id + '/attempts/1/jobs?per_page=100');
+  const page = get('actions/runs/' + id + '/attempts/1/jobs?per_page=100');
   requireState(page.total_count === page.jobs.length, 'Partial attempts');
   return page.jobs;
 }
 
-function usedBudget() {
-  const since = Date.now() - week;
-  const day = new Date(since).toISOString().slice(0, 10);
-  const page = read('actions/workflows/' + writer + '/runs?created=%3E%3D' + day + '&per_page=100');
-  requireState(page.total_count === page.workflow_runs.length && page.total_count < 100, 'Incomplete budget');
-  const history = page.workflow_runs.filter((run: Origin) => run.id !== Number(process.env.GITHUB_RUN_ID) &&
+export function usedBudget(now: number, current: number, get: Reader = read) {
+  const since = now - week;
+  const runs = runPages<Origin>('actions/workflows/' + writer + '/runs', since, now, get);
+  requireState(positive(current) && runs.every(r => typeof r.display_title === 'string'), 'Incomplete budget');
+  const history = runs.filter(run => run.id !== current &&
     run.display_title === 'Material writer - maintain' && Date.parse(run.created_at) >= since);
   requireState(history.length <= 12, 'Excessive dispatches');
-  return history.some((run: Origin) => run.status !== 'completed' || consumedWrite(attempts(run.id)));
+  return history.some(run => {
+    if (run.status !== 'completed') return true;
+    const jobs = attempts(run.id, get).filter(j => j.name === 'maintenance');
+    requireState(jobs.length === 1, 'Missing maintenance job');
+    if (jobs[0].conclusion === 'skipped') return false;
+    requireState(jobs[0].steps.some(s => s.name === 'Reserve a unique branch and publish verified inventory'),
+      'Missing reservation evidence');
+    return consumedWrite(jobs);
+  });
 }
 
 function planned(base: string) {
   const target = branch(base);
   const { old, expected } = report(base);
   const pending = queue().length;
-  const recent = recentCount() || Number(usedBudget());
+  const now = Date.now();
+  const recent = recentCount(now) || Number(usedBudget(now, Number(process.env.GITHUB_RUN_ID)));
   const duplicate = read('git/matching-refs/heads/' + target).length > 0;
-  const runs = read('actions/workflows/' + writer + '/runs?head_sha=' + base + '&per_page=100');
-  requireState(runs.total_count < 100, 'Incomplete maintenance history');
-  const failure = runs.workflow_runs.some((r: {display_title: string; conclusion: string}) =>
+  const runs = runPages<Origin>('actions/workflows/' + writer + '/runs?head_sha=' + base, 0, Date.now());
+  const failure = runs.some(r =>
     r.display_title === 'Material writer - maintain' && ['failure', 'cancelled', 'timed_out'].includes(r.conclusion));
   const healthy = baseline(base);
   const drift = old !== expected;
@@ -118,8 +137,8 @@ export function lookup(base: string) {
   if (latest.total_count !== 1 || !positive(run?.id) || run.conclusion !== 'success' || run.run_attempt !== 1 ||
     run.pull_requests?.length !== 1 || run.pull_requests[0].number !== pr.number ||
     run.pull_requests[0].base.sha !== base) return;
-  const reviews = read('actions/workflows/diagnose.yml/runs?event=workflow_run&head_sha=' + base + '&per_page=30');
-  const matches = reviews.workflow_runs.filter((r: {display_title:string}) =>
+  const reviews = runPages<Origin>('actions/workflows/diagnose.yml/runs?event=workflow_run&head_sha=' + base, 0, Date.now());
+  const matches = reviews.filter(r =>
     r.display_title === 'Review preview ' + run.id + ' attempt 1');
   if (matches.length !== 1 || !positive(matches[0].id) || matches[0].conclusion !== 'success') return;
   const previewJobs = attempts(run.id);

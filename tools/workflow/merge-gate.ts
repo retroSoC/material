@@ -5,7 +5,7 @@ import { fullSha, onlyMaterial, operator, positive, read, repo, requireState,
   squash, verifyLive, verifyOperator } from './authority.ts';
 import { pair, reviewPair } from './engineering-review.ts';
 import { appendFileSync } from 'node:fs';
-import { currentRequest } from './maintenance.ts';
+import { currentRequest, queue as agentQueue } from './maintenance.ts';
 import { authorizeCategory, inventoryOnly, replayOnly, reviewInventory, reviewReplay } from './automation-policy.ts';
 
 export type Ticket = {
@@ -121,9 +121,8 @@ function inspect(t: Ticket, operation: string, autonomous: boolean) {
   requireState(statuses.total_count === 0, 'Unexpected commit status');
   if (operation === 'inventory' || operation === 'replay') {
     const proof = operation === 'replay' ? reviewReplay(t.base, t.head) : reviewInventory(t.base, t.head);
-    const open: Pull[] = read('pulls?base=main&state=open&per_page=100');
-    const queue = open.filter(item => item.head.repo?.full_name === repo && item.head.ref.startsWith('dev/agent-'));
-    requireState(open.length < 100 && queue.length === 1 && queue[0].number === p.number &&
+    const queue = agentQueue();
+    requireState(queue.length === 1 && queue[0].number === p.number &&
       queue[0].head.sha === t.head && queue[0].base.sha === t.base, 'Incomplete queue');
     const result = authorizeCategory({
       files, count: p.changed_files, active: read('actions/workflows/material-merge.yml').state === 'active',

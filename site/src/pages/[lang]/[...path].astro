@@ -3,6 +3,11 @@ import { languages, type Language } from '../../../../schemas/archive';
 import { archive, events, reports, insights } from '../../lib/catalog';
 import { nav, grades } from '../../lib/i18n';
 import Frame from '../../components/Frame.astro';
+import {program} from '../../lib/program-catalog';
+import {labels} from '../../lib/program-labels';
+import ProgramDirectory from '../../components/ProgramDirectory.astro';
+import ProgramDetail from '../../components/ProgramDetail.astro';
+import ProgramNames from '../../components/ProgramNames.astro';
 import { published } from '../../lib/edition';
 import Atlas from '../../components/Atlas.astro';
 import Statistics from '../../components/Statistics.astro';
@@ -31,6 +36,9 @@ export function getStaticPaths() {
       ...archive.tapeouts.map(r=>page('tapeouts/'+r.id,r.name,r.id)),
       ...archive.entities.map(p=>page('wiki/'+p.id,p.name[lang],p.id)),
       ...events.map(e=>page('events/'+e.id,e.title[lang],e.id)),
+      ...(program.items.size?[page('program',labels.directory[lang])]:[]),
+      ...[...program.items.values()].map(({detail:d})=>page('details/'+d.id,d.title[lang],d.id)),
+      ...[...program.names].map(([key,row])=>page('names/'+key,row.name+' · '+labels.names[lang],key)),
       ...reports.map(n=>page('news/'+n.id,n.title[lang],n.id)),
     ];
   });
@@ -38,7 +46,10 @@ export function getStaticPaths() {
 const {lang,path,title,id}=Astro.props;
 ---
 <Frame {lang} {path} {title}>
-  {!path ? <Home {lang}/> : path.startsWith('insights') ? <Insights {lang} {id}/> : path==='resources' ? <Resources {lang}/> :
+  {path==='program' ? <ProgramDirectory {lang}/> :
+    path.startsWith('details/') && id ? <ProgramDetail {lang} {id}/> :
+    path.startsWith('names/') && id ? <ProgramNames {lang} {id}/> :
+    !path ? <Home {lang}/> : path.startsWith('insights') ? <Insights {lang} {id}/> : path==='resources' ? <Resources {lang}/> :
     path==='atlas' ? <Atlas {lang}/> : path==='statistics' ? <Statistics {lang}/> : path==='landscape' ? <Landscape {lang}/> : path==='tapeouts' ? <Tapeouts {lang}/> : path.startsWith('tapeouts/') && id ? <TapeoutDetail {lang} {id}/> : id ? <Detail {id} {lang} {title}/> : path==='sources' ?
     <div class="index-page">
       <span class="folio">{({ zh: '资料索引', 'zh-tw': '資料索引', en: 'EVIDENCE', ja: '資料索引' })[lang]} / {archive.sources.length}</span>

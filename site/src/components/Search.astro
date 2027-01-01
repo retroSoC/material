@@ -4,6 +4,8 @@ import {base,href} from '../lib/i18n';
 import {published} from '../lib/edition';
 import Ask from './Ask.astro';
 import Icon from './Icon';
+import {program} from '../lib/program-catalog';
+import {labels} from '../lib/program-labels';
 const {lang}=Astro.props as {lang:Language};
 ---
 <button type="button" class="launch-search" aria-label={({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内検索・質問' })[lang]} aria-haspopup="dialog" aria-controls="lookup">
@@ -32,7 +34,13 @@ const {lang}=Astro.props as {lang:Language};
     <button class="outline" type="button" data-clear-search>{({ zh: '清空搜索', 'zh-tw': '清除搜尋', en: 'Clear search', ja: '検索をクリア' })[lang]}</button>
     <a class="outline lookup-wiki" href={href(lang,'wiki')}>{({ zh: '浏览百科', 'zh-tw': '瀏覽百科', en: 'Browse wiki', ja: '事典を見る' })[lang]} <Icon name="arrow" size={16}/></a>
   </div>
+  {program.items.size>0 && <a class="program-more lookup-program" href={href(lang,'program')}>{labels.directory[lang]} <Icon name="filters" size={16}/></a>}
   <ul></ul>
+  <div class="lookup-pages" hidden>
+    <button type="button" class="outline">{labels.previous[lang]}</button>
+    <span></span>
+    <button type="button" class="outline">{labels.next[lang]}</button>
+  </div>
   <div class="shortcut">{({ zh: '↑ ↓ 选择　Enter 打开　Esc 关闭', 'zh-tw': '↑ ↓ 選擇　Enter 開啟　Esc 關閉', en: '↑ ↓  Navigate　 Enter  Open　 Esc  Close', ja: '↑ ↓ 選択　Enter 開く　Esc 閉じる' })[lang]}</div>
   </div>
   <Ask {lang}/>
@@ -43,7 +51,13 @@ const {lang}=Astro.props as {lang:Language};
   import {setupAsk} from '../lib/ask-panel';
   import {fullTextQuery,isIMEKey} from '../lib/japanese-query';
   import {fold} from '../lib/browse';
-  type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[]};
+  import {fetchChunk,matchFields,type Chunk} from '../lib/program-search';
+  import {labels} from '../lib/program-labels';
+  type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[];program?:Chunk & {id:string}};
+  const programLink=document.querySelector<HTMLAnchorElement>('.lookup-program');
+  const pager=document.querySelector<HTMLElement>('.lookup-pages')!;
+  const [previous,more]=pager.querySelectorAll('button');
+  let resultPage=0;
   const launch=document.querySelector<HTMLButtonElement>('.launch-search')!;
   const panel=document.querySelector<HTMLDialogElement>('#lookup')!;
   const input=panel.querySelector<HTMLInputElement>('#lookup-query')!;
@@ -72,6 +86,14 @@ const {lang}=Astro.props as {lang:Language};
   let composing=false;
   let generation=0;
   let timer:number;
+  let pendingSearch:Promise<void>|undefined;
+  let cancelSearch:(()=>void)|undefined;
+  function stopSearch() {
+    window.clearTimeout(timer);
+    cancelSearch?.();
+    pendingSearch=undefined;
+    cancelSearch=undefined;
+  }
   function render(hits:Hit[],q:string,restricted=false){
     status.textContent=(!hits.length?(({ zh: '没有找到匹配的档案', 'zh-tw': '找不到符合條件的檔案', en: 'No matches found', ja: '該当する記録がありません' })[lang]) :
       q ? (lang === 'ja' ? hits.length+'件の検索結果' : zh?'找到 '+hits.length+(lang === 'zh-tw' ? ' 筆紀錄' : ' 条记录'):hits.length+(hits.length===1?' result':' results')):(({ zh: '浏览档案', 'zh-tw': '瀏覽檔案', en: 'Browse the archive', ja: 'アーカイブを見る' })[lang]))+
@@ -94,9 +116,21 @@ const {lang}=Astro.props as {lang:Language};
     }
     list.replaceChildren();
     list.scrollTop=0;
-    for (const item of hits) {
+    const size=40;
+    const offset=resultPage*size;
+    pager.hidden=hits.length<=size;
+    previous.disabled=!resultPage;
+    more.disabled=offset+size>=hits.length;
+    pager.querySelector('span')!.textContent=(resultPage+1)+' / '+Math.ceil(hits.length/size);
+    for(const [button,step] of [[previous,-1],[more,1]] as const) button.onclick=()=>{
+      resultPage+=step;
+      render(hits,q,restricted);
+      list.querySelector('a')?.focus();
+    };
+    for (const item of hits.slice(offset,offset+size)) {
       const li=document.createElement('li'),a=document.createElement('a');
       a.href=item.url;
+      if(item.program) a.className='lookup-session';
       for(const [tag,copy] of [['small',item.kind],['strong',item.name],['span',item.info]]) {
         const part=document.createElement(tag);part.textContent=copy;a.append(part);
       }
@@ -107,40 +141,65 @@ const {lang}=Astro.props as {lang:Language};
     if(composing || !entries || searchView.hidden || !panel.open)return;
     const token=++generation;
     delete status.dataset.engine;
-    window.clearTimeout(timer);
+    stopSearch();
+    resultPage=0;
     const q=fold(input.value);
+    if (programLink) programLink.search=q?'?q='+encodeURIComponent(input.value.trim()):'';
     const words=q.split(/\s+/);
     const hits=entries.filter(item=>words.every(word=>item.terms.includes(word)));
     const score=(item:Hit)=>fold(item.name)===q?0:item.aliases.includes(q)?1:fold(item.name).includes(q)?2:3;
     hits.sort((a,b)=>score(a)-score(b));
     render(hits,q);
     const modulePath=panel.dataset.fulltext;
-    if(!modulePath || !q)return;
+    if(!q)return;
+    const parts=new Map(entries.flatMap(item=>item.program?[[item.program.key,item.program] as const]:[]));
+    if(!modulePath && !parts.size)return;
     const query=fullTextQuery(input.value.trim());
     const known=new Map(entries.map(item=>[item.url,item]));
     // Only accept hits that are part of this edition and language.
-    timer=window.setTimeout(async()=>{
+    const complete=async()=>{
+      const current=()=>token===generation && panel.open && !list.contains(document.activeElement) && !resultPage;
+      const unique=new Map(hits.map(hit=>[hit.url,hit]));
+      let partial=false;
+      if(parts.size && current()){
+        const sessions=new Map(entries!.flatMap(item=>item.program?[[item.program.id,item] as const]:[]));
+        const shards=await Promise.allSettled([...parts.values()].map(fetchChunk));
+        if(!current())return;
+        for(const part of shards) {
+          if(part.status==='rejected'){partial=true;continue;}
+          for(const row of part.value) {
+            const hit=sessions.get(row.id);
+            const why=matchFields(row.fields,q,lang);
+            if(hit && why) unique.set(hit.url,{...hit,info:hit.info+' · '+labels.matched[lang]+' · '+why.join(' / ')});
+          }
+        }
+        render([...unique.values()].sort((a,b)=>score(a)-score(b)),q,partial);
+      }
+      if(!modulePath)return;
       try {
         index??=import(/* @vite-ignore */ modulePath);
         const found=await (await index).search(query);
         if(token!==generation)return;
         const matches=await Promise.all(found.results.map(r=>r.data()));
-        if(token!==generation||!panel.open||list.contains(document.activeElement))return;
-        const unique=new Map(hits.map(hit=>[hit.url,hit]));
+        if(!current())return;
         for(const match of matches){
           // A long identifier may tokenize into unrelated dates and counts.
           if(/^\d+$/.test(query) && !match.content.includes(query))continue;
           const path=new URL(match.url,location.href).pathname;
           const hit=known.get(path);
-          if(hit)unique.set(hit.url,hit);
+          if(hit && !unique.has(hit.url)) unique.set(hit.url,hit);
         }
-        render([...unique.values()],q);
+        render([...unique.values()].sort((a,b)=>score(a)-score(b)),q,partial);
         status.dataset.engine='pagefind';
       }catch{
         index=undefined;
-        if(token===generation && !list.contains(document.activeElement))render(hits,q,true);
+        if(current())render([...unique.values()],q,true);
       }
-    },120);
+    };
+    pendingSearch=new Promise<void>(resolve=>{
+      cancelSearch=resolve;
+      timer=window.setTimeout(()=>void complete().finally(resolve),120);
+    });
   }
   async function load() {
     recovery.hidden=true;
@@ -153,6 +212,7 @@ const {lang}=Astro.props as {lang:Language};
       draw();
     } catch {
       entries=undefined;
+      pager.hidden=true;
       list.replaceChildren();
       recovery.hidden=false;
       retry.hidden=false;
@@ -161,7 +221,7 @@ const {lang}=Astro.props as {lang:Language};
   }
   function switchMode(asking:boolean) {
     ++generation;
-    window.clearTimeout(timer);
+    stopSearch();
     searchMode.setAttribute('aria-pressed',String(!asking));
     askMode.setAttribute('aria-pressed',String(asking));
     searchView.hidden=asking;
@@ -185,14 +245,14 @@ const {lang}=Astro.props as {lang:Language};
   panel.addEventListener('close',()=>{
     composing=false;
     ++generation;
-    window.clearTimeout(timer);
+    stopSearch();
     ask.show(false);
     launch.focus({preventScroll:true});
   });
   input.addEventListener('compositionstart',()=>{
     composing=true;
     ++generation;
-    window.clearTimeout(timer);
+    stopSearch();
   });
   input.addEventListener('compositionend',()=>{
     composing=false;
@@ -208,7 +268,15 @@ const {lang}=Astro.props as {lang:Language};
     }
     if(e.key==='Escape') {e.preventDefault();panel.close();return;}
     if(searchView.hidden)return;
-    if(e.key==='Enter'&&e.target===input){e.preventDefault();await loading;if(panel.open&&!searchView.hidden) list.querySelector('a')?.click()}
+    if(e.key==='Enter'&&e.target===input){
+      e.preventDefault();
+      const typed=input.value;
+      await loading;
+      const token=generation;
+      if(!list.childElementCount) await pendingSearch;
+      if(token===generation && typed===input.value && panel.open && !searchView.hidden)
+        list.querySelector('a')?.click();
+    }
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault();
       await loading;

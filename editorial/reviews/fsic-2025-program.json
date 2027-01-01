@@ -1,0 +1,199 @@
+{
+  "batch": "fsic-2025-program",
+  "base": 0,
+  "versions": {
+    "facts": "3b1d7363d96cd9ea1cb9fe8659d4eccd708a0952642862c2c688c63ad6e1d1cd",
+    "zh": "249f628cfdef315346bb8a2552a59cd7f514d36bff31b9068aacd1da108cce8c",
+    "en": "12fe312a3530aedb4065a1546e00ff72c289473ada49adc93199336a4810d3fd",
+    "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
+    "ui": "0a5b3240b6816e7600e58bda0b5452216f2964b32b4fb884019367b8c8360cda",
+    "zh-tw": "864661605ed92cd83ead5a52d7e34227d2ac1b9c472501b999a20fff8cb263e0",
+    "ja": "74adb73fb2bbf85960b2d913fd589b40148087f8cdbeb6068c4e10aee0942eac"
+  },
+  "decision": "approve",
+  "editor": "Codex (delegated)",
+  "reviewedAt": "2027-01-01T05:30:27.578Z",
+  "checks": {
+    "facts": true,
+    "zh": true,
+    "en": true,
+    "terminology": true,
+    "numbersAndUnits": true,
+    "attributionAndUncertainty": true,
+    "interfaceCopy": true,
+    "captionsAndAltText": true,
+    "zh-tw": true,
+    "ja": true
+  },
+  "evidence": [
+    {
+      "id": "fsic-ihp",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-germany-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-fsic",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-cace-update",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-librelane-future",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-guide",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-bibliography",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-example",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90b-yosys",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "yosys-072-source",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-history",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-repo",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-followup",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://fossi.foundation/blog/2025-08-17-librelane"
+    },
+    {
+      "id": "openlane-april",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://github.com/efabless"
+    },
+    {
+      "id": "p90a-ll-package",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-ll-flow",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "greyhound-post",
+      "original": true,
+      "identity": true,
+      "identityEvidence": "https://wiki.f-si.org/index.php?title=Greyhound:_A_RISC-V_SoC_with_tightly_coupled_eFPGA_on_IHP_SG13G2"
+    },
+    {
+      "id": "fabulous-docs",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fabulous-project",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-cli",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "p90a-fabulous-license",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-2022-program",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-paris-2023",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fsic-ljubljana",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "librelane-maintainers",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "fossi-maintainers",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "auc-lab",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    },
+    {
+      "id": "ciel-authors",
+      "original": true,
+      "identity": false,
+      "identityEvidence": ""
+    }
+  ],
+  "reason": "Delegated four-language review of the event reader, schedule, three FSiC abstracts, credits, resource links and uncertainty. Rechecked the July selection and retained original receipts for unchanged sources. Proof e1ecdfba7fc45169"
+}

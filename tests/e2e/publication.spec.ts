@@ -533,3 +533,72 @@ test('a submitted correction needs editorial review and yields one bilingual upd
     await expect(page.locator('#watch-summary')).toContainText('0 changes');
   } finally { f.cleanup(); }
 });
+
+test('program details link both ways and search only the current edition',async ({page})=>{
+  test.setTimeout(150000);
+  const {pilot,batch}=await import('../program-fixture');
+  const {stringify}=await import('yaml');
+  const f=fixture();
+  try {
+    const data=structuredClone(pilot.data);
+    const rows=data.events[0].details!;
+    for(const row of rows)row.title.en=row.originalTitle;
+    rows[0].technical!.en='Fabric sample with FABulous';
+    rows[0].resources=[{kind:'slides',url:'https://example.org/slides',evidence:rows[0].evidence}];
+    const missing=structuredClone(rows[0]);
+    missing.id='unresolved-name';
+    missing.title.en='Unconfirmed listing';
+    missing.originalTitle='Unconfirmed listing';
+    delete missing.summary;delete missing.technical;
+    delete missing.summaryEvidence;delete missing.technicalEvidence;
+    delete missing.credits![0].actor;delete missing.credits![0].identityEvidence;
+    delete missing.resources;delete missing.links;
+    missing.limitations={zh:'仅有署名','zh-tw':'僅有署名',en:'Credit only',ja:'表記のみ'};
+    rows.push(missing);
+    for (const [group,records] of Object.entries(data))
+      writeFileSync(f.path('data/'+group+'.yaml'),stringify(records,{lineWidth:0}));
+    const records=Object.values(data).flat().map(row=>row.id);
+    writeFileSync(f.path('editorial/batches.yaml'),stringify([{name:batch,records}]));
+    f.decide(batch);
+    const {out}=await materialize(f.root,candidates(f.root,f.state(),[batch],'Program fixture'));
+    await serve(page,out);
+    const requests:string[]=[];
+    page.on('request',req=>requests.push(req.url()));
+    await page.goto(host+'/en/events/fsic-2025/');
+    await expect(page.locator('#program .program-link')).toHaveCount(4);
+    expect(requests.some(url=>url.includes('/program-index/'))).toBe(false);
+    await page.locator('#session-fsic-2025-s014').click();
+    await expect(page.locator('[data-program-detail] h1')).toHaveText(rows[0].originalTitle);
+    await page.reload();
+    await page.locator('.program-credits a[href*="/wiki/leo-moser/"]').click();
+    await expect(page.locator('a.program-link')).toHaveCount(3);
+    await page.locator('a[href*="/names/"]').first().click();
+    await page.locator('a[href$="/details/unresolved-name/"]').click();
+    await expect(page.locator('.program-note')).toHaveText('Credit only');
+    await expect(page.locator('.program-credits a[href*="/wiki/"]')).toHaveCount(0);
+    await page.goto(host+'/en/program/?person=leo-moser&year=2025&edition=fsic-2025');
+    await expect(page.locator('[data-results] a')).toHaveCount(3);
+    await page.locator('[name=topic]').fill('FABulous');
+    await expect(page.locator('[data-results] a')).toHaveCount(1);
+    await page.locator('[name=person]').selectOption('mohamed-gaber');
+    await expect(page.locator('[data-results] a')).toHaveCount(0);
+    await page.locator('.program-filters button[type=reset]').click();
+    await expect(page.locator('[data-results] a')).toHaveCount(4);
+    await page.locator('[name=resource]').selectOption('slides');
+    await expect(page.locator('[data-results] a')).toHaveCount(1);
+    await page.locator('[data-results] a').click();
+    await page.locator('.program-bar a').first().click();
+    await expect(page).toHaveURL(/events\/fsic-2025\/#session-fsic-2025-s014$/);
+    await page.locator('.launch-search').click();
+    await page.locator('#lookup-query').fill('FABulous');
+    await expect(page.locator('#lookup [role=status]').first()).toHaveAttribute('data-engine','pagefind');
+    await expect(page.locator('#lookup li a[href$="/details/fsic-2025-s014/"]')).toHaveCount(1);
+    expect(requests.some(url=>url.includes('/api/v1/'))).toBe(false);
+    await page.route('**/pagefind/**',route=>route.abort());
+    await page.reload();
+    await page.locator('.launch-search').click();
+    await page.locator('#lookup-query').fill('Leo Moser FABulous');
+    await expect(page.locator('#lookup [role=status]').first()).toContainText('Full text unavailable');
+    await expect(page.locator('#lookup li a[href*="/details/"]')).toHaveCount(1);
+  }finally{f.cleanup();}
+});

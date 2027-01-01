@@ -51,9 +51,13 @@ const explore = [
       // Let each CJK subset load before its first visible paint. If one stalls,
       // drop only its rule in this document so it cannot swap in mid-read.
       document.fonts?.addEventListener('loading', () => {
+        // A later batch (e.g. a newly opened language menu) gets its own
+        // deadline. An earlier timer must never remove a newly requested face.
+        const started = [...document.fonts].filter(face =>
+          face.status === 'loading' && ['LXGW WenKai', 'Klee One'].includes(face.family));
+        if (!started.length) return;
         setTimeout(() => {
-          const pending = [...document.fonts].filter(face =>
-            face.status === 'loading' && ['LXGW WenKai', 'Klee One'].includes(face.family));
+          const pending = started.filter(face => face.status === 'loading');
           if (!pending.length) return;
           for (const sheet of document.styleSheets) {
             if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
@@ -69,7 +73,7 @@ const explore = [
             }
           }
         }, 700);
-      }, { once: true });
+      });
     </script>
     {published ? <>
       <link rel="canonical" href={publicOrigin+href(lang,path)}/>

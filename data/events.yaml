@@ -3597,7 +3597,217 @@
     ja: "フランクフルト・アン・デア・オーダーで開催され、デジタル・アナログ回路設計、RFシミュレーション、プロセスデザインキットなどが議題となった。"
     en: "The meeting in Frankfurt (Oder) covered digital and analog design, RF simulation and process design kits."
   location: "place-fsic-2025"
-  sources: ["fsic-ihp"]
+  sources:
+    - fsic-ihp
+    - fsic-germany-program
+    - greyhound-fsic
+    - fsic-cace-update
+    - fsic-librelane-future
+  details:
+    - id: fsic-2025-s014
+      kind: talk
+      title:
+        zh: Greyhound：紧耦合 eFPGA 的 IHP SG13G2 RISC-V SoC
+        en: "Greyhound: A RISC-V SoC with tightly coupled eFPGA on IHP SG13G2"
+        zh-tw: Greyhound：緊密耦合 eFPGA 的 IHP SG13G2 RISC-V SoC
+        ja: Greyhound：eFPGA を密結合した IHP SG13G2 の RISC-V SoC
+      originalTitle: "Greyhound: A RISC-V SoC with tightly coupled eFPGA on IHP SG13G2"
+      on: 2025-07-02
+      start: 13:30
+      section: On-going FOS silicon projects
+      status: listed
+      evidence:
+        source: fsic-germany-program
+        locator: FSiC2025 rev. 4310 · 2025-07-02 13:30 · On-going FOS silicon projects
+      summary:
+        zh: Greyhound 将 RISC-V 处理器核与嵌入式 FPGA 集成在一颗芯片中，采用 IHP SG13G2 工艺。
+        en: Greyhound pairs a RISC-V core with an embedded FPGA on a single IHP SG13G2 chip.
+        zh-tw: Greyhound 採用 IHP SG13G2 製程，在同一顆晶片上整合 RISC-V 處理器核心與嵌入式 FPGA。
+        ja: Greyhound は IHP SG13G2 プロセスで RISC-V コアと組み込み FPGA を一つのチップに集積する。
+      summaryEvidence:
+        source: greyhound-fsic
+        locator: Abstract
+      technical:
+        zh: FABulous 生成的 eFPGA 可以扩展 CV32E40X 的指令、充当外设或独立运行。比特流生成使用 Yosys 和 nextpnr。
+        en: The FABulous fabric can extend the CV32E40X instruction set, act as a peripheral or operate independently. The bitstream flow uses Yosys and nextpnr.
+        zh-tw: FABulous 產生的 eFPGA 可擴充 CV32E40X 指令、作為周邊或獨立運作。位元流由 Yosys 和 nextpnr 產生。
+        ja: FABulous で生成した eFPGA は CV32E40X の命令拡張、周辺回路、単独動作に対応する。ビットストリームの生成には Yosys と nextpnr を使う。
+      technicalEvidence:
+        source: greyhound-fsic
+        locator: Abstract
+      credits:
+        - name: Leo Moser
+          affiliation: formerly Efabless
+          role: speaker
+          actor: leo-moser
+          evidence:
+            source: fsic-germany-program
+            locator: FSiC2025 rev. 4310 · 2025-07-02 13:30 · On-going FOS silicon projects
+          identityEvidence:
+            source: greyhound-fsic
+            locator: Speaker(s)
+      links:
+        - target: greyhound
+          relation: about
+          evidence:
+            source: greyhound-fsic
+            locator: Abstract
+        - target: fabulous
+          relation: uses
+          evidence:
+            source: greyhound-fsic
+            locator: Abstract
+        - target: yosys
+          relation: uses
+          evidence:
+            source: greyhound-fsic
+            locator: Abstract
+      resources:
+        - kind: slides
+          url: https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_Greyhound.pdf
+          evidence:
+            source: greyhound-fsic
+            locator: Downloads · Slides
+        - kind: video
+          url: https://peertube6.f-si.org/w/1FpEYtLLRYDpinypSRFsri
+          evidence:
+            source: greyhound-fsic
+            locator: Downloads · Video recording
+        - kind: code
+          url: https://github.com/mole99/greyhound-ihp
+          evidence:
+            source: greyhound-fsic
+            locator: Software · Repository
+    - id: fsic-2025-s037
+      kind: lightning
+      title:
+        zh: CACE 进展
+        en: Update on CACE
+        zh-tw: CACE 進展
+        ja: CACE の最新動向
+      originalTitle: Update on CACE
+      on: 2025-07-03
+      start: 14:10
+      section: Analog flow, transistor modelling and circuit simulation
+      status: listed
+      evidence:
+        source: fsic-germany-program
+        locator: FSiC2025 rev. 4310 · 2025-07-03 14:10 · Analog flow, transistor modelling and circuit simulation
+      summary:
+        zh: 这场闪电报告介绍 CACE 移交 FOSSi Foundation 的情况以及后续计划。
+        en: Leo Moser’s lightning talk covers the move of CACE to the FOSSi Foundation and plans for further development.
+        zh-tw: 這場閃電演講介紹 CACE 移交 FOSSi Foundation 的情況與後續規劃。
+        ja: CACE の FOSSi Foundation への移管と今後の開発計画を紹介するライトニングトーク。
+      summaryEvidence:
+        source: fsic-cace-update
+        locator: Abstract
+      technical:
+        zh: CACE 可在不同工艺角和工作条件下表征模拟 IP，执行设计规则检查、版图与原理图比对以及仿真。
+        en: CACE characterizes analog IP under varying conditions and process corners. It supports design rule checks, layout versus schematic comparisons and simulation.
+        zh-tw: CACE 可在不同製程角與操作條件下分析類比 IP 的特性，執行設計規則檢查、佈局與電路圖比對及模擬。
+        ja: CACE はプロセスコーナーや動作条件を変えてアナログ IP の特性を評価し、設計規則の確認、レイアウトと回路図の照合、シミュレーションを行う。
+      technicalEvidence:
+        source: fsic-cace-update
+        locator: Abstract
+      credits:
+        - name: Leo Moser
+          affiliation: formerly Efabless
+          role: speaker
+          actor: leo-moser
+          evidence:
+            source: fsic-germany-program
+            locator: FSiC2025 rev. 4310 · 2025-07-03 14:10 · Analog flow, transistor modelling and circuit simulation
+          identityEvidence:
+            source: fsic-cace-update
+            locator: Speaker(s)
+      resources:
+        - kind: slides
+          url: https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_CACE.pdf
+          evidence:
+            source: fsic-cace-update
+            locator: Downloads · Slides
+        - kind: video
+          url: https://peertube6.f-si.org/w/fVvZwbhQmc4BBgeNsp7gvG
+          evidence:
+            source: fsic-cace-update
+            locator: Downloads · Video recording
+        - kind: code
+          url: https://github.com/fossi-foundation/cace
+          evidence:
+            source: fsic-cace-update
+            locator: Software · Repository
+    - id: fsic-2025-s057
+      kind: talk
+      title:
+        zh: LibreLane 的未来展望
+        en: "LibreLane: Looking to the future"
+        zh-tw: LibreLane 的未來展望
+        ja: LibreLane の今後の展望
+      originalTitle: "LibreLane: Looking to the future"
+      on: 2025-07-04
+      start: 10:30
+      section: Back-end design tools
+      status: listed
+      evidence:
+        source: fsic-germany-program
+        locator: FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools
+      summary:
+        zh: 议程列出 Leo Moser 与 Mohamed Gaber 的联合报告，内容涵盖开发 LibreLane 的动机、当时的功能和后续计划。
+        en: Leo Moser and Mohamed Gaber outline why they developed LibreLane, its capabilities at the time and their plans.
+        zh-tw: 議程列出 Leo Moser 與 Mohamed Gaber 的聯合報告，內容涵蓋開發 LibreLane 的動機、當時的功能與後續規劃。
+        ja: Leo Moser と Mohamed Gaber による共同講演。開発の動機、当時の機能、今後の計画を取り上げる。
+      summaryEvidence:
+        source: fsic-librelane-future
+        locator: Abstract
+      technical:
+        zh: LibreLane 延续 OpenLane 易于安装和配置的思路，将 ASIC 设计流程拆成可以组合和扩展的模块。
+        en: LibreLane builds on OpenLane’s approach to installation and configuration while letting users combine and extend modules for custom ASIC flows.
+        zh-tw: LibreLane 延續 OpenLane 易於安裝與設定的設計，將 ASIC 設計流程拆成可組合、擴充的模組。
+        ja: LibreLane は OpenLane の導入と設定の手軽さを引き継ぎ、モジュールを組み替えて ASIC 設計フローを拡張できるようにする。
+      technicalEvidence:
+        source: fsic-librelane-future
+        locator: Abstract
+      credits:
+        - name: Leo Moser
+          role: speaker
+          actor: leo-moser
+          evidence:
+            source: fsic-germany-program
+            locator: FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools
+          identityEvidence:
+            source: fsic-librelane-future
+            locator: Speaker(s)
+        - name: Mohamed Gaber
+          role: speaker
+          actor: mohamed-gaber
+          evidence:
+            source: fsic-germany-program
+            locator: FSiC2025 rev. 4310 · 2025-07-04 10:30 · Back-end design tools
+          identityEvidence:
+            source: fsic-librelane-future
+            locator: Speaker(s)
+      links:
+        - target: librelane
+          relation: about
+          evidence:
+            source: fsic-librelane-future
+            locator: Abstract
+      resources:
+        - kind: slides
+          url: https://wiki.f-si.org/index.php?title=File%3AFSiC2025_-_LibreLane.pdf
+          evidence:
+            source: fsic-librelane-future
+            locator: Downloads · Slides
+        - kind: video
+          url: https://peertube6.f-si.org/w/2x2KmmSuANP7eLzWHMAFmd
+          evidence:
+            source: fsic-librelane-future
+            locator: Downloads · Video recording
+        - kind: code
+          url: https://github.com/librelane/librelane
+          evidence:
+            source: fsic-librelane-future
+            locator: Software · Repository
   end: "2025-07-04"
   milestone: true
 

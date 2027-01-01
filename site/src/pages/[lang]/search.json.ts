@@ -5,6 +5,8 @@ import { insights, shuttles } from '../../lib/catalog';
 import { nav, href, displayAlias } from '../../lib/i18n';
 import { listing } from '../../lib/records';
 import { fold } from '../../lib/browse';
+import { program,programChunks } from '../../lib/program-catalog';
+import { labels } from '../../lib/program-labels';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang }, props: { lang } }));
@@ -42,5 +44,15 @@ export const GET: APIRoute<{ lang: Language }> = async ({ props: { lang } }) => 
     terms: fold([issue.id, 'Insights 專題與精選 专题与精选 特集', ...Object.values(issue.title), ...Object.values(issue.intro),
       ...issue.sections.flatMap((section) => [section.event, ...Object.values(section.heading), ...Object.values(section.body)])].join(' ')),
   }));
-  return Response.json([...items,...records,...features]);
+  const sessions = programChunks(lang).flatMap(chunk=>chunk.rows.map(row=>({
+    url:href(lang,'details/'+row.id),name:row.title,kind:row.kind,info:row.caption,
+    terms:fold(row.id+' '+row.caption+' '+row.title),aliases:[fold(row.id)],
+    // Keep longer texts in their edition shard until a query needs them.
+    program:{id:row.id,key:chunk.key,event:chunk.event,year:chunk.year,url:chunk.url},
+  })));
+  const names = [...program.names].map(([id,row])=>({
+    url:href(lang,'names/'+id), name:row.name, kind:labels.names[lang],
+    info:labels.names[lang], terms:fold(row.name),aliases:[],
+  }));
+  return Response.json([...items,...records,...features,...sessions,...names]);
 };

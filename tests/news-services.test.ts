@@ -56,7 +56,11 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
     expect(log).toHaveLength(116);
     const state=replayDataset(log);
     const data=state.edition.data;
-    const issues=approvedIssues(data,insightCopy('.')!);
+    // Restore the original v116 evidence pin for this historical replay.
+    // The v118 parent event adds program details, while the article text is unchanged.
+    const copy=insightCopy('.')!.replace('5b86e10356e3fae7857c62f6b3cf09361dac4e588fab953ade9f1ea97b4ffffa',
+      'e85048b1c09076e6803b2f42cb1b1b1ed7bccda396a50f25a8acbff21c864917');
+    const issues=approvedIssues(data,copy);
     publicFiles(dir,state.edition,[],log,issues);
     const api=join(dir,'api/v1');
     const file=(p:string)=>readFileSync(join(api,p));
@@ -155,7 +159,7 @@ test('edition 116 windows, feeds, offline brief, MCP and four-language answers a
     expect(newItems).toEqual(oldItems);
     const withdrawn=[...log,issue(log.at(-1),{kind:'withdraw',target:'tt10-post',editor:'Test',reason:'Isolated sample'})];
     const after=replayDataset(withdrawn).edition;
-    const retained=approvedIssues(after.data,insightCopy('.')!);
+    const retained=approvedIssues(after.data,copy);
     const tmp=join(dir,'withdrawn');
     publicFiles(tmp,after,[],withdrawn,retained);
     const restored=JSON.parse(readFileSync(join(tmp,'en/feeds/insights/feed.json'),'utf8')).items;

@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../../schemas/archive';
 import {base,href} from '../lib/i18n';
-import {published} from '../lib/edition';
+import {published,publicRevision} from '../lib/edition';
 import Ask from './Ask.astro';
 import Icon from './Icon';
 import {program} from '../lib/program-catalog';
@@ -11,7 +11,7 @@ const {lang}=Astro.props as {lang:Language};
 <button type="button" class="launch-search" aria-label={({ zh: '搜索全站或提问', 'zh-tw': '搜尋全站或提問', en: 'Search archive or ask a question', ja: 'サイト内検索・質問' })[lang]} aria-haspopup="dialog" aria-controls="lookup">
   <Icon name="search" size={17}/><span>{({ zh: '搜索 / 提问', 'zh-tw': '搜尋 / 提問', en: 'Search / Ask', ja: '検索 / 質問' })[lang]}</span><kbd>/</kbd>
 </button>
-<dialog id="lookup" aria-label={({ zh: '搜索与提问', 'zh-tw': '搜尋與提問', en: 'Search and ask', ja: '検索と質問' })[lang]} data-url={href(lang)+'search.json'} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
+<dialog id="lookup" aria-label={({ zh: '搜索与提问', 'zh-tw': '搜尋與提問', en: 'Search and ask', ja: '検索と質問' })[lang]} data-url={href(lang)+'search.json'} data-lookup={published?href(lang)+'program-index/lookup-'+publicRevision+'.json':undefined} data-fulltext={published?base+'/pagefind/pagefind.js':undefined} data-pagefind-ignore>
   <div class="lookup-modes">
     <div class="lookup-tabs">
     <button type="button" id="search-mode" aria-pressed="true" aria-controls="search-view">{({ zh: '搜索', 'zh-tw': '搜尋', en: 'Search', ja: '検索' })[lang]}</button>
@@ -53,6 +53,7 @@ const {lang}=Astro.props as {lang:Language};
   import {fold} from '../lib/browse';
   import {fetchChunk,matchFields,type Chunk} from '../lib/program-search';
   import {labels} from '../lib/program-labels';
+  import {readLookup,resultPaths,type Lookup,type HitRef} from '../lib/search-map';
   type Hit={url:string;name:string;kind:string;info:string;terms:string;aliases:string[];program?:Chunk & {id:string}};
   const programLink=document.querySelector<HTMLAnchorElement>('.lookup-program');
   const pager=document.querySelector<HTMLElement>('.lookup-pages')!;
@@ -81,7 +82,15 @@ const {lang}=Astro.props as {lang:Language};
   };
   let entries: Hit[]|undefined;
   let loading:Promise<void>|undefined;
-  type Index={search:(query:string)=>Promise<{results:{data:()=>Promise<{url:string;content:string}>}[]}>};
+  type Index={search:(query:string)=>Promise<{results:HitRef[]}>};
+  let lookup:Promise<Lookup|undefined>|undefined;
+  function supplement() {
+    if(!panel.dataset.lookup)return;
+    return lookup??=fetch(panel.dataset.lookup,{redirect:'error'}).then(async response=>{
+      if(!response.ok)throw Error('Missing lookup');
+      return readLookup(await response.json(),entries!,new URL('.',response.url).pathname.replace(/program-index\/$/,''));
+    }).catch(()=>{lookup=undefined;return undefined;});
+  }
   let index:Promise<Index>|undefined;
   let composing=false;
   let generation=0;
@@ -147,7 +156,15 @@ const {lang}=Astro.props as {lang:Language};
     if (programLink) programLink.search=q?'?q='+encodeURIComponent(input.value.trim()):'';
     const words=q.split(/\s+/);
     const hits=entries.filter(item=>words.every(word=>item.terms.includes(word)));
-    const score=(item:Hit)=>fold(item.name)===q?0:item.aliases.includes(q)?1:fold(item.name).includes(q)?2:3;
+    const scores=new Map<Hit,number>();
+    const score=(item:Hit)=>{
+      const prev=scores.get(item);
+      if(prev!==undefined)return prev;
+      const name=fold(item.name);
+      const rank=name===q?0:item.aliases.includes(q)?1:name.includes(q)?2:3;
+      scores.set(item,rank);
+      return rank;
+    };
     hits.sort((a,b)=>score(a)-score(b));
     render(hits,q);
     const modulePath=panel.dataset.fulltext;
@@ -161,9 +178,17 @@ const {lang}=Astro.props as {lang:Language};
       const current=()=>token===generation && panel.open && !list.contains(document.activeElement) && !resultPage;
       const unique=new Map(hits.map(hit=>[hit.url,hit]));
       let partial=false;
-      if(parts.size && current()){
+      if(!current())return;
+      // Start independent reads together. Catch immediately so a stale or
+      // cancelled search cannot leak a rejected dynamic import.
+      const full=modulePath?(index??=import(/* @vite-ignore */ modulePath))
+        .then(module=>module.search(query)).catch(()=>{index=undefined;return undefined;}):undefined;
+      const extra=await supplement();
+      if(!current())return;
+      if(parts.size){
         const sessions=new Map(entries!.flatMap(item=>item.program?[[item.program.id,item] as const]:[]));
-        const shards=await Promise.allSettled([...parts.values()].map(fetchChunk));
+        const shards=extra?[{status:'fulfilled' as const,value:extra.sessions}]:
+          await Promise.allSettled([...parts.values()].map(fetchChunk));
         if(!current())return;
         for(const part of shards) {
           if(part.status==='rejected'){partial=true;continue;}
@@ -177,15 +202,12 @@ const {lang}=Astro.props as {lang:Language};
       }
       if(!modulePath)return;
       try {
-        index??=import(/* @vite-ignore */ modulePath);
-        const found=await (await index).search(query);
-        if(token!==generation)return;
-        const matches=await Promise.all(found.results.map(r=>r.data()));
+        const found=await full;
         if(!current())return;
-        for(const match of matches){
-          // A long identifier may tokenize into unrelated dates and counts.
-          if(/^\d+$/.test(query) && !match.content.includes(query))continue;
-          const path=new URL(match.url,location.href).pathname;
+        if(!found)throw Error('Search unavailable');
+        const matches=await resultPaths(found.results,query,extra,current);
+        if(!current())return;
+        for(const path of matches){
           const hit=known.get(path);
           if(hit && !unique.has(hit.url)) unique.set(hit.url,hit);
         }

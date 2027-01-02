@@ -17,6 +17,7 @@ import { createIndex, close } from 'pagefind';
 import { languages } from '../../schemas/archive';
 import { programIndex } from '../../site/src/lib/programs';
 import { digest, groups, interfaceRevision, insightCopy, profileCopy, read } from './batch';
+import {writeSearchMaps} from './search-map';
 import { candidates } from './review';
 import { history, historyFile, issue, replay, type Action, type Edition } from './history';
 
@@ -97,7 +98,7 @@ function render(root: string, stage: string, edition: Edition, profiles:string|n
   return {paths,issues};
 }
 
-async function indexPages(out: string, paths: string[]) {
+async function indexPages(out: string, paths: string[], revision:number) {
   if (!paths.length) return;
   try {
     const result = await createIndex();
@@ -117,6 +118,7 @@ async function indexPages(out: string, paths: string[]) {
       mkdirSync(dirname(target), { recursive: true });
       writeFileSync(target, file.content);
     }
+    writeSearchMaps(out,saved.files,siteAddress().base,revision);
     await index.deleteIndex();
   } finally {
     await close();
@@ -161,7 +163,7 @@ export async function materialize(root: string, action?: Action) {
     publicFiles(next, result, paths, nextLog,issues);
     const api = join(next, 'api/v1');
     writeDataset(api, dataset, nextLog, siteAddress().base, read(join(api, 'archive.json')), profiles,issues);
-    await indexPages(next, paths);
+    await indexPages(next, paths, result.last?.sequence??0);
     if (history(root).at(-1)?.id !== log.at(-1)?.id)
       throw new Error('History changed during the build. Retry.');
     const dir = join(root, 'editorial/history');

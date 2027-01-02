@@ -45,7 +45,19 @@ async function cold(browser:Browser,base:string,revision:number,lang:Language,qu
     await page.locator('#lookup-query').fill(query);
     await page.locator('#lookup [data-engine=pagefind]').waitFor({timeout:15000});
     const elapsedMs=await page.evaluate(()=>Math.round(performance.measure('search','search-open','results-ready').duration));
-    const paths=await page.locator('#lookup li a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+    const paths=await page.evaluate(()=>{
+      const paths:string[]=[];
+      const pager=document.querySelector<HTMLElement>('.lookup-pages');
+      const next=pager?.querySelector<HTMLButtonElement>('button:last-of-type');
+      do{
+        const rows=Array.from(document.querySelectorAll<HTMLAnchorElement>('#lookup li a'),a=>a.pathname);
+        if(!rows.length||paths.includes(rows[0]))throw Error('Broken search pagination');
+        paths.push(...rows);
+        if(!pager||pager.hidden||!next||next.disabled)break;
+        next.click();
+      }while(true);
+      return paths;
+    });
     assert(paths.some(p=>p?.endsWith('/wiki/'+query.toLowerCase()+'/')),query+' missing');
     assert.deepEqual(api,[],'Search prefetched API responses');
     const timing=()=>performance.getEntriesByType('resource').map(item=>{
@@ -56,7 +68,11 @@ async function cold(browser:Browser,base:string,revision:number,lang:Language,qu
     const search=resources.flat().filter(r=>isSearch(r.path));
     assert.deepEqual(search.map(r=>r.path).sort(),searchPaths.sort(),'Incomplete search measurements');
     assert.equal(search.filter(r=>r.path.endsWith('/search.json')).length,1);
-    assert(search.some(r=>r.path.includes('/pagefind/fragment/')));
+    const fragments=search.filter(r=>r.path.includes('/pagefind/fragment/'));
+    if(revision===122){
+      assert.equal(fragments.length,0,'Mapped results downloaded individual fragments');
+      assert.equal(search.filter(r=>r.path.includes('/program-index/')).length,1);
+    }else assert(fragments.length>0);
     assert(search.every(r=>r.decoded>0));
     await page.locator('#ask-mode').click();
     assert.deepEqual(api,[]);
@@ -77,12 +93,14 @@ async function cold(browser:Browser,base:string,revision:number,lang:Language,qu
 }
 
 const roots=process.argv.slice(2);
-assert.equal(roots.length,2,'Supply the v116 and v121 signed bundle directories');
+assert.equal(roots.length,2,'Supply v116/v121 or v121/v122 signed bundle directories');
 const browser=await chromium.launch();
 try {
   const output=[];
   const bundles=roots.map(root=>baseline(resolve(root)));
   const [old,current]=bundles;
+  const sameScope=old.revision===121;
+  assert.deepEqual(bundles.map(b=>b.revision),sameScope?[121,122]:[116,121]);
   const urls=new Set(current.pages);
   assert(old.pages.every((p:string)=>urls.has(p)),'Missing historical page');
   for(const group of groups) {
@@ -94,7 +112,7 @@ try {
     const {revision,pages,searches}=bundles[i];
     const reader=openDataset(resolve(outDir,'api/v1'),revision);
     assert.deepEqual(reader.questions(),reader.snapshot());
-    assert.equal(revision,[116,121][i]);
+
     const server=await preview({outDir,server:{host:'127.0.0.1',port:4488+i},logLevel:'error'});
     try {
       const base='http://127.0.0.1:'+server.port+'/material/';
@@ -108,5 +126,7 @@ try {
       output.push({revision,pages:pages.length,identity:bundles[i].identity,searches,rows});
     } finally {await server.stop();}
   }
-  save('.cache/event-catalog/measure.json',JSON.stringify(output,null,2)+'\n');
+  if(sameScope) assert.deepEqual(output[1].rows.map(r=>r.paths),output[0].rows.map(r=>r.paths),
+    'Changed result membership, pagination or ranking');
+  save('.cache/event-catalog/'+(sameScope?'search-122':'measure')+'.json',JSON.stringify(output,null,2)+'\n');
 } finally {await browser.close();}

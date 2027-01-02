@@ -1,18 +1,18 @@
 {
   "batch": "education",
-  "base": 120,
+  "base": 121,
   "versions": {
     "facts": "3edb1996569cbfe36baf96cad93eda692e6a90a23edcfff0829031cc0b4b2d35",
     "zh": "788d76b56a6b6ee758194ad1ac4d604b21b82af45e3df188a5c721ac25f64b41",
     "en": "cd2165288d0bed09a77b60cd566fe14878e46d05daf7da88995fe24a049d4104",
     "glossary": "399e6eb80c33117f5faf59b949079c79ed4eee76ece395bf078a5b3845f750ed",
-    "ui": "90a04a60df003ee4c62da223fb36b3f96fb70c7e028485d0000b08b94412b5d0",
+    "ui": "aec67dd76d18c1050fc27886c1ffcf6dcae481b6ebbf0099a3520f95d199fe02",
     "zh-tw": "23abc5df818491b1842f37618a7aa0f4db58e964a6feaa2b78f115db89080f85",
     "ja": "d9b60b031d68ff55a5043b4c92fbc822a5ce914adaff7798292847d31f1111ec"
   },
   "decision": "approve",
   "editor": "Codex (delegated)",
-  "reviewedAt": "2027-01-01T13:36:58.798Z",
+  "reviewedAt": "2027-01-02T00:44:42.585Z",
   "checks": {
     "facts": true,
     "zh": true,
@@ -63,5 +63,5 @@
       "identityEvidence": "https://x.com/openecos"
     }
   ],
-  "reason": "Delegated four-language interface review after removing trailing blank lines. Verified identical visible content and evidence against the signed event entries. Retained prior receipts for unchanged evidence. Proof d38466302cad5095"
+  "reason": "Delegated four-language search interface review. Checked rank, result counts, numeric queries, shard fallback, keyboard navigation and the signed index boundary. Event facts and translations unchanged. Retained prior receipts for unchanged evidence. Proof 395565d671d741c6"
 }

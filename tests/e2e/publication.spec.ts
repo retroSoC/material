@@ -178,7 +178,9 @@ test('only approved snapshots reach the bilingual release, including real Pagefi
     // Search Q&A, the trace and the correction form each pin this edition.
     expect(old).toContain('data-edition="1"');
     expect(old).toContain('tiny-tapeout · v1</small>');
+    expect(old).toContain('data-lookup="'+base+'/en/program-index/lookup-1.json"');
     const updated = old.replace('data-edition="1"', 'data-edition="2"')
+      .replace('/en/program-index/lookup-1.json"', '/en/program-index/lookup-2.json"')
       .replace('tiny-tapeout · v1</small>', 'tiny-tapeout · v2</small>')
       .replace('data-query-revision="1"', 'data-query-revision="2"')
       .replace('data-revision="1"', 'data-revision="2"')
@@ -592,7 +594,17 @@ test('program details link both ways and search only the current edition',async 
     await page.locator('.launch-search').click();
     await page.locator('#lookup-query').fill('FABulous');
     await expect(page.locator('#lookup [role=status]').first()).toHaveAttribute('data-engine','pagefind');
-    await expect(page.locator('#lookup li a[href$="/details/fsic-2025-s014/"]')).toHaveCount(1);
+    const result=page.locator('#lookup li a[href$="/details/fsic-2025-s014/"]');
+    await expect(result).toHaveCount(1);
+    expect(requests.filter(url=>url.includes('/program-index/lookup-'))).toHaveLength(1);
+    expect(requests.filter(url=>url.includes('/pagefind/fragment/'))).toHaveLength(0);
+    await page.route('**/program-index/lookup-*.json',route=>route.abort());
+    await page.reload();
+    await page.locator('.launch-search').click();
+    await page.locator('#lookup-query').fill('FABulous');
+    await expect(page.locator('#lookup [role=status]').first()).toHaveAttribute('data-engine','pagefind');
+    await expect(result).toHaveCount(1);
+    expect(requests.some(url=>url.includes('/pagefind/fragment/'))).toBe(true);
     expect(requests.some(url=>url.includes('/api/v1/'))).toBe(false);
     await page.route('**/pagefind/**',route=>route.abort());
     await page.reload();

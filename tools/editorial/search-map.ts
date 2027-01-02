@@ -14,7 +14,9 @@ export function fragmentRow(path:string,bytes:Uint8Array,base:string):Fragment {
   if(!id||!text.startsWith('pagefind_dcd{'))throw Error('Unexpected Pagefind fragment '+path);
   const {url,content}=JSON.parse(text.slice('pagefind_dcd'.length));
   if(typeof url!=='string'||!url.startsWith('/')||typeof content!=='string')throw Error('Invalid Pagefind document');
-  return [id,base+url,[...new Set(content.match(/[0-9]+/g))].join(' ')];
+  // Pagefind removes its CJK word boundaries from result.data().content.
+  const digits=content.replaceAll('\u200b','').match(/[0-9]+/g);
+  return [id,base+url,[...new Set(digits)].join(' ')];
 }
 
 export function writeSearchMaps(out:string,files:{path:string;content:Uint8Array}[],base:string,revision:number) {

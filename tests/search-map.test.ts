@@ -6,7 +6,7 @@ import {resultPaths,readLookup,type HitRef} from '../site/src/lib/search-map';
 const prefix='/material/en/';
 const encode=(id:string,name:string,content:string)=>fragmentRow('fragment/en_'+id+'.pf_fragment',
   gzipSync('pagefind_dcd'+JSON.stringify({url:'/en/wiki/'+name+'/',content})),'/material');
-const fragments=[encode('a','one','rev 2021 01, 2021'),encode('b','two','202101b')];
+const fragments=[encode('a','one','rev 2021 01, 2021'),encode('b','two','2021\u200b01b')];
 const lookup=readLookup({fragments,parts:[]},[],prefix);
 
 it('preserves Pagefind order and literal digit runs without reading hit bodies',async()=>{
